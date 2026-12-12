@@ -53,6 +53,8 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/converter-flips.json
   ${ENGINE_WEB_DATA}/sim-kit-short.json
   ${ENGINE_WEB_DATA}/augment-opens.json
+  ${ENGINE_WEB_DATA}/converter-beats.json
+  ${ENGINE_WEB_DATA}/style-aug-shift.json
   ${ENGINE_WEB_DATA}/grit-stacks.json
   ${ENGINE_WEB_DATA}/crit-overcap.json
   ${ENGINE_WEB_DATA}/kit-lists.json

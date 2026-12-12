@@ -490,6 +490,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             const json::Value& b = a["buff"];
             ab.buffDuration = b["duration"].asNumber(0);
             ab.buffAs = b["as"].asNumber(0);
+            ab.buffLiftsAsCap = b["lifts_as_cap"].asBool(false);
             ab.buffAd = b["ad"].asNumber(0);
             ab.buffBonusAdPct = b["bonus_ad_pct"].asNumber(0);
             ab.buffAttackMult = b["attack_mult"].asNumber(1);
@@ -893,6 +894,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.dotTick = m["dot_tick"].asNumber(lib.rules.dotTick);
     lib.rules.spellbladeWindow = m["spellblade_window"].asNumber(lib.rules.spellbladeWindow);
     lib.rules.etherealSpellblade = m["ethereal_spellblade"].asNumber(lib.rules.etherealSpellblade);
+    lib.rules.abilityOnhitEmpowered = m["ability_onhit_empowered"].asNumber(lib.rules.abilityOnhitEmpowered);
     lib.rules.enemyAbilities = m["enemy_abilities"].asNumber(lib.rules.enemyAbilities);
     lib.rules.enemyHitChance = m["enemy_hit_chance"].asNumber(lib.rules.enemyHitChance);
     lib.rules.enemyDodgeMsRef = m["enemy_dodge_ms_ref"].asNumber(lib.rules.enemyDodgeMsRef);
@@ -1547,6 +1549,8 @@ struct Proc {
 };
 
 constexpr double kDanceTail = 4.0;  // seconds the replay keeps going after the fight-ending death
+// The game's crowd control score counts a second of a slow as 1/6 of a stun's (Result::ccScore).
+constexpr double kCcScoreSlow = 1.0 / 6.0;
 
 class TeamFight;
 
@@ -1655,6 +1659,7 @@ private:
     }
     Bag itemFx_;  // the items' effects alone (Vulnerability crits item effects, not augments)
     double excessAd_ = 0;  // bonus AD from attack speed over a kit's own cap (updateAs)
+    double capLiftAs_ = 0;  // bonus attack speed from buffs allowed past that cap (lifts_as_cap), inside tempAs_
     double ad_ = 0, bonusAd_ = 0, baseAd_ = 0, ap_ = 0, bonusAs_ = 0, crit_ = 0, critDamage_ = 0;
     double maxHp_ = 0, bonusHp_ = 0, armor_ = 0, bonusArmor_ = 0, mr_ = 0, bonusMr_ = 0, ah_ = 0, bonusMana_ = 0;
     double lethality_ = 0, armorPen_ = 0, magicPen_ = 0, magicPenPct_ = 0, lifesteal_ = 0, omnivamp_ = 0;
@@ -1693,6 +1698,7 @@ private:
     bool inMark_ = false, rWindowTrue_ = false, windowPending_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
+    double lowHealPerSec_ = 0, lowHealUntil_ = -1;  // Dawnbringer's Resolve's heal over low_heal_over seconds
     // 5v5: heals over time on you (Soraka Q, Janna R, Milio W): Health a second, until when, and the teammate slot
     // credited with the Health each tick fills (its heal_shield_out).
     struct Hot { double perSec, until; int giver; };
@@ -1836,6 +1842,7 @@ private:
     int selfStacks(size_t i) const {
         return i < selfN_.size() && t_ < selfUntil_[i] ? selfN_[i] : 0;
     }
+    std::optional<DamageType> repeatType_;  // set while a spellblade's repeat on-hit applies (deal uses this type)
     std::vector<std::pair<int, int>> castStack_;
     std::vector<size_t> order_;
     std::vector<std::pair<double, double>> cc_;
@@ -1890,6 +1897,7 @@ private:
     struct Placed { bool on = false; Vec at; double since = 0, lastIn = 0, readyAt = 0, clock = -1; };
     std::map<const Ability*, Placed> placed_;  // placed toggles (Anivia R): where each stands and since when
     std::vector<const Ability*> onhitAbilities_;
+    bool abilityOnHitCall_ = false;  // an ability is applying its own on-hit effects (onHitAgain from castAbility)
     const Enemy* abilityOnHitOn_ = nullptr;  // the target the ability being cast applied on-hit effects to itself
     double vileDot_ = 0;  // seconds of damage over time the hit being dealt keeps ticking (Vile Decay stacks per tick)
     bool dead_ = false;
@@ -1918,6 +1926,9 @@ private:
     void teamBuffTo(int slot, const char* key, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     bool teamCare(double amount, bool shield, double duration, double range, bool allyOnly, double over = 0);
     void teamCareAll(double amount, bool shield, double duration, double radius);
+    // The same around another spot (Cryptbloom's nova where an enemy fell); you aren't included. Returns how many.
+    int teamCareAllAt(double amount, bool shield, double duration, double radius, Vec center);
+    Vec takedownAt_{};  // where the enemy of the takedown being handled fell (takedownTriggers)
     void teamBuff(const char* key, double allies, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     void teamDied(double at);
     bool teamBackingOff() const;  // 5v5: your team has backed off (Rules::team5BackOff)
@@ -1944,8 +1955,16 @@ private:
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
     bool deathUsed_ = false;
     double invulnUntil_ = -1, dieAt_ = -1, reviveAt_ = -1, deathOnhit_ = 0;
+    // A window after a death you cheated (a zombie passive, a revive, Totentanz, Hellbent): hits in it don't count as
+    // damage mitigated (the game counts none: real holders' mitigated share runs 15-45 points under a simulator that
+    // counted them, missing-mechanic finder 2026-12-11). An ultimate that keeps you up (Tryndamere, Kindred) still counts.
+    double deadUntil_ = -1;
     int butterflies_ = 0;  // Enchanting Butterflies gathered
     double danceReady_ = 0;  // Totentanz: when A Dance with Death is back
+    // Hellbent: back after revive_cd (drawn at the fight's start like other cooldowns), and only at revive_stacks
+    // stacks: a stack per attack or ability cast that hits a champion, all lost revive_stack_time seconds after the last.
+    double reviveReady_ = 0, hellAt_ = -1e9;
+    int hellN_ = 0, hellCast_ = -1;
     double growHp_ = 0, growUntil_ = -1;  // Growth Spurt's max Health and when it ends
     bool danceOn_ = false;
     bool deathActing_ = false;
@@ -2047,13 +2066,20 @@ private:
         // before buffs took back exactly what they gave) once made the wind-up negative and ran the clock backwards forever.
         attackSpeed_ = std::max(1e-3, std::min(asCap_, raw));
         // A kit's own lower cap whose excess becomes bonus AD (Zeri's Burst Fire: AttackSpeedCap 1.5,
-        // ExcessAttackSpeedToADMult 0.6 bonus AD per 1% attack speed over it; game files), redone as attack speed changes.
+        // ExcessAttackSpeedToADMult 0.6 bonus AD per 1% bonus attack speed over it; game files), redone as attack speed
+        // changes. The wiki: the AD counts excess bonus attack speed percent, not raw attack speed, so the raw excess is
+        // divided by the attack speed ratio. Only a buff marked lifts_as_cap (Lightning Crash's Overcharge) goes past the
+        // cap, by its own attack speed, and adds no AD (the excess is counted before it).
         if (FX("own_as_cap") > 0) {
-            const double extra = FX("excess_as_ad") * 100.0 * std::max(0.0, std::min(asCap_, raw) - FX("own_as_cap"));
+            const double mult = 1.0 + FX("total_as_mult") + ch_.mayhemAs;
+            const double lift = ch_.asRatio * capLiftAs_ * mult;
+            const double under = std::min(asCap_, raw - lift);
+            const double ratio = ch_.asRatio > 0 ? ch_.asRatio * mult : 1.0;
+            const double extra = FX("excess_as_ad") * 100.0 * std::max(0.0, under - FX("own_as_cap")) / ratio;
             bonusAd_ += extra - excessAd_;
             ad_ += extra - excessAd_;
             excessAd_ = extra;
-            attackSpeed_ = std::min(attackSpeed_, FX("own_as_cap"));
+            attackSpeed_ = std::max(1e-3, std::min(asCap_, std::min(under, FX("own_as_cap")) + lift));
         }
     }
 
@@ -2158,6 +2184,7 @@ private:
             hasDash_ |= a.geo.move != Move::None;
             hasImmobilize_ |= immobilizes(a);
         }
+        hasDash_ |= get(ch_.kitEffects, "attack_dash") > 0;  // Kalista's Martial Poise: a dash with every attack
         // Kit crowd control that rides on casts (Pyromania, Doom, Mark of the Storm) counts too.
         for (const char* k : {"cast_cc_every", "cast_cc_cd", "mark_stun"}) hasImmobilize_ |= get(ch_.kitEffects, k) > 0;
         double bestBlade = -1;
@@ -2334,7 +2361,8 @@ private:
         bonusAd_ += (FX("ad_pct") + sword * FX("sword_ad")) * ad_;  // "% Attack Damage" (Blunt Force)
         ad_ = baseAd_ + bonusAd_;
         bonusAs_ = ch_.asG * g + get(stats, "as") + FX("as_per_ap") * ap_ + sword * FX("sword_as") +
-                   (sc_.onFire ? rules_.fireAs : 0.0);
+                   (sc_.onFire ? rules_.fireAs : 0.0) +
+                   (FX("attack_dash") > 0 ? FX("attack_dash_as") : 0.0);  // Dashing on a kit that dashes with attacks
         // Tickle Monster: bonus AD becomes attack speed (ad_to_as per point of AD).
         if (FX("ad_to_as") > 0) {
             bonusAs_ += FX("ad_to_as") * bonusAd_;
@@ -3488,6 +3516,7 @@ private:
             tickAuras(now);
             allyHits(now, dt);
             if (now <= hotUntil_ + 1e-9) careHeal(hotPerSec_ * dt);
+            if (now <= lowHealUntil_ + 1e-9) heal(lowHealPerSec_ * dt);
             if (!hots_.empty()) tickHots(now, dt);
             tickNails(now);
             // Health regeneration, every 0.5 s. Warmog's Heart adds 1.5% max Health a tick (3%/s) with 2,000 bonus Health
@@ -3581,7 +3610,7 @@ private:
                 usePress(instant ? std::min(std::max(0.0, rawTick), myHp_) : 0.0);
                 if (instant) continue;
             }
-            if (incoming <= 0 && now >= stasisUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
+            if (incoming <= 0 && now >= stasisUntil_ && now >= deadUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
             if (incoming > 0) {
                 if (!attached_) lastHurt_ = now;  // attached Yuumi is untargetable: her damage here is her ally's
                 // A passive shield the first champion damage sets off, full when the fight starts (Yasuo's Flow
@@ -3664,7 +3693,7 @@ private:
         const double now = t_;
         bool killed = false;
         if (now < invulnUntil_) {
-            res_.mitigated += raw;
+            if (now >= deadUntil_) res_.mitigated += raw;
         } else {
             Enemy& e = enemies_[from];
             double hit = dmg * takenMult(e, now);  // your damage reduction (Garen W...); its weakening debuff from you
@@ -4278,6 +4307,7 @@ private:
             const double cutCc = std::max(0.0, e.ccUntil - at), cutRoot = std::max(0.0, e.rootUntil - at);
             res_.ccDealt -= cutCc + cutRoot;
             res_.ccHard -= cutCc + 0.75 * cutRoot;
+            res_.ccScore -= cutCc + cutRoot;
             e.ccUntil = std::min(e.ccUntil, at); e.rootUntil = std::min(e.rootUntil, at);
             e.airborneUntil = std::min(e.airborneUntil, at); e.slowUntil = std::min(e.slowUntil, at);
             e.ccImmuneUntil = at + rules_.comboCleanseImmune;
@@ -4328,6 +4358,7 @@ private:
         const double added = std::max(0.0, until - std::max(t_, held));
         res_.ccDealt += added;
         res_.ccHard += added * (cc == "slow" ? slowStrength(e, slow) : cc == "root" ? 0.75 : cc == "silence" ? 0.5 : 1.0);
+        res_.ccScore += added * (cc == "slow" ? kCcScoreSlow : 1.0);
         // Only the strongest slow counts while several overlap.
         if (cc == "slow") e.slow = t_ < held ? std::max(e.slow, slow) : slow;
         held = std::max(held, until);
@@ -4351,6 +4382,7 @@ private:
         const double added = std::max(0.0, until - std::max(t_, e.slowUntil));
         res_.ccDealt += added;
         res_.ccHard += added * slowStrength(e, amount);
+        res_.ccScore += added * kCcScoreSlow;
         e.slow = t_ < e.slowUntil ? std::max(e.slow, amount) : amount;
         e.slowUntil = std::max(e.slowUntil, until);
     }
@@ -4365,6 +4397,7 @@ private:
         const double added = std::max(0.0, t_ + duration - std::max(t_, e.rootUntil));
         res_.ccDealt += added;
         res_.ccHard += added * 0.75;
+        res_.ccScore += added;
         e.rootUntil = std::max(e.rootUntil, t_ + duration);
         if (trace_) {
             TraceEvent ev;
@@ -4382,6 +4415,7 @@ private:
         const double added = std::max(0.0, t_ + duration - std::max(t_, e.ccUntil));
         res_.ccDealt += added;
         res_.ccHard += added;
+        res_.ccScore += added;
         e.ccUntil = std::max(e.ccUntil, t_ + duration);
         if (trace_) {
             TraceEvent ev;
@@ -4418,7 +4452,7 @@ private:
         if (danceOn_ && dieAt_ > t_) {  // Totentanz: the takedown saves you
             danceOn_ = false;
             dieAt_ = -1;
-            invulnUntil_ = t_;
+            invulnUntil_ = deadUntil_ = t_;
             heal(amountOf(fx_, "dance_heal_", nullptr));
         }
         delayed_.clear();  // Death's Dance: a takedown cleanses the damage still stored
@@ -4474,6 +4508,7 @@ private:
             takedowns = static_cast<int>(r);
             if (rng_.uniform() < r - takedowns) ++takedowns;
         }
+        takedownAt_ = target->pos;
         if (takedowns > 0) takedownTriggers();
         for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
             if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
@@ -4591,6 +4626,7 @@ private:
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;
         if (t_ < target->invulnUntil) return 0.0;  // invulnerable or in stasis: no damage of any kind (League wiki)
+        if (repeatType_) type = *repeatType_;  // Dusk and Dawn's repeat on-hit, below
         // Enchanting Butterflies: with all of them gathered, damaging an enemy fires them all at it (the first at
         // full damage, the rest at butterfly_repeat).
         if (butterflies_ > 0 && butterflies_ >= static_cast<int>(FX("butterfly_max"))) {
@@ -4599,6 +4635,14 @@ private:
             if (!target->alive) return 0.0;
         }
         if (firstHitAt_ < 0) firstHitAt_ = t_;
+        // Hellbent's Revivemaxxing: striking a champion with an attack or an ability adds a stack (one per cast).
+        if (FX("revive_stacks") > 0 && (src == SrcAttack || (src >= SrcQ && src <= SrcR)) &&
+            (src == SrcAttack || castId_ != hellCast_)) {
+            if (src != SrcAttack) hellCast_ = castId_;
+            if (t_ - hellAt_ > FX("revive_stack_time")) hellN_ = 0;
+            hellN_ = std::min(hellN_ + 1, static_cast<int>(FX("revive_stacks")));
+            hellAt_ = t_;
+        }
         if (src == SrcItems) {
             raw *= itemAmp_;  // Forged By The Master
             // Vulnerability: an item effect can crit once per SpellIDCD seconds (expected crit).
@@ -5220,12 +5264,14 @@ private:
         // damage in all however many enemies stand near: each target gets its part, not the whole.
         const double share = a.split > 0 && shot.hits.size() > 1 ? a.split / static_cast<double>(shot.hits.size()) : 1.0;
         for (Enemy* e : shot.hits) targets.push_back({e, share});
+        extraHitAt_.clear();
         if (extraTargets > 0 && shot.primaryHit) {
             int left = static_cast<int>(extraTargets + 0.5);
             for (Enemy* o : near(shot.hits.front()->pos, 500, shot.hits.front())) {
                 if (left <= 0) break;
                 if (std::find(shot.hits.begin(), shot.hits.end(), o) != shot.hits.end()) continue;
                 targets.push_back({o, extraAmp});
+                extraHitAt_.push_back(o->pos);
                 --left;
             }
         }
@@ -5398,8 +5444,10 @@ private:
                 // 6 Energize stacks per hit, like an attack without Electroshock's bonus (League wiki, Statikk Shiv).
                 if (!energized_.empty() && rules_.energizeAbilityOnhit > 0) energize_ = std::min(100.0, energize_ + 6.0);
                 onHitSkip_ = &a.onHitSkip;
+                abilityOnHitCall_ = true;
                 onHitAgain(e, a.onHitEff);
                 for (int r = 0; r < a.onHitRepeat && e->alive; ++r) onHitAgain(e, a.onHitRepeatEff);  // Master Yi Q's later marks
+                abilityOnHitCall_ = false;
                 onHitSkip_ = nullptr;
                 onhitProcs(e, false);  // the champion's every-hit on-hit abilities, as before
                 // Mystic Punch is an on-hit effect (its text: "On-Hit: reduce the cooldown of your abilities"), so an
@@ -5651,10 +5699,15 @@ private:
         deal(e, scale * itemPhys, DamageType::Physical, SrcItems, true, FxOnHitPhys);
         deal(e, scale * (phys - itemPhys), DamageType::Physical, SrcItems, true);
         if (deathOnhit_ > 0) deal(e, scale * deathOnhit_ * e->maxHp, DamageType::Physical, SrcPassive, true);
-        // Sword of Blossoming Dawn's Peppermint: on-hit, heal the lowest-Health ally near you (allies aren't simulated:
-        // it counts as heal_shield_out after the Howling Abyss cut, and as an ally heal for what ally heals set off).
-        const double pep = amountOf(fx_, "pepper_heal_", nullptr) * hsp_ * rules_.allyHealMult;
-        if (pep > 0) produced(pep, false), allyCare(pep, false, true);
+        // Sword of Blossoming Dawn's Peppermint: on-hit, heal the most wounded allied champion near you (wiki: "the most
+        // wounded and nearest allied champion"). In a 5v5 it heals that teammate, within pepper_range (the item bin's
+        // missile castRange, 25000: any distance); outside one there are no teammates, so it counts as heal_shield_out
+        // after the Howling Abyss cut. Either way it is an ally heal for what ally heals set off.
+        const double pepRaw = amountOf(fx_, "pepper_heal_", nullptr) * hsp_;
+        if (pepRaw > 0) {
+            if (!tf_) produced(pepRaw * rules_.allyHealMult, false), allyCare(pepRaw * rules_.allyHealMult, false, true);
+            else if (teamCare(pepRaw, false, 0, FXOR("pepper_range", 25000.0), true)) allyCare(pepRaw * rules_.allyHealMult, false, true);
+        }
     }
 
     // Pin Cushion: the Nails on one enemy go off (physical damage per Nail) and you gain move speed per Nail for a while.
@@ -5713,6 +5766,7 @@ private:
         t_ = std::max(t_, at);
         fallen.alive = false;
         fallen.respawnAt = 1e18;
+        takedownAt_ = fallen.pos;
         takedownTriggers();
         takedownCooldowns();
         essenceReset();
@@ -5748,7 +5802,7 @@ private:
             danceReady_ = 1e18;
             danceOn_ = true;
             myHp_ = std::max(1.0, FX("dance_min_hp"));
-            invulnUntil_ = dieAt_ = at + FX("dance_duration");
+            invulnUntil_ = deadUntil_ = dieAt_ = at + FX("dance_duration");
             recordSelf(at, "defy");
             return true;
         }
@@ -5756,10 +5810,12 @@ private:
     }
     bool reviveCheat(double at) {
         // Hellbent: revive once, a few seconds later, with a share of max Health.
-        if (augReviveUsed_ || FX("revive_frac") <= 0) return false;
+        if (augReviveUsed_ || FX("revive_frac") <= 0 || at < reviveReady_) return false;
+        if (FX("revive_stacks") > 0 && (hellN_ < static_cast<int>(FX("revive_stacks")) || at - hellAt_ > FX("revive_stack_time")))
+            return false;
         augReviveUsed_ = augRevive_ = true;
         reviveFrac_ = FX("revive_frac");
-        invulnUntil_ = reviveAt_ = at + FX("revive_delay");
+        invulnUntil_ = deadUntil_ = reviveAt_ = at + FX("revive_delay");
         cc_.push_back({at, reviveAt_});
         recordSelf(at, "defy");
         return true;
@@ -5785,13 +5841,14 @@ private:
         if (ch_.deathAct > 0) {  // keeps fighting, then dies
             deathActing_ = true;
             invulnUntil_ = dieAt_ = at + ch_.deathAct;
+            if (!ch_.deathNeedsR) deadUntil_ = dieAt_;
             myHp_ = 1;
             if (ch_.deathAs > 0) { asCap_ = ch_.deathAs; tempAs_ += 100; updateAs(); }  // pinned to the cap
             deathOnhit_ = ch_.deathOnhitMaxHp;
             if (!ch_.deathAbilities) readyAt_.assign(readyAt_.size(), 1e18);
         } else {  // down (can't act, be hurt or targeted), then back with some Health
             reviveFrac_ = ch_.reviveFrac;
-            invulnUntil_ = reviveAt_ = at + ch_.reviveDelay;
+            invulnUntil_ = deadUntil_ = reviveAt_ = at + ch_.reviveDelay;
             cc_.push_back({at, at + ch_.reviveDelay});
             if (ch_.reviveUntargetable) reviveVeil(at);
         }
@@ -5889,6 +5946,9 @@ private:
                 break;
             }
         trigger(OnAttack, e);
+        // A kit that dashes with every attack (Kalista's Martial Poise, League wiki) sets off what goes off on dashes
+        // (Swift and Safe, Earthwake), each on its own cooldown.
+        if (FX("attack_dash") > 0) trigger(OnDash, e);
         if (crit) trigger(OnCrit, e);
         // An attack that is also an ability cast (Zeri's Q every other attack, her passive attacks between): it arms
         // cast-armed augments for the next attack.
@@ -6171,7 +6231,16 @@ private:
         if (bladeHeal > 0) heal(bladeHeal * hsp_);
         spellbladeArmed_ = false;
         spellbladeReady_ = t_ + itemCd(get(f, "spellblade_cd"));
-        if (get(f, "spellblade_onhit") > 0) onHitAgain(e, get(f, "spellblade_onhit"));
+        if (get(f, "spellblade_onhit") > 0) {
+            // Its repeat on-hit is the attack's on-hit again, so a kit that stacks from basic attacks on-hit on that
+            // target counts it too (Nico in game 2026-12-11: Gwen gets a second Snippy stack from it).
+            if (e->uid == stackUid_) ++stackCount_;
+            // The wiki (Dusk and Dawn notes): the repeat turns every on-hit effect it applies into the spellblade's own
+            // damage type.
+            repeatType_ = get(f, "spellblade_magic") > 0 ? DamageType::Magic : DamageType::Physical;
+            onHitAgain(e, get(f, "spellblade_onhit"));
+            repeatType_.reset();
+        }
     }
     void onHitAgain(Enemy* e, double eff, const Trig* from = nullptr) {
         if (!e || !e->alive || eff <= 0) return;
@@ -6180,6 +6249,17 @@ private:
         if (from && rules_.etherealSpellblade > 0 && spellbladeArmed_ && static_cast<int>(get(*from->fx, "trig_on")) == OnAbility &&
             t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow)
             procSpellblade(e);
+        if (!e->alive) return;
+        // A stored "next Attack deals ... On-Hit" effect (trig_onhit_empower: The Boom and the Bass, Sap Magic) is used
+        // up by the next on-hit trigger after an ability cast (model ability_onhit_empowered): an ability's own on-hit
+        // application (Akshan E, Ezreal Q) or one through Ethereal Weapon or BEES!!!, at that application's
+        // effectiveness, as Spellblade is (ethereal_spellblade). Nico in game 2026-12-11 ("Boom and the Bass triggers off
+        // abilities with ethereal I think"); the game text says only "your next Attack".
+        if (rules_.abilityOnhitEmpowered > 0 && !boltEmpower_ &&
+            (abilityOnHitCall_ || (from && static_cast<int>(get(*from->fx, "trig_on")) == OnAbility)))
+            for (auto& tr : trigs_)
+                if (&tr != from && get(*tr.fx, "trig_onhit_empower") > 0 && static_cast<int>(get(*tr.fx, "trig_on")) == OnAttack && e->alive)
+                    fireTrig(tr, e, eff);
         if (!e->alive) return;
         applyOnHit(e, eff);
         cleave(e, eff);  // Tiamat, Stridebreaker and Titanic Hydra's Cleave apply again (wiki Phantom Hit record)
@@ -6750,6 +6830,11 @@ private:
         if (heal_ > 0 && !healAgain) {
             produced(heal_, false), careHeal(heal_);
             tr.healCast = castId_;
+            // trig_heal_allies_radius: the heal also lands on teammates that close to where the enemy fell (Cryptbloom's
+            // nova, 5v5 only: outside one there are no teammates and only your own heal counts).
+            if (tf_ && get(f, "trig_heal_allies_radius") > 0 && static_cast<int>(get(f, "trig_on")) == OnKill &&
+                teamCareAllAt(heal_, false, 0, get(f, "trig_heal_allies_radius"), takedownAt_) > 0)
+                allyCare(heal_ * rules_.allyHealMult, false, true);
         }
         // Growth Spurt: max Health for a while (trig_grow_hp_ for trig_grow_duration).
         const double grow = amountOf(f, "trig_grow_hp_", nullptr);
@@ -6948,6 +7033,7 @@ private:
         // What it gave as it started is what it takes back: the slot may hold another version of the ability by now
         // (Elise's Skittering Frenzy ends after she has turned human).
         tempAs_ += sign * g.asFlat;
+        if (a.buffLiftsAsCap) capLiftAs_ += sign * g.asFlat;
         buffVamp_ += sign * g.vamp;
         lifesteal_ += sign * g.lifesteal;
         if (sign > 0 && get(a.buffStats, "attacks") > 0) buffAttacksLeft_[&a] = static_cast<int>(get(a.buffStats, "attacks"));
@@ -7049,7 +7135,12 @@ private:
         }
         if (FX("low_heal_max_hp") > 0 && myHp_ < FX("low_heal_threshold") * maxHp_ && now >= lowHealReady_) {
             lowHealReady_ = now + FX("low_heal_cd");
-            heal(FX("low_heal_max_hp") * maxHp_);
+            if (FX("low_heal_over") > 0) {  // over its duration: a death cuts it short
+                lowHealPerSec_ = FX("low_heal_max_hp") * maxHp_ / FX("low_heal_over");
+                lowHealUntil_ = now + FX("low_heal_over");
+            } else {
+                heal(FX("low_heal_max_hp") * maxHp_);
+            }
         }
         // Stacks that also build from damage you take (Titan's Resolve: "Dealing and receiving champion damage").
         if (taken > 0) stackEvent(OnTaken);
@@ -7480,6 +7571,7 @@ private:
     // current cooldown by dagger_e_cut of its total. Shunpo is held for a dagger about to land.
     struct Dagger { Vec pos; double readyAt, gone; };
     std::vector<Dagger> daggers_;
+    std::vector<Vec> extraHitAt_;  // where the last cast's extra copies (Tripleshot, Spell Split) hit their enemies
     int blinkDagger_ = -1;  // the dagger the Shunpo being cast goes to
     double anchorBackAt_ = -1;  // Soul Anchor (Spectral Cutlass): when its return blink comes
     bool daggerKit() const { return get(ch_.kitEffects, "dagger_life") > 0; }
@@ -7513,7 +7605,16 @@ private:
             Vec p = at;
             clampLane(p);
             daggers_.push_back({p, ready, ready + life});
+            // Each extra copy of the Q (Tripleshot, Spell Split) is a Bouncing Blade of its own and drops its dagger
+            // behind the enemy it hit (Nico in game 2026-12-11: Tripleshot Q lands 3 daggers).
+            for (const Vec& o : extraHitAt_) {
+                Vec q = o + unit(o - me_, Vec{1, 0}) * get(ch_.kitEffects, "dagger_q_behind", 350);
+                clampLane(q);
+                const double r = t_ + (a.geo.speed > 0 ? len(o - me_) / a.geo.speed : 0.0) + get(ch_.kitEffects, "dagger_q_delay");
+                daggers_.push_back({q, r, r + life});
+            }
         }
+        extraHitAt_.clear();
         if (a.slot == 'W' && get(ch_.kitEffects, "dagger_w") > 0) {
             const double ready = t_ + get(ch_.kitEffects, "dagger_w_delay");
             daggers_.push_back({me_, ready, ready + life});
@@ -7837,6 +7938,8 @@ private:
         for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(tr.item ? itemCd(get(*tr.fx, "trig_cd")) : get(*tr.fx, "trig_cd")));
         spellShieldAt_ = std::max(spellShieldAt_, startWait(itemCd(FX("spell_shield_cd"))));
         danceReady_ = std::max(danceReady_, startWait(FX("dance_cd")));
+        reviveReady_ = std::max(reviveReady_, startWait(FX("revive_cd")));
+        lowHealReady_ = std::max(lowHealReady_, startWait(FX("low_heal_cd")));
         // Zhonya's Stasis: its 120 s cooldown (item haste counts) leaves it down in many fights (it was used in an earlier one).
         stasisReadyAt_ = std::max(stasisReadyAt_, startWait(FX("stasis_cd") * itemHaste));
         if (hasMark_) {  // its own draws, so the rest of the fight's stay as they were
@@ -8625,6 +8728,22 @@ bool Fight::teamCare(double amount, bool shield, double duration, double range, 
     return true;
 }
 
+int Fight::teamCareAllAt(double amount, bool shield, double duration, double radius, Vec center) {
+    int n = 0;
+    double low = 2;
+    const auto& team = tf_->units_[side_];
+    for (size_t i = 0; i < team.size(); ++i) {
+        const Fight& u = *team[i];
+        const int k = static_cast<int>(i);
+        if (u.dead_ || k == slot_ || len(u.me_ - center) > radius + rules_.hitbox) continue;
+        const double share = u.maxHp_ > 0 ? u.myHp_ / u.maxHp_ : 1.0;
+        teamGive(k, amount, shield, duration);
+        ++n;
+        if (share < low) { low = share; careTo_ = k; }
+    }
+    return n;
+}
+
 void Fight::teamCareAll(double amount, bool shield, double duration, double radius) {
     careTo_ = -1;
     double low = 2;
@@ -8736,7 +8855,7 @@ bool Fight::takeMinionHit(double dmg, double at) {
     const double now = t_;
     bool killed = false;
     if (now < invulnUntil_) {
-        res_.mitigated += dmg;
+        if (now >= deadUntil_) res_.mitigated += dmg;
     } else {
         double hit = dmg * 100.0 / (100.0 + std::max(0.0, armor_));
         hit *= (1.0 - std::clamp(buffDr_, 0.0, 1.0)) * (1.0 - std::clamp(buffPhysDr_, 0.0, 1.0)) * (1.0 - std::clamp(buffDodge_, 0.0, 1.0));
@@ -9019,6 +9138,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.healing += r.healed;
         s.ccSeconds += r.ccDealt;
         s.ccHardSeconds += r.ccHard;
+        s.ccScore += r.ccScore;
         s.shielding += r.shielded;
         s.healShieldOut += r.healShieldOut;
         s.healShieldAllies += r.careAllies;
@@ -9065,6 +9185,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.minionDamage /= n, s.minionKills /= n, s.minionHealed /= n, s.minionBlocks /= n;
     s.ccSeconds /= n;
     s.ccHardSeconds /= n;
+    s.ccScore /= n;
     s.shortDps /= n;
     s.longDps /= n;
     if (total > 0)

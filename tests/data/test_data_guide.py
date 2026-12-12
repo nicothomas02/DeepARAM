@@ -242,7 +242,74 @@ def test_augment_details(guide, rules):
             assert not re.search(r"@|\{\{|%i:|\?(?=[\s%.,/)]|$)", t), (a["name"], t)
         assert all(isinstance(v, (int, float, list)) for v in a["values"].values())
         assert a["unlockLevel"] == unlocks.get(aid)
+        assert a["text"] or a["tooltip"], f"{a['name']} has no text"
+        assert re.fullmatch(r"(?:[^:·]+: [\d.]+(?: s)?(?: · |$))*", a["extra"]), (a["name"], a["extra"])
     assert any(a["grants"] for a in d["augments"].values())
+    assert any(a["extra"] for a in d["augments"].values())
+
+
+def test_every_live_augment_has_a_description(rules):
+    """The site's augment descriptions (web/scripts/fetch_descriptions.py): every live augment has one, with every
+    number filled in, in English and in each other language that has its own text."""
+    en = load_json("web/src/data/descriptions.json")["augments"]
+    missing = [aid for aid in rules["tiers"] if not en.get(aid)]
+    assert not missing, f"augments with no description: {missing}"
+    langs = [l["code"] for l in load_json("web/src/i18n/languages.json") if l["code"] != "en"]
+    for code, texts in [("en", en)] + [(c, load_json(f"web/public/i18n/descriptions/{c}.json")["augments"]) for c in langs]:
+        for aid, t in texts.items():
+            assert not re.search(r"@|\{\{|%i:|\?(?=[\s%.,/)]|$)", t), (code, aid, t)
+
+
+@pytest.fixture(scope="module")
+def augment_text():
+    return load_module("guide/augment_text.py", "deeparam_guide_augment_text")
+
+
+def test_augment_text_terms_cover_every_language(augment_text):
+    terms = augment_text.TERMS
+    riot = {l["riot"].lower() for l in load_json("web/src/i18n/languages.json")}
+    assert riot <= set(terms)
+    for lo, t in terms.items():
+        assert set(t) == set(terms["en_us"]), lo
+        assert "{a}" in t["level"] and "{b}" in t["level"] and "{v}" in t["stack"] and "{v}" in t["sec"], lo
+        assert "{m}" in t["split"] and "{r}" in t["split"], lo
+
+
+def test_augment_text_fills_calculations(augment_text):
+    """Calculations read the way the game builds a tooltip: Salvation's damage and heal, a percent with an AP ratio
+    (Zealot), a melee/ranged split (Juiced), a value per stack, and a hidden cooldown line."""
+    AT = augment_text
+    en = AT.TERMS["en_us"]
+    sp = {"DataValues": [{"name": "HealAPRatio", "values": [1.2] * 7}, {"name": "AuraCooldown", "values": [70.0] * 7},
+                         {"name": "BaseCrit", "values": [0.25] * 7}, {"name": "ManaPct", "values": [0.07] * 7},
+                         {"name": "Radius", "values": [450.0] * 7}],
+          "mSpellCalculations": {
+              "Damage": {"__type": "GameCalculation", "mFormulaParts": [
+                  {"__type": "ByCharLevelInterpolationCalculationPart", "mStartValue": 100.0, "mEndValue": 500.0},
+                  {"__type": "StatByCoefficientCalculationPart", "mStat": 2, "mStatFormula": 2, "mCoefficient": 1.25},
+                  {"__type": "StatByCoefficientCalculationPart", "mCoefficient": 0.75}]},
+              "TotalHeal": {"__type": "GameCalculation", "mFormulaParts": [
+                  {"__type": "NumberCalculationPart", "mNumber": 200.0},
+                  {"__type": "StatByNamedDataValueCalculationPart", "mDataValue": "HealAPRatio"}]},
+              "Crit": {"__type": "GameCalculation", "mDisplayAsPercent": True, "mFormulaParts": [
+                  {"__type": "NamedDataValueCalculationPart", "mDataValue": "BaseCrit"},
+                  {"__type": "StatByCoefficientCalculationPart", "mCoefficient": 0.0005}]},
+              "Juice": {"__type": "{e9a3c91d}", "mFormulaParts": [{"__type": "{2b25a73a}", "DataValue": "ManaPct"}],
+                        "mRangedMultiplier": {"__type": "NumberCalculationPart", "mNumber": 0.8}},
+              "PerStack": {"__type": "GameCalculation", "mFormulaParts": [
+                  {"__type": "NumberCalculationPart", "mNumber": 60.0},
+                  {"__type": "BuffCounterByCoefficientCalculationPart", "mCoefficient": 3.0}]},
+              "Twice": {"__type": "GameCalculationModified", "mModifiedGameCalculation": "TotalHeal",
+                        "mMultiplier": {"__type": "NumberCalculationPart", "mNumber": 2.0}},
+              "Live": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "SomeLiveCounter"}]}}}
+    spell = AT.Spell(sp)
+    out = AT.resolve("@Damage@ damage, heal @TotalHeal@, @Crit@ crit, @Juice@ magic, @PerStack@ AH, @Twice@, @Live@", spell, en)
+    assert out == ("100–500 (by level) (+125% bonus AD) (+75% AP) damage, heal 200 (+120% AP), 25% (+5% / 100 AP) crit, "
+                   "7% max Mana melee / 5.6% max Mana ranged magic, 60 (+3 per stack) AH, 400 (+240% AP), ?")
+    assert "healapratio" in spell.used and "auracooldown" not in spell.used
+    assert AT.hidden(spell, out, en) == "Cooldown: 70 s · Radius: 450"
+    assert AT.hidden(spell, out + " within 450 units", en) == "Cooldown: 70 s"  # the text already has it
+    assert AT.hidden(spell, out, en, aid=next(iter(AT.NOT_SHOWN))) == ""
 
 
 def test_granted_items(rules):

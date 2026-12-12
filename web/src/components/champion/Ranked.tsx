@@ -3,7 +3,7 @@ import { NameWords, T, TH } from "@/components/I18n";
 import type { Rated } from "@/lib/champion-page";
 import WinRate from "@/components/WinRate";
 import { DeepScoreInline } from "@/components/DeepScore";
-import { Mark } from "@/components/TipButton";
+import TipButton, { Mark } from "@/components/TipButton";
 import TooFew from "@/components/champion/TooFew";
 import { TooFewPickRate } from "@/components/champion/FewPlayers";
 import { sampleLevel } from "@/lib/stats";
@@ -294,7 +294,8 @@ function LaterList({ rows, info }: { rows: LaterRow[]; info: Record<number, { na
 }
 
 /** One option chip for a slot: the item named, its DeepScore, then win and pick rate on a quieter line. */
-export function SlotChip({ r, info, inBuild }: { r: LaterRow; info: Record<number, { name: string; icon?: string }>; inBuild?: boolean }) {
+// `slot`: the DeepScore is the one for that buying slot (All items' slot filter, Nico 2026-12-12), marked "Slot N".
+export function SlotChip({ r, info, inBuild, slot }: { r: LaterRow; info: Record<number, { name: string; icon?: string }>; inBuild?: boolean; slot?: number }) {
   return (
     <li className={inBuild ? "cp-slot-pick" : undefined}>
       <ItemIcon id={r.items[0]} info={info} named />
@@ -307,6 +308,13 @@ export function SlotChip({ r, info, inBuild }: { r: LaterRow; info: Record<numbe
         {r.deepScore !== undefined && (
           <span>
             <DeepScoreInline value={r.deepScore} /> <small>DeepScore</small>
+            {slot !== undefined && (
+              <TipButton className="cp-slot-at" parts={[{ t: "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.", v: { n: slot } }]}>
+                <T ns={NS} v={{ n: slot }}>
+                  {"Slot {n}"}
+                </T>
+              </TipButton>
+            )}
           </span>
         )}
         {Number.isFinite(r.winRate) && (

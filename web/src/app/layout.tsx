@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
-import Link from "next/link";
+import Link from "@/components/Link";
 import FeedbackBox from "@/components/FeedbackBox";
 import PageTransitions from "@/components/PageTransitions";
 import NavProgress from "@/components/NavProgress";
@@ -8,6 +8,7 @@ import TiltEffects from "@/components/TiltEffects";
 import SwipeGestures from "@/components/SwipeGestures";
 import PressDown from "@/components/PressDown";
 import HoverPreview from "@/components/HoverPreview";
+import TouchTips from "@/components/TouchTips";
 import CountUp from "@/components/CountUp";
 import KeyboardShortcuts from "@/components/KeyboardShortcuts";
 import HeaderScroll from "@/components/HeaderScroll";
@@ -197,6 +198,7 @@ export default function RootLayout({
         <TiltEffects />
         <SwipeGestures />
         <HoverPreview />
+        <TouchTips />
         <CountUp />
         <KeyboardShortcuts />
         <HeaderScroll />

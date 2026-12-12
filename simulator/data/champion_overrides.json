@@ -288,9 +288,10 @@
    "buff": {
     "duration": 5,
     "as": 0.3,
-    "ms_pct": 0.15
+    "ms_pct": 0.15,
+    "lifts_as_cap": true
    },
-   "why": "Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted"
+   "why": "Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted. Overcharged raises her attack speed cap to 1.5 + 0.625 x 0.3 and only this attack speed may go past 1.5 (wiki Lightning Crash and Burst Fire notes), so it is lifts_as_cap"
   }
  },
  "Yasuo": {

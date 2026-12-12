@@ -1,627 +1,627 @@
 {
-  "id": "yuumi-you-me-and-the-blast-radius",
-  "title": "You, Me and the Blast Radius",
-  "champion": "Yuumi",
-  "champion_name": "Yuumi",
-  "chef": "2026-12-04",
-  "why": "Yuumi stops healing and plays hopscotch across her own team, because every hop is a dash and every dash now explodes.",
-  "play": "Sit on a frontliner until level 11, then hop back and forth between the two allies deepest in the enemy team so every trail runs through whoever stands between them. No boots, she never walks.",
+  "id": "soraka-equinox-cooldown-removed",
+  "title": "Equinox: Cooldown Removed",
+  "champion": "Soraka",
+  "champion_name": "Soraka",
+  "chef": "2026-12-11",
+  "why": "Soraka quits healing and becomes the lobby's mute button: every heal she casts reloads Equinox, so the enemy team stands in a silence that never ends.",
+  "play": "Max W, then E, and take Overloaded only when it lands on Equinox. Land Starcall, heal anyone nearby, drop a starfield, heal again, and keep going until the mana runs out.",
   "items": [
-    "Youmuu's Ghostblade",
-    "Umbral Glaive",
-    "Serylda's Grudge",
-    "Axiom Arc",
-    "Bloodthirster",
-    "Infinity Edge"
+    "Seraph's Embrace",
+    "Blackfire Torch",
+    "Horizon Focus",
+    "Malignance",
+    "Imperial Mandate",
+    "Ionian Boots of Lucidity"
   ],
   "core": 4,
-  "tagline": "She sold the healing items for six swords and no shoes, and now the floor between your teammates blows up",
+  "tagline": "The healer muted the whole enemy team, and the heal is just her reload button",
   "how": [
     [
-      "You and Me!",
-      "The hop to an ally is a dash, and from level 11 it has no cooldown, just a short wait after landing. That's a fresh dash about once a second."
+      "Equinox",
+      "A starfield that silences everyone inside for 1.5 seconds, then roots whoever stayed for up to 2. Its 16-second cooldown was the only thing keeping it fair."
     ],
     [
       "Augments",
-      "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger."
+      "Overloaded resets Equinox whenever she casts another ability, and at max rank Astral Infusion is back every 2 seconds. From Downtown drops a meteor per enemy per cast, Magic Missile adds max Health true damage from range, and Erosion strips resistances with every hit."
     ],
     [
       "Items",
-      "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest."
+      "At 60 Ability Haste the heal is back before a starfield fades and Starcall before its Rejuvenation ends, so the silence has no gap and the heal costs no Health. Seraph's Embrace, Blackfire Torch and Malignance are the mana tank; Horizon Focus and Imperial Mandate make far-away, rooted targets take more."
     ]
   ],
-  "champion_icon": "/embed/fun/cook-builds/icons/champions/350.png",
+  "champion_icon": "/embed/fun/cook-builds/icons/champions/16.png",
   "augments": [
     {
-      "name": "Earthwake",
+      "name": "Overloaded",
       "rarity": "Prismatic",
       "core": true,
-      "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
-      "icon": "/embed/fun/cook-builds/icons/augments/earthwake.png",
-      "id": 1027
+      "text": "Using another Ability resets the cooldown of the chosen ability.",
+      "icon": "/embed/fun/cook-builds/icons/augments/overloaded.png",
+      "id": 2123
     },
     {
-      "name": "Glass Cannon",
-      "rarity": "Prismatic",
+      "name": "From Downtown",
+      "rarity": "Gold",
       "core": true,
-      "text": "Reduce max Health by 30%. Deal extra damage as true damage.",
-      "icon": "/embed/fun/cook-builds/icons/augments/glass-cannon.png",
-      "id": 1325
+      "text": "Quest: Hit enemy champions with abilities while located at least 600 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance).",
+      "icon": "/embed/fun/cook-builds/icons/augments/from-downtown.png",
+      "id": 2103
     },
     {
-      "name": "Giant Slayer",
-      "rarity": "Prismatic",
+      "name": "Magic Missile",
+      "rarity": "Gold",
       "core": true,
-      "text": "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.",
-      "icon": "/embed/fun/cook-builds/icons/augments/giant-slayer.png",
-      "id": 1195
+      "text": "Dealing Ability damage fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage based on distance traveled.",
+      "icon": "/embed/fun/cook-builds/icons/augments/magic-missile.png",
+      "id": 1133
     },
     {
-      "name": "Hand of Baron",
-      "rarity": "Prismatic",
+      "name": "Erosion",
+      "rarity": "Silver",
       "core": true,
-      "text": "Gain 25% Adaptive Force. Nearby allied minions are greatly empowered.",
-      "icon": "/embed/fun/cook-builds/icons/augments/hand-of-baron.png",
-      "id": 1389
+      "text": "Damaging enemies shreds 1.5% Armor and Magic Resist for 4s, up to % at 20 stacks.",
+      "icon": "/embed/fun/cook-builds/icons/augments/erosion.png",
+      "id": 1028
     }
   ],
   "href": "/kitchen#chefs-special",
   "archive_href": "/kitchen#chef-archive",
-  "share_href": "/kitchen/2026-12-04",
-  "share_image": "/embed/fun/cook-builds/share/yuumi-you-me-and-the-blast-radius.png",
+  "share_href": "/kitchen/2026-12-11",
+  "share_image": "/embed/fun/cook-builds/share/soraka-equinox-cooldown-removed.png",
   "item_ids": [
-    3142,
-    3179,
-    6694,
-    6696,
-    3072,
-    3031
+    3040,
+    2503,
+    4628,
+    3118,
+    4005,
+    3158
   ],
   "i18n": {
     "ar": {
-      "title": "أنت وأنا! ونصف قطر الانفجار",
-      "why": "يومي توقفت عن الشفاء وصارت تلعب الحجلة فوق فريقها، لأن كل قفزة اندفاعة، وكل اندفاعة الآن تنفجر.",
-      "play": "اجلس على حليف في الخط الأمامي حتى المستوى 11، ثم اقفز ذهابًا وإيابًا بين الحليفين الأعمق داخل الفريق المعادي لتمر كل آثار الانفجار عبر كل من يقف بينهما. بلا أحذية، فهي لا تمشي أبدًا.",
-      "tagline": "باعت أغراض الشفاء مقابل ستة سيوف وبدون حذاء، والآن الأرض بين زملائك تنفجر",
+      "title": "الاعتدال الفصلي: تم إلغاء فترة التبريد",
+      "why": "سوراكا تتوقف عن الشفاء وتتحول إلى زر الكتم في اللوبي: كل شفاء تلقيه يعيد شحن الاعتدال الفصلي، فيقف الفريق المعادي في صمت لا ينتهي.",
+      "play": "ارفع W إلى الحد الأقصى ثم E، ولا تأخذ الحمل الزائد إلا عندما يقع على الاعتدال الفصلي. أصب بنداء النجوم، اشفِ أي أحد قريب، ثم أسقط حقل النجوم، واشفِ مجددًا، وكرر حتى تنفد المانا.",
+      "tagline": "المعالجة كتمت الفريق المعادي كله، والشفاء مجرد زر إعادة الشحن عندها",
       "how": [
         [
-          "أنت وأنا!",
-          "القفزة نحو حليف هي اندفاعة، ومن المستوى 11 لا يوجد لها وقت تبريد، فقط انتظار قصير بعد الهبوط. أي اندفاعة جديدة تقريبًا كل ثانية."
+          "الاعتدال الفصلي",
+          "حقل نجوم يُسكت كل من بداخله لمدة 1.5 ثانية، ثم يثبّت من بقي لمدة تصل إلى 2. كانت فترة تبريده البالغة 16 ثانية الشيء الوحيد الذي يبقيه عادلًا."
         ],
         [
           "التعزيزات",
-          "صحوة الأرض تجعل كل قفزة تترك أثرًا ينفجر بضرر مادي يزداد مع ضرر الهجوم الإضافي، مرة كل ثانية لكل عدو، وهذا بالضبط معدل قفزها. مدفع من زجاج وقاتل العمالقة ويد البارون تجعل كل انفجار أكبر."
+          "الحمل الزائد يعيد ضبط الاعتدال الفصلي كلما أطلقت قدرة أخرى، وعند الرتبة القصوى يعود التسريب النجمي كل ثانيتين. من وسط المدينة يُسقط نيزكًا لكل عدو في كل إطلاق، والقذيفة السحرية تضيف ضررًا حقيقيًا بنسبة من الصحة القصوى من بعيد، والتآكل يمزق المقاومات مع كل إصابة."
         ],
         [
           "العتاد",
-          "الأثر مادي ويزداد مع ضرر الهجوم الإضافي، لذلك تشتري ستة سيوف. ضغينة سيريلدا تخفض درع أعدائهم بالثلث، ثم الفتك من نصل يومو الشبحي وسيف الظل والقوس المبدئي يمسح الباقي."
+          "عند 60 من تسريع القدرات يعود الشفاء قبل أن يتلاشى حقل النجوم، ويعود نداء النجوم قبل أن ينتهي تأثير التجدد، فلا يبقى أي فراغ في الإسكات ولا يكلّف الشفاء أي صحة. عناق سيراف ومشعل النار السوداء والخبث هي خزان المانا، وتركيز الأفق والوصاية الإمبراطورية يجعلان الأهداف البعيدة والمثبّتة تتلقى ضررًا أكبر."
         ]
       ],
       "augments": [
-        "تترك قدرات الاندفاع أو الانتقال الخاطف أو الانتقال الآني أثرًا ينفجر بعد 0.75 ثانية.",
-        "يقلل أقصى صحة بنسبة 30%. يُحوَّل الضرر الإضافي إلى ضرر حقيقي.",
-        "تصبح صغيرًا جدًا، وتكتسب 20% سرعة حركة، وتوجّه ما بين 10% و30% ضررًا إضافيًا للأبطال بحسب مدى كبرهم مقارنة بك.",
-        "تكسب 25% قوة تكيفية. يتم تعزيز الجنود الحلفاء القريبين بشكل كبير."
+        "استخدام قدرة أخرى يعيد ضبط فترة تبريد القدرة المختارة.",
+        "المهمة: أصب أبطال العدو بالقدرات وأنت على بعد 600 وحدة على الأقل منهم (لحظة الإصابة) 15 مرة (يُحتسب حتى إصابة واحدة لكل بطل في كل إطلاق).",
+        "إلحاق ضرر القدرات يطلق 3 قذائف على كل عدو مصاب، تلحق كل منها ما يصل إلى 1% من الصحة القصوى ضررًا حقيقيًا بحسب المسافة المقطوعة.",
+        "إلحاق الضرر بالأعداء يخفض الدرع ومقاومة السحر بنسبة 1.5% لمدة 4ث، حتى % عند 20 شحنة."
       ]
     },
     "cs": {
-      "title": "Ty a já! a poloměr výbuchu",
-      "why": "Yuumi přestane léčit a hraje škatulata přes vlastní tým, protože každý skok je dash a každý dash teď exploduje.",
-      "play": "Seď na frontlinerovi do 11. úrovně, pak skákej sem a tam mezi dvěma spojenci nejhlouběji v nepřátelském týmu, aby každá stopa vedla skrz každého, kdo stojí mezi nimi. Žádné boty, ona nikdy nechodí pěšky.",
-      "tagline": "Prodala léčivé předměty za šest mečů a žádné boty a teď podlaha mezi tvými spoluhráči vybuchuje",
+      "title": "Rovnodennost: Cooldown odstraněn",
+      "why": "Soraka přestává léčit a stává se tlačítkem ztlumení celé lobby: každé její léčení resetuje Rovnodennost, takže nepřátelský tým stojí v tichu, které nikdy nekončí.",
+      "play": "Maxuj W, pak E, a Naprosté přesycení si vem jen tehdy, když padne na Rovnodennost. Trefíš Svolání hvězd, vyléčíš kohokoli poblíž, hodíš hvězdné pole, znovu vyléčíš a jedeš, dokud nedojde mana.",
+      "tagline": "Léčitelka ztlumila celý nepřátelský tým a léčení je jen její tlačítko resetu",
       "how": [
         [
-          "Ty a já!",
-          "Skok ke spojenci je dash a od 11. úrovně nemá cooldown, jen krátké čekání po dopadu. To je nový dash zhruba jednou za sekundu."
+          "Rovnodennost",
+          "Hvězdné pole, které na 1.5 sekundy umlčí všechny uvnitř a pak znehybní ty, kdo zůstali, až na 2. Jeho 16sekundový cooldown byl jediná věc, která ho držela fér."
         ],
         [
           "Augmenty",
-          "Výbušná brázda způsobí, že každý skok zanechá stopu, která vybuchne a udělí fyzické poškození škálující s bonusovým ÚP, jednou za sekundu na nepřítele, což je přesně její rychlost skákání. Skleněné dělo, Zabiják obrů a Baronova ruka dělají každý výbuch větší."
+          "Naprosté přesycení resetuje Rovnodennost pokaždé, když seslá další schopnost, a na maximální úrovni je Astrální síla zpět každé 2 sekundy. Na komoru hodí meteor na každého nepřítele při každém seslání, Čarovná střela přidá z dálky pravé poškození podle maximálního zdraví a Eroze s každým zásahem rozdrtí odolnosti."
         ],
         [
           "Předměty",
-          "Stopa je fyzická a škáluje s bonusovým ÚP, takže kupuje šest mečů. Seryldina zášť jim sníží zbroj o třetinu a Smrtnost z Youmuuiny přízračné čepele, Polostínové gléva a Axiomatického oblouku smete zbytek."
+          "Při 60 Spěchu schopností je léčení zpět dřív, než hvězdné pole zmizí, a Svolání hvězd dřív, než skončí jeho Omlazení, takže umlčení nemá mezeru a léčení nestojí žádné Zdraví. Andělská náruč, Černá pochodeň a Zhoubnost jsou manová nádrž; Soustředěný horizont a Říšský rozkaz způsobí, že vzdálené a znehybněné cíle berou víc."
         ]
       ],
       "augments": [
-        "Tvé schopnosti s výpadem, přesunem nebo teleportem za sebou nechají stopu, která po 0,75 sekundy vybuchne.",
-        "Sníží maximální zdraví o 30 %. Způsobuje bonusové poškození jako skutečné poškození.",
-        "Zmenšíš se, získáš 20 % rychlosti pohybu a způsobíš šampionům 10 až 30 % bonusového poškození podle toho, o kolik jsou větší než ty.",
-        "Získáš 25 % adaptivní síly. Spojenečtí miniony poblíž jsou výrazně posíleni."
+        "Použití jiné schopnosti resetuje přebíjecí dobu zvolené schopnosti.",
+        "Úkol: Zasáhni nepřátelské šampiony schopnostmi ze vzdálenosti alespoň 600 jednotek (v okamžiku zásahu) 15krát (počítá se nejvýše 1 zásah na šampiona na seslání).",
+        "Způsobení poškození schopností vystřelí 3 střely na každého zasaženého nepřítele, z nichž každá způsobí až 1 % max. zdraví jako skutečné poškození podle uražené vzdálenosti.",
+        "Poškozování nepřátel snižuje zbroj a magickou odolnost o 1,5 % na 4 s, až o % při 20 záseccích."
       ]
     },
     "de": {
-      "title": "Hand in Pfote und der Explosionsradius",
-      "why": "Yuumi hört auf zu heilen und spielt Himmel und Hölle quer über ihr eigenes Team, denn jeder Hüpfer ist ein Dash und jeder Dash explodiert jetzt.",
-      "play": "Häng dich bis Stufe 11 an einen Frontliner, dann hüpf zwischen den beiden Verbündeten hin und her, die am tiefsten im gegnerischen Team stehen, sodass jede Spur durch alle führt, die dazwischen stehen. Keine Schuhe, sie läuft nie.",
-      "tagline": "Sie hat die Heil-Items gegen sechs Schwerter und keine Schuhe getauscht, und jetzt fliegt der Boden zwischen deinen Teammates in die Luft",
+      "title": "Äquinoktium: Abklingzeit entfernt",
+      "why": "Soraka hört auf zu heilen und wird zum Stummschalter der Lobby: Jede Heilung, die sie wirkt, lädt das Äquinoktium neu, sodass das gegnerische Team in einer Stille steht, die nie endet.",
+      "play": "Maxe W, dann E, und nimm Überladen nur, wenn es auf dem Äquinoktium landet. Triff mit Sternenregen, heile irgendwen in der Nähe, wirf ein Sternenfeld, heile wieder und mach weiter, bis das Mana alle ist.",
+      "tagline": "Die Heilerin hat das ganze gegnerische Team stummgeschaltet, und die Heilung ist nur ihr Nachlade-Knopf",
       "how": [
         [
-          "Hand in Pfote",
-          "Der Hüpfer zu einem Verbündeten ist ein Dash, und ab Stufe 11 hat er keine Abklingzeit, nur eine kurze Wartezeit nach der Landung. Das ergibt etwa einmal pro Sekunde einen frischen Dash."
+          "Äquinoktium",
+          "Ein Sternenfeld, das alle darin 1.5 Sekunden lang zum Schweigen bringt und dann alle, die geblieben sind, für bis zu 2 festsetzt. Seine Abklingzeit von 16 Sekunden war das Einzige, was es fair gehalten hat."
         ],
         [
           "Augments",
-          "Erdschneise sorgt dafür, dass jeder Hüpfer eine Spur hinterlässt, die für physischen Schaden explodiert, der mit zusätzlichem Angriffsschaden skaliert, einmal pro Sekunde pro Gegner, also genau ihr Hüpftempo. Glaskanone, Riesenschlächter und Hand des Barons machen jede Explosion größer."
+          "Überladen setzt das Äquinoktium zurück, sobald sie eine andere Fähigkeit wirkt, und auf maximalem Rang ist Astralinfusion alle 2 Sekunden wieder da. Interkontinentale Rakete lässt pro Gegner und Zauber einen Meteor fallen, Magisches Geschoss fügt aus der Ferne wahren Schaden in Höhe eines Teils des maximalen Lebens zu, und Erosion zerfetzt mit jedem Treffer die Resistenzen."
         ],
         [
           "Gegenstände",
-          "Die Spur ist physisch und skaliert mit zusätzlichem AD, also kauft sie sechs Schwerter. Seryldas Bitterkeit kürzt ihre Rüstung um ein Drittel, den Rest erledigt die Tödlichkeit von Youmus Geistklinge, Schattengleve und Axiombogen."
+          "Bei 60 Fähigkeitseile ist die Heilung zurück, bevor ein Sternenfeld verschwindet, und Sternenregen, bevor seine Verjüngung endet, also hat die Stille keine Lücke und die Heilung kostet kein Leben. Umarmung des Seraphen, Schwarzfeuer-Fackel und Bösartigkeit sind der Manatank; Horizontfokus und Imperiale Verfügung lassen weit entfernte, festgesetzte Ziele mehr schlucken."
         ]
       ],
       "augments": [
-        "Deine Sprint-, Blink- oder Teleport-Fähigkeiten hinterlassen eine Spur, die nach 0,75 Sekunden explodiert.",
-        "Verringere die maximalen Lebenspunkte um 30%. Verursache zusätzlichen Schaden als absoluten Schaden.",
-        "Werde winzig, erhalte 20% Lauftempo und verursache 10% bis 30% Bonusschaden an Champions, je nachdem, wie viel größer sie sind als du.",
-        "Du erhältst 25% Adaptive Kraft. Verbündete Vasallen in der Nähe werden stark gestärkt."
+        "Der Einsatz einer anderen Fähigkeit setzt die Abklingzeit der gewählten Fähigkeit zurück.",
+        "Quest: Triff gegnerische Champions mit Fähigkeiten, während du mindestens 600 Einheiten von ihnen entfernt bist (zum Zeitpunkt des Treffers), 15-mal (zählt bis zu 1 Treffer pro Champion und Zauberwirkung).",
+        "Fähigkeitsschaden feuert 3 Geschosse auf jeden getroffenen Gegner, die je bis zu 1 % des maximalen Lebens als absoluten Schaden verursachen, abhängig von der zurückgelegten Strecke.",
+        "Schaden an Gegnern verringert 4 Sek. lang 1,5 % Rüstung und Magieresistenz, bis zu % bei 20 Stapeln."
       ]
     },
     "el": {
-      "title": "Εσύ κι Εγώ! και η Ακτίνα της Έκρηξης",
-      "why": "Η Γιούμι σταματά να θεραπεύει και παίζει κουτσό πάνω από τη δική της ομάδα, γιατί κάθε πήδημα είναι dash και κάθε dash πλέον εκρήγνυται.",
-      "play": "Κάτσε πάνω σε έναν μπροστινό σύμμαχο μέχρι το επίπεδο 11 και μετά πήδα πέρα δώθε ανάμεσα στους δύο συμμάχους που βρίσκονται πιο βαθιά στην εχθρική ομάδα, ώστε κάθε ίχνος να περνά από όποιον στέκεται ανάμεσά τους. Χωρίς μπότες, αυτή δεν περπατά ποτέ.",
-      "tagline": "Πούλησε τα αντικείμενα θεραπείας για έξι σπαθιά και κανένα παπούτσι, και τώρα το πάτωμα ανάμεσα στους συμπαίκτες σου ανατινάζεται",
+      "title": "Η Σιωπή των Άστρων: Αφαιρέθηκε ο χρόνος επαναφόρτισης",
+      "why": "Η Σοράκα παρατάει τη θεραπεία και γίνεται το κουμπί σίγασης του λόμπι: κάθε θεραπεία που ρίχνει ξαναφορτώνει τη Σιωπή των Άστρων, και η εχθρική ομάδα στέκεται σε μια σιωπή που δεν τελειώνει ποτέ.",
+      "play": "Μάξαρε το W και μετά το E, και πάρε την Υπέρταση μόνο όταν πέφτει στη Σιωπή των Άστρων. Πέτυχε με το Πεφταστέρι, θεράπευσε όποιον είναι κοντά, ρίξε ένα πεδίο άστρων, θεράπευσε ξανά και συνέχισε μέχρι να τελειώσει το μάνα.",
+      "tagline": "Η θεραπεύτρια έκανε σίγαση σε όλη την εχθρική ομάδα, και η θεραπεία είναι απλώς το κουμπί επαναφόρτισής της",
       "how": [
         [
-          "Εσύ κι Εγώ!",
-          "Το πήδημα προς έναν σύμμαχο είναι dash και από το επίπεδο 11 δεν έχει χρόνο επαναφοράς, μόνο μια σύντομη αναμονή μετά την προσγείωση. Αυτό κάνει ένα καινούργιο dash περίπου κάθε δευτερόλεπτο."
+          "Η Σιωπή των Άστρων",
+          "Ένα πεδίο άστρων που σιωπά όλους μέσα του για 1.5 δευτερόλεπτα και μετά ακινητοποιεί όσους έμειναν για έως 2. Ο χρόνος επαναφόρτισης των 16 δευτερολέπτων ήταν το μόνο που το κρατούσε δίκαιο."
         ],
         [
           "Ενισχύσεις",
-          "Ο Σεισμός κάνει κάθε πήδημα να αφήνει ένα ίχνος που εκρήγνυται με φυσική ζημιά που κλιμακώνεται με την επιπλέον ΖΕ, μία φορά το δευτερόλεπτο ανά εχθρό, ακριβώς όσο γρήγορα πηδά. Το Κανόνι από Γυαλί, ο Φονέας Γιγάντων και το Χέρι του Βαρόνου κάνουν κάθε έκρηξη μεγαλύτερη."
+          "Η Υπέρταση επαναφέρει τη Σιωπή των Άστρων κάθε φορά που ρίχνει άλλη ικανότητα, και στο μέγιστο επίπεδο η Αστρική Ίαση επιστρέφει κάθε 2 δευτερόλεπτα. Το Από Πέρα Μεριά ρίχνει έναν μετεωρίτη ανά εχθρό σε κάθε ρίψη, το Μαγικό Βλήμα προσθέτει από απόσταση πραγματική ζημιά βάσει της μέγιστης Ζωής και η Διάβρωση κόβει τις αντιστάσεις με κάθε χτύπημα."
         ],
         [
           "Αντικείμενα",
-          "Το ίχνος είναι φυσικό και κλιμακώνεται με την επιπλέον ΖΕ, γι' αυτό αγοράζει έξι σπαθιά. Το Μίσος της Σερίλντα κόβει την πανοπλία τους κατά το ένα τρίτο και μετά η Θανατηφόρα Διείσδυση από την Αιθεριολεπίδα της Γιόμου, το Σπαθί των Σκιών και την Αξιωματική Καμπή εξαφανίζει ό,τι απέμεινε."
+          "Με 60 Ταχύτητα Ικανοτήτων η θεραπεία επιστρέφει πριν σβήσει το πεδίο άστρων και το Πεφταστέρι πριν τελειώσει η Αναζωογόνησή του, οπότε η σιωπή δεν έχει κενό και η θεραπεία δεν κοστίζει Ζωή. Η Προστασία των Σεραφείμ, ο Πυρσός Μαύρου Πυρός και η Κακοήθεια είναι η δεξαμενή μάνα· η Συγκέντρωση στον Ορίζοντα και η Αυτοκρατορική Διαταγή κάνουν τους μακρινούς, ακινητοποιημένους στόχους να τρώνε περισσότερα."
         ]
       ],
       "augments": [
-        "Οι ικανότητες εφόρμησης, αστραπιαίας μετακίνησης ή τηλεμεταφοράς σου αφήνουν ίχνος που εκρήγνυται μετά από 0,75 δευτερόλεπτα.",
-        "Μειώνει τη μέγιστη Ζωή κατά 30%. Προκαλείς επιπλέον ζημιά ως πραγματική ζημιά.",
-        "Γίνεσαι μικροσκοπικός, κερδίζεις 20% Ταχύτητα Κίνησης και προκαλείς από 10% έως 30% επιπλέον ζημιά σε πρωταθλητές ανάλογα με το πόσο μεγαλύτεροι είναι από εσένα.",
-        "Αποκτάς 25% Προσαρμοστική Δύναμη. Τα κοντινά συμμαχικά minions ενισχύονται πολύ."
+        "Η χρήση άλλης Ικανότητας επαναφέρει τον χρόνο επαναφόρτισης της επιλεγμένης ικανότητας.",
+        "Αποστολή: Χτύπησε εχθρικούς ήρωες με ικανότητες ενώ βρίσκεσαι τουλάχιστον 600 μονάδες μακριά τους (τη στιγμή του χτυπήματος) 15 φορές (μετράει έως 1 χτύπημα ανά ήρωα ανά ρίψη).",
+        "Η πρόκληση ζημιάς με ικανότητες ρίχνει 3 βλήματα σε κάθε εχθρό που χτυπιέται, καθένα από τα οποία προκαλεί έως 1% της μέγιστης Ζωής ως καθαρή ζημιά ανάλογα με την απόσταση που διένυσε.",
+        "Η ζημιά σε αντιπάλους μειώνει 1,5% Πανοπλία και Αντίσταση Μαγείας για 4 δευτ., έως % με 20 στοίβες."
       ]
     },
     "es-MX": {
-      "title": "¡Tú y Yo! y el radio de explosión",
-      "why": "Yuumi deja de curar y juega a la rayuela por todo su propio equipo, porque cada salto es un dash y cada dash ahora explota.",
-      "play": "Quédate pegada a un tanque hasta el nivel 11, luego salta de un lado a otro entre los dos aliados más metidos en el equipo enemigo para que cada estela pase por quien se interponga entre ellos. Sin botas, ella nunca camina.",
-      "tagline": "Vendió los objetos de curación por seis espadas y ni un par de botas, y ahora el piso entre tus compañeros va a explotar",
+      "title": "Equinoccio: enfriamiento eliminado",
+      "why": "Soraka deja de curar y se vuelve el botón de silenciar de la sala: cada curación que lanza recarga Equinoccio, así que el equipo enemigo se queda en un silencio que nunca termina.",
+      "play": "Sube W al máximo, luego E, y toma Sobrecargado solo cuando caiga en Equinoccio. Acierta Invocación Estelar, cura a quien tengas cerca, suelta un campo de estrellas, cura otra vez y sigue hasta que se acabe el maná.",
+      "tagline": "La sanadora silenció a todo el equipo enemigo, y la curación es solo su botón de recarga",
       "how": [
         [
-          "¡Tú y Yo!",
-          "El salto hacia un aliado es un dash y, desde el nivel 11, no tiene enfriamiento, solo una breve espera después de aterrizar. Eso es un dash nuevo más o menos cada segundo."
+          "Equinoccio",
+          "Un campo de estrellas que silencia a todos los de adentro por 1.5 segundos, y luego inmoviliza a quien se quedó hasta por 2. Su enfriamiento de 16 segundos era lo único que lo mantenía justo."
         ],
         [
           "Aumentos",
-          "Estela Terrestre hace que cada salto deje una estela que explota e inflige daño físico que escala con el daño de ataque adicional, una vez por segundo por enemigo, que es justo su ritmo de salto. Cañón de Cristal, Verdugo de Gigantes y Mano del Barón hacen que cada explosión sea más grande."
+          "Sobrecargado reinicia Equinoccio cada vez que lanza otra habilidad, y en rango máximo Infusión Astral vuelve cada 2 segundos. No supieron por dónde llegó suelta un meteorito por enemigo en cada lanzamiento, Misil Mágico agrega daño verdadero de vida máxima desde lejos y Erosión destroza las resistencias con cada golpe."
         ],
         [
           "Objetos",
-          "La estela es física y escala con el DA adicional, así que compra seis espadas. Rencor de Serylda reduce su armadura a un tercio y la letalidad de Espada Fantasma de Youmuu, Espada de la Penumbra y Arco Axiomático termina con el resto."
+          "Con 60 de Celeridad de habilidad la curación regresa antes de que se desvanezca el campo de estrellas e Invocación Estelar antes de que termine su Rejuvenecimiento, así que el silencio no tiene huecos y la curación no cuesta vida. Abrazo del Serafín, Antorcha de Fuegoscuro y Maldad son el tanque de maná; Enfoque al Horizonte y Mandato Imperial hacen que los objetivos lejanos e inmovilizados reciban más."
         ]
       ],
       "augments": [
-        "Tus habilidades de impulso, traslación o teletransportación dejan un rastro que explota después de 0.75 segundos.",
-        "Reduce la salud máxima 30%. Inflige daño adicional como daño verdadero.",
-        "Te vuelves diminuto, ganas 20% de velocidad de movimiento e infliges entre 10% y 30% de daño adicional a campeones según qué tan más grandes sean que tú.",
-        "Obtienes 25 % de fuerza adaptativa. Los minions aliados cercanos reciben un gran potenciamiento."
+        "Usar otra habilidad reinicia el enfriamiento de la habilidad elegida.",
+        "Misión: Golpea a campeones enemigos con habilidades estando a al menos 600 unidades de distancia (al momento del golpe) 15 veces (cuenta hasta 1 golpe por campeón por lanzamiento).",
+        "Infligir daño de habilidad dispara 3 proyectiles a cada enemigo alcanzado, cada uno con hasta un 1 % de la vida máxima como daño verdadero según la distancia recorrida.",
+        "Dañar a los enemigos reduce 1.5% la armadura y la resistencia mágica por 4 s, hasta % con 20 acumulaciones."
       ]
     },
     "es": {
-      "title": "¡Yupi! y el radio de explosión",
-      "why": "Yuumi deja de curar y juega a la rayuela por todo su propio equipo, porque cada salto es un dash y cada dash ahora explota.",
-      "play": "Quédate pegada a un tanque hasta el nivel 11, luego salta de ida y vuelta entre los dos aliados más metidos en el equipo enemigo para que cada estela pase por quien se interponga entre ellos. Sin botas, ella nunca camina.",
-      "tagline": "Vendió los objetos de curación por seis espadas y ni un par de botas, y ahora el suelo entre tus compañeros revienta",
+      "title": "Equinoccio: enfriamiento eliminado",
+      "why": "Soraka deja de curar y se convierte en el botón de silenciar de la sala: cada curación que lanza recarga Equinoccio, así que el equipo enemigo se queda en un silencio que nunca termina.",
+      "play": "Sube W al máximo, luego E, y coge Sobrecarga solo cuando caiga en Equinoccio. Acierta Invocación estelar, cura a quien tengas cerca, suelta un campo de estrellas, cura otra vez y sigue hasta que se acabe el maná.",
+      "tagline": "La sanadora silenció a todo el equipo enemigo, y la curación es solo su botón de recarga",
       "how": [
         [
-          "¡Yupi!",
-          "El salto hacia un aliado es un dash y, desde el nivel 11, no tiene enfriamiento, solo una breve espera tras aterrizar. Eso es un dash nuevo más o menos cada segundo."
+          "Equinoccio",
+          "Un campo de estrellas que silencia a todos los de dentro durante 1.5 segundos y luego inmoviliza a quien se quede hasta 2. Su enfriamiento de 16 segundos era lo único que lo mantenía justo."
         ],
         [
           "Aumentos",
-          "Terremoto hace que cada salto deje una estela que explota e inflige daño físico que escala con el daño de ataque adicional, una vez por segundo por enemigo, que es justo su ritmo de salto. Fuerte pero frágil, Verdugo de gigantes y Mano del Barón hacen que cada explosión sea más grande."
+          "Sobrecarga reinicia Equinoccio cada vez que lanza otra habilidad, y en rango máximo Inyección astral vuelve cada 2 segundos. Desde el quinto pino suelta un meteorito por enemigo en cada lanzamiento, Misil mágico añade daño verdadero de vida máxima desde lejos y Erosión destroza las resistencias con cada golpe."
         ],
         [
           "Objetos",
-          "La estela es física y escala con el DA adicional, así que compra seis espadas. Rencor de Serylda reduce su armadura a un tercio y la letalidad de Filo fantasmal de Youmuu, Guja sombría y Arco axiomático acaba con el resto."
+          "Con 60 de celeridad de habilidad la curación vuelve antes de que se desvanezca el campo de estrellas e Invocación estelar antes de que termine su Rejuvenecimiento, así que el silencio no tiene huecos y la curación no cuesta vida. Abrazo del serafín, Antorcha de fuego negro y Malignidad son el tanque de maná; Precisión infalible y Mandato imperial hacen que los objetivos lejanos e inmovilizados reciban más."
         ]
       ],
       "augments": [
-        "Tus habilidades de desplazamiento, traslación o teletransporte dejan un rastro que explota tras 0,75 segundos.",
-        "Reduce la salud máxima un 30%. Inflige daño adicional como daño verdadero.",
-        "Te vuelves diminuto, ganas un 20% de velocidad de movimiento e infliges entre un 10% y un 30% de daño adicional a campeones según lo más grandes que sean que tú.",
-        "Obtienes un 25 % de fuerza adaptable. Los súbditos aliados cercanos reciben un gran potenciamiento."
+        "Usar otra habilidad reinicia el enfriamiento de la habilidad elegida.",
+        "Misión: Golpea a campeones enemigos con habilidades estando a al menos 600 unidades de distancia (en el momento del golpe) 15 veces (cuenta hasta 1 golpe por campeón por lanzamiento).",
+        "Infligir daño de habilidad dispara 3 proyectiles a cada enemigo alcanzado, cada uno con hasta un 1 % de la vida máxima como daño verdadero según la distancia recorrida.",
+        "Dañar a los enemigos reduce un 1,5 % la armadura y la resistencia mágica durante 4 s, hasta un % con 20 acumulaciones."
       ]
     },
     "fr": {
-      "title": "Félin pour l'autre et le rayon d'explosion",
-      "why": "Yuumi arrête de soigner et joue à la marelle sur sa propre équipe, car chaque saut est un dash et chaque dash explose maintenant.",
-      "play": "Reste collée à un tank jusqu'au niveau 11, puis saute d'avant en arrière entre les deux alliés les plus enfoncés dans l'équipe ennemie pour que chaque traînée passe par tous ceux qui se trouvent entre eux. Pas de bottes, elle ne marche jamais.",
-      "tagline": "Elle a vendu les objets de soin contre six épées et zéro chaussure, et maintenant le sol entre tes coéquipiers explose",
+      "title": "Équinoxe : délai de récupération supprimé",
+      "why": "Soraka arrête de soigner et devient le bouton muet du salon : chaque soin qu'elle lance recharge Équinoxe, et l'équipe adverse reste plantée dans un silence qui ne finit jamais.",
+      "play": "Montez W au maximum, puis E, et ne prenez Réinitialisation que sur Équinoxe. Touchez avec Appel de l'étoile, soignez quelqu'un à proximité, posez un champ d'étoiles, soignez encore et continuez jusqu'à la panne de mana.",
+      "tagline": "La soigneuse a rendu muette toute l'équipe adverse, et le soin n'est que son bouton de rechargement",
       "how": [
         [
-          "Félin pour l'autre !",
-          "Le saut vers un allié est un dash, et à partir du niveau 11 il n'a plus de délai de récupération, juste une courte attente après l'atterrissage. Ça fait un nouveau dash environ toutes les secondes."
+          "Équinoxe",
+          "Un champ d'étoiles qui réduit au silence tous ceux qui s'y trouvent pendant 1.5 seconde, puis immobilise ceux qui restent pendant jusqu'à 2. Son délai de récupération de 16 secondes était la seule chose qui le gardait équitable."
         ],
         [
           "Augments",
-          "Traînée tellurique fait que chaque saut laisse une traînée qui explose en infligeant des dégâts physiques qui évoluent avec les dégâts d'attaque bonus, une fois par seconde par ennemi, ce qui correspond pile à sa vitesse de saut. Canon de verre, Tueur de géants et Main du baron rendent chaque explosion plus grosse."
+          "Réinitialisation remet Équinoxe à zéro chaque fois qu'elle lance une autre compétence, et au rang maximal Infusion astrale revient toutes les 2 secondes. Sniper explosif fait tomber une météorite par ennemi à chaque lancer, Projectiles magiques ajoute des dégâts bruts en PV max à distance et Érosion réduit les résistances à chaque coup."
         ],
         [
           "Objets",
-          "La traînée est physique et évolue avec les DA bonus, donc elle achète six épées. Rancune de Serylda réduit leur armure d'un tiers, puis la létalité de Lame spectre de Youmuu, Glaive d'ombre et Arc axiomatique achève le travail."
+          "À 60 d'accélération de compétence, le soin revient avant qu'un champ d'étoiles ne disparaisse et Appel de l'étoile avant la fin de sa Régénération, donc le silence ne connaît aucune pause et le soin ne coûte aucun PV. Étreinte du séraphin, Torche noire et Malfaisance forment le réservoir de mana ; Concentration lointaine et Mandat impérial font encaisser davantage les cibles lointaines et immobilisées."
         ]
       ],
       "augments": [
-        "Vos compétences de ruée, de blink ou de téléportation laissent une traînée qui explose après 0,75 seconde.",
-        "Réduit les PV max de 30%. Inflige des dégâts supplémentaires sous forme de dégâts bruts.",
-        "Devenez minuscule, gagnez 20% de vitesse de déplacement et infligez entre 10% et 30% de dégâts bonus aux champions selon leur taille par rapport à la vôtre.",
-        "Gagnez 25 % de force adaptative. Les sbires alliés proches sont grandement renforcés."
+        "Utiliser une autre compétence réinitialise le délai de récupération de la compétence choisie.",
+        "Quête : Touchez des champions ennemis avec des compétences en étant à au moins 600 unités d'eux (au moment du coup) 15 fois (compte jusqu'à 1 coup par champion par lancer).",
+        "Infliger des dégâts de compétence tire 3 projectiles sur chaque ennemi touché, chacun infligeant jusqu'à 1 % des PV max en dégâts bruts selon la distance parcourue.",
+        "Infliger des dégâts aux ennemis réduit de 1,5 % l'armure et la résistance magique pendant 4 s, jusqu'à % à 20 charges."
       ]
     },
     "hu": {
-      "title": "Örök barátok! és a robbanás sugara",
-      "why": "Yuumi abbahagyja a gyógyítást, és ugróiskolázik a saját csapatán, mert minden ugrás egy dash, és minden dash most felrobban.",
-      "play": "Ülj egy első vonalbeli szövetségesen 11. szintig, aztán ugrálj ide-oda az ellenséges csapat legmélyén lévő két szövetséges között, hogy minden nyom átmenjen azon, aki köztük áll. Csizma nélkül, ő sosem gyalogol.",
-      "tagline": "Eladta a gyógyító tárgyakat hat kardért és cipő nélkül, és most felrobban a talaj a csapattársaid között",
+      "title": "Napéjegyenlőség: lehűlési idő eltávolítva",
+      "why": "Soraka felhagy a gyógyítással, és a lobbi némítógombjává válik: minden gyógyítása újratölti a Napéjegyenlőséget, így az ellenség csapata végeláthatatlan csendben áll.",
+      "play": "Max W, aztán E, a Túltöltöttet pedig csak akkor vedd fel, ha a Napéjegyenlőségre esik. Találd el a Csillaghívással, gyógyíts meg bárkit a közelben, dobj le egy csillagmezőt, gyógyíts újra, és ismételd, amíg ki nem fogy a mana.",
+      "tagline": "A gyógyító az egész ellenséges csapatot elnémította, a gyógyítás pedig csak az újratöltő gombja",
       "how": [
         [
-          "Örök barátok!",
-          "A szövetségeshez ugrás egy dash, és a 11. szinttől nincs várakozási ideje, csak egy rövid szünet a landolás után. Ez nagyjából másodpercenként egy új dash."
+          "Napéjegyenlőség",
+          "Egy csillagmező, ami 1,5 másodpercre elnémít mindenkit benne, majd legfeljebb 2 másodpercre gyökerezi azt, aki bent maradt. A 16 másodperces lehűlési ideje volt az egyetlen, ami igazságosan tartotta."
         ],
         [
           "Bővítések",
-          "A Földmunka miatt minden ugrás nyomot hagy, ami fizikai sebzéssel robban fel, a bónusz AD-vel skálázódva, ellenségenként másodpercenként egyszer, ami pont az ugrásainak üteme. A Törékeny tüzér, az Óriásölő és a Baron jobbkeze minden robbanást nagyobbá tesz."
+          "A Túltöltött visszaállítja a Napéjegyenlőséget, valahányszor másik képességet használ, és max rangon a Csillagkúra 2 másodpercenként visszatér. A De honnan lőtt? ellenségenként egy meteort dob minden használatnál, a Varázslövedék távolról max életerő alapú valós sebzést tesz hozzá, az Erózió pedig minden találattal csökkenti az ellenállásokat."
         ],
         [
           "Tárgyak",
-          "A nyom fizikai, és a bónusz AD-vel skálázódik, ezért hat kardot vesz. Serylda neheztelése egyharmaddal csökkenti az ellenfelek páncélját, a többit pedig a Youmuu szellemkardja, az Árnypallos és az Axiómaív Halálosság értéke tünteti el."
+          "60 képességgyorsításnál a gyógyítás még a csillagmező elhalványulása előtt visszatér, a Csillaghívás pedig a Regeneráció vége előtt, így a csend nem szakad meg, és a gyógyítás nem kerül életerőbe. A szeráf ölelése, a Fekete fáklya és a Rosszindulat adja a mana-tankot; a Horizont és a Birodalmi parancs miatt a távoli, gyökerezett célpontok többet szenvednek."
         ]
       ],
       "augments": [
-        "A roham-, villanás- és teleport-képességeid nyomot hagynak maguk után, ami 0,75 másodperc után felrobban.",
-        "Csökkenti a maximális életerőt 30%-kal. Plusz sebzést okozol valódi sebzésként.",
-        "Apróvá válsz, 20% Mozgási sebességet kapsz, és 10% és 30% közötti bónusz sebzést okozol a bajnokoknak aszerint, mennyivel nagyobbak nálad.",
-        "Kapsz 25% Adaptív erőt. A közeli szövetséges minyonok nagyon megerősödnek."
+        "Egy másik képesség használata visszaállítja a választott képesség töltési idejét.",
+        "Küldetés: Találj el ellenséges hősöket képességekkel úgy, hogy legalább 600 egységre vagy tőlük (a találat pillanatában), 15 alkalommal (képességhasználatonként legfeljebb 1 találat számít hősönként).",
+        "A képességsebzés minden eltalált ellenfélre 3 lövedéket lő ki, mindegyik a megtett távolság alapján legfeljebb a maximális életerő 1%-ának megfelelő tiszta sebzést okoz.",
+        "Az ellenfelek sebzése 4 mp-re 1,5% páncélt és varázsellenállást csökkent, legfeljebb %-ig 20 töltetnél."
       ]
     },
     "id": {
-      "title": "You, Me and the Blast Radius",
-      "why": "Yuumi berhenti nge-heal dan main engklek di atas timnya sendiri, soalnya setiap lompatan itu dash dan sekarang setiap dash meledak.",
-      "play": "Nempel di frontliner sampai level 11, lalu lompat bolak-balik di antara dua ally yang paling dalam di tim musuh supaya jejaknya menyapu siapa pun yang berdiri di antara mereka. Tanpa boots, dia kan nggak pernah jalan kaki.",
-      "tagline": "Dia jual semua item heal demi enam pedang tanpa sepatu, dan sekarang lantai di antara teman timmu meledak",
+      "title": "Equinox: Cooldown Dihapus",
+      "why": "Soraka berhenti nge-heal dan jadi tombol mute-nya lobi: setiap heal yang dia cast me-reload Equinox, jadi tim musuh berdiri dalam keheningan yang nggak pernah berakhir.",
+      "play": "Max W, lalu E, dan ambil Overloaded hanya kalau dapat di Equinox. Kenai dengan Starcall, heal siapa pun di dekat, jatuhkan starfield, heal lagi, dan terus ulangi sampai mana habis.",
+      "tagline": "Healer-nya me-mute seluruh tim musuh, dan heal itu cuma tombol reload-nya",
       "how": [
         [
-          "You and Me!",
-          "Lompatan ke ally itu dash, dan dari level 11 tidak ada cooldown, cuma jeda singkat setelah mendarat. Artinya dash baru sekitar sekali per detik."
+          "Equinox",
+          "Starfield yang men-silence semua yang ada di dalamnya selama 1,5 detik, lalu me-root siapa pun yang masih tinggal selama maksimal 2 detik. Cooldown 16 detiknya satu-satunya hal yang bikin ini tetap adil."
         ],
         [
           "Augment",
-          "Earthwake bikin setiap lompatan meninggalkan jejak yang meledak dengan physical damage yang scaling dari bonus Attack Damage, sekali per detik per musuh, pas banget dengan kecepatan lompatnya. Glass Cannon, Giant Slayer, dan Hand of Baron bikin setiap ledakan makin besar."
+          "Overloaded me-reset Equinox setiap kali dia cast ability lain, dan di rank maksimal Astral Infusion kembali tiap 2 detik. From Downtown menjatuhkan satu meteor per musuh per cast, Magic Missile menambah true damage berdasarkan max Health dari jarak jauh, dan Erosion mengikis resistance di setiap hit."
         ],
         [
           "Item",
-          "Jejaknya physical dan scaling dari bonus AD, makanya dia beli enam pedang. Serylda's Grudge memotong armor musuh sepertiga, lalu Lethality dari Youmuu's Ghostblade, Umbral Glaive, dan Axiom Arc menghabisi sisanya."
+          "Di 60 Ability Haste, heal kembali sebelum starfield menghilang dan Starcall sebelum Rejuvenation-nya habis, jadi silence-nya nggak ada celah dan heal nggak makan Health. Seraph's Embrace, Blackfire Torch, dan Malignance jadi tank mana; Horizon Focus dan Imperial Mandate bikin target yang jauh dan ter-root kena damage lebih besar."
         ]
       ],
       "augments": [
-        "Ability dash, blink, atau teleport-mu meninggalkan jejak yang meledak setelah 0,75 detik.",
-        "Kurangi Health maksimal sebesar 30%. Berikan damage ekstra sebagai true damage.",
-        "Jadi mungil, dapat 20% Movement Speed, dan beri bonus damage 10% sampai 30% ke champion tergantung seberapa besar mereka dibanding kamu.",
-        "Dapatkan 25% Adaptive Force. Minion sekutu di sekitar jadi jauh lebih kuat."
+        "Memakai Ability lain mereset cooldown ability yang dipilih.",
+        "Quest: Kenai champion musuh dengan ability saat berada minimal 600 unit dari mereka (pada saat mengenai) sebanyak 15 kali (dihitung maksimal 1 hit per champion per cast).",
+        "Memberi damage ability menembakkan 3 missile ke setiap musuh yang kena, masing-masing memberi hingga 1% Health maksimal sebagai true damage berdasarkan jarak tempuh.",
+        "Memberi damage ke musuh mengikis 1,5% Armor dan Magic Resist selama 4 detik, maksimal % pada 20 stack."
       ]
     },
     "it": {
-      "title": "Vicini vicini! e il raggio dell'esplosione",
-      "why": "Yuumi smette di curare e gioca a campana sul proprio team, perché ogni salto è uno scatto e ogni scatto ora esplode.",
-      "play": "Resta attaccata a un frontliner fino al livello 11, poi rimbalza avanti e indietro tra i due alleati più dentro il team nemico, così ogni scia passa attraverso chiunque si trovi in mezzo. Niente stivali, lei non cammina mai.",
-      "tagline": "Ha venduto gli oggetti di cura per sei spade e zero scarpe, e ora il terreno tra i tuoi compagni salta in aria",
+      "title": "Equinozio: tempo di ricarica rimosso",
+      "why": "Soraka smette di curare e diventa il tasto muto della lobby: ogni cura che lancia ricarica Equinozio, così la squadra nemica resta in un silenzio che non finisce mai.",
+      "play": "W al massimo, poi E, e prendi Sovraccaricato solo quando capita su Equinozio. Colpisci con Tempesta stellare, cura chiunque sia vicino, lancia un campo di stelle, cura di nuovo e vai avanti finché non finisce il mana.",
+      "tagline": "La curatrice ha zittito tutta la squadra nemica, e la cura è solo il suo tasto di ricarica",
       "how": [
         [
-          "Vicini vicini!",
-          "Il salto verso un alleato è uno scatto e dal livello 11 non ha ricarica, solo una breve attesa dopo l'atterraggio. Cioè uno scatto nuovo circa ogni secondo."
+          "Equinozio",
+          "Un campo di stelle che silenzia chiunque sia all'interno per 1,5 secondi, poi immobilizza chi è rimasto per un massimo di 2. Il suo tempo di ricarica di 16 secondi era l'unica cosa che lo teneva equo."
         ],
         [
           "Potenziamenti",
-          "Scia distruttiva fa sì che ogni salto lasci una scia che esplode infliggendo danni fisici che scalano con l'attacco fisico bonus, una volta al secondo per nemico, che è esattamente la sua velocità di salto. Cannone di cristallo, Uccisore di giganti e Mano del Barone rendono ogni esplosione più grossa."
+          "Sovraccaricato resetta Equinozio ogni volta che lancia un'altra abilità, e al rango massimo Infusione astrale torna ogni 2 secondi. Tiro da tre fa cadere un meteorite per nemico a ogni lancio, Proiettile magico aggiunge danni puri in base alla salute massima da lontano ed Erosione riduce le resistenze a ogni colpo."
         ],
         [
           "Oggetti",
-          "La scia è fisica e scala con l'attacco fisico bonus, quindi compra sei spade. Rancore di Serylda taglia di un terzo la loro armatura, poi la letalità di Lama di Youmuu, Ombra tagliente e Arco di Assioma spazza via il resto."
+          "Con 60 di velocità abilità la cura torna prima che il campo di stelle svanisca e Tempesta stellare prima che finisca la sua Rigenerazione, quindi il silenzio non ha buchi e la cura non costa salute. Abbraccio serafico, Torcia del fuoco tetro e Malignità sono il serbatoio di mana; Concentrazione dell'orizzonte e Mandato imperiale fanno subire di più ai bersagli lontani e immobilizzati."
         ]
       ],
       "augments": [
-        "Le tue abilità di scatto, traslazione o teletrasporto lasciano una scia che esplode dopo 0,75 secondi.",
-        "Riduci la salute massima del 30%. Infliggi danni extra come danni puri.",
-        "Diventi minuscolo, ottieni il 20% di velocità di movimento e infliggi dal 10% al 30% di danni bonus ai campioni in base a quanto sono più grandi di te.",
-        "Ottieni il 25% di Forza adattiva. I minion alleati vicini ricevono un grande potenziamento."
+        "Usare un'altra abilità azzera la ricarica dell'abilità scelta.",
+        "Missione: colpisci campioni nemici con le abilità mentre ti trovi ad almeno 600 unità da loro (al momento del colpo) 15 volte (conta al massimo 1 colpo per campione per lancio).",
+        "Infliggere danni da abilità spara 3 proiettili su ogni nemico colpito, ognuno dei quali infligge fino all'1% della salute massima in danni puri in base alla distanza percorsa.",
+        "Danneggiare i nemici riduce dell'1,5% armatura e resistenza magica per 4 s, fino a % con 20 cariche."
       ]
     },
     "ja": {
-      "title": "ユー＆ミー！と爆発半径",
-      "why": "ユーミは回復をやめて味方の上でケンケンパ。ホップはすべてダッシュで、ダッシュはすべて爆発する。",
-      "play": "レベル11まで前衛にくっついて、そこから敵陣の奥にいる味方2人の間を行ったり来たり。軌跡は2人の間に立つ敵を全部巻き込む。ブーツなし、歩かないので。",
-      "tagline": "回復アイテムを売り払って剣6本、靴はなし。おかげで味方の間の地面が爆発する",
+      "title": "星の静寂: クールダウン削除",
+      "why": "ソラカは回復をやめて、ロビーのミュートボタンになる。回復するたびに星の静寂がリロードされ、敵チームは終わらない静寂の中に立ち尽くす。",
+      "play": "W、E の順でマックスにして、オーバーロードは星の静寂に当たったときだけ取る。星のささやきを当てて、近くの誰かを回復、星域を展開、また回復。マナが尽きるまで続けよう。",
+      "tagline": "ヒーラーが敵チーム全員をミュートした。しかも回復はただのリロードボタン",
       "how": [
         [
-          "ユー＆ミー！",
-          "味方へのホップはダッシュ扱い。レベル11以降はクールダウンがなくなり、着地後の短い待機だけになる。つまり約1秒に1回ダッシュできる。"
+          "星の静寂",
+          "範囲内の全員を1.5秒間サイレンスし、その後とどまった相手を最大2秒間足止めする星域。クールダウン16秒だけがバランスを保っていた。"
         ],
         [
           "オーグメント",
-          "アースウェイクで、ホップのたびに軌跡が爆発し、増加攻撃力に応じた物理ダメージを敵ごとに1秒に1回与える。ちょうど彼女のホップの間隔と同じ。グラスキャノン、ジャイアント スレイヤー、バロンの牙で爆発がさらに大きくなる。"
+          "オーバーロードにより、他のスキルを使うたびに星の静寂がリセットされ、最大レベルでは星霊の癒しが2秒ごとに戻ってくる。ロングシュートは使用ごとに敵1体につき隕石を1個落とし、マジックミサイルは遠距離から最大体力に応じた確定ダメージを追加、浸食は命中のたびに耐性を削る。"
         ],
         [
           "アイテム",
-          "軌跡は物理ダメージで増加攻撃力に比例するので、剣を6本買う。セリルダの怨恨で相手のアーマーを3分の1削り、妖夢の霊剣、アンブラル グレイブ、アクシオム アークの固定物理防御貫通で残りを吹き飛ばす。"
+          "スキルヘイスト60なら、星域が消える前に回復が戻り、星のささやきも持続回復が切れる前に戻るので、サイレンスに隙間はなく、回復に体力コストもかからない。セラフ エンブレイス、黒炎のトーチ、マリグナンスがマナのタンク役。ホライゾン フォーカスと帝国の指令で、遠くにいる足止め中の相手はさらに大ダメージ。"
         ]
       ],
       "augments": [
-        "ダッシュ、ブリンク、テレポートのスキルが軌跡を残し、0.75秒後に爆発する。",
-        "最大体力が30%減少する。追加ダメージが確定ダメージになる。",
-        "小さくなり、移動速度が20%増加する。自分より大きいチャンピオンに対して、そのサイズ差に応じて10%～30%の追加ダメージを与える。",
-        "適応力が25%増加する。付近の味方ミニオンが大幅に強化される。"
+        "他のスキルを使うと、選んだスキルのクールダウンがリセットされる。",
+        "クエスト: 敵チャンピオンから(命中時点で)600ユニット以上離れた位置からスキルを命中させる。15回(1回の発動につきチャンピオン1体あたり最大1ヒットまでカウント)。",
+        "アビリティでダメージを与えると、当たった敵1体ごとにミサイルを3発発射し、それぞれが飛んだ距離に応じて最大で最大体力の1%の確定ダメージを与える。",
+        "ダメージを与えると、4秒間物理防御と魔法防御を1.5%削り、20スタックで最大%まで届く。"
       ]
     },
     "ko": {
-      "title": "너랑 유미랑! 그리고 폭발 반경",
-      "why": "유미가 힐을 그만두고 아군 위에서 사방치기를 합니다. 모든 점프가 돌진이고, 이제 모든 돌진이 폭발하니까요.",
-      "play": "11레벨까지는 전방 아군에게 붙어 있다가, 그 뒤로는 적 진영 깊숙이 들어간 아군 두 명 사이를 오가세요. 그 사이에 선 적은 전부 궤적에 휘말립니다. 신발은 없습니다. 어차피 걸어 다니지 않거든요.",
-      "tagline": "힐 아이템은 팔고 검 여섯 자루를 샀습니다. 신발은 없어요. 덕분에 아군 사이 바닥이 폭발합니다",
+      "title": "별의 균형: 재사용 대기시간 삭제",
+      "why": "소라카는 치유를 때려치우고 로비의 음소거 버튼이 된다. 치유를 쓸 때마다 별의 균형이 재충전되어, 적 팀은 끝나지 않는 침묵 속에 서 있게 된다.",
+      "play": "W 먼저, 그다음 E를 마스터하고, 과충전은 별의 균형에 붙을 때만 선택하세요. 별부름을 맞히고, 근처 아무나 치유하고, 별밭을 깔고, 다시 치유하고, 마나가 바닥날 때까지 반복하세요.",
+      "tagline": "힐러가 적 팀 전체를 음소거했고, 치유는 그냥 재장전 버튼일 뿐",
       "how": [
         [
-          "너랑 유미랑!",
-          "아군에게 뛰는 건 돌진이고, 11레벨부터는 재사용 대기시간 없이 착지 후 짧은 대기만 있습니다. 대략 1초에 한 번씩 새 돌진이 나가는 셈이죠."
+          "별의 균형",
+          "안에 있는 모두를 1.5초 동안 침묵시키고, 남아 있는 대상을 최대 2초 동안 속박하는 별밭. 16초 재사용 대기시간이 유일한 균형 장치였다."
         ],
         [
           "증강",
-          "대지의 각성 덕분에 점프할 때마다 궤적이 폭발해서, 추가 공격력에 비례한 물리 피해를 적마다 1초에 한 번 입힙니다. 딱 유미의 점프 속도죠. 유리 대포, 거인 학살자, 남작의 도움이 폭발을 더 키워 줍니다."
+          "과충전은 다른 스킬을 쓸 때마다 별의 균형을 초기화하고, 최대 랭크에서는 은하의 마력이 2초마다 돌아온다. 초장거리 저격은 시전할 때마다 적 한 명당 운석 하나를 떨어뜨리고, 마법 미사일은 먼 거리에서 최대 체력 비례 고정 피해를 더하며, 부식은 적중할 때마다 저항력을 깎는다."
         ],
         [
           "아이템",
-          "궤적은 물리 피해에 추가 공격력 비례라서 검 여섯 자루를 삽니다. 세릴다의 원한으로 적 방어력을 3분의 1 깎고, 요우무의 유령검, 그림자 검, 원칙의 원형낫의 물리 관통력으로 나머지를 날려 버립니다."
+          "스킬 가속 60이면 별밭이 사라지기 전에 치유가 돌아오고 별부름은 재생이 끝나기 전에 돌아오므로, 침묵에 빈틈이 없고 치유에 체력 비용도 들지 않는다. 대천사의 포옹, 어둠불꽃 횃불, 악의가 마나 탱크 역할을 하고, 지평선의 초점과 제국의 명령 덕분에 멀리 있는 속박된 대상은 더 아프게 맞는다."
         ]
       ],
       "augments": [
-        "돌진, 점멸, 순간이동 스킬이 자국을 남기고, 이 자국은 0.75초 후 폭발합니다.",
-        "최대 체력이 30% 감소합니다. 추가 피해를 고정 피해로 입힙니다.",
-        "작아지고, 이동 속도가 20% 증가합니다. 자신보다 큰 챔피언에게 크기 차이에 따라 10%~30%의 추가 피해를 입힙니다.",
-        "적응형 능력치가 25% 증가합니다. 근처 아군 미니언이 크게 강화됩니다."
+        "다른 스킬을 쓰면 선택한 스킬의 재사용 대기시간이 초기화된다.",
+        "퀘스트: 적 챔피언과 (적중 시점에) 600 유닛 이상 떨어진 상태에서 스킬로 적 챔피언을 15번 적중시키세요 (시전 1회당 챔피언 1명에 최대 1회 적중만 집계).",
+        "스킬 피해를 입히면 맞은 적마다 미사일 3발을 발사하며, 각각 날아간 거리에 따라 최대 체력의 최대 1%만큼 고정 피해를 입힙니다.",
+        "피해를 주면 4초 동안 방어력과 마법 저항력을 1.5% 깎고, 20중첩에서 최대 %에 이른다."
       ]
     },
     "pl": {
-      "title": "Ty i Ja! i promień wybuchu",
-      "why": "Yuumi przestaje leczyć i gra w klasy po własnej drużynie, bo każdy skok to dash, a każdy dash teraz wybucha.",
-      "play": "Siedź na frontliniowcu do 11. poziomu, potem skacz tam i z powrotem między dwoma sojusznikami najgłębiej w drużynie wroga, żeby każdy ślad przechodził przez każdego, kto stoi pomiędzy. Żadnych butów, ona nigdy nie chodzi.",
-      "tagline": "Sprzedała przedmioty leczące za sześć mieczy i zero butów, a teraz ziemia między twoimi sojusznikami wylatuje w powietrze",
+      "title": "Równonoc: czas odnowienia usunięty",
+      "why": "Soraka rzuca leczenie i zostaje przyciskiem wyciszenia w lobby: każde jej leczenie odnawia Równonoc, więc wroga drużyna stoi w ciszy, która nigdy się nie kończy.",
+      "play": "Maksuj W, potem E, a Przeciążenie bierz tylko wtedy, gdy trafi na Równonoc. Trafiaj Deszczem Gwiazd, lecz kogokolwiek w pobliżu, rzuć pole gwiazd, lecz ponownie i tak w kółko, aż skończy się mana.",
+      "tagline": "Healerka wyciszyła całą wrogą drużynę, a leczenie to tylko jej przycisk przeładowania",
       "how": [
         [
-          "Ty i Ja!",
-          "Skok do sojusznika to dash, a od 11. poziomu nie ma czasu odnowienia, tylko krótkie czekanie po lądowaniu. Wychodzi świeży dash mniej więcej co sekundę."
+          "Równonoc",
+          "Pole gwiazd, które na 1,5 sekundy uciszy wszystkich w środku, a potem unieruchamia tych, którzy zostali, na maksymalnie 2 sekundy. Jego 16-sekundowy czas odnowienia był jedyną rzeczą, która trzymała je w ryzach."
         ],
         [
           "Wzmocnienia",
-          "Znaczenie Ziemi sprawia, że każdy skok zostawia ślad, który wybucha i zadaje obrażenia fizyczne skalujące się z dodatkowymi obrażeniami od ataku, raz na sekundę na wroga, czyli dokładnie tak szybko, jak ona skacze. Porcelanowe Działo, Pogromca Olbrzymów i Namiestnik Barona sprawiają, że każda eksplozja jest większa."
+          "Przeciążenie resetuje Równonoc za każdym razem, gdy użyje innej umiejętności, a na maksymalnym poziomie Astralne Natchnienie wraca co 2 sekundy. Rakiety ziemia-ziemia zrzucają po meteorycie na każdego wroga przy każdym użyciu, Magiczny Pocisk z dystansu dodaje obrażenia nieuchronne zależne od maksymalnego zdrowia, a Erozja zdziera odporności z każdym trafieniem."
         ],
         [
           "Przedmioty",
-          "Ślad jest fizyczny i skaluje się z dodatkowym AD, więc kupuje sześć mieczy. Uraza Seryldy zbija im pancerz o jedną trzecią, a Zabójczość z Widmowego Ostrza Youmuu, Glewii Umbry i Aksjomatycznego Łuku wykańcza resztę."
+          "Przy 60 przyspieszenia umiejętności leczenie wraca, zanim pole gwiazd zgaśnie, a Deszcz Gwiazd, zanim skończy się jego Regeneracja, więc cisza nie ma przerw, a leczenie nie kosztuje zdrowia. Uścisk Serafina, Pochodnia Mrocznego Ognia i Złowrogość to zbiornik many; Skupienie Horyzontalne i Imperialny Mandat sprawiają, że odległe, unieruchomione cele obrywają mocniej."
         ]
       ],
       "augments": [
-        "Twoje umiejętności doskoku, mignięcia lub teleportacji zostawiają ślad, który wybucha po 0,75 sekundy.",
-        "Zmniejsz maksymalne zdrowie o 30%. Zadawaj dodatkowe obrażenia jako obrażenia nieuchronne.",
-        "Staniesz się maleńki, zyskasz 20% prędkości ruchu i zadasz od 10% do 30% dodatkowych obrażeń czempionom, zależnie od tego, o ile więksi są od ciebie.",
-        "Zyskujesz 25% Siły adaptacyjnej. Pobliscy sojuszniczy stronnicy są znacznie wzmocnieni."
+        "Użycie innej umiejętności resetuje czas odnowienia wybranej umiejętności.",
+        "Zadanie: Trafiaj wrogich bohaterów umiejętnościami, znajdując się co najmniej 600 jednostek od nich (w chwili trafienia), 15 razy (liczy się maksymalnie 1 trafienie na bohatera na użycie).",
+        "Zadawanie obrażeń umiejętnościami wystrzeliwuje 3 pociski w każdego trafionego wroga, z których każdy zadaje do 1% maks. zdrowia jako obrażenia nieuchronne zależnie od przebytego dystansu.",
+        "Zadawanie obrażeń wrogom zmniejsza pancerz i odporność na magię o 1,5% na 4 sek., do % przy 20 ładunkach."
       ]
     },
     "pt-BR": {
-      "title": "Você e Eu! e o raio da explosão",
-      "why": "A Yuumi para de curar e brinca de amarelinha pelo próprio time, porque cada pulo é um dash e cada dash agora explode.",
-      "play": "Fique grudada em um tanque até o nível 11, depois pule de um lado para o outro entre os dois aliados mais no fundo do time inimigo, para que cada rastro passe por quem estiver no meio. Sem botas, ela nunca anda.",
-      "tagline": "Ela trocou os itens de cura por seis espadas e zero botas, e agora o chão entre seus aliados explode",
+      "title": "Equinócio: Recarga Removida",
+      "why": "Soraka larga a cura e vira o botão de mutar do lobby: toda cura que ela lança recarrega o Equinócio, e o time inimigo fica num silêncio que nunca acaba.",
+      "play": "Maximize W, depois E, e pegue Sobrecarga só quando cair no Equinócio. Acerte o Chamado Estelar, cure qualquer um por perto, solte um campo estelar, cure de novo e continue até a mana acabar.",
+      "tagline": "A curandeira mutou o time inimigo inteiro, e a cura é só o botão de recarregar dela",
       "how": [
         [
-          "Você e Eu!",
-          "O pulo até um aliado é um dash e, a partir do nível 11, não tem recarga, só uma pequena espera depois de pousar. Dá um dash novo mais ou menos a cada segundo."
+          "Equinócio",
+          "Um campo estelar que silencia todo mundo lá dentro por 1,5 segundo e depois imobiliza quem ficou por até 2. A recarga de 16 segundos era a única coisa que o mantinha justo."
         ],
         [
           "Aumentos",
-          "Abalos Sísmicos faz cada pulo deixar um rastro que explode causando dano físico que escala com o Dano de Ataque bônus, uma vez por segundo por inimigo, que é exatamente a velocidade dos pulos dela. Canhão de Vidro, Mata-Gigantes e Mão do Barão deixam cada explosão maior."
+          "Sobrecarga reseta o Equinócio sempre que ela lança outra habilidade, e no nível máximo a Infusão Astral volta a cada 2 segundos. Lá de Longe derruba um meteoro por inimigo a cada lançamento, Projétil Mágico adiciona dano verdadeiro da Vida máxima à distância e Erosão tira resistências a cada acerto."
         ],
         [
           "Itens",
-          "O rastro é físico e escala com o AD bônus, então ela compra seis espadas. Rancor de Serylda corta a armadura deles em um terço, e a Letalidade de Lâmina Fantasma de Youmuu, Glaive Sombria e Arco do Axioma acaba com o resto."
+          "Com 60 de Aceleração de Habilidade, a cura volta antes de o campo estelar sumir e o Chamado Estelar antes de o Rejuvenescimento acabar, então o silêncio não tem brechas e a cura não custa Vida. Abraço de Seraph, Tocha de Chamas Negras e Malevolência são o tanque de mana; Foco do Horizonte e Mandato Imperial fazem alvos distantes e imobilizados tomarem mais dano."
         ]
       ],
       "augments": [
-        "Suas habilidades de avanço, salto ou teleporte deixam um rastro que explode após 0,75 segundo.",
-        "Reduz a Vida máxima em 30%. Causa dano extra como dano verdadeiro.",
-        "Fique minúsculo, ganhe 20% de Velocidade de Movimento e cause de 10% a 30% de dano bônus a campeões, dependendo de quanto eles são maiores que você.",
-        "Ganhe 25% de Força Adaptativa. Tropas aliadas próximas ficam muito mais fortes."
+        "Usar outra habilidade reinicia a recarga da habilidade escolhida.",
+        "Missão: Acerte campeões inimigos com habilidades estando a pelo menos 600 unidades de distância deles (no momento do acerto) 15 vezes (conta no máximo 1 acerto por campeão por lançamento).",
+        "Causar dano de habilidade dispara 3 projéteis em cada inimigo atingido, cada um causando até 1% da Vida máxima como dano verdadeiro com base na distância percorrida.",
+        "Causar dano aos inimigos reduz 1,5% da Armadura e da Resistência Mágica por 4s, até % com 20 acúmulos."
       ]
     },
     "ro": {
-      "title": "Împreună! și raza exploziei",
-      "why": "Yuumi nu mai vindecă și joacă șotron peste propria echipă, pentru că fiecare săritură e un dash, iar fiecare dash acum explodează.",
-      "play": "Stai pe un aliat din prima linie până la nivelul 11, apoi sari încolo și încoace între cei doi aliați cei mai înaintați în echipa inamică, ca fiecare dâră să treacă prin cine se află între ei. Fără cizme, ea nu merge niciodată pe jos.",
-      "tagline": "A vândut itemele de vindecare pentru șase săbii și zero pantofi, iar acum podeaua dintre colegii tăi explodează",
+      "title": "Echinox: timp de reîncărcare eliminat",
+      "why": "Soraka renunță la vindecat și devine butonul de mute al lobby-ului: fiecare vindecare lansată reîncarcă Echinox, așa că echipa inamică stă într-o tăcere fără sfârșit.",
+      "play": "Maximizează W, apoi E, și ia Supraîncărcat doar când se aplică pe Echinox. Lovește cu Chemarea stelelor, vindecă pe oricine e în preajmă, aruncă un câmp de stele, vindecă iar și continuă până se termină mana.",
+      "tagline": "Vindecătoarea a dat mute întregii echipe inamice, iar vindecarea e doar butonul ei de reload",
       "how": [
         [
-          "Împreună!",
-          "Săritura spre un aliat e un dash, iar de la nivelul 11 nu mai are cooldown, doar o scurtă pauză după aterizare. Adică un dash nou cam o dată pe secundă."
+          "Echinox",
+          "Un câmp de stele care reduce la tăcere pe toți dinăuntru timp de 1,5 secunde, apoi imobilizează pe cine a rămas până la 2. Timpul lui de reîncărcare de 16 secunde era singurul lucru care îl ținea corect."
         ],
         [
           "Augmentări",
-          "Cutremur face ca fiecare săritură să lase o dâră care explodează cu daune fizice ce cresc odată cu DA bonus, o dată pe secundă per inamic, exact viteza ei de săritură. Puternic, dar fragil, Vânătorul de uriași și Mâna Baronului fac fiecare explozie mai mare."
+          "Supraîncărcat resetează Echinox de fiecare dată când lansează altă abilitate, iar la rang maxim Infuzie astrală revine la fiecare 2 secunde. Din cealaltă emisferă aruncă un meteorit per inamic la fiecare lansare, Proiectile magice adaugă daune absolute din viața maximă de la distanță, iar Eroziune reduce rezistențele la fiecare lovitură."
         ],
         [
           "Obiecte",
-          "Dâra e fizică și scalează cu DA bonus, așa că ea cumpără șase săbii. Dușmănia Seryldei le taie armura cu o treime, apoi Letalitatea de la Sabia-fantomă a lui Youmuu, Halebarda de coșmar și Arcul axiomei îi șterge pe restul."
+          "La 60 de Grabă abilități, vindecarea revine înainte să dispară un câmp de stele, iar Chemarea stelelor înainte să se termine Regenerarea ei, deci tăcerea nu are pauze, iar vindecarea nu costă viață. Îmbrățișarea serafimului, Torța focului negru și Nocivitate sunt rezervorul de mană; Focalizarea orizontului și Decret imperial fac ca țintele îndepărtate și imobilizate să primească mai mult."
         ]
       ],
       "augments": [
-        "Abilitățile tale de salt, teleportare scurtă sau teleportare lasă în urmă o dâră care explodează după 0,75 secunde.",
-        "Reduci viața maximă cu 30%. Provoci daune suplimentare ca daune adevărate.",
-        "Devii micuț, primești 20% viteză de mișcare și provoci între 10% și 30% daune bonus campionilor, în funcție de cât de mari sunt față de tine.",
-        "Primești 25% Forță adaptivă. Minionii aliați din apropiere devin mult mai puternici."
+        "Folosirea altei abilități resetează timpul de reîncărcare al abilității alese.",
+        "Misiune: Lovește campionii inamici cu abilități aflându-te la cel puțin 600 de unități de ei (în momentul loviturii) de 15 ori (se numără maximum o lovitură per campion per lansare).",
+        "Provocarea de daune cu abilități lansează 3 proiectile spre fiecare inamic lovit, fiecare provocând până la 1% din viața maximă ca daune absolute în funcție de distanța parcursă.",
+        "Provocarea de daune inamicilor reduce cu 1,5% armura și rezistența magică timp de 4 s, până la % la 20 de cumuluri."
       ]
     },
     "ru": {
-      "title": "Ты и я! и радиус взрыва",
-      "why": "Юми перестаёт лечить и играет в классики по собственной команде, ведь каждый прыжок это рывок, а каждый рывок теперь взрывается.",
-      "play": "Сиди на танке до 11 уровня, затем прыгай туда-сюда между двумя союзниками, которые глубже всех в команде врага, чтобы каждый след проходил через всех, кто стоит между ними. Никаких сапог, она никогда не ходит пешком.",
-      "tagline": "Она продала предметы лечения ради шести мечей без единой пары обуви, и теперь пол между вашими союзниками взрывается",
+      "title": "Равноденствие: перезарядка убрана",
+      "why": "Сорака бросает лечение и становится кнопкой мута для всего лобби: каждое её лечение перезаряжает Равноденствие, и вражеская команда стоит в вечной тишине.",
+      "play": "Качайте W, потом E и берите Подзарядку, только если она выпала на Равноденствие. Попадите Звездопадом, подлечите всех рядом, киньте звёздное поле, подлечите снова и так до конца маны.",
+      "tagline": "Хилер замутил всю вражескую команду, а лечение — просто её кнопка перезарядки",
       "how": [
         [
-          "Ты и я!",
-          "Прыжок к союзнику это рывок, а с 11 уровня у него нет перезарядки, только короткая пауза после приземления. Получается новый рывок примерно раз в секунду."
+          "Равноденствие",
+          "Звёздное поле, которое на 1,5 секунды обеззвучивает всех внутри, а затем обездвиживает тех, кто остался, до 2 секунд. Только перезарядка в 16 секунд делала его честным."
         ],
         [
           "Аугменты",
-          "Борозда заставляет каждый прыжок оставлять след, который взрывается и наносит физический урон, растущий от дополнительной СА, раз в секунду по каждому врагу, что как раз соответствует скорости её прыжков. Стеклянная пушка, Убийца великанов и Длань Барона делают каждый взрыв сильнее."
+          "Подзарядка сбрасывает Равноденствие при каждом использовании другого умения, а на максимальном ранге Звездная пыль возвращается каждые 2 секунды. С другого конца карты роняет по метеориту на каждого врага при каждом применении, Волшебные стрелы добавляют чистый урон от макс. здоровья издалека, а Эрозия снижает сопротивления с каждым попаданием."
         ],
         [
           "Предметы",
-          "След наносит физический урон и растёт от дополнительной СА, поэтому она покупает шесть мечей. Злоба Серильды срезает их броню на треть, а смертоносность от Призрачного клинка Йомуу, Теневой глефы и Шакрама Аксиом уничтожает остальное."
+          "При 60 ускорения умений лечение возвращается раньше, чем исчезнет звёздное поле, а Звездопад — раньше, чем закончится его Восстановление, так что тишина идёт без перерывов, а лечение не стоит здоровья. Объятья серафима, Факел тёмного огня и Пагубность дают запас маны; Хекстековый прицел и Имперский мандат заставляют далёкие обездвиженные цели получать больше урона."
         ]
       ],
       "augments": [
-        "Ваши умения с рывком, скачком или телепортацией оставляют след, который взрывается через 0,75 секунды.",
-        "Уменьшает максимальное здоровье на 30%. Часть урона наносится как чистый урон.",
-        "Вы становитесь крошечным, получаете 20% скорости передвижения и наносите чемпионам от 10% до 30% дополнительного урона в зависимости от того, насколько они больше вас.",
-        "Вы получаете 25% адаптивной силы. Находящиеся рядом союзные миньоны значительно усиливаются."
+        "Применение другого умения сбрасывает перезарядку выбранного умения.",
+        "Задание: попадите по вражеским чемпионам умениями, находясь не менее чем в 600 единицах от них (в момент попадания), 15 раз (засчитывается до 1 попадания по чемпиону за одно применение).",
+        "Нанесение урона умениями выпускает 3 снаряда в каждого задетого врага, каждый из которых наносит до 1% от максимального запаса здоровья в виде чистого урона в зависимости от пройденного расстояния.",
+        "Нанесение урона врагам снижает броню и магическое сопротивление на 1,5% на 4 сек., до % при 20 зарядах."
       ]
     },
     "th": {
-      "title": "You, Me and the Blast Radius",
-      "why": "Yuumi เลิกฮีล แล้วไปเล่นตั้งเตกระโดดข้ามหัวเพื่อนร่วมทีมแทน เพราะทุกการกระโดดคือแดช และตอนนี้ทุกแดชระเบิดได้",
-      "play": "เกาะแนวหน้าไปจนถึงเลเวล 11 แล้วกระโดดไปมาระหว่างเพื่อนร่วมทีมสองคนที่ลึกที่สุดในทีมศัตรู ให้เส้นทางกวาดทุกคนที่ยืนคั่นกลาง ไม่ใส่รองเท้า เพราะเธอไม่เคยเดินอยู่แล้ว",
-      "tagline": "เธอขายไอเทมฮีลทิ้งแล้วซื้อดาบหกเล่มโดยไม่มีรองเท้า ตอนนี้พื้นระหว่างเพื่อนร่วมทีมของคุณระเบิดได้แล้ว",
+      "title": "Equinox: คูลดาวน์หายไป",
+      "why": "Soraka เลิกฮีลแล้วกลายเป็นปุ่มมิวต์ของล็อบบี้: ทุกครั้งที่เธอฮีล Equinox จะรีโหลด ทีมศัตรูเลยยืนเงียบกริบไม่มีวันจบ",
+      "play": "อัป W ก่อน แล้วตามด้วย E และเลือก Overloaded เฉพาะตอนที่มันลงที่ Equinox ยิง Starcall ให้โดน ฮีลคนที่อยู่ใกล้ ๆ ปล่อยสนามดวงดาว ฮีลอีกรอบ แล้วทำซ้ำไปเรื่อย ๆ จนมานาหมด",
+      "tagline": "ซัพมิวต์ทั้งทีมศัตรู แล้วฮีลก็เป็นแค่ปุ่มรีโหลดของเธอ",
       "how": [
         [
-          "You and Me!",
-          "การกระโดดไปหาพันธมิตรคือแดช และตั้งแต่เลเวล 11 ไม่มีคูลดาวน์ มีแค่หน่วงสั้น ๆ หลังลงพื้น เท่ากับได้แดชใหม่ประมาณวินาทีละครั้ง"
+          "Equinox",
+          "สนามดวงดาวที่ทำให้ทุกคนข้างในโดนใบ้ 1.5 วินาที แล้วตรึงคนที่ยังอยู่ต่ออีกสูงสุด 2 วินาที คูลดาวน์ 16 วินาทีคือสิ่งเดียวที่ทำให้มันยังแฟร์"
         ],
         [
           "Augment",
-          "Earthwake ทำให้ทุกการกระโดดทิ้งเส้นทางที่ระเบิดสร้างความเสียหายกายภาพตามพลังโจมตีโบนัส วินาทีละครั้งต่อศัตรูหนึ่งตัว ซึ่งเท่ากับความเร็วการกระโดดของเธอพอดี Glass Cannon, Giant Slayer และ Hand of Baron ทำให้ทุกการระเบิดใหญ่ขึ้น"
+          "Overloaded รีเซ็ต Equinox ทุกครั้งที่เธอใช้สกิลอื่น และที่เลเวลสูงสุด Astral Infusion กลับมาทุก 2 วินาที From Downtown ทิ้งอุกกาบาตใส่ศัตรูทุกตัวในทุกครั้งที่ใช้สกิล Magic Missile เพิ่มทรูดาเมจตามเลือดสูงสุดจากระยะไกล และ Erosion ลดค่าต้านทานทุกครั้งที่โดน"
         ],
         [
           "ไอเทม",
-          "เส้นทางสร้างความเสียหายกายภาพและสเกลตามพลังโจมตีโบนัส เธอเลยซื้อดาบหกเล่ม Serylda's Grudge ลดเกราะศัตรูไปหนึ่งในสาม แล้ว Lethality จาก Youmuu's Ghostblade, Umbral Glaive และ Axiom Arc จัดการส่วนที่เหลือ"
+          "ที่ Ability Haste 60 ฮีลกลับมาก่อนสนามดวงดาวจะหาย และ Starcall กลับมาก่อน Rejuvenation จะหมด ทำให้ความเงียบไม่มีช่องว่าง และฮีลไม่เสียเลือด Seraph's Embrace, Blackfire Torch และ Malignance คือถังมานา ส่วน Horizon Focus กับ Imperial Mandate ทำให้เป้าหมายที่อยู่ไกลและโดนตรึงเจ็บหนักขึ้น"
         ]
       ],
       "augments": [
-        "สกิล Dash, Blink หรือ Teleport ของคุณจะทิ้งรอยที่ระเบิดหลังผ่านไป 0.75 วินาที",
-        "ลดพลังชีวิตสูงสุด 30% สร้างความเสียหายเพิ่มเติมเป็นความเสียหายจริง",
-        "ตัวเล็กลง ได้รับความเร็วเคลื่อนที่ 20% และสร้างความเสียหายโบนัส 10% ถึง 30% ใส่แชมเปี้ยนตามขนาดที่ใหญ่กว่าคุณ",
-        "ได้รับ 25% Adaptive Force มินเนียนพันธมิตรที่อยู่ใกล้ๆ แข็งแกร่งขึ้นอย่างมาก"
+        "การใช้สกิลอื่นจะรีเซ็ตคูลดาวน์ของสกิลที่เลือก",
+        "ภารกิจ: ใช้สกิลโดนแชมเปี้ยนศัตรูขณะอยู่ห่างจากพวกเขาอย่างน้อย 600 หน่วย (ณ ตอนที่โดน) ให้ครบ 15 ครั้ง (นับสูงสุด 1 ครั้งต่อแชมเปี้ยนต่อการใช้สกิลหนึ่งครั้ง)",
+        "การสร้างดาเมจจากสกิลจะยิงมิสไซล์ 3 ลูกใส่ศัตรูทุกตัวที่โดน แต่ละลูกสร้างดาเมจจริงสูงสุด 1% ของพลังชีวิตสูงสุดตามระยะทางที่บิน",
+        "การสร้างความเสียหายจะลดเกราะและต้านทานเวท 1.5% เป็นเวลา 4 วินาที สูงสุด % ที่ 20 สแต็ก"
       ]
     },
     "tr": {
-      "title": "Sen ve Ben! ve Patlama Yarıçapı",
-      "why": "Yuumi iyileştirmeyi bırakıp kendi takımının üstünde seksek oynuyor, çünkü her sıçrayış bir dash ve her dash artık patlıyor.",
-      "play": "11. seviyeye kadar bir ön saf müttefikin üstünde otur, sonra düşman takımının en derinindeki iki müttefik arasında ileri geri zıpla ki her iz aralarında duran herkesin içinden geçsin. Bot yok, o asla yürümez.",
-      "tagline": "İyileştirme eşyalarını satıp altı kılıç aldı, ayakkabı almadı ve şimdi takım arkadaşlarının arasındaki zemin patlıyor",
+      "title": "Ekinoks: Bekleme Süresi Kaldırıldı",
+      "why": "Soraka iyileştirmeyi bırakıp lobinin sessize alma tuşu oluyor: yaptığı her iyileştirme Ekinoks'u yeniliyor, rakip takım da bitmeyen bir sessizlikte bekliyor.",
+      "play": "Önce W, sonra E'yi maksimumla ve Aşırı Yüklü'yü yalnızca Ekinoks'a denk gelirse al. Yıldız Yağmuru'nu isabet ettir, yakındaki herkesi iyileştir, bir yıldız alanı bırak, tekrar iyileştir ve mana bitene kadar devam et.",
+      "tagline": "Şifacı bütün rakip takımı sessize aldı, iyileştirme de onun sadece yenileme tuşu",
       "how": [
         [
-          "Sen ve Ben!",
-          "Bir müttefike sıçrayış bir dash'tir ve 11. seviyeden itibaren bekleme süresi yoktur, sadece iner inmez kısa bir bekleme vardır. Bu da yaklaşık saniyede bir yeni dash demek."
+          "Ekinoks",
+          "İçindeki herkesi 1,5 saniye sessiz bırakan, sonra kalanları 2 saniyeye kadar köklerden yakalayan bir yıldız alanı. Adil kalmasını sağlayan tek şey 16 saniyelik bekleme süresiydi."
         ],
         [
           "Güçlendirmeler",
-          "Toprağın Uyanışı her sıçrayışın arkasında bir iz bırakmasını sağlar. Bu iz, ek SG ile ölçeklenen fiziksel hasarla patlar, düşman başına saniyede bir kez, yani tam da onun sıçrama hızında. Camdan Top, Dev Katili ve Baron'un Yaveri her patlamayı daha büyük yapar."
+          "Aşırı Yüklü, başka bir yetenek kullandığında Ekinoks'u sıfırlar; maksimum seviyede Astral İlham her 2 saniyede bir geri gelir. Keskin Nişancı Tohumu her kullanımda her rakibe bir meteor düşürür, Büyü Atışı uzaktan azami cana bağlı gerçek hasar ekler, Erozyon da her vuruşta direnç siler."
         ],
         [
           "Eşyalar",
-          "İz fiziksel ve ek SG ile ölçeklenir, o yüzden altı kılıç alır. Serylda'nın Garezi zırhlarını üçte bir oranında keser, sonra Youmuu'nun Hayaletkılıcı, Umbra Mızrağı ve Aksiyom Akımı'ndaki Öldürücülük kalanını siler."
+          "60 Yetenek Hızı'nda iyileştirme bir yıldız alanı sönmeden, Yıldız Yağmuru da Yenilenmesi bitmeden geri gelir; yani sessizlikte boşluk kalmaz ve iyileştirme can harcatmaz. Seraph'ın Şefkati, Siyahateş Meşalesi ve Habaset mana deposudur; Ufukgetiren ile İmparatorun Fermanı uzaktaki, kök atmış hedeflerin daha fazla hasar almasını sağlar."
         ]
       ],
       "augments": [
-        "Atılma, ışınlanma veya teleport yeteneklerin arkanda 0,75 saniye sonra patlayan bir iz bırakır.",
-        "Maksimum Canı %30 azaltır. Fazladan hasarı gerçek hasar olarak verirsin.",
-        "Minicik olursun, %20 Hareket Hızı kazanırsın ve şampiyonlara senden ne kadar büyük olduklarına göre %10 ile %30 arasında bonus hasar verirsin.",
-        "%25 Uyarlanabilir Güç kazanırsın. Yakındaki müttefik minyonlar büyük ölçüde güçlenir."
+        "Başka bir Yetenek kullanmak seçilen yeteneğin bekleme süresini sıfırlar.",
+        "Görev: Rakip şampiyonlara, onlardan en az 600 birim uzaktayken (isabet anında) yeteneklerle 15 kez isabet ettir (yetenek kullanımı başına şampiyon başına en fazla 1 isabet sayılır).",
+        "Yetenek hasarı vermek, isabet edilen her rakibe 3 mermi fırlatır; her biri kat edilen mesafeye bağlı olarak azami canın %1'ine kadar gerçek hasar verir.",
+        "Düşmanlara hasar vermek 4 sn. boyunca Zırhı ve Büyü Direncini %1,5 aşındırır, 20 yükte % değerine kadar."
       ]
     },
     "vi": {
-      "title": "Như Hình Với Bóng! và Bán Kính Vụ Nổ",
-      "why": "Yuumi bỏ hồi máu, chuyển sang nhảy lò cò trên đầu đồng đội, vì mỗi cú nhảy là một cú lướt và giờ mỗi cú lướt đều phát nổ.",
-      "play": "Bám vào một tướng hàng đầu đến cấp 11, rồi nhảy qua nhảy lại giữa hai đồng đội ở sâu nhất trong đội địch để vệt nổ quét qua mọi kẻ đứng giữa. Không giày, vì cô ấy có đi bộ bao giờ đâu.",
-      "tagline": "Cô ấy bán hết đồ hồi máu để mua sáu thanh kiếm và không có giày, giờ mặt đất giữa các đồng đội cứ nổ tung",
+      "title": "Điểm Phân Cực: Đã xóa thời gian hồi",
+      "why": "Soraka bỏ nghề hồi máu và trở thành nút tắt tiếng của cả phòng: mỗi lần cô hồi máu là Điểm Phân Cực được nạp lại, nên đội địch đứng im thin thít mãi không dứt.",
+      "play": "Tối đa W, rồi E, và chỉ lấy Quá Tải Sát Thương khi nó rơi vào Điểm Phân Cực. Trúng Vẫn Tinh, hồi máu cho ai ở gần, thả một vùng sao, hồi máu lần nữa, rồi cứ thế đến khi hết năng lượng.",
+      "tagline": "Cô y tá tắt tiếng cả đội địch, còn hồi máu chỉ là nút nạp lại của cô",
       "how": [
         [
-          "Như Hình Với Bóng!",
-          "Cú nhảy tới đồng đội là một cú lướt, và từ cấp 11 không còn thời gian hồi chiêu, chỉ chờ một chút sau khi tiếp đất. Tức là cứ khoảng một giây lại có một cú lướt mới."
+          "Điểm Phân Cực",
+          "Một vùng sao khiến mọi kẻ bên trong bị câm lặng 1,5 giây, rồi trói chân những ai còn ở lại tối đa 2 giây. Thời gian hồi 16 giây là thứ duy nhất giữ cho nó công bằng."
         ],
         [
           "Lõi nâng cấp",
-          "Chấn Động khiến mỗi cú nhảy để lại vệt nổ gây sát thương vật lý tăng theo Sức Mạnh Công Kích cộng thêm, mỗi giây một lần lên mỗi kẻ địch, đúng bằng tốc độ nhảy của cô ấy. Lấy Công Bù Thủ, Diệt Khổng Lồ và Baron Chi Viện làm mỗi vụ nổ to hơn."
+          "Quá Tải Sát Thương đặt lại Điểm Phân Cực mỗi khi cô dùng kỹ năng khác, và ở cấp tối đa Tinh Tú Hộ Mệnh quay lại sau mỗi 2 giây. Quà Yêu Thương Từ Jinx thả một thiên thạch lên mỗi kẻ địch mỗi lần dùng, Tên Lửa Ma Pháp thêm sát thương chuẩn theo Máu tối đa từ xa, còn Xói Mòn bào mòn kháng tính sau mỗi đòn trúng."
         ],
         [
           "Trang bị",
-          "Vệt nổ gây sát thương vật lý và tăng theo Sức Mạnh Công Kích cộng thêm, nên cô ấy mua sáu thanh kiếm. Thương Phục Hận Serylda cắt một phần ba giáp của địch, rồi Xuyên Giáp Vật Lý của Kiếm Ma Youmuu, Kiếm Âm U và Nguyên Tố Luân dọn nốt phần còn lại."
+          "Với 60 Điểm Hồi Kỹ Năng, hồi máu quay lại trước khi vùng sao tan và Vẫn Tinh quay lại trước khi Hồi Phục của nó hết, nên câm lặng không có khoảng hở và hồi máu không tốn Máu. Quyền Trượng Đại Thiên Sứ, Đuốc Lửa Đen và Hỏa Khuẩn là bể năng lượng; Kính Nhắm Ma Pháp và Trát Lệnh Đế Vương khiến mục tiêu ở xa, bị trói chịu thêm sát thương."
         ]
       ],
       "augments": [
-        "Các kỹ năng lướt, dịch chuyển tức thời hoặc dịch chuyển của bạn để lại một vệt phát nổ sau 0,75 giây.",
-        "Giảm 30% Máu tối đa. Sát thương cộng thêm trở thành sát thương chuẩn.",
-        "Trở nên nhỏ bé, nhận 20% Tốc Độ Di Chuyển và gây thêm 10% đến 30% sát thương lên tướng tùy theo họ to hơn bạn bao nhiêu.",
-        "Nhận 25% Sức Mạnh Thích Ứng. Lính đồng minh gần đó được tăng cường mạnh mẽ."
+        "Dùng kỹ năng khác sẽ đặt lại hồi chiêu của kỹ năng đã chọn.",
+        "Nhiệm vụ: Dùng kỹ năng đánh trúng tướng địch khi đứng cách họ ít nhất 600 đơn vị (tại thời điểm trúng) 15 lần (chỉ tính tối đa 1 lần trúng mỗi tướng cho mỗi lần dùng kỹ năng).",
+        "Gây sát thương kỹ năng sẽ bắn 3 tên lửa vào mỗi kẻ địch bị trúng, mỗi tên lửa gây tối đa 1% Máu tối đa dưới dạng sát thương chuẩn dựa trên quãng đường bay.",
+        "Gây sát thương sẽ bào mòn 1,5% Giáp và Kháng Phép trong 4 giây, tối đa % ở 20 cộng dồn."
       ]
     },
     "zh-CN": {
-      "title": "悠米出动！与爆炸半径",
-      "why": "悠米不奶了，改成在自家队友身上跳房子：每一跳都是位移，现在每一次位移都会爆炸。",
-      "play": "11级前先趴在前排身上，之后在最深入敌阵的两名队友之间来回跳，夹在中间的敌人全都会被轨迹炸到。不出鞋，反正她从不走路。",
-      "tagline": "她把治疗装备卖了，换成六把剑，一双鞋都没有，现在队友之间的地面会爆炸",
+      "title": "星体结界：冷却已移除",
+      "why": "索拉卡不奶了，改行当全场的静音键：她每次治疗都会重置星体结界，敌方全队只能在永无止境的沉默中罚站。",
+      "play": "主升W，再升E，只有当超负荷落在星体结界上时才选它。命中流星坠落，治疗附近的任何人，放下星域，再治疗，一直循环到蓝量耗尽。",
+      "tagline": "奶妈把整个敌方队伍禁言了，而治疗只是她的刷新键",
       "how": [
         [
-          "悠米出动！",
-          "跳向队友算作位移，11级起没有冷却时间，只有落地后的短暂等待，也就是大约每秒一次全新的位移。"
+          "星体结界",
+          "一片星域，范围内所有人沉默1.5秒，然后对留下的人定身最多2秒。它那16秒的冷却时间是唯一让它保持公平的东西。"
         ],
         [
           "海克斯强化",
-          "大地苏醒让每次跳跃都留下一条会爆炸的轨迹，造成随额外攻击力成长的物理伤害，每个敌人每秒一次，刚好和她的跳跃速度一致。玻璃大炮、巨人杀手和男爵之手让每次爆炸更大。"
+          "超负荷会在她释放其他技能时重置星体结界，满级后星之灌注每2秒就能回来一次。狙神飞星每次释放都会给每个敌人砸下一颗流星，魔法飞弹从远处附加基于最大生命值的真实伤害，侵蚀则让每次命中都削减敌人的抗性。"
         ],
         [
           "装备",
-          "轨迹造成的是物理伤害，吃额外攻击力加成，所以她出六把剑。赛瑞尔达的怨恨削掉敌人三分之一护甲，再用幽梦之灵、黯影阔剑和公理圆弧的穿甲把剩下的清空。"
+          "到了60技能急速，治疗会在星域消失前回来，流星坠落会在回春效果结束前回来，所以沉默没有空档，治疗也不耗生命值。炽天使之拥、黯炎火炬和残疫是法力池；视界专注和帝国指令则让远处被定身的目标受到更多伤害。"
         ]
       ],
       "augments": [
-        "你的冲刺、闪烁或传送类技能会留下一条轨迹，在0.75秒后引爆。",
-        "最大生命值降低30%。额外伤害转为真实伤害。",
-        "变小，获得20%移动速度，并根据对方比你大多少，对英雄造成10%到30%的额外伤害。",
-        "获得25%适应之力。附近的友军小兵得到大幅强化。"
+        "使用其他技能会重置所选技能的冷却时间。",
+        "任务：在距离敌方英雄至少600单位时（命中瞬间）用技能命中他们15次（每次施放对每名英雄最多计1次命中）。",
+        "造成技能伤害时会对每个被命中的敌人发射3枚飞弹，每枚根据飞行距离造成最多相当于最大生命值1%的真实伤害。",
+        "造成伤害会削减1.5%护甲和魔法抗性，持续4秒，20层时最高达%。"
       ]
     },
     "zh-TW": {
-      "title": "飛撲抱抱！與爆炸半徑",
-      "why": "悠咪不補血了，改在自己隊友身上玩跳房子：每一跳都是位移，現在每一次位移都會爆炸。",
-      "play": "11級前先黏在前排身上，之後在最深入敵陣的兩名隊友之間來回跳，夾在中間的敵人全都會被軌跡炸到。不出鞋，反正她從不走路。",
-      "tagline": "她把治療裝備賣了，換成六把劍，一雙鞋都沒有，現在隊友之間的地面會爆炸",
+      "title": "寂靜星河：冷卻已移除",
+      "why": "索拉卡不補血了，改行當全場的靜音鍵：她每次治療都會重置寂靜星河，敵方全隊只能在永無止境的沉默中罰站。",
+      "play": "主升W，再升E，只有當輸出超負荷落在寂靜星河上時才選它。命中殞星召喚，治療附近的任何人，放下星域，再治療，一路循環到魔力耗盡。",
+      "tagline": "補師把整個敵方隊伍禁言了，而治療只是她的重置鍵",
       "how": [
         [
-          "飛撲抱抱！",
-          "跳向隊友算作位移，11級起沒有冷卻時間，只有落地後的短暫等待，也就是大約每秒一次全新的位移。"
+          "寂靜星河",
+          "一片星域，範圍內所有人沉默1.5秒，接著對留下的人定身最多2秒。它那16秒的冷卻時間是唯一讓它保持公平的東西。"
         ],
         [
           "強化",
-          "大地覺醒讓每次跳躍都留下一條會爆炸的軌跡，造成隨額外物理攻擊成長的物理傷害，每個敵人每秒一次，剛好和她的跳躍速度一致。玻璃大砲、巨人殺手和巴龍之爪讓每次爆炸更大。"
+          "輸出超負荷會在她施放其他技能時重置寂靜星河，滿級後星界灌注每2秒就能回來一次。超遠射擊每次施放都會對每個敵人砸下一顆流星，魔法導彈從遠處附加依最大生命值計算的真實傷害，侵蝕裝甲則讓每次命中都削減敵人的抗性。"
         ],
         [
           "裝備",
-          "軌跡造成的是物理傷害，吃額外物理攻擊加成，所以她出六把劍。席利妲咒怨削掉敵人三分之一護甲，再用妖夢鬼刀、闇影戰戟和公理弧刃的穿甲把剩下的清空。"
+          "到了60技能加速，治療會在星域消失前回來，殞星召喚會在回春效果結束前回來，所以沉默沒有空檔，治療也不耗生命值。熾天使的擁抱、黑焰火炬和惡意是魔力池；視界專注和帝王命令則讓遠處被定身的目標承受更多傷害。"
         ]
       ],
       "augments": [
-        "你的衝刺、閃現或傳送類技能會留下一道軌跡，在0.75秒後引爆。",
-        "最大生命值降低30%。額外傷害轉為真實傷害。",
-        "變小，獲得20%移動速度，並依對方比你大多少，對英雄造成10%到30%的額外傷害。",
-        "獲得25%適應之力。附近的友軍小兵得到大幅強化。"
+        "使用其他技能會重置所選技能的冷卻時間。",
+        "任務：在距離敵方英雄至少600單位時（命中瞬間）用技能命中他們15次（每次施放對每名英雄最多計1次命中）。",
+        "造成技能傷害時會對每個被命中的敵人發射3枚飛彈，每枚依飛行距離造成最多相當於最大生命值1%的真實傷害。",
+        "造成傷害會削減1.5%護甲和魔法防禦，持續4秒，20層時最高達%。"
       ]
     }
   }

@@ -80,7 +80,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 import buySlot from "@/data/item-buy-slot.json";
 
@@ -732,6 +732,82 @@ describe("build engine", () => {
     expect(p.rules).toContain("ownedDropLeast");
   }, 60_000);
 
+  it("a held converter swaps planned boots for boots it makes strictly better (converterBeats: Purist - Caster)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's Sona 2026-12-11: with Purist - Caster, Berserker's Greaves give 19.5 ability haste against Ionian Boots' 10
+    const game = (champ: string, items: number[] = []) => ({ champ, items, level: 9, gold: 500, t: 600, dead: false });
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
+    const ionian = champs.filter((c) => (c.items ?? []).some((it) => itemId(it.icon) % 10000 === 3158));
+    expect(ionian.length).toBeGreaterThan(5);
+    let checked = 0;
+    for (const c of ionian.slice(0, 12)) {
+      const base = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] });
+      if (!ids(base).includes(3158)) continue;
+      checked++;
+      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [2018] });
+      expect(ids(p), c.id).toContain(3006);
+      expect(ids(p), c.id).not.toContain(3158);
+      expect(p.rules).toContain("converterBeats");
+      expect(p.why[ids(p).indexOf(3006)]).toMatch(/19\.5 ability haste instead of Ionian Boots of Lucidity's 10 ability haste \(gives up 10 summoner spell haste, costs 200 gold more\)/);
+      // owned Ionian Boots stay (selling is the sell tips' call)
+      expect(ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id, [3158]), taken: [2018] }))).toContain(3158);
+    }
+    expect(checked).toBeGreaterThan(5);
+    // other boots aren't beaten (Sorcerer's Shoes keep their pen)
+    const sorc = champs.find((c) => (c.items ?? []).some((it) => itemId(it.icon) % 10000 === 3020))!;
+    expect(plan({ champ: sorc, kinds: k, picks: p0, fit: null, game: game(sorc.id), taken: [2018] }).rules).not.toContain("converterBeats");
+  }, 60_000);
+
+  it("augment cards follow the planned build style (styleAugShift, Projected)", async () => {
+    const p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-11, enchanter Lux: card "Yes, by planned style"
+    const [ck, styles] = Object.entries(STYLE_AUG_SHIFT)[0];
+    const [style, shifts] = Object.entries(styles)[0];
+    const alias = Object.keys(p0.champions).find((a) => a.toLowerCase().replace(/[^a-z]/g, "") === ck)!;
+    const base = rankAugments(p0, alias, []);
+    const styled = rankAugments(p0, alias, [], { style });
+    let checked = 0;
+    for (const [id, pts] of Object.entries(shifts)) {
+      const a = base.find((r) => r.id === Number(id)), b = styled.find((r) => r.id === Number(id));
+      if (!a || !b) continue;
+      checked++;
+      expect(b.styled).toBe(pts);
+      expect(b.score - a.score).toBeCloseTo(pts, 6);
+    }
+    expect(checked).toBeGreaterThan(0);
+    // the default style (the champion's first build) adds nothing
+    const first = p0.builds?.[alias]?.[0]?.[0];
+    if (first) expect(rankAugments(p0, alias, [], { style: first }).every((r) => !r.styled)).toBe(true);
+  }, 60_000);
+
+  it("the simulator tier of converterBeats swaps boots only for its champions (Projected)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's card 2026-12-11 "Ship the 5": e.g. Armored Impact (3049) on Leona and Braum, Plated Steelcaps over Mercury's
+    const game = (champ: string) => ({ champ, items: [], level: 9, gold: 500, t: 600, dead: false });
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
+    let checked = 0;
+    for (const row of CONVERTER_BEATS.filter((r) => r.champions)) {
+      expect(row.why).toMatch(/Projected\.$/);
+      for (const id of row.champions!) {
+        const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+        if (!c) continue;
+        if (!ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] })).includes(row.replaces)) continue;
+        checked++;
+        const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [row.augment] });
+        expect(ids(p), c.id).toContain(row.by);
+        expect(ids(p), c.id).not.toContain(row.replaces);
+        expect(p.why[ids(p).indexOf(row.by)]).toBe(row.why);
+      }
+      // another champion planning the same boots keeps them
+      const other = champs.find((c) => !row.champions!.includes(c.id.toLowerCase().replace(/[^a-z]/g, ""))
+        && ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] })).includes(row.replaces));
+      if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
+    }
+    expect(checked).toBeGreaterThan(0);
+  }, 60_000);
+
   it("an owned item in an earlier later-slot doesn't skip the full path's pick for good (laterPicks: Morgana's Rabadon's)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -954,13 +1030,16 @@ describe("build engine", () => {
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
     // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
-    // (+11.5%) while Infinity Edge and Lord Dominik's after it stay
+    // (+11.5%) while Infinity Edge and the card's other crit items after it stay (since the 2026-12-11 "Data first" card
+    // swaps her card has Statikk Shiv for Lord Dominik's)
     const yunara = champs.find((x) => x.id === "Yunara")!;
     const yp = (taken: number[], stats?: number[]) => plan({ champ: yunara, kinds: k, picks: p0, fit: null, game: { champ: "Yunara", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
     const yBase = yp([]), yCap = yp([1047], [0.5]);
     expect(yBase).toContain(3085);
     expect(yCap).not.toContain(3085);
-    expect(yCap).toEqual(expect.arrayContaining([6672, 3031, 3036]));
+    const yCrit = yBase.filter((i) => i !== 3085 && (k.items[String(i)] ?? []).includes("crit"));
+    expect(yCrit).toContain(3031);
+    expect(yCap).toEqual(expect.arrayContaining([6672, ...yCrit]));
   }, 30_000);
 
   it("Aurora with Ethereal Weapon follows the generic rules, no owner pick: Lich Bane, not Nashor's Tooth (Nico 2026-11-30)", async () => {
@@ -992,15 +1071,17 @@ describe("build engine", () => {
     expect(path("Aurora", [1029])).toContain(3100);
   }, 30_000);
 
-  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {
+  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Corki)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
     const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
-    expect(AUGMENT_OPENS["2016"]?.akshan?.item).toBe(3004);
-    expect(path("Akshan", [])).not.toContain(3004);
-    expect(path("Akshan", [2016])).toContain(3004);
-    expect(go("Akshan", [2016]).rules).toContain("augmentOpens");
+    // Corki, not Akshan: the opening is against the card's Infinity Edge (augment-opens.json "vs"), and since 2026-12-12
+    // Akshan's card swaps Infinity Edge for Voltaic Cyclosword (card-slot-swaps.json, real data only)
+    expect(AUGMENT_OPENS["2016"]?.corki?.item).toBe(3004);
+    expect(path("Corki", [])).not.toContain(3004);
+    expect(path("Corki", [2016])).toContain(3004);
+    expect(go("Corki", [2016]).rules).toContain("augmentOpens");
   }, 30_000);
 
   it("Jeweled Gauntlet's Infinity Edge only goes to champions who buy crit (pairCritFit: Braum, Leona, Lulu)", async () => {
