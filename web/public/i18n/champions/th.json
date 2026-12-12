@@ -512,5 +512,7 @@
  "Estimated: damage per fight {v}% with it, {where}.": "ประมาณ: ดาเมจต่อการต่อสู้ {v}% เมื่อมี ({where})",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "ประมาณ: ฮีลและโล่ {v} ต่อการต่อสู้เมื่อมี ({where})",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "ประมาณ: ควบคุม {v} วินาทีต่อการต่อสู้เมื่อมี ({where})",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "ประมาณ: สัดส่วน{type}ของแชมเปี้ยนนี้ ไม่มี {from}% มี {to}% บนบิลด์ที่พบบ่อยที่สุดในตัวจำลอง"
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "ประมาณ: สัดส่วน{type}ของแชมเปี้ยนนี้ ไม่มี {from}% มี {to}% บนบิลด์ที่พบบ่อยที่สุดในตัวจำลอง",
+ "Tied with #1": "เสมอกับอันดับ 1",
+ "Within noise of the top pick: either is fine.": "ต่างจากตัวเลือกอันดับแรกแค่ระดับความคลาดเคลื่อน: เลือกอันไหนก็ได้"
 }

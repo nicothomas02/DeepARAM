@@ -1971,12 +1971,20 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   display: grid;
   gap: var(--cp-gap, 1rem);
 }
-.cp-tied {
+.cp-tied,
+.tip-btn.cp-tied {
   margin-left: 0.4rem;
   padding: 0 0.4rem;
   border-radius: 6px;
   font-size: 14px;
+  white-space: nowrap;
   background: rgba(127, 127, 127, 0.18);
+}
+/* Its focus tip opens rightward: it sits near the row's left edge, where a leftward tip was cut off. */
+.tip-btn.cp-tied:focus::after {
+  right: auto;
+  left: 0;
+  white-space: normal;
 }
 .cp-style-panel[hidden] {
   display: none;

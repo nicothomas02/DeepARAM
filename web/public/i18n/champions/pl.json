@@ -512,5 +512,7 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Szacunek: obrażenia na walkę {v}% z nim, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Szacunek: {v} leczenia i tarcz na walkę z nim, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Szacunek: {v} s kontroli tłumu na walkę z nim, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Szacunek: udział {type} w obrażeniach tego bohatera, {from}% bez niego, {to}% z nim, na jego najczęstszym buildzie w Symulatorze."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Szacunek: udział {type} w obrażeniach tego bohatera, {from}% bez niego, {to}% z nim, na jego najczęstszym buildzie w Symulatorze.",
+ "Tied with #1": "Remis z nr 1",
+ "Within noise of the top pick: either is fine.": "W granicach szumu względem najlepszego wyboru: oba są w porządku."
 }

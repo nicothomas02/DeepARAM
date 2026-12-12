@@ -512,5 +512,7 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Odhad: poškození za souboj {v} % s ním, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Odhad: {v} léčení a štítů za souboj s ním, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Odhad: {v} s omezení pohybu za souboj s ním, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Odhad: podíl poškození tohoto šampiona, který je {type}: {from} % bez něj, {to} % s ním, na jeho nejčastějším buildu v Simulátoru."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Odhad: podíl poškození tohoto šampiona, který je {type}: {from} % bez něj, {to} % s ním, na jeho nejčastějším buildu v Simulátoru.",
+ "Tied with #1": "Nerozhodně s č. 1",
+ "Within noise of the top pick: either is fine.": "V rámci šumu oproti nejlepší volbě: obojí je v pořádku."
 }
