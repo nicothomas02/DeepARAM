@@ -251,12 +251,13 @@
   },
   "effects": {
    "stack_on": 3,
+   "stack_per_target": 1,
    "stack_max": 12,
    "stack_duration": 5,
    "stack_ad_l1": 1.8,
    "stack_ad_l18": 15.0
   },
-  "why": "Determination: a stack per hit on a champion (5s, up to 12), each 1.5-2.8% AD, doubled at 12 stacks (about 15 AD a stack at 18 counting the doubling evenly); Grim Deliverance passive: 30% armor penetration"
+  "why": "Determination: a stack per champion hit by each attack and ability (5s, up to 12; League wiki Cultivation of War), each 1.5-2.8% AD, doubled at 12 stacks (about 15 AD a stack at 18 counting the doubling evenly); Grim Deliverance passive: 30% armor penetration"
  },
  "Hecarim": {
   "stats": {
@@ -387,9 +388,10 @@
  },
  "Kalista": {
   "effects": {
-   "attack_rate": 0.57
+   "attack_rate": 0.57,
+   "attack_dash": 1
   },
-  "why": "Attack rate 0.57 refit 2026-12-06 with Rend growing per spear (per_stack_calc): both split halves of her 52 archive players fit the same rate (0.55-0.56 seed 7, 0.59-0.60 seed 8), each half's gap under 0.15 points from the other's fit; at 0.45 the held-out half sat 2.8-3.9 points below real. Her physical share drifts from real as the rate rises (-2.4 points at 0.45, -2.9 at 0.57), past the 0.3 tolerance, so part of her gap is still kit (likely on-hit magic high next to her physical damage). Before: attack rate 0.45 from Kalista's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (52 players) the team damage share gap is +13.4, +9.8, +6.5 and +2.4 points at rates 1.0, 0.8, 0.65 and 0.5, and +0.3 at 0.45. Physical share (real 82%) is 81% at 1.0 and 82% at 0.45 (her kit is almost all physical, so it barely moves). With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
+  "why": "Attack rate 0.57 refit 2026-12-06 with Rend growing per spear (per_stack_calc): both split halves of her 52 archive players fit the same rate (0.55-0.56 seed 7, 0.59-0.60 seed 8), each half's gap under 0.15 points from the other's fit; at 0.45 the held-out half sat 2.8-3.9 points below real. Her physical share drifts from real as the rate rises (-2.4 points at 0.45, -2.9 at 0.57), past the 0.3 tolerance, so part of her gap is still kit (likely on-hit magic high next to her physical damage). Before: attack rate 0.45 from Kalista's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (52 players) the team damage share gap is +13.4, +9.8, +6.5 and +2.4 points at rates 1.0, 0.8, 0.65 and 0.5, and +0.3 at 0.45. Physical share (real 82%) is 81% at 1.0 and 82% at 0.45 (her kit is almost all physical, so it barely moves). With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py attack_dash: Martial Poise, she dashes with every attack (League wiki), which sets off dash augments (Swift and Safe, Earthwake, Outlaw's Grit)."
  },
  "Ashe": {
   "effects": {

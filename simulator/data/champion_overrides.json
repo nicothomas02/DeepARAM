@@ -288,9 +288,10 @@
    "buff": {
     "duration": 5,
     "as": 0.3,
-    "ms_pct": 0.15
+    "ms_pct": 0.15,
+    "lifts_as_cap": true
    },
-   "why": "Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted"
+   "why": "Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted. Overcharged raises her attack speed cap to 1.5 + 0.625 x 0.3 and only this attack speed may go past 1.5 (wiki Lightning Crash and Burst Fire notes), so it is lifts_as_cap"
   }
  },
  "Yasuo": {
@@ -384,14 +385,17 @@
  },
  "Gwen": {
   "Q": {
-   "hit_mults": {
-    "MiniSwipeDamage": 5
-   },
-   "why": "Snip Snip! snips 5 times at full stacks before the final cut; the centre of each snip converts 50% to true damage (bin TrueDamageConversion 0.5), and a lone target stands in the centre",
+   "per_stack_calc": "MiniSwipeDamage",
+   "per_stack_offset": 1,
+   "per_stack_max": 4,
+   "per_stack_cashout": 1,
+   "passive_per_hit": true,
+   "why": "Snip Snip! snips once plus once per Snippy stack before the final cut (wiki Template:Data_Gwen/Snip_Snip!: her basic attacks on-hit give a stack for 6 s, up to 4; ability on-hits are not basic attacks, so Ethereal Weapon adds none). Fights start at 0 stacks; she casts it once she has a stack, or when it kills (per_stack_cashout 1; ASSUMPTION fitted on 88 archive Gwens: real true share 13.3%, sim 5v5 11.2% casting at 1 stack, 8.9% waiting for 4, 18.6% with the old always-full 5 snips; stacks don't expire in the sim). The centre of each snip converts 50% to true damage (bin TrueDamageConversion 0.5) and applies A Thousand Cuts (passive_per_hit), and a lone target stands in the centre",
    "true_share": {
     "MiniSwipeDamage": 0.5,
     "FinalSwipeDamage": 0.5
-   }
+   },
+   "stacks_from_minions": true
   },
   "R": {
    "hit_mults": {
@@ -429,17 +433,16 @@
    "heal_dealt": null
   },
   "Q": {
-   "cooldown": 1.75,
-   "hit_mults": {
-    "Damage": 1.09
+   "self_stacks": {
+    "max": 3,
+    "duration": 8,
+    "cooldown_cut": 0.75,
+    "damage": 0.03,
+    "damage_bonus_ad": 0.0003
    },
-   "hit_adds": {
-    "Damage": {
-     "bonus_ad": 0.247
-    }
-   },
-   "why": "Rampage at its usual 3 stacks (8s, refreshed by every hit): base cooldown 4 - 3 x 0.75 = 1.75s and +9% (+9% per 100 bonus AD) damage, linearised at ~105 bonus AD",
-   "spinning": true
+   "why": "Rampage: each cast that hits gives a stack (8s, refreshed by the next hit, up to 3); each cuts the base cooldown of 4s by 0.75s and adds 3% (+3% per 100 bonus AD) damage (League wiki). Fights start at 0 stacks (was: always at 3, cooldown 1.75s and +9% linearised at ~105 bonus AD)",
+   "spinning": true,
+   "stacks_from_minions": true
   }
  },
  "Karthus": {
@@ -732,7 +735,7 @@
    "hit_mults": {
     "Damage": 2
    },
-   "why": "Noxian Guillotine deals double at 5 Hemorrhage stacks, the usual state when Darius ults in a duel"
+   "why": "Noxian Guillotine deals double at 5 Hemorrhage stacks (League wiki: +20% per stack); kept at 5 stacks all fight because Noxian Might gives every champion he hits full stacks once one reaches 5. Building the stacks from his own hits on the target (2026-12-11 test) dropped his true damage to 8.8% of his damage vs 17.8% real (13.6% at full stacks), so the archive backs full stacks"
   }
  },
  "Ekko": {
@@ -3708,8 +3711,8 @@
   "death": {
    "revive_frac": 0.75,
    "revive_delay": 4,
-   "chance": 0.8,
-   "why": "Determination: at 12 stacks, lethal damage puts Zaahen in a 4s resurrection restoring 75% of max Health (120s cooldown, so once a fight); at max stacks most of the time"
+   "needs_stacks": 12,
+   "why": "Determination: lethal damage while at maximum (12) stacks puts Zaahen in a 4s resurrection restoring 75% of max Health (120s cooldown, so once a fight; League wiki Cultivation of War). The stacks are built during the fight from his attacks and ability hits, so it saves him only when he has them (was: an assumed 80% chance)"
   },
   "E": {
    "geometry": {

@@ -27,6 +27,8 @@ pub mod practice {
     use serde_json::Value;
     use tauri::AppHandle;
     pub(crate) const PRACTICE_MODE: &str = "PRACTICETOOL";
+    /// Nothing is read in the Practice Tool here: the watcher keeps its usual pace.
+    pub(crate) const PRACTICE_EVERY: std::time::Duration = std::time::Duration::from_secs(5);
     pub fn tick(_app: &AppHandle, _agent: &ureq::Agent) {}
     #[tauri::command]
     pub fn practice_drills(_app: AppHandle) -> Value {

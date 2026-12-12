@@ -327,5 +327,6 @@
  "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach": "5v5 미니언 웨이브: 1이면 처치 시 재사용 대기시간이 돌아오는 돌진(이렐리아 Q)이 대상이 이미 사거리 안이어도 처치할 수 있는 미니언을 사용",
  "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: 처치 중첩(나서스 Q, 사이온 체력)을 실제 게임에서 각 챔피언이 분당 처치하는 미니언 수로 전투의 게임 시간에 맞춰 계산; 0: 레벨별 추정",
  "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: 직선·범위 스킬샷이 가장 많은 적을 맞히는 적의 위치를 노림(동률이면 집중 대상), 플레이어가 둘을 일렬로 맞추듯이; 0: 항상 집중 대상",
- "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "5v5 외: 혼자 들어오는 적마다 평균 이 초만큼 견제 단계로 시작(둘 다 견제 거리 유지, 궁극기 없음); 0: 끔"
+ "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "5v5 외: 혼자 들어오는 적마다 평균 이 초만큼 견제 단계로 시작(둘 다 견제 거리 유지, 궁극기 없음); 0: 끔",
+ "Share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0": "교전 전에 미니언으로 쌓을 수 있는 스킬 중첩이 전투 시작 시 최대치의 몇 비율인지 (stacks_from_minions: 그웬의 Snippy, 헤카림의 Rampage); 0: 0에서 시작"
 }

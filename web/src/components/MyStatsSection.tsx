@@ -2,7 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { ACCOUNT_EVENT, signedIn } from "@/lib/account-sync";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useT } from "./I18n";
 import AppStats from "./AppStats";
 import AdviceScorecard from "./AdviceScorecard";

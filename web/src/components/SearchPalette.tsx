@@ -1,7 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useItemWords, useNames, useT, type NameKind } from "./I18n";
 import { rankSearch } from "@/lib/search-rank";
 
@@ -103,6 +104,22 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
     load();
   }, [open, load]);
 
+  // Closes on Escape wherever the focus is (a tap on a phone takes it out of the box), on Back or Forward, and on any
+  // route change: the palette sits in the layout, so it stayed open over the next page (Nico 2026-12-11, phones).
+  const path = usePathname();
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onPop = () => setOpen(false);
+    addEventListener("keydown", onKey);
+    addEventListener("popstate", onPop);
+    return () => {
+      removeEventListener("keydown", onKey);
+      removeEventListener("popstate", onPop);
+    };
+  }, [open]);
+
   const searchKey = useSearchKey();
 
   let group = "";
@@ -116,54 +133,63 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
         <span className="search-label">{t("Search")}</span>
         <kbd>{searchKey}</kbd>
       </button>
-      {open && (
-        <div className="palette-bg" onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}>
-          <div className="palette" role="dialog" aria-label={t("Search")}>
-            <input
-              ref={input}
-              value={query}
-              placeholder={t("Search a champion, augment, item or page")}
-              aria-label={t("Search")}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setSel(0);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Escape") setOpen(false);
-                else if (e.key === "ArrowDown") {
-                  e.preventDefault();
-                  setSel((s) => Math.min(s + 1, shown.length - 1));
-                } else if (e.key === "ArrowUp") {
-                  e.preventDefault();
-                  setSel((s) => Math.max(s - 1, 0));
-                } else if (e.key === "Enter") {
-                  e.preventDefault();
-                  go(sel);
-                }
-              }}
-            />
-            <ul>
-              {shown.length === 0 && <li className="palette-group">{loaded === "yes" ? t("No matches") : t("Loading…")}</li>}
-              {shown.map((it, i) => {
-                const head = it.group !== group ? (group = it.group) : null;
-                return (
-                  <li key={`${it.group}-${it.name}`}>
-                    {head && <p className="palette-group">{t(head)}</p>}
-                    <button type="button" data-active={i === sel || undefined} onMouseEnter={() => setSel(i)} onClick={() => go(i)}>
-                      {it.icon && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={it.icon} alt="" width={22} height={22} loading="lazy" />
-                      )}
-                      {local(it)}
-                      <span>{hintText(it.hint, t)}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      )}
+      {/* On the page itself, not inside the header: the header's backdrop blur makes it the box a fixed child fills, so
+          the backdrop covered only the header and a tap below it went to the page underneath (Nico 2026-12-11). */}
+      {open &&
+        createPortal(
+          <div className="palette-bg" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+            <div className="palette" role="dialog" aria-label={t("Search")}>
+              {/* Touch screens only (globals.css): a keyboard has Escape. */}
+              <button type="button" className="palette-close" aria-label={t("Close")} onClick={() => setOpen(false)}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+              <input
+                ref={input}
+                value={query}
+                placeholder={t("Search a champion, augment, item or page")}
+                aria-label={t("Search")}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSel(0);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    setSel((s) => Math.min(s + 1, shown.length - 1));
+                  } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    setSel((s) => Math.max(s - 1, 0));
+                  } else if (e.key === "Enter") {
+                    e.preventDefault();
+                    go(sel);
+                  }
+                }}
+              />
+              <ul>
+                {shown.length === 0 && <li className="palette-group">{loaded === "yes" ? t("No matches") : t("Loading…")}</li>}
+                {shown.map((it, i) => {
+                  const head = it.group !== group ? (group = it.group) : null;
+                  return (
+                    <li key={`${it.group}-${it.name}`}>
+                      {head && <p className="palette-group">{t(head)}</p>}
+                      <button type="button" data-active={i === sel || undefined} onMouseEnter={() => setSel(i)} onClick={() => go(i)}>
+                        {it.icon && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={it.icon} alt="" width={22} height={22} loading="lazy" />
+                        )}
+                        {local(it)}
+                        <span>{hintText(it.hint, t)}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

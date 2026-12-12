@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import RowLink from "@/components/RowLink";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";

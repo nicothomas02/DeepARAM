@@ -149,6 +149,7 @@ struct Ability {
     double uptime = 0;   // an on-hit buff lasting this long each cooldown (Kog'Maw W, 8 s): its hits count for that share
     bool lockCasts = false;  // its lock holds your attacks only: other abilities can be cast meanwhile (Vladimir E's charge)
     int marks = 1;       // Mark of the Storm marks one cast puts on each enemy hit (Kennen R: 6 bolts)
+    bool minionStacks = false;  // its stacks can be built on minions before the fight (stacks_from_minions; model key prefight_stacks)
     bool once = false;   // cast once a fight (Quinn R: flown in out of combat before the fight)
     bool takedownCast = false;  // its active needs a takedown first (Bel'Veth R's Void Coral): cast as the takedown happens
     // A placed toggle (Anivia R): the area stays where it was put, deals placedForming of its damage while it
@@ -167,6 +168,21 @@ struct Ability {
     double recastGap = 0, recastWindow = 0;
     int afterAttacks = 0; // > 0: cast only once this many attacks have hit the target since its last cast (stacks to build: Twitch E)
     std::string perStackCalc;
+    // Per-stack hit count: the hit counts (stacks, capped at perStackMax when > 0) + perStackOffset times (Kalista's Rend
+    // -1: spears beyond the first; Gwen's Snip Snip! +1: one snip plus one per Snippy stack, at most 4).
+    int perStackOffset = -1, perStackMax = 0;
+    // perStackShare > 0: the hit is worth 1 + perStackShare x stacks (capped at perStackMax) instead of a count (Darius R:
+    // +20% per Hemorrhage stack). perStackFromHits > 0: the stacks are the target's own, from your attacks and ability
+    // hits on it, each lasting this many seconds and refreshed by the next (Hemorrhage), not used up by the cast.
+    double perStackShare = 0, perStackFromHits = 0;
+    // Self stacks an ability builds when it hits (Hecarim's Rampage): up to selfStackMax, lasting selfStackDuration
+    // (refreshed on hit); each cuts the base cooldown by selfStackCd seconds and adds selfStackDmg (+ selfStackDmgBonusAd
+    // per bonus AD) to its damage. Fights start at 0.
+    int selfStackMax = 0;
+    double selfStackDuration = 0, selfStackCd = 0, selfStackDmg = 0, selfStackDmgBonusAd = 0;
+    // passivePerHit: the champion's ability-triggered passive goes off once per damage instance of the cast on the main
+    // target (each per-stack hit counting as many times as it lands: Gwen's Snip Snip! snips), not once a cast.
+    bool passivePerHit = false;
     int perStackCashout = 0;  // per-stack ability: also cast at this many stacks without a kill (0: only when it kills)  // this hit counts once per stack beyond the first: the attacks on the target since the last cast (Kalista's Rend spears)
     double ramp = 0;    // on-hit passives: each proc on the same target adds a stack that multiplies the damage,
                         // lost after this many seconds without a hit (Bel'Veth R)
@@ -247,6 +263,7 @@ struct Ability {
     // A buff on yourself when cast, for buffDuration seconds: bonus attack speed, attack damage
     // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp, healing received, and
     // bonus move speed (a share, plus buffMsAp per AP: Viego's Harrowed Path).
+    bool buffLiftsAsCap = false;  // its attack speed may go past the kit's own cap (Zeri R), see updateAs
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
     Bag buffStats;  // every number of the buff, for the generic stats (ms, ms_pct, armor, mr, ap) and their ratios
     bool toTerrain = false;
@@ -373,8 +390,10 @@ struct ChampionKit {
     std::string combo;  // recommended cast order, e.g. "EQRW" (data/combos.json); empty = by damage
     // Cheating death once a fight (Karthus, Sion, Zilean R, Anivia's egg...): keep acting for
     // deathAct seconds before dying, or go down for reviveDelay seconds and come back with
-    // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up).
+    // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up). deathNeedsStacks: only while
+    // the kit's own stacks (kit "stack_" keys) are at least that many, as built during this fight (Zaahen at 12).
     double deathAct = 0, reviveFrac = 0, reviveDelay = 0, deathChance = 1;
+    int deathNeedsStacks = 0;
     bool deathNeedsR = false;
     bool reviveUntargetable = false;  // while down to revive it's also untargetable (targetability.json "revives")
     // While acting on after death (Sion's Glory in Death): fixed attack speed, on-hit damage from the
@@ -619,6 +638,10 @@ struct Rules {
     // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
     // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
     double aimMost = 0;
+    // Stacks an ability can build on minions before a trade (Nico 2026-12-11: Gwen's Snippy, Hecarim's Rampage): the
+    // share of their maximum held when the fight starts, on abilities marked stacks_from_minions. Model key
+    // prefight_stacks; 0: every fight starts at 0 stacks.
+    double prefightStacks = 0;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];

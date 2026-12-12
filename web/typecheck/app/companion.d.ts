@@ -109,28 +109,48 @@ interface CompTrendGame {
   kp: number;
   deathsPer10: number;
 }
-/** practice_drills (owner's PC, apps/desktop/src-tauri/src/practice.rs): Practice Tool drills and their verdicts. */
-interface CompDrillStep {
-  step: string;
-  level: number;
-  items: number[];
+/** practice_drills (owner's PC, apps/desktop/src-tauri/src/practice.rs): Practice Tool sessions and verdicts. */
+interface CompSessionStep {
+  step: "alone" | "context" | "item";
+  items?: number[];
   names?: string[];
+  id?: string;
+  item?: { key: string; id: number; name: string };
+  why?: "worst" | "miss" | "usual";
+  checks?: string[];
   expect: Record<string, number>;
 }
-interface CompDrill {
+interface CompItemVerdict {
+  id: string;
+  status: "match" | "off";
+  off?: string[];
+  itemStep?: Record<string, [number, number]>;
+}
+interface CompSession {
   id: string;
   champ: string;
   champName: string;
+  championId: number;
+  level: number;
+  games: number;
+  steps: CompSessionStep[];
+  verdict: { read: boolean[]; items: (CompItemVerdict | null)[]; aloneOff?: string[] };
+}
+interface CompDrillDone {
+  champ: string;
+  champName: string;
   item: { key: string; id: number; name: string };
-  checks: string[];
-  steps: CompDrillStep[];
-  verdict: { read: boolean[]; status?: "match" | "off"; off?: string[]; itemStep?: Record<string, [number, number]>; aloneOff?: string[] };
+  why?: string;
+  status: "match" | "off";
+  off?: string[];
+  itemStep?: Record<string, [number, number]>;
 }
 interface CompDrills {
   date: string;
   level: number;
-  done: CompDrill[];
-  open: CompDrill[];
+  done: CompDrillDone[];
+  open: CompSession[];
+  left: number;
 }
 interface CompTrends {
   sharing?: boolean;

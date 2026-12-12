@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import EstMark from "@/components/EstMark";
 import { Breadcrumbs } from "@/components/JsonLd";
-import Link from "next/link";
+import Link from "@/components/Link";
 import RowLink from "@/components/RowLink";
 import { notFound } from "next/navigation";
 import { augmentBySlug, augmentPages } from "@/lib/augments";
