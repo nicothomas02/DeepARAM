@@ -10954,7 +10954,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "sword_attack_mult": 1.5
+    }
+   }
   },
   {
    "id": "Gwen",

@@ -1697,6 +1697,7 @@ private:
     bool ranged_ = false, noUlt_ = false, ultOnlyHaste_ = false, hasDash_ = false, hasImmobilize_ = false;
     bool inMark_ = false, rWindowTrue_ = false, windowPending_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
+    bool swordMelee_ = false;  // Draw Your Sword made a ranged kit melee
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
     double lowHealPerSec_ = 0, lowHealUntil_ = -1;  // Dawnbringer's Resolve's heal over low_heal_over seconds
     // 5v5: heals over time on you (Soraka Q, Janna R, Milio W): Health a second, until when, and the teammate slot
@@ -2322,6 +2323,7 @@ private:
         if (FX("sword_ad") > 0) {
             const double floor = FXOR("sword_floor", 500), ceil = FXOR("sword_ceiling", 650);
             sword = 1.0 + std::clamp((attackRange_ - floor) / std::max(1.0, ceil - floor), 0.0, 1.0);
+            swordMelee_ = attackRange_ > FX("sword_range");
             if (attackRange_ > FX("sword_range")) { attackRange_ = FX("sword_range"); ranged_ = false; }
         }
         if (FX("attack_range_set") > attackRange_ && sc_.level >= FX("attack_range_level")) {  // Kayle: ranged from level 6
@@ -5550,6 +5552,11 @@ private:
             for (auto& tr : trigs_)
                 if (static_cast<int>(get(*tr.fx, "trig_on")) == OnChannel) fireTrig(tr, nullptr, a.lock, a.lock + 0.5);
         if (a.slot == 'R') { onUltimate(shot.hits); itemUltimate(); }
+        // trig_arm_bound: only the augment's own ability, when it hits a champion, arms it (CRIMSON COBALT: "Enemy
+        // champions damaged by [the ability] are marked for 4 seconds. Attacking a marked enemy consumes the mark").
+        if (!targets.empty() && !a.hits.empty())
+            for (auto& tr : trigs_)
+                if (get(*tr.fx, "trig_arm_bound") > 0 && castingBound(*tr.fx)) tr.armedAt = t_;
         curSlot_ = 0;
         curIdx_ = static_cast<size_t>(-1);
         passivesCast(chain ? 1 : a.casts, !targets.empty() && !a.hits.empty());
@@ -5558,7 +5565,7 @@ private:
             spellbladeArmedAt_ = t_;
         }
         for (auto& tr : trigs_)
-            if (get(*tr.fx, "trig_cast_window") > 0) tr.armedAt = t_;
+            if (get(*tr.fx, "trig_cast_window") > 0 && get(*tr.fx, "trig_arm_bound") <= 0) tr.armedAt = t_;
     }
     // An on-hit empowered attack (The Boom and the Bass, Sap Magic) puts its on-hit effect on that attack's bolts
     // too (Runaan's Hurricane's bolts: Nico, in game 2026-12-04, Zeri with The Boom and the Bass).
@@ -5922,7 +5929,9 @@ private:
         }
         // attack_ad_mult / attack_onhit_mult: attacks that are really something else (Azir's soldier stabs:
         // no physical hit of their own, on-hit effects at 50%; the stab is an onhit_every ability).
-        const double attackRaw = ad_ * attackMult_ * FXOR("attack_ad_mult", 1.0) * hitMult;
+        // sword_attack_mult: a spread attack whose every bullet lands at melee range (Graves' New Destiny with Draw Your
+        // Sword; kit_passives.json).
+        const double attackRaw = ad_ * attackMult_ * FXOR("attack_ad_mult", 1.0) * hitMult * (swordMelee_ ? FXOR("sword_attack_mult", 1.0) : 1.0);
         const double hit = deal(e, attackRaw, DamageType::Physical, SrcAttack, true);
         if (crit && FX("crit_bonus_magic") > 0)  // Yunara's Vow of the First Lands: part of the crit as magic
             deal(e, attackRaw * (FX("crit_bonus_magic") + FX("crit_bonus_magic_per_ap") * ap_), DamageType::Magic,
@@ -5974,7 +5983,7 @@ private:
         for (const auto& ab : ch_.abilities)
             if (ab.castEveryAttacks > 0 && attackCastN_++ % ab.castEveryAttacks == 0)
                 for (auto& tr : trigs_)
-                    if (get(*tr.fx, "trig_cast_window") > 0) tr.armedAt = t_;
+                    if (get(*tr.fx, "trig_cast_window") > 0 && get(*tr.fx, "trig_arm_bound") <= 0) tr.armedAt = t_;
         if (cleanCuts_ > 0 && t_ < cleanCutsUntil_) {  // Clean Cuts: this attack shoots a Feather that stays planted
             --cleanCuts_;
             feathers_.push_back(t_ + FX("feather_duration"));

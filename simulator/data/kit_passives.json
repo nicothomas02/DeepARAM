@@ -580,5 +580,11 @@
    "mark_window": 6
   },
   "why": "Mark of the Storm: each ability hit marks the enemy for 6 s (MarkDuration); the third mark stuns it for 1.25 s (StunDuration), or 0.5 s if it was stunned by the marks in the last 6 s (ReducedStunDuration, DiminishingReturnDuration; game file KennenPassive). Slicing Maelstrom's 6 bolts mark 6 times (marks in champion_overrides.json). ASSUMPTION: Electrical Surge's every-5th-attack mark is left out, and all of a cast's marks land at once"
+ },
+ "Graves": {
+  "effects": {
+   "sword_attack_mult": 1.5
+  },
+  "why": "New Destiny (bin GravesPassive): each attack fires 4 bullets; the first on a target deals SingleBulletDamage, each later one a third of it (MultiBulletDamage = 0.333 x single), and bullets stop on the first unit hit. The simulator's attack stands for about 2 bullets landing at range (as Quickdraw's note: about 2 pellets hit per attack). With Draw Your Sword he fights in melee range, where all 4 land (Nico 2026-12-12: 'graves guarantees all pellets hit'): (1 + 3 x 0.333) / (1 + 0.333) = 1.5 times the attack. ASSUMPTION: 2 of 4 bullets at range"
  }
 }

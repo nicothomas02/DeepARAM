@@ -10766,7 +10766,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9115
+    "mark": 0.9143
    },
    "takedowns_pm": 1.952,
    "resource": {
@@ -10953,7 +10953,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "sword_attack_mult": 1.5
+    }
+   }
   },
   {
    "id": "Gwen",
