@@ -675,5 +675,14 @@
  "Winter's Approach becomes Fimbulwinter and shields her again on every immobilize, and Spirit Visage makes every shield bigger. Heartsteel, Jak'Sho and Unending Despair add the Health and resistances.": "혹한의 손길은 종말의 겨울이 되어 이동 불가를 걸 때마다 다시 보호막을 씌워 주고, 정령의 형상은 모든 보호막을 키운다. 강철심장, 해신 작쇼, 끝없는 절망이 체력과 저항력을 더한다.",
  "Immobilizing an enemy champion grants 30 max Health. If taken as your second Augment, starts with Health.": "적 챔피언에게 이동 불가를 걸면 최대 체력 30을 얻습니다. 두 번째 증강으로 선택하면 체력을 가지고 시작합니다.",
  "Find an item": "아이템 찾기",
- "Find an augment": "증강 찾기"
+ "Find an augment": "증강 찾기",
+ "Equinox: Cooldown Removed": "별의 균형: 재사용 대기시간 삭제",
+ "Soraka quits healing and becomes the lobby's mute button: every heal she casts reloads Equinox, so the enemy team stands in a silence that never ends.": "소라카는 치유를 때려치우고 로비의 음소거 버튼이 된다. 치유를 쓸 때마다 별의 균형이 재충전되어, 적 팀은 끝나지 않는 침묵 속에 서 있게 된다.",
+ "Max W, then E, and take Overloaded only when it lands on Equinox. Land Starcall, heal anyone nearby, drop a starfield, heal again, and keep going until the mana runs out.": "W 먼저, 그다음 E를 마스터하고, 과충전은 별의 균형에 붙을 때만 선택하세요. 별부름을 맞히고, 근처 아무나 치유하고, 별밭을 깔고, 다시 치유하고, 마나가 바닥날 때까지 반복하세요.",
+ "The healer muted the whole enemy team, and the heal is just her reload button": "힐러가 적 팀 전체를 음소거했고, 치유는 그냥 재장전 버튼일 뿐",
+ "Equinox": "별의 균형",
+ "A starfield that silences everyone inside for 1.5 seconds, then roots whoever stayed for up to 2. Its 16-second cooldown was the only thing keeping it fair.": "안에 있는 모두를 1.5초 동안 침묵시키고, 남아 있는 대상을 최대 2초 동안 속박하는 별밭. 16초 재사용 대기시간이 유일한 균형 장치였다.",
+ "Overloaded resets Equinox whenever she casts another ability, and at max rank Astral Infusion is back every 2 seconds. From Downtown drops a meteor per enemy per cast, Magic Missile adds max Health true damage from range, and Erosion strips resistances with every hit.": "과충전은 다른 스킬을 쓸 때마다 별의 균형을 초기화하고, 최대 랭크에서는 은하의 마력이 2초마다 돌아온다. 초장거리 저격은 시전할 때마다 적 한 명당 운석 하나를 떨어뜨리고, 마법 미사일은 먼 거리에서 최대 체력 비례 고정 피해를 더하며, 부식은 적중할 때마다 저항력을 깎는다.",
+ "At 60 Ability Haste the heal is back before a starfield fades and Starcall before its Rejuvenation ends, so the silence has no gap and the heal costs no Health. Seraph's Embrace, Blackfire Torch and Malignance are the mana tank; Horizon Focus and Imperial Mandate make far-away, rooted targets take more.": "스킬 가속 60이면 별밭이 사라지기 전에 치유가 돌아오고 별부름은 재생이 끝나기 전에 돌아오므로, 침묵에 빈틈이 없고 치유에 체력 비용도 들지 않는다. 대천사의 포옹, 어둠불꽃 횃불, 악의가 마나 탱크 역할을 하고, 지평선의 초점과 제국의 명령 덕분에 멀리 있는 속박된 대상은 더 아프게 맞는다.",
+ "Quest: Hit enemy champions with abilities while located at least 600 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance).": "퀘스트: 적 챔피언과 (적중 시점에) 600 유닛 이상 떨어진 상태에서 스킬로 적 챔피언을 15번 적중시키세요 (시전 1회당 챔피언 1명에 최대 1회 적중만 집계)."
 }
