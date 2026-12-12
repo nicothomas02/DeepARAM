@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import sys
 
 import pytest
@@ -26,8 +27,42 @@ def test_removed_augments_join_the_live_ones():
     assert "critical_missile" in merged and "critical_missile" not in live
     assert removed[old["critical_missile"]["id"]] == "critical_missile"
     assert not set(removed.values()) & set(live)
+    shutil.rmtree(extra[3])  # replay() removes it; called alone, the test does
 
 
 def test_a_given_game_data_folder_is_left_alone():
     extra, removed = archive_check.with_removed_augments(["--game-data", "data/pbe"])
     assert extra == ["--game-data", "data/pbe"] and removed == {}
+
+
+def test_a_game_with_a_removed_augment_replays(tmp_path):
+    """End to end: one made-up game where a player holds Critical Missile (removed) replays without errors, and the
+    scratch augments folder lives in the data folder (a simulator that can't see the system temp folder, as on the
+    XPS runner, still finds it) and is gone afterwards."""
+    if not (SIM_DIR / "mayhem_sim").exists():
+        pytest.skip("simulator not built")
+    old = load_json(DATA_DIR / "removed" / "augments.json")["augments"]
+    champs = [c["champion_id"] for c in load_json(DATA_DIR / "champions.json")["champions"]][:10]
+    players = [{"game": 1, "patch": "16.24", "champion_id": c, "win": i < 5, "side": 100 if i < 5 else 200,
+                "augments": [old["critical_missile"]["id"]] if i == 0 else [], "starting_items": [],
+                "items_in_order": []} for i, c in enumerate(champs)]
+    damage = [{"game": 1, "champion_id": c, "physical": 1000.0, "magic": 500.0, "true": 100.0} for c in champs]
+    pp, dp = tmp_path / "players.json", tmp_path / "damage.json"
+    pp.write_text(json.dumps(players))
+    dp.write_text(json.dumps(damage))
+    seen = []
+    real = archive_check.with_removed_augments
+
+    def spy(extra):
+        out = real(extra)
+        seen.append(out[0][-1])
+        return out
+    archive_check.with_removed_augments = spy
+    try:
+        rows, replayed, errors, errs = archive_check.replay(str(pp), str(dp), trials="2")
+    finally:
+        archive_check.with_removed_augments = real
+    assert errors == 0, errs
+    assert replayed == 1 and len(rows) == 10
+    assert os.path.dirname(seen[0]) == os.path.abspath(DATA_DIR)
+    assert not os.path.exists(seen[0])

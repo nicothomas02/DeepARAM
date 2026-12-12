@@ -27,6 +27,7 @@ import concurrent.futures as cf
 import json
 import os
 import re
+import shutil
 import statistics as st
 import subprocess
 import sys
@@ -54,12 +55,15 @@ def with_removed_augments(extra):
     removed = os.path.join(data, "removed", "augments.json")
     if "--game-data" in extra or not os.path.exists(removed):
         return extra, {}
-    live = json.load(open(os.path.join(data, "augments.json")))
+    live = json.load(open(os.path.join(data, "augments.json"), encoding="utf-8"))
     ids = {v["id"] for v in live["augments"].values()}
-    old = {k: v for k, v in json.load(open(removed))["augments"].items() if k not in live["augments"] and v["id"] not in ids}
+    old = {k: v for k, v in json.load(open(removed, encoding="utf-8"))["augments"].items() if k not in live["augments"] and v["id"] not in ids}
     live["augments"].update(old)
-    d = tempfile.mkdtemp(prefix="replay-augs-")
-    with open(os.path.join(d, "augments.json"), "w") as f:
+    # The scratch folder sits inside the data folder, not the system temp folder: a simulator that can't see the
+    # system temp folder (the XPS runner, 2026-12-12: every game failed until the file was copied into data/) still
+    # finds it. replay() removes it when done.
+    d = tempfile.mkdtemp(prefix=".replay-augs-", dir=data)
+    with open(os.path.join(d, "augments.json"), "w", encoding="utf-8") as f:
         json.dump(live, f)
     return extra + ["--game-data", d], {v["id"]: k for k, v in old.items()}
 
@@ -73,7 +77,16 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
     seed: the simulator seed for every game, or a function of the game id (tools/gate.py gives each game its own, so
     the simulator's random draws are independent across games and resampling games covers their noise)."""
     sim = sim or os.path.join(SIM, "mayhem_sim")
-    extra, removed_ids = with_removed_augments(list(extra))
+    given = list(extra)
+    extra, removed_ids = with_removed_augments(given)
+    try:
+        return _replay(players_path, damage_path, trials, extra, removed_ids, patches, sim, upto, augs_upto, seed)
+    finally:
+        if len(extra) > len(given):  # the scratch --game-data folder with_removed_augments made
+            shutil.rmtree(extra[-1], ignore_errors=True)
+
+
+def _replay(players_path, damage_path, trials, extra, removed_ids, patches, sim, upto, augs_upto, seed):
     by_id, aug_by_id = load()
     aug_by_id.update(removed_ids)
     items_data = json.load(open(os.path.join(SIM, "data", "items.json")))["items"]
