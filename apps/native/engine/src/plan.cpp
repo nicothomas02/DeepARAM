@@ -1671,7 +1671,14 @@ void PlanRun::converters() {
     const auto j = last_core_free(claimed);
     bool mustInCore = false;
     if (!j) for (const Val& x : slice(build, 0, coreLen)) if (must.has(iid(x))) { mustInCore = true; break; }
-    if (!j && mustInCore) {
+    // converterTiming: an item the simulator times past every core legendary joins right after the core
+    const Val simAt = conv_pays(a, *id);
+    double coreLegs = 0;
+    for (const Val& x : slice(build, 0, coreLen)) if (!bootIds.has(iid(x))) coreLegs += 1;
+    if (simAt.is_num() && simAt.num() > coreLegs) {
+      insert_after_core(it);
+      applied("converterTiming");
+    } else if (!j && mustInCore) {
       insert_after_core(it);
       applied("mustCore");
     } else if (!j) {
