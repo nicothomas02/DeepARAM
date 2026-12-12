@@ -1,6 +1,6 @@
 {
  "about": "Matches behind each patch's stats: real counts from AramHex where it has the patch (source: aramhex), else estimated from 101's day-to-day win-rate noise (data/stats/games.py). A champion's games = pick_rate x matches; an item's or a teammate pair's = its share x the champion's games.",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "median_per_day": 3971116,
  "patches": {
   "15.21": {
@@ -165,8 +165,8 @@
    "source": "aramhex"
   },
   "16.24": {
-   "days": 1,
-   "per_day": 4769761,
+   "days": 2,
+   "per_day": 2384880,
    "matches": 4769761,
    "estimated": false,
    "source": "aramhex"
