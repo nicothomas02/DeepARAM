@@ -665,13 +665,14 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
       const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: [], level: 11, t: 600, enemies: mages }, taken: [] });
       return { swap: out.swaps.some((x) => E.itemId(x.item.icon) === 3111), pointer: out.pointers.some((x) => E.itemId(x.item.icon) === 3111), rules: out.rules };
     };
-    // Xerath (Sorcerer's Shoes) loses 7% damage per fight with Mercury's; Aatrox (Gluttonous Greaves) gains 6%
+    // Xerath (Sorcerer's Shoes) loses 7% damage per fight with Mercury's; Camille gains 3% (Aatrox gains 6%, but since
+    // his tank style took the default, 2026-12-11 styleContender, his path holds Mercury's already)
     expect(E.bootsCost("Xerath", 3111)!).toBeLessThan(-1);
-    expect(E.bootsCost("Aatrox", 3111)!).toBeGreaterThan(1);
+    expect(E.bootsCost("Camille", 3111)!).toBeGreaterThan(1);
     const x = run("Xerath");
     expect(x.swap).toBe(false);
     expect(x.rules).toContain("bootsTradeoff");
-    expect(run("Aatrox").swap).toBe(true);
+    expect(run("Camille").swap).toBe(true);
     E.RULES.bootsTradeoff.on = false;
     try { expect(run("Xerath").swap).toBe(true); } finally { E.RULES.bootsTradeoff.on = true; }
   });

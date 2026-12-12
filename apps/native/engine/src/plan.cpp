@@ -344,6 +344,7 @@ struct PlanRun {
   std::vector<Val> timing;  // {item, because}
   RefSet softTimed;  // timing from augmentShift alone: pen timing (lateBuys, penSecond) overrides it
   RefMap<double> convSlot;
+  RefMap<std::string> beatsWhy;
   RefMap<std::string> convWhy;
   RefMap<std::string> typeWhy;
   NumMap<std::string> upgraded;
@@ -702,6 +703,7 @@ struct PlanRun {
   void converters();
   void destiny_core();
   void quests();
+  void converter_beats();
   void drop_clashes();
   void next_order();
   void next_timing();
@@ -1925,6 +1927,40 @@ void PlanRun::quests() {
   }
 }
 
+// converterBeats: an item a held augment's conversion makes strictly better than a planned one of its kind takes that
+// one's place. Not an item you own, and never next to something it can't be owned with.
+void PlanRun::converter_beats() {
+  if (!(rule("converterBeats") && k.truthy())) return;
+  for (const Val& p : each(CONVERTER_BEATS())) {
+    const double by = p.get("by").num(), was = p.get("replaces").num();
+    if (!taken_has(p.get("augment").num()) || !recipe(by).truthy() || owned.has(was)) continue;
+    if (p.has("champions")) {  // simulator tier: only these champions
+      bool mine = false;
+      for (const Val& c : each(p.get("champions"))) if (c.str() == gkey) { mine = true; break; }
+      if (!mine) continue;
+    }
+    long j = -1;
+    for (size_t n = 0; n < build.size(); ++n) if (owned_id(iid(build[n])) == was) { j = static_cast<long>(n); break; }
+    if (j < 0) continue;
+    bool dup = false;
+    for (size_t n = 0; n < build.size(); ++n) if (static_cast<long>(n) != j && owned_id(iid(build[n])) == by) { dup = true; break; }
+    if (dup) continue;
+    bool clash = false;
+    for (double o : owned.list()) if (o != was && !TIER1_BOOTS.has(o) && rules.clash(o, by)) { clash = true; break; }
+    if (clash) continue;
+    const Val it = named(recipe(by).get(0), prefix_of(build) + js::num_str(220000 + by) + ".png");
+    build[static_cast<size_t>(j)] = it;
+    std::string gives;
+    for (const Val& g : each(p.get("givesUp"))) gives += (gives.empty() ? "" : " and ") + g.str();
+    std::string cost = gives.empty() ? "" : "gives up " + gives;
+    if (p.get("gold").num() > 0) cost += (cost.empty() ? "" : ", ") + std::string("costs ") + js::num_str(p.get("gold").num()) + " gold more";
+    if (p.has("why")) { beatsWhy.set(it, p.get("why").str()); applied("converterBeats"); continue; }
+    beatsWhy.set(it, p.get("augmentName").str() + ": " + p.get("now").str() + " instead of " + recipe(was).get(0).str() + "'s " +
+                         p.get("was").str() + (cost.empty() ? "" : " (" + cost + ")") + ".");
+    applied("converterBeats");
+  }
+}
+
 // An unbought build item that can't be owned with something you have leaves.
 void PlanRun::drop_clashes() {
   if (!k.truthy()) return;
@@ -2895,7 +2931,8 @@ std::string PlanRun::why_of(const Val& it, size_t i0) {
   Val tm;
   for (const Val& t : timing) if (same(t.get("item"), it)) { tm = t; break; }
   std::string b;
-  if (const std::string* cw = convWhy.find(it)) b = *cw;
+  if (const std::string* bw = beatsWhy.find(it)) b = *bw;
+  else if (const std::string* cw = convWhy.find(it)) b = *cw;
   else if (const std::string* tw = typeWhy.find(it)) b = *tw;
   else if (route.truthy() && !picked.get("style").truthy()) {
     if (i < coreLen) {
@@ -3482,6 +3519,7 @@ Val plan(const Val& input) {
   p.converters();
   p.destiny_core();
   p.quests();
+  p.converter_beats();
   p.drop_clashes();
   p.next_order();
   p.next_timing();

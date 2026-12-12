@@ -11,7 +11,6 @@ import { radarFor } from "@/lib/radar";
 import { bySet } from "@/lib/sets";
 import { champStats, type PatchRow } from "@/lib/tiers";
 import { cardFor, type HistFile } from "@/lib/timeframe";
-import { SITUATIONS } from "@/lib/situations";
 import { getParam, setParams } from "@/lib/url-state";
 import { patchName } from "@/lib/patch-name";
 import { POOLED_TIP } from "@/components/champion/PooledTag";
@@ -373,39 +372,6 @@ export function TfCard({ alias, patches, matches, children }: Common) {
               info={info}
               title={(card.core!.full ?? []).length ? "Items 4 to 6" : undefined}
             />
-          )}
-          {card.situational.length > 0 && (
-            <div className="cp-best cp-best-wide cp-best-sit">
-              <h4>
-                <T ns="champions">Situational items</T>
-              </h4>
-              <ul className="cp-sit-rows">
-                {card.situational.map((s) => {
-                  const [best, ...alts] = s.options.slice(0, 3);
-                  return (
-                    <li key={s.situation}>
-                      <span className="cp-sit-when">
-                        <T ns="champions">{SITUATIONS[s.situation]}</T>
-                      </span>
-                      <span className="cp-sit-best">{best && <ItemIcon id={best.items[0]} info={info} named />}</span>
-                      <span className="cp-sit-alt">
-                        {alts.length > 0 && (
-                          <>
-                            <small>
-                              <T ns="champions">or</T>
-                            </small>
-                            {alts.map((r) => (
-                              <ItemIcon key={r.items[0]} id={r.items[0]} info={info} />
-                            ))}
-                          </>
-                        )}
-                      </span>
-                      <small className="cp-sit-why" />
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
           )}
           {card.augments.length > 0 && (
             <div className="cp-best cp-best-wide cp-best-augs">

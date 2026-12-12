@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Name, T } from "@/components/I18n";
 import type { playstyleClusters } from "@/lib/analysis";
 

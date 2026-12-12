@@ -296,6 +296,17 @@ def test_katarina_death_lotus_daggers_apply_on_hit(run_sim):
     assert items_share("berserkers,nashors,rageblade,wits_end,riftmaker,botrk") > 0.5
 
 
+def test_katarina_tripleshot_q_drops_a_dagger_per_target(run_sim):
+    """Each extra Bouncing Blade from Tripleshot drops its own dagger behind the enemy it hit (Nico in game 2026-12-11:
+    Tripleshot Q lands 3 daggers), so more of her damage comes from picking daggers up (Voracity's slash)."""
+    def passive_share(augs):
+        s = json.loads(run_sim("mayhem_sim", ["--champ", "Katarina", "--items", "nashors,riftmaker,lich_bane", "--augs", augs,
+                                              "--trials", 200, "--seed", 7, "--set", "level=14,team_size=3", "--json"],
+                               check=True).stdout)["builds"][0]["summary"]
+        return s["share_by_source"]["Passive"]
+    assert passive_share("tripleshot") > passive_share("") + 0.005
+
+
 def test_bees_launches_on_ability_hits_only():
     """BEES!!! launches from an ability hit, never an attack (game text "your next Ability hit"; Nico in game 2026-12-05:
     "Attacks don't proc bees")."""
@@ -308,3 +319,85 @@ def test_shaco_box_fires_over_five_seconds():
     champs = {c["id"]: c for c in load_json(DATA_DIR / "champions.json")["champions"]}
     w = next(a for a in champs["Shaco"]["abilities"] if a["slot"] == "W")
     assert w["duration"] == 5 and all(h["per_second"] for h in w["hits"])
+
+
+def test_dusk_and_dawn_repeat_onhit_adds_a_snippy_stack(run_sim, tmp_path):
+    """Dusk and Dawn's spellblade applies on-hit effects again, and that counts as a basic attack on-hit for kits that
+    stack from them: Gwen gets a second Snippy stack (Nico in game 2026-12-11). Taking the repeat away only removes
+    on-hit damage, so Snip Snip!'s own damage per fight only drops if the repeat also fed her stacks."""
+    import json, shutil
+    from sim_paths import SIM_DIR
+    plain = tmp_path / "data"
+    shutil.copytree(SIM_DIR / "data", plain)
+    items = json.loads((plain / "items.json").read_text())
+    items["items"]["dusk_and_dawn"]["effects"].pop("spellblade_onhit")
+    (plain / "items.json").write_text(json.dumps(items))
+    share = {}
+    for label, extra in (("with", []), ("without", ["--game-data", str(plain)])):
+        out = run_sim("mayhem_sim", extra + ["--champ", "Gwen", "--items", "nashors,dusk_and_dawn", "--set",
+                                             "level=14,team_size=1", "--trials", "200", "--seed", "7", "--json"],
+                      check=True)
+        summary = json.loads(out.stdout)["builds"][0]["summary"]
+        share[label] = summary["share_by_source"]["Q"] * summary["damage_per_fight"]
+    assert share["with"] > 1.05 * share["without"], share
+
+
+def test_dusk_and_dawn_repeat_onhit_takes_the_spellblade_damage_type(run_sim, tmp_path):
+    """The wiki (Dusk and Dawn notes): the repeat on-hit turns every on-hit effect it applies into the spellblade's
+    damage type, magic. So Blade of the Ruined King's physical on-hit lands at most once per attack."""
+    import json
+    trace = tmp_path / "gwen.json"
+    run_sim("mayhem_sim", ["--champ", "Gwen", "--items", "nashors,dusk_and_dawn,botrk", "--set",
+                           "level=14,team_size=1,enemy_damage_scale=0", "--trials", "1", "--seed", "2", "--trace", trace],
+            check=True)
+    events = json.loads(trace.read_text())["events"]
+    attacks = sum(1 for e in events if e["k"] == "attack")
+    item_physical = sum(1 for e in events if e["k"] == "damage" and e["src"] == 5 and e["x"] == "physical")
+    assert attacks >= 10 and item_physical <= attacks, (attacks, item_physical)
+
+
+def _summary(run_sim, champ, items, augs, *extra):
+    args = ["--champ", champ, "--items", items, "--trials", 300, "--seed", 7, "--json", *extra]
+    if augs:
+        args += ["--augs", augs]
+    return json.loads(run_sim("mayhem_sim", args, check=True).stdout)["builds"][0]["summary"]
+
+
+def test_hellbent_needs_its_stacks_and_cooldown(run_sim):
+    """Hellbent (Kiwi text 16.24): revive only at Stacks_Max (10) Revivemaxxing stacks from striking champions, each
+    for Stacks_Duration (6) s, on a 90 s Cooldown. It used to revive in every fight, which doubled Darius' time alive;
+    real holders take less damage and die more than that (missing-mechanic finder 2026-12-11: deaths +7.3 points)."""
+    fx = SIM["hellbent"]["effects"]
+    assert (fx["revive_stacks"], fx["revive_stack_time"], fx["revive_cd"]) == (10, 6, 90)
+    items = "black_cleaver,steraks,deaths_dance"
+    base = _summary(run_sim, "Darius", items, "", "--set", "level=14")["time_alive"]
+    hb = _summary(run_sim, "Darius", items, "hellbent", "--set", "level=14")["time_alive"]
+    assert base <= hb < 1.3 * base
+
+
+def test_dawnbringers_resolve_heals_over_three_seconds(run_sim):
+    """Dawnbringer's Resolve (Kiwi text 16.24): below 50% Health, heal 35% max Health over 3 seconds, every 45 s; a
+    death before the 3 s are up cuts it short, and it is back at a fight's start only as often as real fights leave it."""
+    fx = SIM["dawnbringers_resolve"]["effects"]
+    assert fx["low_heal_over"] == 3 and fx["low_heal_cd"] == 45
+    items = "steraks,deaths_dance,sunfire"
+    assert _summary(run_sim, "Garen", items, "dawnbringers_resolve", "--set", "level=14")["healing"] > \
+        _summary(run_sim, "Garen", items, "", "--set", "level=14")["healing"]
+
+
+def test_en_passant_hits_a_fitted_share_of_vitals():
+    """En Passant: real players hit only some Vitals. With every one hit, holders' true damage share ran 14 points
+    above real (101 archived holders, both halves of the games); trig_chance is that fitted share, not a game value."""
+    fx = SIM["en_passant"]["effects"]
+    assert 0.25 <= fx["trig_chance"] <= 0.5 and fx["trig_cd"] == 4
+
+
+def test_kalista_martial_poise_hops_set_off_dash_augments(run_sim):
+    """Martial Poise: Kalista dashes with every attack (League wiki), so augments that go off on a dash (Swift and Safe's
+    shield) go off for her; and Dashing gives her 125% bonus attack speed instead of haste (wiki notes on Dashing).
+    The sweep found both doing nothing on her (2026-12-11)."""
+    assert "dash" in wiki(SIM["swift_and_safe"]).lower()
+    items = "berserkers,runaans,rageblade,botrk"
+    assert _summary(run_sim, "Kalista", items, "swift_and_safe", "--set", "team_size=3")["shielding"] > 0
+    assert SIM["dashing"]["effects"]["attack_dash_as"] == 1.25
+    assert _dps(run_sim, "Kalista", items, "dashing") > 1.1 * _dps(run_sim, "Kalista", items, "")

@@ -1,0 +1,394 @@
+{
+"protein_shake|berserkers": {
+"holders": 68,
+"obs": 0,
+"exp": 2.5,
+"z": -1.8,
+"win": null,
+"win_other": 52.9
+},
+"protein_shake|sorcerers": {
+"holders": 68,
+"obs": 2,
+"exp": 7.2,
+"z": -2.4,
+"win": 0.0,
+"win_other": 54.5
+},
+"protein_shake|ionian": {
+"holders": 68,
+"obs": 18,
+"exp": 23.5,
+"z": -1.9,
+"win": 66.7,
+"win_other": 48.0
+},
+"protein_shake|plated": {
+"holders": 68,
+"obs": 10,
+"exp": 7.6,
+"z": 1.0,
+"win": 70.0,
+"win_other": 50.0
+},
+"protein_shake|mercurys": {
+"holders": 68,
+"obs": 36,
+"exp": 21.2,
+"z": 5.0,
+"win": 41.7,
+"win_other": 65.6
+},
+"protein_shake|gluttonous": {
+"holders": 68,
+"obs": 0,
+"exp": 1.2,
+"z": -1.2,
+"win": null,
+"win_other": 52.9
+},
+"protein_shake|swiftness": {
+"holders": 68,
+"obs": 2,
+"exp": 4.8,
+"z": -1.5,
+"win": 100.0,
+"win_other": 51.5
+},
+"one_hit_wonder|berserkers": {
+"holders": 33,
+"obs": 1,
+"exp": 1.7,
+"z": -0.6,
+"win": 0.0,
+"win_other": 37.5
+},
+"one_hit_wonder|sorcerers": {
+"holders": 33,
+"obs": 7,
+"exp": 10.9,
+"z": -2.1,
+"win": 28.6,
+"win_other": 38.5
+},
+"one_hit_wonder|ionian": {
+"holders": 33,
+"obs": 14,
+"exp": 6.5,
+"z": 3.9,
+"win": 35.7,
+"win_other": 36.8
+},
+"one_hit_wonder|plated": {
+"holders": 33,
+"obs": 2,
+"exp": 2.0,
+"z": 0.0,
+"win": 0.0,
+"win_other": 38.7
+},
+"one_hit_wonder|mercurys": {
+"holders": 33,
+"obs": 5,
+"exp": 6.6,
+"z": -0.8,
+"win": 80.0,
+"win_other": 28.6
+},
+"one_hit_wonder|gluttonous": {
+"holders": 33,
+"obs": 4,
+"exp": 4.4,
+"z": -0.2,
+"win": 25.0,
+"win_other": 37.9
+},
+"one_hit_wonder|swiftness": {
+"holders": 33,
+"obs": 0,
+"exp": 1.0,
+"z": -1.0,
+"win": null,
+"win_other": 36.4
+},
+"big_shot|berserkers": {
+"holders": 54,
+"obs": 28,
+"exp": 21.1,
+"z": 2.5,
+"win": 57.1,
+"win_other": 46.2
+},
+"big_shot|sorcerers": {
+"holders": 54,
+"obs": 0,
+"exp": 2.4,
+"z": -1.9,
+"win": null,
+"win_other": 51.9
+},
+"big_shot|ionian": {
+"holders": 54,
+"obs": 5,
+"exp": 6.8,
+"z": -0.9,
+"win": 40.0,
+"win_other": 53.1
+},
+"big_shot|plated": {
+"holders": 54,
+"obs": 0,
+"exp": 1.7,
+"z": -1.4,
+"win": null,
+"win_other": 51.9
+},
+"big_shot|mercurys": {
+"holders": 54,
+"obs": 5,
+"exp": 7.4,
+"z": -1.2,
+"win": 60.0,
+"win_other": 51.0
+},
+"big_shot|gluttonous": {
+"holders": 54,
+"obs": 7,
+"exp": 5.1,
+"z": 0.9,
+"win": 28.6,
+"win_other": 55.3
+},
+"big_shot|swiftness": {
+"holders": 54,
+"obs": 9,
+"exp": 9.5,
+"z": -0.3,
+"win": 55.6,
+"win_other": 51.1
+},
+"purist_caster|berserkers": {
+"holders": 174,
+"obs": 27,
+"exp": 12.4,
+"z": 5.4,
+"win": 33.3,
+"win_other": 48.3
+},
+"purist_caster|sorcerers": {
+"holders": 174,
+"obs": 71,
+"exp": 78.0,
+"z": -1.4,
+"win": 50.7,
+"win_other": 42.7
+},
+"purist_caster|ionian": {
+"holders": 174,
+"obs": 40,
+"exp": 34.7,
+"z": 1.2,
+"win": 52.5,
+"win_other": 44.0
+},
+"purist_caster|plated": {
+"holders": 174,
+"obs": 5,
+"exp": 6.5,
+"z": -0.7,
+"win": 20.0,
+"win_other": 46.7
+},
+"purist_caster|mercurys": {
+"holders": 174,
+"obs": 18,
+"exp": 22.8,
+"z": -1.4,
+"win": 44.4,
+"win_other": 46.2
+},
+"purist_caster|gluttonous": {
+"holders": 174,
+"obs": 12,
+"exp": 14.7,
+"z": -0.8,
+"win": 41.7,
+"win_other": 46.3
+},
+"purist_caster|swiftness": {
+"holders": 174,
+"obs": 1,
+"exp": 4.9,
+"z": -1.8,
+"win": 0.0,
+"win_other": 46.2
+},
+"with_haste|berserkers": {
+"holders": 227,
+"obs": 6,
+"exp": 13.2,
+"z": -2.6,
+"win": 33.3,
+"win_other": 47.5
+},
+"with_haste|sorcerers": {
+"holders": 227,
+"obs": 100,
+"exp": 105.0,
+"z": -0.9,
+"win": 51.0,
+"win_other": 44.1
+},
+"with_haste|ionian": {
+"holders": 227,
+"obs": 50,
+"exp": 45.0,
+"z": 1.0,
+"win": 38.0,
+"win_other": 49.7
+},
+"with_haste|plated": {
+"holders": 227,
+"obs": 5,
+"exp": 6.5,
+"z": -0.7,
+"win": 60.0,
+"win_other": 46.8
+},
+"with_haste|mercurys": {
+"holders": 227,
+"obs": 20,
+"exp": 25.0,
+"z": -1.3,
+"win": 55.0,
+"win_other": 46.4
+},
+"with_haste|gluttonous": {
+"holders": 227,
+"obs": 38,
+"exp": 22.8,
+"z": 3.6,
+"win": 44.7,
+"win_other": 47.6
+},
+"with_haste|swiftness": {
+"holders": 227,
+"obs": 8,
+"exp": 9.5,
+"z": -0.6,
+"win": 50.0,
+"win_other": 47.0
+},
+"armored_impact|berserkers": {
+"holders": 63,
+"obs": 1,
+"exp": 1.1,
+"z": -0.1,
+"win": 100.0,
+"win_other": 54.8
+},
+"armored_impact|sorcerers": {
+"holders": 63,
+"obs": 2,
+"exp": 6.0,
+"z": -2.2,
+"win": 50.0,
+"win_other": 55.7
+},
+"armored_impact|ionian": {
+"holders": 63,
+"obs": 2,
+"exp": 1.3,
+"z": 0.6,
+"win": 0.0,
+"win_other": 57.4
+},
+"armored_impact|plated": {
+"holders": 63,
+"obs": 24,
+"exp": 12.8,
+"z": 3.5,
+"win": 50.0,
+"win_other": 59.0
+},
+"armored_impact|mercurys": {
+"holders": 63,
+"obs": 33,
+"exp": 39.4,
+"z": -1.8,
+"win": 60.6,
+"win_other": 50.0
+},
+"armored_impact|gluttonous": {
+"holders": 63,
+"obs": 1,
+"exp": 0.9,
+"z": 0.1,
+"win": 100.0,
+"win_other": 54.8
+},
+"armored_impact|swiftness": {
+"holders": 63,
+"obs": 0,
+"exp": 1.5,
+"z": -1.3,
+"win": null,
+"win_other": 55.6
+},
+"tap_dancer|berserkers": {
+"holders": 249,
+"obs": 161,
+"exp": 137.2,
+"z": 4.0,
+"win": 44.7,
+"win_other": 39.8
+},
+"tap_dancer|sorcerers": {
+"holders": 249,
+"obs": 9,
+"exp": 19.1,
+"z": -3.3,
+"win": 22.2,
+"win_other": 43.8
+},
+"tap_dancer|ionian": {
+"holders": 249,
+"obs": 8,
+"exp": 13.9,
+"z": -2.0,
+"win": 37.5,
+"win_other": 43.2
+},
+"tap_dancer|plated": {
+"holders": 249,
+"obs": 6,
+"exp": 9.0,
+"z": -1.1,
+"win": 0.0,
+"win_other": 44.0
+},
+"tap_dancer|mercurys": {
+"holders": 249,
+"obs": 26,
+"exp": 28.0,
+"z": -0.5,
+"win": 34.6,
+"win_other": 43.9
+},
+"tap_dancer|gluttonous": {
+"holders": 249,
+"obs": 18,
+"exp": 28.6,
+"z": -2.3,
+"win": 38.9,
+"win_other": 43.3
+},
+"tap_dancer|swiftness": {
+"holders": 249,
+"obs": 21,
+"exp": 13.1,
+"z": 2.9,
+"win": 66.7,
+"win_other": 40.8
+}
+}

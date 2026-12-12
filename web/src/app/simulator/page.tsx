@@ -6,8 +6,8 @@ import { text } from "@/lib/content";
 import Pending from "@/components/Pending";
 import SimBuildsTable, { type SimBuild } from "@/components/SimBuildsTable";
 import SimFight from "@/components/SimFight";
+import SimLeaderboardsLazy from "@/components/SimLeaderboardsLazy";
 import SubTabs from "@/components/SubTabs";
-import Link from "next/link";
 import { readRepoJson, repoHas } from "@/lib/repo-data";
 
 export const metadata: Metadata = pageMeta("/simulator", "ARAM Mayhem Teamfight Simulator", "Simulated ARAM Mayhem teamfights, simulated builds and fight replays for every champion.");
@@ -25,6 +25,8 @@ type BestBuilds = {
 };
 
 const VIEWER = "simulator/viewer";
+
+const PRELOAD_BOARDS = `if(/[?&]tab=leaderboards(&|$)/i.test(location.search)){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/data/sim-leaderboards.json";document.head.appendChild(l)}`;
 
 export default function SimulatorPage() {
   if (!repoHas(`${VIEWER}/index.html`) && !repoHas("simulator/README.md")) {
@@ -50,20 +52,18 @@ export default function SimulatorPage() {
       label: "Fight",
       aliases: ["2v2", "teamfight"],
       content: <SimFight />,
+      // A link to another tab doesn't load the replay (about 10 MB of 3D models on a desktop) behind it.
+      deferred: true,
     });
   }
-  // The leaderboards have their own page now (/simulator/leaderboards, a tab per stat); this tab keeps old links working.
+  // The full leaderboards, a tab per stat (Nico 2026-12-11: in this tab again, not on a page of their own; the old
+  // /simulator/leaderboards links redirect here, next.config.ts). Their data loads when the tab first opens.
   if (repoHas(`${VIEWER}/replay-data/leaderboards.json`)) {
     tabs.push({
       id: "leaderboards",
       label: "Leaderboards",
-      content: (
-        <p className="subtab-note">
-          <Link href="/simulator/leaderboards">
-            <T ns="tables">Full leaderboard →</T>
-          </Link>
-        </p>
-      ),
+      content: <SimLeaderboardsLazy />,
+      lazy: true,
     });
   }
   if (best) {
@@ -91,8 +91,10 @@ export default function SimulatorPage() {
           }
         </T>
       </Intro>
+      {/* A link straight to Leaderboards starts fetching its data while the page's code is still loading. */}
+      <script dangerouslySetInnerHTML={{ __html: PRELOAD_BOARDS }} />
       {tabs.length ? (
-        <SubTabs tabs={tabs} ns="simulator" />
+        <SubTabs tabs={tabs} ns="simulator" clears={["stat", "builds"]} />
       ) : (
         <Pending pr={4}>
           The simulator is in the repo, but its results haven&apos;t been generated for the site yet. See

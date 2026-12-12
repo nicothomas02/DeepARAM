@@ -675,5 +675,14 @@
  "Winter's Approach becomes Fimbulwinter and shields her again on every immobilize, and Spirit Visage makes every shield bigger. Heartsteel, Jak'Sho and Unending Despair add the Health and resistances.": "凛冬之临会变成末日寒冬，并在每次控制时再次为她套盾，振奋盔甲则让所有护盾更厚。心之钢、千变者贾修和无终恨意提供生命值和抗性。",
  "Immobilizing an enemy champion grants 30 max Health. If taken as your second Augment, starts with Health.": "控制敌方英雄时获得30点最大生命值。如果作为你的第二个强化选取，则初始自带生命值。",
  "Find an item": "查找装备",
- "Find an augment": "查找强化"
+ "Find an augment": "查找强化",
+ "Equinox: Cooldown Removed": "星体结界：冷却已移除",
+ "Soraka quits healing and becomes the lobby's mute button: every heal she casts reloads Equinox, so the enemy team stands in a silence that never ends.": "索拉卡不奶了，改行当全场的静音键：她每次治疗都会重置星体结界，敌方全队只能在永无止境的沉默中罚站。",
+ "Max W, then E, and take Overloaded only when it lands on Equinox. Land Starcall, heal anyone nearby, drop a starfield, heal again, and keep going until the mana runs out.": "主升W，再升E，只有当超负荷落在星体结界上时才选它。命中流星坠落，治疗附近的任何人，放下星域，再治疗，一直循环到蓝量耗尽。",
+ "The healer muted the whole enemy team, and the heal is just her reload button": "奶妈把整个敌方队伍禁言了，而治疗只是她的刷新键",
+ "Equinox": "星体结界",
+ "A starfield that silences everyone inside for 1.5 seconds, then roots whoever stayed for up to 2. Its 16-second cooldown was the only thing keeping it fair.": "一片星域，范围内所有人沉默1.5秒，然后对留下的人定身最多2秒。它那16秒的冷却时间是唯一让它保持公平的东西。",
+ "Overloaded resets Equinox whenever she casts another ability, and at max rank Astral Infusion is back every 2 seconds. From Downtown drops a meteor per enemy per cast, Magic Missile adds max Health true damage from range, and Erosion strips resistances with every hit.": "超负荷会在她释放其他技能时重置星体结界，满级后星之灌注每2秒就能回来一次。狙神飞星每次释放都会给每个敌人砸下一颗流星，魔法飞弹从远处附加基于最大生命值的真实伤害，侵蚀则让每次命中都削减敌人的抗性。",
+ "At 60 Ability Haste the heal is back before a starfield fades and Starcall before its Rejuvenation ends, so the silence has no gap and the heal costs no Health. Seraph's Embrace, Blackfire Torch and Malignance are the mana tank; Horizon Focus and Imperial Mandate make far-away, rooted targets take more.": "到了60技能急速，治疗会在星域消失前回来，流星坠落会在回春效果结束前回来，所以沉默没有空档，治疗也不耗生命值。炽天使之拥、黯炎火炬和残疫是法力池；视界专注和帝国指令则让远处被定身的目标受到更多伤害。",
+ "Quest: Hit enemy champions with abilities while located at least 600 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance).": "任务：在距离敌方英雄至少600单位时（命中瞬间）用技能命中他们15次（每次施放对每名英雄最多计1次命中）。"
 }
