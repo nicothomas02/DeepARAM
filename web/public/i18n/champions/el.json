@@ -512,5 +512,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Εκτίμηση: ζημιά ανά μάχη {v}% με αυτό, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Εκτίμηση: {v} θεραπεία και ασπίδες ανά μάχη με αυτό, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Εκτίμηση: {v} δευτερόλεπτα ελέγχου πλήθους ανά μάχη με αυτό, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Εκτίμηση: μερίδιο της ζημιάς αυτού του champion που είναι {type}, {from}% χωρίς, {to}% με αυτό, στο πιο συνηθισμένο build του στον Προσομοιωτή."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Εκτίμηση: μερίδιο της ζημιάς αυτού του champion που είναι {type}, {from}% χωρίς, {to}% με αυτό, στο πιο συνηθισμένο build του στον Προσομοιωτή.",
+ "The build at the top": "Το build στην κορυφή",
+ "Scores above the build at the top, which passes it over": "Έχει μεγαλύτερο σκορ από το build στην κορυφή, που δεν το επιλέγει",
+ "Different core items": "Διαφορετικά βασικά αντικείμενα",
+ "Misses an item most players finish": "Του λείπει ένα αντικείμενο που ολοκληρώνουν οι περισσότεροι παίκτες",
+ "Lost on the slot-by-slot item picks": "Έχασε στην επιλογή αντικειμένων θέση προς θέση",
+ "The build at the top, with other boots": "Το build στην κορυφή, με άλλες μπότες"
 }

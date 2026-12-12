@@ -512,5 +512,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Becslés: harconkénti sebzés {v}% vele, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Becslés: {v} gyógyítás és pajzs harconként vele, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Becslés: {v} másodperc irányításvesztés harconként vele, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Becslés: a hős sebzéséből a(z) {type} aránya, nélküle {from}%, vele {to}%, a leggyakoribb buildjével a Szimulátorban."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Becslés: a hős sebzéséből a(z) {type} aránya, nélküle {from}%, vele {to}%, a leggyakoribb buildjével a Szimulátorban.",
+ "The build at the top": "A fenti build",
+ "Scores above the build at the top, which passes it over": "Magasabb pontszámú, mint a fenti build, de az nem ezt választja",
+ "Different core items": "Más alaptárgyak",
+ "Misses an item most players finish": "Hiányzik egy tárgy, amit a legtöbb játékos befejez",
+ "Lost on the slot-by-slot item picks": "Kiesett a helyenkénti tárgyválasztáson",
+ "The build at the top, with other boots": "A fenti build, más csizmával"
 }

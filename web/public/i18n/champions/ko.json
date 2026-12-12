@@ -512,5 +512,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "추정: 전투당 피해 {v}% ({where}).",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "추정: 전투당 회복·보호막 {v} ({where}).",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "추정: 전투당 군중 제어 {v}초 ({where}).",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "추정: 이 챔피언 피해 중 {type} 비중, 없을 때 {from}%, 있을 때 {to}% (시뮬레이터의 가장 흔한 빌드 기준)."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "추정: 이 챔피언 피해 중 {type} 비중, 없을 때 {from}%, 있을 때 {to}% (시뮬레이터의 가장 흔한 빌드 기준).",
+ "The build at the top": "위의 빌드",
+ "Scores above the build at the top, which passes it over": "위의 빌드보다 점수가 높지만 선택되지 않음",
+ "Different core items": "핵심 아이템이 다름",
+ "Misses an item most players finish": "대부분의 플레이어가 완성하는 아이템이 없음",
+ "Lost on the slot-by-slot item picks": "슬롯별 아이템 선택에서 밀림",
+ "The build at the top, with other boots": "위의 빌드, 다른 신발"
 }

@@ -512,5 +512,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Estimat: daune pe luptă {v}% cu el, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Estimat: {v} vindecare și scuturi pe luptă cu el, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Estimat: {v} secunde de control pe luptă cu el, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimat: partea din daunele acestui campion care sunt {type}, {from}% fără, {to}% cu el, pe build-ul său cel mai obișnuit în Simulator."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimat: partea din daunele acestui campion care sunt {type}, {from}% fără, {to}% cu el, pe build-ul său cel mai obișnuit în Simulator.",
+ "The build at the top": "Build-ul de sus",
+ "Scores above the build at the top, which passes it over": "Are scor mai mare decât build-ul de sus, care nu îl alege",
+ "Different core items": "Obiecte de bază diferite",
+ "Misses an item most players finish": "Îi lipsește un obiect pe care majoritatea jucătorilor îl termină",
+ "Lost on the slot-by-slot item picks": "Pierdut la alegerea obiectelor slot cu slot",
+ "The build at the top, with other boots": "Build-ul de sus, cu alte cizme"
 }

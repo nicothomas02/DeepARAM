@@ -510,5 +510,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Estimated: damage per fight {v}% with it, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Estimated: {v} healing and shielding per fight with it, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Estimated: {v} seconds of crowd control per fight with it, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.",
+ "The build at the top": "The build at the top",
+ "Scores above the build at the top, which passes it over": "Scores above the build at the top, which passes it over",
+ "Different core items": "Different core items",
+ "Misses an item most players finish": "Misses an item most players finish",
+ "Lost on the slot-by-slot item picks": "Lost on the slot-by-slot item picks",
+ "The build at the top, with other boots": "The build at the top, with other boots"
 }

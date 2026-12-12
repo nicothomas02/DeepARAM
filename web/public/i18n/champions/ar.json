@@ -512,5 +512,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "تقديري: الضرر لكل قتال {v}% معه، {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "تقديري: {v} علاج ودروع لكل قتال معه، {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "تقديري: {v} ثانية من التحكم في الحشود لكل قتال معه، {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "تقديري: نسبة {type} من ضرر هذا البطل، {from}% بدونه و{to}% معه، على أشهر بناء له في المحاكي."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "تقديري: نسبة {type} من ضرر هذا البطل، {from}% بدونه و{to}% معه، على أشهر بناء له في المحاكي.",
+ "The build at the top": "البناء في الأعلى",
+ "Scores above the build at the top, which passes it over": "تقييمه أعلى من البناء في الأعلى، لكنه لا يختاره",
+ "Different core items": "عناصر أساسية مختلفة",
+ "Misses an item most players finish": "ينقصه عنصر يكمله معظم اللاعبين",
+ "Lost on the slot-by-slot item picks": "خسر في اختيار العناصر خانة بخانة",
+ "The build at the top, with other boots": "البناء في الأعلى، بحذاء آخر"
 }
