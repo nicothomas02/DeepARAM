@@ -5118,7 +5118,9 @@ private:
         for (const auto& bd : bound_) {
             if (bd.idx != idx) continue;
             const Bag& f = *bd.fx;
-            spellAmp += get(f, "spell_amp") + get(f, "spell_amp_per_ah") * ah_;  // One Hit Wonder: per general haste
+            // One Hit Wonder: per point of general and basic ability haste it has when cast ("ability haste or basic
+            // ability haste", wiki 2026-12)
+            spellAmp += get(f, "spell_amp") + get(f, "spell_amp_per_ah") * (ah_ + basicAhNow(a));
             spellCrit = std::max(spellCrit, get(f, "spell_crit"));
             extraTargets += get(f, "spell_extra_targets");
             extraAmp = std::max(extraAmp, get(f, "spell_extra_amp"));
@@ -6591,8 +6593,18 @@ private:
     // Surge Field: a summoner-spell zone cast as the fight opens (zone_duration seconds from the first hit; before it
     // counts too, the cast being the engage). Its cooldown starts when the zone ends, so it's up once per fight.
     bool inZone() const { return firstHitAt_ < 0 || t_ < firstHitAt_ + zoneFor_; }
+    // Basic Ability Haste that comes and goes: Ultimate Awakening's after an ultimate, Surge Field's in its zone.
+    double basicAhNow(const Ability& a) const {
+        if (a.slot == 'R') return 0.0;
+        double h = 0.0;
+        if (t_ < rBasicAhUntil_) h += FX("r_basic_ah");
+        if (zoneFor_ > 0 && inZone()) h += FX("zone_basic_ah");  // Surge Field's Basic Ability Haste
+        return h;
+    }
     double hasteFor(const Ability& a) const {
-        // One Hit Wonder: the chosen ability ignores general ability haste (its own slot's haste still counts)
+        // One Hit Wonder: the chosen ability ignores general ability haste and basic ability haste ("no longer
+        // affected by ability haste and basic ability haste", wiki 2026-12); haste augments on that ability or its
+        // slot still count (wiki notes: Bread and Butter, Dashing, Pentakill, Spin To Win...).
         bool noGeneral = false;
         for (const auto& bd : bound_)
             if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a && get(*bd.fx, "spell_no_haste") > 0) noGeneral = true;
@@ -6603,8 +6615,7 @@ private:
         if (a.spinning) h += FX("spin_ah");  // Spin To Win
         for (const auto& bd : bound_)
             if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a) h += get(*bd.fx, "spell_ah");
-        if (a.slot != 'R' && t_ < rBasicAhUntil_) h += FX("r_basic_ah");
-        if (a.slot != 'R' && zoneFor_ > 0 && inZone()) h += FX("zone_basic_ah");  // Surge Field's Basic Ability Haste
+        if (!noGeneral) h += basicAhNow(a);
         if (ultOnlyHaste_) h = a.slot == 'R' ? 1.5 * h : 0.0;
         return h;
     }
