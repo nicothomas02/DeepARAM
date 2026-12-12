@@ -70,7 +70,7 @@ const StrSet& FLASH_AUGMENTS() {
 }
 const StrSet& SPELL_AUGMENTS() {
   static const StrSet s{"bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist",
-                        "spinmerightround", "totentanz"};
+                        "spinmerightround", "surgefield", "totentanz"};
   return s;
 }
 

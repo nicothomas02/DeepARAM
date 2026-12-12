@@ -37821,7 +37821,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
-  var ENGINE_VERSION = "1.4.115";
+  var ENGINE_VERSION = "1.4.116";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -38024,7 +38024,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var ULTIMATE_AUGMENTS = /* @__PURE__ */ new Set(["arcaneaxiom", "canttouchthis", "doom", "feymagic", "finalform", "itskillingtime", "jeweledbracelet", "moshmonster", "rise", "stuckinherewithme", "terror", "ultimateawakening", "ultimaterecursion", "ultimaterevolution", "ultimateunstoppable"]);
   var MARK_AUGMENTS = /* @__PURE__ */ new Set(["biggestsnowballever", "holysnowball", "pinball", "snowblast", "snowday"]);
   var FLASH_AUGMENTS = /* @__PURE__ */ new Set(["flashy", "flash2", "flashbang"]);
-  var SPELL_AUGMENTS = /* @__PURE__ */ new Set(["bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
+  var SPELL_AUGMENTS = /* @__PURE__ */ new Set(["bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "surgefield", "totentanz"]);
   var REQUIRES = { 1187: [1116], 187: [116] };
   var BLOCKED_BY_ITEM = { 1134: [3085], 134: [3085] };
   var locked = (id, taken, items = []) => !!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r)) || !!BLOCKED_BY_ITEM[id] && items.some((i) => BLOCKED_BY_ITEM[id].includes(i % 1e4));
