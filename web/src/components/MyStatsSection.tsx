@@ -1,11 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { ACCOUNT_EVENT, signedIn } from "@/lib/account-sync";
 import Link from "@/components/Link";
 import { useT } from "./I18n";
-import AppStats from "./AppStats";
-import AdviceScorecard from "./AdviceScorecard";
+// Only signed-in players see the stats (and only the owner the scorecard), so their code loads when they show, not
+// with the page: signed-out visitors don't download them.
+const AppStats = dynamic(() => import("./AppStats"), { ssr: false });
+const AdviceScorecard = dynamic(() => import("./AdviceScorecard"), { ssr: false });
 import { SignedInOnly } from "./AccountPanel";
 import Embed from "./Embed";
 
