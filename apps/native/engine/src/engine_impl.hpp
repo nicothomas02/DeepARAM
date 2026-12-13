@@ -288,8 +288,10 @@ struct EnemyStats {
 };
 std::optional<EnemyStats> enemy_stats(const Val& enemies, double level = 18);
 /** penSecond(): {id, slot, why} or null. `from` defaults to finished + 1. */
+/** PEN_STAT[id]: 1 armor, 2 magic resist, 0 not a pen item. */
+int pen_stat(double id);
 Val pen_second(const Val& game, const Ids& ids, double finished = 0, const std::function<double(double)>& at = nullptr,
-               std::optional<double> from = std::nullopt, double last = 6);
+               std::optional<double> from = std::nullopt, double last = 6, std::array<double, 2> pen = {0, 0});
 /** placeAfter(list, it, n, leg) on a JS array (`it` compared by ===). */
 Val place_after(const Val& list, const Val& it, double n, const std::function<bool(const Val&)>& leg);
 Val breakpoints(const Val& enemies, double level, bool magic, const NumSet& known, const NumSet& pool = {});

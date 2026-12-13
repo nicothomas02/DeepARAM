@@ -2267,6 +2267,26 @@ void PlanRun::next_moves() {
   bool lead = false;
   if (!finished)
     for (const Val& it : next) if (FIRST_BUYS.has(owned_id(iid(it))) || STACKING.has(iid(it))) { lead = true; break; }
+  // augmentPen: the live flat pen (game.stats[3], [4]) less what your items give
+  std::array<double, 2> augPen{0, 0};
+  {
+    const Val st = game.get("stats");
+    const Val fp = k.get("flatPen");
+    if (rule("augmentPen") && st.is_arr() && st.items().size() >= 5 && fp.truthy()) {
+      double l = st.get(3).num_or(0), m = st.get(4).num_or(0);
+      for (const Val& i : each(game.get("items"))) {
+        const Val p = fp.get(key(owned_id(i.num())));
+        if (p.truthy()) { l -= p.get(0).num(); m -= p.get(1).num(); }
+      }
+      augPen = {std::max(0.0, l), std::max(0.0, m)};
+    }
+  }
+  // (counted only with a pen item still to buy)
+  if (augPen[0] >= 1 || augPen[1] >= 1) {
+    bool penItem = false;
+    for (const Val& it : next) { const double i = owned_id(iid(it)); if (pen_stat(i) && pathIds0.has(i)) { penItem = true; break; } }
+    if (penItem) applied("augmentPen");
+  }
   if (rule("penSecond") && finished < 6 && !any_hard_timing()) {
     Ids pids;
     for (const Val& it : next) {
@@ -2275,7 +2295,7 @@ void PlanRun::next_moves() {
     }
     double legs = 0;
     for (const Val& it : next) if (isLeg(it) && pathIds0.has(owned_id(iid(it)))) legs++;
-    penNow = pen_second(game, pids, finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + legs);
+    penNow = pen_second(game, pids, finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + legs, augPen);
   } else {
     penNow = Val(nullptr);
   }

@@ -2003,7 +2003,7 @@
     // Only what the item advice reads: attack speed near its cap and ability haste from 100 (in steps of 10), so a
     // buff that ticks attack speed up and down doesn't redraw the items every two seconds.
     /** @param {CompGame} x */
-    const key = (x) => JSON.stringify([x.champ, x.items, x.dead, x.t < 60, x.t >= 600, x.enemies, x.skills, x.level, x.stats && [x.stats[0] >= 0.995, x.stats[1] >= 4.5, x.stats[2] >= 100 ? Math.floor(x.stats[2] / 10) : 0], x.dead && Math.round((x.gold ?? 0) / 100),
+    const key = (x) => JSON.stringify([x.champ, x.items, x.dead, x.t < 60, x.t >= 600, x.enemies, x.skills, x.level, x.stats && [x.stats[0] >= 0.995, x.stats[1] >= 4.5, x.stats[2] >= 100 ? Math.floor(x.stats[2] / 10) : 0, Math.floor((x.stats[3] ?? 0) / 20), Math.floor((x.stats[4] ?? 0) / 20)], x.dead && Math.round((x.gold ?? 0) / 100),
       // Ornn's Living Forge: redraw when it comes ready, and as gold changes while it is
       x.champ.toLowerCase() === "ornn" && !x.dead && (x.t ?? 0) >= 60 && (x.t ?? 0) - forgedAt >= 120 && Math.round((x.gold ?? 0) / 100)]);
     const wod = offer.includes(WOD);

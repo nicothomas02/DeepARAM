@@ -46,6 +46,9 @@ export type DamageTypes = {
    *  ids, so an empty dead-shop box, "Buy" with no item and a missing Dawncore in a game review; Atma's Reckoning,
    *  Radiant Virtue, Overlord's Bloodmail and others have no art at any id path the app tried). */
   icons?: Record<string, string>;
+  /** Item id (last four digits) -> [lethality, flat magic penetration] its own stats give (shop stat lines; % lines
+   *  don't count), so the engine can tell the flat pen your augments add from your items' (penSecond: Tooth Fairy). */
+  flatPen?: Record<string, [number, number]>;
 };
 
 type DdChampion = { partype?: string; info: { attack: number; magic: number }; stats?: { attackrange?: number } };
@@ -123,6 +126,7 @@ export function damageTypes(): DamageTypes {
     manaless: [],
     melee: [],
     dealt: {},
+    flatPen: {},
   };
   const cn = readRepoJson<{ champions: { champion_id: number; avg_damage_ratio?: number }[] }>("data/cn/champions.json")?.champions ?? [];
   const dealtById = new Map(cn.filter((c) => typeof c.avg_damage_ratio === "number").map((c) => [c.champion_id, c.avg_damage_ratio as number]));
@@ -184,6 +188,11 @@ export function damageTypes(): DamageTypes {
       ];
     else if (it.maps?.["12"] && it.gold && !it.gold.purchasable && it.gold.total >= 1000 && !out.upgrades![short(id)])
       out.upgrades![short(id)] = [it.name ?? "", it.gold.total];
+    // flat pen from its own stat lines, components too (Serrated Dirk), the Mayhem copy first
+    const statLines = (it.description?.match(/<stats>(.*?)<\/stats>/)?.[1] ?? "").split(/<br\s*\/?>/).map((l) => l.replace(/<[^>]+>/g, "").trim());
+    const flat = (name: string) => Number(statLines.find((l) => new RegExp(`^[\\d.]+ ${name}$`).test(l))?.split(" ")[0] ?? 0);
+    const pen: [number, number] = [flat("Lethality"), flat("Magic Penetration")];
+    if ((pen[0] || pen[1]) && !out.flatPen![String(short(id))]) out.flatPen![String(short(id))] = pen;
     // Finished items and boots only: components say little about what a champion is building.
     const boots = it.tags?.includes("Boots") ?? false;
     if (boots && !out.boots.includes(Number(id) % 10000))

@@ -1732,12 +1732,14 @@ const Val& PEN_DATA() {
   static const Val v = data("pen-breakpoints");
   return v;
 }
+}  // namespace
 /** PEN_STAT: which enemy resist each penetration or shred item answers (0 when none). */
 int pen_stat(double id) {
   if (id == 3135 || id == 3137 || id == 8010) return 2;
   if (id == 3036 || id == 3033 || id == 6694 || id == 3302 || id == 3071) return 1;
   return 0;
 }
+namespace {
 const Val& ORD() {
   static const Val v = Val::arr({"1st", "2nd", "3rd", "4th", "5th", "6th"});
   return v;
@@ -1775,7 +1777,8 @@ std::optional<EnemyStats> enemy_stats(const Val& enemies, double level) {
   return s;
 }
 
-Val pen_second(const Val& game, const Ids& ids, double finished, const std::function<double(double)>& at, std::optional<double> from0, double last) {
+Val pen_second(const Val& game, const Ids& ids, double finished, const std::function<double(double)>& at, std::optional<double> from0, double last,
+               std::array<double, 2> pen) {
   const double from = from0 ? *from0 : finished + 1;
   const Val bp = PEN_DATA().get("champions").get(champ_key(js::to_string(game.get("champ"))));
   std::optional<EnemyStats> st;
@@ -1787,8 +1790,11 @@ Val pen_second(const Val& game, const Ids& ids, double finished, const std::func
     const int j = pen_stat(id);
     if (!w.truthy() || !j) continue;
     const Val typ = j == 2 ? typical.get("mr") : typical.get("armor");
-    const double got = st->got[j], q = got / st->usual[j], cut = j == 2 ? cuts.get("mr").num() : cuts.get("armor").num();
-    const std::string name = j == 2 ? "magic resist" : "armor";
+    // augmentPen: flat pen your augments add cuts the resist the item has to beat
+    const double flat = rule("augmentPen") ? (j == 2 ? pen[1] : pen[0]) : 0;
+    const double got = std::max(0.0, st->got[j] - flat), q = got / st->usual[j], cut = j == 2 ? cuts.get("mr").num() : cuts.get("armor").num();
+    const std::string name = std::string(j == 2 ? "magic resist" : "armor") +
+                             (flat >= 1 ? " after your augments' " + js::num_str(js::math_round(flat)) + (j == 2 ? " magic penetration" : " lethality") : "");
     auto proj = [&](double s) { return typ.get(s - 1).num() * q; };
     auto clear = [&](double s) { return !w.get(s - 1).nullish() && w.get(s - 1).num() > typ.get(s - 1).num(); };
     auto wins = [&](double s) { return !w.get(s - 1).nullish() && proj(s) >= w.get(s - 1).num(); };

@@ -1375,6 +1375,29 @@ describe("build engine", () => {
     expect(seen.armor).toBeGreaterThan(0);
   }, 60_000);
 
+  it("flat pen your augments add counts against the enemy's resist before a pen item moves earlier (augmentPen)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    expect(k.flatPen?.["6697"]).toEqual([18, 0]); // Hubris: 18 lethality from its own stat lines
+    const tanks = ["Galio", "Malphite", "Ornn", "Sion", "Braum"].map((c) => ({ champ: c, items: [2504, 3065, 3075, 3143], level: 9 }));
+    let earlier = 0, after = 0, named = 0;
+    for (const c of champs) {
+      const at = (stats?: number[]) => plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [], enemies: tanks, level: 9, ...(stats ? { stats } : {}) }, taken: [] });
+      const was = at();
+      if (!was.rules.includes("penSecond") || was.why.every((w) => !/beats your planned item/.test(w))) continue;
+      earlier++;
+      // Tooth Fairy-sized flat pen with no item giving it: the tanks' resist left is too low to move it earlier
+      const now = at([0, 1, 0, 300, 300]);
+      if (now.why.some((w) => /beats your planned item/.test(w))) after++;
+      if (now.rules.includes("augmentPen")) named++;
+      // an app that sends three stats changes nothing
+      expect(at([0, 1, 0]).path.map((x) => x.icon)).toEqual(was.path.map((x) => x.icon));
+    }
+    expect(earlier).toBeGreaterThan(0);
+    expect(after).toBe(0);
+    expect(named).toBe(earlier);
+  }, 60_000);
+
   it("penetration items (Void Staff...) wait until two legendaries are finished, on every champion (lateBuys: Shaco)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;

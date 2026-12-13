@@ -699,6 +699,11 @@
   "on": true,
   "why": "The path shows what you bought first, in inventory order, then the rest in Next's order, so an item bought early shows where you bought it (Nico 2026-11-27)."
  },
+ "augmentPen": {
+  "source": "game data",
+  "on": true,
+  "why": "Flat penetration your augments add counts in penSecond (Nico 2026-12-13, Qiyana with Tooth Fairy at 160 lethality: 'ldr wasn't recommended against multiple warden mail but tooth fairy gave 160 flat lethality so that might be why'): the live lethality and flat magic penetration (the app's stat sheet) less what your items' own stat lines give is cut from the enemy resist a pen item has to beat, so a % pen item moves later when flat pen already covers the enemy's armor. Stat math (pen applies % first, then flat; using resist minus flat pen slightly understates a % item's gain, so it errs toward keeping the planned item). Real lobbies agree in direction: Tooth Fairy holders build Lord Dominik's 2% less (augment-item-shift.json, z -1.8). Needs the app to send the two stats; older apps send none and nothing changes."
+ },
  "tearEarly": {
   "source": "data",
   "on": true,

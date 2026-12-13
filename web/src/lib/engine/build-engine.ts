@@ -228,6 +228,7 @@ export const RULES: Record<string, Rule> = {
   lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only \"players who take the augment buy it earlier\" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: \"void staff and ldr were recommended early or against teams with little resistances\"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
   penSecond: { source: "assumption", on: true, why: "A pen or shred item in the path takes the legendary slot the simulator clearly favours this game (Nico 2026-11-28: not only 2nd, 1st or 3rd depending on the game). Per champion and slot (1st to 6th; Nico 2026-11-28 'What about 5th and 6th?'; the planned 4th to 6th are the champion's most built other items of that damage type), the enemy resist from which it beats the core's planned item of the same damage type there (research/item-timing/pen_breakpoints.py, fixed dummy at the archive's median state per decision; a slot counts only when the item loses at that slot's typical resist, MR 36/44/54/64/73/82, armor 30/53/76/98/118/133). This game's resist at a slot = that slot's typical times how tanky the enemy is now (live resist from champions, levels and held items, over usual). Earlier than its place: the earliest slot it wins, only vs a team tankier than usual (the breakpoints cut). Later: when it loses where it is and wins at a later slot. Clear slot breakpoints (1st to 6th): Void Staff 43/36/23/19/14/4, Cryptbloom 38/39/23/6/9/2, Bloodletter's 0/2/0/3/1/1, Lord Dominik's 11/9/3/3/3/0, Mortal Reminder 10/8/7/4/4/1, Serylda's 8/5/9/5/1/0, Terminus 10/8/3/4/2/0, Black Cleaver 5/5/2/1/1/0. It never leaves the build: a pen item losing at every later slot keeps its place (the data's). An item that grows while held still goes first. Archive: within a slot players buy pen earlier vs more enemy resist (z +1.7 to +5.9), the same direction; they almost never buy it 1st or 2nd, so the slot itself is estimated. Nico approved 2026-11-27 (he chose it on the card)." },
   boughtFirst: { source: "game data", on: true, why: "The path shows what you bought first, in inventory order, then the rest in Next's order, so an item bought early shows where you bought it (Nico 2026-11-27)." },
+  augmentPen: { source: "game data", on: true, why: "Flat penetration your augments add counts in penSecond (Nico 2026-12-13, Qiyana with Tooth Fairy at 160 lethality: 'ldr wasn't recommended against multiple warden mail but tooth fairy gave 160 flat lethality so that might be why'): the live lethality and flat magic penetration (the app's stat sheet) less what your items' own stat lines give is cut from the enemy resist a pen item has to beat, so a % pen item moves later when flat pen already covers the enemy's armor. Stat math (pen applies % first, then flat; using resist minus flat pen slightly understates a % item's gain, so it errs toward keeping the planned item). Real lobbies agree in direction: Tooth Fairy holders build Lord Dominik's 2% less (augment-item-shift.json, z -1.8). Needs the app to send the two stats; older apps send none and nothing changes." },
   tearEarly: { source: "data", on: true, why: "While no legendary is finished, a champion whose path has a Tear item (Manamune, Archangel's Staff, Winter's Approach) 2nd or 3rd buys Tear of the Goddess first, on any shop visit with the gold, so it stacks mana before the item is built (Nico 2026-12-13: 'Make sure things like tear are recommended early to stack if things like manamune built later'). Archive (PC lobbies, 1,355 games, purchase timelines; research/tear-timing): of 1,564 players who finished a Tear item as their 2nd+ legendary, 76% bought the Tear before their 1st legendary (median minute 0.5) and won +6.5 +- 3.3 pts more than those who bought it later (within champion x item; halves +2.3 +- 5.0 and +8.5 +- 4.6, same sign; the late buyers may include mid-game replans, so it is an upper bound). By the item's slot: 2nd +3.2 +- 6.4, 3rd +8.4 +- 6.7, 4th-6th -2.2 +- 6.0, so a Tear item 4th or later gets no early Tear. Not on a champion without mana, not when a Tear or Tear item is held." },
   stackingFirst: { source: "assumption", on: false, why: "Stacking items first while no legendary is finished. Tested: +1.2 ± 1.7 pts, not shown; stays off." },
   attackSpeedNudge: { source: "assumption", on: false, why: "Attack-speed items move back from 4.5 attack speed. Off: 451 archive frames show attack speed above 5.0 (up to 11.7); Nico: the cap may be 99." },
@@ -334,6 +335,8 @@ export type Kinds = {
   substitutes?: number[][];
   /** Champions that don't use mana (Data Dragon partype). */
   manaless?: string[];
+  /** Item id -> [lethality, flat magic penetration] from its own stats (penSecond's augment pen). */
+  flatPen?: Record<string, [number, number]>;
   /** Melee champions (Data Dragon base attack range). */
   melee?: string[];
   /** Each champion's average share of its team's damage to champions (vowPartner). */
@@ -364,7 +367,8 @@ export type GameState = {
   dead?: boolean;
   /** Seconds since the game started. */
   t?: number;
-  /** [crit chance (0 to 1), attack speed, ability haste] as the live game reports them, when the app reads them. */
+  /** [crit chance (0 to 1), attack speed, ability haste, lethality, flat magic penetration] as the live game reports
+   *  them, when the app reads them (the last two since 2026-12-13; older apps send three). */
   stats?: number[];
   /** Crit chance from Stat Anvil shards (0 to 1), already part of stats[0]: critCapAhead looks ahead with it as with
    *  a crit augment (the site's crit picker on champion pages). */
@@ -2377,7 +2381,7 @@ const ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
  * vs a team tankier than usual. Later: when it loses where it is and wins at a later slot, up to `last` (the path's last
  * legendary slot).
  */
-export function penSecond(game: { champ: string; enemies?: Enemy[]; level?: number }, ids: number[], finished = 0, at: (id: number) => number = () => 3, from = finished + 1, last = 6): { id: number; slot: number; why: string } | null {
+export function penSecond(game: { champ: string; enemies?: Enemy[]; level?: number }, ids: number[], finished = 0, at: (id: number) => number = () => 3, from = finished + 1, last = 6, pen: [number, number] = [0, 0]): { id: number; slot: number; why: string } | null {
   const bp = PEN_BP[champKey(game.champ)];
   const st = bp ? enemyStats(game.enemies ?? [], game.level ?? 18) : null;
   if (!bp || !st) return null;
@@ -2385,8 +2389,10 @@ export function penSecond(game: { champ: string; enemies?: Enemy[]; level?: numb
     const w = bp[String(id)], j = PEN_STAT[id];
     if (!w || !j) continue;
     const typ = j === 2 ? PEN_DATA.typical.mr : PEN_DATA.typical.armor;
-    const got = st.got[j], q = got / st.usual[j], cut = j === 2 ? BP.cut.mr : BP.cut.armor;
-    const name = j === 2 ? "magic resist" : "armor";
+    // augmentPen: flat pen your augments add (Tooth Fairy) cuts the resist the item has to beat (rule text)
+    const flat = RULES.augmentPen.on ? (j === 2 ? pen[1] : pen[0]) : 0;
+    const got = Math.max(0, st.got[j] - flat), q = got / st.usual[j], cut = j === 2 ? BP.cut.mr : BP.cut.armor;
+    const name = (j === 2 ? "magic resist" : "armor") + (flat >= 1 ? ` after your augments' ${Math.round(flat)} ${j === 2 ? "magic penetration" : "lethality"}` : "");
     const proj = (s: number) => typ[s - 1] * q;
     const clear = (s: number) => w[s - 1] != null && w[s - 1]! > typ[s - 1];
     const wins = (s: number) => w[s - 1] != null && proj(s) >= w[s - 1]!;
@@ -3501,7 +3507,17 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const slotNow = (id: number) => { const k = next.findIndex((it) => ownedId(itemId(it.icon)) === id); return finished + 1 + next.slice(0, Math.max(0, k)).filter(isLeg).length; };
   // an item that grows while held goes first (firstBuys, stackingFirst): then the earliest pen slot is the 2nd
   const lead = !finished && next.some((it) => FIRST_BUYS.has(ownedId(itemId(it.icon))) || STACKING.has(itemId(it.icon)));
-  const penNow = RULES.penSecond.on && finished < 6 && !timing.some((t) => !softTimed.has(t.item)) ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
+  // augmentPen: the live flat pen (game.stats[3], [4]) less what your items give is your augments' (and stickers')
+  const augPen = ((): [number, number] => {
+    const st = game.stats ?? [];
+    if (!RULES.augmentPen.on || st.length < 5 || !k?.flatPen) return [0, 0];
+    let l = st[3] ?? 0, m = st[4] ?? 0;
+    for (const i of game.items) { const p = k.flatPen[String(ownedId(i))]; if (p) { l -= p[0]; m -= p[1]; } }
+    return [Math.max(0, l), Math.max(0, m)];
+  })();
+  // (counted only with a pen item still to buy: the rule shapes nothing else)
+  if ((augPen[0] >= 1 || augPen[1] >= 1) && next.some((it) => PEN_STAT[ownedId(itemId(it.icon))] && pathIds0.has(ownedId(itemId(it.icon))))) applied("augmentPen");
+  const penNow = RULES.penSecond.on && finished < 6 && !timing.some((t) => !softTimed.has(t.item)) ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length, augPen) : null;
   if (penNow) {
     const pen = next.find((it) => ownedId(itemId(it.icon)) === penNow.id)!;
     const moved = placeAfter(next, pen, penNow.slot - 1 - finished, isLeg);
