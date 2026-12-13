@@ -320,7 +320,7 @@ async function play(d: Data) {
       for (const s of out.swaps) if (owned.has(E.ownedId(E.itemId(s.item.icon)))) add("swap to an owned item", true, ctx);
       const legOwned = [...owned].filter(legend);
       const dropped = legOwned.filter((i) => !path.includes(i));
-      if (legOwned.length <= 6 && dropped.length > (out.rules.includes("sellMismatch") ? 1 : 0)) add("owned legendary missing from the path", true, { ...ctx, dropped });
+      if (legOwned.length <= 6 && dropped.length > (out.rules.includes("sellMismatch") ? 1 : 0) + (out.rules.includes("fullBuildSwap") ? 1 : 0)) add("owned legendary missing from the path", true, { ...ctx, dropped });
       // soft: the path moved with nothing of yours changing (no buy, no augment)
       const key = path.join();
       if (prev && prev.quiet && !newAug && prev.path !== key) {
