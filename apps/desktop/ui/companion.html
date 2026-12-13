@@ -1463,8 +1463,20 @@
     const coreDs = /** @type {any} */ (champ)?.coreScores ?? [];
     const ownedLeg = [...owned].filter((i) => !bootIds.has(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000);
     const mainCore = (buildRow?.items ?? []).map((/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000).filter((/** @type {number} */ i) => !bootIds.has(i));
+    // Timing (Nico 2026-12-13 "Make sure item timings make sense"): an item its players usually buy two or more slots
+    // later than the one you're on (lateSlots) leads it only as the planned item or with a reason from this game, at
+    // most its usual items' middle, whatever core or row scores it. Archive, within champion: an item bought 2+ slots
+    // before its usual slot -0.5 +- 1.4 pts at the 1st legendary, -1.2 +- 1.8 at the 2nd: no lead to back its score.
     /** @param {number} id @returns {{ score: number, how: string } | null} */
     const slotScore = (id) => {
+      const s = slotScore0(id);
+      const early = (lateSlotOf[id] ?? 0) - (ownedLeg.length + 1) >= 2 && id !== plannedId && !reasoned(id);
+      // never above the planned item either (it stays ahead on a tie: the list keeps today's order on ties)
+      const cap = Math.min(usualMedian, slotScore0(plannedId)?.score ?? Infinity);
+      return s && early && s.score > cap ? { score: cap, how: `an item its players usually buy as item ${lateSlotOf[id]}, with no reason in this game to buy it this early, held to its usual items' middle and below the planned item` } : s;
+    };
+    /** @param {number} id @returns {{ score: number, how: string } | null} */
+    const slotScore0 = (id) => {
       const slot = ownedLeg.length + 1;
       if (slot <= 3) {
         const fits = coreDs.filter(([items]) => items.includes(id) && ownedLeg.every((o) => items.includes(o)));
