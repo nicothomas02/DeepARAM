@@ -5,6 +5,7 @@ import { clashWith } from "./item-limits";
 import { readRepoJson } from "./repo-data";
 import { skillRanks } from "./skill-orders";
 import championIds from "@/data/champion-ids.json";
+import itemBuySlot from "@/data/item-buy-slot.json";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, type SkillSplit } from "./augment-skills";
 import { augmentScores, byScore as augmentOrder, offeredAlone } from "@/lib/champion-augments";
 import type { AugmentSwap } from "@/lib/augment-swaps";
@@ -134,7 +135,22 @@ export type QuickBuild = {
    *  next-item list scores a 2nd or 3rd item by the best core holding it and what you own (Nico 2026-12-10: "Would
    *  prefer score order"). */
   coreScores?: [number[], number][];
+  /** Items its real players buy after the 3-item core: the median legendary slot they first buy it in is 4th or later
+   *  (data/item-buy-slot.json: the champion's own where 30+ of its players bought it, else all champions). An item's
+   *  DeepScore counts the games where it's held at the end, so an item bought late looks strong next to a core's score;
+   *  the apps' ranked next-item list lets such an item lead a core slot (1st to 3rd legendary) on its own score only
+   *  with a reason from the game, as for rareItems (Nico 2026-12-13, Gwen: Void Staff led over Dusk and Dawn). */
+  lateItems?: number[];
 };
+
+const BUY_SLOT = itemBuySlot as { items: Record<string, number>; champions: Record<string, Record<string, number>> };
+/** Legendary slots in a core: an item first bought after them is a later item. */
+export const CORE_SLOTS = 3;
+/** The champion's items whose real players buy them after the core (QuickBuild lateItems). */
+export function lateItems(alias: string, ids: number[]): number[] {
+  const own = BUY_SLOT.champions[alias.toLowerCase().replace(/[^a-z]/g, "")] ?? {};
+  return ids.filter((i) => (own[String(i % 10000)] ?? BUY_SLOT.items[String(i % 10000)] ?? 0) > CORE_SLOTS);
+}
 
 /** No raw win or pick rates: the quick build feeds the public app's overlay (tests/unit/overlay-data.test.ts). */
 type LaterItem = Named & { deepScore: number | null; tie?: boolean };
@@ -301,6 +317,7 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
       itemScores: Object.fromEntries(p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [[r.items[0], Math.round(r.deepScore)]] : []))),
       rareItems: p.items.flatMap((r) => (r.items.length === 1 && r.pickRate < RECOMMENDED_MIN_PICK ? [r.items[0]] : [])),
       coreScores: p.core.flatMap((r): [number[], number][] => (r.items.length === 3 && typeof r.deepScore === "number" ? [[r.items.map((i) => i % 10000), Math.round(r.deepScore)]] : [])),
+      lateItems: lateItems(id, p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [r.items[0]] : []))),
       ...(arch ? { archmage: arch } : {}),
       ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
       ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),
