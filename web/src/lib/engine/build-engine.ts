@@ -2936,6 +2936,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const rushed: { item: Named; by: number; sim?: boolean }[] = [];
   const augName0 = (id: number) => picks?.augments[id]?.[0] ?? `#${id}`;
   const converted: { item: Named; by: number; does: string; at?: number; late?: boolean; projected?: boolean; was?: Named }[] = [];
+  // Weapon of Destiny's item when destinyFirst added it to the path (kept in the path like a rush, below)
+  let destined: Named | null = null;
   const must = mustHave(game.champ);
   // Kit fit (kitFit): what an augment adds must suit the champion (rule text above).
   const ownIds = new Set([champ0, ...(champ0?.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? []), ...(b?.full ?? []),
@@ -3207,6 +3209,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed.has(build[x]) && !must.has(itemId(build[x].icon)));
       if (j === undefined) build.splice(Math.min(coreLen, build.length), 0, it);
       else { const [moved] = build.splice(j, 1, it); build.splice(Math.min(coreLen, build.length), 0, moved); }
+      destined = it;
     }
   }
   // Quests (questItems): every item a taken quest augment needs joins the path once the path or your items hold one of
@@ -3437,8 +3440,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // Core items an augment pushed out of the core (augmentRush, converterItems) stay in the path right after the core
   // rather than vanishing; the path keeps six items, dropping unbought ones from the end, never one you own.
   const inPath0 = new Set([...coreItems, ...rest].map((it) => itemId(it.icon)));
-  // ...and so do items an augment added right after a core of must-haves (mustCore)
-  const pushed = [...(champ?.items ?? []), ...[...rushed, ...converted].map((r) => r.item)]
+  // ...and so do items an augment added right after a core of must-haves (mustCore), Weapon of Destiny's item among
+  // them (destinyFirst: with every core place a must-have it went after the core, and a path that reads its later
+  // slots from slotRows lost it, so Zeri's Endless Hunger, Morgana's and Nidalee's Stormsurge were never Next)
+  const pushed = [...(champ?.items ?? []), ...[...rushed, ...converted].map((r) => r.item), ...(destined ? [destined] : [])]
     .filter((it, i, a) => !inPath0.has(itemId(it.icon)) && !isOwned(it) && build.some((b) => itemId(b.icon) === itemId(it.icon)) && a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
   const path = [...coreItems, ...pushed, ...rest];
   while (path.length > 6) {
