@@ -1908,13 +1908,12 @@
    "hit_mults": {
     "TotalAttackBonusDamage": 2
    },
-   "why": "Snack Attack recast always follows the Blood Frenzy leap; count it fully; Blood Frenzy: 95% attack speed and 60% move speed for 5 s (game files BerserkAS, BerserkMS, BerserkDuration); Blood Frenzy: its damage is affected by critical strike modifiers; if the main attack crits, the cleave does too (League wiki)",
+   "why": "Snack Attack recast always follows the Blood Frenzy leap; count it fully; Blood Frenzy: 95% attack speed and 60% move speed for 5 s (game files BerserkAS, BerserkMS, BerserkDuration)",
    "buff": {
     "duration": 5,
     "as": 0.95,
     "ms_pct": 0.6
-   },
-   "can_crit": true
+   }
   },
   "E": {
    "alt_calcs": [

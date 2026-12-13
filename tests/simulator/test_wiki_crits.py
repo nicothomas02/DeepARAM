@@ -1,14 +1,14 @@
 """Abilities the League wiki says crit with the attack they empower (kit text "affected by critical strike
 modifiers", "can critically strike"): the simulator crits them like an attack (can_crit). Abilities where only part
-of the modeled damage crits (Bel'Veth Q's first target, Pantheon W's empowered strikes, Yunara Q's spread attacks)
+of the modeled damage crits (Briar W's cleave but not Snack Attack, Bel'Veth Q's first target, Pantheon W's empowered strikes, Yunara Q's spread attacks)
 or whose critting part isn't modeled (Gangplank E's attack, Miss Fortune Q's bounce, Kennen W's passive) stay off
 until hits carry their own crit flag."""
 import json
 import os
 
 SIM = os.path.join(os.path.dirname(__file__), "..", "..", "simulator", "data")
-CRITS = [("Briar", "W"), ("Nasus", "Q"), ("RekSai", "Q"), ("Vi", "E")]
-PARTIAL = [("Belveth", "Q"), ("Pantheon", "W"), ("Yunara", "Q"), ("Gangplank", "E"), ("MissFortune", "Q"), ("Kennen", "W")]
+CRITS = [("Nasus", "Q"), ("RekSai", "Q"), ("Vi", "E")]
+PARTIAL = [("Briar", "W"), ("Belveth", "Q"), ("Pantheon", "W"), ("Yunara", "Q"), ("Gangplank", "E"), ("MissFortune", "Q"), ("Kennen", "W")]
 
 
 def _abilities(path):
