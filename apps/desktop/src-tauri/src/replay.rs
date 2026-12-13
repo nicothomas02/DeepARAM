@@ -5,6 +5,7 @@
 // showed (offers.jsonl, shown.jsonl, screens.jsonl, the PNGs). Older games (the old PC app's archive, replayed
 // through the app's code on GitHub) come as one page from the owner's private feed: the "Older games" tab.
 // Owner only (the `record-offers` file); nothing here runs during a game, and the window opens only from the tray.
+// The same page is the owner's Replays tab on the account page (Nico 2026-12-13), served on this PC by stats.rs.
 #![cfg_attr(not(windows), allow(dead_code))]
 
 use std::{
@@ -256,6 +257,37 @@ pub fn replay_png(app: AppHandle, id: String, name: String) -> Option<String> {
     Some(format!("data:image/png;base64,{}", crate::sharing::base64(&bytes)))
 }
 
+/// One query value, percent-decoded for the plain ids and file names the replay sends.
+fn arg(query: &str, key: &str) -> String {
+    query
+        .split('&')
+        .find_map(|kv| kv.strip_prefix(&format!("{key}=")))
+        .unwrap_or("")
+        .replace("%2F", "/")
+        .replace("%20", " ")
+}
+
+/// What the replay page asks for when it isn't in the app's own window: its `call` falls back to `invoke/<cmd>` over
+/// HTTP (replay.html), and its offer pictures are `png/<game>/<name>.png` beside it. One answer for both places that
+/// serve the page: the phone companion (phone.rs, on the home network) and My Stats' local address (stats.rs, for the
+/// account page's Replays tab, Nico 2026-12-13), so the tray window, the phone and the profile show the same page.
+/// (status, type, body); None when `file` is none of these.
+pub fn http(app: &AppHandle, file: &str, query: &str) -> Option<(u16, &'static str, Vec<u8>)> {
+    let json = |v: Value| Some((200, "application/json", v.to_string().into_bytes()));
+    match file {
+        "invoke/replay_games" => return json(json!(replay_games(app.clone()))),
+        "invoke/replay_game" => return json(replay_game(app.clone(), arg(query, "id"))),
+        "invoke/replay_history" => return json(json!(replay_history(app.clone()))),
+        "invoke/replay_history_part" => return json(json!(replay_history_part(app.clone(), arg(query, "name")))),
+        _ => {}
+    }
+    let (id, name) = file.strip_prefix("png/")?.split_once('/').unwrap_or(("", ""));
+    Some(match png_bytes(app, id, name) {
+        Some(b) => (200, "image/png", b),
+        None => (404, "text/plain", b"not found".to_vec()),
+    })
+}
+
 /// The older games' page (tools/replay on GitHub, every archived game through the app's code), from the owner's
 /// private feed: refreshed when the copy here is over 6 hours old, kept when offline. The page is split (the
 /// archive's app screens are over 1 GB as text, more than a browser holds): it asks for main.txt and v<n>.txt, which
@@ -349,6 +381,13 @@ fn fetch_history(_app: &AppHandle, _dir: &Path) {}
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn query_values() {
+        assert_eq!(arg("id=5683850271&x=1", "id"), "5683850271");
+        assert_eq!(arg("name=v12.txt", "name"), "v12.txt");
+        assert_eq!(arg("x=1", "id"), "");
+    }
 
     #[test]
     fn history_part_names() {

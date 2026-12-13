@@ -310,16 +310,6 @@ const REPLAY_HEAD: &str = r##"<meta name="apple-mobile-web-app-capable" content=
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="replay.webmanifest">"##;
 
-/// One query value, percent-decoded for the plain ids and file names the replay sends.
-fn arg(query: &str, key: &str) -> String {
-    query
-        .split('&')
-        .find_map(|kv| kv.strip_prefix(&format!("{key}=")))
-        .unwrap_or("")
-        .replace("%2F", "/")
-        .replace("%20", " ")
-}
-
 fn reply(stream: &mut TcpStream, status: &str, mime: &str, body: &[u8]) {
     let head = format!(
         "HTTP/1.1 {status}\r\nContent-Type: {mime}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
@@ -389,33 +379,14 @@ fn serve(app: &AppHandle, mut stream: TcpStream, token: &str) {
         "replay.webmanifest" => {
             return reply(&mut stream, "200 OK", "application/manifest+json", REPLAY_MANIFEST.as_bytes())
         }
-        // The replay window's calls, for the same page on the phone (Nico 2026-11-28: "all in one place", on his
-        // iPhone Duo). Owner only, like the window: the commands answer nothing without `record-offers`.
-        "invoke/replay_games" => {
-            let body = json!(crate::replay::replay_games(app.clone())).to_string();
-            return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
-        }
-        "invoke/replay_game" => {
-            let body = crate::replay::replay_game(app.clone(), arg(query, "id")).to_string();
-            return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
-        }
-        "invoke/replay_history" => {
-            let body = json!(crate::replay::replay_history(app.clone())).to_string();
-            return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
-        }
-        "invoke/replay_history_part" => {
-            let body = json!(crate::replay::replay_history_part(app.clone(), arg(query, "name"))).to_string();
-            return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
-        }
         _ => {}
     }
-    // A saved offer picture, as the file itself: offers/<game>/<name>.png.
-    if let Some(pic) = file.strip_prefix("png/") {
-        let (id, name) = pic.split_once('/').unwrap_or(("", ""));
-        return match crate::replay::png_bytes(app, id, name) {
-            Some(b) => reply(&mut stream, "200 OK", "image/png", &b),
-            None => reply(&mut stream, "404 Not Found", "text/plain", b"not found"),
-        };
+    // The replay window's calls and its saved offer pictures, for the same page on the phone (Nico 2026-11-28: "all
+    // in one place", on his iPhone Duo). Owner only, like the window: the commands answer nothing without
+    // `record-offers`. The account page's Replays tab gets the same answers from stats.rs (replay::http).
+    if let Some((code, mime, body)) = crate::replay::http(app, file, query) {
+        let status = if code == 200 { "200 OK" } else { "404 Not Found" };
+        return reply(&mut stream, status, mime, &body);
     }
     let file = if file.is_empty() { "companion.html" } else { file };
     // Only the companion and what it loads: never the main window's page, and nothing outside the app's files.

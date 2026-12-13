@@ -507,5 +507,11 @@
  "Clutch kills": "Son dakika leşleri",
  "Share of your kills in won games that came in the last 2 minutes": "Kazandığın maçlarda son 2 dakikada aldığın leşlerin payı",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore eğilimi: Bu şampiyonu {set} içinde ({n} maç) önceki {m} maçına göre daha iyi oynuyorsun. Kazanma oranı değişimi değildir.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore eğilimi: Bu şampiyonu {set} içinde ({n} maç) önceki {m} maçına göre daha kötü oynuyorsun. Kazanma oranı değişimi değildir."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore eğilimi: Bu şampiyonu {set} içinde ({n} maç) önceki {m} maçına göre daha kötü oynuyorsun. Kazanma oranı değişimi değildir.",
+ "Replays": "Tekrarlar",
+ "Looking for the DeepARAM app on this computer…": "Bu bilgisayarda DeepARAM uygulaması aranıyor…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Tekrarların PC'ndeki DeepARAM uygulamasında tutuluyor. Bu sekmeyi orada ya da uygulama çalışırken o PC'deki bir tarayıcıda aç.",
+ "Look again": "Tekrar ara",
+ "Open in its own window →": "Ayrı pencerede aç →",
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Özel akışından gelen tekrar raporun. Ekran görüntüleri ve uygulama kayıtları PC'nde kalır: görmek için bu sekmeyi oradaki DeepARAM uygulamasında aç."
 }

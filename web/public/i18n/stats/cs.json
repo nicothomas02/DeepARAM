@@ -507,5 +507,11 @@
  "Clutch kills": "Zabití na poslední chvíli",
  "Share of your kills in won games that came in the last 2 minutes": "Podíl tvých zabití ve vyhraných hrách, která padla v posledních 2 minutách",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Trend DeepScore: tohoto šampiona hraješ v {set} ({n} her) lépe než ve svých {m} hrách předtím. Nejde o změnu úspěšnosti.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Trend DeepScore: tohoto šampiona hraješ v {set} ({n} her) hůř než ve svých {m} hrách předtím. Nejde o změnu úspěšnosti."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Trend DeepScore: tohoto šampiona hraješ v {set} ({n} her) hůř než ve svých {m} hrách předtím. Nejde o změnu úspěšnosti.",
+ "Replays": "Záznamy",
+ "Looking for the DeepARAM app on this computer…": "Hledám aplikaci DeepARAM na tomto počítači…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Tvoje záznamy uchovává aplikace DeepARAM na tvém PC. Otevři tuto kartu tam, nebo v prohlížeči na tom PC, když aplikace běží.",
+ "Look again": "Hledat znovu",
+ "Open in its own window →": "Otevřít ve vlastním okně →",
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Tvůj přehled záznamů z tvého soukromého zdroje. Snímky obrazovky a záznamy aplikace zůstávají na tvém PC: otevři tuto kartu v aplikaci DeepARAM tam, abys je viděl."
 }
