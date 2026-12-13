@@ -37821,7 +37821,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
-  var ENGINE_VERSION = "1.4.116";
+  var ENGINE_VERSION = "1.4.117";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -39775,6 +39775,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const rushed = [];
     const augName0 = (id) => picks?.augments[id]?.[0] ?? `#${id}`;
     const converted = [];
+    let destined = null;
     const must = mustHave(game.champ);
     const ownIds = new Set([champ0, ...champ0?.builds ?? []].flatMap((b) => [
       ...b?.items ?? [],
@@ -40011,6 +40012,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const [moved] = build.splice(j, 1, it);
           build.splice(Math.min(coreLen, build.length), 0, moved);
         }
+        destined = it;
       }
     }
     const questAt = /* @__PURE__ */ new Map();
@@ -40230,7 +40232,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     let coreItems = build.slice(0, coreLen);
     let rest = (slotRows ? slotRows.map((r) => r.it) : build.slice(coreLen, 6)).filter((it, i, a) => !coreItems.some((c) => itemId(c.icon) === itemId(it.icon)) && a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
     const inPath0 = new Set([...coreItems, ...rest].map((it) => itemId(it.icon)));
-    const pushed = [...champ?.items ?? [], ...[...rushed, ...converted].map((r) => r.item)].filter((it, i, a) => !inPath0.has(itemId(it.icon)) && !isOwned(it) && build.some((b) => itemId(b.icon) === itemId(it.icon)) && a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
+    const pushed = [...champ?.items ?? [], ...[...rushed, ...converted].map((r) => r.item), ...destined ? [destined] : []].filter((it, i, a) => !inPath0.has(itemId(it.icon)) && !isOwned(it) && build.some((b) => itemId(b.icon) === itemId(it.icon)) && a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
     const path = [...coreItems, ...pushed, ...rest];
     while (path.length > 6) {
       const j = [...path.keys()].reverse().find((x) => x >= coreItems.length && !isOwned(path[x]));
