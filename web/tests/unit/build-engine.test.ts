@@ -1887,6 +1887,34 @@ describe("build engine", () => {
     expect(after.rules).not.toContain("ownedReplan");
   }, 60_000);
 
+  it("Weapon of Destiny's off-type Weapon switches to the champion's build of its type (destinySwitch, every champion's real data)", async () => {
+    // Nico 2026-12-13 card "Switch build": the holders' own best Weapon of the other damage type than the path (Jax's
+    // Endless Hunger on an AP path) was left out by destinyFirst's type check; the plan now takes the champion's own
+    // build of the Weapon's type, and not once another legendary is finished
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, pk = (await picksJSON()) as Picks;
+    const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : ""; };
+    const typeOf = (list: number[]) => { const ap = list.filter((i) => pure(i) === "ap").length, ad = list.filter((i) => pure(i) === "ad").length; return ap > ad ? "ap" : ad > ap ? "ad" : ""; };
+    const switched: string[] = [], bad: string[] = [];
+    for (const c of champs) {
+      const p = plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [3081] });
+      if (!p.rules.includes("destinySwitch")) continue;
+      switched.push(c.id);
+      const d = c.destinyReal!;
+      if (!ids(p.path).map((i) => ownedId(i!)).includes(d)) bad.push(`${c.id}: ${d} not in ${ids(p.path)}`);
+      if (typeOf(ids(p.path).map((i) => ownedId(i!))) !== pure(d)) bad.push(`${c.id}: path ${ids(p.path)} not ${pure(d)}`);
+      // the path is one of the champion's own style tabs
+      if (!(c.builds ?? []).some((b) => ids(b.items ?? []).every((i) => ids(p.path).includes(i)))) bad.push(`${c.id}: path ${ids(p.path)} is not a tab's core`);
+      // another legendary finished first: no switch
+      const other = ids(c.items ?? []).find((i) => (k.recipes[i!]?.[1] ?? 0) >= 2000 && !k.boots.includes(i!) && ownedId(i!) !== d);
+      if (other && plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [other] }, taken: [3081] }).rules.includes("destinySwitch")) bad.push(`${c.id}: switched after ${other}`);
+      // without the augment, nothing changes
+      if (plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [] }).rules.includes("destinySwitch")) bad.push(`${c.id}: switched without the augment`);
+    }
+    expect(bad).toEqual([]);
+    expect(switched.length).toBeGreaterThan(0);
+  }, 60_000);
+
   it("never plans two items of one limit group, on any champion's real data", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds;

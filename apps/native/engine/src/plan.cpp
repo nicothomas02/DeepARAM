@@ -900,6 +900,40 @@ void PlanRun::setup() {
       }
     }
   }
+  // destinySwitch: holding Weapon of Destiny, the holders' own best Weapon of the other damage type than the path takes
+  // the champion's build of the Weapon's type (its best style tab of that type), until a legendary besides it is finished
+  if (rule("destinySwitch") && k.truthy() && champ4.truthy() && champ4.get("destiny").truthy() && !champ4.get("destinyReal").nullish()
+      && taken_has(WEAPON_OF_DESTINY) && !taken_has(ADAPT) && owned_id(iid(champ4.get("destiny"))) == champ4.get("destinyReal").num()) {
+    const double did = champ4.get("destinyReal").num();
+    auto typeOf = [&](const Val& b) -> std::string {
+      double ap = 0, ad = 0;
+      for (const char* key : {"items", "rest"})
+        for (const Val& it : each(b.get(key))) { const std::string t = pure(owned_id(iid(it))); if (t == "ap") ap++; else if (t == "ad") ad++; }
+      return ap > ad ? "ap" : ad > ap ? "ad" : "";
+    };
+    const std::string want = pure(did);
+    const Ids bootList = ids(k.get("boots"));
+    bool finOther = false;
+    for (double i : owned.list()) if (cost(i) >= 2000 && !includes(bootList, i) && owned_id(i) != did) { finOther = true; break; }
+    const std::string cur = typeOf(champ4);
+    if (!want.empty() && !cur.empty() && cur != want && !finOther) {
+      Arr others;
+      for (const Val& b : each(champ4.get("builds")))
+        if (b.get("items").get("length").truthy() && b.get("share").num() >= TYPE_MIN && typeOf(b) == want) others.push_back(b);
+      js::sort_by(others, [](const Val& a, const Val& b) { return b.get("deepScore").num_or(0) - a.get("deepScore").num_or(0); });
+      if (!others.empty()) {
+        const Val other = others[0];
+        const Val prev = champ4;
+        champ4 = js::merge(prev, other);
+        champ4.set("id", prev.get("id"));
+        champ4.set("builds", prev.get("builds"));
+        champ4.set("destiny", prev.get("destiny"));
+        champ4.set("destinyReal", prev.get("destinyReal"));
+        champ4.set("skills", js::coalesce(other.get("skills"), prev.get("skills")));
+        applied("destinySwitch");
+      }
+    }
+  }
   // Back To Basics seals the ultimate (sealedUlt), Draw Your Sword makes you melee (meleeOnly)
   if (k.truthy()) dead = dead_kinds(taken);
   sealed = dead.size() > 0;

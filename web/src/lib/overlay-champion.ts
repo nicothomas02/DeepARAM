@@ -7,7 +7,7 @@ import { pentakillForOverlay } from "@/lib/pentakill";
 
 export function overlayChampion(
   { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, rareItems, coreScores }: QuickBuild,
-  { destiny, destinySim }: { destiny: Named | null; destinySim?: OverlayChamp["destinySim"] },
+  { destiny, destinyReal, destinySim }: { destiny: Named | null; destinyReal?: number; destinySim?: OverlayChamp["destinySim"] },
 ) {
   return {
     id,
@@ -61,6 +61,8 @@ export function overlayChampion(
     // The champion's Weapon of Destiny item vs usual enemies (simulator; real games where it has none): the build
     // engine makes it the first legendary once Weapon of Destiny is taken.
     destiny,
+    // Its item id when that pick is the holders' own best with enough real games (engine destinySwitch).
+    ...(destinyReal ? { destinyReal } : {}),
     // The options it weighs against the game's enemy team (engine destinyFor, lib/weapon-of-destiny.ts).
     ...(destinySim ? { destinySim } : {}),
     // Pentakill's Empower picks (lib/pentakill.ts): the app ranks the Empower cards and flags the level 18 pick.
