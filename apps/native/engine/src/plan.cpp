@@ -369,6 +369,13 @@ struct PlanRun {
   Arr swaps;
   Arr pointers;
   RefMap<std::string> swapAt;
+  // swap_list's claimed set and candidate order, which full_build_swap reuses (TS: one scope)
+  RefSet swapClaimed;
+  Arr swapOrdered;
+  // fullBuildSwap: the lit counter that takes an owned item's place, the item sold and 70% of its price
+  bool fullSwap = false;
+  Val fullSwapItem, fullSwapSold;
+  double fullSwapRefund = 0;
   std::vector<std::string> why;
   Arr tips;
   /** the anti-heal flag the buy tip used (fullBuildShop re-asks buy_now with less gold) */
@@ -722,6 +729,7 @@ struct PlanRun {
   Val target(double id, const RefSet& taken0, bool aug = false, const Ids& by = {});
   void swap_list();
   void swaps_in_path();
+  void full_build_swap();
   std::string why_of(const Val& it, size_t i);
   void tips_part();
   void shop_tips();
@@ -2792,6 +2800,8 @@ void PlanRun::swap_list() {
       pointers.push_back(Val::obj({{"item", it}, {"why", it.get("why")}, {"replaces", r}, {"label", Val(situation_label(it.get("when")))}}));
     }
   }
+  swapClaimed = claimed;
+  swapOrdered = ordered;
   // the rule only counts when the moved pen item is in the path the player sees
   if (!penWhy.empty()) {
     bool inP = false;
@@ -2934,6 +2944,148 @@ void PlanRun::swaps_in_path() {
   lit = std::move(lit2);
 }
 
+// fullBuildSwap (build-engine.ts): every path item is bought, so a lit proven counter takes an owned item's place
+void PlanRun::full_build_swap() {
+  if (!(rule("fullBuildSwap") && k.truthy() && next.empty() && !path.empty())) return;
+  for (const Val& p : path) if (!is_owned(p)) return;
+  auto price = [&](double i) { return cost(owned_id(i)); };
+  Arr ownedPath, legs;
+  for (const Val& p : path) if (owned.has(iid(p)) && price(iid(p)) > 0) ownedPath.push_back(p);
+  for (const Val& p : ownedPath) if (!bootIds.has(iid(p)) && price(iid(p)) >= 2000) legs.push_back(p);
+  // what you keep: items that grow while held, must-have core items, items a held augment or quest calls for, and an
+  // item that answers this game itself
+  auto kept = [&](const Val& p) {
+    const double i = owned_id(iid(p));
+    return must.has(i) || STACKING.has(i) || FIRST_BUYS.has(i) || aug_pulled(i) || questLive.has(i) || swapClaimed.has(p) || reason(p).truthy();
+  };
+  // the best answer to the same threat that fits the build (TS bestAnswer): highest real lead among the legendaries with
+  // the threat's stat, of the build's own damage type, no mana for a manaless champion, never a role pair of an owned item
+  auto pure_of = [&](double i) -> std::string {
+    const Val t = tags(i);
+    const bool ap = has_str(t, "ap"), ad = has_str(t, "ad");
+    return ap && !ad ? "ap" : ad && !ap ? "ad" : "";
+  };
+  double nAp = 0, nAd = 0;
+  for (const Val& p : legs) {
+    const std::string t = pure_of(owned_id(iid(p)));
+    if (t == "ap") nAp++;
+    else if (t == "ad") nAd++;
+  }
+  const std::string btype = nAp > nAd ? "ap" : nAd > nAp ? "ad" : "";
+  static const Val realLead = data("item-real-lead");
+  const Val& realKey = realLead.get("keys").get(gkey);
+  const Val realRow = realKey.is_str() ? realLead.get("champions").get(realKey.str()) : Val();
+  const Val subs = rule("substitutes") ? k.get("substitutes") : Val();
+  static const NumSet PROVEN_MR{2504, 3065, 3111};  // PROVEN "Vs magic damage" items
+  auto stat_of = [&](double id) -> std::string { return PROVEN_MR.has(id) ? "mr" : has_str(tags(id), "armor") ? "armor" : ""; };
+  auto best_answer = [&](const Val& it, const std::string& stat) -> Val {
+    const double id = iid(it);
+    if (stat.empty() || bootIds.has(id)) return it;
+    double best = -1;
+    const auto own = item_score(gchamp, id);
+    double top = own ? own->first : -std::numeric_limits<double>::infinity();
+    if (realRow.is_obj())
+      for (const auto& key : realRow.keys()) {
+        const double x = std::stod(key);
+        if (x == id || owned.has(x) || cost(x) < 2000 || bootIds.has(x) || !has_str(tags(x), stat)) continue;
+        if (pure_of(x) != btype) continue;
+        if (noMana && has_str(tags(x), "mana")) continue;
+        bool pair = false;
+        for (double o : owned.list()) if (role_pair(gkey, o, x, subs)) { pair = true; break; }
+        if (pair) continue;
+        const double sc = realRow.get(key).get(0).num();
+        if (sc > top) { top = sc; best = x; }
+      }
+    if (best < 0) return it;
+    double icon = 220000 + best;
+    for (double n : {447104.0, 447111.0, 663060.0, 667109.0, 667666.0, 773348.0})
+      if (icon_id(n) == best) { icon = n; break; }
+    const std::string pre = js::strip_png_id(sv(it.get("icon")));
+    return Val::obj({{"name", recipe(best).get(0)}, {"icon", Val(pre + js::num_str(icon) + ".png")}, {"when", it.get("when")},
+                     {"why", it.get("why")}, {"proven", Val(true)}});
+  };
+  for (const Val& it0 : swapOrdered) {
+    if (!it0.get("proven").truthy() || it0.get("aug").truthy()) continue;
+    const std::string stat = stat_of(iid(it0));
+    const Val it = best_answer(it0, stat);
+    const double id = iid(it);
+    if (owned.has(id) || owned.has(owned_id(id))) continue;
+    // a damage build keeps its damage: a legendary answer of neither type waits
+    if (!btype.empty() && !bootIds.has(id) && pure_of(id) != btype) continue;
+    // defensive boots that cost this champion damage even against their best case (bootsTradeoff)
+    if (rule("bootsTradeoff") && (id == MERCURY || id == STEELCAPS)) {
+      const Val& bc = data("boots-tradeoff").get("champions");
+      const Val v = bc.get(key_in_or(bc, gchamp)).get(js::num_str(id));
+      if (v.truthy() && v.get(0).num() <= -1) continue;
+    }
+    Val clashO;
+    for (const Val& p : ownedPath) if (rules.clash(iid(p), id) && !TIER1_BOOTS.has(iid(p))) { clashO = p; break; }
+    Val ans;
+    if (rule("enemyAnswers") && !gchamp.empty())
+      for (const Val& a : each(data("enemy-answers").get("champions").get(champ_key(gchamp))))
+        if (a.get(0).num() == id) { ans = a; break; }
+    Val tgt = clashO;
+    if (tgt.nullish()) for (const Val& p : ownedPath) if (rules.substitute(iid(p), id)) { tgt = p; break; }
+    if (tgt.nullish() && ans.truthy()) for (const Val& p : ownedPath) if (iid(p) == ans.get(2).num()) { tgt = p; break; }
+    if (tgt.nullish()) {
+      if (bootIds.has(id)) {
+        for (const Val& p : ownedPath) if (bootIds.has(iid(p))) { tgt = p; break; }
+      } else {
+        Arr free;
+        for (const Val& p : legs) if (!kept(p)) free.push_back(p);
+        const Arr gw = give_way(free);
+        if (!gw.empty()) tgt = gw[0];
+      }
+    }
+    if (!tgt.truthy()) continue;
+    const double t0 = iid(tgt);
+    // boots only for boots (selling boots late for a legendary: -2.6 +- 2.4 pts, archive 2026-11-27)
+    if (bootIds.has(t0) != bootIds.has(id) || (!same(tgt, clashO) && kept(tgt))) continue;
+    // never trade an item that already answers the threat
+    if (!stat.empty() && has_str(tags(owned_id(t0)), stat)) continue;
+    {
+      bool c = false;
+      for (double o : owned.list()) if (o != t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id))) { c = true; break; }
+      if (c) continue;
+    }
+    // data first: the champion's real games mustn't clearly favour the item you'd sell
+    if (data_veto(gchamp, id, owned_id(t0))) { applied("dataVeto"); continue; }
+    const Val item = Val::obj({{"name", it.get("name")}, {"icon", it.get("icon")}});
+    const double at = ref_index(path, tgt);
+    splice(path, at, 1, Arr{item});
+    for (Val& x : coreItems) if (same(x, tgt)) x = item;
+    for (Val& x : rest) if (same(x, tgt)) x = item;
+    next = Arr{item};
+    fullSwap = true;
+    fullSwapItem = item;
+    fullSwapSold = tgt;
+    fullSwapRefund = js::math_round(price(t0) * 0.7);
+    swapAt.set(item, sv(it.get("why")) + " Sell " + sv(tgt.get("name")) + " for it.");
+    Val old;
+    for (const Val& x : swaps) if (iid(x.get("item")) == id) { old = x; break; }
+    if (old.truthy()) {
+      old.set("replaces", tgt);
+      old.set("at", Val(at));
+    } else
+      swaps.push_back(Val::obj({{"item", it},
+                                {"replaces", tgt},
+                                {"at", Val(at)},
+                                {"why", it.get("why")},
+                                {"kind", Val("proven")},
+                                {"label", Val(situation_label(it.get("when")))}}));
+    Arr lit2;
+    for (const Val& x : path) {
+      const std::string* sw = swapAt.find(x);
+      const Val w = sw ? Val(*sw) : is_pen(x) ? Val(penWhy) : js::coalesce(reason(x).get("why"), Val(""));
+      if (w.truthy()) lit2.push_back(Val::obj({{"item", x}, {"why", w}}));
+    }
+    lit = std::move(lit2);
+    applied("provenCounters");
+    applied("fullBuildSwap");
+    break;
+  }
+}
+
 // Why each path item is there
 std::string PlanRun::why_of(const Val& it, size_t i0) {
   const double i = static_cast<double>(i0);
@@ -3010,7 +3162,16 @@ void PlanRun::tips_part() {
                                   : Val::obj({{"rank", Val(1)}, {"kind", Val("skill")}, {"text", Val(point)}}));
   const std::string shop = game.get("dead").truthy() ? "You're dead: a good time to shop." : game.get("t").num_or(999) < 60 ? "In base: a good time to shop." : "";
   if (!shop.empty()) tips.push_back(Val::obj({{"rank", Val(0)}, {"kind", Val("shop")}, {"text", Val(shop)}}));
-  if (rule("shopTips") && !shop.empty() && k.truthy() && !next.empty()) {
+  // fullBuildSwap: sell, then buy the swap whole in one visit, once the sell value plus your gold covers it
+  const double swapCost = fullSwap && k.truthy() ? js::coalesce(recipe(owned_id(iid(fullSwapItem))).get(1), Val(INF)).num() : INF;
+  const bool swapNow = fullSwap && game.get("gold").num_or(0) + fullSwapRefund >= swapCost;
+  if (fullSwap && k.truthy() && !shop.empty() && rule("shopTips") && swapNow) {
+    tips.push_back(Val::obj({{"rank", Val(2)}, {"kind", Val("sell")}, {"item", Val(owned_id(iid(fullSwapSold)))},
+                             {"text", Val("Full build: sell " + sv(fullSwapSold.get("name")) + " for " + sv(fullSwapItem.get("name")) + ".")}}));
+    tips.push_back(Val::obj({{"rank", Val(2)}, {"kind", Val("buy")}, {"item", Val(iid(fullSwapItem))},
+                             {"text", Val("Your gold buys " + sv(fullSwapItem.get("name")) + " now.")}}));
+  }
+  if (rule("shopTips") && !shop.empty() && k.truthy() && !next.empty() && !fullSwap) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
     buy_anti = healer_count(js::coalesce(game.get("enemies"), Val::arr())) >= 2 && !ally_anti_heal(game.get("allies"));
     const Val buy = buy_now(k, iid(next[0]), owned, game.get("gold").num_or(0), gchamp, buy_anti);
@@ -3061,7 +3222,7 @@ void PlanRun::tips_part() {
     const bool whole = buyTip.truthy() && buyTip.get("item").num_or(-1) == n0;
     auto part_cost = [&](const Val& id) { return id.nullish() ? 0.0 : recipe(id.num()).get(1).num_or(0); };
     // gold the item tips spend now
-    const double spent = !buyTip.truthy() ? 0 : whole ? r0.get(1).num_or(0) - have0 : part_cost(buyTip.get("item")) + part_cost(buyTip.get("item2"));
+    const double spent = !buyTip.truthy() ? 0 : whole ? r0.get(1).num_or(0) - have0 - fullSwapRefund : part_cost(buyTip.get("item")) + part_cost(buyTip.get("item2"));
     const double left = minutes_left(level);
     const double gpm = data("elixir-values").get("gpm").get(js::num_str(std::min(18.0, std::max(6.0, level)))).num_or(800);
     const double gold = game.get("gold").num_or(0);
@@ -3071,7 +3232,7 @@ void PlanRun::tips_part() {
     // the build (next item's value per gold) and then the Stat Bonuses after it (as build-engine.ts)
     double toBuild = 0;
     for (const Val& it : path) if (!is_owned(it)) toBuild += part_cost(Val(iid(it)));
-    toBuild = std::max(0.0, toBuild - have0);
+    toBuild = std::max(0.0, toBuild - have0 - fullSwapRefund);
     const double spend = gold + gpm * left;
     const double perGold = ((std::max(0.0, vals.size() > 4 ? vals[4] : 0.0) / 1000) * std::min(toBuild, spend) +
                             (std::max(0.0, vals[3]) / 750) * std::max(0.0, spend - toBuild)) / gpm;
@@ -3083,7 +3244,7 @@ void PlanRun::tips_part() {
     const bool mid = !done;
     double paid = 0;
     for (double id : pick) paid += id == STAT_BONUS ? 750 : 500;
-    if (mid && buyTip.truthy() && paid > gold - spent) {
+    if (mid && buyTip.truthy() && !fullSwap && paid > gold - spent) {
       const Val b = buy_now(k, n0, owned, gold - paid, gchamp, buy_anti);
       for (std::size_t i = 0; i < tips.size(); i++)
         if (tips[i].get("kind").is_str() && tips[i].get("kind").str() == "buy") {
@@ -3130,7 +3291,7 @@ void PlanRun::tips_part() {
 
 // Full inventory: sell what loses least for the next item (shopTips).
 void PlanRun::shop_tips() {
-  if (!(rule("shopTips") && k.truthy() && !next.empty())) return;
+  if (!(rule("shopTips") && k.truthy() && !next.empty() && !fullSwap)) return;
   // the Stat Bonus anvil takes no inventory slot
   double slots = 0;
   for (double i : gitems) if (cost(owned_id(i)) > 0 && !bootIds.has(owned_id(i)) && !STAT_BONUS_IDS.has(owned_id(i))) slots++;
@@ -3546,6 +3707,7 @@ Val plan(const Val& input) {
   p.situ();
   p.swap_list();
   p.swaps_in_path();
+  p.full_build_swap();
   for (size_t i = 0; i < p.path.size(); ++i) p.why.push_back(p.why_of(p.path[i], i));
   p.tips_part();
   return p.result();

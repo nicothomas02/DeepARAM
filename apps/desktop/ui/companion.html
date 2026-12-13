@@ -1419,6 +1419,33 @@
     const hasBoots = [...owned].some((i) => bootIds.has(i) && i !== 1001);
     const ruleSet = E.itemRules ? E.itemRules(k, getTaken(game)) : null;
     const pathIds = new Set(p.path.map((x) => itemId(x.icon ?? "") % 10000));
+    // Every option must fit what you own and the rest of the path (Nico 2026-12-13: "make sure items being recommended
+    // actually synergize/make sense with current build/items"): an option stands in for the next item only, so it may
+    // not clash with, substitute for or fill the same role as anything else you own or plan (rolePair, as the engine),
+    // not be of the other damage type than a build that is clearly one type (2+ more legendaries of it), and carry no
+    // mana for a manaless champion. Replay of 5,786 archived moments: 4.5% of the champion's later items were the other
+    // damage type (Shadowflame on AD Miss Fortune), 4.8% a same-role pair (Blackfire with Luden's), 13% of passed
+    // breakpoint items clashed with the path (Cryptbloom with Void Staff).
+    /** @param {number} i */
+    const tagsOf = (i) => /** @type {string[]} */ (k?.items?.[String(i)] ?? []);
+    /** @param {number} i */
+    const pureOf = (i) => (tagsOf(i).includes("ap") && !tagsOf(i).includes("ad") ? "ap" : tagsOf(i).includes("ad") && !tagsOf(i).includes("ap") ? "ad" : "");
+    const optNext = itemId(p.next[0]?.icon ?? "") % 10000;
+    const planned = [...new Set([...owned, ...pathIds])];
+    const legs = planned.filter((i) => (k?.recipes?.[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
+    const nAp = legs.filter((i) => pureOf(i) === "ap").length, nAd = legs.filter((i) => pureOf(i) === "ad").length;
+    const buildType = nAp >= nAd + 2 ? "ap" : nAd >= nAp + 2 ? "ad" : "";
+    const manaless = (k?.manaless ?? []).some((c) => String(c).toLowerCase() === String(game?.champ ?? "").toLowerCase());
+    const subs = /** @type {number[][]} */ (k?.substitutes ?? []);
+    /** @param {number} id */
+    const fitsBuild = (id) => {
+      if (buildType && pureOf(id) && pureOf(id) !== buildType) return false;
+      if (manaless && tagsOf(id).includes("mana")) return false;
+      const others = planned.filter((o) => o !== optNext && o !== id);
+      if (ruleSet && others.some((o) => ruleSet.clash(o, id) || ruleSet.substitute(o, id))) return false;
+      if (E.rolePair && others.some((o) => E.rolePair(String(game?.champ ?? ""), o, id, subs))) return false;
+      return true;
+    };
     // The build the plan follows: the champion's default, or its own build of the style the plan switched to (planStyle:
     // a switch carries the style's name, Feeling lucky its key); null when the champion has no own build of that style.
     const STYLE_NAMES = /** @type {Record<string, string>} */ (E.STYLE_NAMES ?? { crit: "Crit", onhit: "On-hit", ap: "AP", lethality: "Lethality", fighter: "AD", tank: "Tank", enchanter: "Enchanter" });
@@ -1435,9 +1462,17 @@
       if (nextRanked.some((o) => itemId(o.icon ?? "") % 10000 === id)) return;
       if (nextRanked.length && (pathIds.has(id) || owned.has(id) || (hasBoots && bootIds.has(id)))) return;
       if (nextRanked.length && ruleSet && [...owned].some((o) => ruleSet.clash(o, id))) return;
+      if (nextRanked.length && !fitsBuild(id)) return;
       nextRanked.push(x);
     };
-    if (p.next[0]?.icon) {
+    // After a full build (engine fullBuildSwap, Nico 2026-12-13: "recommend item changes even after full build"), Next
+    // is a proven counter that takes an owned item's place: the list shows it alone, with what it sells, never later
+    // items (each would need a sale the engine didn't test).
+    const fullSwap = (p.rules ?? []).includes("fullBuildSwap")
+      ? p.swaps.find((x) => x.replaces?.icon && owned.has(itemId(x.replaces.icon) % 10000) && itemId(x.item.icon ?? "") % 10000 === itemId(p.next[0]?.icon ?? "") % 10000)
+      : undefined;
+    if (p.next[0]?.icon && fullSwap) addOpt(p.next[0]);
+    else if (p.next[0]?.icon) {
       addOpt(p.next[0]);
       for (const x of p.nextAlts ?? []) addOpt(x);
       for (const x of p.pointers ?? []) addOpt(x.item);
@@ -1463,8 +1498,20 @@
     const coreDs = /** @type {any} */ (champ)?.coreScores ?? [];
     const ownedLeg = [...owned].filter((i) => !bootIds.has(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000);
     const mainCore = (buildRow?.items ?? []).map((/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000).filter((/** @type {number} */ i) => !bootIds.has(i));
+    // Timing (Nico 2026-12-13 "Make sure item timings make sense"): an item its players usually buy two or more slots
+    // later than the one you're on (lateSlots) leads it only as the planned item or with a reason from this game, at
+    // most its usual items' middle, whatever core or row scores it. Archive, within champion: an item bought 2+ slots
+    // before its usual slot -0.5 +- 1.4 pts at the 1st legendary, -1.2 +- 1.8 at the 2nd: no lead to back its score.
     /** @param {number} id @returns {{ score: number, how: string } | null} */
     const slotScore = (id) => {
+      const s = slotScore0(id);
+      const early = (lateSlotOf[id] ?? 0) - (ownedLeg.length + 1) >= 2 && id !== plannedId && !reasoned(id);
+      // never above the planned item either (it stays ahead on a tie: the list keeps today's order on ties)
+      const cap = Math.min(usualMedian, slotScore0(plannedId)?.score ?? Infinity);
+      return s && early && s.score > cap ? { score: cap, how: `an item its players usually buy as item ${lateSlotOf[id]}, with no reason in this game to buy it this early, held to its usual items' middle and below the planned item` } : s;
+    };
+    /** @param {number} id @returns {{ score: number, how: string } | null} */
+    const slotScore0 = (id) => {
       const slot = ownedLeg.length + 1;
       if (slot <= 3) {
         const fits = coreDs.filter(([items]) => items.includes(id) && ownedLeg.every((o) => items.includes(o)));
@@ -1569,6 +1616,8 @@
     const forge = !game.dead && game.champ.toLowerCase() === "ornn" && (game.t ?? 0) >= 60 && (game.t ?? 0) - forgedAt >= 120;
     const deadShop = (() => {
       if (!(game.dead || forge) || nextId < 0 || !k?.recipes || !p.next[0]?.icon) return "";
+      // a full-build swap is sold and bought in one visit: the Sell tip leads, and no part is bought before it
+      if (fullSwap) return "";
       const base = src(p.next[0].icon).replace(/\d+\.png$/, "");
       /** @param {number} id */
       const cost = (id) => k.recipes[id]?.[1] ?? 0;
@@ -1760,16 +1809,24 @@
       const why = now ? `Your ${Math.round(gold)} gold buys ${ps.map((x) => x.name).join(" and ")} now` : `Parts first, when you have the gold: ${ps.map((x) => `${x.name} (${x.cost} gold)`).join(", then ")}`;
       return `<span class="parts${now ? "" : " later"}" title="${esc(why)}">${now ? ico("up") : ""}${ps.map((x) => `${pic(x.id)}<span>${esc(x.name)}</span>`).join("")}${now ? "" : `<span class="sm">${ps[0].cost ?? ""}g</span>`}</span>`;
     };
+    // what a full-build swap sells: its icon, and whether your gold plus 70% of its price buys the swap now
+    const sellFor = (/** @type {CompNamed} */ sold) => {
+      const sid = itemId(sold.icon ?? "") % 10000;
+      const now = (p.tips ?? []).some((t) => t.kind === "sell" && t.item != null && t.item % 10000 === sid);
+      const pic = exactIcon(sid) ? `<img class="ip" src="${exactIcon(sid)}" alt="" data-drop>` : "";
+      return `<span class="parts${now ? "" : " later"}" title="${esc(now ? `Sell ${sold.name} and buy this now` : `Sell ${sold.name} for it once your gold plus its sell value (70%) covers it`)}">${now ? ico("up") : ""}<span>Sell</span>${pic}<span>${esc(sold.name)}</span></span>`;
+    };
     const rankLine = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
       const id = itemId(x.icon ?? "") % 10000;
       const planned = id === plannedId;
-      const t = planned ? { tag: "Planned", why: "The build's next item" } : tags.get(id);
+      const sold = planned && fullSwap?.replaces ? fullSwap.replaces : null;
+      const t = sold ? { tag: fullSwap?.label || "Swap", why: `Sell ${sold.name} for it` } : planned ? { tag: "Planned", why: "The build's next item" } : tags.get(id);
       const sc = scoreOf.get(id);
       const ds = sc?.score;
       // nothing tested to say: the top option is there for its DeepScore, the number the list ranks by
       const w = itemWhy(x) || (j === 0 && sc ? `Best DeepScore ${sc.how}` : "");
       const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} on ${champ?.name ?? "this champion"} (50 is average). The list is ranked by this number.`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
-      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(x.name)}</span>${partsFor(id)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
+      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${sold ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${sellFor(sold)}` : j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(x.name)}</span>${partsFor(id)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
     // Weapon of Destiny taken (Nico 2026-12-11: "Want to see list of best weapon of destiny options in order when
     // augment is taken"): its item options best first, scored as the engine picks them (destinyEnemy: simulated gain
@@ -1790,7 +1847,7 @@
       const line = (/** @type {{ item: CompNamed, v: number | null }} */ o, /** @type {number} */ j) => `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${o.item.name}${o.v != null ? `\nSimulated gain ${o.v.toFixed(1)} pts against this enemy team (estimated)` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(o.item.icon ?? "")}" alt="" data-drop><span class="nm">${esc(o.item.name)}</span>${j ? "" : `<em class="tg pl">Weapon pick</em>`}${o.v != null ? `<span class="ds">${o.v.toFixed(1)}</span>` : ""}</li>`;
       return `<div class="rank"><div class="rankh" title="Items Weapon of Destiny can upgrade for you, best first: players' best Weapon items, scored by the simulator against this game's enemy team (estimated).">Weapon of Destiny, best first</div><ol>${opts.slice(0, 6).map(line).join("")}</ol></div>`;
     })();
-    const nextRow = nextRanked.length >= 2 ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best DeepScore first for the slot you're on, given what you own. Planned marks the build's next item; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
+    const nextRow = nextRanked.length >= 2 || (fullSwap && nextRanked.length) ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best DeepScore first for the slot you're on, given what you own. Planned marks the build's next item; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
     logShown("ranked", { next: nextRanked.map((x) => itemId(x.icon ?? "")), taken: getTaken(game) });
     // the cues under the path, most important first (rankCues shows two)
     const cues = [
