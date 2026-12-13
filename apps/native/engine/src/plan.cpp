@@ -2952,10 +2952,60 @@ void PlanRun::full_build_swap() {
     const double i = owned_id(iid(p));
     return must.has(i) || STACKING.has(i) || FIRST_BUYS.has(i) || aug_pulled(i) || questLive.has(i) || swapClaimed.has(p) || reason(p).truthy();
   };
-  for (const Val& it : swapOrdered) {
-    if (!it.get("proven").truthy() || it.get("aug").truthy()) continue;
+  // the best answer to the same threat that fits the build (TS bestAnswer): highest real lead among the legendaries with
+  // the threat's stat, of the build's own damage type, no mana for a manaless champion, never a role pair of an owned item
+  auto pure_of = [&](double i) -> std::string {
+    const Val t = tags(i);
+    const bool ap = has_str(t, "ap"), ad = has_str(t, "ad");
+    return ap && !ad ? "ap" : ad && !ap ? "ad" : "";
+  };
+  double nAp = 0, nAd = 0;
+  for (const Val& p : legs) {
+    const std::string t = pure_of(owned_id(iid(p)));
+    if (t == "ap") nAp++;
+    else if (t == "ad") nAd++;
+  }
+  const std::string btype = nAp > nAd ? "ap" : nAd > nAp ? "ad" : "";
+  static const Val realLead = data("item-real-lead");
+  const Val& realKey = realLead.get("keys").get(gkey);
+  const Val realRow = realKey.is_str() ? realLead.get("champions").get(realKey.str()) : Val();
+  const Val subs = rule("substitutes") ? k.get("substitutes") : Val();
+  static const NumSet PROVEN_MR{2504, 3065, 3111};  // PROVEN "Vs magic damage" items
+  auto stat_of = [&](double id) -> std::string { return PROVEN_MR.has(id) ? "mr" : has_str(tags(id), "armor") ? "armor" : ""; };
+  auto best_answer = [&](const Val& it, const std::string& stat) -> Val {
+    const double id = iid(it);
+    if (stat.empty() || bootIds.has(id)) return it;
+    double best = -1;
+    const auto own = item_score(gchamp, id);
+    double top = own ? own->first : -std::numeric_limits<double>::infinity();
+    if (realRow.is_obj())
+      for (const auto& key : realRow.keys()) {
+        const double x = std::stod(key);
+        if (x == id || owned.has(x) || cost(x) < 2000 || bootIds.has(x) || !has_str(tags(x), stat)) continue;
+        if (pure_of(x) != btype) continue;
+        if (noMana && has_str(tags(x), "mana")) continue;
+        bool pair = false;
+        for (double o : owned.list()) if (role_pair(gkey, o, x, subs)) { pair = true; break; }
+        if (pair) continue;
+        const double sc = realRow.get(key).get(0).num();
+        if (sc > top) { top = sc; best = x; }
+      }
+    if (best < 0) return it;
+    double icon = 220000 + best;
+    for (double n : {447104.0, 447111.0, 663060.0, 667109.0, 667666.0, 773348.0})
+      if (icon_id(n) == best) { icon = n; break; }
+    const std::string pre = js::strip_png_id(sv(it.get("icon")));
+    return Val::obj({{"name", recipe(best).get(0)}, {"icon", Val(pre + js::num_str(icon) + ".png")}, {"when", it.get("when")},
+                     {"why", it.get("why")}, {"proven", Val(true)}});
+  };
+  for (const Val& it0 : swapOrdered) {
+    if (!it0.get("proven").truthy() || it0.get("aug").truthy()) continue;
+    const std::string stat = stat_of(iid(it0));
+    const Val it = best_answer(it0, stat);
     const double id = iid(it);
     if (owned.has(id) || owned.has(owned_id(id))) continue;
+    // a damage build keeps its damage: a legendary answer of neither type waits
+    if (!btype.empty() && !bootIds.has(id) && pure_of(id) != btype) continue;
     // defensive boots that cost this champion damage even against their best case (bootsTradeoff)
     if (rule("bootsTradeoff") && (id == MERCURY || id == STEELCAPS)) {
       const Val& bc = data("boots-tradeoff").get("champions");
@@ -2985,6 +3035,8 @@ void PlanRun::full_build_swap() {
     const double t0 = iid(tgt);
     // boots only for boots (selling boots late for a legendary: -2.6 +- 2.4 pts, archive 2026-11-27)
     if (bootIds.has(t0) != bootIds.has(id) || (!same(tgt, clashO) && kept(tgt))) continue;
+    // never trade an item that already answers the threat
+    if (!stat.empty() && has_str(tags(owned_id(t0)), stat)) continue;
     {
       bool c = false;
       for (double o : owned.list()) if (o != t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id))) { c = true; break; }

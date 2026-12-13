@@ -1419,6 +1419,33 @@
     const hasBoots = [...owned].some((i) => bootIds.has(i) && i !== 1001);
     const ruleSet = E.itemRules ? E.itemRules(k, getTaken(game)) : null;
     const pathIds = new Set(p.path.map((x) => itemId(x.icon ?? "") % 10000));
+    // Every option must fit what you own and the rest of the path (Nico 2026-12-13: "make sure items being recommended
+    // actually synergize/make sense with current build/items"): an option stands in for the next item only, so it may
+    // not clash with, substitute for or fill the same role as anything else you own or plan (rolePair, as the engine),
+    // not be of the other damage type than a build that is clearly one type (2+ more legendaries of it), and carry no
+    // mana for a manaless champion. Replay of 5,786 archived moments: 4.5% of the champion's later items were the other
+    // damage type (Shadowflame on AD Miss Fortune), 4.8% a same-role pair (Blackfire with Luden's), 13% of passed
+    // breakpoint items clashed with the path (Cryptbloom with Void Staff).
+    /** @param {number} i */
+    const tagsOf = (i) => /** @type {string[]} */ (k?.items?.[String(i)] ?? []);
+    /** @param {number} i */
+    const pureOf = (i) => (tagsOf(i).includes("ap") && !tagsOf(i).includes("ad") ? "ap" : tagsOf(i).includes("ad") && !tagsOf(i).includes("ap") ? "ad" : "");
+    const optNext = itemId(p.next[0]?.icon ?? "") % 10000;
+    const planned = [...new Set([...owned, ...pathIds])];
+    const legs = planned.filter((i) => (k?.recipes?.[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
+    const nAp = legs.filter((i) => pureOf(i) === "ap").length, nAd = legs.filter((i) => pureOf(i) === "ad").length;
+    const buildType = nAp >= nAd + 2 ? "ap" : nAd >= nAp + 2 ? "ad" : "";
+    const manaless = (k?.manaless ?? []).some((c) => String(c).toLowerCase() === String(game?.champ ?? "").toLowerCase());
+    const subs = /** @type {number[][]} */ (k?.substitutes ?? []);
+    /** @param {number} id */
+    const fitsBuild = (id) => {
+      if (buildType && pureOf(id) && pureOf(id) !== buildType) return false;
+      if (manaless && tagsOf(id).includes("mana")) return false;
+      const others = planned.filter((o) => o !== optNext && o !== id);
+      if (ruleSet && others.some((o) => ruleSet.clash(o, id) || ruleSet.substitute(o, id))) return false;
+      if (E.rolePair && others.some((o) => E.rolePair(String(game?.champ ?? ""), o, id, subs))) return false;
+      return true;
+    };
     /** @type {CompNamed[]} */
     const nextRanked = [];
     /** @param {CompNamed | null | undefined} x */
@@ -1428,6 +1455,7 @@
       if (nextRanked.some((o) => itemId(o.icon ?? "") % 10000 === id)) return;
       if (nextRanked.length && (pathIds.has(id) || owned.has(id) || (hasBoots && bootIds.has(id)))) return;
       if (nextRanked.length && ruleSet && [...owned].some((o) => ruleSet.clash(o, id))) return;
+      if (nextRanked.length && !fitsBuild(id)) return;
       nextRanked.push(x);
     };
     // After a full build (engine fullBuildSwap, Nico 2026-12-13: "recommend item changes even after full build"), Next

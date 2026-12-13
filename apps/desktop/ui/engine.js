@@ -37948,7 +37948,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     clashSwapPull: { source: "data", on: true, why: "An augment's swap that would replace a planned item of its own limit group (both Spellblade, say) is left out when your augments pull the planned item up too (EB-shrunk build pull >= 0.05) and pull the swap less than SHIFT_SWAP_MIN more: Ethereal Weapon raises both Lich Bane (+12.1 pts, z 15.9) and Dusk and Dawn (+8.7, z 10.7), so Gwen, Ekko and Teemo keep their own Dusk and Dawn. Only an item the champion's own builds list: an item a simulator opening put there (Xerath's projected Dusk and Dawn) still gives way (team frame: Lich Bane +3.0 on Xerath, +2.0 on Vladimir). Five-enemy fights agree (2026-12-07, team frame, 4 seeds x 1,000): with Ethereal, Dusk and Dawn over Lich Bane Kayle +2.7, Gwen +2.5, Teemo +1.4, Ekko +0.6 pts. Nico 2026-12-07 asked whether Dusk and Dawn beats Lich Bane with Ethereal Weapon, then chose 'Keep Dusk and Dawn on those 6' (card 'With Ethereal Weapon, keep Dusk and Dawn on on-hit champions instead of Lich Bane?', 2026-12-07 18:57Z), refining his 2026-11-29 verdict 'AP champions go Lich Bane' for champions whose own builds hold Dusk and Dawn." },
     swapCoreFallback: { source: "assumption", on: true, why: "Display rule, the same as swapLastSlot (Nico approved 2026-11-23). When the whole path is core (ownedReplan after an off-path buy), a lit swap (a proven counter, a kit swap or an augment's item) takes the last unbought item after Next, as swapLastSlot does for the last open slot. Before, it had no slot and the app, which shows only swaps with a slot, dropped it: Nico's Lux game 2026-12-06 (Blackfire bought first, so every item was core) never showed the Liandry's counter against four tanky enemies." },
     swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
-    fullBuildSwap: { source: "data", on: true, why: "With every path item bought (Nico 2026-12-13: 'See if app can recommend item changes even after full build'), a proven counter this game lights (provenCounters: MR vs magic-heavy teams, armor vs auto attackers) still takes an owned item's place: the owned item it can't be held with or substitutes for, else the enemy answer's card item, else boots for boots, else the owned legendary the champion's own players finish least (ownedDropLeast). Never an item that grows while held, a must-have core item, one a held augment or quest calls for, one that answers this game itself, or boots for a legendary (archive: selling boots late -2.6 +- 2.4). The champion's real games must not clearly favour the owned item (dataVeto). Next names it and the sell tip fires once its 70% sell value plus your gold buys it whole (no parts: that would drop the owned item's stats for a part). Replay of 12,917 archived full-build moments (3,252 players, research/full-build-swaps): it fires for 40% of players; the 15 who made that swap won +21 +- 12 pts vs their champion's average, other late swaps -6 +- 3. Kit answers (anti-heal, Serpent's Fang) and augment items stay off once the build is done: their followers did -7 +- 25 and -15 +- 10." },
+    fullBuildSwap: { source: "data", on: true, why: "With every path item bought (Nico 2026-12-13: 'See if app can recommend item changes even after full build'), a proven counter this game lights (provenCounters: MR vs magic-heavy teams, armor vs auto attackers) still takes an owned item's place, as the best answer to that threat that fits the build (Nico 2026-12-13: 'make sure items being recommended actually synergize/make sense with current build/items'): among the legendaries with the threat's stat (MR, armor), the one the champion's own real games score highest (itemScore) of the build's own damage type (a damage build takes no legendary answer of neither type; a build of neither type takes neither), never in place of an item that already has that stat, no mana on a manaless champion, never a role pair of an owned item; Xayah vs 73% magic gets Mercurial Scimitar for Bloodthirster, not Kaenic Rookern (below Bloodthirster on her). It replaces the owned item it can't be held with or substitutes for, else the enemy answer's card item, else boots for boots, else the owned legendary the champion's own players finish least (ownedDropLeast). Never an item that grows while held, a must-have core item, one a held augment or quest calls for, one that answers this game itself, or boots for a legendary (archive: selling boots late -2.6 +- 2.4). The champion's real games must not clearly favour the owned item (dataVeto). Next names it and the sell tip fires once its 70% sell value plus your gold buys it whole (no parts: that would drop the owned item's stats for a part). Replay of 12,917 archived full-build moments (3,252 players, research/full-build-swaps): it fires for 41% of players; the 16 who made that swap won +14 +- 12 pts vs their champion's average, other late swaps -6 +- 3 (the card's own answer instead: 15, +21 +- 12). A late swap to an item with a higher real lead alone, with no threat, is not supported: those swaps did -8.6 +- 6.2 vs -8.1 +- 4.6 for lower-lead ones (222 swaps), so the rule needs a lit proven threat even when gold is plentiful. Kit answers (anti-heal, Serpent's Fang) and augment items stay off once the build is done: their followers did -7 +- 25 and -15 +- 10." },
     shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
     partPick: { source: "data", on: true, why: "Short of the next item on death, which of its parts to buy (Nico 2026-12-05: 'Not sure if app tells what components to buy if full item can't be purchased on death ... data if possible, simulator, and utility (unique items often should be priority but not always)'; he chose the full rule). Before, the priciest affordable part: real players buy that one 80% of the time, the rest mostly a part with a passive or anti-heal first (archive timelines, 45,252 part buys: Sheen first toward Trinity Force 59%, Oblivion Orb toward Morellonomicon 85%, Executioner's Calling toward Mortal Reminder 74%), and the app said nothing in 27% of part buys, when no direct part was affordable. Now any part of the recipe you don't own (a part's own parts too, priced less what you hold of it): an anti-heal part first when 2+ enemies heal a lot and no ally applies anti-heal steadily (the counterInCore test); then the simulator's order for the champion (data/part-ranks.json, research/death-shopping/part_ranks.py: each part added to the card items before it, at the level players finish that many items, role-weighted five-enemy fights), parts within its noise keeping the order real players buy them in; else the price. Gold left after the first buys a second part. Estimated." },
     // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
@@ -40578,10 +40578,40 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const i = ownedId(itemId(p.icon));
         return must.has(i) || STACKING.has(i) || FIRST_BUYS.has(i) || augPulled(i) || questLive.has(i) || claimed.has(p) || !!reason(p);
       };
-      for (const it of [...candidates.filter(boosted), ...candidates.filter((x) => !boosted(x))]) {
-        if (!it.proven || it.aug) continue;
+      const tg = (i) => k.items[String(i)] ?? [];
+      const pureOf = (i) => tg(i).includes("ap") && !tg(i).includes("ad") ? "ap" : tg(i).includes("ad") && !tg(i).includes("ap") ? "ad" : "";
+      const nType = (t) => legs.filter((p) => pureOf(ownedId(itemId(p.icon))) === t).length;
+      const btype = nType("ap") > nType("ad") ? "ap" : nType("ad") > nType("ap") ? "ad" : "";
+      const realRow = REAL_LEAD.champions[REAL_LEAD.keys[champKey(game.champ)] ?? ""] ?? {};
+      const subs = RULES.substitutes.on ? k.substitutes ?? [] : [];
+      const statOf = (id) => PROVEN[0].items !== "armor" && PROVEN[0].items.includes(id) ? "mr" : tg(id).includes("armor") ? "armor" : "";
+      const bestAnswer = (it, stat2) => {
+        const id = itemId(it.icon);
+        if (!stat2 || bootIds.has(id)) return it;
+        let best = -1, top = itemScore(game.champ, id)?.score ?? -Infinity;
+        for (const key of Object.keys(realRow)) {
+          const x = Number(key);
+          if (x === id || owned.has(x) || (k.recipes[x]?.[1] ?? 0) < 2e3 || bootIds.has(x) || !tg(x).includes(stat2)) continue;
+          if (pureOf(x) !== btype) continue;
+          if (noMana && tg(x).includes("mana")) continue;
+          if ([...owned].some((o) => rolePair(game.champ, o, x, subs))) continue;
+          if (realRow[key][0] > top) {
+            top = realRow[key][0];
+            best = x;
+          }
+        }
+        if (best < 0) return it;
+        const rev = Object.keys(ICON_ID).find((n) => ICON_ID[Number(n)] === best);
+        const pre = (it.icon ?? "").replace(/\d+\.png$/, "");
+        return { name: k.recipes[best][0], icon: `${pre}${rev ?? 22e4 + best}.png`, when: it.when, why: it.why, proven: true };
+      };
+      for (const it0 of [...candidates.filter(boosted), ...candidates.filter((x) => !boosted(x))]) {
+        if (!it0.proven || it0.aug) continue;
+        const stat2 = statOf(itemId(it0.icon));
+        const it = bestAnswer(it0, stat2);
         const id = itemId(it.icon);
         if (owned.has(id) || owned.has(ownedId(id))) continue;
+        if (btype && !bootIds.has(id) && pureOf(id) !== btype) continue;
         if (RULES.bootsTradeoff.on && (id === MERCURY || id === STEELCAPS) && (bootsCost(game.champ, id) ?? 0) <= -1) continue;
         const clashO = ownedPath.find((p) => rules.clash(itemId(p.icon), id) && !TIER1_BOOTS.has(itemId(p.icon)));
         const ans = enemyAnswers(game.champ).find(([i]) => i === id);
@@ -40589,6 +40619,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (!tgt) continue;
         const t0 = itemId(tgt.icon);
         if (bootIds.has(t0) !== bootIds.has(id) || tgt !== clashO && kept(tgt)) continue;
+        if (stat2 && tg(ownedId(t0)).includes(stat2)) continue;
         if ([...owned].some((o) => o !== t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id)))) continue;
         if (dataVeto(game.champ, id, ownedId(t0))) {
           applied("dataVeto");
