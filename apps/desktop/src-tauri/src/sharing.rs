@@ -11,7 +11,10 @@ use std::{
     collections::BTreeSet,
     fs,
     path::PathBuf,
-    sync::Mutex,
+    sync::{
+        atomic::{AtomicU64, Ordering},
+        Mutex,
+    },
     thread,
     time::{Duration, Instant},
 };
@@ -281,33 +284,25 @@ fn offers_file(app: &AppHandle) -> PathBuf {
 }
 
 /// Whether this sharer agreed to share their card reads (so a game's reads are kept).
-pub fn keeps_offers(app: &AppHandle) -> bool {
+fn keeps_offers(app: &AppHandle) -> bool {
     let st = app.state::<Sharing>();
     let s = st.state.lock().unwrap();
     s.enabled && s.seat_ok && s.offers_ok
 }
 
-/// The player's champion in the game running now, from the client's game session (0 when it can't be read), so the
-/// game's card reads go only with a shared game on that champion (offers_for).
-pub fn champion_now() -> u64 {
-    let Some(lcu) = Lcu::find() else { return 0 };
-    let Some(puuid) =
-        lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from))
-    else {
-        return 0;
-    };
-    lcu.get("/lol-gameflow/v1/session").ok().and_then(|s| session_champion(&s, &puuid)).unwrap_or(0)
+/// The player's champion for the game about to start (champion id, 0 unknown), noted by the companion from what it
+/// already reads (champion select, then the loading screen's game session) and taken once by the game's start, so the
+/// game's card reads go only with a shared game on that champion (offers_for). No extra client call at game start.
+static NEXT_CHAMP: AtomicU64 = AtomicU64::new(0);
+
+pub fn note_champion(id: u64) {
+    if id > 0 {
+        NEXT_CHAMP.store(id, Ordering::Relaxed);
+    }
 }
 
-/// The champion id of the player `puuid` in a gameflow session (gameData.teamOne/teamTwo).
-fn session_champion(session: &Value, puuid: &str) -> Option<u64> {
-    ["teamOne", "teamTwo"]
-        .iter()
-        .filter_map(|k| session["gameData"][k].as_array())
-        .flatten()
-        .find(|p| p["puuid"].as_str() == Some(puuid))?["championId"]
-        .as_u64()
-        .filter(|c| *c > 0)
+pub fn take_champion() -> u64 {
+    NEXT_CHAMP.swap(0, Ordering::Relaxed)
 }
 
 /// Keeps a finished game's card reads for sharing, only for a sharer who agreed to share them.
@@ -1018,7 +1013,7 @@ mod tests {
     }
 
     #[test]
-    fn finds_my_pick_and_my_champion_in_the_session() {
+    fn finds_my_pick_in_the_game() {
         let game = json!({
             "participantIdentities": [{"participantId": 1, "player": {"puuid": "x"}}, {"participantId": 2, "player": {"puuid": "me"}}],
             "participants": [
@@ -1028,8 +1023,13 @@ mod tests {
         });
         assert_eq!(my_pick(&game, "me"), Some((157, vec![1012, 1044])));
         assert_eq!(my_pick(&game, "nobody"), None);
-        let session = json!({"gameData": {"teamOne": [{"puuid": "x", "championId": 99}], "teamTwo": [{"puuid": "me", "championId": 157}]}});
-        assert_eq!(session_champion(&session, "me"), Some(157));
-        assert_eq!(session_champion(&session, "nobody"), None);
+    }
+
+    #[test]
+    fn the_noted_champion_is_taken_once() {
+        note_champion(157);
+        note_champion(0); // an unread pick doesn't clear it
+        assert_eq!(take_champion(), 157);
+        assert_eq!(take_champion(), 0);
     }
 }

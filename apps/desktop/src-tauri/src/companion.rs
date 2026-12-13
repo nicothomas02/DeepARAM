@@ -660,6 +660,7 @@ fn champ_select(app: &AppHandle, client: &Client) {
         .find(|p| p.get("cellId").and_then(Value::as_i64) == me)
         .and_then(|p| p.get("championId")?.as_i64())
         .filter(|id| *id > 0);
+    crate::sharing::note_champion(mine.unwrap_or(0) as u64);
     let allies: Vec<i64> = team
         .iter()
         .filter(|p| p.get("cellId").and_then(Value::as_i64) != me)
@@ -875,6 +876,7 @@ fn loading_game(app: &AppHandle, c: &Client) {
         return;
     };
     let Some(teams) = loading_teams(&session, &puuid) else { return };
+    crate::sharing::note_champion(teams["mine"].as_u64().unwrap_or(0));
     let js = format!("window.showLoading && window.showLoading({teams})");
     {
         let state = app.state::<Shared>();

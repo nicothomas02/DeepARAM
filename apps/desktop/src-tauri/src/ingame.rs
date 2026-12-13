@@ -95,7 +95,7 @@ pub struct State {
     /// game started (Unix seconds).
     reads: Vec<(u64, u64, Vec<i64>)>,
     started: u64,
-    /// The player's champion id this game (sharing::champion_now), so its reads go only with a game on it; 0 unknown.
+    /// The player's champion id this game (sharing::take_champion), so its reads go only with a game on it; 0 unknown.
     champ: u64,
     /// After-game review: this game's samples, champion strengths and the game's result.
     samples: Vec<Sample>,
@@ -489,12 +489,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.reads.clear();
         s.started =
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
-        s.champ = 0;
-    }
-    // only for a sharer whose reads are kept: one look at the client's game session
-    if crate::sharing::keeps_offers(app) {
-        let champ = crate::sharing::champion_now();
-        app.state::<Shared>().lock().unwrap().champ = champ;
+        s.champ = crate::sharing::take_champion();
     }
     if game_time >= RESUME_AFTER {
         resume(app, game_time);
