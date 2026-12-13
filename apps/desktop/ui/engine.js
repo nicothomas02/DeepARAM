@@ -37823,7 +37823,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
-  var ENGINE_VERSION = "1.4.119";
+  var ENGINE_VERSION = "1.4.120";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -37854,6 +37854,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     nicheIntent: { source: "data", on: true, why: "A niche build's trigger augment switches the build alone only when it converts one damage type into the other (ADAPt, escAPADe) or most of its holders across champions switch type (typeSwitchAlone, over 50%); any other trigger needs a second signal: a second trigger of that style, or an item of that style's own list (its core or its later items) you own that the main build doesn't list (Nico 2026-12-11, Lux with Wee Woo Wee Woo: the build waited for Ardent Censer while he already held Moonstone Renewer and the path mixed mage and enchanter items; archive: players whose first two legendaries hold one of a niche style's later items build more of that style after 59% of the time, a core item 62%, neither 10%, 7,624 players, research/style-gaps/commit_signal.py). Nico 2026-11-30 chose 'Converters or most holders flip' ('Killing time and magic missile on Akshan work effectively the same'; Fiora's gunblade: 'Why would augments besides escapade indicate gunblade'; Hecarim: 'roa and archangel make sense with escapade, but the other augments listed by themselves don't'). Simulator check (research/augment-builds/niche_sim.py, gap shift with vs without each trigger): escAPADe +24.5 on Fiora, +17.7 on Akshan, +9.6 on Hecarim; It's Killing Time +2.1 and Purist - Caster +2.9 on Fiora, Magic Missile +0.4 on Akshan." },
     measuredReplan: { source: "data", on: true, why: "Ethereal Weapon switches to the champion's own on-hit build (+25.9 pts on-hit build share). Only measured switches." },
     destinyFirst: { source: "data", on: true, why: "The champion's Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path). The item is players' best from real games with the augment (Nico chose the hybrid 2026-12-03, after the simulator's own pick matched real results only about half the time); destinyEnemy may switch it per game." },
+    destinySwitch: { source: "data", on: true, why: "Holding Weapon of Destiny, when the champion's holders' own best Weapon (AramHex Weapon of Destiny games: best DeepScore with 1,000+ games) is of the other damage type than the path, the plan takes the champion's own build of the Weapon's type (its best-DeepScore style tab with at least TYPE_MIN of its styled buys) before any other legendary is finished, so the Weapon isn't left out (destinyFirst keeps an off-type item out of a path). Nico 2026-12-13 card 'Switch build'. Archive: of 219 holders, the ones whose first legendary was an off-type Weapon built its type afterwards (Jax Endless Hunger then Trinity Force and Death's Dance; Kog'Maw Blade of the Ruined King then Guinsoo's; Miss Fortune Serpent's Fang then crit), and only 1 of 219 stayed on the other type; 2 of 404 Endless Hunger buyers did so in a mostly-AP build. AramHex Weapon lift (16.23): Jax Endless Hunger +4.0 pts (75k games), Kog'Maw Blade of the Ruined King +2.2 (92k), Kai'Sa +2.6 (20k), Miss Fortune Serpent's Fang +5.4 (10k)." },
     destinyEnemy: { source: "data", on: true, why: "Weapon of Destiny's item is picked against this game's enemy team (Nico 2026-12-01: 'consider how rankings may shift depending on enemy team like resistances'): the options are the items players also make the champion's Weapon (players' best first, given the top simulated gain plus 0.5 points, so it holds against usual enemies), each scored on its simulated gain plus its change at the enemy shifts the simulator tested (enemy armor +40%/-25%, MR +40%/-25%, Health +30%, damage 0.25 more physical or magic, anti-heal on every enemy), scaled by how far this team is from usual (live armor, MR and Health over usual at their levels and item counts, their damage mix, any anti-heal item) and never past the tested shift. Only shifts that are clear for the champion's class count (2+ standard errors across its champions, 0.5+ points; generic, no champion rules). Estimated." },
     upgradeLabel: { source: "game data", on: true, why: "An 'Upgrade X' augment upgrades X: said on X's line, the order doesn't change." },
     archmageRoute: { source: "kit rule", on: true, why: "AP Ashe with Archmage: Hawkshot and R refresh each other from enough Ability Haste (AramHex's guide; refunds land on abilities on cooldown, Nico chose 2026-11-24). The build reaches that haste first with the fewest of AP Ashe's own items, then the rest by DeepScore; Hawkshot stays at the rank that needs the least haste. Nico asked for it 2026-11-24. Only when the route's items reach that haste (route.reach): Archmage alone needs about 200 haste, more than any AP Ashe build holds, so without loop augments Ashe keeps her own build (Nico 2026-12-03, decision card; the simulator also keeps crit with Archmage)." },
@@ -39548,6 +39549,31 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (other) {
         champ4 = { ...champ3, ...other, id: champ3.id, builds: champ3.builds, destiny: champ3.destiny, skills: other.skills ?? champ3.skills };
         applied("jgCrit");
+      }
+    }
+    if (RULES.destinySwitch.on && k && champ4?.destiny && champ4.destinyReal !== void 0 && taken.includes(WEAPON_OF_DESTINY) && !taken.includes(ADAPT) && ownedId(itemId(champ4.destiny.icon)) === champ4.destinyReal) {
+      const did = champ4.destinyReal;
+      const pureOf = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const typeOf = (list) => {
+        const n = { ap: 0, ad: 0 };
+        for (const it of list) {
+          const t = pureOf(ownedId(itemId(it.icon)));
+          if (t) n[t]++;
+        }
+        return n.ap > n.ad ? "ap" : n.ad > n.ap ? "ad" : "";
+      };
+      const want = pureOf(did);
+      const finOther = [...owned].some((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !k.boots.includes(i) && ownedId(i) !== did);
+      const cur = typeOf([...champ4.items ?? [], ...champ4.rest ?? []]);
+      if (want && cur && cur !== want && !finOther) {
+        const other = (champ4.builds ?? []).filter((b) => b.items?.length && b.share >= TYPE_MIN && typeOf([...b.items ?? [], ...b.rest ?? []]) === want).sort((a, b) => (b.deepScore ?? 0) - (a.deepScore ?? 0))[0];
+        if (other) {
+          champ4 = { ...champ4, ...other, id: champ4.id, builds: champ4.builds, destiny: champ4.destiny, destinyReal: champ4.destinyReal, skills: other.skills ?? champ4.skills };
+          applied("destinySwitch");
+        }
       }
     }
     const dead = k ? deadKinds(taken) : /* @__PURE__ */ new Map();

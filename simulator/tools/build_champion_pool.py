@@ -1219,6 +1219,61 @@ def eval_hits(specs, spell_obj, slot, base):
     return out
 
 
+def spell_cooldown(spell, rank):
+    """The spell's cooldown at this rank, as parse_spell reads it (Mayhem's own cooldown layer; an ammo ability's
+    recharge time when it is longer)."""
+    cooldown = spell.get("cooldownTime") or [0.0] * 7
+    for mode in MODE_LAYERS:
+        mode_cd = ((spell.get(COOLDOWN_OVERRIDE) or {}).get(mode) or {}).get("value")
+        if mode_cd:
+            cooldown = mode_cd
+    cd = float(cooldown[min(rank, len(cooldown) - 1)])
+    recharge = spell.get("mAmmoRechargeTime") or []
+    if recharge and float(recharge[min(rank, len(recharge) - 1)]) > cd:
+        cd = float(recharge[min(rank, len(recharge) - 1)])
+    return cd
+
+
+def add_rank_values(a, spell_obj, base):
+    """Values at every rank below the level-18 one, for fights at lower levels with a skill order (the simulator's
+    --skill-order): each hit's "by_rank" scaling (index = rank - 1) and the ability's "cooldown_by_rank". A hit's
+    final scaling (after hand fixes) is scaled term by term by how its calculation changes with rank, so fixes that
+    multiply it (hit_mults, weights) carry over; terms its calculation doesn't have stay as they are. A cooldown set by
+    hand (it differs from the spell's own) gets no per-rank list."""
+    spell = (spell_obj or {}).get("mSpell") or {}
+    top = int(a.get("rank") or 1)
+    if not spell or top <= 1:
+        return
+    evs = {r: Evaluator(spell, r, base, set()) for r in range(1, top + 1)}
+    for h in a.get("hits", []):
+        name = h.get("calc")
+        if not name:
+            continue
+        lin_top = evs[top].calc(name)[0]
+        if lin_top is None:
+            continue
+        rows, differs = [], False
+        for r in range(1, top + 1):
+            lin = evs[r].calc(name)[0] if r != top else lin_top
+            if lin is None:
+                rows = None
+                break
+            row = {}
+            for k, v in h["scaling"].items():
+                t = lin_top.get(k, 0.0)
+                row[k] = round_coef(v * lin.get(k, 0.0) / t) if abs(t) > 1e-12 else v
+            differs = differs or row != h["scaling"]
+            rows.append(row)
+        if rows and differs:
+            h["by_rank"] = rows
+    try:
+        cds = [spell_cooldown(spell, r) for r in range(1, top + 1)]
+    except (TypeError, ValueError, IndexError):
+        return
+    if abs(cds[-1] - a.get("cooldown", -1)) < 1e-6 and any(abs(c - cds[-1]) > 1e-6 for c in cds):
+        a["cooldown_by_rank"] = [round(c, 3) for c in cds]
+
+
 def apply_fix(a, fix, spell_obj, base):
     """A hand fix (champion_overrides.json) on one parsed ability."""
     # ally_only ["heal"/"shield"]: the parsed amount goes to allies only (Soraka W): kept as ally_heal/ally_shield
@@ -1604,6 +1659,8 @@ def main():
                                          for v in fix["variants"]]
                     a["notes"].append("hand override: " + fix.get("why", ""))
         abilities = [a for a in abilities if not a.get("skip")]
+        for a in abilities:
+            add_rank_values(a, spell_objs.get(a["slot"]), base)
         for a in abilities:
             move = (anims.get(c["id"], {}).get(a["slot"]) or {}).get("move")
             if move and "move" not in a["geometry"]:

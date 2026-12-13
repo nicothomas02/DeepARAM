@@ -35,9 +35,8 @@ describe("overlay.json", async () => {
       const late = new Set(c.lateItems ?? []);
       for (const i of Object.keys(c.itemScores ?? {}).map(Number)) expect(late.has(i), `${c.id} ${i}`).toBe(slot(i) > 3);
       for (const i of late) expect(c.itemScores?.[i], `${c.id} ${i}`).toBeTypeOf("number");
-      // lateSlots: the same items, each with its median buy slot
-      expect(Object.keys(c.lateSlots ?? {}).map(Number).sort((a, b) => a - b), c.id).toEqual([...late].sort((a, b) => a - b));
-      for (const [i, s] of Object.entries(c.lateSlots ?? {})) expect(s, `${c.id} ${i}`).toBe(slot(Number(i)));
+      // lateSlots: every scored item its players buy 3rd or later (so every late item), with its median buy slot
+      for (const i of Object.keys(c.itemScores ?? {}).map(Number)) expect(c.lateSlots?.[i], `${c.id} ${i}`).toBe(slot(i) >= 3 ? slot(i) : undefined);
       n += late.size;
     }
     expect(n).toBeGreaterThan(0);

@@ -7,6 +7,7 @@ import { grade, gradeAgainst } from "./deepscore";
 import { itemPages } from "./item-pages";
 import { items as clientItems } from "./items";
 import { aramhexHistory, byDeepScore, mayLead, pooledRows, shrunkLifts } from "./aramhex-real";
+import { MIN_GAMES } from "./card-score";
 import { readRepoJson } from "./repo-data";
 
 // Weapon of Destiny tab (/tier-list?tab=weapon-of-destiny): which Legendary item is best to make your Weapon of
@@ -320,16 +321,19 @@ export function destinyByChampion(): DestinyChampionRow[] {
 /** The overlay feed's Weapon of Destiny data for one champion: its pick vs usual enemies (`destiny`, the players' best)
  *  and the options the build engine weighs against the game's enemy team (`destinySim`, engine destinyFor; the
  *  default first, which the engine keeps unless another option scores strictly higher). */
-export function destinyForOverlay(alias: string): { destiny: Named | null; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>> }[] } } {
+export function destinyForOverlay(alias: string): { destiny: Named | null; destinyReal?: number; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>> }[] } } {
   const named = (i: ItemRef) => ({ name: i.name, icon: i.icon || null });
   const { options: opts } = hybridOptions(alias);
+  const r = realPicks().get(alias);
+  // The pick is the holders' own: the best DeepScore among their Weapons with MIN_GAMES real games (engine destinySwitch)
+  const real = r && r.games >= MIN_GAMES && itemRef(r.id) ? { destinyReal: r.id } : {};
   if (!opts.length) {
-    const r = realPicks().get(alias);
     const item = r ? itemRef(r.id) : null;
-    return { destiny: item ? named(item) : null };
+    return { destiny: item ? named(item) : null, ...real };
   }
   return {
     destiny: named(opts[0].item),
+    ...(r && opts[0].id === r.id ? real : {}),
     ...(opts.length > 1 && { destinySim: { magic: usualMagic(), options: opts.map((o) => ({ item: named(o.item), gain: o.gain, shift: o.shift })) } }),
   };
 }
