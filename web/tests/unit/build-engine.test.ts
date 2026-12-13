@@ -1,6 +1,7 @@
 // The one build engine (lib/engine/build-engine.ts) the site and both apps share (Nico 2026-11-23). Small made-up data
 // pins each rule; the last tests run the engine over every champion's real data.
 import { createHash } from "node:crypto";
+import realLeadData from "@/data/item-real-lead.json";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GET as overlayGET } from "@/app/data/overlay.json/route";
@@ -311,14 +312,24 @@ describe("build engine", () => {
   it("after a full build, a proven counter still takes an owned item's place, sold once gold covers it (fullBuildSwap)", () => {
     RULES.enemyAnswers.on = false;
     const full = [3006, 3031, 3046, 6333, 3036, 3094];
-    // Mercurial Scimitar (AD + MR) is buyable: Ashe's real games score it above Spirit Visage (4.6 vs 4.4, item-real-lead.json)
+    // Mercurial Scimitar (AD + MR) is buyable: Ashe's real games score it above Spirit Visage (4.6 +- 0.31 vs 4.4 +- 0.37,
+    // item-real-lead.json), not clearly (clearLead), so the card's Spirit Visage stays the answer and, of neither damage
+    // type, doesn't replace a damage item
     const k2 = { ...kinds, items: { ...kinds.items, 3139: ["ad", "mr"] }, recipes: { ...kinds.recipes, 3139: ["#3139", 3000, []] } } as Kinds;
     const at = (gold: number, foes: string[], kk: Kinds = k2) => plan({ champ, kinds: kk, picks, fit, game: { ...game(foes), items: full, gold, dead: true, level: 18 }, taken: [] });
-    let poor: ReturnType<typeof plan>, rich: ReturnType<typeof plan>, quiet: ReturnType<typeof plan>, neutral: ReturnType<typeof plan>;
+    const ashe = (realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number]>> });
+    const row = ashe.champions[ashe.keys.ashe];
+    const saved = row["3139"];
+    let poor: ReturnType<typeof plan>, rich: ReturnType<typeof plan>, quiet: ReturnType<typeof plan>, neutral: ReturnType<typeof plan>, close: ReturnType<typeof plan>;
     try {
+      close = at(0, ["Lux", "Brand", "Annie"]);
+      // a clear lead: Scimitar 6.6 +- 0.1 (made up) vs Spirit Visage 4.4 +- 0.37
+      row["3139"] = [6.6, 0.1];
       poor = at(0, ["Lux", "Brand", "Annie"]); rich = at(3000, ["Lux", "Brand", "Annie"]); quiet = at(3000, ["Garen", "Darius", "Jax"]);
       neutral = at(3000, ["Lux", "Brand", "Annie"], kinds);
-    } finally { RULES.enemyAnswers.on = true; }
+    } finally { RULES.enemyAnswers.on = true; row["3139"] = saved; }
+    expect(close.next).toEqual([]);
+    expect(close.rules).not.toContain("fullBuildSwap");
     // the best-scoring MR answer of the build's own damage type takes Death's Dance's place and is Next, not the card's
     // Spirit Visage (neither type: an AD crit build keeps its damage); the path never changes with gold
     expect(ids(poor.next)).toEqual([3139]);

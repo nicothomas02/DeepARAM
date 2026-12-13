@@ -3050,7 +3050,7 @@ void PlanRun::full_build_swap() {
         for (double o : owned.list()) if (role_pair(gkey, o, x, subs)) { pair = true; break; }
         if (pair) continue;
         const double sc = realRow.get(key).get(0).num();
-        if (sc > top) { top = sc; best = x; }
+        if (sc > top && clear_lead(gchamp, x, id)) { top = sc; best = x; }
       }
     if (best < 0) return it;
     double icon = 220000 + best;
