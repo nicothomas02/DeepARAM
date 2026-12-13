@@ -51,6 +51,7 @@ struct Hit {
     std::string whileSlots;  // lands only while one of these slots' casts lasts (Zed's shadow shuriken: W or R)
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
     Bag stackAdds;        // the part of scaling that is permanent stacks assumed at level 18 (Nasus Q): Stackosaurus Rex
+    std::vector<Bag> byRank;  // scaling at each rank (index rank - 1) for fights with a skill order (Library::setSkillOrder)
 };
 
 // Where an ability reaches and what it covers on the ground, in game units
@@ -107,6 +108,8 @@ struct Ability {
     char slot = 'Q';
     std::string name;
     double cooldown = 10, castTime = 0.25, duration = 0;
+    int rank = 0;                         // its rank at level 18 (5, ultimates 3; data rank)
+    std::vector<double> cooldownByRank;   // cooldown at each rank (index rank - 1), when the spell's own changes with rank
     int ammo = 1;               // charges it stores (the game's mMaxAmmo); cooldown is then the recharge per charge
     double ammoGap = 0;         // seconds between two stored charges (the game's lockout cooldown)
     double lock = 0;            // seconds a channel keeps the caster busy after it fires
@@ -736,6 +739,12 @@ struct Library {
     // the live patch; data/pbe for the PBE patch).
     static Library load(const std::string& rulesPath, const Settings& settings = {}, const std::string& gameDir = "");
     const ChampionKit* find(const std::string& nameOrId) const;
+    // Ability ranks at the scenario's level from a skill order instead of the level-18 ranks: order is a max order
+    // ("WQE": one point in each at levels 1-3, the ultimate at 6/11/16, the rest into the first slot not maxed) or a
+    // level-up sequence ("QWEQQRQEQEREEWW", the rest filled by the slots' order of maxing). Hits and cooldowns take
+    // their values at that rank (data by_rank, cooldown_by_rank); a slot with no point yet is never cast. Heals,
+    // shields and passives keep their level-18 values. Returns false for an unknown champion or order.
+    bool setSkillOrder(const std::string& nameOrId, const std::string& order, int level);
     // find's answers by lowercased id, lowercased name and champion number, built by load (a fight looks up
     // every enemy's kit, so this is hot). Empty: find scans the list.
     std::map<std::string, size_t, std::less<>> findIndex;
