@@ -27,7 +27,7 @@ describe("overlay.json", async () => {
     // Every late item is one of the champion's scored items whose median buy slot (its own players' where 30+, else all
     // champions') is after the 3-item core; an item its players buy within the core never is.
     const bs = itemBuySlot as { items: Record<string, number>; champions: Record<string, Record<string, number>> };
-    const all = body.champions as (Champ & { itemScores?: Record<string, number>; lateItems?: number[] })[];
+    const all = body.champions as (Champ & { itemScores?: Record<string, number>; lateItems?: number[]; lateSlots?: Record<string, number> })[];
     let n = 0;
     for (const c of all) {
       const own = bs.champions[c.id.toLowerCase().replace(/[^a-z]/g, "")] ?? {};
@@ -35,6 +35,9 @@ describe("overlay.json", async () => {
       const late = new Set(c.lateItems ?? []);
       for (const i of Object.keys(c.itemScores ?? {}).map(Number)) expect(late.has(i), `${c.id} ${i}`).toBe(slot(i) > 3);
       for (const i of late) expect(c.itemScores?.[i], `${c.id} ${i}`).toBeTypeOf("number");
+      // lateSlots: the same items, each with its median buy slot
+      expect(Object.keys(c.lateSlots ?? {}).map(Number).sort((a, b) => a - b), c.id).toEqual([...late].sort((a, b) => a - b));
+      for (const [i, s] of Object.entries(c.lateSlots ?? {})) expect(s, `${c.id} ${i}`).toBe(slot(Number(i)));
       n += late.size;
     }
     expect(n).toBeGreaterThan(0);

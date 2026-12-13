@@ -141,6 +141,10 @@ export type QuickBuild = {
    *  the apps' ranked next-item list lets such an item lead a core slot (1st to 3rd legendary) on its own score only
    *  with a reason from the game, as for rareItems (Nico 2026-12-13, Gwen: Void Staff led over Dusk and Dawn). */
   lateItems?: number[];
+  /** lateItems' median legendary buy slots, by item id: past the core, the ranked list lets an item lead a slot before
+   *  the one its players usually buy it in only with a reason from the game (Nico 2026-12-13, LeBlanc: Banshee's Veil,
+   *  bought 5th or 6th, led her 4th item on its end-of-game score). */
+  lateSlots?: Record<number, number>;
 };
 
 const BUY_SLOT = itemBuySlot as { items: Record<string, number>; champions: Record<string, Record<string, number>> };
@@ -148,8 +152,13 @@ const BUY_SLOT = itemBuySlot as { items: Record<string, number>; champions: Reco
 export const CORE_SLOTS = 3;
 /** The champion's items whose real players buy them after the core (QuickBuild lateItems). */
 export function lateItems(alias: string, ids: number[]): number[] {
+  return Object.keys(lateSlots(alias, ids)).map(Number);
+}
+/** The champion's late items with the median legendary slot its players (or all players) first buy each in. */
+export function lateSlots(alias: string, ids: number[]): Record<number, number> {
   const own = BUY_SLOT.champions[alias.toLowerCase().replace(/[^a-z]/g, "")] ?? {};
-  return ids.filter((i) => (own[String(i % 10000)] ?? BUY_SLOT.items[String(i % 10000)] ?? 0) > CORE_SLOTS);
+  const slot = (i: number) => own[String(i % 10000)] ?? BUY_SLOT.items[String(i % 10000)] ?? 0;
+  return Object.fromEntries(ids.filter((i) => slot(i) > CORE_SLOTS).map((i) => [i, slot(i)]));
 }
 
 /** No raw win or pick rates: the quick build feeds the public app's overlay (tests/unit/overlay-data.test.ts). */
@@ -318,6 +327,7 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
       rareItems: p.items.flatMap((r) => (r.items.length === 1 && r.pickRate < RECOMMENDED_MIN_PICK ? [r.items[0]] : [])),
       coreScores: p.core.flatMap((r): [number[], number][] => (r.items.length === 3 && typeof r.deepScore === "number" ? [[r.items.map((i) => i % 10000), Math.round(r.deepScore)]] : [])),
       lateItems: lateItems(id, p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [r.items[0]] : []))),
+      lateSlots: lateSlots(id, p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [r.items[0]] : []))),
       ...(arch ? { archmage: arch } : {}),
       ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
       ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),
