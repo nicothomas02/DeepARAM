@@ -1,0 +1,24 @@
+name: Engine live check
+
+# Started by the engine queue after it merges an engine version: waits (up to an hour) for the site to serve that
+# version, then checks the served bundle answers through the C++ engine and the served WebAssembly is byte for byte the
+# merged commit's. A failure emails the repository owner like any failed run.
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "ENGINE_VERSION that should be live", required: true }
+      sha: { description: "The merge commit", required: true }
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: python3 tools/engine-queue/queue.py live "${{ inputs.version }}" "${{ inputs.sha }}"
