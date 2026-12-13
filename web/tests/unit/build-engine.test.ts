@@ -35,6 +35,8 @@ import {
   rankAugments,
   rerollAdvice,
   RULES,
+  CLEAR_LEAD_MARGIN,
+  clearLead,
   situational,
   skillUp,
   slotCue,
@@ -166,6 +168,11 @@ describe("build engine", () => {
   });
 
   it("3+ enemies who crowd-control a lot make a tenacity or cleanse item a swap (ccCounters)", () => {
+    // the counter rule itself, on a test champion: the clear-lead bar is tested on its own (clearLeadBar)
+    RULES.clearLeadBar.on = false;
+    try { ccCountersCase(); } finally { RULES.clearLeadBar.on = true; }
+  });
+  const ccCountersCase = () => {
     const f: Fit = { champions: { ...fit.champions, Leona: [0, ["Vanguard"]], Nautilus: [0, ["Vanguard"]], Blitzcrank: [0, ["Catcher"]] } };
     const c = { ...champ, situational: [...champ.situational!, item(3140, { when: "Vs healing" })] };
     const cc = plan({ champ: c, kinds, picks, fit: f, game: game(["Leona", "Nautilus", "Blitzcrank"]), taken: [] });
@@ -180,11 +187,12 @@ describe("build engine", () => {
     expect(swaps(["Malphite", "Sejuani", "Ornn"])).not.toContain(3140);
     expect(swaps(["Lux", "Morgana", "Nautilus"])).toContain(3140);
     expect(swaps(["NewChamp", "Leona", "Nautilus"])).toContain(3140);
-  });
+  };
 
   it("2+ enemies whose kit heals a lot make the anti-heal item a swap unless an ally applies it often (kitHealers)", () => {
-    // the counter rule itself, on a test champion: the real-data veto is tested on its own (dataVeto)
+    // the counter rule itself, on a test champion: the real-data veto and the clear-lead bar are tested on their own
     RULES.dataVeto.on = false;
+    RULES.clearLeadBar.on = false;
     try {
       const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
       const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
@@ -205,7 +213,7 @@ describe("build engine", () => {
       expect(swaps([{ champ: "Lillia", items: [], antiHealSoon: 0.3 }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
       // one healer isn't enough
       expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
-    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; }
+    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; RULES.clearLeadBar.on = true; }
   });
 
   it("a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)", () => {
@@ -213,8 +221,12 @@ describe("build engine", () => {
     const k2 = { ...kinds, items: { ...kinds.items, "3140": ["mr"], "3302": ["armor"] } };
     const c = { ...champ, situational: [item(3140, { when: "Vs heavy crowd control" }), item(3302, { when: "Vs auto attacks" })] };
     const swaps = (taken: number[]) => plan({ champ: c, kinds: k2, picks, fit: f, game: game(["Leona", "Nautilus", "Blitzcrank", "Jinx", "Ashe"]), taken }).swaps.map((s) => itemId(s.item.icon));
-    expect(swaps([])).toEqual([3140, 3302]);
-    expect(swaps([3265])).toEqual([3302, 3140]); // Fortified: armor first
+    // the ordering itself: the clear-lead bar would hold the kit answer Quicksilver Sash back (tested on its own, clearLeadBar)
+    RULES.clearLeadBar.on = false;
+    try {
+      expect(swaps([])).toEqual([3140, 3302]);
+      expect(swaps([3265])).toEqual([3302, 3140]); // Fortified: armor first
+    } finally { RULES.clearLeadBar.on = true; }
   });
 
   it("on death, buys the Stat Bonus and elixirs the simulator values most over the time left, per champion (fullBuildShop)", () => {
@@ -324,6 +336,45 @@ describe("build engine", () => {
     // nothing lit: the build stays as it is
     expect(quiet.rules).not.toContain("fullBuildSwap");
     expect(quiet.next).toEqual([]);
+  });
+
+  it("a part you hold keeps Next on the item it builds into, unless Next's item clearly leads it (heldPartSticky, clearLeadBar)", () => {
+    // Last Whisper builds Lord Dominik's (2.6 +- 0.07 on Ashe's real games), Kircheis Shard Rapid Firecannon (0.2 +- 0.34);
+    // the path's Next, Infinity Edge (2.4 +- 0.05), clearly leads only the second
+    const k2 = { ...kinds, recipes: { ...kinds.recipes, 3036: ["#3036", 3000, [3035]], 3094: ["#3094", 3000, [2015]], 3035: ["#3035", 1300, []], 2015: ["#2015", 700, []] } } as Kinds;
+    const at = (items: number[]) => plan({ champ, kinds: k2, picks, fit, game: { ...game([]), items }, taken: [] });
+    expect(ids(at([3006]).next)[0]).toBe(3031);
+    const lw = at([3006, 3035]);
+    expect(ids(lw.next)[0]).toBe(3036);
+    expect(lw.rules).toContain("heldPartSticky");
+    const ks = at([3006, 2015]);
+    expect(ids(ks.next)[0]).toBe(3031);
+    expect(ks.rules).toContain("clearLeadBar");
+    RULES.clearLeadBar.on = false;
+    try { expect(ids(at([3006, 2015]).next)[0]).toBe(3094); } finally { RULES.clearLeadBar.on = true; }
+    RULES.heldPartSticky.on = false;
+    try { expect(ids(at([3006, 3035]).next)[0]).toBe(3031); } finally { RULES.heldPartSticky.on = true; }
+  });
+
+  it("an alternative leaves the default path only with a clear real lead (clearLead, clearLeadBar)", () => {
+    // more than CLEAR_LEAD_MARGIN points past twice the combined error, on the champion's own real games
+    expect(CLEAR_LEAD_MARGIN).toBe(1);
+    expect(clearLead("Ashe", 3031, 3094)).toBe(true); // 2.4 +- 0.05 vs 0.2 +- 0.34
+    expect(clearLead("Ashe", 3094, 3031)).toBe(false);
+    expect(clearLead("Ashe", 3046, 3031)).toBe(false); // 3.0 vs 2.4: a lead, not a clear one
+    expect(clearLead("Ashe", 3031, 3006)).toBe(false); // no data on one side: the default stays
+    // a kit answer with no clear lead over the item it would replace is an option under the path, not a swap
+    RULES.dataVeto.on = false;
+    RULES.enemyAnswers.on = false;
+    try {
+      const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
+      const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
+      const p = plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"]), taken: [] });
+      expect(p.swaps).toEqual([]);
+      expect(p.pointers.map((x) => itemId(x.item.icon))).toEqual([3165]);
+      expect(p.rules).toContain("clearLeadBar");
+      expect(ids(p.path)).not.toContain(3165);
+    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; }
   });
 
   it("places a swap at the champion's own median slot when its own players bought it 30+ times (swapsInPath)", () => {
@@ -1480,6 +1531,7 @@ describe("build engine", () => {
   it("against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)", () => {
     // the counter rule itself, on a test champion: the real-data veto is tested on its own (dataVeto)
     RULES.dataVeto.on = false;
+    RULES.clearLeadBar.on = false;
     try {
       const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
       const swaps = (g: Parameters<typeof plan>[0]["game"]) => plan({ champ: c, kinds, picks, fit, game: g, taken: [] }).swaps.map((x) => [itemId(x.item.icon), x.kind]);
@@ -1494,7 +1546,7 @@ describe("build engine", () => {
       expect(plan({ champ: c, kinds, picks, fit, game: game([], { headliner: "La Ilusion" }), taken: [] }).rules).toContain("shieldReaver");
       // one shielder alone doesn't
       expect(swaps({ ...game(["Garen"]), enemies: [shielding[0]] })).toEqual([]);
-    } finally { RULES.dataVeto.on = true; }
+    } finally { RULES.dataVeto.on = true; RULES.clearLeadBar.on = true; }
   });
 
   it("reads the enemy damage lean from the champions, not their items; haste is math only", () => {
