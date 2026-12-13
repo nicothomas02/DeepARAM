@@ -699,6 +699,11 @@
   "on": true,
   "why": "The path shows what you bought first, in inventory order, then the rest in Next's order, so an item bought early shows where you bought it (Nico 2026-11-27)."
  },
+ "tearEarly": {
+  "source": "data",
+  "on": true,
+  "why": "While no legendary is finished, a champion whose path has a Tear item (Manamune, Archangel's Staff, Winter's Approach) 2nd or 3rd buys Tear of the Goddess first, on any shop visit with the gold, so it stacks mana before the item is built (Nico 2026-12-13: 'Make sure things like tear are recommended early to stack if things like manamune built later'). Archive (PC lobbies, 1,355 games, purchase timelines; research/tear-timing): of 1,564 players who finished a Tear item as their 2nd+ legendary, 76% bought the Tear before their 1st legendary (median minute 0.5) and won +6.5 +- 3.3 pts more than those who bought it later (within champion x item; halves +2.3 +- 5.0 and +8.5 +- 4.6, same sign; the late buyers may include mid-game replans, so it is an upper bound). By the item's slot: 2nd +3.2 +- 6.4, 3rd +8.4 +- 6.7, 4th-6th -2.2 +- 6.0, so a Tear item 4th or later gets no early Tear. Not on a champion without mana, not when a Tear or Tear item is held."
+ },
  "stackingFirst": {
   "source": "assumption",
   "on": false,

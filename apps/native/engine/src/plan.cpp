@@ -3303,7 +3303,22 @@ void PlanRun::tips_part() {
   if (rule("shopTips") && !shop.empty() && k.truthy() && !next.empty() && !fullSwap) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
     buy_anti = healer_count(js::coalesce(game.get("enemies"), Val::arr())) >= 2 && !ally_anti_heal(game.get("allies"));
-    const Val buy = buy_now(k, iid(next[0]), owned, game.get("gold").num_or(0), gchamp, buy_anti);
+    // tearEarly: Tear of the Goddess first while no legendary is finished and a Tear item is 2nd or 3rd
+    double gold = game.get("gold").num_or(0);
+    const double tearCost = js::coalesce(recipe(TEAR_OF_THE_GODDESS).get(1), Val(INF)).num();
+    bool tearHeld = false;
+    for (double i : owned) if (i == TEAR_OF_THE_GODDESS || TEAR_ITEMS.has(i)) { tearHeld = true; break; }
+    Arr legs;
+    for (const Val& it : path) if (recipe(owned_id(iid(it))).get(1).num_or(0) >= 2000 && !bootIds.has(owned_id(iid(it)))) legs.push_back(it);
+    int tearAt = -1;
+    for (size_t n = 0; n < legs.size(); ++n) if (TEAR_ITEMS.has(owned_id(iid(legs[n])))) { tearAt = static_cast<int>(n); break; }
+    if (rule("tearEarly") && finished == 0 && !noMana && !tearHeld && (tearAt == 1 || tearAt == 2) && !TEAR_ITEMS.has(owned_id(iid(next[0]))) && gold >= tearCost) {
+      tips.push_back(Val::obj({{"rank", Val(2)}, {"kind", Val("buy")}, {"item", Val(TEAR_OF_THE_GODDESS)},
+                               {"text", Val("Buy Tear of the Goddess now (" + js::num_str(tearCost) + " gold): it stacks for " + sv(legs[tearAt].get("name")) + " later.")}}));
+      gold -= tearCost;
+      applied("tearEarly");
+    }
+    const Val buy = buy_now(k, iid(next[0]), owned, gold, gchamp, buy_anti);
     if (buy.truthy()) {
       if (!buy.get("whole").truthy() && rule("partPick")) applied("partPick");
       tips.push_back(buy_tip_of(buy));
