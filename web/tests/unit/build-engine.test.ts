@@ -209,6 +209,12 @@ describe("build engine", () => {
       expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind])).toEqual([[3165, "kit"]]);
       expect(p.rules).toContain("kitHealers");
       expect(healerCount(game(["Sylas", "Illaoi", "Ziggs"]).enemies)).toBe(2);
+      // healAugments: Ahri heals 429 a minute (cut 708); with Vampirism (x2.19) she heals a lot, with Still Here (x1.48)
+      // alone not yet
+      expect(healerCount([{ champ: "Ahri", items: [], augments: [1346] }])).toBe(1);
+      expect(healerCount([{ champ: "Ahri", items: [], augments: [3131] }])).toBe(0);
+      expect(healerCount([{ champ: "Ahri", items: [], augments: [3131, 1346] }])).toBe(1);
+      expect(healerCount([{ champ: "Ahri", items: [] }])).toBe(0);
       // an ally's Thornmail wounds only attackers, so it doesn't cover the team; Mortal Reminder does
       expect(swaps([{ champ: "Rammus", items: [3075] }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
       expect(swaps([{ champ: "Jinx", items: [3033] }]).swaps).toEqual([]);

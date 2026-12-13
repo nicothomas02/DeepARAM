@@ -36915,6 +36915,278 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
   // src/data/heal-profile.json
   var heal_profile_default = { note: "Median healing done per minute (totalHeal, allies included) per champion, owner archive (1295 games of 8+ min, champions with 20+ games); heals a lot at or above cut, the 80th percentile of champions. research/antiheal/heal_profile.py.", cut: 708, champions: { Aatrox: 1170, Ahri: 429, Akali: 346, Akshan: 186, Alistar: 1164, Ambessa: 661, Amumu: 188, Anivia: 306, Annie: 70, Aphelios: 361, Ashe: 165, AurelionSol: 217, Aurora: 382, Azir: 124, Bard: 909, Belveth: 715, Blitzcrank: 173, Brand: 100, Braum: 388, Briar: 1505, Caitlyn: 181, Camille: 561, Cassiopeia: 476, Chogath: 434, Corki: 210, Darius: 725, Diana: 159, DrMundo: 883, Draven: 274, Ekko: 507, Elise: 262, Evelynn: 408, Ezreal: 255, Fiddlesticks: 570, Fiora: 929, Fizz: 97, Galio: 340, Gangplank: 445, Garen: 200, Gnar: 285, Gragas: 689, Graves: 417, Gwen: 793, Hecarim: 968, Heimerdinger: 133, Hwei: 106, Illaoi: 887, Irelia: 595, Ivern: 413, Janna: 1205, JarvanIV: 326, Jax: 399, Jayce: 170, Jhin: 178, Jinx: 182, KSante: 392, Kaisa: 171, Kalista: 315, Karma: 436, Karthus: 44, Kassadin: 349, Katarina: 388, Kayle: 594, Kayn: 646, Kennen: 102, Khazix: 354, Kindred: 708, KogMaw: 177, Leblanc: 159, LeeSin: 512, Leona: 379, Lillia: 544, Lissandra: 207, Locke: 499, Lucian: 217, Lulu: 573, Lux: 122, Malphite: 150, Malzahar: 92, Maokai: 1092, MasterYi: 351, Mel: 171, Milio: 954, MissFortune: 136, MonkeyKing: 430, Mordekaiser: 673, Morgana: 285, Naafiri: 345, Nami: 1305, Nasus: 579, Nautilus: 394, Neeko: 110, Nidalee: 618, Nilah: 488, Nocturne: 240, Nunu: 724, Olaf: 726, Orianna: 147, Ornn: 394, Pantheon: 379, Poppy: 347, Pyke: 577, Qiyana: 197, Quinn: 152, Rakan: 531, Rammus: 324, RekSai: 1291, Rell: 376, Renata: 375, Renekton: 837, Rengar: 395, Riven: 476, Rumble: 167, Ryze: 541, Samira: 441, Sejuani: 332, Senna: 766, Seraphine: 298, Sett: 302, Shaco: 125, Shen: 372, Shyvana: 466, Singed: 495, Sion: 458, Sivir: 294, Skarner: 249, Smolder: 261, Sona: 1654, Soraka: 2750, Swain: 1374, Sylas: 1004, Syndra: 155, TahmKench: 1446, Taliyah: 98, Talon: 205, Taric: 1561, Teemo: 104, Thresh: 289, Tristana: 255, Trundle: 1184, Tryndamere: 741, TwistedFate: 121, Twitch: 182, Udyr: 312, Urgot: 215, Varus: 164, Vayne: 251, Veigar: 126, Velkoz: 101, Vex: 105, Vi: 285, Viego: 610, Viktor: 148, Vladimir: 1913, Volibear: 470, Warwick: 1191, Xayah: 327, Xerath: 97, XinZhao: 1425, Yasuo: 368, Yone: 316, Yorick: 805, Yunara: 392, Yuumi: 721, Zaahen: 978, Zac: 2030, Zed: 181, Zeri: 314, Ziggs: 103, Zilean: 511, Zoe: 118, Zyra: 147 } };
 
+  // src/data/heal-augments.json
+  var heal_augments_default = {
+    note: "Augments whose holders heal clearly more than their champion's usual (owner archive, 13230 player-games of 8+ min; 20+ holders; one-sided z, Benjamini-Hochberg q 0.05 over 284 augments; both halves of the games (game id parity) raise). lift = holders' healing per minute over their champion's median. research/antiheal/heal_augments.py.",
+    augments: {
+      "2132": {
+        name: "Warlock Juicebox",
+        lift: 2.02,
+        holders: 591
+      },
+      "1346": {
+        name: "Vampirism",
+        lift: 2.19,
+        holders: 332
+      },
+      "1138": {
+        name: "Goredrink",
+        lift: 1.49,
+        holders: 544
+      },
+      "1134": {
+        name: "Draw Your Sword",
+        lift: 2.14,
+        holders: 204
+      },
+      "1020": {
+        name: "Dawnbringer's Resolve",
+        lift: 1.82,
+        holders: 184
+      },
+      "1060": {
+        name: "Ocean Soul",
+        lift: 1.87,
+        holders: 197
+      },
+      "1077": {
+        name: "Soul Siphon",
+        lift: 1.42,
+        holders: 436
+      },
+      "1067": {
+        name: "Rejuvenation",
+        lift: 1.88,
+        holders: 150
+      },
+      "3129": {
+        name: "Sap Magic",
+        lift: 2.01,
+        holders: 81
+      },
+      "1332": {
+        name: "Ominous Pact",
+        lift: 1.86,
+        holders: 175
+      },
+      "1420": {
+        name: "Sonata",
+        lift: 1.39,
+        holders: 229
+      },
+      "2077": {
+        name: "Ravenous Bind",
+        lift: 1.62,
+        holders: 189
+      },
+      "1996": {
+        name: "Upgrade Sheen",
+        lift: 1.4,
+        holders: 272
+      },
+      "2006": {
+        name: "Dropkick",
+        lift: 1.52,
+        holders: 251
+      },
+      "2099": {
+        name: "Rite of Ascension",
+        lift: 1.47,
+        holders: 133
+      },
+      "1070": {
+        name: "Restless Restoration",
+        lift: 2.22,
+        holders: 39
+      },
+      "3039": {
+        name: "Salvation",
+        lift: 2.02,
+        holders: 49
+      },
+      "3131": {
+        name: "Still Here",
+        lift: 1.48,
+        holders: 178
+      },
+      "1013": {
+        name: "Celestial Body",
+        lift: 1.25,
+        holders: 346
+      },
+      "2091": {
+        name: "Endless Decimation",
+        lift: 1.3,
+        holders: 182
+      },
+      "2141": {
+        name: "Ultra Hydra",
+        lift: 1.42,
+        holders: 104
+      },
+      "1005": {
+        name: "Wee Woo Wee Woo",
+        lift: 1.28,
+        holders: 133
+      },
+      "1141": {
+        name: "All For You",
+        lift: 1.22,
+        holders: 183
+      },
+      "2082": {
+        name: "Our Healing",
+        lift: 1.48,
+        holders: 76
+      },
+      "2098": {
+        name: "En Passant",
+        lift: 1.37,
+        holders: 105
+      },
+      "2043": {
+        name: "Nature is Healing",
+        lift: 1.48,
+        holders: 68
+      },
+      "1344": {
+        name: "Final Form",
+        lift: 1.18,
+        holders: 315
+      },
+      "1340": {
+        name: "Upgrade Mikael's Blessing",
+        lift: 1.55,
+        holders: 32
+      },
+      "1062": {
+        name: "Omni Soul",
+        lift: 1.33,
+        holders: 120
+      },
+      "1379": {
+        name: "Upgrade Sword of Blossoming Dawn",
+        lift: 1.56,
+        holders: 31
+      },
+      "1004": {
+        name: "Back To Basics",
+        lift: 1.23,
+        holders: 314
+      },
+      "1037": {
+        name: "First-Aid Kit",
+        lift: 1.17,
+        holders: 218
+      },
+      "1041": {
+        name: "Goliath",
+        lift: 1.16,
+        holders: 464
+      },
+      "3170": {
+        name: "HEAVY",
+        lift: 1.21,
+        holders: 243
+      },
+      "1406": {
+        name: "Grandma's Chili Oil",
+        lift: 1.5,
+        holders: 76
+      },
+      "1023": {
+        name: "Demon's Dance",
+        lift: 1.4,
+        holders: 45
+      },
+      "1042": {
+        name: "Guilty Pleasure",
+        lift: 1.46,
+        holders: 36
+      },
+      "2140": {
+        name: "Upgrade Ravenous Hydra",
+        lift: 1.31,
+        holders: 67
+      },
+      "2104": {
+        name: "Spirit Bomb",
+        lift: 1.27,
+        holders: 84
+      },
+      "1324": {
+        name: "Protein Shake",
+        lift: 1.29,
+        holders: 93
+      },
+      "3176": {
+        name: "3176",
+        lift: 1.15,
+        holders: 390
+      },
+      "1118": {
+        name: "Critical Healing",
+        lift: 1.2,
+        holders: 189
+      },
+      "1053": {
+        name: "Mad Scientist",
+        lift: 1.19,
+        holders: 259
+      },
+      "1152": {
+        name: "Steel Your Heart",
+        lift: 1.16,
+        holders: 467
+      },
+      "2143": {
+        name: "Upgrade Sundered Sky",
+        lift: 1.28,
+        holders: 36
+      },
+      "2073": {
+        name: "Siphon",
+        lift: 1.23,
+        holders: 81
+      },
+      "3078": {
+        name: "The Boom and the Bass",
+        lift: 1.16,
+        holders: 250
+      },
+      "1313": {
+        name: "Cheating",
+        lift: 1.48,
+        holders: 64
+      },
+      "1353": {
+        name: "Tank Engine",
+        lift: 1.1,
+        holders: 607
+      },
+      "1056": {
+        name: "Mind to Matter",
+        lift: 1.14,
+        holders: 283
+      },
+      "1331": {
+        name: "Empyrean Promise",
+        lift: 1.13,
+        holders: 45
+      },
+      "3121": {
+        name: "Fruitify",
+        lift: 1.23,
+        holders: 41
+      },
+      "1095": {
+        name: "Windspeaker's Blessing",
+        lift: 1.13,
+        holders: 114
+      }
+    }
+  };
+
   // src/data/cc-profile.json
   var cc_profile_default = { note: "Median seconds of crowd control on enemy champions per minute (timeCCingOthers) per champion, owner archive (1342 games of 8+ min, champions with 20+ games); CCs a lot at or above cut, the 80th percentile of champions. research/generalizations/cc_profile.py.", cut: 2.68, champions: { Aatrox: 1.37, Ahri: 1.49, Akali: 0.12, Akshan: 0, Alistar: 4, Ambessa: 0.75, Amumu: 2.78, Anivia: 3.31, Annie: 2.27, Aphelios: 0.81, Ashe: 2.61, AurelionSol: 1.42, Aurora: 0.62, Azir: 0.78, Bard: 3.07, Belveth: 1.3, Blitzcrank: 3.18, Brand: 1.45, Braum: 2.89, Briar: 2.03, Caitlyn: 1.42, Camille: 1.48, Cassiopeia: 2.26, Chogath: 5.38, Corki: 0, Darius: 1.57, Diana: 0.54, DrMundo: 0.86, Draven: 0.59, Ekko: 1.74, Elise: 1.48, Evelynn: 0.69, Ezreal: 0, Fiddlesticks: 3.17, Fiora: 0.6, Fizz: 0.75, Galio: 3.34, Gangplank: 0.69, Garen: 2.05, Gnar: 1.87, Gragas: 2.78, Graves: 1.29, Gwen: 0.37, Hecarim: 1.23, Heimerdinger: 1.8, Hwei: 2.15, Illaoi: 0.19, Irelia: 1.2, Ivern: 3.24, Janna: 3.15, JarvanIV: 2.09, Jax: 1.4, Jayce: 0.66, Jhin: 1.77, Jinx: 1.21, KSante: 2.56, Kaisa: 0, Kalista: 0.54, Karma: 1.58, Karthus: 1.52, Kassadin: 0.41, Katarina: 0.06, Kayle: 0.33, Kayn: 1.16, Kennen: 1.53, Khazix: 0.74, Kindred: 0.17, KogMaw: 0.73, Leblanc: 0.64, LeeSin: 1.18, Leona: 3.42, Lillia: 1.71, Lissandra: 3.85, Locke: 0.83, Lucian: 0, Lulu: 2.68, Lux: 3.78, Malphite: 1.94, Malzahar: 3.94, Maokai: 4.86, MasterYi: 0, Mel: 2.55, Milio: 1.64, MissFortune: 0.81, MonkeyKing: 0.79, Mordekaiser: 1.02, Morgana: 3.74, Naafiri: 0.03, Nami: 2.58, Nasus: 1.07, Nautilus: 5.48, Neeko: 2.85, Nidalee: 0, Nilah: 0.59, Nocturne: 7.53, Nunu: 2.31, Olaf: 0.92, Orianna: 1.74, Ornn: 2.32, Pantheon: 1.61, Poppy: 2.69, Pyke: 2.22, Qiyana: 1.13, Quinn: 1.64, Rakan: 3.18, Rammus: 2.66, RekSai: 2.24, Rell: 2.78, Renata: 1.7, Renekton: 1.19, Rengar: 0.48, Riven: 2.19, Rumble: 1.08, Ryze: 1.43, Samira: 0.08, Sejuani: 1.86, Senna: 1.96, Seraphine: 2.69, Sett: 1.62, Shaco: 1.75, Shen: 2.53, Shyvana: 0.71, Singed: 3.34, Sion: 2.46, Sivir: 0, Skarner: 2.77, Smolder: 0.69, Sona: 1.11, Soraka: 3.56, Swain: 3.24, Sylas: 1.49, Syndra: 3.22, TahmKench: 2.06, Taliyah: 2.84, Talon: 0.29, Taric: 2.2, Teemo: 2.85, Thresh: 2.95, Tristana: 0.21, Trundle: 2.58, Tryndamere: 1.21, TwistedFate: 1.65, Twitch: 0.56, Udyr: 2.4, Urgot: 1.61, Varus: 1.53, Vayne: 0.49, Veigar: 2.03, Velkoz: 2.04, Vex: 2.28, Vi: 1.9, Viego: 1.05, Viktor: 2.3, Vladimir: 0.38, Volibear: 1.62, Warwick: 1.84, Xayah: 0.97, Xerath: 1.82, XinZhao: 1.87, Yasuo: 1.37, Yone: 1.44, Yorick: 0.66, Yunara: 0.49, Yuumi: 1.32, Zaahen: 1.78, Zac: 2.97, Zed: 0.39, Zeri: 0.25, Ziggs: 1.42, Zilean: 1.79, Zoe: 2.05, Zyra: 3.14 } };
 
@@ -37980,6 +38252,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     penSecond: { source: "assumption", on: true, why: "A pen or shred item in the path takes the legendary slot the simulator clearly favours this game (Nico 2026-11-28: not only 2nd, 1st or 3rd depending on the game). Per champion and slot (1st to 6th; Nico 2026-11-28 'What about 5th and 6th?'; the planned 4th to 6th are the champion's most built other items of that damage type), the enemy resist from which it beats the core's planned item of the same damage type there (research/item-timing/pen_breakpoints.py, fixed dummy at the archive's median state per decision; a slot counts only when the item loses at that slot's typical resist, MR 36/44/54/64/73/82, armor 30/53/76/98/118/133). This game's resist at a slot = that slot's typical times how tanky the enemy is now (live resist from champions, levels and held items, over usual). Earlier than its place: the earliest slot it wins, only vs a team tankier than usual (the breakpoints cut). Later: when it loses where it is and wins at a later slot. Clear slot breakpoints (1st to 6th): Void Staff 43/36/23/19/14/4, Cryptbloom 38/39/23/6/9/2, Bloodletter's 0/2/0/3/1/1, Lord Dominik's 11/9/3/3/3/0, Mortal Reminder 10/8/7/4/4/1, Serylda's 8/5/9/5/1/0, Terminus 10/8/3/4/2/0, Black Cleaver 5/5/2/1/1/0. It never leaves the build: a pen item losing at every later slot keeps its place (the data's). An item that grows while held still goes first. Archive: within a slot players buy pen earlier vs more enemy resist (z +1.7 to +5.9), the same direction; they almost never buy it 1st or 2nd, so the slot itself is estimated. Nico approved 2026-11-27 (he chose it on the card)." },
     boughtFirst: { source: "game data", on: true, why: "The path shows what you bought first, in inventory order, then the rest in Next's order, so an item bought early shows where you bought it (Nico 2026-11-27)." },
     augmentPen: { source: "game data", on: true, why: "Flat penetration your augments add counts in penSecond (Nico 2026-12-13, Qiyana with Tooth Fairy at 160 lethality: 'ldr wasn't recommended against multiple warden mail but tooth fairy gave 160 flat lethality so that might be why'): the live lethality and flat magic penetration (the app's stat sheet) less what your items' own stat lines give is cut from the enemy resist a pen item has to beat, so a % pen item moves later when flat pen already covers the enemy's armor. Stat math (pen applies % first, then flat; using resist minus flat pen slightly understates a % item's gain, so it errs toward keeping the planned item). Real lobbies agree in direction: Tooth Fairy holders build Lord Dominik's 2% less (augment-item-shift.json, z -1.8). Needs the app to send the two stats; older apps send none and nothing changes." },
+    healAugments: { source: "data", on: true, why: "An enemy's healing augments count toward kitHealers (Nico 2026-12-13: 'Ahri game didn't recommend ... oblivion orb against still here'): the champion's usual healing per minute (heal-profile.json) times each held augment's lift reaches the healer cut. Lifts from the owner archive (research/antiheal/heal_augments.py -> heal-augments.json): holders' healing per minute over their champion's median, augments with 20+ holders that raise it clearly (one-sided z, Benjamini-Hochberg q 0.05 over 284 augments, both halves of the games agree): 53 augments, Vampirism x2.2, Warlock Juicebox x2.0, Goredrink x1.5, Still Here x1.5 (178 holders), Soul Siphon x1.4... A lift measures how much more holders heal, whatever the cause, which is what anti-heal answers. Needs the app to read enemy augments (Tab)." },
     tearEarly: { source: "data", on: true, why: "While no legendary is finished, a champion whose path has a Tear item (Manamune, Archangel's Staff, Winter's Approach) 2nd or 3rd buys Tear of the Goddess first, on any shop visit with the gold, so it stacks mana before the item is built (Nico 2026-12-13: 'Make sure things like tear are recommended early to stack if things like manamune built later'). Archive (PC lobbies, 1,355 games, purchase timelines; research/tear-timing): of 1,564 players who finished a Tear item as their 2nd+ legendary, 76% bought the Tear before their 1st legendary (median minute 0.5) and won +6.5 +- 3.3 pts more than those who bought it later (within champion x item; halves +2.3 +- 5.0 and +8.5 +- 4.6, same sign; the late buyers may include mid-game replans, so it is an upper bound). By the item's slot: 2nd +3.2 +- 6.4, 3rd +8.4 +- 6.7, 4th-6th -2.2 +- 6.0, so a Tear item 4th or later gets no early Tear. Not on a champion without mana, not when a Tear or Tear item is held." },
     stackingFirst: { source: "assumption", on: false, why: "Stacking items first while no legendary is finished. Tested: +1.2 ± 1.7 pts, not shown; stays off." },
     attackSpeedNudge: { source: "assumption", on: false, why: "Attack-speed items move back from 4.5 attack speed. Off: 451 archive frames show attack speed above 5.0 (up to 11.7); Nico: the cap may be 99." },
@@ -38582,9 +38855,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }).length;
   }
   function healerCount(enemies) {
-    const kit = (c) => RULES.kitHealers.on && (HEAL_PROFILE.champions[keyIn(HEAL_PROFILE.champions, c) ?? ""] ?? 0) >= HEAL_PROFILE.cut;
-    return enemies.filter((e) => e.champ && (e.items.some((i) => SUSTAIN_ITEMS.has(base2(i))) || kit(e.champ))).length;
+    const lift = (e) => RULES.healAugments.on ? [...new Set(e.augments ?? [])].reduce((x, a) => x * (HEAL_AUGMENTS[String(a)]?.lift ?? 1), 1) : 1;
+    const kit = (e) => RULES.kitHealers.on && (HEAL_PROFILE.champions[keyIn(HEAL_PROFILE.champions, e.champ) ?? ""] ?? 0) * lift(e) >= HEAL_PROFILE.cut;
+    return enemies.filter((e) => e.champ && (e.items.some((i) => SUSTAIN_ITEMS.has(base2(i))) || kit(e))).length;
   }
+  var HEAL_AUGMENTS = heal_augments_default.augments;
   var DUO_COVER_LIKELY = 0.5;
   function allyAntiHeal(allies = []) {
     return allies.some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base2(i)) && !REACTIVE_ANTI_HEAL.has(base2(i))) || RULES.duoCover.on && (a.antiHealSoon ?? 0) >= DUO_COVER_LIKELY);

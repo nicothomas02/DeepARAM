@@ -241,7 +241,21 @@ double healer_count(const Val& enemies) {
     if (!e.get("champ").truthy()) continue;
     bool heals = false;
     for (const auto& i : arr_or_empty(e.get("items")).items()) if (SUSTAIN_ITEMS.has(base(i.num()))) { heals = true; break; }
-    if (!heals && on) heals = champs.get(key_in_or(champs, js::to_string(e.get("champ")))).num_or(0) >= cut;
+    if (!heals && on) {
+      // healAugments: the champion's usual healing times the lifts of the healing augments it holds
+      double lift = 1;
+      if (rule("healAugments")) {
+        static const Val augs = data("heal-augments").get("augments");
+        NumSet seen;
+        for (const auto& a : arr_or_empty(e.get("augments")).items()) {
+          if (seen.has(a.num())) continue;
+          seen.add(a.num());
+          const Val l = augs.get(key(a.num())).get("lift");
+          if (l.is_num()) lift *= l.num();
+        }
+      }
+      heals = champs.get(key_in_or(champs, js::to_string(e.get("champ")))).num_or(0) * lift >= cut;
+    }
     if (heals) n += 1;
   }
   return n;

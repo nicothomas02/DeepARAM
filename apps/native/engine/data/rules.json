@@ -704,6 +704,11 @@
   "on": true,
   "why": "Flat penetration your augments add counts in penSecond (Nico 2026-12-13, Qiyana with Tooth Fairy at 160 lethality: 'ldr wasn't recommended against multiple warden mail but tooth fairy gave 160 flat lethality so that might be why'): the live lethality and flat magic penetration (the app's stat sheet) less what your items' own stat lines give is cut from the enemy resist a pen item has to beat, so a % pen item moves later when flat pen already covers the enemy's armor. Stat math (pen applies % first, then flat; using resist minus flat pen slightly understates a % item's gain, so it errs toward keeping the planned item). Real lobbies agree in direction: Tooth Fairy holders build Lord Dominik's 2% less (augment-item-shift.json, z -1.8). Needs the app to send the two stats; older apps send none and nothing changes."
  },
+ "healAugments": {
+  "source": "data",
+  "on": true,
+  "why": "An enemy's healing augments count toward kitHealers (Nico 2026-12-13: 'Ahri game didn't recommend ... oblivion orb against still here'): the champion's usual healing per minute (heal-profile.json) times each held augment's lift reaches the healer cut. Lifts from the owner archive (research/antiheal/heal_augments.py -> heal-augments.json): holders' healing per minute over their champion's median, augments with 20+ holders that raise it clearly (one-sided z, Benjamini-Hochberg q 0.05 over 284 augments, both halves of the games agree): 53 augments, Vampirism x2.2, Warlock Juicebox x2.0, Goredrink x1.5, Still Here x1.5 (178 holders), Soul Siphon x1.4... A lift measures how much more holders heal, whatever the cause, which is what anti-heal answers. Needs the app to read enemy augments (Tab)."
+ },
  "tearEarly": {
   "source": "data",
   "on": true,
