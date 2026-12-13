@@ -512,5 +512,6 @@
  "Looking for the DeepARAM app on this computer…": "Bu bilgisayarda DeepARAM uygulaması aranıyor…",
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Tekrarların PC'ndeki DeepARAM uygulamasında tutuluyor. Bu sekmeyi orada ya da uygulama çalışırken o PC'deki bir tarayıcıda aç.",
  "Look again": "Tekrar ara",
- "Open in its own window →": "Ayrı pencerede aç →"
+ "Open in its own window →": "Ayrı pencerede aç →",
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Özel akışından gelen tekrar raporun. Ekran görüntüleri ve uygulama kayıtları PC'nde kalır: görmek için bu sekmeyi oradaki DeepARAM uygulamasında aç."
 }

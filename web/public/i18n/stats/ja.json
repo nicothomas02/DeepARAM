@@ -512,5 +512,6 @@
  "Looking for the DeepARAM app on this computer…": "このパソコンでDeepARAMアプリを探しています…",
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "リプレイはPCのDeepARAMアプリに保存されています。アプリでこのタブを開くか、アプリの起動中にそのPCのブラウザで開いてください。",
  "Look again": "もう一度探す",
- "Open in its own window →": "別ウィンドウで開く →"
+ "Open in its own window →": "別ウィンドウで開く →",
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "非公開フィードから読み込んだリプレイレポートです。スクリーンショットとアプリの記録はPCに残ります。見るにはそのPCのDeepARAMアプリでこのタブを開いてください。"
 }
