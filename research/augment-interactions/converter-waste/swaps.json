@@ -1,0 +1,180 @@
+{
+ "Akali|adapt": {
+  "champ": "Akali",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "swaps": [
+   {
+    "replaces": "endless_hunger",
+    "by": "void_staff",
+    "gain": 2.61,
+    "se": 0.41
+   },
+   {
+    "replaces": "maw",
+    "by": "steraks",
+    "gain": 1.2,
+    "se": 0.16
+   }
+  ]
+ },
+ "Amumu|adapt": {
+  "champ": "Amumu",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "swaps": []
+ },
+ "Briar|escapade": {
+  "champ": "Briar",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "swaps": []
+ },
+ "Cassiopeia|adapt": {
+  "champ": "Cassiopeia",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "swaps": [
+   {
+    "replaces": "endless_hunger",
+    "by": "chempunk",
+    "gain": 2.45,
+    "se": 0.18
+   }
+  ]
+ },
+ "Diana|adapt": {
+  "champ": "Diana",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "swaps": []
+ },
+ "Galio|adapt": {
+  "champ": "Galio",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "swaps": []
+ },
+ "Hecarim|escapade": {
+  "champ": "Hecarim",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "swaps": []
+ },
+ "Jhin|escapade": {
+  "champ": "Jhin",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "swaps": [
+   {
+    "replaces": "dusk_and_dawn",
+    "by": "liandrys",
+    "gain": 1.75,
+    "se": 0.37
+   }
+  ]
+ },
+ "Katarina|adapt": {
+  "champ": "Katarina",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "Crit",
+  "swaps": []
+ },
+ "Qiyana|escapade": {
+  "champ": "Qiyana",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "swaps": []
+ },
+ "Rakan|adapt": {
+  "champ": "Rakan",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AP",
+  "swaps": []
+ },
+ "Renekton|escapade": {
+  "champ": "Renekton",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "swaps": []
+ },
+ "Udyr|adapt": {
+  "champ": "Udyr",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "swaps": [
+   {
+    "replaces": "endless_hunger",
+    "by": "riftmaker",
+    "gain": 1.96,
+    "se": 0.12
+   },
+   {
+    "replaces": "maw",
+    "by": "steraks",
+    "gain": 2.34,
+    "se": 0.29
+   },
+   {
+    "replaces": "deaths_dance",
+    "by": "warmogs",
+    "gain": 2.39,
+    "se": 0.34
+   }
+  ]
+ },
+ "Vayne|escapade": {
+  "champ": "Vayne",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "swaps": [
+   {
+    "replaces": "nashors",
+    "by": "liandrys",
+    "gain": 2.0,
+    "se": 0.51
+   }
+  ]
+ },
+ "Vladimir|adapt": {
+  "champ": "Vladimir",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "Crit",
+  "swaps": []
+ },
+ "Volibear|adapt": {
+  "champ": "Volibear",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "swaps": [
+   {
+    "replaces": "endless_hunger",
+    "by": "steraks",
+    "gain": 2.58,
+    "se": 0.31
+   },
+   {
+    "replaces": "deaths_dance",
+    "by": "warmogs",
+    "gain": 2.49,
+    "se": 0.34
+   }
+  ]
+ }
+}

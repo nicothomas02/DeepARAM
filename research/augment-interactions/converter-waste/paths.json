@@ -1,0 +1,226 @@
+[
+ {
+  "champ": "Akali",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "path": [
+   3008,
+   3156,
+   6333,
+   2517,
+   3146,
+   2501
+  ]
+ },
+ {
+  "champ": "Amumu",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "path": [
+   3111,
+   3748,
+   2501,
+   3004,
+   3073,
+   6333
+  ]
+ },
+ {
+  "champ": "Briar",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "path": [
+   3111,
+   4633,
+   3146,
+   2510,
+   4645,
+   3089
+  ]
+ },
+ {
+  "champ": "Cassiopeia",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "path": [
+   3008,
+   3004,
+   3161,
+   2501,
+   2517,
+   6333
+  ]
+ },
+ {
+  "champ": "Diana",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "path": [
+   3111,
+   2501,
+   3748,
+   3004,
+   3146,
+   6333
+  ]
+ },
+ {
+  "champ": "Galio",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "path": [
+   3111,
+   2501,
+   3004,
+   3161,
+   3146,
+   3748
+  ]
+ },
+ {
+  "champ": "Hecarim",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "path": [
+   6657,
+   3008,
+   3003,
+   3146,
+   2510,
+   4633
+  ]
+ },
+ {
+  "champ": "Jhin",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "path": [
+   3009,
+   2510,
+   3146,
+   3157,
+   3089,
+   4645
+  ]
+ },
+ {
+  "champ": "Katarina",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "Crit",
+  "path": [
+   3032,
+   3008,
+   2512,
+   3031,
+   6676,
+   3036
+  ]
+ },
+ {
+  "champ": "Qiyana",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "path": [
+   6657,
+   3008,
+   3003,
+   3146,
+   4645,
+   3089
+  ]
+ },
+ {
+  "champ": "Rakan",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AP",
+  "path": [
+   3111,
+   3118,
+   3003,
+   4629,
+   4633,
+   3089
+  ]
+ },
+ {
+  "champ": "Renekton",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "path": [
+   3111,
+   4633,
+   3146,
+   3116,
+   6653,
+   2510
+  ]
+ },
+ {
+  "champ": "Udyr",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "path": [
+   3008,
+   6333,
+   2517,
+   3156,
+   3146,
+   2501
+  ]
+ },
+ {
+  "champ": "Vayne",
+  "augment": "escapade",
+  "augmentId": 1206,
+  "style": "AP",
+  "path": [
+   3008,
+   3146,
+   2510,
+   3115,
+   3157,
+   4645
+  ]
+ },
+ {
+  "champ": "Vladimir",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "Crit",
+  "path": [
+   3020,
+   3031,
+   3039,
+   3046,
+   3085,
+   2512
+  ]
+ },
+ {
+  "champ": "Volibear",
+  "augment": "adapt",
+  "augmentId": 1205,
+  "style": "AD",
+  "path": [
+   3111,
+   3004,
+   6333,
+   2517,
+   3146,
+   2501
+  ]
+ }
+]
