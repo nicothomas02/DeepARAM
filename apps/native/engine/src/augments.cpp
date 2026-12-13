@@ -27,7 +27,7 @@ constexpr double REROLL_GAIN = 0.25;
 constexpr double LUCKY_TILT = 0.3;
 constexpr double SCREEN_DRAWS = 6;
 constexpr double MAESTRO_CARDS = 4;
-constexpr double OFFER_SLOPE = 0.84;
+constexpr double OFFER_SLOPE = 0.57;
 
 /** v === "s" */
 bool str_is(const Val& v, std::string_view s) { return v.is_str() && v.str() == s; }
