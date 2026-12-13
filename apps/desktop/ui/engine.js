@@ -28389,7 +28389,13 @@ var DeepEngine = (() => {
           "cassiopeia"
         ],
         source: "converter_waste",
-        why: "ADAPt: Rabadon's Deathcap (built by this champion's players) over Death's Dance, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +2.4 win pts). Projected."
+        why: "ADAPt: Rabadon's Deathcap (built by this champion's players) over Death's Dance, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +2.4 win pts). Projected.",
+        alts: [
+          {
+            by: 4633,
+            why: "ADAPt: Riftmaker (built by this champion's players) over Death's Dance, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +1.2 win pts). Projected."
+          }
+        ]
       },
       {
         augment: 1205,
@@ -28420,7 +28426,17 @@ var DeepEngine = (() => {
           "cassiopeia"
         ],
         source: "converter_waste",
-        why: "ADAPt: Cryptbloom (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +5.8 win pts). Projected."
+        why: "ADAPt: Cryptbloom (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +5.8 win pts). Projected.",
+        alts: [
+          {
+            by: 3089,
+            why: "ADAPt: Rabadon's Deathcap (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +4.8 win pts). Projected."
+          },
+          {
+            by: 4645,
+            why: "ADAPt: Shadowflame (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +2.6 win pts). Projected."
+          }
+        ]
       },
       {
         augment: 1205,
@@ -28428,15 +28444,49 @@ var DeepEngine = (() => {
         replaces: 2517,
         by: 3084,
         was: "Endless Hunger",
-        now: "Heartsteel in 5v5 fights (Udyr +3.2 / Volibear +2.7 win pts)",
+        now: "Heartsteel in 5v5 fights (Volibear +2.7 win pts)",
         givesUp: [],
         gold: -100,
         champions: [
-          "udyr",
           "volibear"
         ],
         source: "converter_waste",
-        why: "ADAPt: Heartsteel (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +3.2 / Volibear +2.7 win pts). Projected."
+        why: "ADAPt: Heartsteel (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Volibear +2.7 win pts). Projected.",
+        alts: [
+          {
+            by: 6665,
+            why: "ADAPt: Jak'Sho, The Protean (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Volibear +2.2 win pts). Projected."
+          },
+          {
+            by: 2502,
+            why: "ADAPt: Unending Despair (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Volibear +2.0 win pts). Projected."
+          }
+        ]
+      },
+      {
+        augment: 1205,
+        augmentName: "ADAPt",
+        replaces: 2517,
+        by: 3084,
+        was: "Endless Hunger",
+        now: "Heartsteel in 5v5 fights (Udyr +3.2 win pts)",
+        givesUp: [],
+        gold: -100,
+        champions: [
+          "udyr"
+        ],
+        source: "converter_waste",
+        why: "ADAPt: Heartsteel (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +3.2 win pts). Projected.",
+        alts: [
+          {
+            by: 2502,
+            why: "ADAPt: Unending Despair (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +2.2 win pts). Projected."
+          },
+          {
+            by: 4633,
+            why: "ADAPt: Riftmaker (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +2.0 win pts). Projected."
+          }
+        ]
       },
       {
         augment: 1205,
@@ -28451,7 +28501,17 @@ var DeepEngine = (() => {
           "akali"
         ],
         source: "converter_waste",
-        why: "ADAPt: Void Staff (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.6 win pts). Projected."
+        why: "ADAPt: Void Staff (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.6 win pts). Projected.",
+        alts: [
+          {
+            by: 3084,
+            why: "ADAPt: Heartsteel (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.8 win pts). Projected."
+          },
+          {
+            by: 3089,
+            why: "ADAPt: Rabadon's Deathcap (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +1.8 win pts). Projected."
+          }
+        ]
       },
       {
         augment: 1205,
@@ -28466,7 +28526,17 @@ var DeepEngine = (() => {
           "akali"
         ],
         source: "converter_waste",
-        why: "ADAPt: Rabadon's Deathcap (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.4 win pts). Projected."
+        why: "ADAPt: Rabadon's Deathcap (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.4 win pts). Projected.",
+        alts: [
+          {
+            by: 6653,
+            why: "ADAPt: Liandry's Torment (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +1.9 win pts). Projected."
+          },
+          {
+            by: 3084,
+            why: "ADAPt: Heartsteel (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +1.6 win pts). Projected."
+          }
+        ]
       },
       {
         augment: 1205,
@@ -28481,7 +28551,13 @@ var DeepEngine = (() => {
           "udyr"
         ],
         source: "converter_waste",
-        why: "ADAPt: Unending Despair (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +1.8 win pts). Projected."
+        why: "ADAPt: Unending Despair (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +1.8 win pts). Projected.",
+        alts: [
+          {
+            by: 6665,
+            why: "ADAPt: Jak'Sho, The Protean (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +1.4 win pts). Projected."
+          }
+        ]
       },
       {
         augment: 1206,
@@ -28489,15 +28565,49 @@ var DeepEngine = (() => {
         replaces: 2510,
         by: 6333,
         was: "Dusk and Dawn",
-        now: "Death's Dance in 5v5 fights (Briar +3.6 / Hecarim +4.6 win pts)",
+        now: "Death's Dance in 5v5 fights (Briar +3.6 win pts)",
         givesUp: [],
         gold: 200,
         champions: [
-          "briar",
+          "briar"
+        ],
+        source: "converter_waste",
+        why: "escAPADe: Death's Dance (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Briar +3.6 win pts). Projected.",
+        alts: [
+          {
+            by: 3036,
+            why: "escAPADe: Lord Dominik's Regards (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Briar +2.6 win pts). Projected."
+          },
+          {
+            by: 2517,
+            why: "escAPADe: Endless Hunger (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Briar +2.6 win pts). Projected."
+          }
+        ]
+      },
+      {
+        augment: 1206,
+        augmentName: "escAPADe",
+        replaces: 2510,
+        by: 6333,
+        was: "Dusk and Dawn",
+        now: "Death's Dance in 5v5 fights (Hecarim +4.6 win pts)",
+        givesUp: [],
+        gold: 200,
+        champions: [
           "hecarim"
         ],
         source: "converter_waste",
-        why: "escAPADe: Death's Dance (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Briar +3.6 / Hecarim +4.6 win pts). Projected."
+        why: "escAPADe: Death's Dance (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Hecarim +4.6 win pts). Projected.",
+        alts: [
+          {
+            by: 3083,
+            why: "escAPADe: Warmog's Armor (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Hecarim +3.7 win pts). Projected."
+          },
+          {
+            by: 3143,
+            why: "escAPADe: Randuin's Omen (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Hecarim +1.4 win pts). Projected."
+          }
+        ]
       },
       {
         augment: 1206,
@@ -28527,7 +28637,17 @@ var DeepEngine = (() => {
           "renekton"
         ],
         source: "converter_waste",
-        why: "escAPADe: Warmog's Armor (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Renekton +2.9 win pts). Projected."
+        why: "escAPADe: Warmog's Armor (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Renekton +2.9 win pts). Projected.",
+        alts: [
+          {
+            by: 6333,
+            why: "escAPADe: Death's Dance (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Renekton +2.9 win pts). Projected."
+          },
+          {
+            by: 3053,
+            why: "escAPADe: Sterak's Gage (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Renekton +2.0 win pts). Projected."
+          }
+        ]
       },
       {
         augment: 1206,
@@ -28542,7 +28662,17 @@ var DeepEngine = (() => {
           "vayne"
         ],
         source: "converter_waste",
-        why: "escAPADe: Lord Dominik's Regards (built by this champion's players) over Nashor's Tooth, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Vayne +6.0 win pts). Projected."
+        why: "escAPADe: Lord Dominik's Regards (built by this champion's players) over Nashor's Tooth, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Vayne +6.0 win pts). Projected.",
+        alts: [
+          {
+            by: 6333,
+            why: "escAPADe: Death's Dance (built by this champion's players) over Nashor's Tooth, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Vayne +3.6 win pts). Projected."
+          },
+          {
+            by: 3084,
+            why: "escAPADe: Heartsteel (built by this champion's players) over Nashor's Tooth, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Vayne +3.4 win pts). Projected."
+          }
+        ]
       }
     ]
   };
@@ -40266,13 +40396,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (!taken.includes(p.augment) || !k.recipes[p.by] || owned.has(p.replaces)) continue;
       if (p.champions && !p.champions.includes(champKey(game.champ))) continue;
       const j = build.findIndex((it2) => ownedId(itemId(it2.icon)) === p.replaces);
-      if (j < 0 || build.some((it2, n) => n !== j && ownedId(itemId(it2.icon)) === p.by)) continue;
-      if ([...owned].some((o) => o !== p.replaces && !TIER1_BOOTS.has(o) && rules.clash(o, p.by))) continue;
+      if (j < 0) continue;
+      const inBuild = (id) => build.some((it2, n) => n !== j && ownedId(itemId(it2.icon)) === id);
+      const clashes = (id) => [...owned].some((o) => o !== p.replaces && !TIER1_BOOTS.has(o) && rules.clash(o, id));
+      const pick = !inBuild(p.by) ? { by: p.by, why: p.why } : (p.alts ?? []).find((a) => k.recipes[a.by] && !inBuild(a.by) && !clashes(a.by));
+      if (!pick || clashes(pick.by)) continue;
       const prefix = (build.find((it2) => it2.icon)?.icon ?? "").replace(/\d+\.png$/, "");
-      const it = { name: k.recipes[p.by][0], icon: `${prefix}${22e4 + p.by}.png` };
+      const it = { name: k.recipes[pick.by][0], icon: `${prefix}${22e4 + pick.by}.png` };
       build[j] = it;
       const cost = [p.givesUp.length ? `gives up ${p.givesUp.join(" and ")}` : "", p.gold > 0 ? `costs ${p.gold} gold more` : ""].filter(Boolean).join(", ");
-      if (p.why) beatsWhy.set(it, p.why);
+      if (pick.why) beatsWhy.set(it, pick.why);
       else beatsWhy.set(it, `${p.augmentName}: ${p.now} instead of ${k.recipes[p.replaces][0]}'s ${p.was}${cost ? ` (${cost})` : ""}.`);
       applied("converterBeats");
     }

@@ -927,6 +927,22 @@ describe("build engine", () => {
       }
     }
     expect(checked).toBeGreaterThan(0);
+    // the winner already bought: its first confirmed alternate takes the place (Vayne who owns Lord Dominik's Regards
+    // had Nashor's Tooth back as her 6th item)
+    let alts = 0;
+    for (const row of rows.filter((r) => r.alts?.length)) for (const id of row.champions!) {
+      const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+      if (!c) continue;
+      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { ...game(c.id), items: [row.by] }, taken: [row.augment] });
+      // owning the winner can re-plan the rest; only paths that still hold the beaten item's place count
+      if (!p.switched || (!ids(p).includes(row.replaces) && !ids(p).includes(row.alts![0].by))) continue;
+      alts++;
+      expect((c.bought ?? []).some(([b]) => b % 10000 === row.alts![0].by % 10000)).toBe(true);
+      expect(ids(p), c.id).not.toContain(row.replaces);
+      expect(ids(p), c.id).toContain(row.alts![0].by);
+      expect(p.why[ids(p).indexOf(row.alts![0].by)]).toBe(row.alts![0].why);
+    }
+    expect(alts).toBeGreaterThan(0);
     const vayne = champs.find((x) => x.id === "Vayne")!;
     const v = plan({ champ: vayne, kinds: k, picks: p0, fit: null, game: game("Vayne"), taken: [1206] });
     if (v.switched) expect(ids(v)).not.toContain(3115);

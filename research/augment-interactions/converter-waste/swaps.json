@@ -9,13 +9,37 @@
     "replaces": "endless_hunger",
     "by": "void_staff",
     "gain": 2.61,
-    "se": 0.41
+    "se": 0.41,
+    "alts": [
+     {
+      "by": "rabadons",
+      "gain": 1.79,
+      "se": 0.23
+     },
+     {
+      "by": "heartsteel",
+      "gain": 2.76,
+      "se": 0.29
+     }
+    ]
    },
    {
     "replaces": "maw",
     "by": "rabadons",
     "gain": 2.39,
-    "se": 0.12
+    "se": 0.12,
+    "alts": [
+     {
+      "by": "heartsteel",
+      "gain": 1.65,
+      "se": 0.2
+     },
+     {
+      "by": "liandrys",
+      "gain": 1.95,
+      "se": 0.36
+     }
+    ]
    }
   ]
  },
@@ -36,7 +60,19 @@
     "replaces": "dusk_and_dawn",
     "by": "deaths_dance",
     "gain": 3.62,
-    "se": 0.23
+    "se": 0.23,
+    "alts": [
+     {
+      "by": "endless_hunger",
+      "gain": 2.56,
+      "se": 0.09
+     },
+     {
+      "by": "lord_dominiks",
+      "gain": 2.57,
+      "se": 0.34
+     }
+    ]
    }
   ]
  },
@@ -50,13 +86,32 @@
     "replaces": "endless_hunger",
     "by": "cryptbloom",
     "gain": 5.81,
-    "se": 0.21
+    "se": 0.21,
+    "alts": [
+     {
+      "by": "rabadons",
+      "gain": 4.78,
+      "se": 0.09
+     },
+     {
+      "by": "shadowflame",
+      "gain": 2.63,
+      "se": 0.31
+     }
+    ]
    },
    {
     "replaces": "deaths_dance",
     "by": "rabadons",
     "gain": 2.43,
-    "se": 0.26
+    "se": 0.26,
+    "alts": [
+     {
+      "by": "riftmaker",
+      "gain": 1.19,
+      "se": 0.19
+     }
+    ]
    }
   ]
  },
@@ -84,7 +139,19 @@
     "replaces": "dusk_and_dawn",
     "by": "deaths_dance",
     "gain": 4.57,
-    "se": 0.13
+    "se": 0.13,
+    "alts": [
+     {
+      "by": "warmogs",
+      "gain": 3.66,
+      "se": 0.11
+     },
+     {
+      "by": "randuins",
+      "gain": 1.41,
+      "se": 0.32
+     }
+    ]
    }
   ]
  },
@@ -98,7 +165,8 @@
     "replaces": "dusk_and_dawn",
     "by": "lord_dominiks",
     "gain": 5.87,
-    "se": 0.57
+    "se": 0.57,
+    "alts": []
    }
   ]
  },
@@ -133,7 +201,19 @@
     "replaces": "dusk_and_dawn",
     "by": "warmogs",
     "gain": 2.9,
-    "se": 0.15
+    "se": 0.15,
+    "alts": [
+     {
+      "by": "deaths_dance",
+      "gain": 2.86,
+      "se": 0.24
+     },
+     {
+      "by": "steraks",
+      "gain": 2.02,
+      "se": 0.34
+     }
+    ]
    }
   ]
  },
@@ -147,19 +227,39 @@
     "replaces": "endless_hunger",
     "by": "heartsteel",
     "gain": 3.17,
-    "se": 0.23
+    "se": 0.23,
+    "alts": [
+     {
+      "by": "unending_despair",
+      "gain": 2.24,
+      "se": 0.21
+     },
+     {
+      "by": "riftmaker",
+      "gain": 1.96,
+      "se": 0.12
+     }
+    ]
    },
    {
     "replaces": "maw",
     "by": "unending_despair",
     "gain": 1.84,
-    "se": 0.22
+    "se": 0.22,
+    "alts": [
+     {
+      "by": "jaksho",
+      "gain": 1.4,
+      "se": 0.23
+     }
+    ]
    },
    {
     "replaces": "deaths_dance",
     "by": "warmogs",
     "gain": 2.65,
-    "se": 0.33
+    "se": 0.33,
+    "alts": []
    }
   ]
  },
@@ -173,7 +273,19 @@
     "replaces": "nashors",
     "by": "lord_dominiks",
     "gain": 6.01,
-    "se": 0.34
+    "se": 0.34,
+    "alts": [
+     {
+      "by": "heartsteel",
+      "gain": 3.35,
+      "se": 0.39
+     },
+     {
+      "by": "deaths_dance",
+      "gain": 3.61,
+      "se": 0.83
+     }
+    ]
    }
   ]
  },
@@ -194,13 +306,26 @@
     "replaces": "endless_hunger",
     "by": "heartsteel",
     "gain": 2.71,
-    "se": 0.2
+    "se": 0.2,
+    "alts": [
+     {
+      "by": "jaksho",
+      "gain": 2.24,
+      "se": 0.21
+     },
+     {
+      "by": "unending_despair",
+      "gain": 1.96,
+      "se": 0.2
+     }
+    ]
    },
    {
     "replaces": "deaths_dance",
     "by": "warmogs",
     "gain": 1.17,
-    "se": 0.29
+    "se": 0.29,
+    "alts": []
    }
   ]
  }

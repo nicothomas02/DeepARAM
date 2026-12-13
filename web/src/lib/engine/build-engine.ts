@@ -1775,6 +1775,8 @@ export type ConverterBeat = {
   champions?: string[]; why?: string;
   /** Which generator made the row: converter_waste (a zeroed-scaling item's sim-best replacement after a switch). */
   source?: string;
+  /** converter_waste: confirmed alternates, best first, for when `by` is already planned or owned. */
+  alts?: { by: number; why: string }[];
 };
 export const CONVERTER_BEATS: ConverterBeat[] = (converterBeatsData as { pairs: ConverterBeat[] }).pairs;
 /** styleAugShift: champKey -> style -> augment id -> real points the style adds to the card vs the default style. */
@@ -3282,13 +3284,18 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (!taken.includes(p.augment) || !k.recipes[p.by] || owned.has(p.replaces)) continue;
     if (p.champions && !p.champions.includes(champKey(game.champ))) continue;
     const j = build.findIndex((it) => ownedId(itemId(it.icon)) === p.replaces);
-    if (j < 0 || build.some((it, n) => n !== j && ownedId(itemId(it.icon)) === p.by)) continue;
-    if ([...owned].some((o) => o !== p.replaces && !TIER1_BOOTS.has(o) && rules.clash(o, p.by))) continue;
+    if (j < 0) continue;
+    // the item that beats it is already planned or owned: its confirmed alternates take the place, in order; with none
+    // free, it stays (Vayne with escAPADe who bought Lord Dominik's Regards had Nashor's Tooth back as her 6th item)
+    const inBuild = (id: number) => build.some((it, n) => n !== j && ownedId(itemId(it.icon)) === id);
+    const clashes = (id: number) => [...owned].some((o) => o !== p.replaces && !TIER1_BOOTS.has(o) && rules.clash(o, id));
+    const pick = !inBuild(p.by) ? { by: p.by, why: p.why } : (p.alts ?? []).find((a) => k.recipes[a.by] && !inBuild(a.by) && !clashes(a.by));
+    if (!pick || clashes(pick.by)) continue;
     const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
-    const it: Named = { name: k.recipes[p.by][0], icon: `${prefix}${220000 + p.by}.png` };
+    const it: Named = { name: k.recipes[pick.by][0], icon: `${prefix}${220000 + pick.by}.png` };
     build[j] = it;
     const cost = [p.givesUp.length ? `gives up ${p.givesUp.join(" and ")}` : "", p.gold > 0 ? `costs ${p.gold} gold more` : ""].filter(Boolean).join(", ");
-    if (p.why) beatsWhy.set(it, p.why);
+    if (pick.why) beatsWhy.set(it, pick.why);
     else beatsWhy.set(it, `${p.augmentName}: ${p.now} instead of ${k.recipes[p.replaces][0]}'s ${p.was}${cost ? ` (${cost})` : ""}.`);
     applied("converterBeats");
   }

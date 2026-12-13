@@ -23,6 +23,15 @@ ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
 OUT = os.path.join(HERE, "converter-waste")
 ITEMS = json.load(open(os.path.join(ROOT, "simulator", "data", "items.json")))["items"]
+# one-of groups (Last Whisper, Lifeline...): web/src/data/item-limits.json, the engine's itemLimits
+LIMITS = [set(g["items"]) for g in json.load(open(os.path.join(ROOT, "web", "src", "data", "item-limits.json"))) if g["max"] == 1]
+
+
+def clash(a, b):
+    ia, ib = ITEMS[a]["id"], ITEMS[b]["id"]
+    return a != b and any(ia in g and ib in g for g in LIMITS)
+
+
 HELD = json.load(open(os.path.join(ROOT, "web", "src", "data", "augment-items.json")))["pairs"]
 AUGS = json.load(open(os.path.join(ROOT, "simulator", "data", "augments.json")))["augments"]
 KEY = {v["id"]: k for k, v in ITEMS.items()}
@@ -30,6 +39,7 @@ SCREEN = (7, 8, 600)
 CONFIRM = (5, 6, 9, 10)
 CONFIRM_TRIALS = 1000
 MAX_SWAPS = 3
+ALTS = 2  # confirmed alternates per swap (used when the winner is already in the path)
 BAR = 1.0
 
 
@@ -116,8 +126,10 @@ def main():
             if not waste: break
             cands = candidates(path, stat, b.get("bought", []))
             screen = [(b["champ"], tuple(path), b["augment"], s, SCREEN[2]) for s in SCREEN[:2]]
+            ok = lambda w, c: not any(clash(c, x) for x in path if x != w)
             for w in waste:
                 for c in cands:
+                    if not ok(w, c): continue
                     v = tuple(c if x == w else x for x in path)
                     screen += [(b["champ"], v, b["augment"], s, SCREEN[2]) for s in SCREEN[:2]]
             if not run_jobs(screen, res, budget, t0): print("budget hit; run again", flush=True); return
@@ -125,6 +137,7 @@ def main():
             best = None
             for w in waste:
                 for c in cands:
+                    if not ok(w, c): continue
                     v = [c if x == w else x for x in path]
                     g = gain(rows, b["champ"], path, v, b["augment"], SCREEN[:2], SCREEN[2])
                     if g and (best is None or g[0] > best[0]): best = (g[0], w, c, v)
@@ -133,7 +146,19 @@ def main():
             if not run_jobs(conf, res, budget, t0): print("budget hit; run again", flush=True); return
             m, se = gain(load(res), b["champ"], path, best[3], b["augment"], CONFIRM, CONFIRM_TRIALS)
             if m > max(BAR, 2 * se):
-                swaps.append({"replaces": best[1], "by": best[2], "gain": round(m, 2), "se": round(se, 2)})
+                # alternates for when the winner is already planned or owned: the next screened candidates for this
+                # item, each confirmed the same way against the path that still holds it
+                ranked = sorted(((g[0], c) for c in cands if c != best[2] and ok(best[1], c) and not clash(c, best[2])
+                                 for g in [gain(rows, b["champ"], path, [c if x == best[1] else x for x in path], b["augment"], SCREEN[:2], SCREEN[2])]
+                                 if g and g[0] >= BAR), reverse=True)[:ALTS]
+                alts = []
+                for _, c in ranked:
+                    v = [c if x == best[1] else x for x in path]
+                    conf = [(b["champ"], tuple(x), b["augment"], s, CONFIRM_TRIALS) for x in (path, v) for s in CONFIRM]
+                    if not run_jobs(conf, res, budget, t0): print("budget hit; run again", flush=True); return
+                    am, ase = gain(load(res), b["champ"], path, v, b["augment"], CONFIRM, CONFIRM_TRIALS)
+                    if am > max(BAR, 2 * ase): alts.append({"by": c, "gain": round(am, 2), "se": round(ase, 2)})
+                swaps.append({"replaces": best[1], "by": best[2], "gain": round(m, 2), "se": round(se, 2), "alts": alts})
                 path = best[3]
             else:
                 tried.add(best[1])  # this item stays: nothing clearly beats it
@@ -148,20 +173,30 @@ def write():
     path = os.path.join(ROOT, "web", "src", "data", "converter-beats.json")
     doc = json.load(open(path))
     keep = [p for p in doc["pairs"] if p.get("source") != "converter_waste"]
+
+    def why(aug, new, old, gains):
+        a, n, o = next(v for v in AUGS.values() if v["id"] == aug), ITEMS[new], ITEMS[old]
+        what = "ability power" if zeroed(next(k for k, v in AUGS.items() if v["id"] == aug)) == "ap" else "bonus attack damage"
+        return (f"{a['name']}: {n['name']} (built by this champion's players) over {o['name']}, whose {what} scaling the"
+                f" augment zeroes, in simulated 5v5 fights ({gains} win pts). Projected.")
+
     by = {}
     for s in state.values():
         ck = re.sub(r"[^a-z]", "", s["champ"].lower())
         for w in s["swaps"]:
-            by.setdefault((s["augmentId"], w["replaces"], w["by"]), []).append((ck, s["champ"], w["gain"], s["style"]))
-    for (aid, rep, nw), cs in sorted(by.items()):
-        a = next(v for v in AUGS.values() if v["id"] == aid)
-        o, n = ITEMS[rep], ITEMS[nw]
-        what = "ability power" if zeroed(next(k for k, v in AUGS.items() if v["id"] == aid)) == "ap" else "bonus attack damage"
-        gains = " / ".join(f"{name} +{g:.1f}" for _, name, g, _ in cs)
+            alts = tuple(x["by"] for x in sorted(w.get("alts", []), key=lambda x: -x["gain"]))
+            by.setdefault((s["augmentId"], w["replaces"], w["by"], alts), []).append((ck, s["champ"], w))
+    for (aid, rep, nw, alts), cs in sorted(by.items()):
+        a, o, n = next(v for v in AUGS.values() if v["id"] == aid), ITEMS[rep], ITEMS[nw]
+        gains = " / ".join(f"{name} +{w['gain']:.1f}" for _, name, w in cs)
+        alt_rows = []
+        for x in alts:  # used when the winner is already planned or owned
+            g = " / ".join(f"{name} +{next(y['gain'] for y in w['alts'] if y['by'] == x):.1f}" for _, name, w in cs)
+            alt_rows.append({"by": ITEMS[x]["id"], "why": why(aid, x, rep, g)})
         keep.append({"augment": aid, "augmentName": a["name"], "replaces": o["id"], "by": n["id"], "was": o["name"],
                      "now": f"{n['name']} in 5v5 fights ({gains} win pts)", "givesUp": [], "gold": n["cost"] - o["cost"],
-                     "champions": sorted(c for c, *_ in cs), "source": "converter_waste",
-                     "why": f"{a['name']}: {n['name']} (built by this champion's players) over {o['name']}, whose {what} scaling the augment zeroes, in simulated 5v5 fights ({gains} win pts). Projected."})
+                     "champions": sorted(c for c, *_ in cs), "source": "converter_waste", "why": why(aid, nw, rep, gains),
+                     **({"alts": alt_rows} if alt_rows else {})})
     doc["pairs"] = keep
     with open(path, "w") as f: json.dump(doc, f, indent=1); f.write("\n")
     print(sum(p.get("source") == "converter_waste" for p in keep), "rows written")
