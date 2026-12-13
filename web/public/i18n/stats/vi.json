@@ -507,5 +507,10 @@
  "Clutch kills": "Hạ gục phút chót",
  "Share of your kills in won games that came in the last 2 minutes": "Tỉ lệ số mạng trong các trận thắng đến từ 2 phút cuối",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Xu hướng DeepScore: bạn chơi tướng này tốt hơn trong {set} ({n} trận) so với {m} trận trước đó. Không phải thay đổi tỉ lệ thắng.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Xu hướng DeepScore: bạn chơi tướng này kém hơn trong {set} ({n} trận) so với {m} trận trước đó. Không phải thay đổi tỉ lệ thắng."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Xu hướng DeepScore: bạn chơi tướng này kém hơn trong {set} ({n} trận) so với {m} trận trước đó. Không phải thay đổi tỉ lệ thắng.",
+ "Replays": "Phát lại",
+ "Looking for the DeepARAM app on this computer…": "Đang tìm ứng dụng DeepARAM trên máy tính này…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Các bản phát lại được ứng dụng DeepARAM trên PC của bạn lưu giữ. Hãy mở tab này trong ứng dụng, hoặc trong trình duyệt trên PC đó khi ứng dụng đang chạy.",
+ "Look again": "Tìm lại",
+ "Open in its own window →": "Mở trong cửa sổ riêng →"
 }

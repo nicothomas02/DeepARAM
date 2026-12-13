@@ -507,5 +507,10 @@
  "Clutch kills": "Kill penentu",
  "Share of your kills in won games that came in the last 2 minutes": "Porsi kill kamu di game yang dimenangkan yang terjadi di 2 menit terakhir",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tren DeepScore: kamu memainkan champion ini lebih baik di {set} ({n} game) dibanding {m} game kamu sebelumnya. Bukan perubahan win rate.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tren DeepScore: kamu memainkan champion ini lebih buruk di {set} ({n} game) dibanding {m} game kamu sebelumnya. Bukan perubahan win rate."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tren DeepScore: kamu memainkan champion ini lebih buruk di {set} ({n} game) dibanding {m} game kamu sebelumnya. Bukan perubahan win rate.",
+ "Replays": "Replay",
+ "Looking for the DeepARAM app on this computer…": "Mencari aplikasi DeepARAM di komputer ini…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Replay kamu disimpan oleh aplikasi DeepARAM di PC kamu. Buka tab ini di sana, atau di browser pada PC itu selagi aplikasinya berjalan.",
+ "Look again": "Cari lagi",
+ "Open in its own window →": "Buka di jendela sendiri →"
 }

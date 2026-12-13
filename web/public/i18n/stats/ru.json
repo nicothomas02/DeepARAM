@@ -507,5 +507,10 @@
  "Clutch kills": "Убийства на последних минутах",
  "Share of your kills in won games that came in the last 2 minutes": "Доля твоих убийств в выигранных играх, сделанных в последние 2 минуты",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Тренд DeepScore: в {set} ({n} игр) ты играешь на этом чемпионе лучше, чем в своих {m} играх до этого. Это не изменение процента побед.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Тренд DeepScore: в {set} ({n} игр) ты играешь на этом чемпионе хуже, чем в своих {m} играх до этого. Это не изменение процента побед."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Тренд DeepScore: в {set} ({n} игр) ты играешь на этом чемпионе хуже, чем в своих {m} играх до этого. Это не изменение процента побед.",
+ "Replays": "Повторы",
+ "Looking for the DeepARAM app on this computer…": "Ищем приложение DeepARAM на этом компьютере…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Твои повторы хранит приложение DeepARAM на твоём ПК. Открой эту вкладку там или в браузере на том ПК, пока приложение запущено.",
+ "Look again": "Искать снова",
+ "Open in its own window →": "Открыть в отдельном окне →"
 }

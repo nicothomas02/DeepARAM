@@ -507,5 +507,10 @@
  "Clutch kills": "قتلات حاسمة",
  "Share of your kills in won games that came in the last 2 minutes": "نسبة قتلاتك في المباريات الفائزة التي جاءت في آخر دقيقتين",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "اتجاه DeepScore: تلعب هذا البطل بشكل أفضل في {set} ({n} مباراة) مقارنة بمبارياتك الـ{m} السابقة. ليس تغيرًا في نسبة الفوز.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "اتجاه DeepScore: تلعب هذا البطل بشكل أسوأ في {set} ({n} مباراة) مقارنة بمبارياتك الـ{m} السابقة. ليس تغيرًا في نسبة الفوز."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "اتجاه DeepScore: تلعب هذا البطل بشكل أسوأ في {set} ({n} مباراة) مقارنة بمبارياتك الـ{m} السابقة. ليس تغيرًا في نسبة الفوز.",
+ "Replays": "الإعادات",
+ "Looking for the DeepARAM app on this computer…": "جارٍ البحث عن تطبيق DeepARAM على هذا الكمبيوتر…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "يحتفظ تطبيق DeepARAM على حاسوبك بإعاداتك. افتح هذا التبويب هناك، أو في متصفح على ذلك الحاسوب أثناء تشغيل التطبيق.",
+ "Look again": "ابحث مجددًا",
+ "Open in its own window →": "افتحها في نافذة مستقلة ←"
 }

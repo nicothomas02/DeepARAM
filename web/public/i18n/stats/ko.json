@@ -507,5 +507,10 @@
  "Clutch kills": "막판 처치",
  "Share of your kills in won games that came in the last 2 minutes": "승리한 게임에서 마지막 2분 동안 기록한 처치 비율",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 추세: {set}({n}게임)에서 이전 {m}게임보다 이 챔피언을 더 잘 플레이하고 있습니다. 승률 변화가 아닙니다.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 추세: {set}({n}게임)에서 이전 {m}게임보다 이 챔피언을 더 못 플레이하고 있습니다. 승률 변화가 아닙니다."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 추세: {set}({n}게임)에서 이전 {m}게임보다 이 챔피언을 더 못 플레이하고 있습니다. 승률 변화가 아닙니다.",
+ "Replays": "리플레이",
+ "Looking for the DeepARAM app on this computer…": "이 컴퓨터에서 DeepARAM 앱을 찾는 중…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "리플레이는 PC의 DeepARAM 앱에 저장돼요. 앱에서 이 탭을 열거나, 앱이 실행 중일 때 그 PC의 브라우저에서 여세요.",
+ "Look again": "다시 찾기",
+ "Open in its own window →": "별도 창에서 열기 →"
 }

@@ -507,5 +507,10 @@
  "Clutch kills": "關鍵時刻擊殺",
  "Share of your kills in won games that came in the last 2 minutes": "獲勝對戰中最後 2 分鐘內的擊殺占你擊殺的比例",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 趨勢：你在 {set}（{n} 場）中玩這個英雄比之前的 {m} 場更好。不是勝率變化。",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 趨勢：你在 {set}（{n} 場）中玩這個英雄比之前的 {m} 場更差。不是勝率變化。"
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 趨勢：你在 {set}（{n} 場）中玩這個英雄比之前的 {m} 場更差。不是勝率變化。",
+ "Replays": "重播",
+ "Looking for the DeepARAM app on this computer…": "正在尋找這台電腦上的 DeepARAM 應用程式…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "你的重播保存在你電腦上的 DeepARAM 應用程式裡。請在應用程式中開啟此分頁，或在應用程式執行時用那台電腦上的瀏覽器開啟。",
+ "Look again": "再找一次",
+ "Open in its own window →": "在獨立視窗中開啟 →"
 }

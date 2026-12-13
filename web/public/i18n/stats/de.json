@@ -507,5 +507,10 @@
  "Clutch kills": "Kills in letzter Sekunde",
  "Share of your kills in won games that came in the last 2 minutes": "Anteil deiner Kills in gewonnenen Spielen, die in den letzten 2 Minuten fielen",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore-Trend: Du spielst diesen Champion in {set} ({n} Spiele) besser als in deinen {m} Spielen davor. Keine Änderung der Siegrate.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore-Trend: Du spielst diesen Champion in {set} ({n} Spiele) schlechter als in deinen {m} Spielen davor. Keine Änderung der Siegrate."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore-Trend: Du spielst diesen Champion in {set} ({n} Spiele) schlechter als in deinen {m} Spielen davor. Keine Änderung der Siegrate.",
+ "Replays": "Replays",
+ "Looking for the DeepARAM app on this computer…": "Suche die DeepARAM-App auf diesem Computer…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Deine Replays liegen in der DeepARAM-App auf deinem PC. Öffne diesen Tab dort oder in einem Browser auf diesem PC, während die App läuft.",
+ "Look again": "Erneut suchen",
+ "Open in its own window →": "In eigenem Fenster öffnen →"
 }

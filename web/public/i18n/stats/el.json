@@ -507,5 +507,10 @@
  "Clutch kills": "Φόνοι της τελευταίας στιγμής",
  "Share of your kills in won games that came in the last 2 minutes": "Ποσοστό των φόνων σου σε νικηφόρα παιχνίδια που έγιναν στα τελευταία 2 λεπτά",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Τάση DeepScore: παίζεις αυτόν τον champion καλύτερα στο {set} ({n} παιχνίδια) απ' ό,τι στα {m} προηγούμενα παιχνίδια σου. Δεν είναι αλλαγή ποσοστού νικών.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Τάση DeepScore: παίζεις αυτόν τον champion χειρότερα στο {set} ({n} παιχνίδια) απ' ό,τι στα {m} προηγούμενα παιχνίδια σου. Δεν είναι αλλαγή ποσοστού νικών."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Τάση DeepScore: παίζεις αυτόν τον champion χειρότερα στο {set} ({n} παιχνίδια) απ' ό,τι στα {m} προηγούμενα παιχνίδια σου. Δεν είναι αλλαγή ποσοστού νικών.",
+ "Replays": "Επαναλήψεις",
+ "Looking for the DeepARAM app on this computer…": "Αναζήτηση της εφαρμογής DeepARAM σε αυτόν τον υπολογιστή…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Οι επαναλήψεις σου φυλάσσονται στην εφαρμογή DeepARAM στον υπολογιστή σου. Άνοιξε αυτή την καρτέλα εκεί ή σε έναν browser σε εκείνον τον υπολογιστή ενώ τρέχει η εφαρμογή.",
+ "Look again": "Ψάξε ξανά",
+ "Open in its own window →": "Άνοιγμα σε δικό του παράθυρο →"
 }
