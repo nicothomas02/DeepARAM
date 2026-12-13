@@ -367,6 +367,20 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     if (!cardLiandrys) expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
   }, 120_000);
 
+  it("an opened item its holders buy later waits for the first slot after the core (holderTiming, Nico 2026-12-13 data first)", async () => {
+    // Kalista: the simulator opens Jeweled Gauntlet's Infinity Edge at her 2nd item; its holders build it far more (z 15)
+    // but later than other players (early z -3.1), so it comes after the core
+    const o = E.AUGMENT_OPENS["1048"]?.kalista;
+    if (!o || o.item !== 3031) return;
+    const shift = E.AUGMENT_SHIFT["1048"]?.["3031"];
+    expect(shift?.[5]).toBeLessThanOrEqual(-2);
+    const { out, names } = await path("Kalista", ["Jeweled Gauntlet"], [], 9);
+    const at = names.indexOf("Infinity Edge");
+    if (at < 0) return;
+    expect(at).toBeGreaterThanOrEqual(out.coreLen);
+    expect(out.rules).toContain("holderTiming");
+  }, 120_000);
+
   it("no Essence Reaver on mages with ADAPt alone (Nico 2026-11-29: 'Drop essence reaver')", async () => {
     for (const c of ["Annie", "Lux", "Anivia", "Taliyah", "Veigar", "Karthus", "Lillia"]) {
       expect((await path(c, ["ADAPt"], [], 7)).names, c).not.toContain("Essence Reaver");
