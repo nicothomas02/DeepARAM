@@ -200,6 +200,7 @@ export const RULES: Record<string, Rule> = {
   clashSwapPull: { source: "data", on: true, why: "An augment's swap that would replace a planned item of its own limit group (both Spellblade, say) is left out when your augments pull the planned item up too (EB-shrunk build pull >= 0.05) and pull the swap less than SHIFT_SWAP_MIN more: Ethereal Weapon raises both Lich Bane (+12.1 pts, z 15.9) and Dusk and Dawn (+8.7, z 10.7), so Gwen, Ekko and Teemo keep their own Dusk and Dawn. Only an item the champion's own builds list: an item a simulator opening put there (Xerath's projected Dusk and Dawn) still gives way (team frame: Lich Bane +3.0 on Xerath, +2.0 on Vladimir). Five-enemy fights agree (2026-12-07, team frame, 4 seeds x 1,000): with Ethereal, Dusk and Dawn over Lich Bane Kayle +2.7, Gwen +2.5, Teemo +1.4, Ekko +0.6 pts. Nico 2026-12-07 asked whether Dusk and Dawn beats Lich Bane with Ethereal Weapon, then chose 'Keep Dusk and Dawn on those 6' (card 'With Ethereal Weapon, keep Dusk and Dawn on on-hit champions instead of Lich Bane?', 2026-12-07 18:57Z), refining his 2026-11-29 verdict 'AP champions go Lich Bane' for champions whose own builds hold Dusk and Dawn." },
   swapCoreFallback: { source: "assumption", on: true, why: "Display rule, the same as swapLastSlot (Nico approved 2026-11-23). When the whole path is core (ownedReplan after an off-path buy), a lit swap (a proven counter, a kit swap or an augment's item) takes the last unbought item after Next, as swapLastSlot does for the last open slot. Before, it had no slot and the app, which shows only swaps with a slot, dropped it: Nico's Lux game 2026-12-06 (Blackfire bought first, so every item was core) never showed the Liandry's counter against four tanky enemies." },
   swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
+  fullBuildSwap: { source: "data", on: true, why: "With every path item bought (Nico 2026-12-13: 'See if app can recommend item changes even after full build'), a proven counter this game lights (provenCounters: MR vs magic-heavy teams, armor vs auto attackers) still takes an owned item's place: the owned item it can't be held with or substitutes for, else the enemy answer's card item, else boots for boots, else the owned legendary the champion's own players finish least (ownedDropLeast). Never an item that grows while held, a must-have core item, one a held augment or quest calls for, one that answers this game itself, or boots for a legendary (archive: selling boots late -2.6 +- 2.4). The champion's real games must not clearly favour the owned item (dataVeto). Next names it and the sell tip fires once its 70% sell value plus your gold buys it whole (no parts: that would drop the owned item's stats for a part). Replay of 12,917 archived full-build moments (3,252 players, research/full-build-swaps): it fires for 40% of players; the 15 who made that swap won +21 +- 12 pts vs their champion's average, other late swaps -6 +- 3. Kit answers (anti-heal, Serpent's Fang) and augment items stay off once the build is done: their followers did -7 +- 25 and -15 +- 10." },
   shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
   partPick: { source: "data", on: true, why: "Short of the next item on death, which of its parts to buy (Nico 2026-12-05: 'Not sure if app tells what components to buy if full item can't be purchased on death ... data if possible, simulator, and utility (unique items often should be priority but not always)'; he chose the full rule). Before, the priciest affordable part: real players buy that one 80% of the time, the rest mostly a part with a passive or anti-heal first (archive timelines, 45,252 part buys: Sheen first toward Trinity Force 59%, Oblivion Orb toward Morellonomicon 85%, Executioner's Calling toward Mortal Reminder 74%), and the app said nothing in 27% of part buys, when no direct part was affordable. Now any part of the recipe you don't own (a part's own parts too, priced less what you hold of it): an anti-heal part first when 2+ enemies heal a lot and no ally applies anti-heal steadily (the counterInCore test); then the simulator's order for the champion (data/part-ranks.json, research/death-shopping/part_ranks.py: each part added to the card items before it, at the level players finish that many items, role-weighted five-enemy fights), parts within its noise keeping the order real players buy them in; else the price. Gold left after the first buys a second part. Estimated." },
   // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
@@ -3808,6 +3809,55 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     }
   }
 
+  // fullBuildSwap (rule text): every path item is bought, so a lit proven counter takes an owned item's place
+  let fullSwap: { item: Named; sold: Named; refund: number } | null = null;
+  if (RULES.fullBuildSwap.on && k && !next.length && path.length && path.every(isOwned)) {
+    const price = (i: number) => k.recipes[ownedId(i)]?.[1] ?? 0;
+    const ownedPath = path.filter((p) => owned.has(itemId(p.icon)) && price(itemId(p.icon)) > 0);
+    const legs = ownedPath.filter((p) => !bootIds.has(itemId(p.icon)) && price(itemId(p.icon)) >= 2000);
+    // what you keep: items that grow while held, must-have core items, items a held augment or quest calls for, and an
+    // item that answers this game itself (else two counters could trade places every death)
+    const kept = (p: Named) => {
+      const i = ownedId(itemId(p.icon));
+      return must.has(i) || STACKING.has(i) || FIRST_BUYS.has(i) || augPulled(i) || questLive.has(i) || claimed.has(p) || !!reason(p);
+    };
+    for (const it of [...candidates.filter(boosted), ...candidates.filter((x) => !boosted(x))]) {
+      if (!it.proven || it.aug) continue;
+      const id = itemId(it.icon);
+      if (owned.has(id) || owned.has(ownedId(id))) continue;
+      // defensive boots that cost this champion damage even against their best case (bootsTradeoff)
+      if (RULES.bootsTradeoff.on && (id === MERCURY || id === STEELCAPS) && (bootsCost(game.champ, id) ?? 0) <= -1) continue;
+      const clashO = ownedPath.find((p) => rules.clash(itemId(p.icon), id) && !TIER1_BOOTS.has(itemId(p.icon)));
+      const ans = enemyAnswers(game.champ).find(([i]) => i === id);
+      const tgt = clashO
+        ?? ownedPath.find((p) => rules.substitute(itemId(p.icon), id))
+        ?? (ans ? ownedPath.find((p) => itemId(p.icon) === ans[2]) : undefined)
+        ?? (bootIds.has(id) ? ownedPath.find((p) => bootIds.has(itemId(p.icon))) : giveWay(legs.filter((p) => !kept(p)))[0]);
+      if (!tgt) continue;
+      const t0 = itemId(tgt.icon);
+      // boots only for boots (selling boots late for a legendary: -2.6 +- 2.4 pts, archive 2026-11-27)
+      if (bootIds.has(t0) !== bootIds.has(id) || (tgt !== clashO && kept(tgt))) continue;
+      if ([...owned].some((o) => o !== t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id)))) continue;
+      // data first: the champion's real games mustn't clearly favour the item you'd sell
+      if (dataVeto(game.champ, id, ownedId(t0))) { applied("dataVeto"); continue; }
+      const item: Named = { name: it.name, icon: it.icon };
+      const at = path.indexOf(tgt);
+      path.splice(at, 1, item);
+      coreItems = coreItems.map((x) => (x === tgt ? item : x));
+      rest = rest.map((x) => (x === tgt ? item : x));
+      next = [item];
+      fullSwap = { item, sold: tgt, refund: Math.round(price(t0) * 0.7) };
+      swapAt.set(item, `${it.why} Sell ${tgt.name} for it.`);
+      const old = swaps.find((x) => itemId(x.item.icon) === id);
+      if (old) Object.assign(old, { replaces: tgt, at });
+      else swaps.push({ item: it, replaces: tgt, at, why: it.why, kind: "proven", label: situationLabel(it.when) });
+      lit.splice(0, lit.length, ...path.map((x) => ({ item: x, why: swapAt.get(x) ?? (isPen(x) ? penWhy : reason(x)?.why ?? "") })).filter((x) => x.why));
+      applied("provenCounters");
+      applied("fullBuildSwap");
+      break;
+    }
+  }
+
   // Why each path item is there (again after a sell tip changes the path, so each line stays on its item).
   const whyOf = (it: Named, i: number) => {
     if (swapAt.has(it)) return swapAt.get(it)!;
@@ -3859,7 +3909,14 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       : buy.also ? `Buy ${buy.name} and ${buy.also.name} now (${(buy.cost ?? 0) + buy.also.cost} gold) toward it.`
       : `Buy ${buy.name} now (${buy.cost} gold) toward it.`,
   });
-  if (RULES.shopTips.on && shop && k && next.length) {
+  // fullBuildSwap: sell, then buy the swap whole in one visit, once the sell value plus your gold covers it
+  const swapCost = fullSwap && k ? k.recipes[ownedId(itemId(fullSwap.item.icon))]?.[1] ?? Infinity : Infinity;
+  const swapNow = !!fullSwap && (game.gold ?? 0) + fullSwap.refund >= swapCost;
+  if (fullSwap && k && shop && RULES.shopTips.on && swapNow) {
+    tips.push({ rank: 2, kind: "sell", item: ownedId(itemId(fullSwap.sold.icon)), text: `Full build: sell ${fullSwap.sold.name} for ${fullSwap.item.name}.` });
+    tips.push({ rank: 2, kind: "buy", item: itemId(fullSwap.item.icon), text: `Your gold buys ${fullSwap.item.name} now.` });
+  }
+  if (RULES.shopTips.on && shop && k && next.length && !fullSwap) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
     buyAnti = healerCount((game.enemies ?? []).filter((e) => e.champ)) >= 2 && !allyAntiHeal(game.allies);
     const buy = buyNow(k, itemId(next[0].icon), owned, game.gold ?? 0, game.champ, buyAnti);
@@ -3873,7 +3930,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     tips.push({ rank: 3, kind: "haste", text: `You have ${Math.round(haste)} ability haste: cooldowns are ${Math.round((haste / (100 + haste)) * 100)}% shorter.` });
   if (stack > 0) tips.push({ rank: 4, kind: "stacking", item: itemId(next[0].icon), text: `${next[0].name} stacks over time, so it goes first.` });
   for (const t of [timing.find((x) => next[0] && x.item === next[0]) ?? timing[0]].filter(Boolean)) tips.push({ rank: 4, kind: "timing", item: itemId(t.item.icon), text: `${t.item.name} next: ${t.because}.` });
-  if (RULES.shopTips.on && k && next.length) {
+  if (RULES.shopTips.on && k && next.length && !fullSwap) {
     // the Stat Bonus anvil takes no inventory slot (archive: 2,135 moments with six items and a Stat Bonus)
     const slots = game.items.filter((i) => (k.recipes[ownedId(i)]?.[1] ?? 0) > 0 && !bootIds.has(ownedId(i)) && !STAT_BONUS_IDS.has(ownedId(i))).length + ([...owned].some((i) => bootIds.has(i)) ? 1 : 0);
     // upgrading boots you started takes no new slot: never sell for them (Neeko / Kai'Sa: sell a legendary for Sorcerer's Shoes)
@@ -3914,7 +3971,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const whole = !!buyTip && buyTip.item === n0;
     const partCost = (id?: number) => (id === undefined ? 0 : k.recipes[id]?.[1] ?? 0);
     // gold the item tips spend now
-    const spent = !buyTip ? 0 : whole ? (r0?.[1] ?? 0) - have0 : partCost(buyTip.item) + partCost(buyTip.item2);
+    const spent = !buyTip ? 0 : whole ? (r0?.[1] ?? 0) - have0 - (fullSwap?.refund ?? 0) : partCost(buyTip.item) + partCost(buyTip.item2);
     const left = minutesLeft(level);
     const gpm = ELIXIR_VALUES.gpm[String(Math.min(18, Math.max(6, level)))] ?? 800;
     const gold = game.gold ?? 0;
@@ -3923,7 +3980,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // less gold to finish build quicker and less stat anvils"). Gold spent here pushes every later buy back by
     // gold / gpm minutes: the rest of the build (the next item's value per gold, simulator vals[4] per 1,000) and then
     // the Stat Bonuses after it (vals[3] per 750), for all the gold you'd spend before the game likely ends.
-    const toBuild = Math.max(0, path.filter((it) => !isOwned(it)).reduce((sum, it) => sum + partCost(itemId(it.icon)), 0) - have0);
+    const toBuild = Math.max(0, path.filter((it) => !isOwned(it)).reduce((sum, it) => sum + partCost(itemId(it.icon)), 0) - have0 - (fullSwap?.refund ?? 0));
     const spend = gold + gpm * left;
     const perGold = ((Math.max(0, vals[4] ?? 0) / 1000) * Math.min(toBuild, spend) + (Math.max(0, vals[3]) / 750) * Math.max(0, spend - toBuild)) / gpm;
     // this shop finishes the build: Stat Bonuses are the plan from here, so only the elixirs are charged
@@ -3933,7 +3990,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const why = done ? (n0 ? "That finishes your build" : "Build done") : "Worth more now than its gold toward your build";
     const mid = !done;
     const paid = pick.reduce((sum, id) => sum + (id === STAT_BONUS ? 750 : 500), 0);
-    if (mid && buyTip && paid > gold - spent) {
+    if (mid && buyTip && !fullSwap && paid > gold - spent) {
       const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti);
       tips.splice(tips.indexOf(buyTip), 1, ...(b ? [buyTipOf(b)] : []));
     }

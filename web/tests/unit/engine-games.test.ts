@@ -163,9 +163,11 @@ describe("synthetic full games (logic only)", () => {
       for (const t of out.tips) if (t.kind === "sell" && path.includes(ownedId(t.item!))) bad.push(`sells ${t.item} the path keeps: ${at}`);
       for (const t of out.tips) if (t.kind === "sell" && !owned.has(ownedId(t.item!))) bad.push(`sells ${t.item} not owned: ${at}`);
       const legOwned = [...owned].filter((i) => (k.recipes[String(i)]?.[1] ?? 0) >= 2000 && !k.boots.includes(i));
-      // an owned item leaves the path only as the one off-type item sellMismatch drops
+      // an owned item leaves the path only as the one off-type item sellMismatch drops, or the one a full-build swap
+      // sells (fullBuildSwap), and then the sell tip names it whenever it fires
       const dropped = legOwned.filter((i) => !path.includes(i));
-      if (legOwned.length <= 6 && dropped.length > (out.rules.includes("sellMismatch") ? 1 : 0)) bad.push(`owned ${dropped} missing from path: ${at}`);
+      if (legOwned.length <= 6 && dropped.length > (out.rules.includes("sellMismatch") ? 1 : 0) + (out.rules.includes("fullBuildSwap") ? 1 : 0)) bad.push(`owned ${dropped} missing from path: ${at}`);
+      if (out.rules.includes("fullBuildSwap")) for (const t of out.tips) if (t.kind === "sell" && !dropped.includes(ownedId(t.item!)) && !k.boots.includes(ownedId(t.item!))) bad.push(`full-build swap sells ${t.item}, not the item it replaces: ${at}`);
       for (const s of out.swaps) if (owned.has(ownedId(itemId(s.item.icon)))) bad.push(`swap to owned ${itemId(s.item.icon)}: ${at}`);
     }
     expect(bad.slice(0, 20)).toEqual([]);

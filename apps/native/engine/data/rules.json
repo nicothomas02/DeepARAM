@@ -574,6 +574,11 @@
   "on": true,
   "why": "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23."
  },
+ "fullBuildSwap": {
+  "source": "data",
+  "on": true,
+  "why": "With every path item bought (Nico 2026-12-13: 'See if app can recommend item changes even after full build'), a proven counter this game lights (provenCounters: MR vs magic-heavy teams, armor vs auto attackers) still takes an owned item's place: the owned item it can't be held with or substitutes for, else the enemy answer's card item, else boots for boots, else the owned legendary the champion's own players finish least (ownedDropLeast). Never an item that grows while held, a must-have core item, one a held augment or quest calls for, one that answers this game itself, or boots for a legendary (archive: selling boots late -2.6 +- 2.4). The champion's real games must not clearly favour the owned item (dataVeto). Next names it and the sell tip fires once its 70% sell value plus your gold buys it whole (no parts: that would drop the owned item's stats for a part). Replay of 12,917 archived full-build moments (3,252 players, research/full-build-swaps): it fires for 40% of players; the 15 who made that swap won +21 +- 12 pts vs their champion's average, other late swaps -6 +- 3. Kit answers (anti-heal, Serpent's Fang) and augment items stay off once the build is done: their followers did -7 +- 25 and -15 +- 10."
+ },
  "shopTips": {
   "source": "assumption",
   "on": true,
