@@ -1913,6 +1913,8 @@ describe("build engine", () => {
     }
     expect(bad).toEqual([]);
     expect(switched.length).toBeGreaterThan(0);
+  }, 60_000);
+
   it("Weapon of Destiny's item is Next with the augment held even when every core place is a must-have (destinyFirst, every champion's real data)", async () => {
     // Nico 2026-12-13: "Endless hunger item isn't recommended first when augment is taken first". With every core
     // place a must-have, the Weapon went after the core and a path reading its later slots from slotRows dropped it
