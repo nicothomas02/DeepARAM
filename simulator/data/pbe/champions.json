@@ -23022,7 +23022,8 @@
        "type": "physical",
        "calc": "ADDamageCalc",
        "scaling": {
-        "bonus_ad": 0.16
+        "bonus_ad": 0.16,
+        "bonus_ad_x_as": 0.5
        },
        "target": "flat",
        "per_second": false,
@@ -23057,7 +23058,8 @@
        "type": "physical",
        "calc": "TotalADDamageCalc",
        "scaling": {
-        "bonus_ad": 4.8
+        "bonus_ad": 4.8,
+        "bonus_ad_x_as": 15.0
        },
        "target": "flat",
        "per_second": false,
@@ -48892,7 +48894,8 @@
        "calc": "TotalDamage",
        "scaling": {
         "const": 60.0,
-        "bonus_hp": 0.04
+        "bonus_hp": 0.04,
+        "ap_x_bonus_hp": 0.000125
        },
        "target": "flat",
        "per_second": false,
@@ -51672,7 +51675,9 @@
         "const": 214.5,
         "bonus_ad": 1.0,
         "ap": 1.0,
-        "crit": 123.3375
+        "crit": 123.3375,
+        "crit_x_bonus_ad": 0.575,
+        "crit_x_ap": 0.575
        },
        "target": "flat",
        "per_second": false,
@@ -51682,31 +51687,41 @@
          "const": 134.5,
          "bonus_ad": 1.0,
          "ap": 1.0,
-         "crit": 77.3375
+         "crit": 77.3375,
+         "crit_x_bonus_ad": 0.575,
+         "crit_x_ap": 0.575
         },
         {
          "const": 154.5,
          "bonus_ad": 1.0,
          "ap": 1.0,
-         "crit": 88.8375
+         "crit": 88.8375,
+         "crit_x_bonus_ad": 0.575,
+         "crit_x_ap": 0.575
         },
         {
          "const": 174.5,
          "bonus_ad": 1.0,
          "ap": 1.0,
-         "crit": 100.3375
+         "crit": 100.3375,
+         "crit_x_bonus_ad": 0.575,
+         "crit_x_ap": 0.575
         },
         {
          "const": 194.5,
          "bonus_ad": 1.0,
          "ap": 1.0,
-         "crit": 111.8375
+         "crit": 111.8375,
+         "crit_x_bonus_ad": 0.575,
+         "crit_x_ap": 0.575
         },
         {
          "const": 214.5,
          "bonus_ad": 1.0,
          "ap": 1.0,
-         "crit": 123.3375
+         "crit": 123.3375,
+         "crit_x_bonus_ad": 0.575,
+         "crit_x_ap": 0.575
         }
        ]
       },
@@ -51717,7 +51732,9 @@
         "const": 184.5,
         "bonus_ad": 1.0,
         "ap": 0.7,
-        "crit": 64.575
+        "crit": 64.575,
+        "crit_x_bonus_ad": 0.35,
+        "crit_x_ap": 0.245
        },
        "target": "flat",
        "per_second": false,
@@ -51727,31 +51744,41 @@
          "const": 124.5,
          "bonus_ad": 1.0,
          "ap": 0.7,
-         "crit": 43.575
+         "crit": 43.575,
+         "crit_x_bonus_ad": 0.35,
+         "crit_x_ap": 0.245
         },
         {
          "const": 139.5,
          "bonus_ad": 1.0,
          "ap": 0.7,
-         "crit": 48.825
+         "crit": 48.825,
+         "crit_x_bonus_ad": 0.35,
+         "crit_x_ap": 0.245
         },
         {
          "const": 154.5,
          "bonus_ad": 1.0,
          "ap": 0.7,
-         "crit": 54.075
+         "crit": 54.075,
+         "crit_x_bonus_ad": 0.35,
+         "crit_x_ap": 0.245
         },
         {
          "const": 169.5,
          "bonus_ad": 1.0,
          "ap": 0.7,
-         "crit": 59.325
+         "crit": 59.325,
+         "crit_x_bonus_ad": 0.35,
+         "crit_x_ap": 0.245
         },
         {
          "const": 184.5,
          "bonus_ad": 1.0,
          "ap": 0.7,
-         "crit": 64.575
+         "crit": 64.575,
+         "crit_x_bonus_ad": 0.35,
+         "crit_x_ap": 0.245
         }
        ]
       },
@@ -51762,7 +51789,9 @@
         "const": 139.5,
         "bonus_ad": 1.0,
         "ap": 0.5,
-        "crit": 34.875
+        "crit": 34.875,
+        "crit_x_bonus_ad": 0.25,
+        "crit_x_ap": 0.125
        },
        "target": "flat",
        "per_second": false,
@@ -51772,31 +51801,41 @@
          "const": 109.5,
          "bonus_ad": 1.0,
          "ap": 0.5,
-         "crit": 27.375
+         "crit": 27.375,
+         "crit_x_bonus_ad": 0.25,
+         "crit_x_ap": 0.125
         },
         {
          "const": 117.0,
          "bonus_ad": 1.0,
          "ap": 0.5,
-         "crit": 29.25
+         "crit": 29.25,
+         "crit_x_bonus_ad": 0.25,
+         "crit_x_ap": 0.125
         },
         {
          "const": 124.5,
          "bonus_ad": 1.0,
          "ap": 0.5,
-         "crit": 31.125
+         "crit": 31.125,
+         "crit_x_bonus_ad": 0.25,
+         "crit_x_ap": 0.125
         },
         {
          "const": 132.0,
          "bonus_ad": 1.0,
          "ap": 0.5,
-         "crit": 33.0
+         "crit": 33.0,
+         "crit_x_bonus_ad": 0.25,
+         "crit_x_ap": 0.125
         },
         {
          "const": 139.5,
          "bonus_ad": 1.0,
          "ap": 0.5,
-         "crit": 34.875
+         "crit": 34.875,
+         "crit_x_bonus_ad": 0.25,
+         "crit_x_ap": 0.125
         }
        ]
       }

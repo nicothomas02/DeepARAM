@@ -2750,20 +2750,29 @@ private:
     }
     // What a heal-only cast restores beyond its missing-Health share: its flat heal and its heal over time.
     double healOf(const Ability& a) const { return (scaled(a.heal) + scaled(a.healOver)) * hsp_; }
+    // One scaling stat's current value (0 for a key the Simulator doesn't know).
+    double statOf(const std::string& k) const {
+        if (k == "ap") return ap_;
+        if (k == "bonus_ad") return bonusAd_;
+        if (k == "bonus_hp") return bonusHp_;
+        if (k == "max_hp") return maxHp_;
+        if (k == "bonus_armor") return bonusArmor_;
+        if (k == "bonus_mr") return bonusMr_;
+        if (k == "bonus_mana") return bonusMana_;
+        if (k == "as") return bonusAs_;
+        if (k == "crit") return crit_;
+        if (k == "lethality") return lethality_;
+        return 0;
+    }
     double scaled(const Bag& s) const {
         double v = 0;
         for (const auto& [k, c] : s) {
-            if (k == "const") v += c;
-            else if (k == "ap") v += c * ap_;
-            else if (k == "bonus_ad") v += c * bonusAd_;
-            else if (k == "bonus_hp") v += c * bonusHp_;
-            else if (k == "max_hp") v += c * maxHp_;
-            else if (k == "bonus_armor") v += c * bonusArmor_;
-            else if (k == "bonus_mr") v += c * bonusMr_;
-            else if (k == "bonus_mana") v += c * bonusMana_;
-            else if (k == "as") v += c * bonusAs_;
-            else if (k == "crit") v += c * crit_;
-            else if (k == "lethality") v += c * lethality_;
+            if (k == "const") { v += c; continue; }
+            // A ratio that grows with a second stat, "<a>_x_<b>": c x a x b (Katarina R's bonus AD per bonus attack
+            // speed, Twisted Fate W's crit scaling, Tahm Kench's AP per bonus health).
+            const auto x = k.find("_x_");
+            if (x != std::string::npos) v += c * statOf(k.substr(0, x)) * statOf(k.substr(x + 3));
+            else v += c * statOf(k);
         }
         return v;
     }
@@ -7642,6 +7651,7 @@ private:
             if (ad <= 0 || get(b, "ap") > 0) return;
             b["ap"] = 0.4 * ad;
             b.erase("bonus_ad");
+            b.erase("bonus_ad_x_as");
         };
         for (auto& h : a.hits) convert(h.scaling);
         convert(a.shield);
