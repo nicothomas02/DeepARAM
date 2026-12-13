@@ -28380,9 +28380,24 @@ var DeepEngine = (() => {
         augment: 1205,
         augmentName: "ADAPt",
         replaces: 6333,
+        by: 3089,
+        was: "Death's Dance",
+        now: "Rabadon's Deathcap in 5v5 fights (Cassiopeia +2.4 win pts)",
+        givesUp: [],
+        gold: 200,
+        champions: [
+          "cassiopeia"
+        ],
+        source: "converter_waste",
+        why: "ADAPt: Rabadon's Deathcap (built by this champion's players) over Death's Dance, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +2.4 win pts). Projected."
+      },
+      {
+        augment: 1205,
+        augmentName: "ADAPt",
+        replaces: 6333,
         by: 3083,
         was: "Death's Dance",
-        now: "Warmog's Armor in 5v5 fights (Udyr +2.4 / Volibear +2.5 win pts)",
+        now: "Warmog's Armor in 5v5 fights (Udyr +2.6 / Volibear +1.2 win pts)",
         givesUp: [],
         gold: -200,
         champions: [
@@ -28390,52 +28405,38 @@ var DeepEngine = (() => {
           "volibear"
         ],
         source: "converter_waste",
-        why: "ADAPt: Warmog's Armor over Death's Dance, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +2.4 / Volibear +2.5 win pts). Projected."
+        why: "ADAPt: Warmog's Armor (built by this champion's players) over Death's Dance, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +2.6 / Volibear +1.2 win pts). Projected."
       },
       {
         augment: 1205,
         augmentName: "ADAPt",
         replaces: 2517,
-        by: 6609,
+        by: 3137,
         was: "Endless Hunger",
-        now: "Chempunk Chainsword in 5v5 fights (Cassiopeia +2.5 win pts)",
+        now: "Cryptbloom in 5v5 fights (Cassiopeia +5.8 win pts)",
         givesUp: [],
         gold: -100,
         champions: [
           "cassiopeia"
         ],
         source: "converter_waste",
-        why: "ADAPt: Chempunk Chainsword over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +2.5 win pts). Projected."
+        why: "ADAPt: Cryptbloom (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +5.8 win pts). Projected."
       },
       {
         augment: 1205,
         augmentName: "ADAPt",
         replaces: 2517,
-        by: 4633,
+        by: 3084,
         was: "Endless Hunger",
-        now: "Riftmaker in 5v5 fights (Udyr +2.0 win pts)",
+        now: "Heartsteel in 5v5 fights (Udyr +3.2 / Volibear +2.7 win pts)",
         givesUp: [],
-        gold: 0,
+        gold: -100,
         champions: [
-          "udyr"
-        ],
-        source: "converter_waste",
-        why: "ADAPt: Riftmaker over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +2.0 win pts). Projected."
-      },
-      {
-        augment: 1205,
-        augmentName: "ADAPt",
-        replaces: 2517,
-        by: 3053,
-        was: "Endless Hunger",
-        now: "Sterak's Gage in 5v5 fights (Volibear +2.6 win pts)",
-        givesUp: [],
-        gold: 100,
-        champions: [
+          "udyr",
           "volibear"
         ],
         source: "converter_waste",
-        why: "ADAPt: Sterak's Gage over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Volibear +2.6 win pts). Projected."
+        why: "ADAPt: Heartsteel (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +3.2 / Volibear +2.7 win pts). Projected."
       },
       {
         augment: 1205,
@@ -28450,53 +28451,98 @@ var DeepEngine = (() => {
           "akali"
         ],
         source: "converter_waste",
-        why: "ADAPt: Void Staff over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.6 win pts). Projected."
+        why: "ADAPt: Void Staff (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.6 win pts). Projected."
       },
       {
         augment: 1205,
         augmentName: "ADAPt",
         replaces: 3156,
-        by: 3053,
+        by: 3089,
         was: "Maw of Malmortius",
-        now: "Sterak's Gage in 5v5 fights (Akali +1.2 / Udyr +2.3 win pts)",
+        now: "Rabadon's Deathcap in 5v5 fights (Akali +2.4 win pts)",
         givesUp: [],
-        gold: 100,
+        gold: 400,
         champions: [
-          "akali",
+          "akali"
+        ],
+        source: "converter_waste",
+        why: "ADAPt: Rabadon's Deathcap (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.4 win pts). Projected."
+      },
+      {
+        augment: 1205,
+        augmentName: "ADAPt",
+        replaces: 3156,
+        by: 2502,
+        was: "Maw of Malmortius",
+        now: "Unending Despair in 5v5 fights (Udyr +1.8 win pts)",
+        givesUp: [],
+        gold: -300,
+        champions: [
           "udyr"
         ],
         source: "converter_waste",
-        why: "ADAPt: Sterak's Gage over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +1.2 / Udyr +2.3 win pts). Projected."
+        why: "ADAPt: Unending Despair (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +1.8 win pts). Projected."
       },
       {
         augment: 1206,
         augmentName: "escAPADe",
         replaces: 2510,
-        by: 6653,
+        by: 6333,
         was: "Dusk and Dawn",
-        now: "Liandry's Torment in 5v5 fights (Jhin +1.8 win pts)",
+        now: "Death's Dance in 5v5 fights (Briar +3.6 / Hecarim +4.6 win pts)",
         givesUp: [],
-        gold: -100,
+        gold: 200,
+        champions: [
+          "briar",
+          "hecarim"
+        ],
+        source: "converter_waste",
+        why: "escAPADe: Death's Dance (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Briar +3.6 / Hecarim +4.6 win pts). Projected."
+      },
+      {
+        augment: 1206,
+        augmentName: "escAPADe",
+        replaces: 2510,
+        by: 3036,
+        was: "Dusk and Dawn",
+        now: "Lord Dominik's Regards in 5v5 fights (Jhin +5.9 win pts)",
+        givesUp: [],
+        gold: 200,
         champions: [
           "jhin"
         ],
         source: "converter_waste",
-        why: "escAPADe: Liandry's Torment over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Jhin +1.8 win pts). Projected."
+        why: "escAPADe: Lord Dominik's Regards (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Jhin +5.9 win pts). Projected."
+      },
+      {
+        augment: 1206,
+        augmentName: "escAPADe",
+        replaces: 2510,
+        by: 3083,
+        was: "Dusk and Dawn",
+        now: "Warmog's Armor in 5v5 fights (Renekton +2.9 win pts)",
+        givesUp: [],
+        gold: 0,
+        champions: [
+          "renekton"
+        ],
+        source: "converter_waste",
+        why: "escAPADe: Warmog's Armor (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Renekton +2.9 win pts). Projected."
       },
       {
         augment: 1206,
         augmentName: "escAPADe",
         replaces: 3115,
-        by: 6653,
+        by: 3036,
         was: "Nashor's Tooth",
-        now: "Liandry's Torment in 5v5 fights (Vayne +2.0 win pts)",
+        now: "Lord Dominik's Regards in 5v5 fights (Vayne +6.0 win pts)",
         givesUp: [],
-        gold: 100,
+        gold: 400,
         champions: [
           "vayne"
         ],
         source: "converter_waste",
-        why: "escAPADe: Liandry's Torment over Nashor's Tooth, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Vayne +2.0 win pts). Projected."
+        why: "escAPADe: Lord Dominik's Regards (built by this champion's players) over Nashor's Tooth, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Vayne +6.0 win pts). Projected."
       }
     ]
   };
@@ -38025,7 +38071,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     opensType: { source: "data", on: true, why: "A projected opening (simulator only, no real holders yet) of an item whose damage type the champion's build has none of (an AD item for an AP or tank build, an AP item for an AD one) counts only with a converter (ADAPt, escAPADe): Nico's rules, IE on mages only with ADAPt and Jeweled Gauntlet (2026-11-24) and Ethereal Weapon taking AP champions to Lich Bane, not on-hit (2026-11-29). 35 of the 218 wide openings broke them (BotRK on AP Ekko, Kassadin, Mordekaiser and Rumble with Ethereal Weapon; Infinity Edge on AP Malphite with Jeweled Gauntlet; Lich Bane on AD Trundle with Upgrade Sheen; Stormsurge on AD Ashe with Upgrade Stormsurge), found 2026-12-04 checking openings against the champion's own build lists." },
     opensLaterSlot: { source: "data", on: true, why: "An item a held augment opens in place of a planned 4th-6th item (augmentOpens) takes that item's slot, and the planned item becomes the slot's option, as critCap and stickToType already swap a later slot. Before, the opened item went in right after the core while the planned item kept its slot, so the path's last item fell off: Enchanting Butterflies' Dawncore for Nami's 5th item (Imperial Mandate) pushed out her 6th, Staff of Flowing Water (2026-12-07)." },
     styleAugShift: { source: "assumption", on: true, why: "An augment card's score follows the build style you are on (Nico 2026-12-11, enchanter Lux: Back To Basics over Mad Scientist since her R isn't needed and its buff grows the W shield; Nico approved it on the card 'Yes, by planned style', Projected). Real augment rows are champion-level, so they can't split by style; the simulator measures each modeled augment on each of the champion's played styles in 5v5 fights (the style's boots and six items from the champion page, 2 seeds x 800 fights, research/augment-interactions/style_aug.py), and when your plan follows another style than the champion's default (a switched build or Feeling lucky's style) the card adds that style's shift against the default: (value on your style - value on the default) x 0.30 real points per simulated point (the team-frame slope, aug-shift 2026-12-11), squashed toward +-3 points, only where it clears twice its seed noise and 0.3 points (web/src/data/style-aug-shift.json). Checked on Lux: Back To Basics minus Mad Scientist +2.5 simulated points as a mage, +4.6 as an enchanter; the style flips the order on Karma, Morgana, Sona and Lulu." },
-    converterBeats: { source: "game data", on: true, why: "Boots or a legendary that a held augment's stat conversion makes strictly better than the planned one take its place in the path (Nico 2026-12-11, Sona with Purist - Caster: Berserker's Greaves turn into 19.5 ability haste against Ionian Boots' 10; he chose the general rule, 'make sure this isn't a specific but general rule... simple stat comparisons like this'). Every augment whose simulator effects convert or add stats (ADAPt, escAPADe, Purist - Caster, Big Shot, Tickle Monster, Gift of the Drowned, No Mana No Problem, Mind to Matter, Lich Brain, Eureka, Protein Shake, Warlock Juicebox) is applied to every item's stats as the simulator applies it; an item beats another of its kind when it has at least as much of every stat and effect after the conversion and more of one, it didn't already without the augment, and the other has no named passive or active it lacks (game text: Morellonomicon's and Chempunk Chainsword's anti-heal trigger on different damage, Actualizer's active isn't simulated, so those stay out). What the simulator doesn't value is said on the card: Ionian Boots' 10 summoner spell haste and the gold difference (research/augment-interactions/converter_beats.py, data/converter-beats.json: 1 pair on 16.24). Not an owned item (selling is the sell tips' call). Simulator tier (Nico 2026-12-11: 'for simple stat comparisons like this simulator can be helpful'; card 'Ship the 5'): boots that every stat-reading augment (Protein Shake, One Hit Wonder, Big Shot, Purist - Caster, With Haste, Armored Impact, Tap Dancer) might favor were tried in place of the champion's usual boots in 5v5 fights; a swap is kept for that champion when it wins by 1+ point past twice its seed noise (4 seeds), the augment brings most of it (its share past twice its noise and above what the boots do without it), and real holders in Nico's lobbies don't build those boots clearly less (z <= -2) or win clearly less with them: Armored Impact Leona and Braum Steelcaps over Mercury's, Big Shot Jhin Berserker's over Swiftness, Purist - Caster Shyvana and Sett Berserker's over Mercury's (Tap Dancer -> Gluttonous left out: holders build it less). Projected (research/augment-interactions/boots_swaps.py). Zeroed scaling (Nico 2026-12-13, Vayne with escAPADe was sent to Nashor's Tooth, whose on-hit ability power ratio the conversion zeroes; card 'Yes, by simulator'; 'if items have scalings zeroed by augment but are still stronger than other options stat-wise, then it's ok... we don't want exceptions'): after a converter switch (escAPADe zeroes ability power, ADAPt bonus attack damage), every item in the switched path whose simulator effects read the zeroed stat was tried against every legendary sharing a role with the path's other items, with the augment held, in 5v5 fights; the best swap is kept for that champion when it wins by 1+ point past twice its seed noise (4 seeds), one item at a time, and an item stays when nothing clearly beats it (research/augment-interactions/converter_waste.py: 9 rows on 6 champions, e.g. Vayne Liandry's Torment over Nashor's Tooth). No real-data check yet: too few switched holders in the archive. Projected." },
+    converterBeats: { source: "game data", on: true, why: "Boots or a legendary that a held augment's stat conversion makes strictly better than the planned one take its place in the path (Nico 2026-12-11, Sona with Purist - Caster: Berserker's Greaves turn into 19.5 ability haste against Ionian Boots' 10; he chose the general rule, 'make sure this isn't a specific but general rule... simple stat comparisons like this'). Every augment whose simulator effects convert or add stats (ADAPt, escAPADe, Purist - Caster, Big Shot, Tickle Monster, Gift of the Drowned, No Mana No Problem, Mind to Matter, Lich Brain, Eureka, Protein Shake, Warlock Juicebox) is applied to every item's stats as the simulator applies it; an item beats another of its kind when it has at least as much of every stat and effect after the conversion and more of one, it didn't already without the augment, and the other has no named passive or active it lacks (game text: Morellonomicon's and Chempunk Chainsword's anti-heal trigger on different damage, Actualizer's active isn't simulated, so those stay out). What the simulator doesn't value is said on the card: Ionian Boots' 10 summoner spell haste and the gold difference (research/augment-interactions/converter_beats.py, data/converter-beats.json: 1 pair on 16.24). Not an owned item (selling is the sell tips' call). Simulator tier (Nico 2026-12-11: 'for simple stat comparisons like this simulator can be helpful'; card 'Ship the 5'): boots that every stat-reading augment (Protein Shake, One Hit Wonder, Big Shot, Purist - Caster, With Haste, Armored Impact, Tap Dancer) might favor were tried in place of the champion's usual boots in 5v5 fights; a swap is kept for that champion when it wins by 1+ point past twice its seed noise (4 seeds), the augment brings most of it (its share past twice its noise and above what the boots do without it), and real holders in Nico's lobbies don't build those boots clearly less (z <= -2) or win clearly less with them: Armored Impact Leona and Braum Steelcaps over Mercury's, Big Shot Jhin Berserker's over Swiftness, Purist - Caster Shyvana and Sett Berserker's over Mercury's (Tap Dancer -> Gluttonous left out: holders build it less). Projected (research/augment-interactions/boots_swaps.py). Zeroed scaling (Nico 2026-12-13, Vayne with escAPADe was sent to Nashor's Tooth, whose on-hit ability power ratio the conversion zeroes; card 'Yes, by simulator'; 'if items have scalings zeroed by augment but are still stronger than other options stat-wise, then it's ok... we don't want exceptions'): after a converter switch (escAPADe zeroes ability power, ADAPt bonus attack damage), every item in the switched path whose simulator effects read the zeroed stat was tried against every legendary the champion's own players build (bought: 1,000+ games and 0.5%+ of its games; Nico 2026-12-13: 'make sure items are actually built and not just recommended by simulator. Liandry in Vayne is waste for her kit'), with the augment held, in 5v5 fights; the best swap is kept for that champion when it wins by 1+ point past twice its seed noise (4 seeds), one item at a time, and an item stays when nothing clearly beats it (research/augment-interactions/converter_waste.py: 11 rows on 9 champions, e.g. Vayne Lord Dominik's Regards over Nashor's Tooth). No real-data check yet: too few switched holders in the archive. Projected." },
     augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise), and where no item the path buys later anyway clearly beats it there with the augment; when one does, that item goes first and the opened item is tried one decision later, up to the 5th item (Nico 2026-11-30: 'weigh opportunity cost of taking item over other options'; Tristana's Essence Reaver with Tickle Monster beat Navori by +3.9 but lost to her own Blade of the Ruined King by 31.9). Items of different kinds are compared only on the role metrics both produce (Cryptbloom's 33 healing against none had counted as a 100% gap): 26 of 422 (research/breakpoints/recheck_opens.py). An opening applies only to the build it was tested on: the compared item planned or owned, and most finished items you own on the champion's usual path (Nico 2026-11-30: a tank Rengar with Heartsteel, Unending Despair and Bloodmail got escAPADe's Nashor's Tooth). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Critical Healing (heals and shields crit) is found its own way (Nico 2026-12-04, Karma: 'Rite of ruin on karma was for critical healing', make it a general rule): the simulator already puts Rite of Ruin ahead of enchanter items without the augment (its shield passive counts in full, their ally buffs don't) while real players don't build it there, so the flip never shows; instead the augment's own gain must clear the noise bar and the item's whole lead without it, at the app's own decisions, an item bought for its support job judged on the support weights (research/breakpoints/crit_heal_opens.py); real holders build Rite of Ruin far more (+14 pts, z 15.8). When the path already lists the opened item later, the two trade places. Any other augment (Nico 2026-12-04: 'not sure if there's enough item variety when augments might adjust what to go'): every modeled augment was tried against every legendary of the champion's damage type (research/breakpoints/conv_breakpoints.py --augs wide), and the leads replayed in five-enemy fights scored by the role's weights with Critical Healing's test plus a stronger bar, since no real holders confirm them (with >= 5 pts, 8 for an item nobody builds, and the augment's own shift >= 4); where 50+ real holders of the augment don't build the item more it is left out, and without such holders the item must not already lead by more than 1 pt without the augment, the simulator's known overrating of rare items (Corki's Trinity Force led by 4 with no augment and 'opened' with Tank It Or Leave It) (research/breakpoints/wide_opens.py; 218 entries over 38 augments). These say 'Projected' on the card. Enchanting Butterflies (Nico 2026-12-07, Yuumi: his Mikael's Blessing over the app's 6th item Shurelya's Battlesong; 'Yes, marked Projected'): each volley grows 16.5 damage per 1% heal and shield power (wiki), so the last utility item without it on the path (Shurelya's Battlesong, Echoes of Helia, Imperial Mandate) gives way to the champion's most-built heal and shield power item; Redemption stays out, real holders build it less (research/breakpoints/hsp_opens.py: Yuumi, Nami, Renata). Heavy Hitter (Nico 2026-12-07: 'make sure heavy hitter changes builds for all champs'): every champion with it in its pool was replayed in 5v5 team fights on the engine's own path (research/augment-interactions/aug_swaps.py, 11 health items in place of each path item, then 2 seeds x 1,000 fights with and without the augment); an entry ('team5') needs a health item real holders don't lean against (Heartsteel +8.5, Warmog's +13.5 pts matched; Sunfire, Jak'Sho, Hollow Radiance, Sterak's -14 to -20 left out), no clear loss to the item it replaces with the augment, the augment's own share past the noise bar, and not the build's first item (the team frame says nothing about timing): Bel'Veth Warmog's, Garen and Maokai Heartsteel, Shen Titanic Hydra (swap_opens.py). Heavy Hitter adds only 0-1.5 pts to any health item in 5v5. Estimated." },
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
     ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought that are also 0.5%+ of its games, OWN_ITEM_MIN and OWN_ITEM_SHARE; Nico chose the share 2026-11-29), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },

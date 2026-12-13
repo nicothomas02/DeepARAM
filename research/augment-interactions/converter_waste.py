@@ -53,13 +53,15 @@ def wasted(key, stat):
 
 
 def sim_key(i):
-    return KEY.get(i) or KEY.get(i % 220000) or KEY.get(220000 + i)
+    return KEY.get(i) or KEY.get(i % 220000) or KEY.get(220000 + i) or KEY.get(i % 100000) or KEY.get(i % 10000)
 
 
-def candidates(path, stat):
-    roles = {r for k in path if not wasted(k, stat) and ITEMS[k].get("slot") == "legendary" for r in ITEMS[k].get("roles", [])}
-    return sorted(k for k, v in ITEMS.items() if v.get("slot") == "legendary" and k not in path and not wasted(k, stat)
-                  and roles & set(v.get("roles", [])))
+def candidates(path, stat, bought):
+    """Legendaries the champion's own players build (the overlay's `bought`: 1,000+ games and 0.5%+ of its games, the
+    engine's ownStyleBuild / augmentItemsOwn bar) that don't read the zeroed stat and aren't in the path. Nico 2026-12-13:
+    'make sure items are actually built and not just recommended by simulator' (Liandry's on Vayne)."""
+    own = {sim_key(i) for i in bought} - {None}
+    return sorted(k for k in own if ITEMS[k].get("slot") == "legendary" and k not in path and not wasted(k, stat))
 
 
 def job(j):
@@ -112,7 +114,7 @@ def main():
         while len(swaps) < MAX_SWAPS:
             waste = [k for k in path if wasted(k, stat) and k not in tried and k not in held]
             if not waste: break
-            cands = candidates(path, stat)
+            cands = candidates(path, stat, b.get("bought", []))
             screen = [(b["champ"], tuple(path), b["augment"], s, SCREEN[2]) for s in SCREEN[:2]]
             for w in waste:
                 for c in cands:
@@ -159,7 +161,7 @@ def write():
         keep.append({"augment": aid, "augmentName": a["name"], "replaces": o["id"], "by": n["id"], "was": o["name"],
                      "now": f"{n['name']} in 5v5 fights ({gains} win pts)", "givesUp": [], "gold": n["cost"] - o["cost"],
                      "champions": sorted(c for c, *_ in cs), "source": "converter_waste",
-                     "why": f"{a['name']}: {n['name']} over {o['name']}, whose {what} scaling the augment zeroes, in simulated 5v5 fights ({gains} win pts). Projected."})
+                     "why": f"{a['name']}: {n['name']} (built by this champion's players) over {o['name']}, whose {what} scaling the augment zeroes, in simulated 5v5 fights ({gains} win pts). Projected."})
     doc["pairs"] = keep
     with open(path, "w") as f: json.dump(doc, f, indent=1); f.write("\n")
     print(sum(p.get("source") == "converter_waste" for p in keep), "rows written")

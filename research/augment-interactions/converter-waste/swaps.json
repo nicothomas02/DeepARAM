@@ -13,9 +13,9 @@
    },
    {
     "replaces": "maw",
-    "by": "steraks",
-    "gain": 1.2,
-    "se": 0.16
+    "by": "rabadons",
+    "gain": 2.39,
+    "se": 0.12
    }
   ]
  },
@@ -31,7 +31,14 @@
   "augment": "escapade",
   "augmentId": 1206,
   "style": "AP",
-  "swaps": []
+  "swaps": [
+   {
+    "replaces": "dusk_and_dawn",
+    "by": "deaths_dance",
+    "gain": 3.62,
+    "se": 0.23
+   }
+  ]
  },
  "Cassiopeia|adapt": {
   "champ": "Cassiopeia",
@@ -41,9 +48,15 @@
   "swaps": [
    {
     "replaces": "endless_hunger",
-    "by": "chempunk",
-    "gain": 2.45,
-    "se": 0.18
+    "by": "cryptbloom",
+    "gain": 5.81,
+    "se": 0.21
+   },
+   {
+    "replaces": "deaths_dance",
+    "by": "rabadons",
+    "gain": 2.43,
+    "se": 0.26
    }
   ]
  },
@@ -66,7 +79,14 @@
   "augment": "escapade",
   "augmentId": 1206,
   "style": "AP",
-  "swaps": []
+  "swaps": [
+   {
+    "replaces": "dusk_and_dawn",
+    "by": "deaths_dance",
+    "gain": 4.57,
+    "se": 0.13
+   }
+  ]
  },
  "Jhin|escapade": {
   "champ": "Jhin",
@@ -76,9 +96,9 @@
   "swaps": [
    {
     "replaces": "dusk_and_dawn",
-    "by": "liandrys",
-    "gain": 1.75,
-    "se": 0.37
+    "by": "lord_dominiks",
+    "gain": 5.87,
+    "se": 0.57
    }
   ]
  },
@@ -108,7 +128,14 @@
   "augment": "escapade",
   "augmentId": 1206,
   "style": "AP",
-  "swaps": []
+  "swaps": [
+   {
+    "replaces": "dusk_and_dawn",
+    "by": "warmogs",
+    "gain": 2.9,
+    "se": 0.15
+   }
+  ]
  },
  "Udyr|adapt": {
   "champ": "Udyr",
@@ -118,21 +145,21 @@
   "swaps": [
    {
     "replaces": "endless_hunger",
-    "by": "riftmaker",
-    "gain": 1.96,
-    "se": 0.12
+    "by": "heartsteel",
+    "gain": 3.17,
+    "se": 0.23
    },
    {
     "replaces": "maw",
-    "by": "steraks",
-    "gain": 2.34,
-    "se": 0.29
+    "by": "unending_despair",
+    "gain": 1.84,
+    "se": 0.22
    },
    {
     "replaces": "deaths_dance",
     "by": "warmogs",
-    "gain": 2.39,
-    "se": 0.34
+    "gain": 2.65,
+    "se": 0.33
    }
   ]
  },
@@ -144,9 +171,9 @@
   "swaps": [
    {
     "replaces": "nashors",
-    "by": "liandrys",
-    "gain": 2.0,
-    "se": 0.51
+    "by": "lord_dominiks",
+    "gain": 6.01,
+    "se": 0.34
    }
   ]
  },
@@ -165,15 +192,15 @@
   "swaps": [
    {
     "replaces": "endless_hunger",
-    "by": "steraks",
-    "gain": 2.58,
-    "se": 0.31
+    "by": "heartsteel",
+    "gain": 2.71,
+    "se": 0.2
    },
    {
     "replaces": "deaths_dance",
     "by": "warmogs",
-    "gain": 2.49,
-    "se": 0.34
+    "gain": 1.17,
+    "se": 0.29
    }
   ]
  }

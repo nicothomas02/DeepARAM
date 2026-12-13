@@ -61,9 +61,24 @@
    "augment": 1205,
    "augmentName": "ADAPt",
    "replaces": 6333,
+   "by": 3089,
+   "was": "Death's Dance",
+   "now": "Rabadon's Deathcap in 5v5 fights (Cassiopeia +2.4 win pts)",
+   "givesUp": [],
+   "gold": 200,
+   "champions": [
+    "cassiopeia"
+   ],
+   "source": "converter_waste",
+   "why": "ADAPt: Rabadon's Deathcap (built by this champion's players) over Death's Dance, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +2.4 win pts). Projected."
+  },
+  {
+   "augment": 1205,
+   "augmentName": "ADAPt",
+   "replaces": 6333,
    "by": 3083,
    "was": "Death's Dance",
-   "now": "Warmog's Armor in 5v5 fights (Udyr +2.4 / Volibear +2.5 win pts)",
+   "now": "Warmog's Armor in 5v5 fights (Udyr +2.6 / Volibear +1.2 win pts)",
    "givesUp": [],
    "gold": -200,
    "champions": [
@@ -71,52 +86,38 @@
     "volibear"
    ],
    "source": "converter_waste",
-   "why": "ADAPt: Warmog's Armor over Death's Dance, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +2.4 / Volibear +2.5 win pts). Projected."
+   "why": "ADAPt: Warmog's Armor (built by this champion's players) over Death's Dance, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +2.6 / Volibear +1.2 win pts). Projected."
   },
   {
    "augment": 1205,
    "augmentName": "ADAPt",
    "replaces": 2517,
-   "by": 6609,
+   "by": 3137,
    "was": "Endless Hunger",
-   "now": "Chempunk Chainsword in 5v5 fights (Cassiopeia +2.5 win pts)",
+   "now": "Cryptbloom in 5v5 fights (Cassiopeia +5.8 win pts)",
    "givesUp": [],
    "gold": -100,
    "champions": [
     "cassiopeia"
    ],
    "source": "converter_waste",
-   "why": "ADAPt: Chempunk Chainsword over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +2.5 win pts). Projected."
+   "why": "ADAPt: Cryptbloom (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Cassiopeia +5.8 win pts). Projected."
   },
   {
    "augment": 1205,
    "augmentName": "ADAPt",
    "replaces": 2517,
-   "by": 4633,
+   "by": 3084,
    "was": "Endless Hunger",
-   "now": "Riftmaker in 5v5 fights (Udyr +2.0 win pts)",
+   "now": "Heartsteel in 5v5 fights (Udyr +3.2 / Volibear +2.7 win pts)",
    "givesUp": [],
-   "gold": 0,
+   "gold": -100,
    "champions": [
-    "udyr"
-   ],
-   "source": "converter_waste",
-   "why": "ADAPt: Riftmaker over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +2.0 win pts). Projected."
-  },
-  {
-   "augment": 1205,
-   "augmentName": "ADAPt",
-   "replaces": 2517,
-   "by": 3053,
-   "was": "Endless Hunger",
-   "now": "Sterak's Gage in 5v5 fights (Volibear +2.6 win pts)",
-   "givesUp": [],
-   "gold": 100,
-   "champions": [
+    "udyr",
     "volibear"
    ],
    "source": "converter_waste",
-   "why": "ADAPt: Sterak's Gage over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Volibear +2.6 win pts). Projected."
+   "why": "ADAPt: Heartsteel (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +3.2 / Volibear +2.7 win pts). Projected."
   },
   {
    "augment": 1205,
@@ -131,53 +132,98 @@
     "akali"
    ],
    "source": "converter_waste",
-   "why": "ADAPt: Void Staff over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.6 win pts). Projected."
+   "why": "ADAPt: Void Staff (built by this champion's players) over Endless Hunger, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.6 win pts). Projected."
   },
   {
    "augment": 1205,
    "augmentName": "ADAPt",
    "replaces": 3156,
-   "by": 3053,
+   "by": 3089,
    "was": "Maw of Malmortius",
-   "now": "Sterak's Gage in 5v5 fights (Akali +1.2 / Udyr +2.3 win pts)",
+   "now": "Rabadon's Deathcap in 5v5 fights (Akali +2.4 win pts)",
    "givesUp": [],
-   "gold": 100,
+   "gold": 400,
    "champions": [
-    "akali",
+    "akali"
+   ],
+   "source": "converter_waste",
+   "why": "ADAPt: Rabadon's Deathcap (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +2.4 win pts). Projected."
+  },
+  {
+   "augment": 1205,
+   "augmentName": "ADAPt",
+   "replaces": 3156,
+   "by": 2502,
+   "was": "Maw of Malmortius",
+   "now": "Unending Despair in 5v5 fights (Udyr +1.8 win pts)",
+   "givesUp": [],
+   "gold": -300,
+   "champions": [
     "udyr"
    ],
    "source": "converter_waste",
-   "why": "ADAPt: Sterak's Gage over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Akali +1.2 / Udyr +2.3 win pts). Projected."
+   "why": "ADAPt: Unending Despair (built by this champion's players) over Maw of Malmortius, whose bonus attack damage scaling the augment zeroes, in simulated 5v5 fights (Udyr +1.8 win pts). Projected."
   },
   {
    "augment": 1206,
    "augmentName": "escAPADe",
    "replaces": 2510,
-   "by": 6653,
+   "by": 6333,
    "was": "Dusk and Dawn",
-   "now": "Liandry's Torment in 5v5 fights (Jhin +1.8 win pts)",
+   "now": "Death's Dance in 5v5 fights (Briar +3.6 / Hecarim +4.6 win pts)",
    "givesUp": [],
-   "gold": -100,
+   "gold": 200,
+   "champions": [
+    "briar",
+    "hecarim"
+   ],
+   "source": "converter_waste",
+   "why": "escAPADe: Death's Dance (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Briar +3.6 / Hecarim +4.6 win pts). Projected."
+  },
+  {
+   "augment": 1206,
+   "augmentName": "escAPADe",
+   "replaces": 2510,
+   "by": 3036,
+   "was": "Dusk and Dawn",
+   "now": "Lord Dominik's Regards in 5v5 fights (Jhin +5.9 win pts)",
+   "givesUp": [],
+   "gold": 200,
    "champions": [
     "jhin"
    ],
    "source": "converter_waste",
-   "why": "escAPADe: Liandry's Torment over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Jhin +1.8 win pts). Projected."
+   "why": "escAPADe: Lord Dominik's Regards (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Jhin +5.9 win pts). Projected."
+  },
+  {
+   "augment": 1206,
+   "augmentName": "escAPADe",
+   "replaces": 2510,
+   "by": 3083,
+   "was": "Dusk and Dawn",
+   "now": "Warmog's Armor in 5v5 fights (Renekton +2.9 win pts)",
+   "givesUp": [],
+   "gold": 0,
+   "champions": [
+    "renekton"
+   ],
+   "source": "converter_waste",
+   "why": "escAPADe: Warmog's Armor (built by this champion's players) over Dusk and Dawn, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Renekton +2.9 win pts). Projected."
   },
   {
    "augment": 1206,
    "augmentName": "escAPADe",
    "replaces": 3115,
-   "by": 6653,
+   "by": 3036,
    "was": "Nashor's Tooth",
-   "now": "Liandry's Torment in 5v5 fights (Vayne +2.0 win pts)",
+   "now": "Lord Dominik's Regards in 5v5 fights (Vayne +6.0 win pts)",
    "givesUp": [],
-   "gold": 100,
+   "gold": 400,
    "champions": [
     "vayne"
    ],
    "source": "converter_waste",
-   "why": "escAPADe: Liandry's Torment over Nashor's Tooth, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Vayne +2.0 win pts). Projected."
+   "why": "escAPADe: Lord Dominik's Regards (built by this champion's players) over Nashor's Tooth, whose ability power scaling the augment zeroes, in simulated 5v5 fights (Vayne +6.0 win pts). Projected."
   }
  ]
 }

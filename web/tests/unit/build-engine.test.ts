@@ -915,6 +915,8 @@ describe("build engine", () => {
       for (const id of row.champions!) {
         const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
         if (!c) continue;
+        // Nico 2026-12-13: only items the champion's own players build ("Liandry in Vayne is waste for her kit")
+        expect((c.bought ?? []).some(([b]) => b % 10000 === row.by % 10000), `${c.id} builds ${row.by}`).toBe(true);
         const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [row.augment] });
         if (!p.switched) continue;
         checked++;
