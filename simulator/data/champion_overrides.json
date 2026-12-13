@@ -197,7 +197,8 @@
   },
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Tumble empowers her next basic attack within 3 s (League wiki): cast with the target within the dash plus her attack range, its bonus damage on that target",
+   "next_attack": true
   },
   "E": {
    "alt_calcs": [
@@ -736,7 +737,9 @@
  "Ekko": {
   "E": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Phase Dive empowers his next basic attack within 3 s with 300 bonus range and a blink to the target (League wiki): cast with the target within the dash plus that reach, its damage on that target",
+   "next_attack": true,
+   "next_attack_range": 300
   }
  },
  "Fiora": {
