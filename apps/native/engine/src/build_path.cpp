@@ -2080,4 +2080,9 @@ const Val& BUY_SLOT_OWN() {
   return v;
 }
 
+const Val& BUY_SLOT_STYLE() {
+  static const Val v = data("item-buy-slot").get("styles");
+  return v;
+}
+
 }  // namespace deeparam::eng
