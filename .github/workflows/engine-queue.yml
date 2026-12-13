@@ -8,14 +8,13 @@ name: Engine queue
 # Queue a pull request with the label engine-queue (or <!-- engine-queue: ready --> in its body). engine/merge-queue.md
 # in the project files has the rules.
 #
-# Safety: the PR's own code runs only in the prepare job, which has no PC_GATE_TOKEN. Only branches of this repository
-# are taken. The decide and merge jobs run main's copy of the script.
+# Safety: no pull-request-triggered events (only the schedule and a manual start), and only branches of this repository
+# are taken. The PR's own code runs only in the prepare job, which has no PC_GATE_TOKEN; its checkout keeps no
+# credentials and its build scripts run with every token removed from their environment (queue.py pushes with the token
+# itself afterwards). The decide and merge jobs run main's copy of the script.
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
-  workflow_run:
-    workflows: ["Tests", "C++ engine parity", "Native app", "Desktop app", "Simulator WASM"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       pr: { description: "Only look at this pull request (number)", required: false, default: "" }
@@ -58,9 +57,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
-        with: { ref: main, path: queue }
+        with: { ref: main, path: queue, persist-credentials: false }
       - uses: actions/checkout@v7
-        with: { ref: "${{ needs.decide.outputs.branch }}", path: pr, fetch-depth: 0 }
+        with: { ref: "${{ needs.decide.outputs.branch }}", path: pr, fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - uses: mymindstorm/setup-emsdk@v16

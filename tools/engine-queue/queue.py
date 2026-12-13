@@ -69,11 +69,16 @@ CI_GIVE_UP_S = 3 * 3600
 GATE_GIVE_UP_S = 8 * 3600
 
 
-def sh(*cmd, check=True, input=None):
+# Tokens never reach the pull request's own build scripts (publish-wasm, gen-rules, make).
+SECRET_ENV = ("GH_TOKEN", "GITHUB_TOKEN", "PC_GATE_TOKEN", "ACTIONS_RUNTIME_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+
+
+def sh(*cmd, check=True, input=None, untrusted=False):
     if os.environ.get("QUEUE_DRY") and (cmd[:3] == ("gh", "workflow", "run") or cmd[:4] == ("gh", "api", "-X", "POST")):
         print("DRY", " ".join(cmd), (input or "")[:300])
         return ""
-    r = subprocess.run(cmd, capture_output=True, text=True, input=input)
+    env = {k: v for k, v in os.environ.items() if k not in SECRET_ENV} if untrusted else None
+    r = subprocess.run(cmd, capture_output=True, text=True, input=input, env=env)
     if check and r.returncode:
         raise RuntimeError(f"{' '.join(cmd)}: {r.stderr.strip()[:2000]}")
     return r.stdout
@@ -424,15 +429,15 @@ def prepare(pr):
         set_version(new)
         changelog_rows(main, new)
         for _ in range(2):  # the bundle feeds rules.json, which the WebAssembly embeds
-            sh("bash", "apps/native/engine/tools/publish-wasm.sh")
-            sh("node", "apps/native/engine/tools/gen-rules.mjs")
+            sh("bash", "apps/native/engine/tools/publish-wasm.sh", untrusted=True)
+            sh("node", "apps/native/engine/tools/gen-rules.mjs", untrusted=True)
         got = sh("node", os.path.join(TOOLS, "check-engine.mjs"), "web/public/engine/build-engine.js",
                  "web/public/engine/cpp/deeparam_engine.wasm").split()
         if got[:2] != ["cpp", new]:
             block(pr, "claude", f"The rebuilt engine answers `{' '.join(got)}`, expected `cpp {new}`.")
             return
     if "sim" in kinds:
-        sh("make", "-C", "simulator", "wasm-mayhem")
+        sh("make", "-C", "simulator", "wasm-mayhem", untrusted=True)
         for f in ("mayhem_sim.js", "mayhem_sim.wasm", "mayhem_sim_mt.js", "mayhem_sim_mt.wasm"):
             sh("cp", f"simulator/dist/{f}", "simulator/viewer/replay-data/")
         sh("git", "add", "-N", "simulator/viewer/replay-data/live")
@@ -443,7 +448,9 @@ def prepare(pr):
     if DRY:
         print("DRY push", branch)
     else:
-        sh("git", "push", "-q", "origin", f"HEAD:{branch}")
+        # The checkout keeps no credentials (persist-credentials: false): push with the token only here.
+        url = f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{REPO}.git"
+        sh("git", "push", "-q", url, f"HEAD:{branch}")
     head = sh("git", "rev-parse", "HEAD").strip()
     # Commits pushed with the workflow token start no workflows, so start CI on the new head here.
     files = changed_files(main, head)
