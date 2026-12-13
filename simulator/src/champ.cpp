@@ -335,6 +335,14 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.duration = a["duration"].asNumber(0);
         ab.area = areaOf(a["area"].asString());
         ab.geo = geometryOf(a["geometry"], ab.area, k.attackRange);
+        // A dash that empowers the next basic attack (next_attack, League wiki: Vayne's Tumble, Ekko's Phase Dive): its
+        // damage lands on the attack's target, so it is cast when the target stands within the dash plus the attack's
+        // reach (next_attack_range: the attack's bonus range, Phase Dive +300), and hits that target alone.
+        if (a["next_attack"].asBool(false)) {
+            ab.geo.range += k.attackRange + std::max(0.0, a["next_attack_range"].asNumber(0));
+            ab.geo.shape = Shape::Single;
+            ab.area = Area::Single;
+        }
         ab.onhitEvery = static_cast<int>(a["onhit_every"].asNumber(0));
         ab.casts = std::max(1, static_cast<int>(a["casts"].asNumber(1)));
         ab.recastGap = std::max(0.0, a["recast_gap"].asNumber(0));

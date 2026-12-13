@@ -394,17 +394,21 @@ def test_zeri_excess_counts_bonus_attack_speed_percent_and_overcharge_lifts_the_
         return json.loads(out.stdout)["sheet"]["attackDamage"]
 
     assert ad(3.0) - ad(2.5) == pytest.approx(30.0, abs=0.05)
-    trace = tmp_path / "zeri_r.json"
-    run_sim("mayhem_sim", ["--champ", "Zeri", "--items", "berserkers,runaans,botrk,yuntal", "--set",
-                           "team_size=1,level=18,enemy_damage_scale=0,bonus_as=1",
-                           "--trials", "1", "--seed", "2", "--trace", trace], check=True)
-    events = json.loads(trace.read_text())["events"]
-    r_at = [e["t"] for e in events if e["k"] == "cast" and e.get("s") == "R"]
-    assert r_at, "she casts Lightning Crash"
-    attacks = [e["t"] for e in events if e["k"] == "attack"]
-    gaps = [(x, y - x) for x, y in zip(attacks, attacks[1:]) if y - x < 1.5]  # steady attacking, no walks or casts
-    inside = [g for x, g in gaps if r_at[0] + 0.5 <= x <= r_at[0] + 4.5]
-    outside = [g for x, g in gaps if not r_at[0] - 1 <= x <= r_at[0] + 6]
+    # Pooled over a few seeds: each seed draws its own enemies, and a kill inside Overcharge sends her walking to the
+    # next one, so a single seed can leave too few steady attacks inside the window.
+    inside, outside = [], []
+    for seed in range(1, 9):
+        trace = tmp_path / f"zeri_r{seed}.json"
+        run_sim("mayhem_sim", ["--champ", "Zeri", "--items", "berserkers,runaans,botrk,yuntal", "--set",
+                               "team_size=1,level=18,enemy_damage_scale=0,bonus_as=1",
+                               "--trials", "1", "--seed", str(seed), "--trace", trace], check=True)
+        events = json.loads(trace.read_text())["events"]
+        r_at = [e["t"] for e in events if e["k"] == "cast" and e.get("s") == "R"]
+        assert r_at, "she casts Lightning Crash"
+        attacks = [e["t"] for e in events if e["k"] == "attack"]
+        gaps = [(x, y - x) for x, y in zip(attacks, attacks[1:]) if y - x < 1.5]  # steady attacking, no walks or casts
+        inside += [g for x, g in gaps if r_at[0] + 0.5 <= x <= r_at[0] + 4.5]
+        outside += [g for x, g in gaps if not r_at[0] - 1 <= x <= r_at[0] + 6]
     # Over the cap either way, so Overcharge's own 30% (x 0.625) is what speeds her up: 1.6875 / 1.5.
     assert len(inside) >= 3 and len(outside) >= 3
     assert statistics.median(inside) < statistics.median(outside) / 1.08, (inside, outside)

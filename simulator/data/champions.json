@@ -10841,9 +10841,11 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Phase Dive empowers his next basic attack within 3 s with 300 bonus range and a blink to the target (League wiki): cast with the target within the dash plus that reach, its damage on that target"
      ],
      "attack_reset": true,
+     "next_attack": true,
+     "next_attack_range": 300,
      "cooldown_by_rank": [
       9.0,
       8.5,
@@ -53486,10 +53488,11 @@
      "mode_overrides": [],
      "notes": [
       "applies life steal at 100% (League wiki)",
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Tumble empowers her next basic attack within 3 s (League wiki): cast with the target within the dash plus her attack range, its bonus damage on that target"
      ],
      "attack_reset": true,
      "lifesteal_eff": 1.0,
+     "next_attack": true,
      "cooldown_by_rank": [
       6.0,
       5.0,
