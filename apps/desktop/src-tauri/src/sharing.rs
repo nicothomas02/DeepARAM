@@ -259,12 +259,14 @@ pub fn offers_choice(app: AppHandle, ok: bool) {
     });
 }
 
-/// One game's augment cards as the app read them: when it started (Unix seconds) and each read, in order:
+/// One game's augment cards as the app read them: when it started (Unix seconds), the player's champion (champion id;
+/// 0 when unknown, as in reads kept before it was recorded) and each read, in order:
 /// [game seconds, champion level, [card ids left to right]] (a reroll shows as the next read with one card changed).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct GameOffers {
     pub start: u64,
+    pub champ: u64,
     pub reads: Vec<(u64, u64, Vec<i64>)>,
 }
 
@@ -278,14 +280,39 @@ fn offers_file(app: &AppHandle) -> PathBuf {
     app.path().app_data_dir().unwrap_or_else(|_| PathBuf::from(".")).join("offers.json")
 }
 
+/// Whether this sharer agreed to share their card reads (so a game's reads are kept).
+pub fn keeps_offers(app: &AppHandle) -> bool {
+    let st = app.state::<Sharing>();
+    let s = st.state.lock().unwrap();
+    s.enabled && s.seat_ok && s.offers_ok
+}
+
+/// The player's champion in the game running now, from the client's game session (0 when it can't be read), so the
+/// game's card reads go only with a shared game on that champion (offers_for).
+pub fn champion_now() -> u64 {
+    let Some(lcu) = Lcu::find() else { return 0 };
+    let Some(puuid) =
+        lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from))
+    else {
+        return 0;
+    };
+    lcu.get("/lol-gameflow/v1/session").ok().and_then(|s| session_champion(&s, &puuid)).unwrap_or(0)
+}
+
+/// The champion id of the player `puuid` in a gameflow session (gameData.teamOne/teamTwo).
+fn session_champion(session: &Value, puuid: &str) -> Option<u64> {
+    ["teamOne", "teamTwo"]
+        .iter()
+        .filter_map(|k| session["gameData"][k].as_array())
+        .flatten()
+        .find(|p| p["puuid"].as_str() == Some(puuid))?["championId"]
+        .as_u64()
+        .filter(|c| *c > 0)
+}
+
 /// Keeps a finished game's card reads for sharing, only for a sharer who agreed to share them.
 pub fn keep_offers(app: &AppHandle, game: GameOffers) {
-    let ok = {
-        let st = app.state::<Sharing>();
-        let s = st.state.lock().unwrap();
-        s.enabled && s.seat_ok && s.offers_ok
-    };
-    if !ok || game.reads.is_empty() {
+    if !keeps_offers(app) || game.reads.is_empty() {
         return;
     }
     let file = offers_file(app);
@@ -299,9 +326,28 @@ pub fn keep_offers(app: &AppHandle, game: GameOffers) {
     }
 }
 
-/// The card reads of the game created at `created` (Unix seconds): the closest kept game within OFFERS_WITHIN.
-pub fn offers_for(all: &[GameOffers], created: u64) -> Option<&GameOffers> {
-    all.iter().filter(|g| g.start.abs_diff(created) <= OFFERS_WITHIN).min_by_key(|g| g.start.abs_diff(created))
+/// The card reads of the game created at `created` (Unix seconds) that the sharer played on `champ` and finished with
+/// augments `augs`: among the kept games within OFFERS_WITHIN on the same champion, the one whose reads hold the
+/// final augments first, then the closest in time. Matching on time alone gave one game's reads to two shared games
+/// (3 of the first 91 shared rows). Reads kept before the champion was recorded (champ 0) go only with a game whose
+/// final augments they hold.
+pub fn offers_for<'a>(all: &'a [GameOffers], created: u64, champ: u64, augs: &[i64]) -> Option<&'a GameOffers> {
+    let holds = |g: &GameOffers| augs.iter().any(|a| g.reads.iter().any(|r| r.2.contains(a)));
+    all.iter()
+        .filter(|g| g.start.abs_diff(created) <= OFFERS_WITHIN)
+        .filter(|g| if g.champ == 0 || champ == 0 { holds(g) } else { g.champ == champ })
+        .min_by_key(|g| (!holds(g), g.start.abs_diff(created)))
+}
+
+/// The sharer's champion and final augments in a match-history game, by their puuid.
+fn my_pick(game: &Value, puuid: &str) -> Option<(u64, Vec<i64>)> {
+    let pid =
+        game["participantIdentities"].as_array()?.iter().find(|p| p["player"]["puuid"].as_str() == Some(puuid))?
+            ["participantId"]
+            .as_u64()?;
+    let me = game["participants"].as_array()?.iter().find(|p| p["participantId"].as_u64() == Some(pid))?;
+    let augs = (1..=6).filter_map(|i| me["stats"][format!("playerAugment{i}")].as_i64()).filter(|a| *a > 0).collect();
+    Some((me["championId"].as_u64().unwrap_or(0), augs))
 }
 
 /// Asks once, a moment after the first launch, whether the player wants to share.
@@ -402,7 +448,10 @@ pub fn watch(app: AppHandle) {
                     }
                     done.push(id);
                     let created = game["gameCreation"].as_u64().unwrap_or(0) / 1000;
-                    if let Some(clean) = anonymise(&game, seat, offers_for(&kept, created)) {
+                    let offers = seat
+                        .and_then(|me| my_pick(&game, me))
+                        .and_then(|(champ, augs)| offers_for(&kept, created, champ, &augs));
+                    if let Some(clean) = anonymise(&game, seat, offers) {
                         games.push(clean);
                     }
                 }
@@ -926,6 +975,7 @@ mod tests {
         // The sharer's augment cards go with the seat, never without it.
         let reads = GameOffers {
             start: 1_795_132_860,
+            champ: 157,
             reads: vec![(9, 3, vec![1012, 1205, 1044]), (14, 3, vec![1012, 1300, 1044])],
         };
         let with = anonymise(&game, Some("abc-123"), Some(&reads)).unwrap();
@@ -936,11 +986,50 @@ mod tests {
 
     #[test]
     fn card_reads_go_with_the_game_that_started_nearest() {
-        let a = GameOffers { start: 1_000_000, reads: vec![(5, 3, vec![1, 2, 3])] };
-        let b = GameOffers { start: 1_002_000, reads: vec![(5, 3, vec![4, 5, 6])] };
+        let a = GameOffers { start: 1_000_000, champ: 29, reads: vec![(5, 3, vec![1, 2, 3])] };
+        let b = GameOffers { start: 1_002_000, champ: 29, reads: vec![(5, 3, vec![4, 5, 6])] };
         let all = vec![a.clone(), b.clone()];
-        assert_eq!(offers_for(&all, 999_880), Some(&a)); // created 2 min before the app saw it
-        assert_eq!(offers_for(&all, 1_001_900), Some(&b));
-        assert_eq!(offers_for(&all, 1_500_000), None);
+        assert_eq!(offers_for(&all, 999_880, 29, &[]), Some(&a)); // created 2 min before the app saw it
+        assert_eq!(offers_for(&all, 1_001_900, 29, &[]), Some(&b));
+        assert_eq!(offers_for(&all, 1_500_000, 29, &[]), None);
+    }
+
+    #[test]
+    fn card_reads_go_only_with_a_game_on_the_same_champion() {
+        // Two games 10 minutes apart: a shared game on another champion was created nearer this game's reads.
+        let long = GameOffers { start: 1_000_000, champ: 29, reads: vec![(5, 3, vec![1115, 2, 3])] };
+        let all = vec![long.clone()];
+        assert_eq!(offers_for(&all, 1_000_600, 107, &[2141, 3085]), None); // another champion's game
+        assert_eq!(offers_for(&all, 999_900, 29, &[1115]), Some(&long));
+        assert_eq!(offers_for(&all, 999_900, 0, &[9]), None); // champion unknown: only with a final augment read
+
+        // Same champion twice: the game whose final augments were read wins over the nearer one.
+        let near = GameOffers { start: 1_000_700, champ: 29, reads: vec![(5, 3, vec![7, 8, 9])] };
+        let all = vec![long.clone(), near.clone()];
+        assert_eq!(offers_for(&all, 1_000_650, 29, &[1115]), Some(&long));
+        assert_eq!(offers_for(&all, 1_000_650, 29, &[4242]), Some(&near));
+        // Reads kept before the champion was recorded go only with a game whose final augments they hold.
+        let old = GameOffers { start: 1_000_000, champ: 0, reads: vec![(5, 3, vec![1115, 2, 3])] };
+        let all = vec![old.clone()];
+        assert_eq!(offers_for(&all, 1_000_100, 29, &[1115]), Some(&old));
+        assert_eq!(offers_for(&all, 1_000_100, 107, &[2141]), None);
+        let kept: Vec<GameOffers> = serde_json::from_str(r#"[{"start":5,"reads":[[1,2,[3,4]]]}]"#).unwrap();
+        assert_eq!(kept[0].champ, 0);
+    }
+
+    #[test]
+    fn finds_my_pick_and_my_champion_in_the_session() {
+        let game = json!({
+            "participantIdentities": [{"participantId": 1, "player": {"puuid": "x"}}, {"participantId": 2, "player": {"puuid": "me"}}],
+            "participants": [
+                {"participantId": 1, "championId": 99, "stats": {"playerAugment1": 5}},
+                {"participantId": 2, "championId": 157, "stats": {"playerAugment1": 1012, "playerAugment2": 0, "playerAugment3": 1044}}
+            ]
+        });
+        assert_eq!(my_pick(&game, "me"), Some((157, vec![1012, 1044])));
+        assert_eq!(my_pick(&game, "nobody"), None);
+        let session = json!({"gameData": {"teamOne": [{"puuid": "x", "championId": 99}], "teamTwo": [{"puuid": "me", "championId": 157}]}});
+        assert_eq!(session_champion(&session, "me"), Some(157));
+        assert_eq!(session_champion(&session, "nobody"), None);
     }
 }

@@ -95,6 +95,8 @@ pub struct State {
     /// game started (Unix seconds).
     reads: Vec<(u64, u64, Vec<i64>)>,
     started: u64,
+    /// The player's champion id this game (sharing::champion_now), so its reads go only with a game on it; 0 unknown.
+    champ: u64,
     /// After-game review: this game's samples, champion strengths and the game's result.
     samples: Vec<Sample>,
     strengths: Option<HashMap<String, f64>>,
@@ -487,6 +489,12 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.reads.clear();
         s.started =
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+        s.champ = 0;
+    }
+    // only for a sharer whose reads are kept: one look at the client's game session
+    if crate::sharing::keeps_offers(app) {
+        let champ = crate::sharing::champion_now();
+        app.state::<Shared>().lock().unwrap().champ = champ;
     }
     if game_time >= RESUME_AFTER {
         resume(app, game_time);
@@ -637,7 +645,7 @@ fn resumable(last_game_time: f64, game_time: f64) -> bool {
 
 /// The game ended or the watcher was turned off.
 pub fn stop(app: &AppHandle) {
-    let (was, samples, result, reads, started) = {
+    let (was, samples, result, reads, started, champ) = {
         let state = app.state::<Shared>();
         let mut s = state.lock().unwrap();
         s.offer.clear();
@@ -651,10 +659,11 @@ pub fn stop(app: &AppHandle) {
             s.result.take(),
             std::mem::take(&mut s.reads),
             s.started,
+            s.champ,
         )
     };
     if was {
-        crate::sharing::keep_offers(app, crate::sharing::GameOffers { start: started, reads });
+        crate::sharing::keep_offers(app, crate::sharing::GameOffers { start: started, champ, reads });
     }
     if was && samples.last().is_some_and(|s| s.t >= REVIEW_MIN_SECONDS) {
         show_review(app, &samples, result);

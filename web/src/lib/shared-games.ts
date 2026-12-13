@@ -35,6 +35,16 @@ export function cleanOffers(v: unknown): OfferRead[] | null {
   return out.length ? out : null;
 }
 
+/** Whether a game's card reads can be its sharer's: at least one of the sharer's final augments was on a card they
+ *  read (every pick is a card that was offered). Reads with none of them were another game's: the app matched reads to
+ *  the game that started nearest in time, so one game's reads went with two shared games (3 of the first 91 rows).
+ *  A sharer with no augments recorded passes, so nothing valid is dropped for lack of a check. */
+export function offersFitGame(offers: OfferRead[], augs: number[]): boolean {
+  if (!augs.length) return true;
+  const seen = new Set(offers.flatMap((r) => r[2]));
+  return augs.some((a) => seen.has(a));
+}
+
 /** The game's key, its cleaned record and which player is the sharer (`me`, an index into players, only from apps
  * whose sharer agreed to it) with their augment card reads (`offers`, only with `me`), or null if it doesn't look like
  * a real game. */
@@ -64,7 +74,9 @@ export async function cleanGame(raw: unknown): Promise<{ key: string; game: Shar
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${platform}:${id}`));
   const key = [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
   const me = Number.isInteger(r.me) && (r.me as number) >= 0 && (r.me as number) < players.length ? (r.me as number) : null;
-  const offers = me === null ? null : cleanOffers(r.offers);
+  const read = me === null ? null : cleanOffers(r.offers);
+  // the game is kept either way; only reads that can't be this sharer's are left out
+  const offers = read && me !== null && offersFitGame(read, players[me].augs) ? read : null;
   return { key, game: { patch, queue: n(r.queue, 100000), played, duration: n(r.duration, 36000), teams, players }, me, offers };
 }
 
