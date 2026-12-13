@@ -999,7 +999,12 @@ fn scan(app: &AppHandle) {
     let mut partial: Option<Vec<augscan::Line>> = None;
     let mut texts: Option<Vec<String>> = None;
     let mut seen_stickers: Vec<(i64, &'static str)> = Vec::new();
-    let read = augscan::read_screen().map(|lines| {
+    // The Tab scoreboard covers the card titles: a read with Tab held finds no cards on a screen still up, and two of
+    // those closed it with no pick, which shut the read window, so the pick made after Tab was let go was never seen
+    // (Irelia 2026-12-13, round 4: Tab right after Tank Engine's screen was read; 19 unmarked closes in the owner
+    // archive came within 4 s of a Tab capture). With Tab held no read is possible, as with League minimized.
+    let tab = augscan::tab_held();
+    let read = (!tab).then(augscan::read_screen).flatten().map(|lines| {
         texts = Some(lines.iter().map(|l| l.text.clone()).collect());
         // a stray name plus three evenly spaced cards keeps the three (4 only with Maestro's even row)
         let cards = augscan::check_four(augscan::match_offer_at(&lines, &names));
@@ -1023,7 +1028,11 @@ fn scan(app: &AppHandle) {
         let logged = read
             .as_ref()
             .map(|r| serde_json::json!({"ids": r.ids, "xs": r.xs, "from_window": r.from_window, "blank": r.blank}));
-        input_log(app, serde_json::json!({"now": now, "read": logged, "cursor": cursor}));
+        let mut line = serde_json::json!({"now": now, "read": logged, "cursor": cursor});
+        if tab {
+            line["tab"] = true.into();
+        }
+        input_log(app, line);
         let had = read.is_some();
         // the announcement shows in the card area at the start; Pentakill's own cards name it later
         let was = s.headliner.name;
@@ -1237,6 +1246,86 @@ mod tests {
         assert!(resumable(r.last_game_time, 60.0));
         assert!(!resumable(r.last_game_time, 30.0), "a log ahead of the game is another game's");
         assert!(!resumable(r.last_game_time, 45.0 + 600.0), "a log long before is another game's");
+    }
+
+    /// Irelia 2026-12-13 (game 5698094461), round 4 as logged: dead at level 15, the cards (Divine Intervention,
+    /// Nature is Healing, Tank Engine) read twice, then Tab held (scoreboard read, Tab capture at 772.8) until ~775.
+    /// `tab` gives how scan() logs the reads made with Tab held: as empty reads before the fix, as no read after it.
+    fn irelia_round4(tab: bool) -> Vec<Value> {
+        let cards = json!({"ids": [1301, 2043, 1353], "xs": [550.5, 959.5, 1368.0]});
+        let empty = json!({"ids": [], "xs": []});
+        // rounds 1-3 as they went: Goliath, Growth Spurt, Sap Magic, each read and clicked
+        let mut log = vec![json!({"now": 2.0, "game": [0.1, 1, false, 1920.0]})];
+        for (now, gt, level, ids, pick) in [
+            (30.0, 10.0, 3, [1081, 1019, 1041], 2),
+            (320.0, 300.0, 8, [1063, 1401, 1020], 1),
+            (590.0, 570.0, 12, [3129, 1322, 1029], 0),
+        ] {
+            let xs = [550.5, 959.5, 1368.0];
+            let read = json!({"ids": ids, "xs": xs});
+            log.extend([
+                json!({"now": now, "game": [gt, level, true, 1920.0]}),
+                json!({"now": now + 0.2, "read": read, "cursor": [0.0, 0.0]}),
+                json!({"now": now + 0.4, "read": read, "cursor": [0.0, 0.0]}),
+                json!({"now": now + 1.0, "click": [xs[pick], 0.42]}),
+            ]);
+            for k in 1..=4 {
+                log.push(json!({"now": now + 1.0 + 0.5 * f64::from(k), "read": empty, "cursor": [0.0, 0.0]}));
+            }
+            log.push(json!({"now": now + 20.0, "game": [gt + 20.0, level, false, 1920.0]}));
+        }
+        log.extend([
+            json!({"now": 755.0, "game": [735.0, 14, false, 1920.0]}),
+            json!({"now": 759.8, "game": [739.5, 15, false, 1920.0]}),
+            json!({"now": 770.8, "game": [750.3, 15, true, 1920.0]}),
+            json!({"now": 771.44, "read": cards, "cursor": [1230.0, 0.97]}),
+            json!({"now": 771.63, "read": cards, "cursor": [1226.0, 0.97]}),
+        ]);
+        for (k, now) in
+            [771.94, 772.15, 772.37, 772.59, 772.87, 773.28, 773.65, 774.01, 774.37, 774.72].iter().enumerate()
+        {
+            let cursor = json!([[319.0, 0.67], [276.0, 0.63], [208.0, 0.63], [232.0, 0.62]][k.min(3)]);
+            log.push(if tab {
+                json!({"now": now, "read": null, "cursor": cursor, "tab": true})
+            } else {
+                json!({"now": now, "read": empty, "cursor": cursor})
+            });
+        }
+        log.push(json!({"now": 774.9, "game": [754.4, 15, true, 1920.0]}));
+        log
+    }
+
+    fn replayed(lines: &[Value]) -> augtrack::Tracker {
+        let log = lines.iter().map(Value::to_string).collect::<Vec<_>>().join("\n");
+        replay_inputs(&log).expect("replayed").track
+    }
+
+    #[test]
+    fn the_tab_scoreboard_never_closes_an_augment_screen() {
+        // before: the scoreboard's empty reads closed the screen with no pick, and with no round owed the read window
+        // shut, so the screen back after Tab and the pick on Tank Engine went unseen (post-game list only)
+        let t = replayed(&irelia_round4(false));
+        assert_eq!(t.picked, vec![1041, 1401, 3129]);
+        assert!(t.offer.is_empty() && t.rounds == 4 && !t.window, "the bug as logged: closed unmarked, window shut");
+        // now: reads with Tab held are no reads, so the screen stays up and keeps being read
+        let mut log = irelia_round4(true);
+        let t = replayed(&log);
+        assert_eq!(t.offer, vec![1301, 2043, 1353], "screen still up after Tab");
+        assert!(t.window && t.rounds == 3);
+        // Tab let go: the cards again, the click on Tank Engine, the screen gone: the pick is marked
+        let cards = json!({"ids": [1301, 2043, 1353], "xs": [550.5, 959.5, 1368.0]});
+        let empty = json!({"ids": [], "xs": []});
+        log.extend([
+            json!({"now": 775.2, "read": cards, "cursor": [900.0, 0.8]}),
+            json!({"now": 775.4, "read": cards, "cursor": [1300.0, 0.5]}),
+            json!({"now": 776.0, "click": [1368.0, 0.42]}),
+            json!({"now": 776.3, "read": empty, "cursor": [1368.0, 0.9]}),
+            json!({"now": 776.6, "read": empty, "cursor": [1368.0, 0.9]}),
+            json!({"now": 777.1, "read": empty, "cursor": [1368.0, 0.9]}),
+        ]);
+        let t = replayed(&log);
+        assert_eq!(t.picked, vec![1041, 1401, 3129, 1353]);
+        assert!(t.offer.is_empty() && t.rounds == 4);
     }
 
     #[test]
