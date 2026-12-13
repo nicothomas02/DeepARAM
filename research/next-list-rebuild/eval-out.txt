@@ -1,0 +1,9 @@
+states 54857
+variant        fair_pts  se  followers  differs_from_today  h2h_vs_today  se  real=top%
+today           +1.19  0.65   8491      0  +0.00  0.00  15.5
+today_raw       +0.46  0.69   7396   7580  -1.74  2.64  13.5
+tiered          +2.24  0.63   9418   6058  +0.74  3.94  17.2
+tiered_nocap    +2.05  0.66   8621  17721  -0.10  2.59  15.7
+slot            +0.96  0.78   5153  24933  -1.47  2.63   9.4
+slot_raw        +1.53  0.92   3178  34244  +1.38  1.88   5.8
+engine          +2.02  0.61   9852  21124  +3.95  1.93  18.0
