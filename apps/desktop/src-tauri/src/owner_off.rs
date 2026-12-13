@@ -4,6 +4,11 @@
 
 pub mod archive {
     pub fn watch(_app: tauri::AppHandle) {}
+    /// No backup in the public build, so never one being sent.
+    #[cfg_attr(not(windows), allow(dead_code))]
+    pub fn busy() -> bool {
+        false
+    }
     #[tauri::command]
     pub fn my_champions(_app: tauri::AppHandle) -> serde_json::Value {
         serde_json::Value::Null

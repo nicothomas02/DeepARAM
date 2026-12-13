@@ -371,6 +371,8 @@ def merge(pr, head):
     # with its rollback as a push would (the site itself deploys through Cloudflare Workers Builds either way).
     sh("gh", "workflow", "run", "deploy-watch.yml", "--repo", REPO, "--ref", "main", "-f", "rollback=true")
     sh("gh", "workflow", "run", "tests.yml", "--repo", REPO, "--ref", "main")
+    # The owner's app build (DeepARAM-PC), so a new engine reaches his PC app between games, not hours later.
+    sh("gh", "workflow", "run", "owner-build-kick.yml", "--repo", REPO, "--ref", "main", check=False)
     if v:
         sh("gh", "workflow", "run", "engine-parity.yml", "--repo", REPO, "--ref", "main")
     comment(pr, note + ".")
