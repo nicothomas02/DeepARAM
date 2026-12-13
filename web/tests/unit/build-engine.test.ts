@@ -296,6 +296,36 @@ describe("build engine", () => {
     expect(ids(later.next)[0]).toBe(3065);
   });
 
+  it("after a full build, a proven counter still takes an owned item's place, sold once gold covers it (fullBuildSwap)", () => {
+    RULES.enemyAnswers.on = false;
+    const full = [3006, 3031, 3046, 6333, 3036, 3094];
+    // Mercurial Scimitar (AD + MR) is buyable: Ashe's real games score it above Spirit Visage (4.6 vs 4.4, item-real-lead.json)
+    const k2 = { ...kinds, items: { ...kinds.items, 3139: ["ad", "mr"] }, recipes: { ...kinds.recipes, 3139: ["#3139", 3000, []] } } as Kinds;
+    const at = (gold: number, foes: string[], kk: Kinds = k2) => plan({ champ, kinds: kk, picks, fit, game: { ...game(foes), items: full, gold, dead: true, level: 18 }, taken: [] });
+    let poor: ReturnType<typeof plan>, rich: ReturnType<typeof plan>, quiet: ReturnType<typeof plan>, neutral: ReturnType<typeof plan>;
+    try {
+      poor = at(0, ["Lux", "Brand", "Annie"]); rich = at(3000, ["Lux", "Brand", "Annie"]); quiet = at(3000, ["Garen", "Darius", "Jax"]);
+      neutral = at(3000, ["Lux", "Brand", "Annie"], kinds);
+    } finally { RULES.enemyAnswers.on = true; }
+    // the best-scoring MR answer of the build's own damage type takes Death's Dance's place and is Next, not the card's
+    // Spirit Visage (neither type: an AD crit build keeps its damage); the path never changes with gold
+    expect(ids(poor.next)).toEqual([3139]);
+    expect([...ids(poor.path)].sort()).toEqual([3006, 3031, 3036, 3046, 3094, 3139]);
+    expect(ids(rich.path)).toEqual(ids(poor.path));
+    expect(poor.rules).toContain("fullBuildSwap");
+    expect(poor.why[ids(poor.path).indexOf(3139)]).toMatch(/ Sell .+ for it\.$/);
+    // no parts while short: selling first would drop Death's Dance for a part
+    expect(poor.tips.filter((t) => t.kind === "sell" || t.kind === "buy")).toEqual([]);
+    expect(rich.tips.filter((t) => t.kind === "sell").map((t) => t.item)).toEqual([6333]);
+    expect(rich.tips.filter((t) => t.kind === "buy").map((t) => t.item)).toEqual([3139]);
+    // no MR item of the build's type to buy: Spirit Visage alone doesn't replace a damage item
+    expect(neutral.rules).not.toContain("fullBuildSwap");
+    expect(neutral.next).toEqual([]);
+    // nothing lit: the build stays as it is
+    expect(quiet.rules).not.toContain("fullBuildSwap");
+    expect(quiet.next).toEqual([]);
+  });
+
   it("places a swap at the champion's own median slot when its own players bought it 30+ times (swapsInPath)", () => {
     // item-buy-slot.json champions: only where the champion's own median differs from all champions' (1st-6th)
     for (const [c, row] of Object.entries(buySlot.champions)) for (const [i, s] of Object.entries(row)) {
