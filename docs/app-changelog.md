@@ -6,6 +6,8 @@ with the result. You can also ask Claude in the project to revert it.
 
 | Date | PR | Commit | What changed | Revert notes |
 |---|---|---|---|---|
+| 2026-12-13 | #1330 | (see PR) | Engine 1.4.118: fullBuildSwap, after a full build a proven counter (MR vs mostly-magic teams, armor vs auto attackers) becomes Next in an owned item's place, with a Sell tip once the refund plus gold covers it; companion Next list shows the swap. Nico OK 12-13 (proven counters only). | Revert the squash commit; engine bundles and WASM go back to 1.4.117. |
+| 2026-12-13 | (see PR) | (see PR) | Engine 1.4.117: destinyFirst, Weapon of Destiny's item stays in the path when every core place is a must-have (it went after the core and a path reading its later slots dropped it, so it was never Next: Zeri Endless Hunger, Morgana and Nidalee Stormsurge). Same change in TS and C++. | Revert the commit. |
 | 2026-12-12 | (see PR) | (see PR) | Engine 1.4.116: Surge Field counts as a spell augment (it replaces a summoner spell), so a third spell augment gets the slot warning. Wiki augment text refreshed (data/wiki/mayhem_augments.json). Same change in TS and C++. | Revert the commit. |
 | 2026-12-12 | (see PR) | (see PR) | Engine 1.4.115: item-buy-slot.json refreshed from the archive (1,318 games, was 1,241; 105 items, 101 champions). Data only; embedded in both bundles and the WebAssembly. | Revert the commit. |
 | 2026-12-12 | (see PR) | (see PR) | Engine 1.4.114: converterTiming, a converter augment's item the simulator times past every core legendary joins right after the core instead of taking a core place (ADAPt's Manamune on Fizz went 3rd after the 12-12 stats gave him a three-legendary core; simulator slot 4). Same change in TS and C++. | Revert the commit. |

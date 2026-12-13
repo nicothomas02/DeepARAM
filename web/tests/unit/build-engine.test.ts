@@ -1917,6 +1917,26 @@ describe("build engine", () => {
     expect(after.rules).not.toContain("ownedReplan");
   }, 60_000);
 
+  it("Weapon of Destiny's item is Next with the augment held even when every core place is a must-have (destinyFirst, every champion's real data)", async () => {
+    // Nico 2026-12-13: "Endless hunger item isn't recommended first when augment is taken first". With every core
+    // place a must-have, the Weapon went after the core and a path reading its later slots from slotRows dropped it
+    // (Zeri's Endless Hunger, Morgana's and Nidalee's Stormsurge were never Next)
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, pk = (await picksJSON()) as Picks;
+    const lost: string[] = [];
+    for (const c of champs) {
+      if (!c.destiny) continue;
+      const d = itemId(c.destiny.icon)!;
+      const p = plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [3081] });
+      // the path holds it whenever the engine added it (an item of the other damage type is left out: wrongType)
+      if (p.rules.includes("destinyFirst") && !ids(p.path).includes(d)) lost.push(`${c.id}: ${d} not in ${ids(p.path)}`);
+      if (p.rules.includes("destinyFirst") && ids(p.next.filter((x) => !k.boots.includes(itemId(x.icon)!)))[0] !== d) lost.push(`${c.id}: Next ${ids(p.next)} not ${d}`);
+    }
+    expect(lost).toEqual([]);
+    const zeri = champs.find((x) => x.id === "Zeri")!;
+    if (zeri.destiny) expect(ids(plan({ champ: zeri, kinds: k, picks: pk, fit: null, game: { champ: "Zeri", items: [] }, taken: [3081] }).next)[0]).toBe(itemId(zeri.destiny.icon));
+  }, 60_000);
+
   it("never plans two items of one limit group, on any champion's real data", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds;
