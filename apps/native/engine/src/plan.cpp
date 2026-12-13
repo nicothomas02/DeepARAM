@@ -329,6 +329,9 @@ struct PlanRun {
 
   std::vector<Rushed> rushed;
   std::vector<Converted> converted;
+  // Weapon of Destiny's item when destiny_core added it to the path (kept in the path like a rush)
+  Val destined;
+  bool hasDestined = false;
   NumSet must;
   NumSet ownIds;
   bool noMana = false, melee = false;
@@ -1847,6 +1850,8 @@ void PlanRun::destiny_core() {
     const auto j = last_core_free(claimed);
     if (!j) insert_after_core(it);
     else swap_out(*j, it);
+    destined = it;
+    hasDestined = true;
   }
 }
 
@@ -2255,6 +2260,7 @@ void PlanRun::make_path() {
     append(l, champ.get("items"));
     for (const auto& r : rushed) l.push_back(r.item);
     for (const auto& r : converted) l.push_back(r.item);
+    if (hasDestined) l.push_back(destined);
     for (size_t i = 0; i < l.size(); ++i) {
       const double id = iid(l[i]);
       if (inPath0.has(id) || is_owned(l[i])) continue;
