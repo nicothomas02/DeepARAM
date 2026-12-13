@@ -1478,10 +1478,17 @@
       // archived Gwen players finish first and none Void Staff; the 25 champions whose lead this moves: old lead
       // bought first by 7 archived players, the new one by 692).
       if (slot <= 3 && lateIds.has(id) && id !== plannedId && !reasoned(id)) return { score: Math.min(itemDs[id], usualMedian), how: "an item its players buy after the core, with no reason in this game to buy it sooner, held to its usual items' middle" };
+      // Past the core the same holds slot by slot (lateSlots: the median slot its players buy it in): an item usually
+      // bought later than the slot you're on leads it only with a reason (Nico 2026-12-13, LeBlanc: Banshee's Veil,
+      // which her archived players buy 5th or 6th, led her 4th item at 76 over Void Staff's 67 as 4th; archive, all
+      // champions: buying a 4th item players usually buy later -1.5 +- 2.0 pts within champion).
+      if (slot > 3 && (lateSlotOf[id] ?? 0) > slot && id !== plannedId && !reasoned(id)) return { score: Math.min(itemDs[id], usualMedian), how: `an item its players usually buy as item ${lateSlotOf[id]}, with no reason in this game to buy it sooner, held to its usual items' middle` };
       return { score: itemDs[id], how: "the item on this champion" };
     };
     const rareIds = new Set(/** @type {number[]} */ (/** @type {any} */ (champ)?.rareItems ?? []));
     const lateIds = new Set(/** @type {number[]} */ (/** @type {any} */ (champ)?.lateItems ?? []));
+    /** @type {Record<string, number>} */
+    const lateSlotOf = /** @type {any} */ (champ)?.lateSlots ?? {};
     const litIds = new Set([...(p.pointers ?? []).flatMap((x) => (x.item?.icon ? [itemId(x.item.icon) % 10000] : [])),
       ...(p.breakpoints ?? []).flatMap((b) => (b.passed && b.kind === "item" ? [b.id % 10000] : []))]);
     /** @param {number} id */
