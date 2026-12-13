@@ -872,6 +872,12 @@
   // "I'm feeling lucky" and the "16.23+ / 16.23 only" switch were removed (Nico 2026-11-28, site
   // research/options-audit): lucky changed the top augment on 4% of screens for -0.06 pts a game, and the live patch
   // alone ranked augments worse than the pooled default.
+  // comboChase (2026-12-13, Nico: "a little risk can be worth it when seeking powerful augment combinations"): the
+  // augment ranking, and so the Take/Reroll calls, use Feeling lucky's combo odds again, always on, no switch. A
+  // whole-game replay of 35 of his games (60 runs each, the engine choosing every reroll) gave the same augment value
+  // as before (+0.03 +- 0.16 pts) and finished a strong combo in 24.4% of games vs 22.1%
+  // (research/deep-review/reroll/risk-2026-12-13). Nico chose it 2026-12-13 (card 'Chase combos in rerolls'). Set COMBO_CHASE to false to undo.
+  const COMBO_CHASE = true;
   // Per game: every augment shown on a card (it can't come back) and the cards already rerolled (once each).
   let seen = /** @type {Set<number>} */ (new Set()), rerolled = /** @type {Set<number>} */ (new Set());
   // The last full reading of the screen up now (or just closed by a reroll's flip); cleared when a card is taken.
@@ -900,7 +906,7 @@
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
   // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
   /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}) });
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}) });
   // HEARTSTEEL stickers on the cards on offer, read off the screen ({augment id: band member}, Nico 2026-12-11: the app
   // had never read them), and their estimated value in points for the ranking (engine heartsteelStickers, stickerValue).
   /** @type {Record<string, string>} */
