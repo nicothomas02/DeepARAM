@@ -1419,6 +1419,13 @@
     const hasBoots = [...owned].some((i) => bootIds.has(i) && i !== 1001);
     const ruleSet = E.itemRules ? E.itemRules(k, getTaken(game)) : null;
     const pathIds = new Set(p.path.map((x) => itemId(x.icon ?? "") % 10000));
+    // The build the plan follows: the champion's default, or its own build of the style the plan switched to (planStyle:
+    // a switch carries the style's name, Feeling lucky its key); null when the champion has no own build of that style.
+    const STYLE_NAMES = /** @type {Record<string, string>} */ (E.STYLE_NAMES ?? { crit: "Crit", onhit: "On-hit", ap: "AP", lethality: "Lethality", fighter: "AD", tank: "Tank", enchanter: "Enchanter" });
+    const champBuilds = /** @type {any[]} */ (/** @type {any} */ (champ)?.builds ?? []);
+    const styleBuild = planStyle ? champBuilds.find((b) => b.style === planStyle || STYLE_NAMES[b.style] === planStyle) ?? null : null;
+    /** @type {any} */
+    const buildRow = !planStyle || (styleBuild && styleBuild === champBuilds[0]) ? champ : styleBuild;
     /** @type {CompNamed[]} */
     const nextRanked = [];
     /** @param {CompNamed | null | undefined} x */
@@ -1435,10 +1442,13 @@
       for (const x of p.nextAlts ?? []) addOpt(x);
       for (const x of p.pointers ?? []) addOpt(x.item);
       for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item" && k?.recipes?.[b.id % 10000]) addOpt({ name: k.recipes[b.id % 10000][0], icon: `${iconPrefix ?? ""}${b.id < 10000 ? 220000 + b.id : b.id}.png` });
-      const champRow = /** @type {any} */ (champ);
       // in the site's own order for this champion (its later items), not raw DeepScore: a rare item's high score
-      // on a few games would otherwise jump ahead (Infinity Edge on AP Akali in the preview)
-      for (const x of champRow?.later ?? []) addOpt(x);
+      // on a few games would otherwise jump ahead (Infinity Edge on AP Akali in the preview).
+      // A build that switched style (an augment's switch, or Feeling lucky's) takes the later items of the champion's
+      // own build of that style, and none when it has none: the usual build's later items belong to another build
+      // (Nico's Vayne game 2026-12-13: escAPADe switched her to AP at 10 min and the list led with Lord Dominik's,
+      // Endless Hunger and Collector until 17 min; his Lux game 2026-12-11 mixed mage and enchanter items).
+      for (const x of buildRow?.later ?? []) addOpt(x);
     }
     // Each option's DeepScore for the slot you're buying, given the legendaries you own (research/rule-audit/
     // next_variants.py: on 37,600 archived moments, following this order's first item is worth 1.8 win points vs 0.9
@@ -1452,7 +1462,7 @@
     /** @type {[number[], number][]} */
     const coreDs = /** @type {any} */ (champ)?.coreScores ?? [];
     const ownedLeg = [...owned].filter((i) => !bootIds.has(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000);
-    const mainCore = (/** @type {any} */ (champ)?.items ?? []).map((/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000).filter((/** @type {number} */ i) => !bootIds.has(i));
+    const mainCore = (buildRow?.items ?? []).map((/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000).filter((/** @type {number} */ i) => !bootIds.has(i));
     /** @param {number} id @returns {{ score: number, how: string } | null} */
     const slotScore = (id) => {
       const slot = ownedLeg.length + 1;
@@ -1460,7 +1470,7 @@
         const fits = coreDs.filter(([items]) => items.includes(id) && ownedLeg.every((o) => items.includes(o)));
         if (fits.length) return { score: Math.max(...fits.map(([, d]) => d)), how: `best core with it${ownedLeg.length ? " and what you own" : ""}` };
       } else if (mainCore.length && mainCore.every((/** @type {number} */ i) => owned.has(i))) {
-        const row = (/** @type {any} */ (champ)?.laterSlots ?? []).find((/** @type {{ slot: number }} */ s) => s.slot === slot);
+        const row = (buildRow?.laterSlots ?? []).find((/** @type {{ slot: number }} */ s) => s.slot === slot);
         const hit = row?.items?.find((/** @type {CompNamed & { deepScore?: number | null }} */ x) => itemId(x.icon ?? "") % 10000 === id);
         if (typeof hit?.deepScore === "number") return { score: Math.round(hit.deepScore), how: `as item ${slot} after the core` };
       }
