@@ -100,11 +100,15 @@ jobs:
         timeout-minutes: 20
         continue-on-error: true
         run: python3 simulator/tools/known_bugs.py --notes simulator/analysis/wiki-notes.json --summary "$GITHUB_STEP_SUMMARY" || echo "::warning::Wiki notes check failed"
+      - name: Wiki notes whose numbers the Simulator's data doesn't hold (the short list to read)
+        # Report only: compares each todo note's numbers with the data, so a review reads ~250 notes, not ~2,700.
+        continue-on-error: true
+        run: python3 simulator/tools/wiki_note_mismatches.py --summary "$GITHUB_STEP_SUMMARY" || echo "::warning::Wiki note mismatch check failed"
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json simulator/analysis/practice-drills.json simulator/analysis/wiki-notes.json simulator/data/rift
+          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json simulator/analysis/practice-drills.json simulator/analysis/wiki-notes.json simulator/analysis/wiki-note-mismatches.json simulator/data/rift
           if git diff --cached --quiet; then
             echo "No change."
             exit 0
