@@ -1,0 +1,43 @@
+name: Owner build kick
+
+# Starts the owner's app build (DeepARAM-PC owner-app.yml) as soon as app code lands on main (Nico 2026-12-13: "Can it
+# update automatically from now on?"). Why: engine 1.4.120 merged at 08:00Z on 12-13 and no owner build ran until
+# 18:34Z: owner-app.yml's 15-minute schedule fired once that day (GitHub drops schedules), and its other trigger (a
+# finished game's upload) needs a game. The owner build skips itself when the app code is unchanged, waits for the XPS
+# (an "auto" start never falls back to GitHub's paid runners) and the app installs it between games (updater.rs).
+#
+# A merge made with the workflow token (the engine queue) starts no push workflows, so tools/engine-queue/queue.py
+# starts this one by hand after each merge.
+#
+# Safety: runs only main's own code (push to main, or a manual start, both on this repository); no pull request code
+# ever sees PC_GATE_TOKEN.
+on:
+  push:
+    branches: [main]
+    paths: ["apps/desktop/**", "crates/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: owner-build-kick
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  kick:
+    if: github.repository == 'nicothomas02/DeepARAM'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Start the owner build
+        env:
+          PC_GATE_TOKEN: ${{ secrets.PC_GATE_TOKEN }}
+        run: |
+          if [ -z "$PC_GATE_TOKEN" ]; then echo "::warning::No PC_GATE_TOKEN secret: the owner build starts on its own schedule only"; exit 0; fi
+          url="https://api.github.com/repos/nicothomas02/DeepARAM-PC/actions/workflows/owner-app.yml/dispatches"
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X POST "$url" \
+            -H "Authorization: Bearer $PC_GATE_TOKEN" -H "Accept: application/vnd.github+json" \
+            -d '{"ref":"main","inputs":{"ref":"main","auto":"true"}}')
+          if [ "$code" != "204" ]; then cat resp.json; echo "::warning::Owner build not started (HTTP $code)"; exit 0; fi
+          echo "Owner build started for main at $GITHUB_SHA"
