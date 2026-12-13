@@ -296,6 +296,36 @@ describe("build engine", () => {
     expect(ids(later.next)[0]).toBe(3065);
   });
 
+  it("after a full build, a proven counter still takes an owned item's place, sold once gold covers it (fullBuildSwap)", () => {
+    RULES.enemyAnswers.on = false;
+    const full = [3006, 3031, 3046, 6333, 3036, 3094];
+    // Mercurial Scimitar (AD + MR) is buyable: Ashe's real games score it above Spirit Visage (4.6 vs 4.4, item-real-lead.json)
+    const k2 = { ...kinds, items: { ...kinds.items, 3139: ["ad", "mr"] }, recipes: { ...kinds.recipes, 3139: ["#3139", 3000, []] } } as Kinds;
+    const at = (gold: number, foes: string[], kk: Kinds = k2) => plan({ champ, kinds: kk, picks, fit, game: { ...game(foes), items: full, gold, dead: true, level: 18 }, taken: [] });
+    let poor: ReturnType<typeof plan>, rich: ReturnType<typeof plan>, quiet: ReturnType<typeof plan>, neutral: ReturnType<typeof plan>;
+    try {
+      poor = at(0, ["Lux", "Brand", "Annie"]); rich = at(3000, ["Lux", "Brand", "Annie"]); quiet = at(3000, ["Garen", "Darius", "Jax"]);
+      neutral = at(3000, ["Lux", "Brand", "Annie"], kinds);
+    } finally { RULES.enemyAnswers.on = true; }
+    // the best-scoring MR answer of the build's own damage type takes Death's Dance's place and is Next, not the card's
+    // Spirit Visage (neither type: an AD crit build keeps its damage); the path never changes with gold
+    expect(ids(poor.next)).toEqual([3139]);
+    expect([...ids(poor.path)].sort()).toEqual([3006, 3031, 3036, 3046, 3094, 3139]);
+    expect(ids(rich.path)).toEqual(ids(poor.path));
+    expect(poor.rules).toContain("fullBuildSwap");
+    expect(poor.why[ids(poor.path).indexOf(3139)]).toMatch(/ Sell .+ for it\.$/);
+    // no parts while short: selling first would drop Death's Dance for a part
+    expect(poor.tips.filter((t) => t.kind === "sell" || t.kind === "buy")).toEqual([]);
+    expect(rich.tips.filter((t) => t.kind === "sell").map((t) => t.item)).toEqual([6333]);
+    expect(rich.tips.filter((t) => t.kind === "buy").map((t) => t.item)).toEqual([3139]);
+    // no MR item of the build's type to buy: Spirit Visage alone doesn't replace a damage item
+    expect(neutral.rules).not.toContain("fullBuildSwap");
+    expect(neutral.next).toEqual([]);
+    // nothing lit: the build stays as it is
+    expect(quiet.rules).not.toContain("fullBuildSwap");
+    expect(quiet.next).toEqual([]);
+  });
+
   it("places a swap at the champion's own median slot when its own players bought it 30+ times (swapsInPath)", () => {
     // item-buy-slot.json champions: only where the champion's own median differs from all champions' (1st-6th)
     for (const [c, row] of Object.entries(buySlot.champions)) for (const [i, s] of Object.entries(row)) {
@@ -1885,6 +1915,34 @@ describe("build engine", () => {
     const after = run([destiny]);
     expect(itemId(after.next.find((x) => !k.boots.includes(itemId(x.icon)!))!.icon)).toBe(before);
     expect(after.rules).not.toContain("ownedReplan");
+  }, 60_000);
+
+  it("Weapon of Destiny's off-type Weapon switches to the champion's build of its type (destinySwitch, every champion's real data)", async () => {
+    // Nico 2026-12-13 card "Switch build": the holders' own best Weapon of the other damage type than the path (Jax's
+    // Endless Hunger on an AP path) was left out by destinyFirst's type check; the plan now takes the champion's own
+    // build of the Weapon's type, and not once another legendary is finished
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, pk = (await picksJSON()) as Picks;
+    const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : ""; };
+    const typeOf = (list: number[]) => { const ap = list.filter((i) => pure(i) === "ap").length, ad = list.filter((i) => pure(i) === "ad").length; return ap > ad ? "ap" : ad > ap ? "ad" : ""; };
+    const switched: string[] = [], bad: string[] = [];
+    for (const c of champs) {
+      const p = plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [3081] });
+      if (!p.rules.includes("destinySwitch")) continue;
+      switched.push(c.id);
+      const d = c.destinyReal!;
+      if (!ids(p.path).map((i) => ownedId(i!)).includes(d)) bad.push(`${c.id}: ${d} not in ${ids(p.path)}`);
+      if (typeOf(ids(p.path).map((i) => ownedId(i!))) !== pure(d)) bad.push(`${c.id}: path ${ids(p.path)} not ${pure(d)}`);
+      // the path is one of the champion's own style tabs
+      if (!(c.builds ?? []).some((b) => ids(b.items ?? []).every((i) => ids(p.path).includes(i)))) bad.push(`${c.id}: path ${ids(p.path)} is not a tab's core`);
+      // another legendary finished first: no switch
+      const other = ids(c.items ?? []).find((i) => (k.recipes[i!]?.[1] ?? 0) >= 2000 && !k.boots.includes(i!) && ownedId(i!) !== d);
+      if (other && plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [other] }, taken: [3081] }).rules.includes("destinySwitch")) bad.push(`${c.id}: switched after ${other}`);
+      // without the augment, nothing changes
+      if (plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [] }).rules.includes("destinySwitch")) bad.push(`${c.id}: switched without the augment`);
+    }
+    expect(bad).toEqual([]);
+    expect(switched.length).toBeGreaterThan(0);
   }, 60_000);
 
   it("Weapon of Destiny's item is Next with the augment held even when every core place is a must-have (destinyFirst, every champion's real data)", async () => {

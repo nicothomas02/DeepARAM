@@ -141,9 +141,11 @@ export type QuickBuild = {
    *  the apps' ranked next-item list lets such an item lead a core slot (1st to 3rd legendary) on its own score only
    *  with a reason from the game, as for rareItems (Nico 2026-12-13, Gwen: Void Staff led over Dusk and Dawn). */
   lateItems?: number[];
-  /** lateItems' median legendary buy slots, by item id: past the core, the ranked list lets an item lead a slot before
-   *  the one its players usually buy it in only with a reason from the game (Nico 2026-12-13, LeBlanc: Banshee's Veil,
-   *  bought 5th or 6th, led her 4th item on its end-of-game score). */
+  /** Median legendary buy slots, by item id, of its items players buy 3rd or later (every lateItem, plus items bought
+   *  3rd): past the core, the ranked list lets an item lead a slot before the one its players usually buy it in only
+   *  with a reason from the game (Nico 2026-12-13, LeBlanc: Banshee's Veil, bought 5th or 6th, led her 4th item on its
+   *  end-of-game score); at any slot, never two or more slots early without one (Nico 2026-12-13 "Make sure item
+   *  timings make sense"). */
   lateSlots?: Record<number, number>;
 };
 
@@ -152,13 +154,17 @@ const BUY_SLOT = itemBuySlot as { items: Record<string, number>; champions: Reco
 export const CORE_SLOTS = 3;
 /** The champion's items whose real players buy them after the core (QuickBuild lateItems). */
 export function lateItems(alias: string, ids: number[]): number[] {
-  return Object.keys(lateSlots(alias, ids)).map(Number);
+  return Object.entries(lateSlots(alias, ids)).filter(([, s]) => s > CORE_SLOTS).map(([i]) => Number(i));
 }
-/** The champion's late items with the median legendary slot its players (or all players) first buy each in. */
+/** Two legendary slots early: the ranked list holds an item to its usual items' middle at a slot this many before the
+ *  one its players usually buy it in, unless the game gives a reason. */
+export const EARLY_SLOTS = 2;
+/** The champion's items its players (or all players) usually first buy 3rd or later, with that median slot: the
+ *  earliest slot an item can be EARLY_SLOTS early from. */
 export function lateSlots(alias: string, ids: number[]): Record<number, number> {
   const own = BUY_SLOT.champions[alias.toLowerCase().replace(/[^a-z]/g, "")] ?? {};
   const slot = (i: number) => own[String(i % 10000)] ?? BUY_SLOT.items[String(i % 10000)] ?? 0;
-  return Object.fromEntries(ids.filter((i) => slot(i) > CORE_SLOTS).map((i) => [i, slot(i)]));
+  return Object.fromEntries(ids.filter((i) => slot(i) >= 1 + EARLY_SLOTS).map((i) => [i, slot(i)]));
 }
 
 /** No raw win or pick rates: the quick build feeds the public app's overlay (tests/unit/overlay-data.test.ts). */

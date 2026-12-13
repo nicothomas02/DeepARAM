@@ -1,12 +1,27 @@
 # PBE build preview: 16.24 -> 17.1
 
-Built 2026-12-13T01:37:35Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
+Built 2026-12-13T07:19:53Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
 
 ## What the simulator sees change
 
 - Champion Aatrox (changed)
+  - `abilities[0].hits[0].by_rank[0].const: 500.1514 -> 505.4108`
+  - `abilities[0].hits[0].by_rank[1].const: 633.5681 -> 639.4848`
+  - `abilities[0].hits[0].by_rank[2].const: 766.9848 -> 773.5589`
+  - `abilities[0].hits[0].by_rank[3].const: 900.4014 -> 907.633`
+  - `abilities[0].hits[0].by_rank[4].const: 1033.8181 -> 1041.7071`
   - `abilities[0].hits[0].scaling.const: 1033.8181 -> 1041.7071`
+  - `abilities[0].hits[1].by_rank[0].const: 636.5625 -> 643.2563`
+  - `abilities[0].hits[1].by_rank[1].const: 806.3672 -> 813.8977`
+  - `abilities[0].hits[1].by_rank[2].const: 976.1719 -> 984.5391`
+  - `abilities[0].hits[1].by_rank[3].const: 1145.9765 -> 1155.1805`
+  - `abilities[0].hits[1].by_rank[4].const: 1315.7812 -> 1325.8219`
   - `abilities[0].hits[1].scaling.const: 1315.7812 -> 1325.8219`
+  - `abilities[1].hits[0].by_rank[0].const: 88.0 -> 88.68`
+  - `abilities[1].hits[0].by_rank[1].const: 98.0 -> 98.68`
+  - `abilities[1].hits[0].by_rank[2].const: 108.0 -> 108.68`
+  - `abilities[1].hits[0].by_rank[3].const: 118.0 -> 118.68`
+  - `abilities[1].hits[0].by_rank[4].const: 128.0 -> 128.68`
   - `abilities[1].hits[0].scaling.const: 128.0 -> 128.68`
   - `stats.ad_per_level: 5.0 -> 5.1`
   - `stats.hp_per_level: 114.0 -> 119.0`
@@ -90,6 +105,21 @@ Built 2026-12-13T01:37:35Z by `simulator/tools/pbe_preview.py`. Estimated: the P
   - `stats.mr_per_level: 2.05 -> 2.15`
   - `summoners.mark: 0.8544 -> 0.8577`
 - Champion Garen (changed)
+  - `abilities[2].hits[0].by_rank[0].bonus_ad: 3.5 -> 3.325`
+  - `abilities[2].hits[0].by_rank[0].bonus_hp: null -> 0.2188`
+  - `abilities[2].hits[0].by_rank[0].const: 544.25 -> 518.7875`
+  - `abilities[2].hits[0].by_rank[1].bonus_ad: 3.7625 -> 3.5`
+  - `abilities[2].hits[0].by_rank[1].bonus_hp: null -> 0.2188`
+  - `abilities[2].hits[0].by_rank[1].const: 608.6938 -> 570.5`
+  - `abilities[2].hits[0].by_rank[2].bonus_ad: 4.025 -> 3.675`
+  - `abilities[2].hits[0].by_rank[2].bonus_hp: null -> 0.2188`
+  - `abilities[2].hits[0].by_rank[2].const: 673.1375 -> 622.2125`
+  - `abilities[2].hits[0].by_rank[3].bonus_ad: 4.2875 -> 3.85`
+  - `abilities[2].hits[0].by_rank[3].bonus_hp: null -> 0.2188`
+  - `abilities[2].hits[0].by_rank[3].const: 737.5813 -> 673.925`
+  - `abilities[2].hits[0].by_rank[4].bonus_ad: 4.55 -> 4.025`
+  - `abilities[2].hits[0].by_rank[4].bonus_hp: null -> 0.2188`
+  - `abilities[2].hits[0].by_rank[4].const: 802.025 -> 725.6375`
   - `abilities[2].hits[0].scaling.bonus_ad: 4.55 -> 4.025`
   - `abilities[2].hits[0].scaling.bonus_hp: null -> 0.2188`
   - `abilities[2].hits[0].scaling.const: 802.025 -> 725.6375`
@@ -109,6 +139,16 @@ Built 2026-12-13T01:37:35Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 - Champion Hwei (changed)
   - `summoners.mark: 0.2603 -> 0.2656`
 - Champion Illaoi (changed)
+  - `abilities[0].hits[0].by_rank[0].bonus_hp: null -> 0.033`
+  - `abilities[0].hits[0].by_rank[0].const: 379.5 -> 357.5`
+  - `abilities[0].hits[0].by_rank[1].bonus_hp: null -> 0.0345`
+  - `abilities[0].hits[0].by_rank[1].const: 396.75 -> 373.75`
+  - `abilities[0].hits[0].by_rank[2].bonus_hp: null -> 0.036`
+  - `abilities[0].hits[0].by_rank[2].const: 414.0 -> 390.0`
+  - `abilities[0].hits[0].by_rank[3].bonus_hp: null -> 0.0375`
+  - `abilities[0].hits[0].by_rank[3].const: 431.25 -> 406.25`
+  - `abilities[0].hits[0].by_rank[4].bonus_hp: null -> 0.039`
+  - `abilities[0].hits[0].by_rank[4].const: 448.5 -> 422.5`
   - `abilities[0].hits[0].scaling.bonus_hp: null -> 0.039`
   - `abilities[0].hits[0].scaling.const: 448.5 -> 422.5`
   - `summoners.mark: 0.9324 -> 0.9367`
@@ -203,6 +243,11 @@ Built 2026-12-13T01:37:35Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 - Champion Nami (changed)
   - `summoners.mark: 0.2943 -> 0.3074`
 - Champion Nasus (changed)
+  - `abilities[0].hits[0].by_rank[0].const: 400.7143 -> 403.2018`
+  - `abilities[0].hits[0].by_rank[1].const: 449.2857 -> 451.5764`
+  - `abilities[0].hits[0].by_rank[2].const: 497.8571 -> 499.9509`
+  - `abilities[0].hits[0].by_rank[3].const: 546.4286 -> 548.3255`
+  - `abilities[0].hits[0].by_rank[4].const: 595.0 -> 596.7`
   - `abilities[0].hits[0].scaling.const: 595.0 -> 596.7`
   - `stats.ad_per_level: 4.0 -> 4.1`
   - `stats.hp_per_level: 104.0 -> 109.0`
@@ -264,7 +309,17 @@ Built 2026-12-13T01:37:35Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 - Champion Seraphine (changed)
   - `summoners.mark: 0.2937 -> 0.3017`
 - Champion Sett (changed)
+  - `abilities[0].hits[1].by_rank[0].const: 0.0456 -> 0.0459`
+  - `abilities[0].hits[1].by_rank[1].const: 0.0584 -> 0.0589`
+  - `abilities[0].hits[1].by_rank[2].const: 0.0712 -> 0.0719`
+  - `abilities[0].hits[1].by_rank[3].const: 0.084 -> 0.0848`
+  - `abilities[0].hits[1].by_rank[4].const: 0.0968 -> 0.0978`
   - `abilities[0].hits[1].scaling.const: 0.0968 -> 0.0978`
+  - `abilities[2].hits[0].by_rank[0].const: 126.8 -> 127.82`
+  - `abilities[2].hits[0].by_rank[1].const: 146.8 -> 147.82`
+  - `abilities[2].hits[0].by_rank[2].const: 166.8 -> 167.82`
+  - `abilities[2].hits[0].by_rank[3].const: 186.8 -> 187.82`
+  - `abilities[2].hits[0].by_rank[4].const: 206.8 -> 207.82`
   - `abilities[2].hits[0].scaling.const: 206.8 -> 207.82`
   - `stats.ad_per_level: 4.0 -> 4.1`
   - `stats.hp_per_level: 114.0 -> 119.0`
@@ -310,6 +365,11 @@ Built 2026-12-13T01:37:35Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 - Champion Tristana (changed)
   - `summoners.mark: 0.3173 -> 0.326`
 - Champion Trundle (changed)
+  - `abilities[0].hits[0].by_rank[0].const: 176.175 -> 178.13`
+  - `abilities[0].hits[0].by_rank[1].const: 210.625 -> 212.75`
+  - `abilities[0].hits[0].by_rank[2].const: 245.075 -> 247.37`
+  - `abilities[0].hits[0].by_rank[3].const: 279.525 -> 281.99`
+  - `abilities[0].hits[0].by_rank[4].const: 313.975 -> 316.61`
   - `abilities[0].hits[0].scaling.const: 313.975 -> 316.61`
   - `stats.ad_per_level: 4.5 -> 4.6`
   - `stats.hp_per_level: 110.0 -> 115.0`
@@ -369,6 +429,11 @@ Built 2026-12-13T01:37:35Z by `simulator/tools/pbe_preview.py`. Estimated: the P
   - `stats.mr_per_level: 2.05 -> 2.15`
   - `summoners.mark: 0.9542 -> 0.9556`
 - Champion Yorick (changed)
+  - `abilities[0].hits[0].by_rank[0].const: 74.1 -> 74.61`
+  - `abilities[0].hits[0].by_rank[1].const: 94.1 -> 94.61`
+  - `abilities[0].hits[0].by_rank[2].const: 114.1 -> 114.61`
+  - `abilities[0].hits[0].by_rank[3].const: 134.1 -> 134.61`
+  - `abilities[0].hits[0].by_rank[4].const: 154.1 -> 154.61`
   - `abilities[0].hits[0].scaling.const: 154.1 -> 154.61`
   - `stats.ad_per_level: 5.0 -> 5.1`
   - `stats.hp_per_level: 114.0 -> 119.0`
@@ -390,6 +455,11 @@ Built 2026-12-13T01:37:35Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 - Champion Zilean (changed)
   - `summoners.mark: 0.2892 -> 0.2933`
 - Champion Zoe (changed)
+  - `abilities[1].hits[0].by_rank[0].const: 15.0 -> 20.0`
+  - `abilities[1].hits[0].by_rank[1].const: 25.0 -> 35.0`
+  - `abilities[1].hits[0].by_rank[2].const: 35.0 -> 50.0`
+  - `abilities[1].hits[0].by_rank[3].const: 45.0 -> 65.0`
+  - `abilities[1].hits[0].by_rank[4].const: 55.0 -> 80.0`
   - `abilities[1].hits[0].scaling.const: 55.0 -> 80.0`
   - `abilities[1].mode_overrides: [] -> ["Kiwi:TotalBaseDamage"]`
   - `passives[0].hits[0].scaling.ap: 0.2 -> 0.4`
