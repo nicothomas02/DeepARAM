@@ -36,6 +36,8 @@ Usage: mayhem_sim [options]
   --extra-augs a,b    headliner pieces or stat shards added to every build (data/headliners.json):
                       Pentakill's heavy/power/thrash/doom, HEARTSTEEL stickers, stat shards
   --augment-slots N   augments the search fills (default 4; 5 with K/DA or Superfans)
+  --skill-order O     with --champ and --set level=N: ability ranks at that level from a max order (WQE) or a
+                      level-up sequence (QWEQQRQEQEREEWW) instead of the level-18 ranks
   --all               find the best build for every champion and compare with
                       real-game damage shares
   --kit NAME          show what the simulator read from a champion's abilities
@@ -472,7 +474,7 @@ double spearman(std::vector<double> a, std::vector<double> b) {
 }  // namespace
 
 int mayhem::cliMain(int argc, char** argv) {
-    std::string rulesPath = MAYHEM_DEFAULT_RULES, gameDir, champName, kitName, sheetsPath;
+    std::string rulesPath = MAYHEM_DEFAULT_RULES, gameDir, champName, kitName, sheetsPath, skillOrder;
     bool sheet = false;
     std::vector<std::string> items, augs;
     bool all = false, asJson = false, list = false, customBuild = false, anyItems = false, smartSearch = false, teamMode = false, team5 = false;
@@ -500,6 +502,7 @@ int mayhem::cliMain(int argc, char** argv) {
         else if (a == "--rules") rulesPath = next();
         else if (a == "--game-data") gameDir = next();
         else if (a == "--champ") champName = next();
+        else if (a == "--skill-order") skillOrder = next();
         else if (a == "--kit") kitName = next();
         else if (a == "--sheet") sheet = true;
         else if (a == "--sheets") sheetsPath = next();
@@ -563,6 +566,12 @@ int mayhem::cliMain(int argc, char** argv) {
             if (champName.empty()) throw std::runtime_error("--combo needs --champ");
             const ChampionKit* c = lib.find(champName);
             if (c) Library::setCombo(lib.champions[static_cast<size_t>(c - lib.champions.data())], combo);
+        }
+        if (!skillOrder.empty()) {
+            if (champName.empty()) throw std::runtime_error("--skill-order needs --champ");
+            const ChampionKit* sk = lib.find(champName);
+            if (!sk || !lib.setSkillOrder(champName, skillOrder, lib.scenarioFor(*sk).level))
+                throw std::runtime_error("--skill-order " + skillOrder + ": unknown champion or slot");
         }
     } catch (const std::exception& e) {
         simio::err() << "error: " << e.what() << "\n";
