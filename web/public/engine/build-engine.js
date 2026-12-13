@@ -24,6 +24,7 @@ var DeepEngine = (() => {
   __export(build_engine_exports, {
     ALLY_AUGMENTS: () => ALLY_AUGMENTS,
     ANTI_HEAL: () => ANTI_HEAL,
+    ANTI_SHIELD: () => ANTI_SHIELD,
     AUGMENT_ITEMS: () => AUGMENT_ITEMS,
     AUGMENT_OPENS: () => AUGMENT_OPENS,
     AUGMENT_SCREENS: () => AUGMENT_SCREENS,
@@ -37846,6 +37847,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ enemies who fight with auto attacks, counted by what they built (attackerCount: mostly attack-speed or crit legendaries, the Marksman class only before their first; Nico 2026-12-11, no class generalizations; armor works as well on those teams: research/generalizations/armor_vs_attackers.py)." },
     bootsTradeoff: { source: "assumption", on: true, why: "Mercury's Treads and Plated Steelcaps are proven counters (they cut the damage taken of their type), but that says nothing about the boots they replace. Where the simulator has the champion losing 1%+ damage per fight when they replace its own boots even against a whole team of the damage type they answer (five mages, five marksmen; research/counter-items/boots_tradeoff.py, level 11, its first two legendaries), they stay an option under the path, not a swap (Nico 2026-12-04: 'merc treads or steel caps ... on champs that poke or deal damage. Not sure if damage/omnivamp tradeoff is worth it'). 114 champions measured: every Sorcerer's Shoes champion but one loses (median -5.4% with Mercury's, -3.3% with Steelcaps: Xerath, Ziggs, Viktor...), while Gluttonous Greaves, Swiftness and Ionian champions mostly gain (fighters +4.9% with Mercury's). 1% is the gap at which the simulator orders a champion's items as real games do (upgrade_timing FLOOR). Nico approved simulator breakpoints for item choices 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine'). Estimated." },
     mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
+    dataCounters: { source: "data", on: true, why: "Each proven counter's legendary is chosen by data, not a fixed item (Nico 2026-12-13: 'Try to remove all rules like this and replace with data', after Xayah got Kaenic Rookern vs magic though her own players do better with Mercurial Scimitar): against a lit proven threat, the legendary with that threat's stat (magic resist vs magic-heavy teams, armor vs auto attackers, %-health damage vs high health) that the champion's own real games score highest (itemScore), of the card build's damage type (neutral items for a build of neither type, or when no item of its type has data), bought in 2%+ of its games. It is that situation's swap; the stat's other legendaries stay pointers. The mechanism test passed for magic resist items in general (research/counter-items Step 3: -6 +- 2 pts magic share taken, placebo -2 +- 1) and for any armor item vs 2+ marksmen, so the stat is the proven part and the champion's data picks the item. Champions with no such item in their data keep the earlier picks (the fixed Kaenic/Spirit Visage/Mercury's list, armorVsMarksmen, hpCounters). Shields the same way (Nico 2026-12-13, 'Serpent not recommended la illusion'): with 2+ shielding enemies, a shield augment or La Ilusion, a champion whose card lists no anti-shield item gets its own players' Shield Reaver item (2%+ of games, the build's damage type) as the 'Vs shields' option; shieldReaver and headlinerItems then treat it as before." },
     armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
     pairOwnKind: { source: "data", on: true, why: "A pooled augment -> item pattern needs the champion's own kind (mages, mixed, physical-damage, by typeShare) to build the item at least as often as the least-built approved pair (12%, Overflow -> Actualizer), and its numbers are the kind's own: Steel Your Heart -> Overlord's Bloodmail is 21% pooled, carried by physical-damage holders (63 of 129), 4% on mages (9 of 214), so Amumu, Maokai and Sylas were shown it as a real swap (practice game self-play 2026-11-29; data/augment-items.json classes)." },
@@ -37966,6 +37968,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
     augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
     shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield: champions that shield a lot (simulator shield per fight on their usual build, top fifth; match data has no shield stat; Riot's Enchanter class only for a champion not measured yet or whose kit shield the simulator doesn't produce yet; archive: Serpent's Fang buyers lose nothing where this fires (49.3 vs 49.3) and 4.9 pts where it doesn't, the class count split them the other way; Nico 2026-12-11, no class generalizations) or owners of shield items. Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
+    headlinerSwap: { source: "assumption", on: true, why: "La Ilusion's anti-shield item (shieldReaver) is the first swap of the game, past dataVeto and clearLeadBar (Nico 2026-12-13: 'Serpent not recommended la illusion'; 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain ... or la ilusion'). Those two bars read the champion's real games, and real games carry no trace of the headliner (no augment id or mutator in match data, checked 2026-12-13 on 1,355 archive games), so they can't speak for a La Ilusion game. Estimated from the headliner's own numbers (research/headliners #13): about 7,500 candle shield a minute per team at 14:00, of which Serpent's Fang cuts about 1,470 a minute (melee; 35% instead of 50% ranged) against a median 1,840 damage a minute per player. Only champions whose own players build a Shield Reaver item (2%+ of games, the build's damage type: dataCounters). Estimated; Nico decides (he asked for it)." },
     shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain, Don't Change the Channel or Escape Plan (Nico 2026-12-07: 'Escape plan on enemy (or multiple) should also consider serpents fang'; 5v5 simulator: an enemy's Escape Plan is worth +6 to +11 pts to their team, Serpent's Fang wins back about +1, a second holder adds nothing; the archive is neutral, -2.1 vs -2.4 pts, n 50; the reason line counts the holders) lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
     counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who heal a lot (healerCount: a sustain item, or with kitHealers a champion whose kit heals a lot) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
     dctcStrength: { source: "data", on: true, why: "An enemy's Don't Change the Channel lights 'Vs shields' (shieldAugments) only on champions whose channel shield is strong: 1,000+ shield per fight in the simulator (usual build, five enemies) and AramHex holders not doing worse than the champion's average (Aurelion Sol 1,705 per fight, +4.3 pts on 720k games; Nunu; Rammus). Xerath, Katarina, Vladimir and Sion shield a lot in the simulator but their holders win less, so they no longer light it. Nico 2026-12-06: 'serpents fang also considers don't change the channel along with effectiveness on champ using it (asol extremely powerful with q not ending)'. In 5v5 the simulator has an enemy Aurelion Sol's channel shield worth +4 pts to his team; Serpent's Fang wins back only about +0.6 of them (Zed, Draven; within noise), so it stays a pointer, not a swap. research/augment-interactions/dctc_strength.py -> web/src/data/dctc-strength.json. Estimated." },
@@ -38537,6 +38540,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var TANKY = /* @__PURE__ */ new Set(["Vanguard", "Warden", "Juggernaut"]);
   var BURSTY = /* @__PURE__ */ new Set(["Burst", "Assassin"]);
   var CATCH = /* @__PURE__ */ new Set(["Catcher", "Vanguard"]);
+  var ANTI_SHIELD = /* @__PURE__ */ new Set([6695]);
   var ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075, 3033, 3123, 3165, 3916, 6609]);
   var REACTIVE_ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075]);
   var SUSTAIN_ITEMS = /* @__PURE__ */ new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
@@ -38662,7 +38666,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return v ? v[0] : null;
   }
   var RESIST_AUGMENTS = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
-  function situational(champ, k, fit, enemies, taken, skip, augName = (id) => `#${id}`, styleItems, allies) {
+  function situational(champ, k, fit, enemies, taken, skip, augName = (id) => `#${id}`, styleItems, allies, headliner) {
     const own = champ?.situational ?? [];
     const prefix = ([...champ?.items ?? [], ...own].find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
     const hasAd = [...champ?.items ?? [], ...champ?.rest ?? [], ...champ?.full ?? []].some((it) => it?.icon && (k.items[String(itemId(it.icon))] ?? []).includes("ad"));
@@ -38702,16 +38706,43 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const builds = [...champ?.items ?? []].some((it) => it?.icon && k.boots.includes(itemId(it.icon)));
     if (RULES.mercuryVsMagic.on && t["Vs magic damage"] && builds && k.recipes[MERCURY] && ![...own, ...extra].some((it) => itemId(it.icon) === MERCURY))
       extra.push({ name: k.recipes[MERCURY][0], icon: `${prefix}${22e4 + MERCURY}.png`, when: "Vs magic damage" });
+    const legendary = (id) => (k.recipes[id]?.[1] ?? 0) >= 2e3 && !k.boots.includes(id);
+    const tagsOf = (id) => k.items[String(id)] ?? [];
+    const pureOf = (id) => {
+      const x = tagsOf(id);
+      return x.includes("ad") && !x.includes("ap") ? "ad" : x.includes("ap") && !x.includes("ad") ? "ap" : "";
+    };
+    const dataPick = {};
+    if (RULES.dataCounters.on && champ) {
+      const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ.id)] ?? ""] ?? {};
+      const rare = new Set(champ.rareItems ?? []);
+      const cardTags = [...champ.items ?? [], ...champ.rest ?? [], ...champ.full ?? []].map((it) => pureOf(itemId(it.icon)));
+      const nAp = cardTags.filter((x) => x === "ap").length, nAd = cardTags.filter((x) => x === "ad").length;
+      const type = champ.builds?.[0]?.style === "enchanter" ? "" : nAp > nAd ? "ap" : nAd > nAp ? "ad" : "";
+      const stats = [["Vs magic damage", (id) => tagsOf(id).includes("mr")], ["Vs auto attacks", (id) => tagsOf(id).includes("armor")], ["Vs high health", (id) => HP_ITEMS.has(id)], ["Vs shields", (id) => ANTI_SHIELD.has(id)]];
+      const shieldsLit = !!t["Vs shields"] || RULES.headlinerItems.on && headlinerKey(headliner) === "lailusion";
+      for (const [when, fits] of stats) {
+        if (when === "Vs shields" ? !shieldsLit : !t[when]) continue;
+        const cands = Object.entries(row).map(([i, v]) => [Number(i), v[0]]).filter(([i]) => legendary(i) && fits(i) && !skip.has(i) && !rare.has(i) && !!k.recipes[i]);
+        const typed = cands.filter(([i]) => pureOf(i) === type);
+        const pool = (typed.length ? typed : cands.filter(([i]) => pureOf(i) === "")).sort((x, y) => y[1] - x[1] || x[0] - y[0]);
+        if (!pool.length) continue;
+        const id = pool[0][0];
+        dataPick[when] = id;
+        if (![...own, ...extra].some((it) => !Array.isArray(it.augments) && itemId(it.icon) === id))
+          extra.push({ name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png`, when });
+      }
+    }
     const armorItem = (id) => (k.items[String(id)] ?? []).includes("armor") && (k.recipes[id]?.[1] ?? 0) >= 2e3 && !k.boots.includes(id);
     const plain = (it) => !Array.isArray(it.augments);
-    if (RULES.armorVsMarksmen.on && t["Vs auto attacks"] && ![...own, ...extra].some((it) => plain(it) && armorItem(itemId(it.icon)))) {
+    if (RULES.armorVsMarksmen.on && t["Vs auto attacks"] && dataPick["Vs auto attacks"] == null && ![...own, ...extra].some((it) => plain(it) && armorItem(itemId(it.icon)))) {
       const inCore = new Set((champ?.items ?? []).map((it) => itemId(it.icon)));
       const augLit = (id) => [...own, ...extra].some((it) => !plain(it) && itemId(it.icon) === id && it.augments.some((a) => taken.includes(Number(a))));
       const pick = [...champ?.rest ?? [], ...champ?.full ?? [], ...champ?.later ?? [], ...(champ?.laterSlots ?? []).flatMap((x) => x.items), ...own.filter((it) => !plain(it))].find((it) => it?.icon && armorItem(itemId(it.icon)) && !inCore.has(itemId(it.icon)) && !skip.has(itemId(it.icon)));
       if (pick && !augLit(itemId(pick.icon))) extra.push({ name: pick.name, icon: pick.icon, when: "Vs auto attacks" });
     }
     const hpProven = PROVEN.find((p) => p.when === "Vs high health").items;
-    if (RULES.hpCounters.on && t["Vs high health"] && ![...own, ...extra].some((it) => plain(it) && HP_ITEMS.has(itemId(it.icon)))) {
+    if (RULES.hpCounters.on && t["Vs high health"] && dataPick["Vs high health"] == null && ![...own, ...extra].some((it) => plain(it) && HP_ITEMS.has(itemId(it.icon)))) {
       const inCore = new Set((champ?.items ?? []).map((it) => itemId(it.icon)));
       const pure = (i) => {
         const t2 = k.items[String(i)] ?? [];
@@ -38747,8 +38778,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const kit = cc || reaver || wounds || !!answer;
       if (RULES.provenCounters.on) {
         for (const p of PROVEN) {
+          if (!t[p.when]) continue;
+          const pick = dataPick[p.when];
+          if (pick != null && legendary(id)) {
+            if (id === pick) {
+              why = t[p.when];
+              proven = true;
+            }
+            continue;
+          }
           const fitsItem = p.items === "armor" ? armor(id) : p.items.includes(id);
-          if (!fitsItem || !t[p.when]) continue;
+          if (!fitsItem) continue;
           if (p.when === it.when || p.items === "armor") {
             why = t[p.when];
             proven = true;
@@ -40424,14 +40464,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const inPath = new Set(path.map((it) => itemId(it.icon)));
     const ownStyles = picks?.builds ? picks.builds[keyIn(picks.builds, game.champ) ?? ""] ?? [] : [];
     const styleItems = new Set(ownStyles.flatMap(([, , b, c, l]) => [...b, ...c, ...l]).map(ownedId));
-    const all = (k ? situational(champ, k, fit, game.enemies ?? [], taken, owned, augName, styleItems, game.allies) : []).filter((x) => !ultGated(x));
+    const all = (k ? situational(champ, k, fit, game.enemies ?? [], taken, owned, augName, styleItems, game.allies, game.headliner) : []).filter((x) => !ultGated(x));
     const hlWhy = { lailusion: ["Vs shields", "La Ilusion: candles shield the enemy team."], cafecuties: ["Vs healing", "Cafe Cuties: health relics heal more."] };
     const hl = RULES.headlinerItems.on ? hlWhy[headlinerKey(game.headliner)] : void 0;
+    const hlSwap = /* @__PURE__ */ new Set();
     if (hl) {
       for (const it of all) if (it.when === hl[0] && !it.why) {
         it.why = hl[1];
         applied("headlinerItems");
-        if (hl[0] === "Vs shields" && RULES.shieldReaver.on) it.kit = true;
+        if (hl[0] === "Vs shields" && RULES.shieldReaver.on) {
+          it.kit = true;
+          if (RULES.headlinerSwap.on) hlSwap.add(itemId(it.icon));
+        }
       }
     }
     if (RULES.vowPartner.on && k?.recipes[KNIGHTS_VOW] && !inPath.has(KNIGHTS_VOW) && !owned.has(KNIGHTS_VOW)) {
@@ -40497,7 +40541,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
     if (resists.length && candidates.some(boosted)) applied("resistAugmentSwaps");
     let bootsHeld = 0;
-    for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x))]) {
+    const hlForced = (x) => hlSwap.has(itemId(x.icon));
+    if (candidates.some(hlForced)) applied("headlinerSwap");
+    for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x) && hlForced(x)), ...candidates.filter((x) => !boosted(x) && !hlForced(x))]) {
       const id = itemId(it.icon);
       const ownedClash = [...owned].find((o) => rules.clash(o, id));
       if (ownedClash !== void 0 && !path.some((p) => itemId(p.icon) === ownedClash && !isOwned(p))) {
@@ -40533,11 +40579,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       }
       if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
         const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, it.augments ?? []);
-        if (!it.aug && r && dataVeto(game.champ, id, itemId(r.icon))) {
+        if (!it.aug && r && !hlForced(it) && dataVeto(game.champ, id, itemId(r.icon))) {
           applied("dataVeto");
           continue;
         }
-        if (RULES.clearLeadBar.on && !it.aug && !it.proven && r && !clearLead(game.champ, id, itemId(r.icon))) {
+        if (RULES.clearLeadBar.on && !it.aug && !it.proven && r && !hlForced(it) && !clearLead(game.champ, id, itemId(r.icon))) {
           applied("clearLeadBar");
           if (pointers.length < 1 && !swaps.some((x) => x.label === situationLabel(it.when))) pointers.push({ item: it, why: it.why, replaces: r, label: situationLabel(it.when) });
           continue;
@@ -40640,7 +40686,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const btype = nType("ap") > nType("ad") ? "ap" : nType("ad") > nType("ap") ? "ad" : "";
       const realRow = REAL_LEAD.champions[REAL_LEAD.keys[champKey(game.champ)] ?? ""] ?? {};
       const subs = RULES.substitutes.on ? k.substitutes ?? [] : [];
-      const statOf = (id) => PROVEN[0].items !== "armor" && PROVEN[0].items.includes(id) ? "mr" : tg(id).includes("armor") ? "armor" : "";
+      const statOf = (id, when) => when === "Vs magic damage" && tg(id).includes("mr") ? "mr" : when === "Vs auto attacks" && tg(id).includes("armor") ? "armor" : PROVEN[0].items !== "armor" && PROVEN[0].items.includes(id) ? "mr" : tg(id).includes("armor") ? "armor" : "";
       const bestAnswer = (it, stat2) => {
         const id = itemId(it.icon);
         if (!stat2 || bootIds.has(id)) return it;
@@ -40663,7 +40709,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       };
       for (const it0 of [...candidates.filter(boosted), ...candidates.filter((x) => !boosted(x))]) {
         if (!it0.proven || it0.aug) continue;
-        const stat2 = statOf(itemId(it0.icon));
+        const stat2 = statOf(itemId(it0.icon), it0.when);
         const it = bestAnswer(it0, stat2);
         const id = itemId(it.icon);
         if (owned.has(id) || owned.has(ownedId(id))) continue;

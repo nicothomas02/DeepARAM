@@ -393,7 +393,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
 }
 
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
-                const AugName& aug_name0, const NumSet* style_items, const Val& allies) {
+                const AugName& aug_name0, const NumSet* style_items, const Val& allies, const Val& headliner) {
   const AugName aug_name = or_default_name(aug_name0);
   const Val own = arr_or_empty(champ.get("situational"));
   const Val c_items = arr_or_empty(champ.get("items")), c_rest = arr_or_empty(champ.get("rest")), c_full = arr_or_empty(champ.get("full"));
@@ -512,13 +512,60 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     if (!listed)
       extra.push_back(Val::obj({{"name", recipes.get(MERCURY).get(0)}, {"icon", prefix + js::num_str(220000 + MERCURY) + ".png"}, {"when", "Vs magic damage"}}));
   }
+  // dataCounters (TS rule text): each lit proven threat's legendary answer is the champion's best real-scored item with
+  // that stat, of the card build's damage type; the fixed picks below only run where the champion has none in its data
+  auto legendary = [&](double id) { return js::coalesce(recipes.get(id).get(1), Val(0)).num() >= 2000 && !has_num(boots, id); };
+  auto pure_of = [&](double i) -> std::string {
+    const Val tg = tags_of(k, i);
+    const bool ad = has_str(tg, "ad"), ap = has_str(tg, "ap");
+    return ad && !ap ? "ad" : ap && !ad ? "ap" : "";
+  };
+  std::map<std::string, double> pick_of;
+  if (rule("dataCounters") && champ.truthy()) {
+    static const Val lead = data("item-real-lead");
+    const Val& cid = lead.get("keys").get(champ_key(js::to_string(js::coalesce(champ.get("id"), Val("")))));
+    const Val row = cid.is_str() ? lead.get("champions").get(cid.str()) : Val();
+    NumSet rare;
+    for (const auto& r : arr_or_empty(champ.get("rareItems")).items()) rare.add(r.num());
+    int n_ap = 0, n_ad = 0;
+    for (const auto& it : cat({c_items, c_rest, c_full})) {
+      const std::string pt = pure_of(item_id(it.get("icon")));
+      if (pt == "ap") ++n_ap; else if (pt == "ad") ++n_ad;
+    }
+    const bool enchanter = js::strict_eq(champ.get("builds").get(0).get("style"), Val("enchanter"));
+    const std::string type = enchanter ? "" : n_ap > n_ad ? "ap" : n_ad > n_ap ? "ad" : "";
+    const std::vector<std::pair<std::string, int>> stats{{"Vs magic damage", 0}, {"Vs auto attacks", 1}, {"Vs high health", 2}, {"Vs shields", 3}};
+    // shields: lit by the triggers or by La Ilusion's candles (headlinerItems)
+    const bool shields_lit = t.get("Vs shields").truthy() || (rule("headlinerItems") && headliner_key(headliner) == "lailusion");
+    for (const auto& [when, kind] : stats) {
+      if (!(kind == 3 ? shields_lit : t.get(when).truthy()) || !row.is_obj()) continue;
+      std::vector<std::pair<double, double>> cands;
+      for (const auto& key : row.keys()) {
+        const double i = std::stod(key);
+        const bool fits = kind == 0 ? has_str(tags_of(k, i), "mr") : kind == 1 ? has_str(tags_of(k, i), "armor") : kind == 2 ? HP_ITEMS.has(i) : ANTI_SHIELD.has(i);
+        if (!legendary(i) || !fits || skip.has(i) || rare.has(i) || !recipes.get(i).truthy()) continue;
+        cands.emplace_back(i, row.get(key).get(0).num());
+      }
+      std::vector<std::pair<double, double>> pool;
+      for (const auto& c : cands) if (pure_of(c.first) == type) pool.push_back(c);
+      if (pool.empty()) for (const auto& c : cands) if (pure_of(c.first).empty()) pool.push_back(c);
+      if (pool.empty()) continue;
+      std::stable_sort(pool.begin(), pool.end(), [](const auto& x, const auto& y) { return x.second != y.second ? x.second > y.second : x.first < y.first; });
+      const double id = pool[0].first;
+      pick_of[when] = id;
+      bool listed = false;
+      for (const auto& it : own_extra()) if (!it.get("augments").is_arr() && item_id(it.get("icon")) == id) { listed = true; break; }
+      if (!listed)
+        extra.push_back(Val::obj({{"name", recipes.get(id).get(0)}, {"icon", prefix + js::num_str(220000 + id) + ".png"}, {"when", when}}));
+    }
+  }
   // Armor vs 2+ marksmen: a champion with no armor item filed as situational gets its own players' first armor
   // legendary (its build lists, in order).
   auto armor_item = [&](double id) {
     return has_str(tags_of(k, id), "armor") && js::coalesce(recipes.get(id).get(1), Val(0)).num() >= 2000 && !has_num(boots, id);
   };
   auto plain = [](const Val& it) { return !it.get("augments").is_arr(); };
-  if (rule("armorVsMarksmen") && t.get("Vs auto attacks").truthy()) {
+  if (rule("armorVsMarksmen") && t.get("Vs auto attacks").truthy() && !pick_of.count("Vs auto attacks")) {
     bool any = false;
     for (const auto& it : own_extra()) if (plain(it) && armor_item(item_id(it.get("icon")))) { any = true; break; }
     if (!any) {
@@ -550,7 +597,7 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     }
   }
   // hpCounters, same pattern: no %-health item filed -> the champion's own players' most bought proven one (bought).
-  if (rule("hpCounters") && t.get("Vs high health").truthy()) {
+  if (rule("hpCounters") && t.get("Vs high health").truthy() && !pick_of.count("Vs high health")) {
     bool any = false;
     for (const auto& it : own_extra()) if (plain(it) && HP_ITEMS.has(item_id(it.get("icon")))) { any = true; break; }
     if (!any) {
@@ -632,8 +679,12 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     const bool kit = cc || reaver || wounds || answer.truthy();
     if (rule("provenCounters")) {
       for (const auto& p : PROVEN()) {
+        if (!t.get(p.when).truthy()) continue;
+        // dataCounters: with a data pick for the situation, it is the one proven legendary (boots keep their own test)
+        const auto pk = pick_of.find(p.when);
+        if (pk != pick_of.end() && legendary(id)) { if (id == pk->second) { why = t.get(p.when); proven = true; } continue; }
         const bool fits_item = p.armor ? armor(id) : includes(p.items, id);
-        if (!fits_item || !t.get(p.when).truthy()) continue;
+        if (!fits_item) continue;
         if (js::strict_eq(Val(p.when), it.get("when")) || p.armor) { why = t.get(p.when); proven = true; }
       }
     }

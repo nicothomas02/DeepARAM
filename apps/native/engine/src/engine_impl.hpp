@@ -151,7 +151,8 @@ double attacker_count(const Val& enemies, const Val& k, const Val& fit);
 bool ally_anti_heal(const Val& allies);
 /** situational(): LitItem[]. `skip` is plan()'s OwnedItems. */
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
-                const AugName& aug_name = nullptr, const NumSet* style_items = nullptr, const Val& allies = Val());
+                const AugName& aug_name = nullptr, const NumSet* style_items = nullptr, const Val& allies = Val(),
+                const Val& headliner = Val());
 /** deadKinds(): item kind -> rule, in JS Map order. */
 StrMap<std::string> dead_kinds(const Ids& taken);
 Val pair_fits(const Val& p, const Val& type_share);  // true, false or null
@@ -206,6 +207,8 @@ inline const NumSet TO_AP{1205, 205};
 inline const NumSet TO_AD{1206, 206};
 /** %-health items filed "Vs tanks" by their shop text: they answer a high-health team (hpCounters). */
 inline const NumSet HP_ITEMS{3153, 3036, 6653};
+/** Items with Shield Reaver (TS ANTI_SHIELD): Serpent's Fang. */
+inline const NumSet ANTI_SHIELD{6695};
 /** TRANSMUTE[id] is set: Transmute Gold/Prismatic/Chaos or Pandora's Box (a random draw, not a choice). */
 bool is_transmute(double id);
 inline const NumSet CRIT_AUGMENTS{1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009};

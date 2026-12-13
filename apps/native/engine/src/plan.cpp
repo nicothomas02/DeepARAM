@@ -320,6 +320,8 @@ struct PlanRun {
   StrMap<std::string> dead;
   bool sealed = false;
   NumSet bootIds;
+  /** headlinerSwap: La Ilusion's anti-shield items (situ -> swap_list). */
+  NumSet hlSwap;
   Val slotRows;  // null or an array of {slot, it, alts}
   Val forced = Val(nullptr);
 
@@ -2595,7 +2597,7 @@ void PlanRun::situ() {
       for (const Val& x : each(js::coalesce(picks.get("builds").get(key_in_or(picks.get("builds"), gchamp)), Val::arr())))
         for (int j : {2, 3, 4})
           for (const Val& i : each(x.get(j))) styleItems.add(owned_id(i.num()));
-    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems, game.get("allies")) : Val::arr();
+    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems, game.get("allies"), game.get("headliner")) : Val::arr();
     all.clear();
     for (const Val& x : each(s)) if (!ult_gated(x)) all.push_back(x);
   }
@@ -2612,7 +2614,11 @@ void PlanRun::situ() {
           it.set("why", Val(text));
           applied("headlinerItems");
           // shieldReaver: La Ilusion's candles make the anti-shield item a real swap
-          if (std::string_view(when) == "Vs shields" && rule("shieldReaver")) it.set("kit", true);
+          if (std::string_view(when) == "Vs shields" && rule("shieldReaver")) {
+            it.set("kit", true);
+            // headlinerSwap: first among the swaps, past dataVeto and clearLeadBar
+            if (rule("headlinerSwap")) hlSwap.add(iid(it));
+          }
         }
   }
   // Knight's Vow (vowPartner): a frontliner or enchanter heals off an ally who shreds the enemy's frontline
@@ -2763,9 +2769,12 @@ void PlanRun::swap_list() {
     for (const Val& x : candidates) if (boosted(x)) { any = true; break; }
     if (any) applied("resistAugmentSwaps");
   }
+  const auto hlForced = [&](const Val& x) { return hlSwap.has(iid(x)); };
+  for (const Val& x : candidates) if (hlForced(x)) { applied("headlinerSwap"); break; }
   Arr ordered;
   for (const Val& x : candidates) if (x.get("why").truthy() && boosted(x)) ordered.push_back(x);
-  for (const Val& x : candidates) if (!boosted(x)) ordered.push_back(x);
+  for (const Val& x : candidates) if (!boosted(x) && hlForced(x)) ordered.push_back(x);
+  for (const Val& x : candidates) if (!boosted(x) && !hlForced(x)) ordered.push_back(x);
   double bootsHeld = 0;
   for (const Val& it : ordered) {
     const double id = iid(it);
@@ -2843,10 +2852,11 @@ void PlanRun::swap_list() {
       for (const Val& a : each(it.get("augments"))) by.push_back(a.num());
       const Val r = target(id, claimed, isAug && !proven && !kit, by);
       // dataVeto: a counter or kit swap gives way where the champion's own real games clearly favour what it replaces
-      if (!isAug && r.truthy() && data_veto(gchamp, id, iid(r))) { applied("dataVeto"); continue; }
+      // (headlinerSwap: real games carry no headliner, so their scores don't speak for this game's)
+      if (!isAug && r.truthy() && !hlForced(it) && data_veto(gchamp, id, iid(r))) { applied("dataVeto"); continue; }
       // clearLeadBar: a kit answer that passed no mechanism test replaces a planned item only with a clear real lead
       // over it; else it stays an option under the path
-      if (rule("clearLeadBar") && !isAug && !proven && r.truthy() && !clear_lead(gchamp, id, iid(r))) {
+      if (rule("clearLeadBar") && !isAug && !proven && r.truthy() && !hlForced(it) && !clear_lead(gchamp, id, iid(r))) {
         applied("clearLeadBar");
         if (pointers.size() < 1) {
           const std::string label = situation_label(it.get("when"));
@@ -3091,7 +3101,12 @@ void PlanRun::full_build_swap() {
   const Val realRow = realKey.is_str() ? realLead.get("champions").get(realKey.str()) : Val();
   const Val subs = rule("substitutes") ? k.get("substitutes") : Val();
   static const NumSet PROVEN_MR{2504, 3065, 3111};  // PROVEN "Vs magic damage" items
-  auto stat_of = [&](double id) -> std::string { return PROVEN_MR.has(id) ? "mr" : has_str(tags(id), "armor") ? "armor" : ""; };
+  // (dataCounters: the situation names the stat, so a data-picked MR item such as Mercurial Scimitar counts as MR)
+  auto stat_of = [&](double id, const Val& when) -> std::string {
+    if (js::strict_eq(when, Val("Vs magic damage")) && has_str(tags(id), "mr")) return "mr";
+    if (js::strict_eq(when, Val("Vs auto attacks")) && has_str(tags(id), "armor")) return "armor";
+    return PROVEN_MR.has(id) ? "mr" : has_str(tags(id), "armor") ? "armor" : "";
+  };
   auto best_answer = [&](const Val& it, const std::string& stat) -> Val {
     const double id = iid(it);
     if (stat.empty() || bootIds.has(id)) return it;
@@ -3120,7 +3135,7 @@ void PlanRun::full_build_swap() {
   };
   for (const Val& it0 : swapOrdered) {
     if (!it0.get("proven").truthy() || it0.get("aug").truthy()) continue;
-    const std::string stat = stat_of(iid(it0));
+    const std::string stat = stat_of(iid(it0), it0.get("when"));
     const Val it = best_answer(it0, stat);
     const double id = iid(it);
     if (owned.has(id) || owned.has(owned_id(id))) continue;
