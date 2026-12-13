@@ -1557,6 +1557,21 @@
     const byScore = nextRanked.map((x, j) => ({ x, j, s: scoreOf.get(itemId(x.icon ?? "") % 10000)?.score ?? -Infinity }));
     byScore.sort((a, b) => b.s - a.s || a.j - b.j);
     nextRanked.splice(0, nextRanked.length, ...byScore.map((r) => r.x));
+    // The engine's Next stays on top unless the option above it has a clear lead (engine clearLeadBar, Nico 2026-12-13:
+    // "Maybe make items less reactive. Closer to default build unless noticeable advantage"): a reason from this game
+    // (the reasons a rare item needs: a lit situation, a passed breakpoint, an augment you took), or the champion's
+    // own real games favouring it by more than CLEAR_LEAD_MARGIN points plus twice the combined error (E.clearLead).
+    // A higher DeepScore alone isn't one: an item's score counts the games it's held at the end, so a single item's
+    // score beats the cores it would displace without its buyers winning more (Gwen check 2026-12-13: in 58 champions
+    // the list opened on such an item; archive buyers +2.6 +- 6.6 pts). This also keeps Next on an item whose part you
+    // hold (engine heldPartSticky, Nico: "Stop changing item recommended if different component"). Replay of Nico's
+    // 54 archived app games (1,975 moments): the top left the engine's Next 44.6% of the time before, 21.8% after,
+    // and the top was his actual next item 26.7% before, 37.4% after.
+    const topId = nextRanked[0]?.icon ? itemId(nextRanked[0].icon) % 10000 : -1;
+    if (plannedId >= 0 && !bootIds.has(plannedId) && topId !== plannedId && !reasoned(topId) && !(E.clearLead && E.clearLead(String(game?.champ ?? ""), topId, plannedId))) {
+      const j = nextRanked.findIndex((x) => itemId(x.icon ?? "") % 10000 === plannedId);
+      if (j > 0) nextRanked.unshift(...nextRanked.splice(j, 1));
+    }
     // The list's top leads (Nico 2026-12-11 card "List's top item leads"; Akshan: the arrow sat on Greaves while the
     // list ranked Infinity Edge first): the arrow, Buy now and the dead-shop box follow the first item of "Next item,
     // best first". Boots have no DeepScore, so they lead only when the build's own timing calls them: the engine

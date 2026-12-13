@@ -58,6 +58,12 @@ bool score_beats(const std::string& champ, double a, double b, double margin = D
   if (!x || !y) return false;
   return x->first - y->first > margin + 2 * std::sqrt(x->second * x->second + y->second * y->second);
 }
+/** clearLeadBar (TS CLEAR_LEAD_MARGIN): points by which an alternative's real lead must beat the default item's, past
+ *  twice their combined error, before Next leaves the default path for it. */
+constexpr double CLEAR_LEAD_MARGIN = 1;
+/** clearLeadBar's one test (TS clearLead): the champion's own real games favour the alternative `alt` over the default
+ *  item `base` by more than CLEAR_LEAD_MARGIN points plus twice their combined error; false without data on either. */
+bool clear_lead(const std::string& champ, double alt, double base) { return score_beats(champ, alt, base, CLEAR_LEAD_MARGIN); }
 /** dataVeto (TS dataVeto): the champion's own real games clearly favour `planned` over the swap `id`. */
 bool data_veto(const std::string& champ, double id, double planned) { return rule("dataVeto") && score_beats(champ, planned, id); }
 /** augmentRealGate (TS): real games clearly favour item `a` over `b` (scoreBeats with no extra margin). */
@@ -730,6 +736,7 @@ struct PlanRun {
   void swap_list();
   void swaps_in_path();
   void full_build_swap();
+  void held_part_sticky();
   std::string why_of(const Val& it, size_t i);
   void tips_part();
   void shop_tips();
@@ -2814,6 +2821,18 @@ void PlanRun::swap_list() {
       const Val r = target(id, claimed, isAug && !proven && !kit, by);
       // dataVeto: a counter or kit swap gives way where the champion's own real games clearly favour what it replaces
       if (!isAug && r.truthy() && data_veto(gchamp, id, iid(r))) { applied("dataVeto"); continue; }
+      // clearLeadBar: a kit answer that passed no mechanism test replaces a planned item only with a clear real lead
+      // over it; else it stays an option under the path
+      if (rule("clearLeadBar") && !isAug && !proven && r.truthy() && !clear_lead(gchamp, id, iid(r))) {
+        applied("clearLeadBar");
+        if (pointers.size() < 1) {
+          const std::string label = situation_label(it.get("when"));
+          bool dup = false;
+          for (const Val& x : swaps) if (x.get("label").is_str() && x.get("label").str() == label) { dup = true; break; }
+          if (!dup) pointers.push_back(Val::obj({{"item", it}, {"why", it.get("why")}, {"replaces", r}, {"label", Val(label)}}));
+        }
+        continue;
+      }
       if (r.truthy()) claimed.add(r);
       swaps.push_back(Val::obj({{"item", it},
                                 {"replaces", r},
@@ -2979,6 +2998,43 @@ void PlanRun::swaps_in_path() {
 }
 
 // fullBuildSwap (build-engine.ts): every path item is bought, so a lit proven counter takes an owned item's place
+// heldPartSticky (rule text): a part you hold keeps Next on the unbought path item it builds into
+void PlanRun::held_part_sticky() {
+  if (!(rule("heldPartSticky") && k.truthy() && !fullSwap && !next.empty())) return;
+  Ids held;
+  for (double i : owned.list())
+    if (!bootIds.has(i) && i != TEAR_OF_THE_GODDESS && cost(i) > 0 && cost(i) < 2000) held.push_back(i);
+  auto uses = [&](const Val& it) {
+    const NumSet& ps = parts_of(iid(it));
+    for (double h : held) if (ps.has(h)) return true;
+    return false;
+  };
+  const Val n0 = next[0];
+  if (held.empty() || bootIds.has(iid(n0)) || uses(n0)) return;
+  auto ds = [&](const Val& it) { const auto r = item_score(gchamp, owned_id(iid(it))); return r ? r->first : -INF; };
+  Arr cands;
+  for (const Val& it : path) if (!is_owned(it) && !bootIds.has(iid(it)) && uses(it)) cands.push_back(it);
+  if (cands.empty()) return;
+  auto pathIdx = [&](const Val& x) { return ref_index(path, x); };
+  js::sort_by(cands, [&](const Val& x, const Val& y) {
+    const double d = order_at(x) - order_at(y);
+    if (d != 0 && !std::isnan(d)) return d;
+    const double e = ds(y) - ds(x);
+    if (e != 0 && !std::isnan(e)) return e;
+    return pathIdx(x) - pathIdx(y);
+  });
+  const Val cand = cands[0];
+  auto strong = [&](const Val& it) { return reason(it).truthy() || is_pen(it) || aug_pulled(owned_id(iid(it))); };
+  if (strong(n0) && !reason(cand).truthy()) return;
+  // ...or to one the champion's real games clearly favour over it (clearLeadBar)
+  if (rule("clearLeadBar") && clear_lead(gchamp, owned_id(iid(n0)), owned_id(iid(cand)))) { applied("clearLeadBar"); return; }
+  Arr nx{cand};
+  for (const Val& x : next) if (iid(x) != iid(cand)) nx.push_back(x);
+  if (nx.size() > 2) nx.resize(2);
+  next = nx;
+  applied("heldPartSticky");
+}
+
 void PlanRun::full_build_swap() {
   if (!(rule("fullBuildSwap") && k.truthy() && next.empty() && !path.empty())) return;
   for (const Val& p : path) if (!is_owned(p)) return;
@@ -3028,7 +3084,7 @@ void PlanRun::full_build_swap() {
         for (double o : owned.list()) if (role_pair(gkey, o, x, subs)) { pair = true; break; }
         if (pair) continue;
         const double sc = realRow.get(key).get(0).num();
-        if (sc > top) { top = sc; best = x; }
+        if (sc > top && clear_lead(gchamp, x, id)) { top = sc; best = x; }
       }
     if (best < 0) return it;
     double icon = 220000 + best;
@@ -3742,6 +3798,7 @@ Val plan(const Val& input) {
   p.swap_list();
   p.swaps_in_path();
   p.full_build_swap();
+  p.held_part_sticky();
   for (size_t i = 0; i < p.path.size(); ++i) p.why.push_back(p.why_of(p.path[i], i));
   p.tips_part();
   return p.result();
