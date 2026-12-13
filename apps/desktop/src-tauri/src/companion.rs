@@ -759,11 +759,19 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     };
     let items = items_of(row);
     // The enemy champions and the items they've bought, as the scoreboard shows them (no names), for the item tip.
-    let enemies: Vec<Value> = players
+    let mut enemies: Vec<Value> = players
         .iter()
         .filter(|p| p.get("team").and_then(Value::as_str).is_some_and(|x| x != team))
         .map(|p| json!({ "champ": steady.champ(p), "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) }))
         .collect();
+    // Owner build only, as the Tab scoreboard reads are: the augments read off each enemy's scoreboard row (augment
+    // ids, tabaugs.rs), for the engine's enemy-augment rules (Serpent's Fang vs Big Brain, anti-heal vs Still Here).
+    if app.path().app_data_dir().is_ok_and(|d| crate::owner_dir(&d)) {
+        if let Some(side) = crate::tabaugs::enemy_side(&team) {
+            let rows = app.state::<ingame::Shared>().lock().unwrap().tab.rows(side);
+            crate::tabaugs::attach(&mut enemies, &rows);
+        }
+    }
     // Teammates' champions, items and levels: Ornn's Masterwork upgrades (the slot-1 cue), and an ally's anti-heal
     // counting toward yours (the engine ignores items where it doesn't use them). A regular teammate also carries their
     // chance of bringing anti-heal from the owner's own games with them (duoCover; only where the owner's file exists).
