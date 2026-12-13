@@ -3082,6 +3082,20 @@ void PlanRun::held_part_sticky() {
   if (strong(n0) && !reason(cand).truthy()) return;
   // ...or to one the champion's real games clearly favour over it (clearLeadBar)
   if (rule("clearLeadBar") && clear_lead(gchamp, owned_id(iid(n0)), owned_id(iid(cand)))) { applied("clearLeadBar"); return; }
+  // ...and to an item an augment you hold rushes over a held part's item that only answers the game (rushBeatsParts)
+  if (rule("rushBeatsParts")) {
+    bool n0Rush = false, candRush = false;
+    for (const auto& r : rushed) {
+      if (!r.sim && iid(r.item) == iid(n0)) n0Rush = true;
+      if (iid(r.item) == iid(cand)) candRush = true;
+    }
+    if (n0Rush && !candRush) {
+      Arr nx{n0, cand};
+      next = nx;
+      applied("rushBeatsParts");
+      return;
+    }
+  }
   Arr nx{cand};
   for (const Val& x : next) if (iid(x) != iid(cand)) nx.push_back(x);
   if (nx.size() > 2) nx.resize(2);

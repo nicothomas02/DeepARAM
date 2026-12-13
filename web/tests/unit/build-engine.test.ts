@@ -1404,6 +1404,22 @@ describe("build engine", () => {
     expect(named).toBe(earlier);
   }, 60_000);
 
+  it("an item an augment you hold rushes keeps Next over a held part's item that only answers the game (rushBeatsParts)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "Irelia")!;
+    // Irelia 2026-12-13: Steel Your Heart taken, Vampiric Scepter + Dagger held, a tanky team lights BotRK (vs high health)
+    const enemies = [["Leona", [3084, 3070, 3111, 1028]], ["Urgot", [3084, 3083, 1001, 1036]], ["TwistedFate", [6655, 1001, 3100]], ["Yasuo", [1038, 3006, 6673, 1018]], ["Seraphine", [3118, 3147]]]
+      .map(([champ, items]) => ({ champ: champ as string, items: items as number[], level: 8 }));
+    const at = () => plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: "Irelia", items: [3074, 1053, 1042, 1001], enemies, level: 8 }, taken: [2140, 1152] });
+    const p = at();
+    expect(p.rules).toContain("augmentRush");
+    expect(p.rules).toContain("rushBeatsParts");
+    expect(p.next.map((x) => ownedId(itemId(x.icon)))).toEqual([3084, 3153]);
+    RULES.rushBeatsParts.on = false;
+    try { expect(ownedId(itemId(at().next[0].icon))).toBe(3153); } finally { RULES.rushBeatsParts.on = true; }
+  }, 60_000);
+
   it("penetration items (Void Staff...) wait until two legendaries are finished, on every champion (lateBuys: Shaco)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
