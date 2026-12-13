@@ -1472,9 +1472,16 @@
       // median: without a reason a rare item's lead is mostly who buys it (card swaps need 2% for the same reason,
       // held out -25 +- 11 pts below it).
       if (rareIds.has(id) && id !== plannedId && !reasoned(id)) return { score: Math.min(itemDs[id], usualMedian), how: "a rare item on this champion with no reason in this game, held to its usual items' middle" };
+      // An item its players buy after the core (lateItems: median 4th legendary or later) leads a core slot on its own
+      // score only with the same reasons: an item's DeepScore counts games where it's held at the end, so a late item
+      // looks strong next to a core's score (Nico 2026-12-13, Gwen: Void Staff led over Dusk and Dawn, which 53 of 93
+      // archived Gwen players finish first and none Void Staff; the 25 champions whose lead this moves: old lead
+      // bought first by 7 archived players, the new one by 692).
+      if (slot <= 3 && lateIds.has(id) && id !== plannedId && !reasoned(id)) return { score: Math.min(itemDs[id], usualMedian), how: "an item its players buy after the core, with no reason in this game to buy it sooner, held to its usual items' middle" };
       return { score: itemDs[id], how: "the item on this champion" };
     };
     const rareIds = new Set(/** @type {number[]} */ (/** @type {any} */ (champ)?.rareItems ?? []));
+    const lateIds = new Set(/** @type {number[]} */ (/** @type {any} */ (champ)?.lateItems ?? []));
     const litIds = new Set([...(p.pointers ?? []).flatMap((x) => (x.item?.icon ? [itemId(x.item.icon) % 10000] : [])),
       ...(p.breakpoints ?? []).flatMap((b) => (b.passed && b.kind === "item" ? [b.id % 10000] : []))]);
     /** @param {number} id */
