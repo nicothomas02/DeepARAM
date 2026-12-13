@@ -1,0 +1,89 @@
+name: Engine queue
+
+# The engine and simulator merge queue without a Claude session (Nico 2026-12-13, "move things off Claude"): each run
+# takes one step for the first queued pull request (tools/engine-queue/queue.py): bring it up to date with main and give
+# an engine change its version and rebuilt WebAssembly, wait for CI, run the archive before/after check on the XPS
+# (DeepARAM-PC, engine changes only), then squash-merge when all of it is green. A failure, a FLAG or WORSE check, or a
+# snapshot / locked-verdict change without Nico's OK stops the pull request with a label and a comment for Claude.
+# Queue a pull request with the label engine-queue (or <!-- engine-queue: ready --> in its body). engine/merge-queue.md
+# in the project files has the rules.
+#
+# Safety: the PR's own code runs only in the prepare job, which has no PC_GATE_TOKEN. Only branches of this repository
+# are taken. The decide and merge jobs run main's copy of the script.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_run:
+    workflows: ["Tests", "C++ engine parity", "Native app", "Desktop app", "Simulator WASM"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr: { description: "Only look at this pull request (number)", required: false, default: "" }
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  statuses: write
+  checks: read
+  actions: write
+
+concurrency:
+  group: engine-queue
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      action: ${{ steps.d.outputs.action }}
+      pr: ${{ steps.d.outputs.pr }}
+      branch: ${{ steps.d.outputs.branch }}
+      head: ${{ steps.d.outputs.head }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, fetch-depth: 0 }
+      - id: d
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PC_GATE_TOKEN: ${{ secrets.PC_GATE_TOKEN }}
+          QUEUE_PR: ${{ inputs.pr }}
+        run: python3 tools/engine-queue/queue.py decide
+
+  prepare:
+    needs: decide
+    if: needs.decide.outputs.action == 'prepare'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, path: queue }
+      - uses: actions/checkout@v7
+        with: { ref: "${{ needs.decide.outputs.branch }}", path: pr, fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: mymindstorm/setup-emsdk@v16
+        with:
+          version: 4.0.12
+          actions-cache-folder: emsdk-cache
+      - name: Install
+        run: cd pr/web && npm ci --no-audit --no-fund
+      - name: Prepare
+        working-directory: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_BRANCH: ${{ needs.decide.outputs.branch }}
+        run: python3 ../queue/tools/engine-queue/queue.py prepare "${{ needs.decide.outputs.pr }}"
+
+  merge:
+    needs: decide
+    if: needs.decide.outputs.action == 'merge'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, fetch-depth: 0 }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/engine-queue/queue.py merge "${{ needs.decide.outputs.pr }}" "${{ needs.decide.outputs.head }}"
