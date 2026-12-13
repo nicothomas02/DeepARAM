@@ -90,6 +90,8 @@ pub struct State {
     slot_named: [Option<i64>; 6],
     /// Owner recording of the Tab scoreboard's augment cells: when the last was saved (app clock) and how many.
     tab_saved: (f64, u32),
+    /// Augments named by a tooltip on a Tab scoreboard cell this game, for the enemies' augments (tabaugs.rs).
+    pub tab: crate::tabaugs::Board,
     names: Option<Vec<(i64, String)>>,
     /// This game's card reads, for opt-in sharing (sharing::keep_offers): [game seconds, level, cards], and when the
     /// game started (Unix seconds).
@@ -482,6 +484,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.tip_seen = None;
         s.slot_named = [None; 6];
         s.tab_saved = (f64::NEG_INFINITY, 0);
+        s.tab = crate::tabaugs::Board::default();
         s.samples.clear();
         s.next_sample = 0.0;
         s.result = None;
@@ -518,6 +521,8 @@ const RESUME_LOG_AGE: u64 = 240;
 struct Resumed {
     track: augtrack::Tracker,
     headliners: Vec<String>,
+    /// the Tab scoreboard tooltips read so far (enemy augments)
+    tab: crate::tabaugs::Board,
     last_now: f64,
     last_game_time: f64,
 }
@@ -547,6 +552,7 @@ fn replay_inputs(text: &str) -> Option<Resumed> {
     };
     let mut t = augtrack::Tracker::new();
     let mut headliners = Vec::new();
+    let mut tab = crate::tabaugs::Board::default();
     let mut hl = augtrack::Headliner::None;
     let (mut shift, mut last_raw, mut last_now, mut last_gt) = (0.0, f64::NEG_INFINITY, 0.0, None);
     for e in &lines[from..] {
@@ -582,6 +588,10 @@ fn replay_inputs(text: &str) -> Option<Resumed> {
             if let Some(shows) = e.get("shows").and_then(Value::as_i64) {
                 t.hud(f as usize, shows);
             }
+        } else if let (Some(id), Some(cell)) =
+            (e.get("tooltip").and_then(Value::as_i64), e.get("cell").and_then(crate::tabaugs::cell_of))
+        {
+            tab.saw(cell, id);
         } else if let Some(name) = e.get("headliner").and_then(|h| h.get(0)?.as_str()) {
             let mut d = crate::headliner::Detector::default();
             d.lines([name]);
@@ -590,7 +600,7 @@ fn replay_inputs(text: &str) -> Option<Resumed> {
         }
         t.events.clear();
     }
-    Some(Resumed { track: t, headliners, last_now, last_game_time: last_gt? })
+    Some(Resumed { track: t, headliners, tab, last_now, last_game_time: last_gt? })
 }
 
 /// The app started while a game was already running: rebuilds what it knew from this game's input log (owner app
@@ -621,6 +631,7 @@ fn resume(app: &AppHandle, game_time: f64) {
         let since = r.last_now + (game_time - r.last_game_time).max(0.0);
         s.clock = Instant::now().checked_sub(Duration::from_secs_f64(since)).or(s.clock);
         s.track = r.track;
+        s.tab = r.tab;
         s.headliner.lines(r.headliners.iter().map(String::as_str));
         let now = clock(&s);
         input_log(
@@ -767,7 +778,8 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
             .then_some(cards)
     };
     // An augment's tooltip while dead or with Tab held, unless an offer screen is up (Nico 2026-12-05: "tooltips on
-    // augments when possible (often check on death timer)"). Owner only: it is only logged, for now.
+    // augments when possible (often check on death timer)"). Owner only: logged, and one on a Tab scoreboard cell gives
+    // that player's augment to the engine (tabaugs.rs).
     let want = (dead || augscan::tab_held())
         && {
             let state = app.state::<Shared>();
@@ -884,6 +896,10 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
                 let stats: Vec<_> = t.stats.iter().map(|(k, v)| serde_json::json!([k, v])).collect();
                 input_log(app, serde_json::json!({"now": now, "tooltip": t.id, "stats": stats, "cell": cell}));
                 record_tip(app, game_time.max(0.0).round() as u64, t, *cell);
+                // whose augment it is: the enemies' go to the engine with them (companion.rs, tabaugs.rs)
+                if let Some(c) = cell {
+                    s.tab.saw(*c, t.id);
+                }
             }
             // Pandora's Box and Transmute hand out random augments no card screen shows: a tooltip on one of your HUD
             // slots names it (Nico 2026-12-11). Only once one of those is held, and only a slot not named this way yet.
@@ -942,12 +958,16 @@ fn resource_of(active: &Value) -> Option<Value> {
 /// one (Pandora's Box), short ids (the Mayhem ids are these plus 1000 or 12000).
 const RANDOM_DRAW: [i64; 4] = [237, 238, 243, 317];
 
-/// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer.
+/// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer: the cell only when the pointer
+/// was on it both before the screen copy and after the text was read. Asked only after the read, a fifth of the cells
+/// were a row off, the pointer already on the next player (owner archive, 103 of 490 reads; tabaugs.rs).
 fn read_tip(app: &AppHandle) -> Option<crate::tooltip::Read> {
-    let lines = augscan::read_tooltip()?;
     let (gx, gy, gw, gh) = augscan::game_window()?;
+    let cell_now = || augscan::pointer_at().and_then(|(x, y)| crate::tooltip::tab_cell(gw, gh, x - gx, y - gy));
+    let before = cell_now();
+    let lines = augscan::read_tooltip()?;
     let tip = crate::tooltip::parse(&lines, &names(app)?, gh)?;
-    let cell = augscan::pointer_at().and_then(|(x, y)| crate::tooltip::tab_cell(gw, gh, x - gx, y - gy));
+    let cell = before.filter(|c| cell_now() == Some(*c));
     Some((tip, cell))
 }
 
@@ -1217,6 +1237,26 @@ mod tests {
         assert!(resumable(r.last_game_time, 60.0));
         assert!(!resumable(r.last_game_time, 30.0), "a log ahead of the game is another game's");
         assert!(!resumable(r.last_game_time, 45.0 + 600.0), "a log long before is another game's");
+    }
+
+    #[test]
+    fn a_restart_mid_game_keeps_the_enemy_augments_read_on_tab() {
+        // tooltip lines as tick() logs them: a scoreboard cell, then your own HUD (no cell), then the cell again
+        let log = [
+            json!({"now": 1.0, "game": [100.0, 7, false, 1920.0]}),
+            json!({"now": 2.0, "tooltip": 1300, "stats": [], "cell": [1, 2, 0]}),
+            json!({"now": 3.0, "tooltip": 1205, "stats": [], "cell": null}),
+            json!({"now": 4.0, "tooltip": 1011, "stats": [["Damage Dealt", 3455.0]], "cell": [1, 2, 1]}),
+            json!({"now": 5.0, "game": [104.0, 7, false, 1920.0]}),
+        ]
+        .iter()
+        .map(|l| l.to_string())
+        .collect::<Vec<_>>()
+        .join("\n");
+        let r = replay_inputs(&log).expect("replayed");
+        assert_eq!(r.tab.rows(1)[2], vec![1300, 1011]);
+        assert!(r.tab.rows(0).iter().all(Vec::is_empty));
+        assert_eq!(r.last_game_time, 104.0);
     }
 
     #[test]

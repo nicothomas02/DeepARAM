@@ -25,6 +25,7 @@ mod replay;
 mod review;
 mod sharing;
 mod stats;
+mod tabaugs;
 mod tooltip;
 mod updater;
 
