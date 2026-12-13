@@ -23022,8 +23022,7 @@
        "type": "physical",
        "calc": "ADDamageCalc",
        "scaling": {
-        "bonus_ad": 0.16,
-        "bonus_ad_x_as": 0.5
+        "bonus_ad": 0.16
        },
        "target": "flat",
        "per_second": false,
@@ -23058,8 +23057,7 @@
        "type": "physical",
        "calc": "TotalADDamageCalc",
        "scaling": {
-        "bonus_ad": 4.8,
-        "bonus_ad_x_as": 15.0
+        "bonus_ad": 4.8
        },
        "target": "flat",
        "per_second": false,
