@@ -6,7 +6,7 @@ import { critSellOrder } from "@/lib/crit-sell";
 import { pentakillForOverlay } from "@/lib/pentakill";
 
 export function overlayChampion(
-  { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, rareItems, coreScores, lateItems }: QuickBuild,
+  { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, rareItems, coreScores, lateItems, lateSlots }: QuickBuild,
   { destiny, destinySim }: { destiny: Named | null; destinySim?: OverlayChamp["destinySim"] },
 ) {
   return {
@@ -60,6 +60,8 @@ export function overlayChampion(
     ...(coreScores?.length ? { coreScores } : {}),
     // Items its players buy after the core: the ranked list holds them to its usual items' median at a core slot unless the game gives a reason (2026-12-13).
     ...(lateItems?.length ? { lateItems } : {}),
+    // Their median buy slots: past the core, an item leads a slot before its usual one only with a reason (2026-12-13).
+    ...(lateSlots && Object.keys(lateSlots).length ? { lateSlots } : {}),
     // The champion's Weapon of Destiny item vs usual enemies (simulator; real games where it has none): the build
     // engine makes it the first legendary once Weapon of Destiny is taken.
     destiny,
