@@ -507,5 +507,11 @@
  "Clutch kills": "Éliminations décisives",
  "Share of your kills in won games that came in the last 2 minutes": "Part de tes éliminations dans les parties gagnées réalisées dans les 2 dernières minutes",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tendance DeepScore : tu joues mieux ce champion dans {set} ({n} parties) que lors de tes {m} parties précédentes. Ce n'est pas une variation du taux de victoire.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tendance DeepScore : tu joues moins bien ce champion dans {set} ({n} parties) que lors de tes {m} parties précédentes. Ce n'est pas une variation du taux de victoire."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tendance DeepScore : tu joues moins bien ce champion dans {set} ({n} parties) que lors de tes {m} parties précédentes. Ce n'est pas une variation du taux de victoire.",
+ "Replays": "Replays",
+ "Looking for the DeepARAM app on this computer…": "Recherche de l'app DeepARAM sur cet ordinateur…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Tes replays sont gardés par l'app DeepARAM sur ton PC. Ouvre cet onglet là-bas, ou dans un navigateur sur ce PC pendant que l'app tourne.",
+ "Look again": "Chercher à nouveau",
+ "Open in its own window →": "Ouvrir dans sa propre fenêtre →",
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Ton rapport de replays, depuis ton flux privé. Les captures d'écran et les enregistrements de l'app restent sur ton PC : ouvre cet onglet dans l'app DeepARAM là-bas pour les voir."
 }

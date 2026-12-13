@@ -1,6 +1,6 @@
 {
   "id": "soraka-equinox-cooldown-removed",
-  "title": "Equinox: Cooldown Removed",
+  "title": "Chevy Equinox",
   "champion": "Soraka",
   "champion_name": "Soraka",
   "chef": "2026-12-11",
@@ -79,7 +79,7 @@
   ],
   "i18n": {
     "ar": {
-      "title": "الاعتدال الفصلي: تم إلغاء فترة التبريد",
+      "title": "Chevy Equinox",
       "why": "سوراكا تتوقف عن الشفاء وتتحول إلى زر الكتم في اللوبي: كل شفاء تلقيه يعيد شحن الاعتدال الفصلي، فيقف الفريق المعادي في صمت لا ينتهي.",
       "play": "ارفع W إلى الحد الأقصى ثم E، ولا تأخذ الحمل الزائد إلا عندما يقع على الاعتدال الفصلي. أصب بنداء النجوم، اشفِ أي أحد قريب، ثم أسقط حقل النجوم، واشفِ مجددًا، وكرر حتى تنفد المانا.",
       "tagline": "المعالجة كتمت الفريق المعادي كله، والشفاء مجرد زر إعادة الشحن عندها",
@@ -105,7 +105,7 @@
       ]
     },
     "cs": {
-      "title": "Rovnodennost: Cooldown odstraněn",
+      "title": "Chevy Equinox",
       "why": "Soraka přestává léčit a stává se tlačítkem ztlumení celé lobby: každé její léčení resetuje Rovnodennost, takže nepřátelský tým stojí v tichu, které nikdy nekončí.",
       "play": "Maxuj W, pak E, a Naprosté přesycení si vem jen tehdy, když padne na Rovnodennost. Trefíš Svolání hvězd, vyléčíš kohokoli poblíž, hodíš hvězdné pole, znovu vyléčíš a jedeš, dokud nedojde mana.",
       "tagline": "Léčitelka ztlumila celý nepřátelský tým a léčení je jen její tlačítko resetu",
@@ -131,7 +131,7 @@
       ]
     },
     "de": {
-      "title": "Äquinoktium: Abklingzeit entfernt",
+      "title": "Chevy Equinox",
       "why": "Soraka hört auf zu heilen und wird zum Stummschalter der Lobby: Jede Heilung, die sie wirkt, lädt das Äquinoktium neu, sodass das gegnerische Team in einer Stille steht, die nie endet.",
       "play": "Maxe W, dann E, und nimm Überladen nur, wenn es auf dem Äquinoktium landet. Triff mit Sternenregen, heile irgendwen in der Nähe, wirf ein Sternenfeld, heile wieder und mach weiter, bis das Mana alle ist.",
       "tagline": "Die Heilerin hat das ganze gegnerische Team stummgeschaltet, und die Heilung ist nur ihr Nachlade-Knopf",
@@ -157,7 +157,7 @@
       ]
     },
     "el": {
-      "title": "Η Σιωπή των Άστρων: Αφαιρέθηκε ο χρόνος επαναφόρτισης",
+      "title": "Chevy Equinox",
       "why": "Η Σοράκα παρατάει τη θεραπεία και γίνεται το κουμπί σίγασης του λόμπι: κάθε θεραπεία που ρίχνει ξαναφορτώνει τη Σιωπή των Άστρων, και η εχθρική ομάδα στέκεται σε μια σιωπή που δεν τελειώνει ποτέ.",
       "play": "Μάξαρε το W και μετά το E, και πάρε την Υπέρταση μόνο όταν πέφτει στη Σιωπή των Άστρων. Πέτυχε με το Πεφταστέρι, θεράπευσε όποιον είναι κοντά, ρίξε ένα πεδίο άστρων, θεράπευσε ξανά και συνέχισε μέχρι να τελειώσει το μάνα.",
       "tagline": "Η θεραπεύτρια έκανε σίγαση σε όλη την εχθρική ομάδα, και η θεραπεία είναι απλώς το κουμπί επαναφόρτισής της",
@@ -183,7 +183,7 @@
       ]
     },
     "es-MX": {
-      "title": "Equinoccio: enfriamiento eliminado",
+      "title": "Chevy Equinox",
       "why": "Soraka deja de curar y se vuelve el botón de silenciar de la sala: cada curación que lanza recarga Equinoccio, así que el equipo enemigo se queda en un silencio que nunca termina.",
       "play": "Sube W al máximo, luego E, y toma Sobrecargado solo cuando caiga en Equinoccio. Acierta Invocación Estelar, cura a quien tengas cerca, suelta un campo de estrellas, cura otra vez y sigue hasta que se acabe el maná.",
       "tagline": "La sanadora silenció a todo el equipo enemigo, y la curación es solo su botón de recarga",
@@ -209,7 +209,7 @@
       ]
     },
     "es": {
-      "title": "Equinoccio: enfriamiento eliminado",
+      "title": "Chevy Equinox",
       "why": "Soraka deja de curar y se convierte en el botón de silenciar de la sala: cada curación que lanza recarga Equinoccio, así que el equipo enemigo se queda en un silencio que nunca termina.",
       "play": "Sube W al máximo, luego E, y coge Sobrecarga solo cuando caiga en Equinoccio. Acierta Invocación estelar, cura a quien tengas cerca, suelta un campo de estrellas, cura otra vez y sigue hasta que se acabe el maná.",
       "tagline": "La sanadora silenció a todo el equipo enemigo, y la curación es solo su botón de recarga",
@@ -235,7 +235,7 @@
       ]
     },
     "fr": {
-      "title": "Équinoxe : délai de récupération supprimé",
+      "title": "Chevy Equinox",
       "why": "Soraka arrête de soigner et devient le bouton muet du salon : chaque soin qu'elle lance recharge Équinoxe, et l'équipe adverse reste plantée dans un silence qui ne finit jamais.",
       "play": "Montez W au maximum, puis E, et ne prenez Réinitialisation que sur Équinoxe. Touchez avec Appel de l'étoile, soignez quelqu'un à proximité, posez un champ d'étoiles, soignez encore et continuez jusqu'à la panne de mana.",
       "tagline": "La soigneuse a rendu muette toute l'équipe adverse, et le soin n'est que son bouton de rechargement",
@@ -261,7 +261,7 @@
       ]
     },
     "hu": {
-      "title": "Napéjegyenlőség: lehűlési idő eltávolítva",
+      "title": "Chevy Equinox",
       "why": "Soraka felhagy a gyógyítással, és a lobbi némítógombjává válik: minden gyógyítása újratölti a Napéjegyenlőséget, így az ellenség csapata végeláthatatlan csendben áll.",
       "play": "Max W, aztán E, a Túltöltöttet pedig csak akkor vedd fel, ha a Napéjegyenlőségre esik. Találd el a Csillaghívással, gyógyíts meg bárkit a közelben, dobj le egy csillagmezőt, gyógyíts újra, és ismételd, amíg ki nem fogy a mana.",
       "tagline": "A gyógyító az egész ellenséges csapatot elnémította, a gyógyítás pedig csak az újratöltő gombja",
@@ -287,7 +287,7 @@
       ]
     },
     "id": {
-      "title": "Equinox: Cooldown Dihapus",
+      "title": "Chevy Equinox",
       "why": "Soraka berhenti nge-heal dan jadi tombol mute-nya lobi: setiap heal yang dia cast me-reload Equinox, jadi tim musuh berdiri dalam keheningan yang nggak pernah berakhir.",
       "play": "Max W, lalu E, dan ambil Overloaded hanya kalau dapat di Equinox. Kenai dengan Starcall, heal siapa pun di dekat, jatuhkan starfield, heal lagi, dan terus ulangi sampai mana habis.",
       "tagline": "Healer-nya me-mute seluruh tim musuh, dan heal itu cuma tombol reload-nya",
@@ -313,7 +313,7 @@
       ]
     },
     "it": {
-      "title": "Equinozio: tempo di ricarica rimosso",
+      "title": "Chevy Equinox",
       "why": "Soraka smette di curare e diventa il tasto muto della lobby: ogni cura che lancia ricarica Equinozio, così la squadra nemica resta in un silenzio che non finisce mai.",
       "play": "W al massimo, poi E, e prendi Sovraccaricato solo quando capita su Equinozio. Colpisci con Tempesta stellare, cura chiunque sia vicino, lancia un campo di stelle, cura di nuovo e vai avanti finché non finisce il mana.",
       "tagline": "La curatrice ha zittito tutta la squadra nemica, e la cura è solo il suo tasto di ricarica",
@@ -339,7 +339,7 @@
       ]
     },
     "ja": {
-      "title": "星の静寂: クールダウン削除",
+      "title": "Chevy Equinox",
       "why": "ソラカは回復をやめて、ロビーのミュートボタンになる。回復するたびに星の静寂がリロードされ、敵チームは終わらない静寂の中に立ち尽くす。",
       "play": "W、E の順でマックスにして、オーバーロードは星の静寂に当たったときだけ取る。星のささやきを当てて、近くの誰かを回復、星域を展開、また回復。マナが尽きるまで続けよう。",
       "tagline": "ヒーラーが敵チーム全員をミュートした。しかも回復はただのリロードボタン",
@@ -365,7 +365,7 @@
       ]
     },
     "ko": {
-      "title": "별의 균형: 재사용 대기시간 삭제",
+      "title": "Chevy Equinox",
       "why": "소라카는 치유를 때려치우고 로비의 음소거 버튼이 된다. 치유를 쓸 때마다 별의 균형이 재충전되어, 적 팀은 끝나지 않는 침묵 속에 서 있게 된다.",
       "play": "W 먼저, 그다음 E를 마스터하고, 과충전은 별의 균형에 붙을 때만 선택하세요. 별부름을 맞히고, 근처 아무나 치유하고, 별밭을 깔고, 다시 치유하고, 마나가 바닥날 때까지 반복하세요.",
       "tagline": "힐러가 적 팀 전체를 음소거했고, 치유는 그냥 재장전 버튼일 뿐",
@@ -391,7 +391,7 @@
       ]
     },
     "pl": {
-      "title": "Równonoc: czas odnowienia usunięty",
+      "title": "Chevy Equinox",
       "why": "Soraka rzuca leczenie i zostaje przyciskiem wyciszenia w lobby: każde jej leczenie odnawia Równonoc, więc wroga drużyna stoi w ciszy, która nigdy się nie kończy.",
       "play": "Maksuj W, potem E, a Przeciążenie bierz tylko wtedy, gdy trafi na Równonoc. Trafiaj Deszczem Gwiazd, lecz kogokolwiek w pobliżu, rzuć pole gwiazd, lecz ponownie i tak w kółko, aż skończy się mana.",
       "tagline": "Healerka wyciszyła całą wrogą drużynę, a leczenie to tylko jej przycisk przeładowania",
@@ -417,7 +417,7 @@
       ]
     },
     "pt-BR": {
-      "title": "Equinócio: Recarga Removida",
+      "title": "Chevy Equinox",
       "why": "Soraka larga a cura e vira o botão de mutar do lobby: toda cura que ela lança recarrega o Equinócio, e o time inimigo fica num silêncio que nunca acaba.",
       "play": "Maximize W, depois E, e pegue Sobrecarga só quando cair no Equinócio. Acerte o Chamado Estelar, cure qualquer um por perto, solte um campo estelar, cure de novo e continue até a mana acabar.",
       "tagline": "A curandeira mutou o time inimigo inteiro, e a cura é só o botão de recarregar dela",
@@ -443,7 +443,7 @@
       ]
     },
     "ro": {
-      "title": "Echinox: timp de reîncărcare eliminat",
+      "title": "Chevy Equinox",
       "why": "Soraka renunță la vindecat și devine butonul de mute al lobby-ului: fiecare vindecare lansată reîncarcă Echinox, așa că echipa inamică stă într-o tăcere fără sfârșit.",
       "play": "Maximizează W, apoi E, și ia Supraîncărcat doar când se aplică pe Echinox. Lovește cu Chemarea stelelor, vindecă pe oricine e în preajmă, aruncă un câmp de stele, vindecă iar și continuă până se termină mana.",
       "tagline": "Vindecătoarea a dat mute întregii echipe inamice, iar vindecarea e doar butonul ei de reload",
@@ -469,7 +469,7 @@
       ]
     },
     "ru": {
-      "title": "Равноденствие: перезарядка убрана",
+      "title": "Chevy Equinox",
       "why": "Сорака бросает лечение и становится кнопкой мута для всего лобби: каждое её лечение перезаряжает Равноденствие, и вражеская команда стоит в вечной тишине.",
       "play": "Качайте W, потом E и берите Подзарядку, только если она выпала на Равноденствие. Попадите Звездопадом, подлечите всех рядом, киньте звёздное поле, подлечите снова и так до конца маны.",
       "tagline": "Хилер замутил всю вражескую команду, а лечение — просто её кнопка перезарядки",
@@ -495,7 +495,7 @@
       ]
     },
     "th": {
-      "title": "Equinox: คูลดาวน์หายไป",
+      "title": "Chevy Equinox",
       "why": "Soraka เลิกฮีลแล้วกลายเป็นปุ่มมิวต์ของล็อบบี้: ทุกครั้งที่เธอฮีล Equinox จะรีโหลด ทีมศัตรูเลยยืนเงียบกริบไม่มีวันจบ",
       "play": "อัป W ก่อน แล้วตามด้วย E และเลือก Overloaded เฉพาะตอนที่มันลงที่ Equinox ยิง Starcall ให้โดน ฮีลคนที่อยู่ใกล้ ๆ ปล่อยสนามดวงดาว ฮีลอีกรอบ แล้วทำซ้ำไปเรื่อย ๆ จนมานาหมด",
       "tagline": "ซัพมิวต์ทั้งทีมศัตรู แล้วฮีลก็เป็นแค่ปุ่มรีโหลดของเธอ",
@@ -521,7 +521,7 @@
       ]
     },
     "tr": {
-      "title": "Ekinoks: Bekleme Süresi Kaldırıldı",
+      "title": "Chevy Equinox",
       "why": "Soraka iyileştirmeyi bırakıp lobinin sessize alma tuşu oluyor: yaptığı her iyileştirme Ekinoks'u yeniliyor, rakip takım da bitmeyen bir sessizlikte bekliyor.",
       "play": "Önce W, sonra E'yi maksimumla ve Aşırı Yüklü'yü yalnızca Ekinoks'a denk gelirse al. Yıldız Yağmuru'nu isabet ettir, yakındaki herkesi iyileştir, bir yıldız alanı bırak, tekrar iyileştir ve mana bitene kadar devam et.",
       "tagline": "Şifacı bütün rakip takımı sessize aldı, iyileştirme de onun sadece yenileme tuşu",
@@ -547,7 +547,7 @@
       ]
     },
     "vi": {
-      "title": "Điểm Phân Cực: Đã xóa thời gian hồi",
+      "title": "Chevy Equinox",
       "why": "Soraka bỏ nghề hồi máu và trở thành nút tắt tiếng của cả phòng: mỗi lần cô hồi máu là Điểm Phân Cực được nạp lại, nên đội địch đứng im thin thít mãi không dứt.",
       "play": "Tối đa W, rồi E, và chỉ lấy Quá Tải Sát Thương khi nó rơi vào Điểm Phân Cực. Trúng Vẫn Tinh, hồi máu cho ai ở gần, thả một vùng sao, hồi máu lần nữa, rồi cứ thế đến khi hết năng lượng.",
       "tagline": "Cô y tá tắt tiếng cả đội địch, còn hồi máu chỉ là nút nạp lại của cô",
@@ -573,7 +573,7 @@
       ]
     },
     "zh-CN": {
-      "title": "星体结界：冷却已移除",
+      "title": "Chevy Equinox",
       "why": "索拉卡不奶了，改行当全场的静音键：她每次治疗都会重置星体结界，敌方全队只能在永无止境的沉默中罚站。",
       "play": "主升W，再升E，只有当超负荷落在星体结界上时才选它。命中流星坠落，治疗附近的任何人，放下星域，再治疗，一直循环到蓝量耗尽。",
       "tagline": "奶妈把整个敌方队伍禁言了，而治疗只是她的刷新键",
@@ -599,7 +599,7 @@
       ]
     },
     "zh-TW": {
-      "title": "寂靜星河：冷卻已移除",
+      "title": "Chevy Equinox",
       "why": "索拉卡不補血了，改行當全場的靜音鍵：她每次治療都會重置寂靜星河，敵方全隊只能在永無止境的沉默中罰站。",
       "play": "主升W，再升E，只有當輸出超負荷落在寂靜星河上時才選它。命中殞星召喚，治療附近的任何人，放下星域，再治療，一路循環到魔力耗盡。",
       "tagline": "補師把整個敵方隊伍禁言了，而治療只是她的重置鍵",
