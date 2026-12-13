@@ -223,7 +223,8 @@
   },
   "E": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Relentless Force: the empowered attack's blast crits with it; secondary targets take the same damage (League wiki)",
+   "can_crit": true
   },
   "R": {
    "cc": {
@@ -1003,7 +1004,8 @@
      "const": 350
     }
    },
-   "why": "resets the basic attack timer; Siphoning Strike stacks assumed at 350 by level 18"
+   "why": "resets the basic attack timer; Siphoning Strike stacks assumed at 350 by level 18; Siphoning Strike's bonus damage is affected by critical strike modifiers (League wiki)",
+   "can_crit": true
   },
   "R": {
    "hits": [
@@ -1302,13 +1304,14 @@
  "RekSai": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer; Queen's Wrath: 35% attack speed on the next 3 attacks within 3 s (game files AttackSpeed, BuffDuration)",
+   "why": "resets the basic attack timer; Queen's Wrath: 35% attack speed on the next 3 attacks within 3 s (game files AttackSpeed, BuffDuration); Queen's Wrath: its damage to the primary target is affected by critical strike modifiers (League wiki)",
    "spinning": true,
    "buff": {
     "duration": 3,
     "as": 0.35,
     "attacks": 3
-   }
+   },
+   "can_crit": true
   },
   "R": {
    "hit_mults": {
