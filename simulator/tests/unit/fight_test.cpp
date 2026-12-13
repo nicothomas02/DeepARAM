@@ -137,3 +137,32 @@ TEST(Fight, ServerTicksAreDeterministic) {
     const auto b = mayhem::runTrials(lib(), *c, jinxBuild(), sc, 0, 30);
     for (size_t i = 0; i < a.size(); ++i) EXPECT_EQ(a[i].totalDamage, b[i].totalDamage);
 }
+
+TEST(Fight, SkillOrderSetsRanksAtTheLevel) {
+    // Ahri at level 3 with a Q max: one point in each basic ability, no ultimate (Library::setSkillOrder).
+    mayhem::Library l = mayhem::Library::load(MAYHEM_DATA_DIR "/mayhem_rules.json");
+    const auto* top = l.find("Ahri");
+    ASSERT_NE(top, nullptr);
+    double q18 = 0, w18cd = 0;
+    for (const auto& a : top->abilities) {
+        if (a.slot == 'Q') q18 = mayhem::get(a.hits.front().scaling, "const");
+        if (a.slot == 'W') w18cd = a.cooldown;
+    }
+    ASSERT_TRUE(l.setSkillOrder("Ahri", "QWE", 3));
+    const auto* c = l.find("Ahri");
+    for (const auto& a : c->abilities) {
+        if (a.slot == 'Q') {
+            ASSERT_GE(a.hits.front().byRank.size(), 1u);
+            EXPECT_DOUBLE_EQ(mayhem::get(a.hits.front().scaling, "const"), mayhem::get(a.hits.front().byRank[0], "const"));
+            EXPECT_LT(mayhem::get(a.hits.front().scaling, "const"), q18);
+        }
+        if (a.slot == 'W') EXPECT_GT(a.cooldown, w18cd);
+        if (a.slot == 'R') EXPECT_TRUE(a.placeholder);
+    }
+    // At level 18 every order ends at the level-18 ranks.
+    mayhem::Library m = mayhem::Library::load(MAYHEM_DATA_DIR "/mayhem_rules.json");
+    ASSERT_TRUE(m.setSkillOrder("Ahri", "EWQ", 18));
+    for (const auto& a : m.find("Ahri")->abilities)
+        if (a.slot == 'Q') EXPECT_DOUBLE_EQ(mayhem::get(a.hits.front().scaling, "const"), q18);
+    EXPECT_FALSE(m.setSkillOrder("Ahri", "QXE", 11));
+}

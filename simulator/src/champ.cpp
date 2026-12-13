@@ -222,6 +222,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         hit.over = h["over"].asNumber(0);
         hit.calc = h["calc"].asString();
         hit.scaling = bagOf(h["scaling"]);
+        if (h["by_rank"].isArray())
+            for (const auto& r : h["by_rank"].arr) hit.byRank.push_back(bagOf(r));
         if (h["stack_adds"].isObject()) hit.stackAdds = bagOf(h["stack_adds"]);
         hit.whileSlots = h["while"].asString("");
         if (h["true_share"].isObject()) {
@@ -286,6 +288,9 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.slot = slot.empty() ? 'Q' : slot[0];
         ab.name = a["name"].asString();
         ab.cooldown = a["cooldown"].asNumber(10);
+        ab.rank = static_cast<int>(a["rank"].asNumber(0));
+        if (a["cooldown_by_rank"].isArray())
+            for (const auto& r : a["cooldown_by_rank"].arr) ab.cooldownByRank.push_back(r.asNumber(ab.cooldown));
         ab.ammo = std::max(1, (int)a["ammo"].asNumber(1));
         ab.ammoGap = std::max(0.0, a["ammo_gap"].asNumber(0));
         ab.castTime = std::clamp(a["cast_time"].asNumber(0.25), rules.castMin, rules.castMax);
@@ -1135,6 +1140,63 @@ const ChampionKit* Library::find(const std::string& nameOrId) const {
     for (const auto& c : champions)
         if (lower(c.id) == want || lower(c.name) == want || std::to_string(c.championId) == nameOrId) return &c;
     return nullptr;
+}
+
+bool Library::setSkillOrder(const std::string& nameOrId, const std::string& order, int level) {
+    const ChampionKit* found = find(nameOrId);
+    if (!found || order.empty()) return false;
+    ChampionKit& kit = champions[static_cast<size_t>(found - champions.data())];
+    std::map<char, int> cap;
+    for (const auto& a : kit.abilities) cap[a.slot] = std::max(cap[a.slot], a.rank > 0 ? a.rank : 1);
+    for (char ch : order)
+        if (!cap.count(static_cast<char>(std::toupper(static_cast<unsigned char>(ch))))) return false;
+    // The slots in the order they are maxed: a max order as given; for a level-up sequence, the order its basic
+    // abilities reach their top rank (the ones it never maxes last, in order of first point).
+    std::string maxOrder, seq;
+    for (char ch : order) seq += static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
+    if (seq.size() <= 3) {
+        maxOrder = seq;
+    } else {
+        std::map<char, int> n;
+        for (char ch : seq)
+            if (ch != 'R' && ++n[ch] == cap[ch]) maxOrder += ch;
+        for (char ch : seq)
+            if (ch != 'R' && maxOrder.find(ch) == std::string::npos) maxOrder += ch;
+        for (char ch : std::string("QWE"))
+            if (cap.count(ch) && maxOrder.find(ch) == std::string::npos) maxOrder += ch;
+    }
+    std::map<char, int> rank;
+    const int L = std::clamp(level, 1, 18);
+    for (int lv = 1; lv <= L; ++lv) {
+        char pick = 0;
+        if (seq.size() > 3 && lv <= static_cast<int>(seq.size())) {
+            pick = seq[static_cast<size_t>(lv - 1)];
+        } else if (seq.size() <= 3 && lv <= 3 && lv <= static_cast<int>(maxOrder.size())) {
+            pick = maxOrder[static_cast<size_t>(lv - 1)];
+        } else if ((lv == 6 || lv == 11 || lv == 16) && cap.count('R') && rank['R'] < cap['R']) {
+            pick = 'R';
+        } else {
+            for (char ch : maxOrder)
+                if (rank[ch] < cap[ch]) { pick = ch; break; }
+        }
+        if (pick && rank[pick] < cap[pick]) ++rank[pick];
+    }
+    for (auto& a : kit.abilities) {
+        const int top = a.rank > 0 ? a.rank : 1;
+        const int r = std::min(rank[a.slot], top);
+        if (r >= top) continue;
+        if (r <= 0) {  // no point in it yet: never cast
+            a.placeholder = true;
+            a.hits.clear();
+            a.onhitEvery = 0;
+            continue;
+        }
+        for (auto& h : a.hits)
+            if (static_cast<int>(h.byRank.size()) >= r) h.scaling = h.byRank[static_cast<size_t>(r - 1)];
+        if (static_cast<int>(a.cooldownByRank.size()) >= r)
+            a.cooldown = std::max(a.cooldownByRank[static_cast<size_t>(r - 1)], a.aura || a.onhitEvery ? 0.0 : rules.minCooldown);
+    }
+    return true;
 }
 
 double meanExposure(const Library& lib, const ChampionKit& c, const Scenario& sc);
