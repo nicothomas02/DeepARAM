@@ -90,6 +90,8 @@ pub struct State {
     slot_named: [Option<i64>; 6],
     /// Owner recording of the Tab scoreboard's augment cells: when the last was saved (app clock) and how many.
     tab_saved: (f64, u32),
+    /// Augments named by a tooltip on a Tab scoreboard cell this game, for the enemies' augments (tabaugs.rs).
+    pub tab: crate::tabaugs::Board,
     names: Option<Vec<(i64, String)>>,
     /// This game's card reads, for opt-in sharing (sharing::keep_offers): [game seconds, level, cards], and when the
     /// game started (Unix seconds).
@@ -482,6 +484,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.tip_seen = None;
         s.slot_named = [None; 6];
         s.tab_saved = (f64::NEG_INFINITY, 0);
+        s.tab = crate::tabaugs::Board::default();
         s.samples.clear();
         s.next_sample = 0.0;
         s.result = None;
@@ -518,6 +521,8 @@ const RESUME_LOG_AGE: u64 = 240;
 struct Resumed {
     track: augtrack::Tracker,
     headliners: Vec<String>,
+    /// the Tab scoreboard tooltips read so far (enemy augments)
+    tab: crate::tabaugs::Board,
     last_now: f64,
     last_game_time: f64,
 }
@@ -547,6 +552,7 @@ fn replay_inputs(text: &str) -> Option<Resumed> {
     };
     let mut t = augtrack::Tracker::new();
     let mut headliners = Vec::new();
+    let mut tab = crate::tabaugs::Board::default();
     let mut hl = augtrack::Headliner::None;
     let (mut shift, mut last_raw, mut last_now, mut last_gt) = (0.0, f64::NEG_INFINITY, 0.0, None);
     for e in &lines[from..] {
@@ -582,6 +588,10 @@ fn replay_inputs(text: &str) -> Option<Resumed> {
             if let Some(shows) = e.get("shows").and_then(Value::as_i64) {
                 t.hud(f as usize, shows);
             }
+        } else if let (Some(id), Some(cell)) =
+            (e.get("tooltip").and_then(Value::as_i64), e.get("cell").and_then(crate::tabaugs::cell_of))
+        {
+            tab.saw(cell, id);
         } else if let Some(name) = e.get("headliner").and_then(|h| h.get(0)?.as_str()) {
             let mut d = crate::headliner::Detector::default();
             d.lines([name]);
@@ -590,7 +600,7 @@ fn replay_inputs(text: &str) -> Option<Resumed> {
         }
         t.events.clear();
     }
-    Some(Resumed { track: t, headliners, last_now, last_game_time: last_gt? })
+    Some(Resumed { track: t, headliners, tab, last_now, last_game_time: last_gt? })
 }
 
 /// The app started while a game was already running: rebuilds what it knew from this game's input log (owner app
@@ -621,6 +631,7 @@ fn resume(app: &AppHandle, game_time: f64) {
         let since = r.last_now + (game_time - r.last_game_time).max(0.0);
         s.clock = Instant::now().checked_sub(Duration::from_secs_f64(since)).or(s.clock);
         s.track = r.track;
+        s.tab = r.tab;
         s.headliner.lines(r.headliners.iter().map(String::as_str));
         let now = clock(&s);
         input_log(
@@ -767,7 +778,8 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
             .then_some(cards)
     };
     // An augment's tooltip while dead or with Tab held, unless an offer screen is up (Nico 2026-12-05: "tooltips on
-    // augments when possible (often check on death timer)"). Owner only: it is only logged, for now.
+    // augments when possible (often check on death timer)"). Owner only: logged, and one on a Tab scoreboard cell gives
+    // that player's augment to the engine (tabaugs.rs).
     let want = (dead || augscan::tab_held())
         && {
             let state = app.state::<Shared>();
@@ -884,6 +896,10 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
                 let stats: Vec<_> = t.stats.iter().map(|(k, v)| serde_json::json!([k, v])).collect();
                 input_log(app, serde_json::json!({"now": now, "tooltip": t.id, "stats": stats, "cell": cell}));
                 record_tip(app, game_time.max(0.0).round() as u64, t, *cell);
+                // whose augment it is: the enemies' go to the engine with them (companion.rs, tabaugs.rs)
+                if let Some(c) = cell {
+                    s.tab.saw(*c, t.id);
+                }
             }
             // Pandora's Box and Transmute hand out random augments no card screen shows: a tooltip on one of your HUD
             // slots names it (Nico 2026-12-11). Only once one of those is held, and only a slot not named this way yet.
@@ -916,21 +932,42 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         let hl = s.headliner.for_tracker();
         s.track.game(now, game_time, level as u32, dead, hl, width);
         drop(s);
-        input_log(app, serde_json::json!({"now": now, "game": [game_time, level, dead, width]}));
+        let mut line = serde_json::json!({"now": now, "game": [game_time, level, dead, width]});
+        // the player's mana (or energy, fury...) at this moment, from the /activeplayer answer this tick already has,
+        // to test a "Tear when short on mana" rule on real fights later; logged only, nothing reads it in game
+        if let Some(res) = active.as_ref().and_then(resource_of) {
+            line["res"] = res;
+        }
+        input_log(app, line);
     }
     sample(app, agent, game_time, &players);
+}
+
+/// The active player's resource from Live Client Data /activeplayer, for the owner's input log: [current, max, type]
+/// (championStats resourceValue, resourceMax, resourceType: "MANA", "ENERGY", "NONE"...), so champions without mana
+/// can be left out later. Rounded to a tenth to keep the line short. None when the game sends no numbers.
+fn resource_of(active: &Value) -> Option<Value> {
+    let cs = active.get("championStats")?;
+    let tenth = |k: &str| cs.get(k).and_then(Value::as_f64).map(|v| (v * 10.0).round() / 10.0);
+    let (value, max) = (tenth("resourceValue")?, tenth("resourceMax")?);
+    let kind = cs.get("resourceType").and_then(Value::as_str).unwrap_or("");
+    Some(serde_json::json!([value, max, kind]))
 }
 
 /// Augments that hand out random augments in their HUD slot (Transmute: Gold, Prismatic, Chaos) or swap every held
 /// one (Pandora's Box), short ids (the Mayhem ids are these plus 1000 or 12000).
 const RANDOM_DRAW: [i64; 4] = [237, 238, 243, 317];
 
-/// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer.
+/// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer: the cell only when the pointer
+/// was on it both before the screen copy and after the text was read. Asked only after the read, a fifth of the cells
+/// were a row off, the pointer already on the next player (owner archive, 103 of 490 reads; tabaugs.rs).
 fn read_tip(app: &AppHandle) -> Option<crate::tooltip::Read> {
-    let lines = augscan::read_tooltip()?;
     let (gx, gy, gw, gh) = augscan::game_window()?;
+    let cell_now = || augscan::pointer_at().and_then(|(x, y)| crate::tooltip::tab_cell(gw, gh, x - gx, y - gy));
+    let before = cell_now();
+    let lines = augscan::read_tooltip()?;
     let tip = crate::tooltip::parse(&lines, &names(app)?, gh)?;
-    let cell = augscan::pointer_at().and_then(|(x, y)| crate::tooltip::tab_cell(gw, gh, x - gx, y - gy));
+    let cell = before.filter(|c| cell_now() == Some(*c));
     Some((tip, cell))
 }
 
@@ -962,7 +999,12 @@ fn scan(app: &AppHandle) {
     let mut partial: Option<Vec<augscan::Line>> = None;
     let mut texts: Option<Vec<String>> = None;
     let mut seen_stickers: Vec<(i64, &'static str)> = Vec::new();
-    let read = augscan::read_screen().map(|lines| {
+    // The Tab scoreboard covers the card titles: a read with Tab held finds no cards on a screen still up, and two of
+    // those closed it with no pick, which shut the read window, so the pick made after Tab was let go was never seen
+    // (Irelia 2026-12-13, round 4: Tab right after Tank Engine's screen was read; 19 unmarked closes in the owner
+    // archive came within 4 s of a Tab capture). With Tab held no read is possible, as with League minimized.
+    let tab = augscan::tab_held();
+    let read = (!tab).then(augscan::read_screen).flatten().map(|lines| {
         texts = Some(lines.iter().map(|l| l.text.clone()).collect());
         // a stray name plus three evenly spaced cards keeps the three (4 only with Maestro's even row)
         let cards = augscan::check_four(augscan::match_offer_at(&lines, &names));
@@ -986,7 +1028,11 @@ fn scan(app: &AppHandle) {
         let logged = read
             .as_ref()
             .map(|r| serde_json::json!({"ids": r.ids, "xs": r.xs, "from_window": r.from_window, "blank": r.blank}));
-        input_log(app, serde_json::json!({"now": now, "read": logged, "cursor": cursor}));
+        let mut line = serde_json::json!({"now": now, "read": logged, "cursor": cursor});
+        if tab {
+            line["tab"] = true.into();
+        }
+        input_log(app, line);
         let had = read.is_some();
         // the announcement shows in the card area at the start; Pentakill's own cards name it later
         let was = s.headliner.name;
@@ -1200,6 +1246,131 @@ mod tests {
         assert!(resumable(r.last_game_time, 60.0));
         assert!(!resumable(r.last_game_time, 30.0), "a log ahead of the game is another game's");
         assert!(!resumable(r.last_game_time, 45.0 + 600.0), "a log long before is another game's");
+    }
+
+    /// Irelia 2026-12-13 (game 5698094461), round 4 as logged: dead at level 15, the cards (Divine Intervention,
+    /// Nature is Healing, Tank Engine) read twice, then Tab held (scoreboard read, Tab capture at 772.8) until ~775.
+    /// `tab` gives how scan() logs the reads made with Tab held: as empty reads before the fix, as no read after it.
+    fn irelia_round4(tab: bool) -> Vec<Value> {
+        let cards = json!({"ids": [1301, 2043, 1353], "xs": [550.5, 959.5, 1368.0]});
+        let empty = json!({"ids": [], "xs": []});
+        // rounds 1-3 as they went: Goliath, Growth Spurt, Sap Magic, each read and clicked
+        let mut log = vec![json!({"now": 2.0, "game": [0.1, 1, false, 1920.0]})];
+        for (now, gt, level, ids, pick) in [
+            (30.0, 10.0, 3, [1081, 1019, 1041], 2),
+            (320.0, 300.0, 8, [1063, 1401, 1020], 1),
+            (590.0, 570.0, 12, [3129, 1322, 1029], 0),
+        ] {
+            let xs = [550.5, 959.5, 1368.0];
+            let read = json!({"ids": ids, "xs": xs});
+            log.extend([
+                json!({"now": now, "game": [gt, level, true, 1920.0]}),
+                json!({"now": now + 0.2, "read": read, "cursor": [0.0, 0.0]}),
+                json!({"now": now + 0.4, "read": read, "cursor": [0.0, 0.0]}),
+                json!({"now": now + 1.0, "click": [xs[pick], 0.42]}),
+            ]);
+            for k in 1..=4 {
+                log.push(json!({"now": now + 1.0 + 0.5 * f64::from(k), "read": empty, "cursor": [0.0, 0.0]}));
+            }
+            log.push(json!({"now": now + 20.0, "game": [gt + 20.0, level, false, 1920.0]}));
+        }
+        log.extend([
+            json!({"now": 755.0, "game": [735.0, 14, false, 1920.0]}),
+            json!({"now": 759.8, "game": [739.5, 15, false, 1920.0]}),
+            json!({"now": 770.8, "game": [750.3, 15, true, 1920.0]}),
+            json!({"now": 771.44, "read": cards, "cursor": [1230.0, 0.97]}),
+            json!({"now": 771.63, "read": cards, "cursor": [1226.0, 0.97]}),
+        ]);
+        for (k, now) in
+            [771.94, 772.15, 772.37, 772.59, 772.87, 773.28, 773.65, 774.01, 774.37, 774.72].iter().enumerate()
+        {
+            let cursor = json!([[319.0, 0.67], [276.0, 0.63], [208.0, 0.63], [232.0, 0.62]][k.min(3)]);
+            log.push(if tab {
+                json!({"now": now, "read": null, "cursor": cursor, "tab": true})
+            } else {
+                json!({"now": now, "read": empty, "cursor": cursor})
+            });
+        }
+        log.push(json!({"now": 774.9, "game": [754.4, 15, true, 1920.0]}));
+        log
+    }
+
+    fn replayed(lines: &[Value]) -> augtrack::Tracker {
+        let log = lines.iter().map(Value::to_string).collect::<Vec<_>>().join("\n");
+        replay_inputs(&log).expect("replayed").track
+    }
+
+    #[test]
+    fn the_tab_scoreboard_never_closes_an_augment_screen() {
+        // before: the scoreboard's empty reads closed the screen with no pick, and with no round owed the read window
+        // shut, so the screen back after Tab and the pick on Tank Engine went unseen (post-game list only)
+        let t = replayed(&irelia_round4(false));
+        assert_eq!(t.picked, vec![1041, 1401, 3129]);
+        assert!(t.offer.is_empty() && t.rounds == 4 && !t.window, "the bug as logged: closed unmarked, window shut");
+        // now: reads with Tab held are no reads, so the screen stays up and keeps being read
+        let mut log = irelia_round4(true);
+        let t = replayed(&log);
+        assert_eq!(t.offer, vec![1301, 2043, 1353], "screen still up after Tab");
+        assert!(t.window && t.rounds == 3);
+        // Tab let go: the cards again, the click on Tank Engine, the screen gone: the pick is marked
+        let cards = json!({"ids": [1301, 2043, 1353], "xs": [550.5, 959.5, 1368.0]});
+        let empty = json!({"ids": [], "xs": []});
+        log.extend([
+            json!({"now": 775.2, "read": cards, "cursor": [900.0, 0.8]}),
+            json!({"now": 775.4, "read": cards, "cursor": [1300.0, 0.5]}),
+            json!({"now": 776.0, "click": [1368.0, 0.42]}),
+            json!({"now": 776.3, "read": empty, "cursor": [1368.0, 0.9]}),
+            json!({"now": 776.6, "read": empty, "cursor": [1368.0, 0.9]}),
+            json!({"now": 777.1, "read": empty, "cursor": [1368.0, 0.9]}),
+        ]);
+        let t = replayed(&log);
+        assert_eq!(t.picked, vec![1041, 1401, 3129, 1353]);
+        assert!(t.offer.is_empty() && t.rounds == 4);
+    }
+
+    #[test]
+    fn a_restart_mid_game_keeps_the_enemy_augments_read_on_tab() {
+        // tooltip lines as tick() logs them: a scoreboard cell, then your own HUD (no cell), then the cell again
+        let log = [
+            json!({"now": 1.0, "game": [100.0, 7, false, 1920.0]}),
+            json!({"now": 2.0, "tooltip": 1300, "stats": [], "cell": [1, 2, 0]}),
+            json!({"now": 3.0, "tooltip": 1205, "stats": [], "cell": null}),
+            json!({"now": 4.0, "tooltip": 1011, "stats": [["Damage Dealt", 3455.0]], "cell": [1, 2, 1]}),
+            json!({"now": 5.0, "game": [104.0, 7, false, 1920.0]}),
+        ]
+        .iter()
+        .map(|l| l.to_string())
+        .collect::<Vec<_>>()
+        .join("\n");
+        let r = replay_inputs(&log).expect("replayed");
+        assert_eq!(r.tab.rows(1)[2], vec![1300, 1011]);
+        assert!(r.tab.rows(0).iter().all(Vec::is_empty));
+        assert_eq!(r.last_game_time, 104.0);
+    }
+
+    #[test]
+    fn resource_from_active_player() {
+        let a = json!({"championStats": {"resourceValue": 312.456, "resourceMax": 1200.0, "resourceType": "MANA"}});
+        assert_eq!(resource_of(&a), Some(json!([312.5, 1200.0, "MANA"])));
+        let energy = json!({"championStats": {"resourceValue": 200, "resourceMax": 200, "resourceType": "ENERGY"}});
+        assert_eq!(resource_of(&energy), Some(json!([200.0, 200.0, "ENERGY"])));
+        // no type still logs the numbers; no numbers logs nothing
+        let untyped = json!({"championStats": {"resourceValue": 5.0, "resourceMax": 10.0}});
+        assert_eq!(resource_of(&untyped), Some(json!([5.0, 10.0, ""])));
+        assert_eq!(resource_of(&json!({"championStats": {"resourceType": "MANA"}})), None);
+        assert_eq!(resource_of(&json!({})), None);
+    }
+
+    #[test]
+    fn a_game_line_with_mana_still_replays() {
+        let log = [
+            r#"{"now":0.0,"game":[60.0,3,false,1920.0],"res":[300.0,600.0,"MANA"]}"#,
+            r#"{"now":2.0,"game":[62.0,3,false,1920.0],"res":[280.5,600.0,"MANA"]}"#,
+        ]
+        .join("\n");
+        let r = replay_inputs(&log).expect("replays");
+        assert_eq!(r.last_game_time, 62.0);
+        assert_eq!(r.last_now, 2.0);
     }
 
     #[test]

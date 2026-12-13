@@ -25,6 +25,7 @@ mod replay;
 mod review;
 mod sharing;
 mod stats;
+mod tabaugs;
 mod tooltip;
 mod updater;
 
@@ -277,10 +278,20 @@ fn is_site(url: &Url) -> bool {
 }
 
 // The bundled start page is served from tauri.localhost on Windows and tauri://localhost elsewhere.
+// The account page's Replays tab frames the owner's replay from My Stats' local address (stats.rs replay_page); on
+// Linux the web view asks about frames too, so that address stays in the window.
 fn is_internal(url: &Url) -> bool {
     is_site(url)
         || matches!(url.scheme(), "tauri" | "about" | "data" | "blob")
         || url.host_str() == Some("tauri.localhost")
+        || is_local_replay(url)
+}
+
+fn is_local_replay(url: &Url) -> bool {
+    url.scheme() == "http"
+        && url.host_str() == Some("127.0.0.1")
+        && url.port() == Some(stats::PORT)
+        && url.path().starts_with("/replay/")
 }
 
 /// Links the site window's page script asks the app with (full screen); caught and never opened. `.invalid` is
@@ -821,6 +832,15 @@ mod tests {
         assert!(is_site(&url("https://www.deeparam.com/")));
         assert!(!is_site(&url("https://deeparam.com.example.org/")));
         assert!(!is_site(&url("https://example.com/?u=deeparam.com")));
+    }
+
+    #[test]
+    fn only_the_local_replay_stays_in_the_app() {
+        assert!(is_internal(&url("http://127.0.0.1:8787/replay/")));
+        assert!(is_internal(&url("http://127.0.0.1:8787/replay/companion.html?replay")));
+        assert!(!is_internal(&url("http://127.0.0.1:8787/data/mayhem-backup.json")));
+        assert!(!is_internal(&url("http://127.0.0.1:9999/replay/")));
+        assert!(!is_internal(&url("http://localhost.example.com:8787/replay/")));
     }
 
     #[test]

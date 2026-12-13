@@ -507,5 +507,11 @@
  "Clutch kills": "คิลช่วงท้าย",
  "Share of your kills in won games that came in the last 2 minutes": "สัดส่วนคิลของคุณในเกมที่ชนะซึ่งเกิดใน 2 นาทีสุดท้าย",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "แนวโน้ม DeepScore: คุณเล่นแชมเปี้ยนนี้ได้ดีขึ้นใน {set} ({n} เกม) เทียบกับ {m} เกมก่อนหน้า ไม่ใช่การเปลี่ยนแปลงอัตราชนะ",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "แนวโน้ม DeepScore: คุณเล่นแชมเปี้ยนนี้แย่ลงใน {set} ({n} เกม) เทียบกับ {m} เกมก่อนหน้า ไม่ใช่การเปลี่ยนแปลงอัตราชนะ"
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "แนวโน้ม DeepScore: คุณเล่นแชมเปี้ยนนี้แย่ลงใน {set} ({n} เกม) เทียบกับ {m} เกมก่อนหน้า ไม่ใช่การเปลี่ยนแปลงอัตราชนะ",
+ "Replays": "รีเพลย์",
+ "Looking for the DeepARAM app on this computer…": "กำลังค้นหาแอป DeepARAM ในคอมพิวเตอร์เครื่องนี้…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "รีเพลย์ของคุณเก็บอยู่ในแอป DeepARAM บนพีซีของคุณ เปิดแท็บนี้ในแอป หรือในเบราว์เซอร์บนพีซีเครื่องนั้นขณะที่แอปทำงานอยู่",
+ "Look again": "ค้นหาอีกครั้ง",
+ "Open in its own window →": "เปิดในหน้าต่างแยก →",
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "รายงานรีเพลย์ของคุณจากฟีดส่วนตัว ภาพหน้าจอและการบันทึกของแอปจะอยู่บนพีซีของคุณ เปิดแท็บนี้ในแอป DeepARAM บนเครื่องนั้นเพื่อดู"
 }

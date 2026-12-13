@@ -6214,6 +6214,27 @@ html[dir="rtl"] .rank-v {
 .my-stats .lede {
   margin: 0 0 16px;
 }
+/* The owner's Replays tab (components/OwnerReplays.tsx): his app's replay page, framed from this computer. */
+.owner-replays iframe {
+  display: block;
+  width: 100%;
+  height: max(640px, calc(100vh - 220px));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.owner-replays .acct-hint {
+  margin-top: 8px;
+}
+.owner-replays-off {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 20px;
+}
+.owner-replays-off p {
+  margin: 0;
+}
 .my-stats-connect {
   display: grid;
   gap: 12px;

@@ -114,6 +114,11 @@ function deviceLabel() {
 // Who is looking at the page, for sections passed in as children (see SignedInOnly).
 const Viewer = createContext<{ signedIn: boolean; owner: boolean }>({ signedIn: false, owner: false });
 
+/** Who is looking at the page, for sections that change with it (My Stats' owner-only Replays tab). */
+export function useViewer() {
+  return useContext(Viewer);
+}
+
 /** Shows its children only to a signed-in player (or only the owner), so their requests aren't sent for anyone else. */
 export function SignedInOnly({ owner = false, children }: { owner?: boolean; children: React.ReactNode }) {
   const v = useContext(Viewer);
