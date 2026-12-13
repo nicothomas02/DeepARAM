@@ -916,9 +916,26 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         let hl = s.headliner.for_tracker();
         s.track.game(now, game_time, level as u32, dead, hl, width);
         drop(s);
-        input_log(app, serde_json::json!({"now": now, "game": [game_time, level, dead, width]}));
+        let mut line = serde_json::json!({"now": now, "game": [game_time, level, dead, width]});
+        // the player's mana (or energy, fury...) at this moment, from the /activeplayer answer this tick already has,
+        // to test a "Tear when short on mana" rule on real fights later; logged only, nothing reads it in game
+        if let Some(res) = active.as_ref().and_then(resource_of) {
+            line["res"] = res;
+        }
+        input_log(app, line);
     }
     sample(app, agent, game_time, &players);
+}
+
+/// The active player's resource from Live Client Data /activeplayer, for the owner's input log: [current, max, type]
+/// (championStats resourceValue, resourceMax, resourceType: "MANA", "ENERGY", "NONE"...), so champions without mana
+/// can be left out later. Rounded to a tenth to keep the line short. None when the game sends no numbers.
+fn resource_of(active: &Value) -> Option<Value> {
+    let cs = active.get("championStats")?;
+    let tenth = |k: &str| cs.get(k).and_then(Value::as_f64).map(|v| (v * 10.0).round() / 10.0);
+    let (value, max) = (tenth("resourceValue")?, tenth("resourceMax")?);
+    let kind = cs.get("resourceType").and_then(Value::as_str).unwrap_or("");
+    Some(serde_json::json!([value, max, kind]))
 }
 
 /// Augments that hand out random augments in their HUD slot (Transmute: Gold, Prismatic, Chaos) or swap every held
@@ -1200,6 +1217,31 @@ mod tests {
         assert!(resumable(r.last_game_time, 60.0));
         assert!(!resumable(r.last_game_time, 30.0), "a log ahead of the game is another game's");
         assert!(!resumable(r.last_game_time, 45.0 + 600.0), "a log long before is another game's");
+    }
+
+    #[test]
+    fn resource_from_active_player() {
+        let a = json!({"championStats": {"resourceValue": 312.456, "resourceMax": 1200.0, "resourceType": "MANA"}});
+        assert_eq!(resource_of(&a), Some(json!([312.5, 1200.0, "MANA"])));
+        let energy = json!({"championStats": {"resourceValue": 200, "resourceMax": 200, "resourceType": "ENERGY"}});
+        assert_eq!(resource_of(&energy), Some(json!([200.0, 200.0, "ENERGY"])));
+        // no type still logs the numbers; no numbers logs nothing
+        let untyped = json!({"championStats": {"resourceValue": 5.0, "resourceMax": 10.0}});
+        assert_eq!(resource_of(&untyped), Some(json!([5.0, 10.0, ""])));
+        assert_eq!(resource_of(&json!({"championStats": {"resourceType": "MANA"}})), None);
+        assert_eq!(resource_of(&json!({})), None);
+    }
+
+    #[test]
+    fn a_game_line_with_mana_still_replays() {
+        let log = [
+            r#"{"now":0.0,"game":[60.0,3,false,1920.0],"res":[300.0,600.0,"MANA"]}"#,
+            r#"{"now":2.0,"game":[62.0,3,false,1920.0],"res":[280.5,600.0,"MANA"]}"#,
+        ]
+        .join("\n");
+        let r = replay_inputs(&log).expect("replays");
+        assert_eq!(r.last_game_time, 62.0);
+        assert_eq!(r.last_now, 2.0);
     }
 
     #[test]
