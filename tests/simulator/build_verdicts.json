@@ -8488,9 +8488,9 @@
   },
   "role": "marksman",
   "augment": null,
-  "winner": "main",
-  "margin": -9.4,
-  "se": 0.73,
+  "winner": "alt",
+  "margin": 1.4,
+  "se": 0.64,
   "seeds": [
    7,
    8,
