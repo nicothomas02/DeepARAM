@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RULES, offerWeightsFor, rankAugments, rerollAdvice, rerolledBetween, type Picks } from "@/lib/engine/build-engine";
+import { OFFER_SLOPE, RULES, offerWeightsFor, rankAugments, rerollAdvice, rerolledBetween, type Picks } from "@/lib/engine/build-engine";
 
 // Augment reroll review (2026-11-28, thread "Check if reroll advice is right"): the reroll calls checked against the
 // app's own card reads (DeepARAM-PC archive/offers.jsonl, 42 single rerolls on 65 screens). The draw model held
@@ -104,7 +104,7 @@ describe("reroll advice", () => {
     // G0 has the highest pick rate of the 14 Gold rows, G11 the lowest
     expect(w(200)).toBeGreaterThan(1);
     expect(w(211)).toBeLessThan(1);
-    expect(w(200) - w(211)).toBeLessThanOrEqual(0.84 + 1e-9);
+    expect(w(200) - w(211)).toBeLessThanOrEqual(OFFER_SLOPE + 1e-9);
     // weighting toward the stronger (more picked) augments raises the expected reroll
     const ranked = rankAugments(picks, "Ashe", []);
     const offered = [209, 210, 211].map((id) => ranked.find((a) => a.id === id)!);
