@@ -2,6 +2,7 @@
 // tier list, the Chef's Special and the PBE changes. Served at /data/tv.json, built once per deploy.
 // Shape is decoded by the Apple TV app (archived 2026-11-29 on branch archive/apple-watch-tv-2026-11-29, TVData.swift).
 import augmentNames from "@/data/augment-names.json";
+import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { chefsSpecial, liveTiers, livePatch } from "@/lib/highlights";
 import { patchName } from "@/lib/patch-name";
@@ -54,14 +55,17 @@ export function tvData() {
     };
   });
 
-  const augments = augmentTiers().map((a) => ({
-    name: a.name,
-    icon: augIcon(a.id),
-    rarity: a.rarity,
-    tier: a.tier,
-    winRate: a.winRate,
-    pickRate: a.pickRate,
-  }));
+  // Public feed: no augment win rate (Riot's policy) and, in the pick rate view, no DeepScore tier (lib/augment-policy.ts).
+  const augments = augmentTiers()
+    .map((a) => ({
+      name: a.name,
+      icon: augIcon(a.id),
+      rarity: a.rarity,
+      tier: SHOW_AUGMENT_SCORES ? a.tier : null,
+      winRate: SHOW_AUGMENT_WIN_RATES ? a.winRate : null,
+      pickRate: a.pickRate,
+    }))
+    .sort((x, y) => (SHOW_AUGMENT_SCORES ? 0 : y.pickRate - x.pickRate));
 
   const s = chefsSpecial();
   const special = s && {

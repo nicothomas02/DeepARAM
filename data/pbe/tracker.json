@@ -1,11 +1,11 @@
 {
  "builds": {
-  "pbe": "17.1.8470040",
+  "pbe": "17.1.8474928",
   "live": "16.24.8469498"
  },
- "dataAsOf": "2026-12-11",
+ "dataAsOf": "2026-12-14",
  "counts": {
-  "buff": 24,
+  "buff": 32,
   "mixed": 6,
   "nerf": 1,
   "unclear": 1
@@ -487,6 +487,110 @@
     {
      "text": "Passive reworked: deals more damage to shields and heals you for the extra",
      "tag": "unclear"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Get Jinxed",
+   "tier": "gold",
+   "icon": "/assets/augments/pbe/overextender_large.png",
+   "lines": [
+    {
+     "text": "Cooldown: 80s → 45s",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Growth Spurt",
+   "tier": "gold",
+   "icon": "/assets/augments/pbe/growthspurt_large.png",
+   "lines": [
+    {
+     "text": "Cooldown: 76.5s → 45s",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Brass Blast",
+   "tier": "gold",
+   "icon": "/assets/augments/pbe/camo_large.png",
+   "lines": [
+    {
+     "text": "Cooldown: 50s → 45s",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Blade Waltz",
+   "tier": "prismatic",
+   "icon": "/assets/augments/pbe/bladewaltz_large.png",
+   "lines": [
+    {
+     "text": "Cooldown: 76.5s → 45s",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Clown College",
+   "tier": "prismatic",
+   "icon": "/assets/augments/pbe/clowncollege_large.png",
+   "lines": [
+    {
+     "text": "Cooldown: 76.5s → 45s",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Surge Field",
+   "tier": "prismatic",
+   "icon": "/assets/augments/pbe/surgefield_large.png",
+   "lines": [
+    {
+     "text": "Cooldown: 102s → 60s",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Totentanz",
+   "tier": "prismatic",
+   "icon": "/assets/augments/pbe/totentanz_large.png",
+   "lines": [
+    {
+     "text": "Cooldown: 120s → 70s",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Empyrean Promise",
+   "tier": "prismatic",
+   "icon": "/assets/augments/pbe/empyreampromise_large.png",
+   "lines": [
+    {
+     "text": "Cooldown: 34s → 20s",
+     "tag": "buff"
     }
    ],
    "tag": "buff"

@@ -270,5 +270,6 @@
  "You're offline.": "オフラインです。",
  "This page isn't saved on this device. These pages you opened recently still work without a connection.": "このページはこの端末に保存されていません。最近開いた以下のページは接続なしでも使えます。",
  "Saved on this device": "この端末に保存済み",
- "Nothing saved yet. Pages you open while online are kept here.": "まだ何も保存されていません。オンラインで開いたページがここに保存されます。"
+ "Nothing saved yet. Pages you open while online are kept here.": "まだ何も保存されていません。オンラインで開いたページがここに保存されます。",
+ "Most picked augments": "よく選ばれるオーグメント"
 }

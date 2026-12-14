@@ -128,5 +128,6 @@
  "Share of this champion's games this patch that finished the item.": "Porcentaje de partidas de este campeón en este parche que completaron el objeto.",
  "Share of this champion's games this patch that finished {item}.": "Porcentaje de partidas de este campeón en este parche que completaron {item}.",
  "No other item cuts shields.": "Ningún otro objeto reduce escudos.",
- "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Solo campeones de AD. Los campeones cuerpo a cuerpo reducen más los escudos (50 % frente a 35 %); ¡Desenvaina la espada! hace que un campeón a distancia cuente como cuerpo a cuerpo."
+ "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Solo campeones de AD. Los campeones cuerpo a cuerpo reducen más los escudos (50 % frente a 35 %); ¡Desenvaina la espada! hace que un campeón a distancia cuente como cuerpo a cuerpo.",
+ "Augments are listed by how often players pick them.": "Los aumentos se ordenan según la frecuencia con que los eligen los jugadores."
 }

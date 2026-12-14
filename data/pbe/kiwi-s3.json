@@ -2,7 +2,7 @@
   "meta": {
     "mode": "ARAM: Mayhem",
     "label": "Patch 27.1",
-    "dataAsOf": "2026-12-11",
+    "dataAsOf": "2026-12-14",
     "caveat": "PBE content can change before release.",
     "augmentPool": {
       "live": 244,
@@ -15,10 +15,11 @@
     "chinaPoolChanged": false,
     "notes": [
       "Live is patch 26.24. This page lists what patch 27.1 changes.",
-      "Update 2026-12-11: patch 26.24 is live, so its changes left this page. The first patch 27.1 test build starts the new season: it changes no Mayhem augments or Headliners, reworks several items, and gives many fighters more Health, Attack Damage, Armor or Magic Resist as they level. Four new items (Lifebloom Crown, Gravescourge, Fatetaker and Hextech Revolver) are in the test build, but the Mayhem shop doesn't list them yet."
+      "Update 2026-12-11: patch 26.24 is live, so its changes left this page. The first patch 27.1 test build starts the new season: it changes no Mayhem augments or Headliners, reworks several items, and gives many fighters more Health, Attack Damage, Armor or Magic Resist as they level. Four new items (Lifebloom Crown, Gravescourge, Fatetaker and Hextech Revolver) are in the test build, but the Mayhem shop doesn't list them yet.",
+      "Update 2026-12-14 (patch 27.1): a new test build shortens the cooldown of eight augments that replace a Summoner Spell: Get Jinxed, Growth Spurt, Blade Waltz and Clown College 80 or 76.5 → 45 seconds, Brass Blast 50 → 45, Surge Field 102 → 60, Totentanz 120 → 70 and Empyrean Promise 34 → 20 seconds. Champion and item changes are as before."
     ],
     "builds": {
-      "pbe": "17.1.8470040",
+      "pbe": "17.1.8474928",
       "live": "16.24.8469498"
     }
   },
@@ -38,7 +39,112 @@
   "augments": {
     "added": [],
     "removed": [],
-    "changed": []
+    "changed": [
+      {
+        "name": "Get Jinxed",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Cooldown",
+            "live": "80s",
+            "pbe": "45s"
+          }
+        ],
+        "tier": "gold",
+        "icon": "/assets/augments/pbe/overextender_large.png"
+      },
+      {
+        "name": "Growth Spurt",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Cooldown",
+            "live": "76.5s",
+            "pbe": "45s"
+          }
+        ],
+        "tier": "gold",
+        "icon": "/assets/augments/pbe/growthspurt_large.png"
+      },
+      {
+        "name": "Brass Blast",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Cooldown",
+            "live": "50s",
+            "pbe": "45s"
+          }
+        ],
+        "tier": "gold",
+        "icon": "/assets/augments/pbe/camo_large.png"
+      },
+      {
+        "name": "Blade Waltz",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Cooldown",
+            "live": "76.5s",
+            "pbe": "45s"
+          }
+        ],
+        "tier": "prismatic",
+        "icon": "/assets/augments/pbe/bladewaltz_large.png"
+      },
+      {
+        "name": "Clown College",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Cooldown",
+            "live": "76.5s",
+            "pbe": "45s"
+          }
+        ],
+        "tier": "prismatic",
+        "icon": "/assets/augments/pbe/clowncollege_large.png"
+      },
+      {
+        "name": "Surge Field",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Cooldown",
+            "live": "102s",
+            "pbe": "60s"
+          }
+        ],
+        "tier": "prismatic",
+        "icon": "/assets/augments/pbe/surgefield_large.png"
+      },
+      {
+        "name": "Totentanz",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Cooldown",
+            "live": "120s",
+            "pbe": "70s"
+          }
+        ],
+        "tier": "prismatic",
+        "icon": "/assets/augments/pbe/totentanz_large.png"
+      },
+      {
+        "name": "Empyrean Promise",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Cooldown",
+            "live": "34s",
+            "pbe": "20s"
+          }
+        ],
+        "tier": "prismatic",
+        "icon": "/assets/augments/pbe/empyreampromise_large.png"
+      }
+    ]
   },
   "championOverrides": [
     {

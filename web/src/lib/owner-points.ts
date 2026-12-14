@@ -24,12 +24,13 @@ export function ownerPoints(): OwnerPoints {
   const out: OwnerPoints = { tierList: {}, augments: {}, champions: {}, patches: {}, home: { chef: null } };
   const best = new Map(augmentPages().map((p) => [p.id, p.best]));
   for (const a of augmentTiers())
-    out.tierList[a.id] = { lift: r4(a.lift), edge: r4(a.edge), spread: r4(augmentSpread(a.id)), best: best.get(a.id)?.[0]?.id ?? null, wr: r4(a.winRate) };
+    out.tierList[a.id] = { lift: r4(a.lift), edge: r4(a.edge), spread: r4(augmentSpread(a.id)), best: best.get(a.id)?.[0]?.id ?? null, wr: r4(a.winRate), score: r4(a.deepScore) };
   for (const a of augmentPages()) {
     const champions: Record<string, number> = {};
     for (const tab of augmentSynergies(a.id))
       if (tab.id === "champions") for (const r of tab.rows) if (r.score !== undefined) champions[String(r.names[0].id)] = r4(r.score)!;
-    out.augments[a.id] = { edge: r4(augmentTiers().find((x) => x.id === a.id)?.edge), best: a.best.map((b) => [b.id, r4(b.boost)]), champions, wr: r4(a.winRate), rank: a.winRank ?? null };
+    const tier = augmentTiers().find((x) => x.id === a.id);
+    out.augments[a.id] = { edge: r4(tier?.edge), best: a.best.map((b) => [b.id, r4(b.boost)]), champions, wr: r4(a.winRate), rank: a.winRank ?? null, score: r4(tier?.deepScore) };
   }
   for (const { id: alias } of champList()) {
     const p = championPage(alias);
@@ -37,10 +38,11 @@ export function ownerPoints(): OwnerPoints {
     const est = championEstimates(IDS[alias] ?? -1);
     const pooled = augmentScores(alias).edges;
     const live = augmentScores(alias, true).edges;
-    const rows: Record<string, [number | null, number | null, number | null, number | null]> = {};
+    const scores = augmentScores(alias);
+    const rows: Record<string, [number | null, number | null, number | null, number | null, number | null]> = {};
     for (const a of p.augments) {
       const e = est?.augments.get(a.id);
-      rows[a.id] = [r4(e?.lift), r4(pooled?.get(a.id)), r4(live?.get(a.id)), r4(e?.winRate)];
+      rows[a.id] = [r4(e?.lift), r4(pooled?.get(a.id)), r4(live?.get(a.id)), r4(e?.winRate), r4(scores.get(a.id))];
     }
     // Points only: the pairs themselves (which augments, why) are on the public page with just their direction.
     const pairs = augmentSynergy(alias, p.augments.map((a) => a.id)).map(

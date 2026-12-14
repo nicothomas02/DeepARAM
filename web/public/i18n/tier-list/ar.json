@@ -128,5 +128,6 @@
  "Share of this champion's games this patch that finished the item.": "نسبة مباريات هذا البطل في هذا التحديث التي أُكمل فيها العنصر.",
  "Share of this champion's games this patch that finished {item}.": "نسبة مباريات هذا البطل في هذا التحديث التي أُكمل فيها {item}.",
  "No other item cuts shields.": "لا يوجد عنصر آخر يقلل الدروع.",
- "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "لأبطال الضرر الجسدي فقط. الأبطال القريبو المدى يقللون الدروع أكثر (50% مقابل 35%)؛ «استلَّ سيفك» يجعل البطل البعيد المدى يُحتسب بطلًا قريب المدى."
+ "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "لأبطال الضرر الجسدي فقط. الأبطال القريبو المدى يقللون الدروع أكثر (50% مقابل 35%)؛ «استلَّ سيفك» يجعل البطل البعيد المدى يُحتسب بطلًا قريب المدى.",
+ "Augments are listed by how often players pick them.": "التعزيزات مرتبة حسب عدد مرات اختيار اللاعبين لها."
 }

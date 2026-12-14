@@ -5,6 +5,7 @@ import type { SearchItem } from "@/components/SearchPalette";
 import languages from "@/i18n/languages.json";
 import { augmentHref } from "./augments";
 import { foldName } from "./fold";
+import { SHOW_AUGMENT_SCORES } from "./augment-policy";
 import { augmentTiers } from "./augment-tiers";
 import { itemPages } from "./item-pages";
 import { items as allItems } from "./items";
@@ -35,9 +36,10 @@ export function topChampions(n = 6): Ranked[] {
     .slice(0, n);
 }
 
-/** The best augments by DeepScore, the same score and order as the Tier List's Augments tab. */
+/** The best augments by DeepScore, the same score and order as the Tier List's Augments tab; the most picked ones in the
+ *  public pick rate view (lib/augment-policy.ts SHOW_AUGMENT_SCORES). */
 export function topAugments(n = 6) {
-  return [...augmentTiers()].sort((a, b) => b.deepScore - a.deepScore).slice(0, n);
+  return [...augmentTiers()].sort((a, b) => (SHOW_AUGMENT_SCORES ? b.deepScore - a.deepScore : b.pickRate - a.pickRate)).slice(0, n);
 }
 
 /** The best legendary items by DeepScore (item scores compare within a tier, so legendaries are ranked together). */
@@ -132,13 +134,15 @@ export const searchPages = (): SearchItem[] => [
 ];
 
 // Every champion's name in each site language, folded, so search finds a champion typed in any language
-// (阿狸 or Ари on the English site). Only names that differ from the English one are kept.
+// (阿狸 or Ари on the English site). Only names that differ from the English one are kept. Chinese players call
+// a champion by the short name the client shows as its title (阿狸, 金克丝), so the Chinese titles count as names too.
 function championNamesEverywhere(): Record<string, string[]> {
   const out: Record<string, Set<string>> = {};
   for (const { code } of languages) {
     if (code === "en") continue;
-    const d = readRepoJson<{ champions?: Record<string, string> }>(`web/public/i18n/names/${code}.json`);
-    for (const [alias, name] of Object.entries(d?.champions ?? {})) (out[alias] ??= new Set()).add(foldName(name));
+    const d = readRepoJson<{ champions?: Record<string, string>; titles?: Record<string, string> }>(`web/public/i18n/names/${code}.json`);
+    const names = [d?.champions ?? {}, code.startsWith("zh") ? (d?.titles ?? {}) : {}];
+    for (const list of names) for (const [alias, name] of Object.entries(list)) (out[alias] ??= new Set()).add(foldName(name));
   }
   return Object.fromEntries(
     Object.entries(out).map(([alias, set]) => {
