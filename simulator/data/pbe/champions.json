@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-11T11:23:10+00:00",
+  "built_at": "2026-12-14T15:40:54+00:00",
   "game_version": "17.1",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-12-11",
@@ -59,7 +59,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9462
+    "mark": 0.9456
    },
    "takedowns_pm": 1.766,
    "resource": {
@@ -326,6 +326,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "magic",
@@ -337,8 +338,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "good",
@@ -392,7 +392,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4857
+    "mark": 0.4833
    },
    "takedowns_pm": 1.912,
    "resource": {
@@ -769,7 +769,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9475
+    "mark": 0.9457
    },
    "takedowns_pm": 1.748,
    "resource": {
@@ -1176,7 +1176,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3776
+    "mark": 0.3773
    },
    "takedowns_pm": 1.805,
    "resource": {
@@ -1355,9 +1355,9 @@
       "applies life steal at 100% (League wiki)",
       "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing; its shots apply on-hit effects at 30% (game files 16.24, spell value OnHitRatio; was 25%, OnHitDamageReduction, and data/onhit_effects.json still has the wiki's 25%)"
      ],
+     "lifesteal_eff": 1.0,
      "crits": true,
      "onhit_eff": 0.3,
-     "lifesteal_eff": 1.0,
      "cooldown_by_rank": [
       18.0,
       16.5,
@@ -1444,9 +1444,9 @@
       "applies life steal at 100% (League wiki)",
       "hand override: about five bullets after a full charge; since 26.24 each bullet applies on-hit and on-attack effects at 30% (game files: AkshanR gained OnHitRatio 0.3), so the five bullets apply them five times (onhit_repeat 4 after the first); each bullet deals +2% per 1% of the target's missing Health (game files MaxIncrease 3: triple at 100% missing; League wiki)"
      ],
+     "lifesteal_eff": 1.0,
      "onhit_eff": 0.3,
      "onhit_repeat": 4,
-     "lifesteal_eff": 1.0,
      "missing_amp": 2,
      "cooldown_by_rank": [
       100.0,
@@ -1555,7 +1555,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9553
+    "mark": 0.9557
    },
    "takedowns_pm": 2.131,
    "resource": {
@@ -1874,7 +1874,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9698
+    "mark": 0.9651
    },
    "takedowns_pm": 1.932,
    "resource": {
@@ -2311,6 +2311,7 @@
      "below_hp": 0.0,
      "ability_cdr": 0.0,
      "restore": 70.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -2323,8 +2324,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "partial",
@@ -2376,7 +2376,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9442
+    "mark": 0.9438
    },
    "takedowns_pm": 1.928,
    "resource": {
@@ -2714,7 +2714,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3282
+    "mark": 0.3371
    },
    "takedowns_pm": 1.849,
    "resource": {
@@ -3095,7 +3095,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7918
+    "mark": 0.7915
    },
    "takedowns_pm": 2.095,
    "resource": {
@@ -3430,7 +3430,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2458
+    "mark": 0.2436
    },
    "takedowns_pm": 1.846,
    "resource": {
@@ -3869,7 +3869,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2681
+    "mark": 0.2664
    },
    "takedowns_pm": 1.85,
    "resource": {
@@ -3929,13 +3929,13 @@
      ],
      "attack_reset": true,
      "attack_buff_duration": true,
+     "lifesteal_eff": 1.0,
      "no_haste": true,
      "buff": {
       "duration": 6,
       "as": 0.6,
       "attack_mult": 1.3
-     },
-     "lifesteal_eff": 1.0
+     }
     },
     {
      "slot": "W",
@@ -4149,7 +4149,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2985
+    "mark": 0.2989
    },
    "takedowns_pm": 2.032,
    "resource": {
@@ -4488,7 +4488,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6257
+    "mark": 0.6452
    },
    "takedowns_pm": 1.942,
    "resource": {
@@ -4846,7 +4846,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6071
+    "mark": 0.6082
    },
    "takedowns_pm": 1.921,
    "resource": {
@@ -5204,7 +5204,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3606
+    "mark": 0.3591
    },
    "takedowns_pm": 1.952,
    "resource": {
@@ -5472,7 +5472,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9487
+    "mark": 0.9492
    },
    "takedowns_pm": 1.808,
    "resource": {
@@ -5547,9 +5547,9 @@
       "hand override: Void Surge: four directions with their own 12s cooldowns (reduced only by 0.2 haste per 1% bonus attack speed, ~25 at ~125%), so about one dash per 2.4s; resets the attack timer and applies on-hit to the first target. Void Surge: Bel'Veth dashes, hitting enemies she passes through (tooltip; ability sweep 2026-11-30)"
      ],
      "attack_reset": true,
+     "lifesteal_eff": 1.0,
      "no_haste": true,
-     "applies_onhit": true,
-     "lifesteal_eff": 1.0
+     "applies_onhit": true
     },
     {
      "slot": "W",
@@ -5689,9 +5689,9 @@
      "mode_overrides": [],
      "notes": [
       "applies life steal at 100% (League wiki)",
-      "hand override: Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was; every strike goes to one enemy (the lowest-health one in its 500 radius), so the strikes land on one target, not on every enemy around her",
       "hand override: Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was; every strike goes to one enemy (the lowest-health one in its 500 radius), so the strikes land on one target, not on every enemy around her"
      ],
+     "lifesteal_eff": 1.0,
      "lock": 1.5,
      "missing_amp": 1.0,
      "crits": true,
@@ -5699,7 +5699,6 @@
       "duration": 1.5,
       "damage_reduction": 0.6
      },
-     "lifesteal_eff": 1.0,
      "cooldown_by_rank": [
       24.0,
       21.0,
@@ -5827,7 +5826,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8918
+    "mark": 0.8915
    },
    "takedowns_pm": 1.794,
    "resource": {
@@ -6147,7 +6146,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4187
+    "mark": 0.4198
    },
    "takedowns_pm": 1.957,
    "resource": {
@@ -6553,7 +6552,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9095
+    "mark": 0.9144
    },
    "takedowns_pm": 2.265,
    "resource": {
@@ -6932,12 +6931,12 @@
       "hand override: Head Rush: reduces the target's armor and magic resistance by 10 to 20% for 5 seconds; its own damage is still mitigated by the unreduced resistances (League wiki; spell values ShredPercent, ShredDuration)"
      ],
      "attack_reset": true,
+     "lifesteal_eff": 1.0,
      "debuff": {
       "duration": 5.0,
       "armor_shred": 0.2,
       "mr_shred": 0.2
      },
-     "lifesteal_eff": 1.0,
      "cooldown_by_rank": [
       13.0,
       12.0,
@@ -7341,7 +7340,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2847
+    "mark": 0.2824
    },
    "takedowns_pm": 1.859,
    "resource": {
@@ -7666,6 +7665,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -7678,8 +7678,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "partial",
@@ -7727,7 +7726,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9513
+    "mark": 0.9511
    },
    "takedowns_pm": 1.881,
    "resource": {
@@ -8124,7 +8123,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3258
+    "mark": 0.3347
    },
    "takedowns_pm": 1.879,
    "resource": {
@@ -8452,7 +8451,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.928
+    "mark": 0.9277
    },
    "takedowns_pm": 1.78,
    "resource": {
@@ -8816,7 +8815,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4847
+    "mark": 0.4853
    },
    "takedowns_pm": 2.026,
    "resource": {
@@ -9137,6 +9136,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "true",
@@ -9149,8 +9149,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "good",
@@ -9196,7 +9195,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8596
+    "mark": 0.8571
    },
    "takedowns_pm": 1.808,
    "resource": {
@@ -9555,7 +9554,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9546
+    "mark": 0.954
    },
    "takedowns_pm": 1.924,
    "resource": {
@@ -9954,7 +9953,7 @@
    "ranged": false,
    "stats": {
     "hp": 640.0,
-    "hp_per_level": 103.0,
+    "hp_per_level": 108.0,
     "hp_regen": 1.4,
     "hp_regen_per_level": 0.1,
     "armor": 32.0,
@@ -9962,7 +9961,7 @@
     "mr": 29.0,
     "mr_per_level": 2.3,
     "ad": 61.0,
-    "ad_per_level": 2.5,
+    "ad_per_level": 2.6,
     "attack_speed": 0.67,
     "attack_speed_per_level": 0.033,
     "attack_speed_ratio": 0.625,
@@ -9982,7 +9981,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9358
+    "mark": 0.9326
    },
    "takedowns_pm": 1.805,
    "resource": {
@@ -10316,7 +10315,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3537
+    "mark": 0.362
    },
    "takedowns_pm": 1.802,
    "resource": {
@@ -10610,7 +10609,7 @@
     "tenacity": 0.1
    },
    "summoners": {
-    "mark": 0.9506
+    "mark": 0.9513
    },
    "takedowns_pm": 2.017,
    "resource": {
@@ -10987,7 +10986,7 @@
     "tenacity": 0.1
    },
    "summoners": {
-    "mark": 0.8559
+    "mark": 0.8552
    },
    "takedowns_pm": 1.781,
    "resource": {
@@ -11368,7 +11367,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.8994
+    "mark": 0.899
    },
    "takedowns_pm": 1.771,
    "resource": {
@@ -11783,7 +11782,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3449
+    "mark": 0.3411
    },
    "takedowns_pm": 1.863,
    "resource": {
@@ -12123,7 +12122,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8971
+    "mark": 0.8965
    },
    "takedowns_pm": 1.784,
    "resource": {
@@ -12513,7 +12512,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.944
+    "mark": 0.9442
    },
    "takedowns_pm": 1.746,
    "resource": {
@@ -12817,7 +12816,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.952
+    "mark": 0.9519
    },
    "takedowns_pm": 1.845,
    "resource": {
@@ -13181,7 +13180,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9467
+    "mark": 0.9466
    },
    "takedowns_pm": 2.083,
    "resource": {
@@ -13637,7 +13636,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8577
+    "mark": 0.8595
    },
    "takedowns_pm": 1.91,
    "resource": {
@@ -13990,7 +13989,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.932
+    "mark": 0.9287
    },
    "takedowns_pm": 1.695,
    "resource": {
@@ -14068,8 +14067,8 @@
       "hand override: resets the basic attack timer; when the empowered attack crits, Decisive Strike's bonus damage (which can't crit) is ~6.5% higher (known League bug, wiki, live 26.23)"
      ],
      "attack_reset": true,
-     "crit_partial": 0.065,
-     "lifesteal_eff": 1.0
+     "lifesteal_eff": 1.0,
+     "crit_partial": 0.065
     },
     {
      "slot": "W",
@@ -14321,7 +14320,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9112
+    "mark": 0.9152
    },
    "takedowns_pm": 1.823,
    "resource": {
@@ -14715,7 +14714,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9457
+    "mark": 0.9453
    },
    "takedowns_pm": 1.808,
    "resource": {
@@ -15084,7 +15083,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9143
+    "mark": 0.9134
    },
    "takedowns_pm": 1.952,
    "resource": {
@@ -15437,7 +15436,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8833
+    "mark": 0.8827
    },
    "takedowns_pm": 1.868,
    "resource": {
@@ -15825,7 +15824,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8074
+    "mark": 0.8068
    },
    "takedowns_pm": 2.1,
    "resource": {
@@ -15908,7 +15907,6 @@
      "notes": [
       "hand override: Rampage: each cast that hits gives a stack (8s, refreshed by the next hit, up to 3); each cuts the base cooldown of 4s by 0.75s and adds 3% (+3% per 100 bonus AD) damage (League wiki). Fights start at 0 stacks (was: always at 3, cooldown 1.75s and +9% linearised at ~105 bonus AD)"
      ],
-     "spinning": true,
      "self_stacks": {
       "max": 3,
       "duration": 8,
@@ -15916,6 +15914,7 @@
       "damage": 0.03,
       "damage_bonus_ad": 0.0003
      },
+     "spinning": true,
      "stacks_from_minions": true
     },
     {
@@ -16084,8 +16083,8 @@
       "applies life steal at 100% (League wiki)",
       "hand override: Devastating Charge deals min to max damage by distance, not both; Devastating Charge grows from min to 2x over 1200 units travelled; Hecarim charges in from about half that, so 1.5x the minimum"
      ],
-     "crits": true,
      "lifesteal_eff": 1.0,
+     "crits": true,
      "cooldown_by_rank": [
       16.0,
       15.0,
@@ -16203,7 +16202,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3525
+    "mark": 0.3498
    },
    "takedowns_pm": 1.884,
    "resource": {
@@ -16642,7 +16641,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2656
+    "mark": 0.2648
    },
    "takedowns_pm": 2.433,
    "resource": {
@@ -17905,7 +17904,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9533
+    "mark": 0.9535
    },
    "takedowns_pm": 1.793,
    "resource": {
@@ -18354,7 +18353,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4323
+    "mark": 0.4505
    },
    "takedowns_pm": 2.08,
    "resource": {
@@ -18658,7 +18657,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3123
+    "mark": 0.3145
    },
    "takedowns_pm": 2.306,
    "resource": {
@@ -18929,7 +18928,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9576
+    "mark": 0.9577
    },
    "takedowns_pm": 2.402,
    "resource": {
@@ -19257,7 +19256,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9493
+    "mark": 0.9484
    },
    "takedowns_pm": 1.79,
    "resource": {
@@ -19679,7 +19678,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8651
+    "mark": 0.8649
    },
    "takedowns_pm": 2.073,
    "resource": {
@@ -20091,7 +20090,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2389
+    "mark": 0.2372
    },
    "takedowns_pm": 2.02,
    "resource": {
@@ -20420,6 +20419,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -20431,8 +20431,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "good",
@@ -20492,7 +20491,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2513
+    "mark": 0.2478
    },
    "takedowns_pm": 1.972,
    "resource": {
@@ -20764,7 +20763,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9447
+    "mark": 0.9441
    },
    "takedowns_pm": 1.909,
    "resource": {
@@ -21137,7 +21136,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3131
+    "mark": 0.3122
    },
    "takedowns_pm": 1.806,
    "resource": {
@@ -21481,7 +21480,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2733
+    "mark": 0.2685
    },
    "takedowns_pm": 1.886,
    "resource": {
@@ -21754,7 +21753,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3161
+    "mark": 0.3151
    },
    "takedowns_pm": 2.066,
    "resource": {
@@ -22106,7 +22105,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.92
+    "mark": 0.9195
    },
    "takedowns_pm": 2.193,
    "resource": {
@@ -22421,7 +22420,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8964
+    "mark": 0.9072
    },
    "takedowns_pm": 1.887,
    "resource": {
@@ -22787,7 +22786,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9561
+    "mark": 0.954
    },
    "takedowns_pm": 1.899,
    "resource": {
@@ -23022,7 +23021,8 @@
        "type": "physical",
        "calc": "ADDamageCalc",
        "scaling": {
-        "bonus_ad": 0.16
+        "bonus_ad": 0.16,
+        "bonus_ad_x_as": 0.5
        },
        "target": "flat",
        "per_second": false,
@@ -23057,7 +23057,8 @@
        "type": "physical",
        "calc": "TotalADDamageCalc",
        "scaling": {
-        "bonus_ad": 4.8
+        "bonus_ad": 4.8,
+        "bonus_ad_x_as": 15.0
        },
        "target": "flat",
        "per_second": false,
@@ -23163,7 +23164,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2981
+    "mark": 0.2961
    },
    "takedowns_pm": 2.11,
    "resource": {
@@ -23546,7 +23547,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9677
+    "mark": 0.9674
    },
    "takedowns_pm": 1.749,
    "resource": {
@@ -23881,7 +23882,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9379
+    "mark": 0.9281
    },
    "takedowns_pm": 1.674,
    "resource": {
@@ -24237,7 +24238,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9271
+    "mark": 0.9261
    },
    "takedowns_pm": 1.834,
    "resource": {
@@ -24581,7 +24582,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3405
+    "mark": 0.3317
    },
    "takedowns_pm": 1.738,
    "resource": {
@@ -24916,7 +24917,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9266
+    "mark": 0.9244
    },
    "takedowns_pm": 1.873,
    "resource": {
@@ -25307,7 +25308,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2807
+    "mark": 0.278
    },
    "takedowns_pm": 2.072,
    "resource": {
@@ -25673,7 +25674,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6537
+    "mark": 0.6583
    },
    "takedowns_pm": 1.889,
    "resource": {
@@ -26110,7 +26111,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9542
+    "mark": 0.9532
    },
    "takedowns_pm": 2.068,
    "resource": {
@@ -26450,7 +26451,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9376
+    "mark": 0.9365
    },
    "takedowns_pm": 1.958,
    "resource": {
@@ -27198,7 +27199,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9059
+    "mark": 0.9067
    },
    "takedowns_pm": 2.127,
    "resource": {
@@ -27525,7 +27526,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.8998
+    "mark": 0.8985
    },
    "takedowns_pm": 1.857,
    "resource": {
@@ -27916,7 +27917,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.3325
+    "mark": 0.3308
    },
    "takedowns_pm": 1.988,
    "resource": {
@@ -28184,6 +28185,7 @@
      "below_hp": 0.0,
      "ability_cdr": 0.0,
      "crits": true,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -28196,8 +28198,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "partial",
@@ -28243,7 +28244,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2843
+    "mark": 0.2807
    },
    "takedowns_pm": 2.244,
    "resource": {
@@ -28565,7 +28566,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3373
+    "mark": 0.3348
    },
    "takedowns_pm": 2.161,
    "resource": {
@@ -28881,7 +28882,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9282
+    "mark": 0.9283
    },
    "takedowns_pm": 1.876,
    "resource": {
@@ -29254,7 +29255,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3069
+    "mark": 0.305
    },
    "takedowns_pm": 1.831,
    "resource": {
@@ -29580,7 +29581,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8869
+    "mark": 0.8865
    },
    "takedowns_pm": 2.105,
    "resource": {
@@ -29989,7 +29990,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.931
+    "mark": 0.9311
    },
    "takedowns_pm": 1.8,
    "resource": {
@@ -30356,7 +30357,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3291
+    "mark": 0.3208
    },
    "takedowns_pm": 1.995,
    "resource": {
@@ -30741,7 +30742,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3243
+    "mark": 0.3151
    },
    "takedowns_pm": 2.376,
    "resource": {
@@ -31011,7 +31012,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2658
+    "mark": 0.2643
    },
    "takedowns_pm": 1.971,
    "resource": {
@@ -31410,6 +31411,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -31422,8 +31424,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "partial",
@@ -31469,7 +31470,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9379
+    "mark": 0.9369
    },
    "takedowns_pm": 1.896,
    "resource": {
@@ -31839,7 +31840,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4692
+    "mark": 0.4695
    },
    "takedowns_pm": 2.198,
    "resource": {
@@ -32189,7 +32190,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9422
+    "mark": 0.9433
    },
    "takedowns_pm": 1.8,
    "resource": {
@@ -32664,7 +32665,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3074
+    "mark": 0.3053
    },
    "takedowns_pm": 2.42,
    "resource": {
@@ -32984,7 +32985,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8286
+    "mark": 0.8166
    },
    "takedowns_pm": 1.92,
    "resource": {
@@ -33308,7 +33309,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9399
+    "mark": 0.9388
    },
    "takedowns_pm": 2.0,
    "resource": {
@@ -33679,7 +33680,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8856
+    "mark": 0.8853
    },
    "takedowns_pm": 1.769,
    "resource": {
@@ -34429,7 +34430,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.835
+    "mark": 0.8314
    },
    "takedowns_pm": 2.022,
    "resource": {
@@ -34509,11 +34510,11 @@
       "hand override: Formless Blade: on a hit, 60% attack speed for 4 s (game files BonusAttackSpeedCalc, BuffDuration)"
      ],
      "attack_buff_duration": true,
+     "lifesteal_eff": 1.0,
      "buff": {
       "duration": 4,
       "as": 0.6
-     },
-     "lifesteal_eff": 1.0
+     }
     },
     {
      "slot": "W",
@@ -34765,7 +34766,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9185
+    "mark": 0.9214
    },
    "takedowns_pm": 1.67,
    "resource": {
@@ -35090,7 +35091,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.8157
+    "mark": 0.8036
    },
    "takedowns_pm": 2.218,
    "resource": {
@@ -35481,7 +35482,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8573
+    "mark": 0.8555
    },
    "takedowns_pm": 1.856,
    "resource": {
@@ -35764,7 +35765,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3099
+    "mark": 0.3066
    },
    "takedowns_pm": 2.266,
    "resource": {
@@ -36149,7 +36150,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9338
+    "mark": 0.9321
    },
    "takedowns_pm": 1.78,
    "resource": {
@@ -36514,7 +36515,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9593
+    "mark": 0.9589
    },
    "takedowns_pm": 1.864,
    "resource": {
@@ -36934,7 +36935,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9512
+    "mark": 0.9504
    },
    "takedowns_pm": 1.853,
    "resource": {
@@ -37460,7 +37461,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.91
+    "mark": 0.902
    },
    "takedowns_pm": 1.744,
    "resource": {
@@ -37780,7 +37781,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9574
+    "mark": 0.9575
    },
    "takedowns_pm": 1.851,
    "resource": {
@@ -38153,7 +38154,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.4239
+    "mark": 0.4304
    },
    "takedowns_pm": 1.872,
    "resource": {
@@ -38465,7 +38466,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9198
+    "mark": 0.9164
    },
    "takedowns_pm": 2.127,
    "resource": {
@@ -38736,7 +38737,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9167
+    "mark": 0.9069
    },
    "takedowns_pm": 1.874,
    "resource": {
@@ -39002,7 +39003,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9261
+    "mark": 0.9238
    },
    "takedowns_pm": 1.875,
    "resource": {
@@ -39299,7 +39300,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9581
+    "mark": 0.9573
    },
    "takedowns_pm": 2.235,
    "resource": {
@@ -39597,7 +39598,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4175
+    "mark": 0.4222
    },
    "takedowns_pm": 2.105,
    "resource": {
@@ -39948,7 +39949,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.945
+    "mark": 0.9444
    },
    "takedowns_pm": 1.869,
    "resource": {
@@ -40373,7 +40374,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9213
+    "mark": 0.9221
    },
    "takedowns_pm": 1.697,
    "resource": {
@@ -40722,7 +40723,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9519
+    "mark": 0.9494
    },
    "takedowns_pm": 1.846,
    "resource": {
@@ -41053,6 +41054,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -41065,8 +41067,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "good",
@@ -41117,7 +41118,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8973
+    "mark": 0.8928
    },
    "takedowns_pm": 1.979,
    "resource": {
@@ -41528,7 +41529,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4042
+    "mark": 0.3987
    },
    "takedowns_pm": 1.91,
    "resource": {
@@ -41829,7 +41830,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.892
+    "mark": 0.8922
    },
    "takedowns_pm": 1.922,
    "resource": {
@@ -41940,8 +41941,8 @@
       "applies life steal at 100% (League wiki)",
       "hand override: Flair is one shot or one slash; the calc is listed twice"
      ],
-     "crits": true,
      "lifesteal_eff": 1.0,
+     "crits": true,
      "cooldown_by_rank": [
       6.0,
       5.0,
@@ -42139,10 +42140,10 @@
       "applies life steal at 100% (League wiki)",
       "hand override: Inferno Trigger: 2 seconds of shooting, no attacks; ten waves of shots; needs an S style rank, about once per 15 seconds of fighting"
      ],
+     "lifesteal_eff": 1.0,
      "lock": 2,
      "spinning": true,
-     "crits": true,
-     "lifesteal_eff": 1.0
+     "crits": true
     }
    ],
    "passives": [
@@ -42223,7 +42224,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.937
+    "mark": 0.9364
    },
    "takedowns_pm": 1.895,
    "resource": {
@@ -42646,7 +42647,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2525
+    "mark": 0.251
    },
    "takedowns_pm": 2.318,
    "resource": {
@@ -42733,6 +42734,7 @@
       "applies life steal at 100% (League wiki)",
       "hand override: Piercing Darkness fires off the attack wind-up; no channel; no self-heal: Q heals allies, not Senna; each attack takes 1 s off its cooldown (CDReductionOnHit); the heal still counts for allies (ally_only)"
      ],
+     "lifesteal_eff": 1.0,
      "ally_heal": {
       "scaling": {
        "const": 120.0,
@@ -42740,8 +42742,7 @@
        "bonus_ad": 0.4
       }
      },
-     "attack_cdr": 1.0,
-     "lifesteal_eff": 1.0
+     "attack_cdr": 1.0
     },
     {
      "slot": "W",
@@ -42919,6 +42920,7 @@
      "below_hp": 0.0,
      "ability_cdr": 0.0,
      "own_instance": true,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -42931,8 +42933,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     },
     {
      "trigger": "hit",
@@ -42944,6 +42945,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -42955,8 +42957,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "partial",
@@ -43015,7 +43016,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3017
+    "mark": 0.3027
    },
    "takedowns_pm": 2.535,
    "resource": {
@@ -43348,7 +43349,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9658
+    "mark": 0.966
    },
    "takedowns_pm": 1.831,
    "resource": {
@@ -43698,6 +43699,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -43710,8 +43712,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "good",
@@ -43756,7 +43757,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8301
+    "mark": 0.8303
    },
    "takedowns_pm": 1.864,
    "resource": {
@@ -44197,7 +44198,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9539
+    "mark": 0.953
    },
    "takedowns_pm": 2.246,
    "resource": {
@@ -44488,7 +44489,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9187
+    "mark": 0.9167
    },
    "takedowns_pm": 1.85,
    "resource": {
@@ -44989,7 +44990,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8521
+    "mark": 0.857
    },
    "takedowns_pm": 2.055,
    "resource": {
@@ -45282,7 +45283,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.947
+    "mark": 0.9461
    },
    "takedowns_pm": 1.959,
    "resource": {
@@ -45634,7 +45635,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2747
+    "mark": 0.2724
    },
    "takedowns_pm": 2.169,
    "resource": {
@@ -45899,7 +45900,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9362
+    "mark": 0.9436
    },
    "takedowns_pm": 2.007,
    "resource": {
@@ -46341,7 +46342,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2664
+    "mark": 0.2655
    },
    "takedowns_pm": 2.024,
    "resource": {
@@ -46780,7 +46781,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2866
+    "mark": 0.2854
    },
    "takedowns_pm": 2.544,
    "resource": {
@@ -47117,7 +47118,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2557
+    "mark": 0.2563
    },
    "takedowns_pm": 2.388,
    "resource": {
@@ -47417,7 +47418,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8755
+    "mark": 0.8724
    },
    "takedowns_pm": 1.979,
    "resource": {
@@ -47837,7 +47838,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.953
+    "mark": 0.9556
    },
    "takedowns_pm": 1.925,
    "resource": {
@@ -48168,6 +48169,7 @@
      "aoe_radius": 300.0,
      "charged_as": 1.25,
      "charge_duration": 4.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "magic",
@@ -48181,8 +48183,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "good",
@@ -48233,7 +48234,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2481
+    "mark": 0.2474
    },
    "takedowns_pm": 1.859,
    "resource": {
@@ -48945,7 +48946,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3098
+    "mark": 0.3086
    },
    "takedowns_pm": 1.988,
    "resource": {
@@ -49267,7 +49268,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9656
+    "mark": 0.9662
    },
    "takedowns_pm": 1.922,
    "resource": {
@@ -49685,7 +49686,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9074
+    "mark": 0.8903
    },
    "takedowns_pm": 2.431,
    "resource": {
@@ -49950,7 +49951,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3582
+    "mark": 0.3606
    },
    "takedowns_pm": 1.853,
    "resource": {
@@ -50277,7 +50278,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9314
+    "mark": 0.9306
    },
    "takedowns_pm": 2.168,
    "resource": {
@@ -50654,7 +50655,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.326
+    "mark": 0.3233
    },
    "takedowns_pm": 1.754,
    "resource": {
@@ -51034,7 +51035,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7929
+    "mark": 0.7877
    },
    "takedowns_pm": 2.083,
    "resource": {
@@ -51322,7 +51323,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8937
+    "mark": 0.8935
    },
    "takedowns_pm": 1.803,
    "resource": {
@@ -51553,7 +51554,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2701
+    "mark": 0.2685
    },
    "takedowns_pm": 1.877,
    "resource": {
@@ -51992,7 +51993,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2542
+    "mark": 0.2518
    },
    "takedowns_pm": 2.002,
    "resource": {
@@ -52328,7 +52329,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9732
+    "mark": 0.973
    },
    "takedowns_pm": 1.894,
    "resource": {
@@ -52666,7 +52667,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9034
+    "mark": 0.8893
    },
    "takedowns_pm": 1.715,
    "resource": {
@@ -53036,7 +53037,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2833
+    "mark": 0.2813
    },
    "takedowns_pm": 1.905,
    "resource": {
@@ -53464,7 +53465,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2344
+    "mark": 0.2359
    },
    "takedowns_pm": 1.722,
    "resource": {
@@ -53831,7 +53832,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3574
+    "mark": 0.3558
    },
    "takedowns_pm": 1.826,
    "resource": {
@@ -54118,7 +54119,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3196
+    "mark": 0.3184
    },
    "takedowns_pm": 1.929,
    "resource": {
@@ -54501,7 +54502,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7208
+    "mark": 0.7105
    },
    "takedowns_pm": 2.04,
    "resource": {
@@ -54855,7 +54856,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9457
+    "mark": 0.9499
    },
    "takedowns_pm": 1.771,
    "resource": {
@@ -55186,7 +55187,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9596
+    "mark": 0.9591
    },
    "takedowns_pm": 1.693,
    "resource": {
@@ -55549,7 +55550,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2299
+    "mark": 0.2287
    },
    "takedowns_pm": 2.116,
    "resource": {
@@ -55936,7 +55937,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7573
+    "mark": 0.7678
    },
    "takedowns_pm": 1.829,
    "resource": {
@@ -56359,7 +56360,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9497
+    "mark": 0.9485
    },
    "takedowns_pm": 1.825,
    "resource": {
@@ -56798,7 +56799,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9371
+    "mark": 0.932
    },
    "takedowns_pm": 1.788,
    "resource": {
@@ -57101,7 +57102,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9505
+    "mark": 0.9506
    },
    "takedowns_pm": 1.911,
    "resource": {
@@ -57416,7 +57417,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2494
+    "mark": 0.2478
    },
    "takedowns_pm": 1.94,
    "resource": {
@@ -57743,7 +57744,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.284
+    "mark": 0.2816
    },
    "takedowns_pm": 1.99,
    "resource": {
@@ -58134,7 +58135,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9499
+    "mark": 0.9487
    },
    "takedowns_pm": 1.846,
    "resource": {
@@ -58492,6 +58493,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "lifesteal_eff": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -58505,8 +58507,7 @@
        "per_second": false,
        "alt": false
       }
-     ],
-     "lifesteal_eff": 1.0
+     ]
     }
    ],
    "parse_quality": "good",
@@ -58889,7 +58890,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9556
+    "mark": 0.9543
    },
    "takedowns_pm": 1.763,
    "resource": {
@@ -59323,7 +59324,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8652
+    "mark": 0.8739
    },
    "takedowns_pm": 1.788,
    "resource": {
@@ -59671,7 +59672,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.233
+    "mark": 0.2313
    },
    "takedowns_pm": 2.008,
    "resource": {
@@ -59797,8 +59798,8 @@
      ],
      "attack_reset": true,
      "attack_buff_duration": true,
-     "onhit_every": 1,
-     "lifesteal_eff": 1.0
+     "lifesteal_eff": 1.0,
+     "onhit_every": 1
     },
     {
      "slot": "W",
@@ -60067,7 +60068,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2235
+    "mark": 0.2215
    },
    "takedowns_pm": 2.398,
    "resource": {
@@ -60397,7 +60398,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9582
+    "mark": 0.9591
    },
    "takedowns_pm": 1.812,
    "resource": {
@@ -60885,7 +60886,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.934
+    "mark": 0.9313
    },
    "takedowns_pm": 1.833,
    "resource": {
@@ -61310,7 +61311,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9498
+    "mark": 0.9501
    },
    "takedowns_pm": 1.816,
    "resource": {
@@ -61643,7 +61644,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2878
+    "mark": 0.2858
    },
    "takedowns_pm": 1.98,
    "resource": {
@@ -62045,7 +62046,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3124
+    "mark": 0.3102
    },
    "takedowns_pm": 1.96,
    "resource": {
@@ -62417,7 +62418,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2933
+    "mark": 0.2929
    },
    "takedowns_pm": 1.997,
    "resource": {
@@ -62648,7 +62649,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6171
+    "mark": 0.6143
    },
    "takedowns_pm": 1.898,
    "resource": {
@@ -62979,7 +62980,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3297
+    "mark": 0.3211
    },
    "takedowns_pm": 1.864,
    "resource": {
