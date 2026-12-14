@@ -25,6 +25,8 @@ CHOSEN_ABILITY = {
 SPELL_NAME = CHOSEN_ABILITY["en_us"]
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools", "datamine"))
 from strings import key_hash  # noqa: E402
+sys.path.insert(0, HERE)
+import augment_text as AT  # noqa: E402
 
 BASE = "https://raw.communitydragon.org"
 TIERS = ["Silver", "Gold", "Prismatic"]
@@ -330,26 +332,55 @@ def build(ch, lo="en_us"):
     def expand(t):
         """Pull in strings referenced by key ({{ Some_Key }}) and drop inline icon tokens (%i:name%)."""
         t = re.sub(r"\{\{\s*spellname\s*\}\}", "{{SpellName}}", t or "", flags=re.I)
+        t = re.sub(r"(\{\{\s*[A-Za-z0-9_]+)@f[0-9.]+@", r"\1", t)  # a pulled-in string's live-counter argument
         for _ in range(3):
             t = re.sub(r"\{\{\s*(?!SpellName\b)([A-Za-z0-9_]+)\s*\}\}", lambda m: s(m.group(1)), t)
         return re.sub(r"%i:[A-Za-z0-9_]+%\s*", "", t)
 
     # ---- Live augments' text, for the rules below
+    terms = AT.TERMS.get(lo, AT.TERMS["en_us"])
+    quest_need = {q["augmentId"]: q["milestones"][0]["need"] for q in quests if q["augmentId"] and q["milestones"]}
+    unknown = r"\?(?=[\s%.,/)s\u0e00-\u0e7f\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]|$)"
+    sentences = r"(?<=[.!])\s+|(?<=[。！])"
     live = []
     for path in sorted(in_pool):
         a = kiwi.get(path)
         if a and a.get("Enabled") is not False:
             sp = (kiwi.get(a.get("RootSpell")) or {}).get("mSpell") or {}
-            values = {d["name"].lower(): d["values"][0] for d in sp.get("DataValues") or [] if d.get("values")}
-            text = " ".join(fill(expand(s(a.get("DescriptionTra"))), values, None, None).split())
-            text = " ".join(x for x in re.split(r"(?<=[.!])\s+|(?<=[。！])", text) if not re.search(r"\?(?=[\s%.,/)s\u0e00-\u0e7f\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]|$)", x))
+            spell = AT.Spell(sp)
+            values = spell.values
+            need = quest_need.get(a.get("AugmentPlatformId"))
+
+            def full(raw):
+                """Game text with its numbers filled in. Live counters go: a line that only shows one ("Damage
+                Dealt: @f2@") and one in brackets ("(@f1@)")."""
+                raw = re.sub(r"<flavorText>.*?</flavorText>", "", raw, flags=re.S).replace("&nbsp;", "\u00a0")
+                raw = re.sub(r"(?:^|<br\s*/?>)(?:<[^>]+>)*(?:[^<>@.:]|<[^>]+>)*:\s*(?:<[^>]+>)*@f[0-9.]+@%?\.?\s*(?:</[^>]+>)*"
+                             r"(?=<br|<rules|</rules|$)", "", raw)
+                raw = re.sub(r"\s*\(@f[0-9.]+@\)", "", raw)
+                for m in re.finditer(r"@([A-Za-z0-9_.]+)(?:\*-?[0-9.]+)?@", raw):
+                    if m.group(1).lower() in values:
+                        spell.used.add(m.group(1).lower())
+                out = fill(AT.resolve(raw, spell, terms), values, need, None)
+                out = re.sub(r"(?m)^\s*-{3,}\s*$", "", out)  # divider lines
+                # the chosen ability's name starting a sentence
+                return re.sub(r"(^|[.!:]\s+|\n)" + re.escape(SPELL_NAME), lambda m: m.group(1) + SPELL_NAME[:1].upper() + SPELL_NAME[1:], out)
+
+            def known(t):
+                """t without its sentences that still hold an unknown number, and whether any were dropped."""
+                lines = [" ".join(x for x in re.split(sentences, l) if not re.search(unknown, x)).strip() for l in t.split("\n")]
+                return "\n".join(lines), bool(re.search(unknown, t))
+
+            text, _ = known(" ".join(full(expand(s(a.get("DescriptionTra")))).split()))
             raw_tip = expand(s(a.get("AugmentTooltipTra")) or s(a.get("DescriptionTra")))
-            tip = fill(raw_tip, values, None, None)
-            # a sentence with a number the client doesn't hold (a live counter or a formula) is dropped, not half-shown
-            tip = "\n".join(" ".join(x for x in re.split(r"(?<=[.!])\s+|(?<=[。！])", l) if not re.search(r"\?(?=[\s%.,/)\u0e00-\u0e7f\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]|$)", x)).strip()
-                            for l in tip.split("\n"))
-            if "{{" in tip:  # a pulled-in string the client doesn't have: use the short description instead
+            # a sentence with a number the client doesn't hold (a formula it can't read) is dropped, not half-shown
+            tip, lossy = known(full(raw_tip))
+            tip = re.sub(r"\n{3,}", "\n\n", tip).strip()
+            if "{{" in tip or not tip:  # a pulled-in string the client doesn't have: use the short description instead
                 tip = text
+            elif lossy and text:  # the tooltip lost a sentence: the short description, then what the tooltip adds
+                tip = "\n".join([text] + [l for l in tip.split("\n") if l.strip() and l.strip() not in text])
+            extra = AT.hidden(spell, text + "\n" + tip, terms, a.get("AugmentPlatformId"))
             grants = re.findall(r"<spellName>([^<]+)</spellName>", raw_tip)
             m = re.search(r"Gain the (.+?) Keystone Runes?", text)
             if m:
@@ -362,7 +393,7 @@ def build(ch, lo="en_us"):
             live.append({"id": a.get("AugmentPlatformId"), "name": s(a["NameTra"], a["AugmentNameId"]),
                          "tier": TIERS[a.get("rarity", 0)], "icon": asset(a["AugmentSmallIconPath"]), "text": text,
                          "tooltip": re.sub(r"\n{3,}", "\n\n", tip).strip(), "grants": list(dict.fromkeys(grants)),
-                         "values": nums})
+                         "values": nums, "extra": extra})
     live.sort(key=lambda a: (TIERS.index(a["tier"]), a["name"]))
     brief = lambda a: {k: a[k] for k in ("id", "name", "tier", "icon", "text")}  # noqa: E731
 
@@ -450,7 +481,7 @@ def build(ch, lo="en_us"):
     augment_rules["unlocks"] = {str(k): v for k, v in sorted(unlocks.items())}
 
     # ---- Every live augment's full text, what it grants, its numbers and its track level, for the augment pages
-    details = {str(a["id"]): {**{k: a[k] for k in ("name", "tier", "text", "tooltip", "grants", "values")},
+    details = {str(a["id"]): {**{k: a[k] for k in ("name", "tier", "text", "tooltip", "extra", "grants", "values")},
                               "unlockLevel": unlocks.get(a["id"])} for a in live}
 
     # ---- Archive: Augment Sets
@@ -597,7 +628,7 @@ def localize(en, lo):
         if r.get("augmentId"):
             put(["track", "levels", i, "name"], names.get(str(r["augmentId"])), r["name"])
     data = {"guide": tree}
-    augs = {i: {k: d[k] for k in ("name", "text", "tooltip") if d.get(k)} for i, d in det.items()}
+    augs = {i: {k: d[k] for k in ("name", "text", "tooltip", "extra") if d.get(k)} for i, d in det.items()}
     for i, d in en["details"].items():  # an augment only English parsing found still gets its name
         if i not in augs and names.get(i):
             augs[i] = {"name": names[i]}
@@ -855,7 +886,7 @@ def fill(text, values, need, tier):
         return f"{v:g}"
     text = re.sub(r"@([A-Za-z0-9_.]+(?:\*-?[0-9.]+)?)@", rep, text or "")
     if SPELL_NAME == CHOSEN_ABILITY["en_us"]:
-        text = re.sub(r"your \{\{ ?SpellName ?\}\}", SPELL_NAME, text)
+        text = re.sub(r"\b[Yy]our \{\{ ?SpellName ?\}\}", SPELL_NAME, text)
     text = re.sub(r"\{\{ ?SpellName ?\}\}", SPELL_NAME, text)
     return clean(text)
 

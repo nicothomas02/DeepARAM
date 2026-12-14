@@ -174,6 +174,29 @@ describe("fun stats", () => {
     expect(f.sessions).toBe(1);
   });
 
+  it("finds big comebacks, throws, the tilt check, the fastest triple and clutch kills", () => {
+    const P = (win: boolean) => [
+      { puuid: "me", participantId: 1, teamId: 100, championId: 7, stats: { win, kills: 3, deaths: 5, assists: 0, totalDamageDealtToChampions: 1 } },
+      { participantId: 2, teamId: 100, championId: 8 },
+      { participantId: 6, teamId: 200, championId: 9 },
+      { participantId: 7, teamId: 200, championId: 10 },
+    ];
+    const enemyKills = (from: number) => Array.from({ length: 5 }, (_, i) => [from + i, 0, 0, 6, i % 2 ? 1 : 2]);
+    // won from 5 kills down, three kills within 104 s, 2 of them in the last 2 minutes
+    const comeback = { gameId: 1, gameCreation: 0, gameDuration: 1200, killMap: [...enemyKills(100), [1000, 0, 0, 1, 6], [1100, 0, 0, 1, 7], [1104, 0, 0, 1, 6], [1150, 0, 0, 0, 7]], participants: P(true) };
+    // lost from 5 kills up (kills with no champion credit still count by who died), 30 min later
+    const thrown = { gameId: 2, gameCreation: 1_800_000, gameDuration: 1200, killMap: [...Array.from({ length: 5 }, (_, i) => [100 + i, 0, 0, 0, 6]), ...enemyKills(500).map((k) => [k[0] + 400, ...k.slice(1)])], participants: P(false) };
+    // and lost again after that loss, same session
+    const after = { gameId: 3, gameCreation: 3_600_000, gameDuration: 1200, killMap: [], participants: P(false) };
+    const f = funFacts([comeback, thrown, after] as unknown as HistoryGame[], "me")!;
+    expect(f.bigComeback).toMatchObject({ n: 1, wins: 1 });
+    expect(f.throws).toMatchObject({ n: 1, losses: 1 });
+    expect(f.tilt).toMatchObject({ afterLoss: { n: 1, rate: 0 }, afterWin: { n: 1, rate: 0 } });
+    expect(f.fastestTriple).toEqual({ secs: 104, championId: 7 });
+    expect(f.clutch).toMatchObject({ kills: 2 });
+    expect(f.clutch!.rate).toBeCloseTo(2 / 3);
+  });
+
   it("names the teammate who carries and guards you", () => {
     const m = mateFun(games, "me")!;
     expect(m.outDamages!.name).toBe("Pal#NA1");

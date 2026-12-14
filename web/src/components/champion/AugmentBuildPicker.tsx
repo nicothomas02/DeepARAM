@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Name, T, useT } from "@/components/I18n";
 import type { AugmentBuilds, BuildItem } from "@/lib/augment-builds";
 

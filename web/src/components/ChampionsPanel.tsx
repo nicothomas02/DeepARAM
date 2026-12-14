@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { getParam, setParams } from "@/lib/url-state";
 import { useT } from "./I18n";
 
-// The Tier List's Champions tab: single champions, Duos (?cview=duos), Full teams (?cview=teams) or Best pick (?cview=team), so the three main
-// tabs stay Champions, Augments and Items. Duos and Best pick mount the first time they're opened, since they load
-// their own data. Old ?tab=duos links land here.
+// The Tier List's Champions tab: single champions, Duos (?cview=duos), Full teams (?cview=teams) or Anti-heal &
+// anti-shield (?cview=team; it was Best pick until 2026-12-11, the link stays), so the three main tabs stay Champions,
+// Augments and Items. The other views mount the first time they're opened. Old ?tab=duos links land here.
 type View = "solo" | "duos" | "teams" | "team";
 
 export default function ChampionsPanel({
@@ -40,7 +40,7 @@ export default function ChampionsPanel({
   const pick = (v: View) => {
     if (v === view) return;
     setView(v);
-    // Search, sort and the team belong to the view they were set on.
+    // Search and sort belong to the view they were set on (team and opts: old Best pick links).
     setParams({
       cview: v === "solo" ? null : v,
       q: null,
@@ -58,7 +58,7 @@ export default function ChampionsPanel({
       ? [["teams", "Full teams", teams] as [View, string, React.ReactNode]]
       : []),
     ...(team
-      ? [["team", "Best pick", team] as [View, string, React.ReactNode]]
+      ? [["team", "Anti-heal & anti-shield", team] as [View, string, React.ReactNode]]
       : []),
   ];
   return (

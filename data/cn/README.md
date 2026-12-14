@@ -38,6 +38,7 @@ date the API returns, and builds patch and all-time tables in `history/`:
 | `all_time.csv` | Each champion across every patch |
 | `by_month.csv` | Each champion per calendar month |
 | `augments/`, `duos/` | One file per day, written by `fetch_cn.py`; starts 2026-10-15 |
+| `partners/<patch>.json` | Each patch's teammate pairs from the last snapshot of its window (`partner_history.py`): synergy and estimated games together, so the Duos list can check a pair held and pool earlier patches into its boost ("26.24+") |
 | `items/<patch>.json` | Every champion's starting, boots and other item lists, the last snapshot of each patch (`item_history.py`, run by `history.py`; backfilled from 16.20). Item pages combine them for ranges beyond the live patch |
 
 Each day's numbers are cumulative since the current patch's window opened, and they

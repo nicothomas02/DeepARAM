@@ -33,7 +33,8 @@ const CSP = [
   "font-src 'self' data:",
   // 127.0.0.1:8787: My Stats importing through Mayhem Stats on the player's own computer (dashboard/app.js).
   "connect-src 'self' https://cloudflareinsights.com http://127.0.0.1:8787",
-  "frame-src 'self' https://challenges.cloudflare.com",
+  // 127.0.0.1:8787/replay/: the owner's Replays tab on My Stats framing his app's replay page (components/OwnerReplays.tsx).
+  "frame-src 'self' https://challenges.cloudflare.com http://127.0.0.1:8787",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -147,6 +148,15 @@ const nextConfig: NextConfig = {
           destination: `/methodology?tab=research#${study}`,
           permanent: true,
         })),
+        // The leaderboards are the Simulator's Leaderboards tab again (Nico 2026-12-11); the page's stat tab moves from
+        // ?tab= to ?stat=, and its other keys (builds, sort, q) carry over as they are.
+        {
+          source: "/simulator/leaderboards",
+          has: [{ type: "query" as const, key: "tab", value: "(?<stat>.+)" }],
+          destination: "/simulator?tab=leaderboards&stat=:stat",
+          permanent: true,
+        },
+        { source: "/simulator/leaderboards", destination: "/simulator?tab=leaderboards", permanent: true },
         // Infinite Ryze is a Calculators tab now (it was a Kitchen tab, and a Simulator tab before that).
         { source: "/simulator/infinite-ryze", destination: "/calculators?tab=infinite-ryze", permanent: true },
         ...["/simulator", "/kitchen"].map((source) => ({

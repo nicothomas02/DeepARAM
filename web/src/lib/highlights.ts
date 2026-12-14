@@ -1,17 +1,23 @@
 import "server-only";
 import augmentNames from "@/data/augment-names.json";
 import championNames from "@/data/champion-names.json";
+import championNicknames from "@/data/champion-nicknames.json";
 import type { SearchItem } from "@/components/SearchPalette";
 import languages from "@/i18n/languages.json";
 import { augmentHref } from "./augments";
 import { foldName } from "./fold";
+import { SHOW_AUGMENT_SCORES } from "./augment-policy";
 import { augmentTiers } from "./augment-tiers";
 import { itemPages } from "./item-pages";
 import { items as allItems } from "./items";
 import { itemWords } from "./item-keywords";
 import { readRepoCsv, readRepoJson } from "./repo-data";
 import { navPages } from "./tabs";
-import { champStats, type PatchRow } from "./tiers";
+import { patchName } from "./patch-name";
+import { recapPatches } from "./patches";
+import { champStats, livePlusStats, type PatchRow } from "./tiers";
+import { matchesByPatch } from "./sample";
+import { poolChanged } from "./pool-change";
 
 // Small summaries of each section's data, read from the repo at build time.
 // Used by the home page highlights and the header search.
@@ -33,9 +39,10 @@ export function topChampions(n = 6): Ranked[] {
     .slice(0, n);
 }
 
-/** The best augments by DeepScore, the same score and order as the Tier List's Augments tab. */
+/** The best augments by DeepScore, the same score and order as the Tier List's Augments tab; the most picked ones in the
+ *  public pick rate view (lib/augment-policy.ts SHOW_AUGMENT_SCORES). */
 export function topAugments(n = 6) {
-  return [...augmentTiers()].sort((a, b) => b.deepScore - a.deepScore).slice(0, n);
+  return [...augmentTiers()].sort((a, b) => (SHOW_AUGMENT_SCORES ? b.deepScore - a.deepScore : b.pickRate - a.pickRate)).slice(0, n);
 }
 
 /** The best legendary items by DeepScore (item scores compare within a tier, so legendaries are ranked together). */
@@ -126,18 +133,23 @@ export function counts() {
 
 export const searchPages = (): SearchItem[] => [
   { group: "Pages", name: "Home", hint: "Page", href: "/" },
-  ...[...navPages(), { href: "/download", label: "Desktop app" }, { href: "/simulator/leaderboards", label: "Simulator leaderboards" }].map((t) => ({ group: "Pages", name: t.label, hint: "Page", href: t.href })),
+  ...[...navPages(), { href: "/download", label: "Desktop app" }, { href: "/simulator?tab=leaderboards", label: "Simulator leaderboards" }].map((t) => ({ group: "Pages", name: t.label, hint: "Page", href: t.href })),
 ];
 
 // Every champion's name in each site language, folded, so search finds a champion typed in any language
-// (阿狸 or Ари on the English site). Only names that differ from the English one are kept.
+// (阿狸 or Ари on the English site). Only names that differ from the English one are kept. Chinese players call
+// a champion by the short name the client shows as its title (阿狸, 金克丝), so the Chinese titles count as names too.
 function championNamesEverywhere(): Record<string, string[]> {
   const out: Record<string, Set<string>> = {};
   for (const { code } of languages) {
     if (code === "en") continue;
-    const d = readRepoJson<{ champions?: Record<string, string> }>(`web/public/i18n/names/${code}.json`);
-    for (const [alias, name] of Object.entries(d?.champions ?? {})) (out[alias] ??= new Set()).add(foldName(name));
+    const d = readRepoJson<{ champions?: Record<string, string>; titles?: Record<string, string> }>(`web/public/i18n/names/${code}.json`);
+    const names = [d?.champions ?? {}, code.startsWith("zh") ? (d?.titles ?? {}) : {}];
+    for (const list of names) for (const [alias, name] of Object.entries(list)) (out[alias] ??= new Set()).add(foldName(name));
   }
+  // The short names English players use that aren't the start of a word in the name (TF, MF, J4); "Kat" or "Yi"
+  // already find their champion, so they need no entry (data/champion-nicknames.json).
+  for (const [alias, nicks] of Object.entries(championNicknames as Record<string, string[]>)) for (const n of nicks) (out[alias] ??= new Set()).add(foldName(n));
   return Object.fromEntries(
     Object.entries(out).map(([alias, set]) => {
       set.delete(foldName(champName(alias)));
@@ -173,8 +185,11 @@ export function searchItems(): SearchItem[] {
     const words = itemWords(i.id);
     return { group: "Items", name: i.name, hint: i.cost ? `${i.cost} gold` : "Item", href: `/items/${i.slug}`, icon: i.icon, ref: ["items", String(i.id)] as SearchItem["ref"], ...(words.length ? { words } : {}) };
   });
+  // One entry per patch recap, found only by its number ("26.24", "patch 16.24"; lib/search-rank.ts patchQuery).
+  const patches = recapPatches().map((p) => ({ group: "Patches", name: `Patch ${patchName(p)}`, hint: "Page", href: `/patches/${patchName(p)}` }));
   return [
     ...pages,
+    ...patches,
     ...champs.sort((a, b) => a.name.localeCompare(b.name)),
     ...augs.sort((a, b) => a.name.localeCompare(b.name)),
     ...builtItems,
@@ -187,8 +202,11 @@ export type HomeChamp = { id: string; name: string; tier: string; winRate: numbe
 /** Live-patch tiers for every champion (same DeepScore tiers as the Tier List's default view); pass a patch for an earlier one. */
 export function liveTiers(patch: string | null = livePatch(), bracket?: { matches: number; champs: Record<string, [number, number]> }): HomeChamp[] {
   const num = (v?: string) => (v === undefined || v === "" ? null : Number(v));
-  const rows: PatchRow[] = (readRepoCsv("data/cn/history/by_patch.csv") ?? [])
-    .filter((r) => r.patch === patch)
+  const patches = (readRepoCsv("data/cn/history/patches.csv") ?? []).map((p) => p.patch);
+  // The live patch, all players: "{live}+" with the patch before (lib/tiers.ts livePlusStats), as the Tier List.
+  const prev = !bracket && patch === livePatch() && patch && patches.indexOf(patch) > 0 ? patches[patches.indexOf(patch) - 1] : undefined;
+  const all: PatchRow[] = (readRepoCsv("data/cn/history/by_patch.csv") ?? [])
+    .filter((r) => r.patch === patch || r.patch === prev)
     .map((r) => ({
       patch: r.patch,
       days: Number(r.days),
@@ -201,6 +219,7 @@ export function liveTiers(patch: string | null = livePatch(), bracket?: { matche
       dead: num(r.avg_death_time),
       augs: r.augment_ids ?? "",
     }));
+  const rows = all.filter((r) => r.patch === patch);
   if (!patch || !rows.length) return [];
   // A skill bracket (lib/brackets.ts): the same swap as the Tier List's bracket picker, that bracket's win and pick
   // rates and its games for the ranges. Champions the bracket has no games for drop out.
@@ -208,7 +227,8 @@ export function liveTiers(patch: string | null = livePatch(), bracket?: { matche
     const inB = rows.flatMap((r) => (bracket.champs[r.name] ? [{ ...r, win_rate: bracket.champs[r.name][0], pick_rate: bracket.champs[r.name][1] }] : []));
     return champStats(inB, new Set([patch]), { [patch]: bracket.matches }).map((c) => ({ id: c.name, name: champName(c.name), tier: c.tier, winRate: c.win_rate, pickRate: c.pick_rate, deepScore: c.deepScore, next: c.next ?? c.win_rate }));
   }
-  return champStats(rows, new Set([patch])).map((c) => ({ id: c.name, name: champName(c.name), tier: c.tier, winRate: c.win_rate, pickRate: c.pick_rate, deepScore: c.deepScore, next: c.next ?? c.win_rate }));
+  const stats = prev ? livePlusStats(all, patch, prev, matchesByPatch(), poolChanged(prev, patch)) : champStats(rows, new Set([patch]));
+  return stats.map((c) => ({ id: c.name, name: champName(c.name), tier: c.tier, winRate: c.win_rate, pickRate: c.pick_rate, deepScore: c.deepScore, next: c.next ?? c.win_rate }));
 }
 
 export const kitchenBuilds = () => readRepoJson<Builds>("data/cook-builds/builds.json")?.builds ?? [];

@@ -205,9 +205,13 @@ def main():
             # niche builds rate items with MIN_GAMES games; played styles only need PLAYED_MIN_GAMES
             rows = [r for r in rows_all if r["games"] >= MIN_GAMES]
             good = sorted([r for r in rows if r["z"] > Z_ITEM], key=lambda r: -(r["lift"] - Z_ITEM * math.sqrt(avg * (1 - avg) / r["games"])))
-            share = max((r["games"] for r in rows), default=0) / total
+            # the gate keeps its old measure (most played item's games / champion games), so the same builds qualify;
+            # the share written out is the style's share of the champion's legendary buys (buy_shares, each buy split
+            # across its item's styles), as the usual and played builds, so the page's tab shares add up (2026-12-11)
+            gate = max((r["games"] for r in rows), default=0) / total
+            share = buys.get(x, gate)
             played = sorted(rows_all, key=lambda r: -r["games"])
-            wins_more = len(good) >= 2 and share < MAX_SHARE and x not in SKIP
+            wins_more = len(good) >= 2 and gate < MAX_SHARE and x not in SKIP
             # played: real players build it, whatever its win rate (Nico 2026-12-05, AP Zeri)
             is_played = not wins_more and x not in kin and len(played) >= 2 and built[ch][x] >= MIN_PLAYERS
             if not wins_more and not is_played:

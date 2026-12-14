@@ -1,4 +1,5 @@
 import RowLink from "@/components/RowLink";
+import { signedTenths } from "@/lib/signed-tenths";
 import { Name, T } from "@/components/I18n";
 import { items } from "@/lib/items";
 import { ARCH_LABEL } from "@/lib/build-labels";
@@ -28,8 +29,9 @@ const P = ({ children, v }: { children: string; v?: Record<string, string | numb
     {children}
   </T>
 );
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
-const tone = (v: number) => (v > 0 ? "delta-up" : v < 0 ? "delta-down" : "");
+const signed = (v: number) => signedTenths(v, "%");
+// coloured by the shown value: a change that rounds to 0.0% stays plain
+const tone = (v: number) => (v >= 0.05 ? "delta-up" : v <= -0.05 ? "delta-down" : "");
 // A build tab's name as the champion page shows it (lib/build-labels.ts); a champion with one build has no tab name.
 const Style = ({ b }: { b: SiteBuild }) =>
   b.style ? (

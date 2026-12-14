@@ -6,7 +6,8 @@ import { damageTypes } from "./damage-types";
 import { grade, gradeAgainst } from "./deepscore";
 import { itemPages } from "./item-pages";
 import { items as clientItems } from "./items";
-import { aramhexLatest, byDeepScore, mayLead, shrunkLifts } from "./aramhex-real";
+import { aramhexHistory, byDeepScore, mayLead, pooledRows, shrunkLifts } from "./aramhex-real";
+import { MIN_GAMES } from "./card-score";
 import { readRepoJson } from "./repo-data";
 
 // Weapon of Destiny tab (/tier-list?tab=weapon-of-destiny): which Legendary item is best to make your Weapon of
@@ -60,8 +61,10 @@ const WEAPON_OF_DESTINY = "3081";
 // sending the holders' wins in its destiny table (16.23 has games only), so they come from the champion's own row
 // for the augment in the augments table, the same games; a champion with neither is left out rather than measured
 // against a baseline of zero, which made the list rank raw win rate.
-function baselines(real: Destiny): Map<string, [number, number]> {
-  const augs = aramhexLatest<Record<string, Record<string, [number, number]>>>("augments");
+// The augments table of the patch the Destiny table is from: 16.24's first snapshot carried 16.23's Destiny over, and
+// measuring 16.23's items against 16.24's holders mixed two patches.
+function baselines(real: Destiny, patch: string | null): Map<string, [number, number]> {
+  const augs = patch ? readRepoJson<Record<string, Record<string, [number, number]>>>(`data/aramhex/patches/${patch}/augments.json`) : null;
   const out = new Map<string, [number, number]>();
   for (const [key, c] of Object.entries(real)) {
     const [g, w] = c.all;
@@ -71,12 +74,24 @@ function baselines(real: Destiny): Map<string, [number, number]> {
   }
   return out;
 }
+// "{live}+": the newest own Destiny table, each champion's item rows pooled with earlier patches where they didn't
+// change (lib/aramhex-real.ts poolTables; Nico 2026-12-11: patch+ wherever possible).
+let destinyCache: { real: Destiny; patch: string | null } | null = null;
+function destiny(): { real: Destiny | null; patch: string | null } {
+  if (destinyCache) return destinyCache;
+  const hist = aramhexHistory<Destiny>("destiny");
+  if (!hist.length) return { real: null, patch: null };
+  const real: Destiny = Object.fromEntries(
+    Object.entries(hist[0].table).map(([key, c]) => [key, { all: c.all, items: pooledRows(hist.map((h) => h.table[key]?.items ?? {})) }]),
+  );
+  return (destinyCache = { real, patch: hist[0].patch });
+}
 const ALIAS = new Map(Object.entries(championIds).map(([alias, key]) => [String(key), alias]));
 const base10k = (i: number) => (i >= 100000 ? i % 10000 : i);
 
 export function weaponOfDestiny(): { gold: number; rows: DestinyRow[] } | null {
   const data = readRepoJson<Data>("data/estimates/weapon_of_destiny.json");
-  const real = aramhexLatest<Destiny>("destiny");
+  const { real, patch } = destiny();
   if (!data || !real) return null;
   const pages = new Map<number, { id: number; slug: string | null; name: string; icon?: string }>(
     itemPages().map((p) => [base10k(p.id), p]),
@@ -85,7 +100,7 @@ export function weaponOfDestiny(): { gold: number; rows: DestinyRow[] } | null {
   for (const [id, i] of clientItems()) if (!pages.has(base10k(id)) && real && Object.values(real).some((c) => String(base10k(id)) in c.items)) pages.set(base10k(id), { id, slug: null, name: i.name, icon: i.icon });
   // Per item: its games and wins, and the wins its champions would expect on average with the augment.
   const sum = new Map<number, { games: number; wins: number; expect: number; top: [string, number] | null }>();
-  const base = baselines(real);
+  const base = baselines(real, patch);
   for (const [key, c] of Object.entries(real)) {
     const [g, w] = base.get(key) ?? [0, 0];
     if (!g) continue;
@@ -165,34 +180,54 @@ export type DestinyChampionRow = {
   options: DestinyOption[];
 };
 
-export type DestinyOption = { item: ItemRef; score: number; games: number; share: number; lead: boolean };
+export type DestinyOption = { item: ItemRef; score: number; games: number; share: number; lead: boolean;
+  /** The earlier patch its games are from, when the newest patch's table doesn't list it (AramHex lists the top few). */
+  patch?: string };
 
-type RealPick = { id: number; games: number; lift: number; followed: number[]; all: { id: number; games: number; lift: number }[] };
+type RealPick = { id: number; games: number; lift: number; followed: number[]; all: { id: number; games: number; lift: number; patch?: string }[] };
 let realCache: Map<string, RealPick> | null = null;
 function realPicks(): Map<string, RealPick> {
   if (realCache) return realCache;
-  const real = aramhexLatest<Destiny>("destiny");
+  const { real, patch } = destiny();
   const out = (realCache = new Map<string, RealPick>());
   if (!real) return out;
   const pages = new Map(itemPages().map((p) => [base10k(p.id), p]));
-  const all: { champion: string; id: number; games: number; wins: number; base: number }[] = [];
-  const base = baselines(real);
+  const all: { champion: string; id: number; games: number; wins: number; base: number; patch?: string }[] = [];
+  const base = baselines(real, patch);
   for (const [key, c] of Object.entries(real)) {
     const champion = ALIAS.get(key);
     const [g, w] = base.get(key) ?? [0, 0];
     if (!champion || !g) continue;
     for (const [id, [n, k]] of Object.entries(c.items)) if (n > 0 && pages.get(Number(id))?.slug) all.push({ champion, id: Number(id), games: n, wins: k, base: w / g });
   }
+  // AramHex lists each champion's top few Weapons per patch (16.22 its top 3, since then mostly its top 1), so a Weapon
+  // only an earlier patch of the pooled ones lists still counts, with that patch's games against that patch's own
+  // baseline, marked with the patch (Nico 2026-12-11: "make sure champs have all their situational wod picks listed",
+  // Lord Dominik's Regards on marksmen was in 16.22's table only).
+  for (const h of aramhexHistory<Destiny>("destiny").slice(1)) {
+    const b0 = baselines(h.table, h.patch);
+    for (const [key, c] of Object.entries(h.table)) {
+      const champion = ALIAS.get(key);
+      const [g, w] = b0.get(key) ?? [0, 0];
+      if (!champion || !g || !base.get(key)) continue;
+      for (const [id, [n, k]] of Object.entries(c.items))
+        if (n > 0 && pages.get(Number(id))?.slug && !all.some((r) => r.champion === champion && r.id === Number(id)))
+          all.push({ champion, id: Number(id), games: n, wins: k, base: w / g, patch: h.patch });
+    }
+  }
   const lifts = shrunkLifts(all);
-  const byChamp = new Map<string, { id: number; games: number; lift: number }[]>();
-  all.forEach((r, k) => byChamp.set(r.champion, [...(byChamp.get(r.champion) ?? []), { id: r.id, games: r.games, lift: lifts[k] }]));
+  const byChamp = new Map<string, { id: number; games: number; lift: number; patch?: string }[]>();
+  all.forEach((r, k) => byChamp.set(r.champion, [...(byChamp.get(r.champion) ?? []), { id: r.id, games: r.games, lift: lifts[k], ...(r.patch && { patch: r.patch }) }]));
   for (const [champion, opts] of byChamp) {
-    const top = Math.max(...opts.map((o) => o.games));
+    // shares compare within a patch's table (their game counts differ by patch)
+    const top = (o: { patch?: string }) => Math.max(...opts.filter((x) => x.patch === o.patch).map((x) => x.games));
     // The best by DeepScore (Nico 2026-12-06: "best option using DeepScore rather than most popular"): the highest
     // shrunk lift among the items that may lead (MIN_GAMES real games, as builds lead, lib/card-score.ts), not only
     // among the ones a quarter of players make their Weapon. Followed (the simulator's switch options) keeps the share.
     const ranked = byDeepScore(opts);
-    out.set(champion, { ...ranked[0], followed: opts.filter((o) => o.games >= MIN_SHARE * top).map((o) => o.id), all: ranked });
+    // the default comes from the newest patch's rows; an earlier patch's Weapon is an option only
+    const pick = ranked.find((o) => !o.patch) ?? ranked[0];
+    out.set(champion, { ...pick, followed: opts.filter((o) => o.games >= MIN_SHARE * top(o)).map((o) => o.id), all: [pick, ...ranked.filter((o) => o !== pick)] });
   }
   return out;
 }
@@ -262,7 +297,7 @@ export function destinyByChampion(): DestinyChampionRow[] {
       const item = itemRef(o.id);
       // Graded on the scale of every champion's pick, so the pick's own score is the one the Tier List shows.
       const score = gradeAgainst([o.lift], lifts)[0].deepScore;
-      return item ? [{ item, score, games: o.games, share: total ? o.games / total : 0, lead: lead(o) }] : [];
+      return item ? [{ item, score, games: o.games, share: total ? o.games / total : 0, lead: lead(o), ...(o.patch && { patch: o.patch }) }] : [];
     });
     const { options: opts, estimated } = hybridOptions(champion);
     if (!opts.length) {
@@ -286,16 +321,19 @@ export function destinyByChampion(): DestinyChampionRow[] {
 /** The overlay feed's Weapon of Destiny data for one champion: its pick vs usual enemies (`destiny`, the players' best)
  *  and the options the build engine weighs against the game's enemy team (`destinySim`, engine destinyFor; the
  *  default first, which the engine keeps unless another option scores strictly higher). */
-export function destinyForOverlay(alias: string): { destiny: Named | null; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>> }[] } } {
+export function destinyForOverlay(alias: string): { destiny: Named | null; destinyReal?: number; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>> }[] } } {
   const named = (i: ItemRef) => ({ name: i.name, icon: i.icon || null });
   const { options: opts } = hybridOptions(alias);
+  const r = realPicks().get(alias);
+  // The pick is the holders' own: the best DeepScore among their Weapons with MIN_GAMES real games (engine destinySwitch)
+  const real = r && r.games >= MIN_GAMES && itemRef(r.id) ? { destinyReal: r.id } : {};
   if (!opts.length) {
-    const r = realPicks().get(alias);
     const item = r ? itemRef(r.id) : null;
-    return { destiny: item ? named(item) : null };
+    return { destiny: item ? named(item) : null, ...real };
   }
   return {
     destiny: named(opts[0].item),
+    ...(r && opts[0].id === r.id ? real : {}),
     ...(opts.length > 1 && { destinySim: { magic: usualMagic(), options: opts.map((o) => ({ item: named(o.item), gain: o.gain, shift: o.shift })) } }),
   };
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import EstMark from "@/components/EstMark";
 import { Breadcrumbs } from "@/components/JsonLd";
-import Link from "next/link";
+import Link from "@/components/Link";
 import RowLink from "@/components/RowLink";
 import { notFound } from "next/navigation";
 import { augmentBySlug, augmentPages } from "@/lib/augments";
@@ -22,7 +22,7 @@ import AugmentDeepScore from "@/components/AugmentDeepScore";
 import { whatItDoes } from "@/lib/mechanisms";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
-import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerAugmentWinRate } from "@/components/OwnerWinRate";
 import { KING_ME, TRANSMUTE, WEAPON_OF_DESTINY } from "@/lib/engine/build-engine";
 import { augmentItemList } from "@/lib/augment-item-tiers";
@@ -124,7 +124,7 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
           </Description>
         )}
         {/* Random-draw cards (engine rule transmuteDraw): the apps adjust their score live. */}
-        {TRANSMUTE[a.id] && (
+        {SHOW_AUGMENT_SCORES && TRANSMUTE[a.id] && (
           <p className="cp-mini">
             {TRANSMUTE[a.id].swap ? (
               <T ns="augments">Random draw: the score here averages every result. In game, the app adjusts it for what is left to draw (augments already shown never return) and for the augments you hold, which it would replace. Estimated.</T>
@@ -169,17 +169,14 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                     </div>
                   ) : (
                     <>
-                      {score && (
-                        <div>
-                          <b>
-                            <AugmentDeepScore id={a.id} value={score.deepScore} help={AUGMENT_DEEPSCORE_HELP} effects={whatItDoes("augments", a.id, { shield: /shield/i.test(DESC.augments[String(a.id)] ?? "") })} />
-                          </b>
-                          <span>
-                            <T ns="augments">DeepScore</T>
-                          </span>
-                        </div>
-                      )}
-                      {score?.rightItems && (
+                      {/* Pick rate view (lib/augment-policy.ts): the DeepScore is the signed-in owner's only. */}
+                      <AugmentDeepScore
+                        id={a.id}
+                        value={SHOW_AUGMENT_SCORES ? score?.deepScore : undefined}
+                        help={AUGMENT_DEEPSCORE_HELP}
+                        effects={whatItDoes("augments", a.id, { shield: /shield/i.test(DESC.augments[String(a.id)] ?? "") })}
+                      />
+                      {SHOW_AUGMENT_SCORES && score?.rightItems && (
                         // Projected (lib/augment-tiers.ts rightItems): its score with the items it works with, for
                         // augments whose holders mostly miss them (Nico 2026-12-06).
                         <div className="aug-right-items">
@@ -285,7 +282,7 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                     ...(a.winRank ? [{ label: "Win rank", value: `#${a.winRank} of ${a.of}` }] : []),
                   ]
                 : [
-                    ...(score ? [{ label: "DeepScore", value: `${Math.round(score.deepScore)} · ${score.tier}` }] : []),
+                    ...(SHOW_AUGMENT_SCORES && score ? [{ label: "DeepScore", value: `${Math.round(score.deepScore)} · ${score.tier}` }] : []),
                     { label: "Pick rate", value: pct(a.pickRate) },
                     ...(a.pickRank ? [{ label: "Pick rank", value: `#${a.pickRank} of ${a.of}` }] : []),
                   ],

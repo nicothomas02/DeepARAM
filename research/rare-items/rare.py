@@ -14,6 +14,10 @@ Late-buy check: across all champions, lead of common items (5%+) regressed on th
 import json, sys, os, math
 from collections import defaultdict
 P, LEAD, CARD, ARCH, DD, SLOT, CIDS = sys.argv[1:8]
+# Pick band (env PICK_MIN / PICK_MAX): rare items 0.5-8% by default; the common-item card swaps (Nico's card 'Data
+# first', 2026-12-12) run it on 2%+ items, research/card-slots/common/
+PICK_MIN, PICK_MAX = float(os.environ.get('PICK_MIN', 0.005)), float(os.environ.get('PICK_MAX', 0.08))
+OUT = os.environ.get('OUT', 'rare-items.json')
 dd = json.load(open(DD))['data']; name = lambda i: dd.get(str(i), {}).get('name', str(i))
 legend = lambda i: dd.get(str(i), {}).get('gold', {}).get('total', 0) >= 2000 and 'Boots' not in dd.get(str(i), {}).get('tags', [])
 lead = json.load(open(LEAD)); keys = lead['keys']; alias_of = {v: k for k, v in keys.items()}
@@ -55,7 +59,7 @@ for c in order:
     rows = []
     for i, (l, se) in L.items():
         i = int(i); g = games[c][i][0]; pr = g / G
-        if not legend(i) or i in path or g < 1000 or not (0.005 <= pr < 0.08): continue
+        if not legend(i) or i in path or g < 1000 or not (PICK_MIN <= pr < PICK_MAX): continue
         s, src = slot(c, i)
         if s is None: continue
         # compare with the card items bought within one slot of it; the weakest of them is what it would replace
@@ -68,7 +72,7 @@ for c in order:
     rows.sort(key=lambda r: -r['gap'])
     out[a] = dict(card_ids=path, champ_wr=round(100 * champ[c][1] / G, 1), card=[name(i) for i in path], card_slots=[psl[i] for i in path],
                   card_leads=[L.get(str(i), [None])[0] for i in path], rare=rows)
-json.dump(dict(slope=[round(slope, 2), round(se_slope, 2)], champions=out), open('rare-items.json', 'w'), indent=1)
+json.dump(dict(slope=[round(slope, 2), round(se_slope, 2)], champions=out), open(OUT, 'w'), indent=1)
 for a, v in out.items():
     print(f"\n{a} ({v['champ_wr']}%): card " + ', '.join(f"{n} [{s}] {l:+.1f}" for n, s, l in zip(v['card'], v['card_slots'], v['card_leads']) if l is not None))
     for r in v['rare'][:8]:

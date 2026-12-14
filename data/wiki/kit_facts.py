@@ -9,10 +9,15 @@ Akali's Twin Disciplines, Zed's Reaper of Shadows).
 Per ability:
   crit       "scales": the damage grows with critical strike chance ({{critical damage|...|critScaling=true}},
              Caitlyn's R, Akshan's R, Ashe's attacks); "can": the text says it can or always critically strikes, or is
-             affected by critical strike modifiers (Yasuo's Q, Aphelios' Q). Either way the ability can already crit,
-             and the wiki's augment notes say Jeweled Gauntlet, Jeweled Bracelet and Vulnerability then do nothing
-             for it (Module:MayhemAugmentData/data notes).
+             affected by critical strike modifiers (Yasuo's Q, Aphelios' Q). A "can" ability already crits, and the
+             wiki's augment notes say Jeweled Gauntlet, Jeweled Bracelet and Vulnerability then do nothing for it
+             (Module:MayhemAugmentData/data notes). A "scales" one doesn't crit (more damage or more shots by crit
+             chance), so the Jeweled augments still make it crit (Nico 2026-12-12: Jeweled Bracelet is very strong on
+             Lucian's R with Jeweled Gauntlet, Vulnerability and Big Shot).
   onhit      the ability applies on-hit effects, with the effectiveness the text gives (Akshan's E at 25%).
+  lifesteal  the ability's damage applies life steal (the text says it applies, benefits from or will apply life steal),
+             at the effectiveness the sentence gives (Smolder's Q at 50%), else 100%. Sentences that also say some part
+             doesn't (Vi's W: "the bonus damage cannot") are left out. The simulator heals from these (build_champion_pool).
   items      wiki notes that name a shop item: how the item behaves with this ability (Runaan's bolts don't carry
              Vayne's Silver Bolts or Sivir's Ricochet; Navori doesn't shorten Zeri's Q).
   bugs       notes marked as bugs.
@@ -100,6 +105,11 @@ EFFECT = re.compile(r"on-hit(?: and on-attack)?(?: damage| effects)? (?:reduced|
 CONVERT = re.compile(r"cannot increase except|instead (he|she|it|they) gains?|converted (in)?to|convert(s|ing)? .{0,40}(into|to) "
                      r"|per 1% (bonus )?(critical strike chance|attack speed)|per \d+ bonus (health|armor|magic resistance|attack speed)"
                      r"|cannot (gain|improve)|attack speed (does not|cannot) increase", re.I)
+LIFESTEAL = re.compile(r"(appl(?:y|ies|ying)|benefits? from|will apply)[^.]{0,40}life ?steal", re.I)
+# A "no" before the life steal in the same clause, or a part said to do neither (Vi's W: "the bonus damage cannot do
+# either"); a "no" after it is about something else (Ezreal's Q: "... life steal, omnivamp ... but not spell vamp").
+NO_LIFESTEAL = re.compile(r"\b(not|without|nor|cannot|n't)\b[^.,;]{0,40}life ?steal|cannot do either", re.I)
+LS_EFFECT = re.compile(r"life ?steal at (\d+(?:\.\d+)?)% effectiveness", re.I)
 LEVEL_EFFECT = re.compile(r"effectiveness: (\d+(?:\.\d+)?)(?: to (\d+(?:\.\d+)?))?%", re.I)
 
 
@@ -150,6 +160,11 @@ def ability(champ, page, text, items):
         eff = sorted(set(eff) | {float(hi or lo)})
     if on:
         rec["onhit"] = {"effectiveness": eff or [100.0]}
+    said = [x for x in re.split(r"(?<=[.!?])\s+", " ".join([pd, plain(blurb)] + pn))
+            if LIFESTEAL.search(x) and not NO_LIFESTEAL.search(x)]
+    if said:
+        rec["lifesteal"] = {"effectiveness": min(e for x in said for e in [float(v) for v in LS_EFFECT.findall(x)] or [100.0]),
+                            "text": said[:3]}
     seen = set()
     it = []
     for n in pn:
@@ -235,7 +250,7 @@ def jeweled_notes(out, pages_by_champ):
                 continue
             text = pages_by_champ[rec["name"]][a["name"]]
             desc = plain(" ".join(v for k, v in fields(text).items() if re.match(r"description\d*$", k)))
-            whole = (bool(a["crit"]) and not PARTIAL.search(crit_evidence(text)) and not SECOND_PART.search(desc)
+            whole = (a["crit"] == "can" and not PARTIAL.search(crit_evidence(text)) and not SECOND_PART.search(desc)
                      and len(DAMAGE_CLAUSE.findall(desc)) <= 1)
             full.setdefault(a["slot"], []).append(whole and a["damagetype"] != "")
         keys = [k for k in "QWER" if full.get(k) and all(full[k])]

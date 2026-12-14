@@ -59,14 +59,14 @@ def main():
     augs = [cb.resolve_aug(a) for a in arg("--aug").split(",")]  # "a,b": the pair held together (Nico 12-07 combos)
     aug = ",".join(augs)
     bcands = arg("--boots", "").split(",") if arg("--boots") else []  # boots to try in place of the usual boots
-    cands = arg("--cands").split(",")
+    cands = arg("--cands").split(",") if arg("--cands") else []  # none: boots only (--boots)
     stage = arg("--stage", "screen")
     budget = float(arg("--budget", "560"))
     out = arg("--out", f"/mnt/project-files/research/augment-interactions/swaps-{aug.replace(',', '+')}.jsonl")
     st = int(arg("--screen-trials", "400"))
     ct = int(arg("--trials", "1000"))
     top = int(arg("--top", "3"))
-    seeds = [7, 8]
+    seeds = [int(x) for x in arg("--seeds", "7,8").split(",")]
     only = set(arg("--champs").split(",")) if arg("--champs") else None
     champs = [c for c in cb.LIST["champions"] if all(a in (c.get("augments") or []) for a in augs) and (not only or c["id"] in only) and (PATHS is None or c["id"] in PATHS)]
     done = {}

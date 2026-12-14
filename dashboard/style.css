@@ -189,6 +189,16 @@ td.augs { text-align: left; white-space: normal; color: var(--muted); font-size:
   background: var(--surface); color: var(--fg); border: 1px solid var(--line);
   border-radius: var(--r-sm); padding: 8px 12px; font-size: 13px; box-shadow: 0 8px 24px rgb(0 0 0 / .12);
 }
+/* Touch screens: hover tips open by tap (touch-tip.js), in one bubble kept inside the screen. */
+.touch-tip {
+  position: fixed; z-index: 11; width: max-content; max-width: min(18rem, calc(100vw - 24px));
+  background: var(--raised); color: var(--fg); border: 1px solid var(--line);
+  border-radius: var(--r-sm); padding: 8px 12px; font-size: 13px; line-height: 1.45; overflow-wrap: break-word;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / .6);
+}
+@media (pointer: coarse) {
+  [title], [data-tip] { -webkit-touch-callout: none; }
+}
 
 @media (max-width: 640px) {
   .field:not(.grow) { flex: 1 1 140px; }

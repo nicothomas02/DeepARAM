@@ -30,9 +30,25 @@ common = cu.load_json(os.path.join(cu.SIM, "viewer", "replay-data", "common-buil
 GAME = os.path.join(cu.CACHE, "game-masterwork")
 
 
+# The item's own upgradeable stats are the ones the game prints on it: the item bin's stat fields plus stats its stacking
+# passive makes innate (V25.05), the same list Weapon of Destiny upgrades (data/estimates/weapon_of_destiny.py). Not the
+# simulator's item stats, which fold passives in: Endless Hunger's Famine ability haste is a passive, not an item stat,
+# and counting it split the Masterwork's gold between attack damage and ability haste (2026-12-14 sweep after Nico's
+# "Yun tal did add crit look at wiki").
+sys.path.insert(0, os.path.join(ROOT, "data", "estimates"))
+import weapon_of_destiny as wod  # noqa: E402
+BINS = wod.fetch("game/items.cdtb.bin.json")
+
+
+def own_stats(it):
+    gid = it.get("id")
+    return [k for k, (_, field) in wod.UPGRADES.items()
+            if BINS.get(f"Items/{gid}", {}).get(field) or k in wod.INNATE_STACKS.get(gid, ())]
+
+
 def mw_stats(key):
     it = items[key]
-    up = {k: v for k, v in (it.get("stats") or {}).items() if k in EFF and v}
+    up = {k: 1 for k in own_stats(it) if k in EFF}
     if not up or it.get("id") in NO_MW or it.get("cost", 0) < 2000 or it.get("slot") == "boots":
         return None
     return {k: round(GOLD / len(up) / EFF[k], 4) for k in up}

@@ -60,14 +60,16 @@ describe("wiki kit facts", () => {
       for (const k of r.keys) {
         const forms = FACTS[r.champion].abilities.filter((a) => a.slot === k);
         expect(forms.length, `${r.champion} ${k}`).toBeGreaterThan(0);
-        for (const a of forms) expect(a.crit, `${r.champion} ${k} ${a.name}`).toBeTruthy();
+        for (const a of forms) expect(a.crit, `${r.champion} ${k} ${a.name}`).toBe("can");
       }
     }
-    // Wiki examples: Caitlyn's R and Lucian's R scale with crit chance; Jhin's R crits only on the fourth shot and
-    // Miss Fortune's Q only on the bounce, so they get no row for that ability.
+    // Caitlyn's R and Lucian's R only scale with crit chance (more damage, more shots) and don't crit, so the Jeweled
+    // augments still make them crit (Nico 2026-12-12 on Lucian's R): no row. Samira's R can crit. Jhin's R crits only on
+    // the fourth shot and Miss Fortune's Q only on the bounce, so they get no row for that ability.
     const has = (c: string, aug: number, k: string) => rows.some((r) => r.champion === c && r.augment === aug && r.keys.includes(k));
-    expect(has("Caitlyn", 3123, "R")).toBe(true);
-    expect(has("Lucian", 3123, "R")).toBe(true);
+    expect(has("Samira", 3123, "R")).toBe(true);
+    expect(has("Caitlyn", 3123, "R")).toBe(false);
+    expect(has("Lucian", 3123, "R")).toBe(false);
     expect(has("Jhin", 3123, "R")).toBe(false);
     expect(has("MissFortune", 1048, "Q")).toBe(false);
   });

@@ -1,0 +1,3011 @@
+{
+ "note": "Wiki notes whose numbers the Simulator's data doesn't hold: the short list to read, instead of all ~2,700 notes.",
+ "counts": {
+  "covered": 0,
+  "no_owner_data": 34,
+  "no_number": 2317,
+  "consistent": 175,
+  "mismatch": 254
+ },
+ "mismatches": [
+  {
+   "key": "f3a870725cac",
+   "kind": "champion",
+   "owner": "Ashe",
+   "where": "Q Ranger's Focus",
+   "weight": 0.1453,
+   "not_in_data": [
+    "20%"
+   ],
+   "note": "The first flurry of a Ranger's Focus cast firesone additional arrow, dealing 20% increased total damage."
+  },
+  {
+   "key": "55435daa318c",
+   "kind": "champion",
+   "owner": "Miss Fortune",
+   "where": "Q Double Up",
+   "weight": 0.1392,
+   "not_in_data": [
+    "20",
+    "1.5",
+    "120",
+    "1.5",
+    "150%",
+    "52.5%",
+    "20",
+    "1.65",
+    "120",
+    "1.65"
+   ],
+   "note": "The damage of a critically striking shot is 20*1.5 to 120*1.5 (+ 150% AD) (+ 52.5% AP) physical damage, increased to 20*1.65 to 120*1.65 (+ 165% AD) (+ 57.75% AP) physical damage by Infinity Edge bonus critical damage."
+  },
+  {
+   "key": "920f1668776c",
+   "kind": "champion",
+   "owner": "Brand",
+   "where": "Q Sear",
+   "weight": 0.1352,
+   "not_in_data": [
+    "1100",
+    "1600",
+    "1100",
+    "1600"
+   ],
+   "note": "With an ability haste value of ((8 to 6)/(4-0.25+1100/1600)-1)*100 to ((8 to 6)/(4-0.25-1100/1600)-1)*100 based on the ranges of applications from the target, it is possible to apply the stun without having to use other abilities. Sear will apply before the duration of the pre-applied Blaze times out."
+  },
+  {
+   "key": "022935cc4f1f",
+   "kind": "champion",
+   "owner": "Tahm Kench",
+   "where": "E Thick Skin",
+   "weight": 0.1287,
+   "not_in_data": [
+    "18",
+    "0.65",
+    "0.65",
+    "1.1",
+    "1.05",
+    "0.65",
+    "1.25",
+    "0.65",
+    "1.1",
+    "1.25",
+    "1.05"
+   ],
+   "note": "At level 18 Tahm Kench would need (1/0.65-1)*100% heal power to heal for 100% of the damage he takes, reduced to (1/(0.65*1.1)-1.05)*100% with Revitalize, (1/(0.65*1.25)-1)*100% with Spirit Visage, and (1/(0.65*1.1*1.25)-1.05)*100% with both."
+  },
+  {
+   "key": "f5d8eefd8bc1",
+   "kind": "champion",
+   "owner": "Lucian",
+   "where": "R The Culling",
+   "weight": 0.128,
+   "not_in_data": [
+    "35 units",
+    "35 units"
+   ],
+   "note": "The Culling creates the shots at an offset of 35 units to the front plus 35 units towards each side of Lucian (sides alternating, first shot fired from Lucian's right gun), unlike the missiles of most abilities. <!--* At 100% critical strike chance, The Culling fires up to 100/ additional shots, for a total of shots."
+  },
+  {
+   "key": "ede6831d3917",
+   "kind": "champion",
+   "owner": "Aurelion Sol",
+   "where": "Q Breath of Light",
+   "weight": 0.1272,
+   "not_in_data": [
+    "0.2 second"
+   ],
+   "note": "Breath of Light's burn places a timer on the primary target, which ticks in 0.2 second intervals. Thus, at5 completed intervals,the burst damage is triggered."
+  },
+  {
+   "key": "59c0ca34c168",
+   "kind": "champion",
+   "owner": "Smolder",
+   "where": "Q Super Scorcher Breath",
+   "weight": 0.1262,
+   "not_in_data": [
+    "125"
+   ],
+   "note": "At 125 Dragon Practice stacks, the fireball will launch 3 bolts."
+  },
+  {
+   "key": "3e6ff653ecba",
+   "kind": "champion",
+   "owner": "Smolder",
+   "where": "Q Super Scorcher Breath",
+   "weight": 0.1262,
+   "not_in_data": [
+    "225"
+   ],
+   "note": "At 225 Dragon Practice stacks, the burn's damage based on the target's health ratio will increase by at least %."
+  },
+  {
+   "key": "3d15a3fe99ab",
+   "kind": "champion",
+   "owner": "Twisted Fate",
+   "where": "W Pick a Card",
+   "weight": 0.1163,
+   "not_in_data": [
+    "0.528",
+    "0.495"
+   ],
+   "note": "The interval until the next card is hovered is every time, instead of some times 0.528 and other times 0.495."
+  },
+  {
+   "key": "eda1b5fe7435",
+   "kind": "champion",
+   "owner": "Graves",
+   "where": "E Quickdraw",
+   "weight": 0.1143,
+   "not_in_data": [
+    "180"
+   ],
+   "note": "This works for a 180 degree sector from Graves to the Champion, as such dashing parallel to the champ will also give a bonus stack."
+  },
+  {
+   "key": "2ef97f497f00",
+   "kind": "champion",
+   "owner": "Graves",
+   "where": "P New Destiny",
+   "weight": 0.1143,
+   "not_in_data": [
+    "2.08 seconds",
+    "1.3 seconds",
+    "2.08 seconds"
+   ],
+   "note": "Graves takes 2.08 seconds to reload 2 shells (when the clip is empty) and 1.3 seconds to reload 1 shell. He must idle with 1 shell for 2.08 seconds before he starts reloading. These values can be improved with bonus attack speed."
+  },
+  {
+   "key": "a4d488d410db",
+   "kind": "champion",
+   "owner": "Graves",
+   "where": "P New Destiny",
+   "weight": 0.1143,
+   "not_in_data": [
+    "0.7025",
+    "0.0175",
+    "0.7025",
+    "0.0175",
+    "0.7025",
+    "0.0175"
+   ],
+   "note": "Attack speed growth will always have a positive effect on Graves' reload speed and is not counted toward the 150% and 200% attack speed thresholds. For example, Graves gains *(20-1)*(0.7025+0.0175*(20-1))% bonus attack speed from attack speed growth at level 20; meaning the thresholds at level 20 are at 150+*(20-1)*(0.7025+0.0175*(20-1))% and 200+*(20-1)*(0.7025+0.0175*(20-1))% respectively."
+  },
+  {
+   "key": "7bec0697b454",
+   "kind": "champion",
+   "owner": "Graves",
+   "where": "P New Destiny",
+   "weight": 0.1143,
+   "not_in_data": [
+    "0.2"
+   ],
+   "note": "Graves' attack windup is based on such a low value that it will always take only 1 game tick, even at the lowest possible attack speed of 0.2."
+  },
+  {
+   "key": "3cc1b3b9b994",
+   "kind": "champion",
+   "owner": "Graves",
+   "where": "P New Destiny",
+   "weight": 0.1143,
+   "not_in_data": [
+    "35%"
+   ],
+   "note": "When Graves has his attack range increased by 35% to 573.75 via Rapid Firecannon Sharpshooter, it has special effects on the cone spread of his basic attack:"
+  },
+  {
+   "key": "d8df242d5598",
+   "kind": "champion",
+   "owner": "Graves",
+   "where": "P New Destiny",
+   "weight": 0.1143,
+   "not_in_data": [
+    "35%",
+    "843.75",
+    "783.75"
+   ],
+   "note": "The reach of the individual missiles is also increased by 35% to cr 843.75 / er 783.75."
+  },
+  {
+   "key": "80fd7ddb03be",
+   "kind": "champion",
+   "owner": "Graves",
+   "where": "P New Destiny",
+   "weight": 0.1143,
+   "not_in_data": [
+    "35%",
+    "1.35",
+    "17"
+   ],
+   "note": "The spread of the individual missiles is decreased by 35% (angle 1/1.35) to 17. / 22.."
+  },
+  {
+   "key": "137a6e5f6bf2",
+   "kind": "champion",
+   "owner": "Sett",
+   "where": "P Pit Grit",
+   "weight": 0.1131,
+   "not_in_data": [
+    "12.5%"
+   ],
+   "note": "The Right Punch does not grant bonus attack speed, rather its windup is sped up and fixed at 12.5% of a Left Punch's windup time."
+  },
+  {
+   "key": "b4a2d6eddf15",
+   "kind": "champion",
+   "owner": "Jhin",
+   "where": "A Basic Attack",
+   "weight": 0.112,
+   "not_in_data": [
+    "3000"
+   ],
+   "note": "The 3000 missile speed for critical strikes also applies to 4th shot, which is a guaranteed critical strike."
+  },
+  {
+   "key": "5b7016be5865",
+   "kind": "champion",
+   "owner": "Jhin",
+   "where": "P Whisper",
+   "weight": 0.112,
+   "not_in_data": [
+    "79%"
+   ],
+   "note": "The maximum modifier without attack speed is 79%."
+  },
+  {
+   "key": "838671dbf17e",
+   "kind": "champion",
+   "owner": "Jhin",
+   "where": "P Whisper",
+   "weight": 0.112,
+   "not_in_data": [
+    "18"
+   ],
+   "note": "44% base modifier at level 18."
+  },
+  {
+   "key": "6e9bf4800332",
+   "kind": "champion",
+   "owner": "Morgana",
+   "where": "E Black Shield",
+   "weight": 0.1112,
+   "not_in_data": [
+    "175 units"
+   ],
+   "note": "Black Shield has a forgiveness radius of 175 units."
+  },
+  {
+   "key": "9c597dc983a9",
+   "kind": "champion",
+   "owner": "Ryze",
+   "where": "Q Overload",
+   "weight": 0.1109,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "Overload can be buffered 0.5 seconds before it comes off cooldown."
+  },
+  {
+   "key": "715e4ebf5f7e",
+   "kind": "champion",
+   "owner": "Ryze",
+   "where": "W Rune Prison",
+   "weight": 0.1109,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "Rune Prison can be buffered 0.5 seconds before it comes off cooldown."
+  },
+  {
+   "key": "d56ff68cba21",
+   "kind": "champion",
+   "owner": "Shaco",
+   "where": "R Hallucinate",
+   "weight": 0.1091,
+   "not_in_data": [
+    "2.2 seconds"
+   ],
+   "note": "If the explosion hits at least one minion, the boxes will fear all enemies regardless of their unit type for 2.2 seconds, causing enemy champions to be feared for the non-champion fear duration. [bug]"
+  },
+  {
+   "key": "575257f5012d",
+   "kind": "champion",
+   "owner": "Yasuo",
+   "where": "E Sweeping Blade",
+   "weight": 0.1076,
+   "not_in_data": [
+    "7.5"
+   ],
+   "note": "Sweeping Blade will generate 7.5 Flow stacks per cast that travels the maximum distance."
+  },
+  {
+   "key": "96bcd4534079",
+   "kind": "champion",
+   "owner": "Yasuo",
+   "where": "Q Steel Tempest",
+   "weight": 0.1076,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "Casting Sweeping Blade when Steel Tempest's remaining cooldown is less than 0.5 seconds resets this remaining cooldown to allow casting it in combination, but adds the refunded time to Steel Tempest's cooldown."
+  },
+  {
+   "key": "00201117d36a",
+   "kind": "champion",
+   "owner": "Yasuo",
+   "where": "Q Steel Tempest",
+   "weight": 0.1076,
+   "not_in_data": [
+    "33%"
+   ],
+   "note": "Spell vamp will only grant healing from the damage dealt to secondary targets, and healing is reduced to 33% effectiveness, accordingly."
+  },
+  {
+   "key": "94fee08e1d06",
+   "kind": "champion",
+   "owner": "Master Yi",
+   "where": "Q Alpha Strike",
+   "weight": 0.1074,
+   "not_in_data": [
+    "1.79009e+09"
+   ],
+   "note": "The exclusion for the cooldown reduction and Double Strike stacks also applies for effects that apply as part of Alpha Strike's cast instance (e.g Statikk Shiv, Dusk and Dawn). [https://youtu.be/vcy5f1l_V0w] [bug]|affectedEffects=Master Yi Q; Cast Instance|estimatedPatchOrigin=V12.5|wikiUploadTimestamp=1790094869|pagename=Template:Data Master Yi/Alpha Strike"
+  },
+  {
+   "key": "047776d3a74c",
+   "kind": "champion",
+   "owner": "Dr. Mundo",
+   "where": "R Maximum Dosage",
+   "weight": 0.1071,
+   "not_in_data": [
+    "85%"
+   ],
+   "note": "Against 5 champions, Rank 3 Maximum Dosage will heal 85% Maximum health regeneration & 50% Missing Bonus health"
+  },
+  {
+   "key": "835b318fcc2a",
+   "kind": "champion",
+   "owner": "Trundle",
+   "where": "R Subjugate",
+   "weight": 0.1057,
+   "not_in_data": [
+    "5%"
+   ],
+   "note": "The target's resistances will be further reduced by 5% per drain tick, up to 20% by the end of the drain (totaling to 40% reduction from the initial 20% reduction on-cast)."
+  },
+  {
+   "key": "b317b0d8f2cb",
+   "kind": "champion",
+   "owner": "Lillia",
+   "where": "Q Blooming Blows",
+   "weight": 0.1037,
+   "not_in_data": [
+    "275"
+   ],
+   "note": "For the purpose of aim-assist, Lillia's attack range is reducedto 275during Blooming Blows's cast time."
+  },
+  {
+   "key": "e57299c2f8f0",
+   "kind": "champion",
+   "owner": "Senna",
+   "where": "P Absolution",
+   "weight": 0.0896,
+   "not_in_data": [
+    "0.75 seconds"
+   ],
+   "note": "If a target's mark has a remaining duration less than 0.25 seconds, and Senna starts her basic attack windup on the target during this time, the mark's duration will be modified to 0.75 seconds. Subsequent windups on the marked target will refresh this modified duration if the previous attack windup did not complete."
+  },
+  {
+   "key": "02e279572124",
+   "kind": "champion",
+   "owner": "Jarvan IV",
+   "where": "E Demacian Standard",
+   "weight": 0.0888,
+   "not_in_data": [
+    "20"
+   ],
+   "note": "Jarvan IV gains a total of 20*2 to 30*2% bonus attack speed from Demacian Standard while near the flag."
+  },
+  {
+   "key": "16ff199e7ef3",
+   "kind": "champion",
+   "owner": "Tristana",
+   "where": "E Explosive Charge",
+   "weight": 0.0849,
+   "not_in_data": [
+    "0.225625 seconds"
+   ],
+   "note": "At base attack speed, Tristana's attack windup is 0.225625 seconds."
+  },
+  {
+   "key": "a814721c7d08",
+   "kind": "champion",
+   "owner": "Tristana",
+   "where": "E Explosive Charge",
+   "weight": 0.0849,
+   "not_in_data": [
+    "0.2"
+   ],
+   "note": "It is calculated from Tristana's total attack speed after cap (3.003) and floor (0.2), making the maximum possible cast time ."
+  },
+  {
+   "key": "52f3a8c6ba70",
+   "kind": "champion",
+   "owner": "Mel",
+   "where": "E Solar Snare",
+   "weight": 0.0841,
+   "not_in_data": [
+    "0.125 seconds"
+   ],
+   "note": "The slow debuff lasts for the same duration as its tick rate (0.125 seconds)."
+  },
+  {
+   "key": "29324abae920",
+   "kind": "champion",
+   "owner": "Xin Zhao",
+   "where": "P Determination",
+   "weight": 0.084,
+   "not_in_data": [
+    "33%"
+   ],
+   "note": "Does not benefit from life steal, including not healing from Wind Becomes Lightning's 33% conversion for this bonus damage."
+  },
+  {
+   "key": "64f440ee1a80",
+   "kind": "champion",
+   "owner": "Xin Zhao",
+   "where": "W Wind Becomes Lightning",
+   "weight": 0.084,
+   "not_in_data": [
+    "25%",
+    "25%",
+    "56.25%"
+   ],
+   "note": "Because Wind Becomes Lightning uses an older type of 'healing based on life steal' and not applies life steal, Spirit Visage will amplify the life gain twice (+25% life steal and +25% healing), for a total of +56.25%."
+  },
+  {
+   "key": "2e1fadc8531d",
+   "kind": "champion",
+   "owner": "Cho'Gath",
+   "where": "R Feast",
+   "weight": 0.0828,
+   "not_in_data": [
+    "75",
+    "13"
+   ],
+   "note": "The bonus attack range and increase size cap at respectively 75/((60 to 100)/13) and 100/((60 to 100)/10) stacks, with the last stack being effective as the decimal part of the value (no decimal meaning 100% as effective)."
+  },
+  {
+   "key": "1c6e8ef072c0",
+   "kind": "champion",
+   "owner": "Cho'Gath",
+   "where": "R Feast",
+   "weight": 0.0828,
+   "not_in_data": [
+    "8"
+   ],
+   "note": "Each stack of Feast increases the damage by 8."
+  },
+  {
+   "key": "8c55c42a8106",
+   "kind": "champion",
+   "owner": "Cho'Gath",
+   "where": "R Feast",
+   "weight": 0.0828,
+   "not_in_data": [
+    "6"
+   ],
+   "note": "Consuming any additional Voidgrub from the same spawn group will be tracked as a \"monster eaten\" for Feast's buff, but will neither grant any bonuses nor count towards the 6-stack limit. [bug]"
+  },
+  {
+   "key": "106d990c857d",
+   "kind": "champion",
+   "owner": "Zed",
+   "where": "R Death Mark",
+   "weight": 0.0821,
+   "not_in_data": [
+    "1.78591e+09"
+   ],
+   "note": "While not being a damage mitigation, Death Mark does not store true damage. [https://youtu.be/DGLC3oMoQMo] [bug].|affectedEffects=Zed R|estimatedPatchOrigin=V1.0.0.151|wikiUploadTimestamp=1785906669|pagename=Template:Data Zed/Death Mark"
+  },
+  {
+   "key": "9591e9c21c37",
+   "kind": "champion",
+   "owner": "Blitzcrank",
+   "where": "P Mana Barrier",
+   "weight": 0.0819,
+   "not_in_data": [
+    "30%"
+   ],
+   "note": "The shield will absorb the portion of incoming damage that would reduce health past 30%."
+  },
+  {
+   "key": "bf18313e4895",
+   "kind": "champion",
+   "owner": "Blitzcrank",
+   "where": "P Mana Barrier",
+   "weight": 0.0819,
+   "not_in_data": [
+    "30%"
+   ],
+   "note": "Mana Barrier's interactions with other shield effects that trigger before taking damage that would reduce below 30% health:"
+  },
+  {
+   "key": "7b06a5a23a52",
+   "kind": "champion",
+   "owner": "Blitzcrank",
+   "where": "P Mana Barrier",
+   "weight": 0.0819,
+   "not_in_data": [
+    "30%",
+    "30%"
+   ],
+   "note": "Mana Barrier will trigger simultaneously with the Lifeline effect from Hexdrinker, Maw of Malmortius, or Immortal Shieldbow if Blitzcrank takes damage while above 30% health, and trigger before them when the damage is taken while below 30% health."
+  },
+  {
+   "key": "589f44122e22",
+   "kind": "champion",
+   "owner": "Blitzcrank",
+   "where": "P Mana Barrier",
+   "weight": 0.0819,
+   "not_in_data": [
+    "30%"
+   ],
+   "note": "Mana Barrier will always trigger simultaneously with the Lifeline effect from Sterak's Gage if Blitzcrank takes damage while above or below 30% health."
+  },
+  {
+   "key": "8334064147dd",
+   "kind": "champion",
+   "owner": "Blitzcrank",
+   "where": "Q Rocket Grab",
+   "weight": 0.0819,
+   "not_in_data": [
+    "1150",
+    "1115"
+   ],
+   "note": "The area check is currently half as long as it is supposed to be, reducing the intended 1150 range of the ability to 1115 range."
+  },
+  {
+   "key": "9c290f97cfdf",
+   "kind": "champion",
+   "owner": "Maokai",
+   "where": "Q Bramble Smash",
+   "weight": 0.0815,
+   "not_in_data": [
+    "9999"
+   ],
+   "note": "Bramble Smash's damage based on the target's health ratio is capped at 9999 against non-champions."
+  },
+  {
+   "key": "4b7aa35edffd",
+   "kind": "champion",
+   "owner": "Katarina",
+   "where": "R Death Lotus",
+   "weight": 0.0807,
+   "not_in_data": [
+    "312.5%"
+   ],
+   "note": "An alternate form of writing the formula for the bonus AD ratio (and which the game data is using internally) is (16%(1 + 312.5% per 100% bonus attack speed) bonus AD)."
+  },
+  {
+   "key": "d5452f5392f0",
+   "kind": "champion",
+   "owner": "Katarina",
+   "where": "R Death Lotus",
+   "weight": 0.0807,
+   "not_in_data": [
+    "6",
+    "10.82%"
+   ],
+   "note": "At level 6, Katarina has a minimum of 10.82% bonus attack speed."
+  },
+  {
+   "key": "064da445046e",
+   "kind": "champion",
+   "owner": "Katarina",
+   "where": "R Death Lotus",
+   "weight": 0.0807,
+   "not_in_data": [
+    "10.82",
+    "3.125"
+   ],
+   "note": "The minimum physical damage per dagger is 16*(1+(10.82/100)*3.125)% bonus AD."
+  },
+  {
+   "key": "8c61a44ad601",
+   "kind": "champion",
+   "owner": "Kayn",
+   "where": "P The Darkin Scythe",
+   "weight": 0.0807,
+   "not_in_data": [
+    "8%"
+   ],
+   "note": "If the two forms are within 8% of each other, the last champion range type hit will determine the winner. If both types are hit at the same time, the transformation will default to Rhaast."
+  },
+  {
+   "key": "51d658968dc7",
+   "kind": "champion",
+   "owner": "Sion",
+   "where": "P Death Surge",
+   "weight": 0.0801,
+   "not_in_data": [
+    "67%"
+   ],
+   "note": "The buff is intended to grant 75% decaying movement speed, but instead grants 67% movement speed decaying with -8% per stat update."
+  },
+  {
+   "key": "ee94c6b9105f",
+   "kind": "champion",
+   "owner": "Sion",
+   "where": "P Death Surge",
+   "weight": 0.0801,
+   "not_in_data": [
+    "67",
+    "59",
+    "51",
+    "43",
+    "35",
+    "27",
+    "19"
+   ],
+   "note": "Precisely this leaves him at 0;67;59;51;43;35;27;19;11;3;0 bonus movement speed."
+  },
+  {
+   "key": "f3426b511b3a",
+   "kind": "champion",
+   "owner": "Sion",
+   "where": "P Glory in Death",
+   "weight": 0.0801,
+   "not_in_data": [
+    "26.9"
+   ],
+   "note": "This means that purchasing Spirit Visage enables Sion to have regeneration and use healing effects at 25% effectiveness, and the life steal gained will be increased to 125% as expected. (this seems to no longer be true as of season 26.9)-->"
+  },
+  {
+   "key": "007087d68a3e",
+   "kind": "champion",
+   "owner": "Sion",
+   "where": "Q Decimating Smash",
+   "weight": 0.0801,
+   "not_in_data": [
+    "60%",
+    "55.5%"
+   ],
+   "note": "This virtual cap is 60%-55.5% Tenacity based on channel time beyond 1 second. Every value below this cap will lower the CC duration with no diminished returns."
+  },
+  {
+   "key": "8ab9319c49e3",
+   "kind": "champion",
+   "owner": "Sion",
+   "where": "Q Decimating Smash",
+   "weight": 0.0801,
+   "not_in_data": [
+    "2 seconds"
+   ],
+   "note": "Body Slam, Shadow Dash and Vault Breaker will set the ability cooldown to 2 seconds, even in a short window after the ability has sucessfully released."
+  },
+  {
+   "key": "aac8db77638a",
+   "kind": "champion",
+   "owner": "Sion",
+   "where": "R Unstoppable Onslaught",
+   "weight": 0.0801,
+   "not_in_data": [
+    "0.05"
+   ],
+   "note": "Sion is not immune to an allied Tempered Fate if it hits Sion during the 0.05-second delay before he starts the channel, he will not resist the effect and will initiate the slam immediately while in stasis. [bug]"
+  },
+  {
+   "key": "9406d5d0dc7e",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "weight": 0.0799,
+   "not_in_data": [
+    "10%",
+    "10%"
+   ],
+   "note": "Unlike the other stats, Mordekaiser does not steal enemy total size; instead he gains 10% of his own size and reduces the enemy's size by 10% of theirs (all size modifiers stack additively)."
+  },
+  {
+   "key": "8bf61abd24f6",
+   "kind": "champion",
+   "owner": "Singed",
+   "where": "Q Poison Trail",
+   "weight": 0.0797,
+   "not_in_data": [
+    "0.1 seconds"
+   ],
+   "note": "When Poison Trail's debuff is applied instead of refreshed, the target is dealt one additional instance of the debuff at the same time as the application. This is done by delaying the actual debuff by 0.1 seconds."
+  },
+  {
+   "key": "6b26d11af744",
+   "kind": "champion",
+   "owner": "Singed",
+   "where": "Q Poison Trail",
+   "weight": 0.0797,
+   "not_in_data": [
+    "0.25 seconds"
+   ],
+   "note": "Valid targets already afflicted with the poison will have their debuff's duration refreshed every 0.25 seconds if applicable."
+  },
+  {
+   "key": "78d4e901488d",
+   "kind": "champion",
+   "owner": "Varus",
+   "where": "E Hail of Arrows",
+   "weight": 0.0794,
+   "not_in_data": [
+    "0.3 seconds"
+   ],
+   "note": "Hail of Arrows consumes Blighted Quiver stacks for bonus damage a second time after ~0.3 seconds of hitting, allowing stacks applied during this time to be triggered."
+  },
+  {
+   "key": "bbb4006be548",
+   "kind": "champion",
+   "owner": "Varus",
+   "where": "R Chain of Corruption",
+   "weight": 0.0794,
+   "not_in_data": [
+    "0.65 seconds",
+    "0.55"
+   ],
+   "note": "The first Blighted Quiver stack is applied after ~0.65 seconds into the root duration, while the remaining ones are applied in 0.55-second intervals thereafter."
+  },
+  {
+   "key": "8ef427f8c2ed",
+   "kind": "champion",
+   "owner": "Varus",
+   "where": "R Chain of Corruption",
+   "weight": 0.0794,
+   "not_in_data": [
+    "1.2 seconds",
+    "1.75 seconds"
+   ],
+   "note": "Second and third stacks are applied after ~1.2 seconds and ~1.75 seconds into the root duration, respectively."
+  },
+  {
+   "key": "4a72f11a229d",
+   "kind": "champion",
+   "owner": "Varus",
+   "where": "R Chain of Corruption",
+   "weight": 0.0794,
+   "not_in_data": [
+    "0.65 seconds"
+   ],
+   "note": "If the root lasts for less than the first stack application time (<0.65 seconds), the first stack will instead be applied at the end of the root duration."
+  },
+  {
+   "key": "b1a80e0dfc09",
+   "kind": "champion",
+   "owner": "Varus",
+   "where": "R Chain of Corruption",
+   "weight": 0.0794,
+   "not_in_data": [
+    "2.5%"
+   ],
+   "note": "Chain of Corruption can generate Blighted Quiver stacks for Varus to detonate with any ability, even if Blighted Quiver has not been learned. The base detonation damage per Blight stack scales with Blighted Quiver's rank, which has a value at rank 0 of 2.5% of the target's maximum health per stack detonated."
+  },
+  {
+   "key": "8416e65e5b74",
+   "kind": "champion",
+   "owner": "Veigar",
+   "where": "P Phenomenal Evil Power",
+   "weight": 0.0778,
+   "not_in_data": [
+    "7"
+   ],
+   "note": "The two effects stack, granting 6 stacks for each enemy champion taken down by an ability, 7 with Baleful Strike."
+  },
+  {
+   "key": "7c05315f3891",
+   "kind": "champion",
+   "owner": "Garen",
+   "where": "E Judgment",
+   "weight": 0.0771,
+   "not_in_data": [
+    "3 seconds"
+   ],
+   "note": "The rate of spinning (inverse of the number of spins) can be calculated with the following formula: [3 seconds][ (+ 1 per % bonus attack speed) ]."
+  },
+  {
+   "key": "0a9bf841ade1",
+   "kind": "champion",
+   "owner": "Sylas",
+   "where": "P Petricite Burst",
+   "weight": 0.0762,
+   "not_in_data": [
+    "200%"
+   ],
+   "note": "Petricite Burst's damage incorrectly critically strikes for (175% by critical strike chance) damage rather than (200% by critical strike chance). [bug]"
+  },
+  {
+   "key": "ca5615b517e8",
+   "kind": "champion",
+   "owner": "Sylas",
+   "where": "R Hijack",
+   "weight": 0.0762,
+   "not_in_data": [
+    "200 second"
+   ],
+   "note": "Dragon's Descent - Has a 200 second base cooldown."
+  },
+  {
+   "key": "5f9f6f2a9ab3",
+   "kind": "champion",
+   "owner": "Sylas",
+   "where": "R Hijack",
+   "weight": 0.0762,
+   "not_in_data": [
+    "60%"
+   ],
+   "note": "Last Breath - Critical strikes ignore 60% of the target's bonus armor after activation."
+  },
+  {
+   "key": "89df4ba185fa",
+   "kind": "champion",
+   "owner": "Tryndamere",
+   "where": "E Spinning Slash",
+   "weight": 0.0731,
+   "not_in_data": [
+    "35 units",
+    "35"
+   ],
+   "note": "To ensure Spinning Slash deals damage when dashing away from an enemy champion, Tryndamere needs to move r-35 units towards the enemy beyond the distance he can basic attack at, where r represents the enemy's radius and 35 is the distance in units beyond Tryndamere's basic attack range that Spinning Slash can reach."
+  },
+  {
+   "key": "79dea3265d7a",
+   "kind": "champion",
+   "owner": "Tryndamere",
+   "where": "W Mocking Shout",
+   "weight": 0.0731,
+   "not_in_data": [
+    "20",
+    "80"
+   ],
+   "note": "Mocking Shout's attack damage reduction is worth *20 to *80 per enemy hit."
+  },
+  {
+   "key": "89acc7bf49ba",
+   "kind": "champion",
+   "owner": "Ekko",
+   "where": "W Parallel Convergence",
+   "weight": 0.0725,
+   "not_in_data": [
+    "30%"
+   ],
+   "note": "The passive will proc with the attack that triggers the final stack of Z-Drive Resonance if it reduces a target's health below the 30% threshold."
+  },
+  {
+   "key": "8b31fd9de9ba",
+   "kind": "champion",
+   "owner": "Seraphine",
+   "where": "W Surround Sound",
+   "weight": 0.0699,
+   "not_in_data": [
+    "1.25 seconds"
+   ],
+   "note": "Seraphine's decaying bonus movement speed decays by 50% of its maximum value over the first 1.25 seconds, then stays at half value for the remainder of the duration."
+  },
+  {
+   "key": "ab5d4520e4ea",
+   "kind": "champion",
+   "owner": "Kayle",
+   "where": "E Starfire Spellblade",
+   "weight": 0.0688,
+   "not_in_data": [
+    "5.2%"
+   ],
+   "note": "Despite being one cast instance, Starfire Spellblade triggers Muramana Shock twice on each target, dealing normal bonus damage after the basic attack and increased bonus damage after the spell, totalling at 5.2% maximum mana bonus physical damage."
+  },
+  {
+   "key": "2fff403a3bfd",
+   "kind": "champion",
+   "owner": "Kayle",
+   "where": "Q Radiant Blast",
+   "weight": 0.0688,
+   "not_in_data": [
+    "3.003"
+   ],
+   "note": "Radiant Blast's cast time is at base attack speed, is at most at the minimum attack speed of 0.2, and is at the attack speed cap of 3.003. The cast time can be further decreased with effects that allows the player to bypass the attack speed cap."
+  },
+  {
+   "key": "fc3253f3a115",
+   "kind": "champion",
+   "owner": "Kayle",
+   "where": "Q Radiant Blast",
+   "weight": 0.0688,
+   "not_in_data": [
+    "0.033 seconds",
+    "0.033 seconds",
+    "5.8652"
+   ],
+   "note": "Additionally, it should be noted that due to action only taking place on whole game ticks, the cast time can only be changed in fractions of 0.033 seconds. This also means that the lowest possible cast time is 0.033 seconds, requiring at least 5.8652 attack speed."
+  },
+  {
+   "key": "2817d92cbf61",
+   "kind": "champion",
+   "owner": "Nidalee",
+   "where": "W Pounce",
+   "weight": 0.0672,
+   "not_in_data": [
+    "1.5 seconds"
+   ],
+   "note": "Casting Pounce on a Hunted target will extend the remaining duration of their Prowl debuff by 1.5 seconds, up to the original duration."
+  },
+  {
+   "key": "85806950cad6",
+   "kind": "champion",
+   "owner": "Udyr",
+   "where": "P Bridge Between",
+   "weight": 0.0671,
+   "not_in_data": [
+    "80%",
+    "80%"
+   ],
+   "note": "The bar has a <span style=\"color:white\">white</span> color when Awakened Spirit is under 80% charge, a <span style=\"color:yellow\">yellow</span> color when at 80% charge or above, and a <span style=\"color:red\">red</span> color when an Awaken cast is available."
+  },
+  {
+   "key": "887ca52825ee",
+   "kind": "champion",
+   "owner": "Udyr",
+   "where": "Q Wilding Claw",
+   "weight": 0.0671,
+   "not_in_data": [
+    "0.8"
+   ],
+   "note": "The lightning strikes can deal up to (+ 0.8*6% per 100 AP) of the target's maximum health bonus magic damage per empowered basic attack against an isolated target."
+  },
+  {
+   "key": "f3ff1a19ec9b",
+   "kind": "champion",
+   "owner": "Udyr",
+   "where": "Q Wilding Claw",
+   "weight": 0.0671,
+   "not_in_data": [
+    "1.6"
+   ],
+   "note": "If both empowered attacks are used on the same isolated target, the lightning strikes can deal up to (+ 1.6*6% per 100 AP) of the target's maximum health bonus magic damage."
+  },
+  {
+   "key": "1062371e13b8",
+   "kind": "champion",
+   "owner": "Lee Sin",
+   "where": "R Dragon's Rage",
+   "weight": 0.067,
+   "not_in_data": [
+    "800"
+   ],
+   "note": "The knock back distance is intended to be 800, but due to a bug, this is reduced by up-to the sum of Lee Sin's and his target's gameplay radius, depending on how far they are away from one another at the end of the cast time. [bug]"
+  },
+  {
+   "key": "84ef1bdae852",
+   "kind": "champion",
+   "owner": "Vladimir",
+   "where": "R Hemoplague",
+   "weight": 0.065,
+   "not_in_data": [
+    "1.1",
+    "1.1",
+    "77%"
+   ],
+   "note": "Hemoplague amplifies itself for an actual damage of 150*1.1 to 350*1.1 (+ 77% AP)."
+  },
+  {
+   "key": "4eadba4abc31",
+   "kind": "champion",
+   "owner": "Vladimir",
+   "where": "R Hemoplague",
+   "weight": 0.065,
+   "not_in_data": [
+    "45"
+   ],
+   "note": "Hemoplague's modifier to incoming damage stacks additively with Unbreakable Will for a total damage reduction of 45 to 65 3%. [bug]"
+  },
+  {
+   "key": "a12ebde5253c",
+   "kind": "champion",
+   "owner": "Vladimir",
+   "where": "W Sanguine Pool",
+   "weight": 0.065,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "The first tick damages immediately so the final one occurs 0.5 seconds before Vladimir becomes targetable again."
+  },
+  {
+   "key": "89d596011370",
+   "kind": "champion",
+   "owner": "Aurora",
+   "where": "R Between Worlds",
+   "weight": 0.0649,
+   "not_in_data": [
+    "0.75 seconds"
+   ],
+   "note": "The in-game tooltip incorrectly lists the rift duration as 0.75 seconds longer than it actually is. [bug]"
+  },
+  {
+   "key": "053887b59ca9",
+   "kind": "champion",
+   "owner": "Aurora",
+   "where": "W Across the Veil",
+   "weight": 0.0649,
+   "not_in_data": [
+    "15%"
+   ],
+   "note": "At rank 0, Realm Hopper will grant Aurora 15% bonus movement speed. This is only relevant for using Between Worlds."
+  },
+  {
+   "key": "627d28514bfd",
+   "kind": "champion",
+   "owner": "Nautilus",
+   "where": "W Titan's Wrath",
+   "weight": 0.0627,
+   "not_in_data": [
+    "0.25 seconds"
+   ],
+   "note": "Pain of Wraths debuff can last up to 0.25 seconds after dealing the second instance of damage. [bug]"
+  },
+  {
+   "key": "01c5ec092e5e",
+   "kind": "champion",
+   "owner": "Draven",
+   "where": "Q Spinning Axe",
+   "weight": 0.0614,
+   "not_in_data": [
+    "1.35",
+    "1.4 s"
+   ],
+   "note": "Axes take roughly 1.35-1.40s to go from target to landing point. This is not affected by attack speed, movement speed or level."
+  },
+  {
+   "key": "a00659981602",
+   "kind": "champion",
+   "owner": "Lux",
+   "where": "P Illumination",
+   "weight": 0.0602,
+   "not_in_data": [
+    "1.25 seconds"
+   ],
+   "note": "Starting an attack windup against a target with a mark that is about to expire refreshes its duration to 0.25 seconds. Casting Final Spark refreshes the marks of all marked enemies to 1.25 seconds if they are within 5000 units of the ability's casting position and have a mark with a remaining duration of less than 1 second."
+  },
+  {
+   "key": "44da898f9e64",
+   "kind": "champion",
+   "owner": "Alistar",
+   "where": "R Unbreakable Will",
+   "weight": 0.0599,
+   "not_in_data": [
+    "45",
+    "55",
+    "65%"
+   ],
+   "note": "Unbreakable Will's modifier to incoming damage stacks additively with Hemoplague for a total reduction of 45/55/65%. [bug]"
+  },
+  {
+   "key": "a51e2d8ba50a",
+   "kind": "champion",
+   "owner": "Alistar",
+   "where": "W Headbutt",
+   "weight": 0.0599,
+   "not_in_data": [
+    "200 units"
+   ],
+   "note": "When Pulverize is buffered during the dash, the knock back distance is reduced to 200 units."
+  },
+  {
+   "key": "f20c52f67bbc",
+   "kind": "champion",
+   "owner": "Alistar",
+   "where": "W Headbutt",
+   "weight": 0.0599,
+   "not_in_data": [
+    "33.33%"
+   ],
+   "note": "The CC duration of the ability can be reduced by up to 33.33% Tenacity, due to airborne not being reducible while the stun is."
+  },
+  {
+   "key": "e34c1cdbbd01",
+   "kind": "champion",
+   "owner": "Rumble",
+   "where": "Q Flamespitter",
+   "weight": 0.057,
+   "not_in_data": [
+    "0.1 seconds"
+   ],
+   "note": "When Flamespitter's debuff is applied instead of refreshed, the target is dealt one additional instance of the debuff at the same time as the application. This is done by delaying the actual debuff by 0.1 seconds."
+  },
+  {
+   "key": "12f17a379a50",
+   "kind": "champion",
+   "owner": "Rumble",
+   "where": "Q Flamespitter",
+   "weight": 0.057,
+   "not_in_data": [
+    "0.6 seconds"
+   ],
+   "note": "If the target is already affected by the debuff, its duration is refreshed to the maximum (0.6 seconds)."
+  },
+  {
+   "key": "5a71a55b5bea",
+   "kind": "champion",
+   "owner": "Pantheon",
+   "where": "R Grand Starfall",
+   "weight": 0.0556,
+   "not_in_data": [
+    "20%"
+   ],
+   "note": "The spear's damage is not empowered by Mortal Will, nor increased against enemies below 20% of their maximum health."
+  },
+  {
+   "key": "11a6053d97bb",
+   "kind": "champion",
+   "owner": "Jax",
+   "where": "E Counter Strike",
+   "weight": 0.0554,
+   "not_in_data": [
+    "128571"
+   ],
+   "note": "The damage based on the target's maximum health is capped at 9000 against monsters. This is a placeholder value and impossible to reach because it requires a monster to have over 128571 health."
+  },
+  {
+   "key": "c3158422f0b1",
+   "kind": "champion",
+   "owner": "Ornn",
+   "where": "P Living Forge",
+   "weight": 0.0553,
+   "not_in_data": [
+    "375"
+   ],
+   "note": "# If health is the item's only upgradeable stat, it receives +375 health and health is valued at 2. per point."
+  },
+  {
+   "key": "7df92513c2fc",
+   "kind": "champion",
+   "owner": "Ornn",
+   "where": "P Living Forge",
+   "weight": 0.0553,
+   "not_in_data": [
+    "185"
+   ],
+   "note": "# If the item has health and only one other upgradeable stat, it receives +185 health and health is valued at 2. per point."
+  },
+  {
+   "key": "00ea1f297b16",
+   "kind": "champion",
+   "owner": "Ornn",
+   "where": "W Bellows Breath",
+   "weight": 0.0553,
+   "not_in_data": [
+    "35%"
+   ],
+   "note": "Ornn's lunge distance is based on the distance he would travel in the target direction by standard movement over a time period of 0.75 seconds with 35% of his total movement speed."
+  },
+  {
+   "key": "7f30810a054d",
+   "kind": "champion",
+   "owner": "Leona",
+   "where": "P Sunlight",
+   "weight": 0.0552,
+   "not_in_data": [
+    "33 seconds"
+   ],
+   "note": "Zyra has a hidden passive that grants her 10% increased size for 33 seconds after having Sunlight applied to her."
+  },
+  {
+   "key": "d43012cd1161",
+   "kind": "champion",
+   "owner": "Rell",
+   "where": "P Break the Mold",
+   "weight": 0.055,
+   "not_in_data": [
+    "15"
+   ],
+   "note": "For example, applying a stack of Break the Mold to a champion with 100 armor and magic resistance will reduce their resistance by 3 and grant Rell the lost stats. If their resistances are then boosted to 500 before another stack is applied, the subsequent stack will only reduce their resistance by a further 3 despite 3% of 500 being 15."
+  },
+  {
+   "key": "049288f2c81a",
+   "kind": "champion",
+   "owner": "Rell",
+   "where": "P Break the Mold",
+   "weight": 0.055,
+   "not_in_data": [
+    "15"
+   ],
+   "note": "If a target has 100 base resistances, and they are increased to 500 temporarily before Break the Mold is applied, then the target will lose a total of 15 resistances, up to a total of 75 resistances at 5 stacks, and when the target's resistance buff ends they would only have 25 remaining."
+  },
+  {
+   "key": "7da0b648286c",
+   "kind": "champion",
+   "owner": "Rell",
+   "where": "W Ferromancy: Crash Down",
+   "weight": 0.055,
+   "not_in_data": [
+    "15"
+   ],
+   "note": "Mounted Alacrity grants 15 bonus movement speed if the ability has not been learned (rank 0)."
+  },
+  {
+   "key": "51c40c426590",
+   "kind": "champion",
+   "owner": "Fiora",
+   "where": "Q Lunge",
+   "weight": 0.0547,
+   "not_in_data": [
+    "1100",
+    "350%",
+    "1600"
+   ],
+   "note": "1100 + 350% bonus movement speed, capped at 1600 maximum dash speed if bonus movement speed is positive."
+  },
+  {
+   "key": "1c6e40d7058c",
+   "kind": "champion",
+   "owner": "Fiora",
+   "where": "Q Lunge",
+   "weight": 0.0547,
+   "not_in_data": [
+    "1100",
+    "850"
+   ],
+   "note": "1100 + 300% bonus movement speed, capped at 850 minimum dash speed if bonus movement speed is negative."
+  },
+  {
+   "key": "1a160516c7af",
+   "kind": "champion",
+   "owner": "Fiora",
+   "where": "Q Lunge",
+   "weight": 0.0547,
+   "not_in_data": [
+    "252"
+   ],
+   "note": "Nearest enemy champion, minion, or monster within 60% of the radius (cr 252) with current health below Lunge's pre-mitigation damage."
+  },
+  {
+   "key": "3904366f03b8",
+   "kind": "champion",
+   "owner": "Ziggs",
+   "where": "R Mega Inferno Bomb",
+   "weight": 0.0517,
+   "not_in_data": [
+    "2.64 seconds",
+    "1.617 seconds",
+    "2700 units"
+   ],
+   "note": "Mega Inferno Bomb takes 2.64 seconds from the start of the cast time to land when cast at maximum range (reduced to 1.617 seconds from the start of the cast time when casting within 2700 units)."
+  },
+  {
+   "key": "e0193cbbe1b5",
+   "kind": "champion",
+   "owner": "Pyke",
+   "where": "P Gift of the Drowned Ones",
+   "weight": 0.051,
+   "not_in_data": [
+    "93.75%"
+   ],
+   "note": "Pyke converts bonus health to bonus AD at a gold efficiency of 93.75%."
+  },
+  {
+   "key": "0abde11440c3",
+   "kind": "champion",
+   "owner": "Pyke",
+   "where": "P Gift of the Drowned Ones",
+   "weight": 0.051,
+   "not_in_data": [
+    "55%"
+   ],
+   "note": "Since Pyke's maximum health cannot be increased, Gift of the Drowned Ones reaches the upper cap of 55% of maximum health at bonus attack damage."
+  },
+  {
+   "key": "583b07950ea0",
+   "kind": "champion",
+   "owner": "Viktor",
+   "where": "R Arcane Storm",
+   "weight": 0.0502,
+   "not_in_data": [
+    "7"
+   ],
+   "note": "The base duration allows for 7 strikes (including the initial one)."
+  },
+  {
+   "key": "70d51fc8c181",
+   "kind": "champion",
+   "owner": "Wukong",
+   "where": "R Cyclone",
+   "weight": 0.0478,
+   "not_in_data": [
+    "50"
+   ],
+   "note": "During Cyclone, Wukong and his clone's attack ranges are reducedto 50."
+  },
+  {
+   "key": "5921e2a17d47",
+   "kind": "champion",
+   "owner": "Viego",
+   "where": "P Sovereign's Domination",
+   "weight": 0.0462,
+   "not_in_data": [
+    "90"
+   ],
+   "note": "If Viego possesses an enemy Bel'Veth, his attack speed cap will be modified to 90 permanently. [bug]"
+  },
+  {
+   "key": "3d13417bd0bc",
+   "kind": "champion",
+   "owner": "Viego",
+   "where": "R Heartbreaker",
+   "weight": 0.0462,
+   "not_in_data": [
+    "0.4 seconds",
+    "0.1 seconds"
+   ],
+   "note": "The maximum airborne duration is therefore 0.4 seconds. The minimum is 0.1 seconds."
+  },
+  {
+   "key": "46d9b772ab90",
+   "kind": "champion",
+   "owner": "Viego",
+   "where": "W Spectral Maw",
+   "weight": 0.0462,
+   "not_in_data": [
+    "3 seconds"
+   ],
+   "note": "The reduced cooldown from the charge will not occur if Spectral Maw's cooldown is already below 3 seconds."
+  },
+  {
+   "key": "9d2126580c5e",
+   "kind": "champion",
+   "owner": "Xayah",
+   "where": "E Bladecaller",
+   "weight": 0.0461,
+   "not_in_data": [
+    "19"
+   ],
+   "note": "For feathers <=19: Damage of one feather(n0.05(n1)2n) where n stands for the number of feathers hit."
+  },
+  {
+   "key": "c4864604b838",
+   "kind": "champion",
+   "owner": "Xayah",
+   "where": "E Bladecaller",
+   "weight": 0.0461,
+   "not_in_data": [
+    "190.05",
+    "191",
+    "2190.1"
+   ],
+   "note": "For feathers >=20: Damage of one feather(190.05(191)2190.1(n19)) where n stands for the number of feathers hit."
+  },
+  {
+   "key": "0cdcb9c75fb7",
+   "kind": "champion",
+   "owner": "Xayah",
+   "where": "Q Double Daggers",
+   "weight": 0.0461,
+   "not_in_data": [
+    "168.58%",
+    "0.132 seconds"
+   ],
+   "note": "Because of the usual tick intervals of the server, Double Daggers' minimum cast time is typically reached at 168.58% bonus attack speed already, for a cast time of 0.132 seconds (from the default ), or the duration of 4 game ticks."
+  },
+  {
+   "key": "a8a1e710055c",
+   "kind": "champion",
+   "owner": "Xayah",
+   "where": "Q Double Daggers",
+   "weight": 0.0461,
+   "not_in_data": [
+    "0.007 seconds"
+   ],
+   "note": "Xayah is unable to declare basic attacks for a set duration during the cast time of Double Daggers. The lock out duration is reduced by 0.007 seconds per every 1% bonus attack speed."
+  },
+  {
+   "key": "036d5b33ef7d",
+   "kind": "champion",
+   "owner": "Xayah",
+   "where": "R Featherstorm",
+   "weight": 0.0461,
+   "not_in_data": [
+    "1100"
+   ],
+   "note": "The individual missiles have 1100 range but start slightly behind Xayah, reducing their total range."
+  },
+  {
+   "key": "ab2baf6fd3f8",
+   "kind": "champion",
+   "owner": "Illaoi",
+   "where": "P Prophet of an Elder God",
+   "weight": 0.0459,
+   "not_in_data": [
+    "10.95"
+   ],
+   "note": "If multiple Tentacles hit simultaneously, the received healing is calculated iteratively based on the new amount of missing health, as per this formula: (maximum healthcurrent health)(10.95<sup>n</sup>), with 'n' the number of Tentacle hits."
+  },
+  {
+   "key": "7f2921becfef",
+   "kind": "champion",
+   "owner": "Illaoi",
+   "where": "P Prophet of an Elder God",
+   "weight": 0.0459,
+   "not_in_data": [
+    "200%",
+    "0.66 s",
+    "200",
+    "2%",
+    "200",
+    "2%",
+    "1.77252e+09"
+   ],
+   "note": "The expectation would instead be for slam damage to follow the formula (200%damage% of slams in the last 0.66s)2, which would result in the successive slam from the above example to be reduced from 100% to (200-25)/2% damage - reducing the damage by 100-(200-25)/2% with a contribution of 25%.|affectedEffects=Illaoi I|estimatedPatchOrigin=V5.23|wikiUploadTimestamp=1772521429|pagename=Template:Data Illaoi/Prophet of an Elder God"
+  },
+  {
+   "key": "76793ee3472e",
+   "kind": "champion",
+   "owner": "Illaoi",
+   "where": "R Leap of Faith",
+   "weight": 0.0459,
+   "not_in_data": [
+    "1.77399e+09"
+   ],
+   "note": "Tentacles may spawn on base barriers. If Illaoi is in the center of a base barrier, all Tentacles will spawn in the same position and stack over each other, making it appear as if there was only one Tentacle. [https://www.youtube.com/watch?v=Ym0dCT7RmsE] [bug]|affectedEffects=Illaoi R; Base Barrier|estimatedPatchOrigin=V5.23|wikiUploadTimestamp=1773992166|pagename=Template:Data Illaoi/Leap of Faith"
+  },
+  {
+   "key": "628aa4d12088",
+   "kind": "champion",
+   "owner": "Illaoi",
+   "where": "W Harsh Lesson",
+   "weight": 0.0459,
+   "not_in_data": [
+    "1.77637e+09"
+   ],
+   "note": "This causes it to potentially trigger spell effects twice, as seen by pre-V26.09 Arcane Comet double cooldown reduction. [https://youtu.be/em_BMVJZQMc] [bug]|affectedEffects=Illaoi W|estimatedPatchOrigin=V11.21|wikiUploadTimestamp=1776373785|pagename=Template:Data Illaoi/Harsh Lesson"
+  },
+  {
+   "key": "1978587eada2",
+   "kind": "champion",
+   "owner": "Zyra",
+   "where": "E Grasping Roots",
+   "weight": 0.0457,
+   "not_in_data": [
+    "20"
+   ],
+   "note": "Each 20px|link=Zyra#Pets Vine Lasher will generate 2 stacks of Conqueror and 1 stack of Electrocute."
+  },
+  {
+   "key": "7f30810a054d",
+   "kind": "champion",
+   "owner": "Zyra",
+   "where": "P Garden of Thorns",
+   "weight": 0.0457,
+   "not_in_data": [
+    "33 seconds"
+   ],
+   "note": "Zyra has a hidden passive that grants her 10% increased size for 33 seconds after having Sunlight applied to her."
+  },
+  {
+   "key": "1f2c70b3fc0a",
+   "kind": "champion",
+   "owner": "Zyra",
+   "where": "Q Deadly Spines",
+   "weight": 0.0457,
+   "not_in_data": [
+    "20"
+   ],
+   "note": "Each 20px|link=Zyra#Pets Thorn Spitter will generate 2 stacks of Conqueror and 1 stack of Electrocute."
+  },
+  {
+   "key": "9cd2d2f68d21",
+   "kind": "champion",
+   "owner": "Aphelios",
+   "where": "Q Onslaught",
+   "weight": 0.043,
+   "not_in_data": [
+    "410"
+   ],
+   "note": "During Onslaught, Aphelios' attack range is reducedto 410and his attack commands instead issue movement commands to walk into the respective range of his target."
+  },
+  {
+   "key": "48e06c84fdf7",
+   "kind": "champion",
+   "owner": "Aphelios",
+   "where": "R Moonlight Vigil",
+   "weight": 0.043,
+   "not_in_data": [
+    "6",
+    "6",
+    "0.7025",
+    "0.0175",
+    "6",
+    "1.75",
+    "0.55",
+    "1.05",
+    "6",
+    "0.7025",
+    "0.0175",
+    "6",
+    "1.75",
+    "0.55"
+   ],
+   "note": "For example, at level 6 with no attack damage bonuses, Aphelios will deal (+*(6-1)*(0.7025+0.0175*(6-1)))*(1.75-0.55)*1.05 damage (approximated) from those attacks, whereas they are normally expected to deal (+*(6-1)*(0.7025+0.0175*(6-1)))*(1.75-0.55). This discrepancy increases with higher attack damage."
+  },
+  {
+   "key": "ceb016a04306",
+   "kind": "champion",
+   "owner": "Aphelios",
+   "where": "R Moonlight Vigil",
+   "weight": 0.043,
+   "not_in_data": [
+    "14",
+    "18"
+   ],
+   "note": "With Infernum, 14 fire bolts splash from each target hit (18 for critical strikes). Bolts do not activate if Moonlight Vigil's initial damage kills the target."
+  },
+  {
+   "key": "3c64a32795e3",
+   "kind": "champion",
+   "owner": "Urgot",
+   "where": "R Fear Beyond Death",
+   "weight": 0.0428,
+   "not_in_data": [
+    "25%"
+   ],
+   "note": "Reactivating the ability early will reel the target as soon as they reach the 25% maximum health threshold."
+  },
+  {
+   "key": "612dd5771897",
+   "kind": "champion",
+   "owner": "Fiddlesticks",
+   "where": "P A Harmless Scarecrow",
+   "weight": 0.0419,
+   "not_in_data": [
+    "2.2 seconds",
+    "4.4 seconds"
+   ],
+   "note": "The 2-second duration stated in the ability description is not accurate. The actual time required is slightly longer and appears to be inconsistent. It usually takes approximately 2.2 seconds, but may take up to 4.4 seconds after casting a spell for unknown reasons."
+  },
+  {
+   "key": "fffc5d6b4d85",
+   "kind": "champion",
+   "owner": "Fiddlesticks",
+   "where": "Q Terrify",
+   "weight": 0.0419,
+   "not_in_data": [
+    "2.25 seconds"
+   ],
+   "note": "The meaning of \"out of combat\" in Terrify's description is somewhat imprecise. For the purposes of its passive, Fiddlesticks becomes eligible to fear approximately 2.25 seconds after it has stopped dealing damage, not taken damage from an enemy champion, and not been affected by crowd control."
+  },
+  {
+   "key": "2f4fc006c59a",
+   "kind": "champion",
+   "owner": "Kog'Maw",
+   "where": "P Icathian Surprise",
+   "weight": 0.0416,
+   "not_in_data": [
+    "10",
+    "16%",
+    "10",
+    "10",
+    "16"
+   ],
+   "note": "Icathian Surprise's bonus movement speed increases by (50-10)/16% every over the duration, up to the maximum of 50%. However, as a result of the ticks being rounded up from 0.25 seconds, the movement speed only reaches up to 10+((50-10)/16)*14%."
+  },
+  {
+   "key": "d2773e2dfe3b",
+   "kind": "champion",
+   "owner": "Bel'Veth",
+   "where": "Q Void Surge",
+   "weight": 0.0404,
+   "not_in_data": [
+    "33%"
+   ],
+   "note": "Spell vamp will grant healing from the damage dealt to all targets, but healing from damage to secondary targets is reduced to 33% effectiveness."
+  },
+  {
+   "key": "b2b1b51ec226",
+   "kind": "champion",
+   "owner": "Bel'Veth",
+   "where": "R Endless Banquet",
+   "weight": 0.0404,
+   "not_in_data": [
+    "80"
+   ],
+   "note": "Bel'Veth's True Form at 80 I stacks will last indefinitely, but is still lost upon death."
+  },
+  {
+   "key": "02df98ad1e55",
+   "kind": "champion",
+   "owner": "Soraka",
+   "where": "Q Starcall",
+   "weight": 0.0371,
+   "not_in_data": [
+    "12",
+    "15%",
+    "5.5%",
+    "4.5%"
+   ],
+   "note": "Rejuvenation heals over 12 ticks, with the first 4 each healing for about 15% of the heal, the next 4 ticks for about 5.5% each, and the last 4 for about 4.5% each."
+  },
+  {
+   "key": "3d1c985dbb0c",
+   "kind": "champion",
+   "owner": "Gwen",
+   "where": "Q Snip Snip!",
+   "weight": 0.0348,
+   "not_in_data": [
+    "0.45",
+    "0.4",
+    "0.23 seconds"
+   ],
+   "note": "Bonus snips from Snippy stacks each happen at 0.45, 0.4, 0.35 and 0.23 seconds into the cast time."
+  },
+  {
+   "key": "5a26de9b9a59",
+   "kind": "champion",
+   "owner": "Kindred",
+   "where": "P Mark of the Kindred",
+   "weight": 0.0348,
+   "not_in_data": [
+    "6 seconds"
+   ],
+   "note": "Takedowns on monsters occur if Kindred had damaged them within the last 6 seconds."
+  },
+  {
+   "key": "63619b0aba1e",
+   "kind": "champion",
+   "owner": "Kindred",
+   "where": "W Wolf's Frenzy",
+   "weight": 0.0348,
+   "not_in_data": [
+    "0.5",
+    "0.5"
+   ],
+   "note": "Given a base cooldown of 14 seconds at rank 5 with 100 ability haste, casting the ability and then ending it after 4 seconds will result in a remaining cooldown of <math>(14 - 4) \\times 0.5 = 5</math> seconds, where 0.5 is derived from ability haste."
+  },
+  {
+   "key": "17eb9287e245",
+   "kind": "champion",
+   "owner": "Nocturne",
+   "where": "W Shroud of Darkness",
+   "weight": 0.0324,
+   "not_in_data": [
+    "0.25 seconds"
+   ],
+   "note": "If Shroud of Darkness is active when Nocturne re-casts Paranoia to dash to a target, its duration is refreshed every 0.25 seconds during the dash."
+  },
+  {
+   "key": "460cb321fdef",
+   "kind": "champion",
+   "owner": "LeBlanc",
+   "where": "W Distortion",
+   "weight": 0.0305,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "Distortion will be buffered and cast as soon as the cooldown ends if the player attempts to cast it within 0.5 seconds of the cooldown ending."
+  },
+  {
+   "key": "154ec126619f",
+   "kind": "champion",
+   "owner": "Qiyana",
+   "where": "E Audacity",
+   "weight": 0.0293,
+   "not_in_data": [
+    "250"
+   ],
+   "note": "Audacity only damages targets if within 250 range upon completion of the dash."
+  },
+  {
+   "key": "8401832d4884",
+   "kind": "champion",
+   "owner": "Akshan",
+   "where": "E Heroic Swing",
+   "weight": 0.0292,
+   "not_in_data": [
+    "4 seconds"
+   ],
+   "note": "Akshan will prioritize firing at enemies he damaged with any unit-targeted ability or spell within the last 4 seconds, such as R or Ignite."
+  },
+  {
+   "key": "f591d066bdb5",
+   "kind": "champion",
+   "owner": "Akshan",
+   "where": "E Heroic Swing",
+   "weight": 0.0292,
+   "not_in_data": [
+    "2 seconds"
+   ],
+   "note": "Heroic Swing grants a buff to Akshan for 2 seconds that indicates and determines the first cast's duration."
+  },
+  {
+   "key": "6c3eb9df6952",
+   "kind": "champion",
+   "owner": "Akshan",
+   "where": "R Comeuppance",
+   "weight": 0.0292,
+   "not_in_data": [
+    "0.25 seconds"
+   ],
+   "note": "Comeuppance refreshes the duration of Dirty Fighting stacks on the target every 0.25 seconds."
+  },
+  {
+   "key": "ca77f157d9c4",
+   "kind": "champion",
+   "owner": "Sona",
+   "where": "E Song of Celerity",
+   "weight": 0.0291,
+   "not_in_data": [
+    "99%",
+    "1225"
+   ],
+   "note": "To achieve a 99% slow with the empowered attack via Power Chord, it would require at least 1225 AP."
+  },
+  {
+   "key": "c269754be1ca",
+   "kind": "champion",
+   "owner": "Naafiri",
+   "where": "R Hounds' Pursuit",
+   "weight": 0.0285,
+   "not_in_data": [
+    "6"
+   ],
+   "note": "Hounds' Pursuit's theoretical total physical damage from We Are More only, assuming Naafiri has the maximum number of them active and Hounds' Pursuit is always ranked at the earliest permitted (ranks 1 at levels 6):"
+  },
+  {
+   "key": "e4925d6435ff",
+   "kind": "champion",
+   "owner": "Naafiri",
+   "where": "R Hounds' Pursuit",
+   "weight": 0.0285,
+   "not_in_data": [
+    "6",
+    "8",
+    "4%"
+   ],
+   "note": "Levels 6–8: *2 (+ *2% bonus AD)&emsp;/&emsp;The Call of the Pack *4 (+ *4% bonus AD)."
+  },
+  {
+   "key": "da11083951d1",
+   "kind": "champion",
+   "owner": "Naafiri",
+   "where": "R Hounds' Pursuit",
+   "weight": 0.0285,
+   "not_in_data": [
+    "9",
+    "5%"
+   ],
+   "note": "Levels 9–10: *3 (+ *3% bonus AD)&emsp;/&emsp;The Call of the Pack *5 (+ *5% bonus AD)."
+  },
+  {
+   "key": "ba398200253e",
+   "kind": "champion",
+   "owner": "Naafiri",
+   "where": "R Hounds' Pursuit",
+   "weight": 0.0285,
+   "not_in_data": [
+    "11",
+    "5%"
+   ],
+   "note": "Level 11: (+(-)*(1/2))*3 (+ *3% bonus AD)&emsp;/&emsp;The Call of the Pack (+(-)*(1/2))*5 (+ *5% bonus AD)."
+  },
+  {
+   "key": "df139d28522b",
+   "kind": "champion",
+   "owner": "Naafiri",
+   "where": "R Hounds' Pursuit",
+   "weight": 0.0285,
+   "not_in_data": [
+    "14",
+    "4%",
+    "6",
+    "6%"
+   ],
+   "note": "Levels 12–14: (+(-)*(1/2))*4 (+ *4% bonus AD)&emsp;/&emsp;The Call of the Pack (+(-)*(1/2))*6 (+ *6% bonus AD)."
+  },
+  {
+   "key": "102bb02db110",
+   "kind": "champion",
+   "owner": "Naafiri",
+   "where": "R Hounds' Pursuit",
+   "weight": 0.0285,
+   "not_in_data": [
+    "15",
+    "5%",
+    "7",
+    "7%"
+   ],
+   "note": "Level 15: (+(-)*(1/2))*5 (+ *5% bonus AD)&emsp;/&emsp;The Call of the Pack (+(-)*(1/2))*7 (+ *7% bonus AD)."
+  },
+  {
+   "key": "ad742a1c5acf",
+   "kind": "champion",
+   "owner": "Naafiri",
+   "where": "R Hounds' Pursuit",
+   "weight": 0.0285,
+   "not_in_data": [
+    "16",
+    "5%",
+    "7",
+    "7%"
+   ],
+   "note": "Levels 16–18: *5 (+ *5% bonus AD)&emsp;/&emsp;The Call of the Pack *7 (+ *7% bonus AD)."
+  },
+  {
+   "key": "da926acb1dd5",
+   "kind": "champion",
+   "owner": "Briar",
+   "where": "E Chilling Scream",
+   "weight": 0.028,
+   "not_in_data": [
+    "0.025 seconds"
+   ],
+   "note": "Chilling Scream increases its damage by its minimum every 0.025 seconds over the duration."
+  },
+  {
+   "key": "2e7943f59565",
+   "kind": "champion",
+   "owner": "Riven",
+   "where": "R Blade of the Exile",
+   "weight": 0.028,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "All bonuses are gained after 0.5 seconds of the ability starting its cast."
+  },
+  {
+   "key": "077408101e09",
+   "kind": "champion",
+   "owner": "Vi",
+   "where": "Q Vault Breaker",
+   "weight": 0.0279,
+   "not_in_data": [
+    "1.25 seconds"
+   ],
+   "note": "Stuck targets (including those that block Vault Breaker with a spell shield) are briefly immune to being affected again by Vault Breaker from this player, for about 1.25 seconds."
+  },
+  {
+   "key": "a0f616a1cbdc",
+   "kind": "champion",
+   "owner": "Yuumi",
+   "where": "W You and Me!",
+   "weight": 0.0274,
+   "not_in_data": [
+    "2000"
+   ],
+   "note": "If the target moves 2000 or more units away from Yuumi during the dash, it will be interrupted and You and Me! will be placed on full cooldown."
+  },
+  {
+   "key": "9884e5669749",
+   "kind": "champion",
+   "owner": "Yuumi",
+   "where": "W You and Me!",
+   "weight": 0.0274,
+   "not_in_data": [
+    "0.5"
+   ],
+   "note": "The 0.5-second cooldown will be incurred whenever Yuumi attaches to an Anchor, whether by the active or the recast."
+  },
+  {
+   "key": "7fbdbdeb5294",
+   "kind": "champion",
+   "owner": "Nunu & Willump",
+   "where": "E Snowball Barrage",
+   "weight": 0.0273,
+   "not_in_data": [
+    "6"
+   ],
+   "note": "Each volley of snowballs is also a separate cast instance, allowing Snowball Barrage to generate 6 stacks of Conqueror."
+  },
+  {
+   "key": "31c5ac54ffaf",
+   "kind": "champion",
+   "owner": "Nunu & Willump",
+   "where": "P Call of the Freljord",
+   "weight": 0.0273,
+   "not_in_data": [
+    "44 seconds"
+   ],
+   "note": "Call of the Freljord's maximum remaining duration is 44 seconds."
+  },
+  {
+   "key": "3a49e03fa6a3",
+   "kind": "champion",
+   "owner": "Nunu & Willump",
+   "where": "W Biggest Snowball Ever!",
+   "weight": 0.0273,
+   "not_in_data": [
+    "6",
+    "85",
+    "85"
+   ],
+   "note": "This takes 6 increments to reach the Total MS + 85, but may take more to reach the Uncapped Flat + 85. Due to flat bonuses increasing the time threshold, it is possible for the ability's effects to end before reaching the total uncapped movement speed."
+  },
+  {
+   "key": "ce5bd8130591",
+   "kind": "champion",
+   "owner": "Nunu & Willump",
+   "where": "W Biggest Snowball Ever!",
+   "weight": 0.0273,
+   "not_in_data": [
+    "600 unit",
+    "30",
+    "66",
+    "30",
+    "30",
+    "66",
+    "30"
+   ],
+   "note": "If Nunu turns continuously he will create a 600 unit circle, increased with bonus movement speed, striking the same point up to 3 times, for a maximum of 30*5 to 66*5 (+ 30*5% AP) magic damage. The damage can be further increased by detonating the snowball, for a total of 30*10 to 66*10 (+ 30*10% AP) magic damage."
+  },
+  {
+   "key": "126a19424681",
+   "kind": "champion",
+   "owner": "Locke",
+   "where": "W Soul Ignition",
+   "weight": 0.0272,
+   "not_in_data": [
+    "11.335%"
+   ],
+   "note": "Health cost totals approximately 11.335% of his maximum health when cast at full health over the full duration."
+  },
+  {
+   "key": "663c5969569b",
+   "kind": "champion",
+   "owner": "Lissandra",
+   "where": "E Glacial Path",
+   "weight": 0.0267,
+   "not_in_data": [
+    "0.2",
+    "0.3 seconds"
+   ],
+   "note": "Lissandra can reactivate Glacial Path for the duration (plus another 0.2-0.3 seconds after the claw 'sinks' into the ground)."
+  },
+  {
+   "key": "36240b653099",
+   "kind": "champion",
+   "owner": "Lissandra",
+   "where": "R Frozen Tomb",
+   "weight": 0.0267,
+   "not_in_data": [
+    "4 seconds"
+   ],
+   "note": "Enemies can only be damaged by the field of ice once every 4 seconds."
+  },
+  {
+   "key": "0ddfa3340508",
+   "kind": "champion",
+   "owner": "Neeko",
+   "where": "P Inherent Glamour",
+   "weight": 0.0259,
+   "not_in_data": [
+    "200"
+   ],
+   "note": "While disguised as a non-champion, Neeko's total movement speed cannot be reduced below 200."
+  },
+  {
+   "key": "6e0d7bd131f8",
+   "kind": "champion",
+   "owner": "Neeko",
+   "where": "W Shapesplitter",
+   "weight": 0.0259,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "The clone will sometimes not disappear prematurely after 0.5 seconds of taking damage from certain sources. [bug]"
+  },
+  {
+   "key": "99924c9581d9",
+   "kind": "champion",
+   "owner": "Zaahen",
+   "where": "E Aureate Rush",
+   "weight": 0.0247,
+   "not_in_data": [
+    "303 s",
+    "1.77431e+09"
+   ],
+   "note": "Zaahen will, however, deal damage if the dash is interrupted at the very end of its movement, shortly before the damage would occur. [https://www.youtube.com/watch?v=qQNuoySpVMc&t=303s] [bug]|affectedEffects=Zaahen E|estimatedPatchOrigin=V25.23|wikiUploadTimestamp=1774306135|pagename=Template:Data Zaahen/Aureate Rush"
+  },
+  {
+   "key": "eaeab3569081",
+   "kind": "champion",
+   "owner": "Zaahen",
+   "where": "R Grim Deliverance",
+   "weight": 0.0247,
+   "not_in_data": [
+    "0.25 seconds"
+   ],
+   "note": "The lockout, damage reduction, and displacement immunity may last for up to an additional 0.25 seconds after the slam due to fuzziness. [bug]"
+  },
+  {
+   "key": "eedb979663d8",
+   "kind": "champion",
+   "owner": "Zaahen",
+   "where": "R Grim Deliverance",
+   "weight": 0.0247,
+   "not_in_data": [
+    "33%"
+   ],
+   "note": "The healing per champion is equal to 33% of the damage numbers, not the damage dealt. [bug]"
+  },
+  {
+   "key": "c9cc56106662",
+   "kind": "champion",
+   "owner": "Akali",
+   "where": "P Assassin's Mark",
+   "weight": 0.0243,
+   "not_in_data": [
+    "337.5"
+   ],
+   "note": "If Rapid Firecannon fully charges within Swinging Kama's duration, Akali's total range increases to 337.5."
+  },
+  {
+   "key": "bd7b4970a5ca",
+   "kind": "champion",
+   "owner": "Akali",
+   "where": "Q Five Point Strike",
+   "weight": 0.0243,
+   "not_in_data": [
+    "0.75",
+    "0.175",
+    "0.75",
+    "4 seconds",
+    "75%"
+   ],
+   "note": "Five Point Strike will hit enemies after only 0.25*0.75 to 0.175*0.75 for 4 seconds (75% of cast time) into the cast time."
+  },
+  {
+   "key": "3ab6d3f04866",
+   "kind": "champion",
+   "owner": "Kalista",
+   "where": "E Rend",
+   "weight": 0.0242,
+   "not_in_data": [
+    "253",
+    "253%"
+   ],
+   "note": "Rend at maximum stacks will deal a total of ( to )+( to )*253 (+ +( to )*253% AD) (+ % AP) physical damage."
+  },
+  {
+   "key": "b78790738b0e",
+   "kind": "champion",
+   "owner": "Kalista",
+   "where": "P Martial Poise",
+   "weight": 0.0242,
+   "not_in_data": [
+    "2.1"
+   ],
+   "note": "Martial Poise cannot keep up with attack speed values greater than 2.1, due to the combination of her auto attack windup taking too long, and her dashes being too slow. Movement speed bonuses make it less of an issue."
+  },
+  {
+   "key": "42b463d12bcb",
+   "kind": "champion",
+   "owner": "Annie",
+   "where": "E Molten Shield",
+   "weight": 0.0233,
+   "not_in_data": [
+    "175 units"
+   ],
+   "note": "Molten Shield has a forgiveness radius of 175 units."
+  },
+  {
+   "key": "479039fb39e3",
+   "kind": "champion",
+   "owner": "Janna",
+   "where": "W Zephyr",
+   "weight": 0.023,
+   "not_in_data": [
+    "99%",
+    "99",
+    "99"
+   ],
+   "note": "The maximum slow (99%) is reached with (99-20)*100/6 to (99-36)*100/6 ability power."
+  },
+  {
+   "key": "4329a1ac6d98",
+   "kind": "champion",
+   "owner": "Azir",
+   "where": "R Emperor's Divide",
+   "weight": 0.0223,
+   "not_in_data": [
+    "175 units"
+   ],
+   "note": "The soldier units are spawned only 175 units behind Azir, but do not control the knock back directly. Each comes with a missile that travels the same path and conveys the damage and knockback effect."
+  },
+  {
+   "key": "73a34b956567",
+   "kind": "champion",
+   "owner": "Zoe",
+   "where": "Q Paddle Star!",
+   "weight": 0.0222,
+   "not_in_data": [
+    "146.6%"
+   ],
+   "note": "Paddle Star!'s total damage will be increased for a maximum of 146.6% instead of the expected 150%. [bug]"
+  },
+  {
+   "key": "50a8d29e7ba9",
+   "kind": "champion",
+   "owner": "Kennen",
+   "where": "E Lightning Rush",
+   "weight": 0.0221,
+   "not_in_data": [
+    "575",
+    "33.75"
+   ],
+   "note": "For the purpose of aim-assist, Kennen's attack range is reducedby 575during Lightning Rush, further reduced to -33.75 with Rapid Firecannon."
+  },
+  {
+   "key": "95fcac64d07a",
+   "kind": "champion",
+   "owner": "Cassiopeia",
+   "where": "Q Noxious Blast",
+   "weight": 0.022,
+   "not_in_data": [
+    "7"
+   ],
+   "note": "The damage inflicted by Noxious Blast is calculated as follows: damage / 7 ticks rounded down to the nearest integer."
+  },
+  {
+   "key": "c87e93ef1978",
+   "kind": "champion",
+   "owner": "Cassiopeia",
+   "where": "Q Noxious Blast",
+   "weight": 0.022,
+   "not_in_data": [
+    "7",
+    "7",
+    "10.71",
+    "275",
+    "7",
+    "11.43",
+    "11",
+    "375",
+    "7",
+    "11",
+    "11.14",
+    "11"
+   ],
+   "note": "For example: with 0 bonus AP Noxious Blast inflicts 75 damages over 7 ticks of damage, so 75/7 (≈10.71) deals first of all 10 damage, then (275/7) 10 (≈11.43) deals in a second time 11 damages, then (375/7) 10 11 (≈11.14) deals in a third time 11 damages, and so on."
+  },
+  {
+   "key": "6ebaabd48ad7",
+   "kind": "champion",
+   "owner": "Cassiopeia",
+   "where": "Q Noxious Blast",
+   "weight": 0.022,
+   "not_in_data": [
+    "90%",
+    "45",
+    "115",
+    "116",
+    "115"
+   ],
+   "note": "For example: with a Blasting Wand, Noxious Blast shows 75 + 90% of 45 = 115,5 magic damage so rounded to the nearest integer 116 magic damage, but really deals using the formula above 115 magic damage."
+  },
+  {
+   "key": "967714a3e693",
+   "kind": "champion",
+   "owner": "Cassiopeia",
+   "where": "Q Noxious Blast",
+   "weight": 0.022,
+   "not_in_data": [
+    "20"
+   ],
+   "note": "[bug] When Cassiopeia has precisely 20 bonus AP or 40 bonus AP. In this scenario, Noxious Blast may inflict 1 less damage than intended. Importantly, this bug occurs independently of rounding considerations."
+  },
+  {
+   "key": "5c17a82be202",
+   "kind": "champion",
+   "owner": "Cassiopeia",
+   "where": "W Miasma",
+   "weight": 0.022,
+   "not_in_data": [
+    "2.5%",
+    "200",
+    "50%",
+    "95",
+    "190",
+    "47.5%"
+   ],
+   "note": "Miasma inflicts 5 to 10 (+ 2.5% AP) magic damage per tick, and in fact because there is 19 ticks and not 20 ticks, the total magic damage is currently not 100 to 200 (+ 50% AP) but 95 to 190 (+ 47.5% AP)."
+  },
+  {
+   "key": "9c3169f66b98",
+   "kind": "champion",
+   "owner": "Zeri",
+   "where": "Q Burst Fire",
+   "weight": 0.0216,
+   "not_in_data": [
+    "7"
+   ],
+   "note": ", , and flat damage reduction apply to each of the 7 instances of damage from Burst Fire."
+  },
+  {
+   "key": "ad3b3b947098",
+   "kind": "champion",
+   "owner": "Warwick",
+   "where": "Q Jaws of the Beast",
+   "weight": 0.0214,
+   "not_in_data": [
+    "150",
+    "210"
+   ],
+   "note": "In order to hit the cap, the target monster needs to have at least (150 to 210)/((6 to 10)/100) health."
+  },
+  {
+   "key": "86c72e58ee5f",
+   "kind": "champion",
+   "owner": "Warwick",
+   "where": "R Infinite Duress",
+   "weight": 0.0214,
+   "not_in_data": [
+    "1.35",
+    "83",
+    "0.35",
+    "230",
+    "25%"
+   ],
+   "note": "Considering movement speed soft caps, with Blood Hunt, this range increases to (335*1.35*0.8+83)*2.5, further increased to (335*(1+0.35*2)*0.5+230)*2.5 toward enemy champions below 25% health."
+  },
+  {
+   "key": "fc3a7468c8d6",
+   "kind": "champion",
+   "owner": "Warwick",
+   "where": "R Infinite Duress",
+   "weight": 0.0214,
+   "not_in_data": [
+    "6"
+   ],
+   "note": "Infinite Duress deals a total of 6 damage instances:"
+  },
+  {
+   "key": "72d121369785",
+   "kind": "champion",
+   "owner": "Warwick",
+   "where": "R Infinite Duress",
+   "weight": 0.0214,
+   "not_in_data": [
+    "9"
+   ],
+   "note": "The 1st, 3rd, and 5th ticks deals 2/9ths of the total damage as a single instance while applying both spell and on-hit effects, and triggering on-attack effects."
+  },
+  {
+   "key": "bfb4ca2f80e1",
+   "kind": "champion",
+   "owner": "Warwick",
+   "where": "R Infinite Duress",
+   "weight": 0.0214,
+   "not_in_data": [
+    "6",
+    "9"
+   ],
+   "note": "The 2nd, 4th, and 6th ticks deal 1/9ths of the total damage as a single instance while applying spell effects but not on-hit effects."
+  },
+  {
+   "key": "23b7df0fd462",
+   "kind": "champion",
+   "owner": "Warwick",
+   "where": "R Infinite Duress",
+   "weight": 0.0214,
+   "not_in_data": [
+    "0.45 seconds"
+   ],
+   "note": "Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of the dash. If the dash collides with an enemy, the items are instead activated after 0.45 seconds into the channel, and the buff's duration is refreshed at the end of the channel."
+  },
+  {
+   "key": "da02a1d506cc",
+   "kind": "champion",
+   "owner": "Rammus",
+   "where": "W Defensive Ball Curl",
+   "weight": 0.0211,
+   "not_in_data": [
+    "28"
+   ],
+   "note": "Defensive Ball Curl will return damage from attacks and/or abilities that apply on-hit effects (Mystic Shot) as well as from Runaan's Hurricane Wind's Fury (will not return damage from turrets, H-28G Evolution Turret, or Jack in the Box)."
+  },
+  {
+   "key": "180ad633c953",
+   "kind": "champion",
+   "owner": "Skarner",
+   "where": "E Ixtal's Impact",
+   "weight": 0.02,
+   "not_in_data": [
+    "350",
+    "850"
+   ],
+   "note": "The bonus movement speed from grabbing a target is 300 only if Skarner's movement speed was between 350 and 850 at the time."
+  },
+  {
+   "key": "a4114c10de13",
+   "kind": "champion",
+   "owner": "Skarner",
+   "where": "Q Shattered Earth",
+   "weight": 0.02,
+   "not_in_data": [
+    "0.25 seconds",
+    "0.25 seconds"
+   ],
+   "note": "To be more precise about Ixtal's Impact's duration pause, it adds 0.25 seconds to the duration every 0.25 seconds, but will set it to an estimated minimum of 1.5 seconds if it would have been lower."
+  },
+  {
+   "key": "b28a80ccc7d7",
+   "kind": "champion",
+   "owner": "Skarner",
+   "where": "Q Shattered Earth",
+   "weight": 0.02,
+   "not_in_data": [
+    "0.35 seconds",
+    "271.428%"
+   ],
+   "note": "The attack reset will not save time if Skarner possesses sufficiently high attack speed because of the ability's 0.35 seconds cast time. Starting from around 271.4285% bonus attack speed, basic attacking is fast enough to match the time with the reset and will be even faster with more, causing Shattered Earth to actually slow down the user at that point."
+  },
+  {
+   "key": "5b6de8e6652f",
+   "kind": "champion",
+   "owner": "Skarner",
+   "where": "Q Shattered Earth",
+   "weight": 0.02,
+   "not_in_data": [
+    "0.25 seconds"
+   ],
+   "note": "The buff used for Shattered Earth is fuzzy. Each attack removes 1 stack on a delay of up to 0.25 seconds. This has no known side effects currently."
+  },
+  {
+   "key": "62d6daf77bc5",
+   "kind": "champion",
+   "owner": "Skarner",
+   "where": "W Seismic Bastion",
+   "weight": 0.02,
+   "not_in_data": [
+    "0.7025",
+    "0.0175"
+   ],
+   "note": "The shield ratio is equal to 0.08*(+()*(x-1)*(0.7025+0.0175*(x-1))) (+ 8% of his bonus health)."
+  },
+  {
+   "key": "1f0e7b8a460d",
+   "kind": "champion",
+   "owner": "K'Sante",
+   "where": "W Path Maker",
+   "weight": 0.0181,
+   "not_in_data": [
+    "2 seconds"
+   ],
+   "note": "duration is increased by 2 seconds if it were to expire during Path Maker's charge."
+  },
+  {
+   "key": "e87a220a6eca",
+   "kind": "champion",
+   "owner": "Renata Glasc",
+   "where": "W Bailout",
+   "weight": 0.0174,
+   "not_in_data": [
+    "250 seconds"
+   ],
+   "note": "Bailout will stop refreshing its duration while the target is burning after 250 seconds have elapsed."
+  },
+  {
+   "key": "59e7517d5167",
+   "kind": "champion",
+   "owner": "Irelia",
+   "where": "E Flawless Duet",
+   "weight": 0.0169,
+   "not_in_data": [
+    "0.3 seconds"
+   ],
+   "note": "Both of Flawless Duet's casts will be buffered and cast when their cooldowns end if the player attempts to cast each within 0.3 seconds of their cooldown ending."
+  },
+  {
+   "key": "34da873ae658",
+   "kind": "champion",
+   "owner": "Irelia",
+   "where": "Q Bladesurge",
+   "weight": 0.0169,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "Bladesurge will be buffered and cast when the cooldown ends or is reset if the player attempts to cast it within 0.5 seconds of the cooldown ending/resetting."
+  },
+  {
+   "key": "c56956ee7db6",
+   "kind": "champion",
+   "owner": "Olaf",
+   "where": "E Reckless Swing",
+   "weight": 0.0156,
+   "not_in_data": [
+    "40%"
+   ],
+   "note": "The health cost is equal to 40% of Reckless Swing's true damage value."
+  },
+  {
+   "key": "e317db5ba47a",
+   "kind": "champion",
+   "owner": "Olaf",
+   "where": "W Tough It Out",
+   "weight": 0.0156,
+   "not_in_data": [
+    "12.5%"
+   ],
+   "note": "At 70% missing health, the health ratio portion of the shield is capped at the equivalent of 12.5% maximum health."
+  },
+  {
+   "key": "4c424a80218b",
+   "kind": "champion",
+   "owner": "Lulu",
+   "where": "E Help, Pix!",
+   "weight": 0.0149,
+   "not_in_data": [
+    "75"
+   ],
+   "note": "If the player casts Help, Pix! on a non-champion target, the spell script will first search for a targetable allied or enemy champion within cr 75 radius around the target. If there is at least one, it'll apply the effects to the closest one instead of the initial target."
+  },
+  {
+   "key": "8d198e5df637",
+   "kind": "champion",
+   "owner": "Camille",
+   "where": "E Wall Dive",
+   "weight": 0.0147,
+   "not_in_data": [
+    "0.3 seconds"
+   ],
+   "note": "The bind will not be immediately interrupted if Camille casts Flash. She may cast Wall Dive for up to 0.3 seconds (duration permitting) after using Flash, allowing her to dash from the blink location."
+  },
+  {
+   "key": "cee242f39ec3",
+   "kind": "champion",
+   "owner": "Yorick",
+   "where": "R Eulogy of the Isles",
+   "weight": 0.0088,
+   "not_in_data": [
+    "20%",
+    "25%",
+    "33"
+   ],
+   "note": "The loss of maximum health occurs in 0.6-second intervals, in which she loses 20% on the first, 25% on the second, 33.% on the third, 50% on the fourth, and 100% on the fifth."
+  },
+  {
+   "key": "950c1b314776",
+   "kind": "champion",
+   "owner": "Kled",
+   "where": "R Chaaaaaaaarge!!!",
+   "weight": 0.0082,
+   "not_in_data": [
+    "950"
+   ],
+   "note": "During the charge the duo gain (950(starting movement speed))12(time0.25) bonus movement speed."
+  },
+  {
+   "key": "9b7d79845479",
+   "kind": "champion",
+   "owner": "Bard",
+   "where": "R Tempered Fate",
+   "weight": 0.0078,
+   "not_in_data": [
+    "20"
+   ],
+   "note": "It will not disable 20px|link= Quicksilver and instead put it on a 3-second cooldown."
+  },
+  {
+   "key": "801b69a386ac",
+   "kind": "champion",
+   "owner": "Evelynn",
+   "where": "P Demon Shade",
+   "weight": 0.0075,
+   "not_in_data": [
+    "1.5 second"
+   ],
+   "note": "Demon Shade is also placed on a 1.5 second cooldown upon respawning."
+  },
+  {
+   "key": "4981497b5aea",
+   "kind": "champion",
+   "owner": "Ivern",
+   "where": "P Friend of the Forest",
+   "weight": 0.0073,
+   "not_in_data": [
+    "19"
+   ],
+   "note": "If Ivern's level is 19 or higher, he will be healed and receive mana when placing a grove."
+  },
+  {
+   "key": "4095dded95d5",
+   "kind": "champion",
+   "owner": "Rek'Sai",
+   "where": "R Void Rush",
+   "weight": 0.007,
+   "not_in_data": [
+    "1750 units"
+   ],
+   "note": "She will dash through the target's previous location without dealing damage if the target moves beyond 1750 units."
+  },
+  {
+   "key": "adb6d1448f74",
+   "kind": "champion",
+   "owner": "Rek'Sai",
+   "where": "R Void Rush",
+   "weight": 0.007,
+   "not_in_data": [
+    "1000"
+   ],
+   "note": "If the target moves 1000 or more units away right before being struck, they will not be dealt the damage."
+  },
+  {
+   "key": "40e1d9848593",
+   "kind": "item",
+   "owner": "Axiom Arc",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "If Flux would refund the user's ultimate ability cooldown to the point that it is refreshed, the cooldown will instead be modified to 0.5 seconds."
+  },
+  {
+   "key": "96b3e7ba4ccf",
+   "kind": "item",
+   "owner": "Axiom Arc",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "0.5 seconds"
+   ],
+   "note": "This will occur even if the ultimate's remaining cooldown is less than 0.5 seconds. [bug]"
+  },
+  {
+   "key": "44324e1fdf68",
+   "kind": "item",
+   "owner": "Bami's Cinder",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "1.5"
+   ],
+   "note": "Immolate deals 15*1.5 magic damage per tick against minions and 15*2.0 against monsters."
+  },
+  {
+   "key": "68319a0c10df",
+   "kind": "item",
+   "owner": "Banshee's Veil",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "2 seconds"
+   ],
+   "note": "Annul will be active on clones of the user immediately upon the clone spawning if the user currently has a spell shield, or after 2 seconds otherwise."
+  },
+  {
+   "key": "74571c049993",
+   "kind": "item",
+   "owner": "Black Cleaver",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "1588 s"
+   ],
+   "note": "Basic damage instance followed by non-basic damage instances: I, Snack Attack, Crescendum 2, W, I, I, I, Q, Q on-hit, I, Blade of the Ruined King, Hullbreaker, Muramana, Recurve Bow, Titanic Hydra Passive / Active, Dark Harvest. [https://www.youtube.com/watch?v=ppm6VcDUYTE] [https://www.youtube.com/watch?v=t5iO_hcxyYk&t=1588s]"
+  },
+  {
+   "key": "02b464b648cf",
+   "kind": "item",
+   "owner": "Black Cleaver",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "9"
+   ],
+   "note": "Special exclusions: E, I, permanent on-hit [https://youtu.be/9XkNtj81mc0]. [bug] {{safesubst:unexpected|desc="
+  },
+  {
+   "key": "991c52e3126f",
+   "kind": "item",
+   "owner": "Black Cleaver",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "216",
+    "58",
+    "880 s",
+    "1.774e+09"
+   ],
+   "note": "Randomly, stacks may be prevented from being applied multiple times. [https://youtu.be/a9slBLWNhZ0?t=216] [https://www.youtube.com/watch?v=HPFnIKcl1mk&t=58] [https://www.youtube.com/watch?v=KjrQeTIDQoc&t=880s] [bug]|affectedEffects=Black Cleaver|estimatedPatchOrigin=V14.16|wikiUploadTimestamp=1774001406|pagename=Black Cleaver"
+  },
+  {
+   "key": "4b9b54def02e",
+   "kind": "item",
+   "owner": "Dead Man's Plate",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "7"
+   ],
+   "note": "Blinks always grant 7 Momentum stacks, regardless of distance."
+  },
+  {
+   "key": "c87498c7edf7",
+   "kind": "item",
+   "owner": "Death's Dance",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "0.25"
+   ],
+   "note": "Defy heals the user in 0.25-second intervals."
+  },
+  {
+   "key": "7c5d1e0b7cd2",
+   "kind": "item",
+   "owner": "Guinsoo's Rageblade",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "0.15 seconds"
+   ],
+   "note": "If a ranged attack is still in flight after 0.15 seconds, its Phantom Hit lands first, which can change the order of on-hit effects (e.g. Blade of the Ruined King)."
+  },
+  {
+   "key": "980e1a5edf36",
+   "kind": "item",
+   "owner": "Guinsoo's Rageblade",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "120%"
+   ],
+   "note": "Phantom Hit does not interact with on-attack effects. <tabber>Hide= <span style=\"font-size:120%\">Click the tabs above for a list of recorded interactions with Phantom Hit. <span style=\"color:yellow\">Please note: the information may be outdated; refer to the listings' main articles for more up-to-date information.</span></span> |-|On-Hit Effects= The following on-hit effects will apply an additional time from Phantom Hit: ;Stack generation (grants an additional stack) {{Column|3|"
+  },
+  {
+   "key": "a8aa4530ea30",
+   "kind": "item",
+   "owner": "Heartsteel",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "3 seconds"
+   ],
+   "note": "Colossal Consumption's stacks linger for 3 seconds after no longer being in range of the target."
+  },
+  {
+   "key": "da81044e15b2",
+   "kind": "item",
+   "owner": "Hexdrinker",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "303565",
+    "1.00165e+06",
+    "0.606",
+    "182",
+    "462"
+   ],
+   "note": "Hexdrinker passive interacts with itself, similar to Thornmail. Given the lowest amount of magic resistance possible with this item (303565), then the damage taken calculation (1001650.606), then the raw damage conversion ([110~280]0.606), the shield will absorb around 182 to 462 raw magic damage."
+  },
+  {
+   "key": "6b6626219d62",
+   "kind": "item",
+   "owner": "Hextech Rocketbelt",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "3 seconds"
+   ],
+   "note": "Supersonic may only damage enemies once every 3 seconds by the same user."
+  },
+  {
+   "key": "10ddb558c379",
+   "kind": "item",
+   "owner": "Hextech Rocketbelt",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "400 unit"
+   ],
+   "note": "Supersonic's damage hitbox while dashing also extends a 400 unit distance behind the user. [bug]"
+  },
+  {
+   "key": "b2bbc143ee92",
+   "kind": "item",
+   "owner": "Hollow Radiance",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "1.25",
+    "1.25%"
+   ],
+   "note": "Immolate deals 15*1.25 (+ 1*1.25% bonus health) magic damage per tick against minions and monsters."
+  },
+  {
+   "key": "5cb4641a686a",
+   "kind": "item",
+   "owner": "Liandry's Torment",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "6",
+    "1.06%"
+   ],
+   "note": "Suffering increases the damage dealt by Torment to 6*1.06% of the target's maximum health total magic damageat maximum stacks."
+  },
+  {
+   "key": "bc26084ce361",
+   "kind": "item",
+   "owner": "Luden's Echo",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "0.25"
+   ],
+   "note": "Echo's remaining charges against the primary target deal their additional damage in 0.25-second intervals."
+  },
+  {
+   "key": "c51624899924",
+   "kind": "item",
+   "owner": "Luden's Echo",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "0.25",
+    "1.25",
+    "5 seconds"
+   ],
+   "note": "This means it takes 0.25 to 1.25 for 5 seconds for the damage of all the charges to be dealt."
+  },
+  {
+   "key": "a508d6746477",
+   "kind": "item",
+   "owner": "Malignance",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "28"
+   ],
+   "note": "Heimerdinger (UPGRADE!!!) H-28Q Apex Turret, Hextech Rocket Swarm and CH-3X Lightning Grenade can trigger it on every damage instance, whenever possible."
+  },
+  {
+   "key": "4885d3b290df",
+   "kind": "item",
+   "owner": "Plated Steelcaps",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "11",
+    "10"
+   ],
+   "note": "Plating increases the user's effective health against basic attacks by 11.% (<math>\\frac{100\\%-10\\%}</math>)."
+  },
+  {
+   "key": "be9d98075faa",
+   "kind": "item",
+   "owner": "Riftmaker",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "3 seconds",
+    "5 seconds"
+   ],
+   "note": "Void Corruption lasts for 3 seconds when not fully stacked, and 5 seconds when stacked."
+  },
+  {
+   "key": "cea4b7da766b",
+   "kind": "item",
+   "owner": "Seeker's Armguard",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "20",
+    "0.5"
+   ],
+   "note": "20px|link= Quicksilver is placed on a 0.5-second cooldown upon activating Time Stop."
+  },
+  {
+   "key": "74f5f62c86ab",
+   "kind": "item",
+   "owner": "Seraph's Embrace",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "80"
+   ],
+   "note": "Lifeline's shield will only become affected by Serpent's Fang venom debuff after it was initially triggered and has already blocked damage. [bug][https://www.youtube.com/watch?v=80LNTJrauEA]"
+  },
+  {
+   "key": "1dc9ebeee1ee",
+   "kind": "item",
+   "owner": "Shadowflame",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "120",
+    "120"
+   ],
+   "note": "For example, if an ability deals 100 damage by default, then it will critically strike for 120 damage: <math>{\\rm 120}={\\rm 100}+({\\rm 100}\\times 0.2)</math>."
+  },
+  {
+   "key": "5e2441297db7",
+   "kind": "item",
+   "owner": "Shadowflame",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "26%",
+    "126",
+    "126",
+    "0.3"
+   ],
+   "note": "If the user has a critical damage modifier such as Infinity Edge, the damage amplifier is increased to 26%. The ability will thus critically strike for 126 damage: <math>{\\rm 126}={\\rm 100}+(({\\rm 100}\\times 0.2)\\times (1+0.3))</math>."
+  },
+  {
+   "key": "359baa1f783e",
+   "kind": "item",
+   "owner": "Shadowflame",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "14%",
+    "114",
+    "114",
+    "0.3"
+   ],
+   "note": "If the target has critical strike damage reduction such as Randuin's Omen Resilience, which counts as a critical damage modifier for Cinderbloom, the damage amplifier is reduced to 14%. The ability will thus critically strike for 114 damage: <math>{\\rm 114}={\\rm 100}+(({\\rm 100}\\times 0.2)\\times (1+(-0.3)))</math>."
+  },
+  {
+   "key": "dc05bcbacd14",
+   "kind": "item",
+   "owner": "Shadowflame",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "18.2%",
+    "118.2",
+    "118.2",
+    "0.3",
+    "0.3"
+   ],
+   "note": "If the user has Infinity Edge and the target has Randuin's Omen, the damage amplifier is reduced to 18.2%, which is only slightly lower than the base amplifier of 20% due to the multiplicative nature of the modifiers. The ability will thus critically strike for 118.2 damage: <math>118.2=100+100\\times 0.2\\times (1+0.3)\\times(1-0.3)</math>."
+  },
+  {
+   "key": "385eba2644f4",
+   "kind": "item",
+   "owner": "Shadowflame",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "200%",
+    "240%",
+    "2.4",
+    "1.2"
+   ],
+   "note": "For example, if a damage instance critically strikes for 200% damage, Cinderbloom will stack with that multiplier multiplicatively for a total critical strike of 240% damage: <math>{\\rm 2.4}={\\rm 2}\\times 1.2</math>."
+  },
+  {
+   "key": "cde59c962b76",
+   "kind": "item",
+   "owner": "Spear of Shojin",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "77"
+   ],
+   "note": "I, which is not ability damage. [https://github.com/ArdaSenyurek/Rengar-Bugs/issues/77]"
+  },
+  {
+   "key": "19ad6a5db399",
+   "kind": "item",
+   "owner": "Spirit Visage",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "150%"
+   ],
+   "note": "Spirit Visage grants a total of 150% base health regeneration (the stat increase and Boundless Vitality)."
+  },
+  {
+   "key": "b2a5e6fdc2f7",
+   "kind": "item",
+   "owner": "Spirit Visage",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "1.25",
+    "1.25",
+    "1.251"
+   ],
+   "note": "Abilities and effects that directly heal the user, but scale with life steal (i.e W and R) will benefit from both the increase in life steal and from the increase in healing, effectively amplified by (1.25*1.25-1)*100% (1.251.25), instead of 25%. [bug]"
+  },
+  {
+   "key": "74f5f62c86ab",
+   "kind": "item",
+   "owner": "Sterak's Gage",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "80"
+   ],
+   "note": "Lifeline's shield will only become affected by Serpent's Fang venom debuff after it was initially triggered and has already blocked damage. [bug][https://www.youtube.com/watch?v=80LNTJrauEA]"
+  },
+  {
+   "key": "af2854670b99",
+   "kind": "item",
+   "owner": "Sundered Sky",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "100%"
+   ],
+   "note": "This can only stack up to 5 times and the duration is refreshed each time the heal is in excess of 100% maximum health."
+  },
+  {
+   "key": "7f23f2e9eeba",
+   "kind": "item",
+   "owner": "Sunfire Aegis",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "1.5",
+    "1.5",
+    "1.8",
+    "1.5",
+    "1.8%"
+   ],
+   "note": "Against minions, it would deal an increased 20*1.5 (+ 1.5*1.5% bonus health) magic damage per tick and against monsters, it would deal an increased 20*1.8 (+ 1.5*1.8% bonus health) magic damage per tick."
+  },
+  {
+   "key": "03cb2c2d8607",
+   "kind": "item",
+   "owner": "Sword of Blossoming Dawn",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "50%",
+    "7.5",
+    "22.5",
+    "5%",
+    "3.5%"
+   ],
+   "note": "On ARAM: Mayhem where outgoing heals are reduced by 50%, Peppermint would heal 7.5 to 22.5 (+ 5% bonus AD) (+ 3.5% AP) instead."
+  },
+  {
+   "key": "68319a0c10df",
+   "kind": "item",
+   "owner": "Verdant Barrier",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "2 seconds"
+   ],
+   "note": "Annul will be active on clones of the user immediately upon the clone spawning if the user currently has a spell shield, or after 2 seconds otherwise."
+  },
+  {
+   "key": "d30e66801021",
+   "kind": "item",
+   "owner": "Void Staff",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "30"
+   ],
+   "note": "% at 30 magic resistance."
+  },
+  {
+   "key": "835d65178123",
+   "kind": "item",
+   "owner": "Void Staff",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "200"
+   ],
+   "note": "% at 200 magic resistance."
+  },
+  {
+   "key": "cea4b7da766b",
+   "kind": "item",
+   "owner": "Zhonya's Hourglass",
+   "where": "",
+   "weight": 0.0,
+   "not_in_data": [
+    "20",
+    "0.5"
+   ],
+   "note": "20px|link= Quicksilver is placed on a 0.5-second cooldown upon activating Time Stop."
+  }
+ ]
+}

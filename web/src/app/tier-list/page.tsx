@@ -15,15 +15,15 @@ import FullTeams from "@/components/FullTeams";
 import Heartsteel from "@/components/Heartsteel";
 import { heartsteel } from "@/lib/heartsteel";
 import { fullTeams, teamShapes } from "@/lib/teams";
-import TeamFit from "@/components/TeamFit";
-import { teamFitVersion } from "@/lib/team-fit";
+import BuildWho from "@/components/BuildWho";
+import { buildWho } from "@/lib/build-who";
 import { questPairs } from "@/components/champion/Quests";
 import { archetypeRows, duoVersion, hasDuos } from "@/lib/duos";
 import { augmentHref, augmentPages } from "@/lib/augments";
 import { augmentTiers, STYLES } from "@/lib/augment-tiers";
 import AugmentTiers from "@/components/AugmentTiers";
 import { augmentRows, augmentsWithoutData, type RawAugment } from "@/lib/augment-winrate";
-import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import championIds from "@/data/champion-ids.json";
 import type { PatchRow, TierSplits } from "@/lib/tiers";
@@ -48,6 +48,7 @@ import { matchesByPatch } from "@/lib/sample";
 import { patchName } from "@/lib/patch-name";
 import WeaponOfDestiny from "@/components/WeaponOfDestiny";
 import { bracketData } from "@/lib/brackets";
+import { poolChanged } from "@/lib/pool-change";
 import { destinyByChampion, weaponOfDestiny } from "@/lib/weapon-of-destiny";
 import Pentakill from "@/components/Pentakill";
 import AugmentItems from "@/components/AugmentItems";
@@ -113,7 +114,7 @@ export default function TierListPage() {
       dead: num(r.avg_death_time),
       augs: r.augment_ids ?? "",
     }));
-  const tabs: { id: string; label: string; content: React.ReactNode; lazy?: boolean; aliases?: string[]; more?: boolean }[] = [
+  const tabs: { id: string; label: string; content: React.ReactNode; lazy?: boolean; aliases?: string[] }[] = [
     {
       id: "champions",
       label: "Champions",
@@ -134,13 +135,14 @@ export default function TierListPage() {
               brackets={bracketData()}
               patchDay={patchDay}
               splits={tierSplits(latest.patch)}
+              poolChanged={patches.length > 1 ? poolChanged(patches.at(-2)!.patch, latest.patch) : undefined}
               badges={tierBadges()}
               {...tierStyles()}
             />
           }
           duos={duos ? <DuosTable archetypes={archetypeRows()} tagInfo={championTagData().info} version={duoVersion()} quests={teamQuests()} /> : undefined}
-          teams={teams.data.length ? <FullTeams data={teams.data} frontline={teams.frontline} shapes={teamShapes()} tagInfo={championTagData().info} /> : undefined}
-          team={duos ? <TeamFit version={teamFitVersion()} /> : undefined}
+          teams={teams.data.length ? <FullTeams data={teams.data} shapes={teamShapes()} tagInfo={championTagData().info} /> : undefined}
+          team={buildWho().antiheal.length ? <BuildWho data={buildWho()} /> : undefined}
         />
       ),
     },
@@ -179,7 +181,8 @@ export default function TierListPage() {
       format: "pts" as const,
       hint: "Win rate minus what the champions who take it win anyway. Above zero means it helps them.",
     };
-    const shownAugCols = augCols.filter((c) => SHOW_AUGMENT_WIN_RATES || c.key !== "win_rate");
+    // Pick rate view (Nico 2026-12-14): no augment DeepScore either, since it starts from the win rate; the owner keeps it.
+    const shownAugCols = augCols.filter((c) => (SHOW_AUGMENT_WIN_RATES || c.key !== "win_rate") && (SHOW_AUGMENT_SCORES || c.key !== "deepScore"));
     // The signed-in owner keeps the win rate column (lib/owner-view.ts fills it in after load).
     const ownerAugCols = augCols.flatMap((c) => (c.key === "deepScore" ? [c, liftCol] : [c]));
     const topPickerCol = {
@@ -199,6 +202,7 @@ export default function TierListPage() {
             columns={[...shownAugCols.slice(0, -1), pickCol]}
             // Most useful on the left: DeepScore, pick rate, then the augment's own columns and its rarity.
             advancedColumns={[...shownAugCols.slice(0, -1), pickCol, topPickerCol, augCols[4]]}
+            initialSort={SHOW_AUGMENT_SCORES ? "deepScore" : "pick_rate"}
             // The owner's columns add the win rate boost, how it varies by champion and the champion with the biggest boost.
             ownerColumns={[...ownerAugCols.slice(0, -1), pickCol]}
             ownerAdvancedColumns={[
@@ -224,8 +228,8 @@ export default function TierListPage() {
                 name: augName(a),
                 tier: String(a.tier ?? ""),
                 styles: (graded.get(Number(a.augment_id))?.styles ?? []).join(","),
-                grade: graded.get(Number(a.augment_id))?.tier ?? null,
-                deepScore: graded.get(Number(a.augment_id))?.deepScore ?? null,
+                grade: SHOW_AUGMENT_SCORES ? (graded.get(Number(a.augment_id))?.tier ?? null) : null,
+                deepScore: SHOW_AUGMENT_SCORES ? (graded.get(Number(a.augment_id))?.deepScore ?? null) : null,
                 win_rate: SHOW_AUGMENT_WIN_RATES ? Number(a.win_rate) : (null as unknown as number),
                 pick_rate: Number(a.pick_rate),
                 best: pickerById.get(Number(a.augment_id)) ?? null,
@@ -254,7 +258,11 @@ export default function TierListPage() {
             note={
               <p className="patch-note">
                 {/* The patch is in the page's eyebrow and the 0-100 scale in the DeepScore legend above (2026-12-05). */}
-                <T ns="tier-list">{"Each augment's DeepScore compares it with the others of its rarity."}</T>
+                {SHOW_AUGMENT_SCORES ? (
+                  <T ns="tier-list">{"Each augment's DeepScore compares it with the others of its rarity."}</T>
+                ) : (
+                  <T ns="tier-list">Augments are listed by how often players pick them.</T>
+                )}
                 {augmentsWithoutData().length > 0 && (
                   <>
                     {" "}
@@ -314,7 +322,7 @@ export default function TierListPage() {
     tabs.push({ id: "augment-items", label: "Augment items", lazy: true, content: <AugmentItems lists={augmentItems} /> });
   }
 
-  // The smaller tabs sit in the row's More list (Nico 2026-11-30).
+  // Every tab sits in the row; the More list that held Headliners is gone (Nico 2026-12-11: always visible).
   // Which Legendary item to make the Weapon of Destiny (gold augment), from real games with the augment (AramHex).
   // This tab and Pentakill's were Simulator-made and hidden while it is a fun tool only (lib/sim-policy.ts); since
   // AramHex (2026-11-23) both rank on real games and are back.
@@ -346,7 +354,6 @@ export default function TierListPage() {
       id: "headliners",
       label: "Headliners",
       lazy: true,
-      more: true,
       aliases: headliners.map((h) => h.id),
       content: <HeadlinersPanel views={headliners} />,
     });

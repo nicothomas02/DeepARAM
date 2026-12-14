@@ -34,8 +34,12 @@ pub const PORT: u16 = 8787;
 const SITE_ORIGINS: [&str; 2] = ["https://deeparam.com", "https://www.deeparam.com"];
 /// How often to look for new games while the client is open, besides right after each game.
 const EVERY: Duration = Duration::from_secs(30 * 60);
-/// Riot's match history lists a game a little after it ends.
-const AFTER_GAME: Duration = Duration::from_secs(90);
+/// Right after a game the import runs as soon as the client is idle (end-of-game screen, lobby or queue), and again
+/// every AFTER_GAME_STEP until the game shows up in the match history (it is listed a little after it ends), at most
+/// AFTER_GAME_TRIES times. Nico 2026-12-11: he re-queues straight away, so the old 90 s wait often ran into the next
+/// champ select and the game waited for the one after.
+const AFTER_GAME_STEP: Duration = Duration::from_secs(15);
+const AFTER_GAME_TRIES: u32 = 12;
 /// How far back the first import looks (the client's own list; the old archives cover what's older), then each later one.
 const FIRST_DEPTH: usize = 200;
 const DEPTH: usize = 60;
@@ -234,6 +238,35 @@ fn pick(game: &Value, puuid: &str) -> Option<Value> {
     Some(json!({ "champion": p["championId"], "win": p["stats"]["win"].as_bool().unwrap_or(false) }))
 }
 
+/// Games per champion id in this player's own archive (the owner's Practice Tool sessions go most played first,
+/// Nico 2026-12-11). Read again only when the archive changed.
+#[cfg_attr(not(feature = "owner"), allow(dead_code))]
+pub(crate) fn champion_games(app: &AppHandle) -> BTreeMap<u64, usize> {
+    static SEEN: Mutex<Option<(std::time::SystemTime, BTreeMap<u64, usize>)>> = Mutex::new(None);
+    let Some(st) = app.try_state::<Arc<Stats>>() else { return BTreeMap::new() };
+    let _one = st.file.lock().unwrap_or_else(|e| e.into_inner());
+    let Ok(at) = fs::metadata(&st.path).and_then(|m| m.modified()) else { return BTreeMap::new() };
+    let mut seen = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some((_, counts)) = seen.as_ref().filter(|(t, _)| *t == at) {
+        return counts.clone();
+    }
+    let counts = read(&st.path).map(|a| games_per_champion(&a)).unwrap_or_default();
+    *seen = Some((at, counts.clone()));
+    counts
+}
+
+#[cfg_attr(not(feature = "owner"), allow(dead_code))]
+fn games_per_champion(archive: &Value) -> BTreeMap<u64, usize> {
+    let mut out = BTreeMap::new();
+    let Some(me) = owner(archive) else { return out };
+    for g in games_of(archive).into_iter().flatten() {
+        if let Some(c) = pick(g, &me).and_then(|p| p["champion"].as_u64()) {
+            *out.entry(c).or_default() += 1;
+        }
+    }
+    out
+}
+
 fn now_ms() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
 }
@@ -247,6 +280,11 @@ fn idle(lcu: &Lcu) -> bool {
         phase.as_deref(),
         None | Some("None" | "Lobby" | "Matchmaking" | "ReadyCheck" | "EndOfGame" | "PreEndOfGame" | "WaitingForStats")
     )
+}
+
+const GAME_STARTED: &str = "A game started; your games import after it.";
+fn game_running() -> bool {
+    crate::procs::running("League of Legends.exe")
 }
 
 /// Starts an import unless one is running. Returns what My Stats shows.
@@ -315,6 +353,9 @@ fn import(stats: &Stats) -> Result<Value, String> {
     let mut new_games = Vec::new();
     let mut failed = 0;
     for (n, id) in pending.iter().enumerate() {
+        if n % 10 == 9 && game_running() {
+            return Err(GAME_STARTED.into());
+        }
         match lcu.get(&format!("/lol-match-history/v1/games/{id}")) {
             Ok(g) if g["gameId"].as_u64() == Some(*id) => {
                 if let Some(p) = pick(&g, &puuid) {
@@ -336,7 +377,10 @@ fn import(stats: &Stats) -> Result<Value, String> {
     let mut todo: Vec<&mut Value> = games.iter_mut().filter(|g| g.get("killMap").is_none()).collect();
     todo.sort_by_key(|g| std::cmp::Reverse(g["gameCreation"].as_u64().unwrap_or(0)));
     let mut mapped = 0;
-    for g in todo.into_iter().take(TIMELINES_PER_RUN) {
+    for (n, g) in todo.into_iter().take(TIMELINES_PER_RUN).enumerate() {
+        if n % 10 == 9 && game_running() {
+            break;
+        }
         let id = g["gameId"].as_u64().unwrap_or(0);
         match lcu.get(&format!("/lol-match-history/v1/game-timelines/{id}")) {
             Ok(t) if t["frames"].is_array() => {
@@ -353,6 +397,10 @@ fn import(stats: &Stats) -> Result<Value, String> {
         }
     }
     let total = games.len();
+    // Never write the large archive or send games while a game loads: the next import picks them up again.
+    if game_running() {
+        return Err(GAME_STARTED.into());
+    }
     if added > 0 || mapped > 0 || first {
         archive["puuid"] = json!(puuid);
         archive["gameName"] = me["gameName"].clone();
@@ -378,37 +426,63 @@ fn import(stats: &Stats) -> Result<Value, String> {
     Ok(json!({ "added": added, "total": total, "failed": failed, "account": name, "notes": notes }))
 }
 
-/// Imports on start, a minute and a half after each game, and every half hour while the client is open; never in a game.
+/// Imports on start, right after each game (retrying until the game is listed) and every half hour while the client is
+/// open; never in a game or champ select.
 fn watch(stats: Arc<Stats>) {
     thread::spawn(move || {
         thread::sleep(Duration::from_secs(60));
         let mut last: Option<Instant> = None;
-        let mut ended: Option<Instant> = None;
+        // Set when a game ends: the tries left to find it in the match history.
+        let mut after_game: Option<u32> = None;
         let mut in_game = false;
         loop {
-            // One process check a minute while League is closed; the client is asked only when it runs.
-            let playing = crate::procs::running("League of Legends.exe");
-            if playing {
+            // One process check per pass while League is closed; the client is asked only when it runs.
+            if crate::procs::running("League of Legends.exe") {
                 in_game = true;
-            } else {
-                if in_game {
-                    in_game = false;
-                    ended = Some(Instant::now());
-                }
-                let due = last.is_none_or(|t| t.elapsed() >= EVERY) || ended.is_some_and(|t| t.elapsed() >= AFTER_GAME);
-                if due && crate::procs::running("LeagueClientUx.exe") {
-                    if let Some(lcu) = Lcu::find() {
-                        if idle(&lcu) {
-                            let _ = start_sync(&stats);
-                            last = Some(Instant::now());
-                            ended = None;
-                        }
+                thread::sleep(Duration::from_secs(60));
+                continue;
+            }
+            if in_game {
+                in_game = false;
+                after_game = Some(AFTER_GAME_TRIES);
+            }
+            let due = after_game.is_some() || last.is_none_or(|t| t.elapsed() >= EVERY);
+            if due && crate::procs::running("LeagueClientUx.exe") {
+                if let Some(lcu) = Lcu::find() {
+                    if idle(&lcu) {
+                        let added = sync_now(&stats);
+                        last = Some(Instant::now());
+                        after_game = match after_game {
+                            // found it (or a run that found nothing new is not worth repeating outside the game window)
+                            Some(left) if added == Some(0) && left > 1 => Some(left - 1),
+                            _ => None,
+                        };
                     }
                 }
             }
-            thread::sleep(Duration::from_secs(60));
+            thread::sleep(if after_game.is_some() { AFTER_GAME_STEP } else { Duration::from_secs(60) });
         }
     });
+}
+
+/// Runs an import in this thread unless one is running (My Stats' Import button). The games it added, or None.
+fn sync_now(stats: &Arc<Stats>) -> Option<u64> {
+    {
+        let mut s = stats.state.lock().unwrap();
+        if s.running {
+            return None;
+        }
+        *s = SyncState { running: true, ..SyncState::default() };
+    }
+    let out = import(stats);
+    let mut s = stats.state.lock().unwrap();
+    s.running = false;
+    let added = out.as_ref().ok().and_then(|r| r["added"].as_u64());
+    match out {
+        Ok(r) => s.result = Some(r),
+        Err(e) => s.error = Some(e),
+    }
+    added
 }
 
 // ---------- the local address My Stats reads ----------
@@ -478,6 +552,7 @@ fn respond(mut stream: &TcpStream, code: u16, origin: Option<&str>, extra: &[(&s
         200 => "OK",
         202 => "Accepted",
         204 => "No Content",
+        301 => "Moved Permanently",
         403 => "Forbidden",
         404 => "Not Found",
         _ => "Error",
@@ -540,6 +615,10 @@ fn handle(app: &AppHandle, stats: &Arc<Stats>, stream: TcpStream) {
                 None => send_json(&stream, 404, origin, &json!({ "error": "no archive yet" })),
             }
         }
+        #[cfg(feature = "owner")]
+        ("GET", path) if path == "/replay" || path.starts_with("/replay/") => {
+            replay_page(app, &stream, origin, path, &req.query)
+        }
         ("POST", path) => {
             // A POST from a page elsewhere names it; only the site's pages (or none, a local tool) may.
             if req.header("x-mayhem") != Some("1") || (req.header("origin").is_some() && origin.is_none()) {
@@ -563,6 +642,43 @@ fn handle(app: &AppHandle, stats: &Arc<Stats>, stream: TcpStream) {
         }
         _ => send_json(&stream, 404, origin, &json!({ "error": "not found" })),
     }
+}
+
+/// Pages that may show the replay in a frame: the account page (its Replays tab) and the replay page itself (the
+/// companion it plays a game into).
+#[cfg(feature = "owner")]
+const REPLAY_FRAMES: &str = "frame-ancestors 'self' https://deeparam.com https://www.deeparam.com";
+
+/// The owner's replay (Nico 2026-12-13: "include app replays in profile as tab"): the tray's "Replay my games" page
+/// under /replay/, from the app's own files, with its calls answered here (replay::http) the way the phone companion
+/// answers them. The account page's owner-only Replays tab asks /replay/ping (CORS: the site's pages only), then
+/// shows /replay/ in a frame; only the site's pages may frame it. Owner's PC only (the `record-offers` file); the games
+/// and the older games' report (tools/replay, the private replay-history feed) never leave this computer from here.
+#[cfg(feature = "owner")]
+fn replay_page(app: &AppHandle, stream: &TcpStream, origin: Option<&str>, path: &str, query: &str) {
+    let not_found = || send_json(stream, 404, origin, &json!({ "error": "not found" }));
+    if !app.path().app_data_dir().is_ok_and(|d| crate::owner_dir(&d)) {
+        return not_found();
+    }
+    // The address without its last slash: the page's relative links need it.
+    let Some(file) = path.strip_prefix("/replay/") else {
+        return respond(stream, 301, None, &[("Location", "/replay/")], b"");
+    };
+    if file == "ping" {
+        return send_json(stream, 200, origin, &json!({ "ok": true }));
+    }
+    if let Some((code, mime, body)) = crate::replay::http(app, file, query) {
+        return respond(stream, code, None, &[("Content-Type", mime)], &body);
+    }
+    let file = if file.is_empty() { "replay.html" } else { file };
+    // The replay and what it loads (the companion it plays games into): never the main window's page, and nothing
+    // outside the app's files.
+    if file == "index.html" || file.contains("..") {
+        return not_found();
+    }
+    let Some(asset) = app.asset_resolver().get(file.to_owned()) else { return not_found() };
+    let mime = asset.mime_type().to_owned();
+    respond(stream, 200, None, &[("Content-Type", &mime), ("Content-Security-Policy", REPLAY_FRAMES)], asset.bytes());
 }
 
 fn serve(app: AppHandle, stats: Arc<Stats>) {
@@ -854,6 +970,12 @@ mod tests {
             owner(&json!([game(1, "a", false), game(2, "b", false), game(3, "b", false)])).as_deref(),
             Some("b")
         );
+    }
+
+    #[test]
+    fn games_per_champion_counts_the_owners_picks() {
+        let a = json!([game(1, "me", false), game(2, "me", false), game(3, "other", false)]);
+        assert_eq!(games_per_champion(&json!({ "puuid": "me", "games": a })), BTreeMap::from([(103, 2)]));
     }
 
     #[test]

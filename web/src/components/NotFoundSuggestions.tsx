@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { foldName } from "@/lib/fold";
 import { closestPages } from "@/lib/search-rank";

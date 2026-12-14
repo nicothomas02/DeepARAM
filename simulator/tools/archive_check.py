@@ -27,9 +27,11 @@ import concurrent.futures as cf
 import json
 import os
 import re
+import shutil
 import statistics as st
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +43,34 @@ MIN_N = 12
 TYPES = ("physical", "magic", "true")
 
 
+def with_removed_augments(extra):
+    """The augments taken out of Mayhem (data/removed/augments.json) that older archived games still hold, added to
+    the simulator's live augments in a scratch --game-data folder. Before 2026-12-12 the replay dropped them: 3,641
+    of 12,490 archived players held one (Critical Missile 403, Vampirism 337, Executioner 296, Dropkick 252...), so
+    their damage and its type were missing from every check. The live entries stay the live file's (the removed file
+    keeps each augment at its last patch, so its copies of live augments go stale). The data folder is the one next
+    to the rules file in `extra` (a gate's base tree) or this tree's. Returns (extra args, removed id -> name)."""
+    rules = extra[extra.index("--rules") + 1] if "--rules" in extra else os.path.join(SIM, "data", "mayhem_rules.json")
+    data = os.path.dirname(os.path.abspath(rules))
+    removed = os.path.join(data, "removed", "augments.json")
+    if "--game-data" in extra or not os.path.exists(removed):
+        return extra, {}
+    live = json.load(open(os.path.join(data, "augments.json"), encoding="utf-8"))
+    ids = {v["id"] for v in live["augments"].values()}
+    old = {k: v for k, v in json.load(open(removed, encoding="utf-8"))["augments"].items() if k not in live["augments"] and v["id"] not in ids}
+    live["augments"].update(old)
+    # The scratch folder sits inside the data folder, not the system temp folder, and is passed relative to the
+    # simulator folder (replay() runs the sim there) when it is under it. The XPS runner has no C++ compiler and runs
+    # the committed WASM build through Node (sim_wasm.mjs), which sees only the copy of simulator/data mounted into its
+    # virtual file system: a system temp path doesn't exist there ("cannot open ...Temp/replay-augs-X/champions.json",
+    # 2026-12-12, every game failed). replay() removes the folder when done.
+    d = tempfile.mkdtemp(prefix=".replay-augs-", dir=data)
+    with open(os.path.join(d, "augments.json"), "w", encoding="utf-8") as f:
+        json.dump(live, f)
+    rel = os.path.relpath(d, SIM) if os.path.abspath(d).startswith(os.path.abspath(SIM) + os.sep) else d
+    return extra + ["--game-data", rel.replace(os.sep, "/")], {v["id"]: k for k, v in old.items()}
+
+
 def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=None, upto=None, augs_upto=None, seed=7):
     """Simulates every archived game and returns (rows, games replayed, errors): one row per player with
     the real and simulated team share, damage-type splits, damage by source, the enemy team's champions
@@ -50,8 +80,18 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
     seed: the simulator seed for every game, or a function of the game id (tools/gate.py gives each game its own, so
     the simulator's random draws are independent across games and resampling games covers their noise)."""
     sim = sim or os.path.join(SIM, "mayhem_sim")
-    extra = list(extra)
+    given = list(extra)
+    extra, removed_ids = with_removed_augments(given)
+    try:
+        return _replay(players_path, damage_path, trials, extra, removed_ids, patches, sim, upto, augs_upto, seed)
+    finally:
+        if len(extra) > len(given):  # the scratch --game-data folder with_removed_augments made
+            shutil.rmtree(os.path.join(SIM, extra[-1]), ignore_errors=True)
+
+
+def _replay(players_path, damage_path, trials, extra, removed_ids, patches, sim, upto, augs_upto, seed):
     by_id, aug_by_id = load()
+    aug_by_id.update(removed_ids)
     items_data = json.load(open(os.path.join(SIM, "data", "items.json")))["items"]
     champs = {c["champion_id"]: c["id"] for c in json.load(open(os.path.join(SIM, "data", "champions.json")))["champions"]}
 
@@ -140,7 +180,9 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
                              "armor": ear, "mr": emr, "src": m["summary"].get("share_by_source", {}),
                              "survival": m["summary"].get("survival_rate"), "team_survival": m.get("survival"), "team_alive": m.get("time_alive"),
                              "dps": m["summary"].get("mean_dps"), "taken": m["summary"].get("damage_taken"), "cc": m["summary"].get("cc_hard_seconds"),
-                             "hso": m["summary"].get("heal_shield_out"), "alive": m["summary"].get("time_alive")})
+                             "hso": m["summary"].get("heal_shield_out"), "alive": m["summary"].get("time_alive"),
+                             "heal": m["summary"].get("healing"), "heal_allies": m["summary"].get("heal_shield_allies"),
+                             "mit": m["summary"].get("damage_mitigated"), "cc_all": m["summary"].get("cc_score", m["summary"].get("cc_seconds"))})
         return rows
 
     with cf.ThreadPoolExecutor(os.cpu_count()) as ex:

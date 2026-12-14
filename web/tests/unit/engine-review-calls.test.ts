@@ -313,7 +313,8 @@ describe("Runaan's Hurricane is an on-hit item as well as a crit one (Nico 2026-
 });
 
 describe("the path after a sell tip (practice game self-play 2026-11-29)", () => {
-  // Azir at 13 with a stray Wit's End and Ice Cold; Akali at 14 with a stray Serpent's Fang: the tip sells it
+  // Azir at 13 with a stray Kraken Slayer and Ice Cold; Akali at 14 with a stray Serpent's Fang: the tip sells it.
+  // (Azir's case was Wit's End until the 2026-12-12 archive refresh gave Azir an on-hit played style that builds it.)
   const sold = async (champ: string, items: string[], augs: string[], level: number) => {
     const { champs, picks, k, fit } = await get();
     const c = champs.find((x) => x.id === champ)!;
@@ -321,7 +322,7 @@ describe("the path after a sell tip (practice game self-play 2026-11-29)", () =>
     return { out, k, owned: new Set(items) };
   };
   for (const [champ, items, augs, level, sell] of [
-    ["Azir", ["Rite of Ruin", "Gluttonous Greaves", "Shadowflame", "Wit's End"], ["Spin Me Right Round", "Stats on Stats!", "Ice Cold"], 13, "Wit's End"],
+    ["Azir", ["Rite of Ruin", "Gluttonous Greaves", "Shadowflame", "Kraken Slayer"], ["Spin Me Right Round", "Stats on Stats!", "Ice Cold"], 13, "Kraken Slayer"],
     ["Akali", ["Cryptbloom", "Sorcerer's Shoes", "Unending Despair", "Serpent's Fang"], ["Prom Queen", "Lonely Warrior", "Ethereal Weapon"], 14, "Serpent's Fang"],
   ] as [string, string[], string[], number, string][]) {
     it(`${champ}: six items, "You have it." only on what you own, each line on its item`, async () => {
@@ -364,6 +365,20 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     // when Rite of Ruin is on her path it is her card's own item, not the open's, unless her card plans a Liandry's for
     // it to replace
     if (!cardLiandrys) expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
+  }, 120_000);
+
+  it("an opened item its holders buy later waits for the first slot after the core (holderTiming, Nico 2026-12-13 data first)", async () => {
+    // Kalista: the simulator opens Jeweled Gauntlet's Infinity Edge at her 2nd item; its holders build it far more (z 15)
+    // but later than other players (early z -3.1), so it comes after the core
+    const o = E.AUGMENT_OPENS["1048"]?.kalista;
+    if (!o || o.item !== 3031) return;
+    const shift = E.AUGMENT_SHIFT["1048"]?.["3031"];
+    expect(shift?.[5]).toBeLessThanOrEqual(-2);
+    const { out, names } = await path("Kalista", ["Jeweled Gauntlet"], [], 9);
+    const at = names.indexOf("Infinity Edge");
+    if (at < 0) return;
+    expect(at).toBeGreaterThanOrEqual(out.coreLen);
+    expect(out.rules).toContain("holderTiming");
   }, 120_000);
 
   it("no Essence Reaver on mages with ADAPt alone (Nico 2026-11-29: 'Drop essence reaver')", async () => {
@@ -609,8 +624,9 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   });
   it("Armored Impact's own lean-in item (Jak'Sho) doesn't keep its confirmed pair out (swapOwnAugment)", { timeout: 60000 }, async () => {
     const { champs, picks, k, fit } = await get();
-    const c = champs.find((x) => x.id === "Leona")!;
-    const game = { champ: "Leona", items: [3084, 3047, 3083, 2502], level: 12, t: 600 };
+    // Braum since the 2026-12-12 archive refresh (Leona's own card now builds Thornmail with these four either way)
+    const c = champs.find((x) => x.id === "Braum")!;
+    const game = { champ: "Braum", items: [3084, 3083, 2502, 3047], level: 12, t: 600 };
     const run = () => E.plan({ champ: c, kinds: k, picks, fit, game, taken: [ARMORED, 1404, 1375] }).path.map((x) => E.itemId(x.icon));
     expect(run()).toContain(THORNMAIL);
     E.RULES.swapOwnAugment.on = false;
@@ -628,14 +644,15 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   });
   it("Thornmail joins the core when it answers this game (counterInCore, Nico 2026-11-30 flag 34)", { timeout: 120000 }, async () => {
     const { champs, picks, k, fit } = await get();
-    const c = champs.find((x) => x.id === "Leona")!;
+    // Braum since the 2026-12-12 archive refresh (Leona's card now plans Thornmail as its last core item already)
+    const c = champs.find((x) => x.id === "Braum")!;
     const foe = (champ: string, items: number[] = []) => ({ champ, items, level: 11 });
     const quiet = [foe("Lux"), foe("Annie"), foe("Malphite"), foe("Zed"), foe("Ahri")];
     const mk = Object.keys(fit!.champions).filter((x) => fit!.champions[x][1].includes("Marksman")).slice(0, 2);
     const marks = [...mk.map((x) => foe(x)), foe("Lux"), foe("Malphite"), foe("Ahri")];
     const heals = [foe("Soraka", [6673]), foe("Vladimir", [3153]), foe("Lux"), foe("Malphite"), foe("Zed")];  // two own a sustain item
     const run = (enemies: ReturnType<typeof foe>[], allies?: { champ: string; level: number; items?: number[] }[]) => {
-      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Leona", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
+      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Braum", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
       const legs = out.path.map((x) => E.itemId(x.icon)).filter((i) => !k.boots.includes(i));
       return { at: legs.indexOf(THORNMAIL), out };
     };
@@ -658,19 +675,21 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   it("Mercury's Treads stays an option, not a swap, where it costs the champion damage even vs five mages (bootsTradeoff)", { timeout: 120000 }, async () => {
     const { champs, picks, k, fit } = await get();
     const foe = (champ: string) => ({ champ, items: [], level: 11 });
-    const mages = ["Lux", "Brand", "Syndra", "Annie", "Veigar"].map(foe);
+    // mages who don't shield (Lux W and Annie E do: 2 shielders would light Serpent's Fang, which takes the swap place)
+    const mages = ["Brand", "Syndra", "Veigar", "Ziggs", "Velkoz"].map(foe);
     const run = (champ: string) => {
       const c = champs.find((x) => x.id === champ)!;
       const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: [], level: 11, t: 600, enemies: mages }, taken: [] });
       return { swap: out.swaps.some((x) => E.itemId(x.item.icon) === 3111), pointer: out.pointers.some((x) => E.itemId(x.item.icon) === 3111), rules: out.rules };
     };
-    // Xerath (Sorcerer's Shoes) loses 7% damage per fight with Mercury's; Aatrox (Gluttonous Greaves) gains 6%
+    // Xerath (Sorcerer's Shoes) loses 7% damage per fight with Mercury's; Camille gains 3% (Aatrox gains 6%, but since
+    // his tank style took the default, 2026-12-11 styleContender, his path holds Mercury's already)
     expect(E.bootsCost("Xerath", 3111)!).toBeLessThan(-1);
-    expect(E.bootsCost("Aatrox", 3111)!).toBeGreaterThan(1);
+    expect(E.bootsCost("Camille", 3111)!).toBeGreaterThan(1);
     const x = run("Xerath");
     expect(x.swap).toBe(false);
     expect(x.rules).toContain("bootsTradeoff");
-    expect(run("Aatrox").swap).toBe(true);
+    expect(run("Camille").swap).toBe(true);
     E.RULES.bootsTradeoff.on = false;
     try { expect(run("Xerath").swap).toBe(true); } finally { E.RULES.bootsTradeoff.on = true; }
   });

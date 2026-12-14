@@ -17,6 +17,7 @@ use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::Duration;
 
@@ -52,6 +53,15 @@ const SGP_HOSTS: [&str; 4] = [
 /// minutes, and only did anything when that moment found the client idle: back-to-back games and closing the client
 /// after the last one left 5 of that night's 8 games unsent (the 15-minute checks all fell in champion select or a
 /// game). Now a game ending is noticed within a minute, and the send waits for the first idle moment after it.
+/// A backup is being sent (git at work in the archive's clone): the app doesn't restart itself for an update until it's
+/// done, so no half-written commit or lock file is left behind.
+static BUSY: AtomicBool = AtomicBool::new(false);
+
+#[cfg_attr(not(windows), allow(dead_code))]
+pub fn busy() -> bool {
+    BUSY.load(Ordering::SeqCst)
+}
+
 pub fn watch(app: AppHandle) {
     thread::spawn(move || {
         thread::sleep(Duration::from_secs(120));
@@ -65,13 +75,16 @@ pub fn watch(app: AppHandle) {
                     pending = true; // in a game: nothing else, not even a client call
                 } else if pending || last.is_none_or(|t| t.elapsed() >= EVERY) {
                     last = Some(std::time::Instant::now());
-                    match sync(&app) {
+                    BUSY.store(true, Ordering::SeqCst);
+                    let synced = sync(&app);
+                    BUSY.store(false, Ordering::SeqCst);
+                    match synced {
                         Ok(ran) => pending = pending && !ran,
                         Err(e) => log(&app, &format!("archive: {e}")),
                     }
                 }
                 if !crate::procs::running("League of Legends.exe")
-                    && last_advice.map_or(true, |t| t.elapsed() >= ADVICE_EVERY)
+                    && last_advice.is_none_or(|t| t.elapsed() >= ADVICE_EVERY)
                 {
                     last_advice = Some(std::time::Instant::now());
                     match relay_advice(&app) {

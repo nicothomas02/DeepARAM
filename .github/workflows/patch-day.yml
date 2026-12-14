@@ -44,6 +44,7 @@ jobs:
             echo "Notes for $v are in"; exit 0
           fi
           python3 data/official/patch_notes.py "$v" || { echo "Notes for $v still not posted"; exit 0; }
+          python3 data/official/touches.py "$v" || echo "::warning::Patch touches not added; run data/official/touches.py by hand"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/official/patch_notes.json
@@ -70,7 +71,11 @@ jobs:
         if: steps.check.outputs.status == 'ready'
         # Old-patch data fades faster for augments and champions these notes changed (data/aramhex/common.py,
         # web/src/lib/pool-change.ts). If the page isn't up yet the saved notes stay; re-run by hand later.
-        run: python3 data/official/patch_notes.py "${{ steps.check.outputs.version }}" || echo "::warning::Mayhem patch notes not added; run data/official/patch_notes.py by hand"
+        # touches.py then adds what the patch touched beyond the notes (PBE changes, bug fixes naming a champion and an
+        # augment or item, kit stat changes -> that stat's items) so those rows fade too.
+        run: |
+          python3 data/official/patch_notes.py "${{ steps.check.outputs.version }}" || echo "::warning::Mayhem patch notes not added; run data/official/patch_notes.py by hand"
+          python3 data/official/touches.py "${{ steps.check.outputs.version }}" || echo "::warning::Patch touches not added; run data/official/touches.py by hand"
       - name: Refresh the Infinite Ryze, Ashe, Zilean, Karma and Graves calculators and Region Teams for the new patch
         if: steps.check.outputs.status == 'ready'
         run: |

@@ -79,5 +79,9 @@
  "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Сборки каждого чемпиона, как их показывает его страница, заново прогнанные в симуляторе на цифрах тестового сервера. Число — изменение сборки по умолчанию в командных боях; строки показывают, какие сборки смещаются относительно друг друга.",
  "No champion's builds move by more than 1% on the test server's numbers.": "На цифрах тестового сервера сборки ни одного чемпиона не меняются больше чем на 1%.",
  "1 more champion is reached by a change, but its builds move by less than 1%.": "Изменение затрагивает ещё 1 чемпиона, но его сборки меняются меньше чем на 1%.",
- "{n} more champions are reached by a change, but their builds move by less than 1%.": "Изменение затрагивает ещё {n} чемпионов, но их сборки меняются меньше чем на 1%."
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Изменение затрагивает ещё {n} чемпионов, но их сборки меняются меньше чем на 1%.",
+ "direction": "направление",
+ "same direction": "то же направление",
+ "opposite direction": "обратное направление",
+ "too small to call": "слишком мало, чтобы судить"
 }

@@ -63,7 +63,8 @@ def with_transformed(clean, raw, recipe):
     """AramHex's hero_items.json (the 'clean' table) leaves out transformed items: no Seraph's Embrace, Muramana,
     Fimbulwinter or Diadem of Songs on any champion, so their buyers vanished and only players who never finished the
     transform stayed under Archangel's / Manamune / Winter's Approach / Whispering Circlet (Ryze's Archangel's read
-    1.6% of games at 38% won; the raw table has Seraph's on most Ryze players). hero_items_raw.json has them. Each
+    1.6% of games at 38% won; the raw table has Seraph's on most Ryze players). hero_items_raw.json had them (and
+    hero_item_holdings.json still does, see transform_source). Each
     transformed item's games and wins are added to the item it came from, scaled to the clean table's population by
     that champion's own base-item ratio (clean / raw games of the base item; the whole-table ratio when the base has
     fewer than 300 raw games). A player can't hold both (one item becomes the other). Rows are [games, wins]."""
@@ -88,6 +89,17 @@ def with_transformed(clean, raw, recipe):
             rows[base] = [g + round(int(r["games"]) * k), w + round(int(r["wins"]) * k)]
         out[h] = rows
     return out
+
+
+def transform_source(raw, holdings):
+    """The table with_transformed reads transformed items from: hero_items_raw.json, with hero_item_holdings.json (every
+    item held at game end, raw ids, the same counts) filling in what raw lacks. From 16.24 seq 27 AramHex's item
+    metadata files Seraph's, Muramana, Fimbulwinter and Diadem of Songs as "other" instead of finished equipment, so
+    the raw table dropped them and every Tear item fell to its unfinished-transform holders (Kassadin's Archangel's
+    85% -> 3%). Raw rows win where both have one."""
+    if not holdings:
+        return raw
+    return {h: {**(holdings.get(h) or {}), **((raw or {}).get(h) or {})} for h in set(holdings) | set(raw or {})}
 
 
 def get(src, path):
@@ -145,7 +157,7 @@ def convert(src, ds, prev_hashes):
     recipe = transforms()
     if items and denom:
         rows = with_transformed({h: {i: gw(r) for i, r in v.items()} for h, v in items.items()},
-                                load("hero_items_raw.json"), recipe)
+                                transform_source(load("hero_items_raw.json"), load("hero_item_holdings.json")), recipe)
         dump(os.path.join(out, "items.json"), {
             h: {"all": gw(denom[h]), "items": {i: r for i, r in v.items() if r[0] >= MIN_ITEM_GAMES}}
             for h, v in rows.items() if h in denom})
@@ -216,7 +228,8 @@ def convert(src, ds, prev_hashes):
         bden = load(f"bands/{band}/equipment_recommendation_heroes.json")
         if bit and bden:
             brows = with_transformed({h: {i: gw(r) for i, r in v.items()} for h, v in bit.items()},
-                                     load(f"bands/{band}/hero_items_raw.json"), recipe)
+                                     transform_source(load(f"bands/{band}/hero_items_raw.json"),
+                                                      load(f"bands/{band}/hero_item_holdings.json")), recipe)
             dump(os.path.join(out, "bands", band, "items.json"), {
                 h: {"all": gw(bden[h]), "items": {i: r for i, r in v.items() if r[0] >= MIN_ITEM_GAMES}}
                 for h, v in brows.items() if h in bden})

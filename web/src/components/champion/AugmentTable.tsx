@@ -1,6 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- small local icons */
 
+import AugmentChips from "@/components/champion/AugmentChips";
+import type { AugmentContext } from "@/lib/augment-context";
 import RowLink from "@/components/RowLink";
 import { PICK_EVENT } from "@/components/champion/AugmentBuildPicker";
 import { useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
@@ -14,7 +16,7 @@ import DeepScore from "@/components/DeepScore";
 import { signedPts, tone } from "@/components/champion/Ranked";
 import type { AugmentRow } from "@/lib/champion-page";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
-import { PICK_TAG_SHARE, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { PICK_TAG_SHARE, SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { comboPotential, synergyWhyTemplate, synergyWith, type SynergyPair } from "@/lib/synergy-picks";
 import { ownerPairs, useOwnerPoints } from "@/lib/owner-view";
 
@@ -24,7 +26,8 @@ const PROJECTED_TIP: TipPart[] = [{ t: "Projected" }, { t: "New augment: no game
 // One nothing can project yet (the simulator can't model it): no score, the same mark.
 const UNSCORED_TIP: TipPart[] = [{ t: "New augment: no games with it on this champion yet, and no projection." }];
 
-// A champion's augments as one ranked table with rarity and augment pick filters, best DeepScore first, each with the game's
+// A champion's augments as one ranked table with rarity and augment pick filters, best DeepScore first (most picked first
+// in the public pick rate view, lib/augment-policy.ts), each with the game's
 // build tags, ten to a page. The number columns' headers re-sort it (highest first; a second click flips it). The search box
 // above it finds an augment by name (English or the page's language) and keeps its rank, so a visitor sees where it places.
 // The round "+" by a row's icon selects an augment the visitor already has: it leaves the list, and the rest re-rank by their boost
@@ -61,12 +64,19 @@ export default function AugmentTable({
   rows: publicRows,
   champion,
   synergy: publicSynergy = [],
-  everywhere,
+  everywhere: publicEverywhere,
   patch,
   compact = false,
   fit,
   kit,
+  destiny,
+  ctx,
 }: {
+  /** Per augment id, what it does on this champion (lib/augment-context.ts): chips beside the name. */
+  ctx?: Record<string, AugmentContext>;
+  /** The champion's best Weapon of Destiny item (Nico 2026-12-11: "icon for champ's best weapon of destiny item next to
+   *  weapon of destiny augment"): drawn small beside the augment's name, named on hover, focus or tap. */
+  destiny?: { augment: number; item: { id: number; name: string; icon: string } };
   /** The champion card's augment box (Nico 2026-12-05, 2026-12-06): filters folded, and each row only its icon, name and
    *  numbers; the pills and the reason show on hover or keyboard focus, and on a tap of the row's (i) on phones. */
   compact?: boolean;
@@ -106,6 +116,7 @@ export default function AugmentTable({
   const tk = useT("kit-interactions");
   const tt = useT("tables");
   const ts = useT("tier-list");
+  const td = useT("destiny");
   const names = useNames();
   const describe = useDescription();
   const box = useRef<HTMLDivElement>(null);
@@ -114,9 +125,18 @@ export default function AugmentTable({
   const givenRows = owner
     ? publicRows.map((r) => {
         const o = owner.rows[String(r.id)];
-        return o ? { ...r, lift: o[0] ?? undefined, deepEdge: o[1] ?? undefined, winRate: o[3] ?? undefined } : r;
+        return o ? { ...r, lift: o[0] ?? undefined, deepEdge: o[1] ?? undefined, winRate: o[3] ?? undefined, deepScore: o[4] ?? r.deepScore } : r;
       })
     : publicRows;
+  // In the public pick rate view (lib/augment-policy.ts SHOW_AUGMENT_SCORES) the DeepScore column and the Tier List
+  // scores behind "Fit" are the owner's only: both come back from /api/owner/points after sign-in.
+  const showScore = SHOW_AUGMENT_SCORES || full;
+  const tierOwner = useOwnerPoints("tierList");
+  const everywhere =
+    publicEverywhere ??
+    (tierOwner
+      ? Object.fromEntries(Object.entries(tierOwner).flatMap(([id, o]) => (typeof o.score === "number" ? [[Number(id), o.score]] : [])))
+      : undefined);
   const synergy = owner ? ownerPairs(publicSynergy, owner.pairs) : publicSynergy;
   // Win rates: hidden on the public site (lib/augment-policy.ts), back for the signed-in owner.
   const showWr = SHOW_AUGMENT_WIN_RATES || full;
@@ -210,9 +230,12 @@ export default function AugmentTable({
     if (!next.length && sort.key === "fit") setSort({ key: "deepScore", desc: true });
     setPage(0);
   };
-  // The public view has no win-rate-point sorts; a kept one falls back to DeepScore.
+  // The public view has no win-rate-point sorts; a kept one falls back to DeepScore, or to pick rate in the pick rate view.
+  const fallback: SortKey = showScore ? "deepScore" : "pickRate";
   const sortKey: SortKey =
-    (sort.key === "fit" && !taken.length) || (!full && (sort.key === "fit" || sort.key === "combo" || sort.key === "lift")) ? "deepScore" : sort.key;
+    (sort.key === "fit" && !taken.length) || (!full && (sort.key === "fit" || sort.key === "combo" || sort.key === "lift")) || (!showScore && sort.key === "deepScore")
+      ? fallback
+      : sort.key;
   const ranked = rows
     .filter((r) => rarity === "all" || r.rarity === rarity)
     .filter((r) => pick === "any" || (r.stages?.[pick] ?? 0) >= FAIR_SHARE)
@@ -251,15 +274,13 @@ export default function AugmentTable({
   );
   // Estimated win rates, when there are any: an extra column with each augment's win rate boost below it.
   const est = rows.some((r) => r.winRate !== undefined || r.lift !== undefined) || (full && taken.length > 0);
-  const cols = est ? 3 : 2;
+  const cols = 1 + (showScore ? 1 : 0) + (est ? 1 : 0);
   const per = PAGE;
   const pages = Math.ceil(shown.length / per);
   const at = Math.min(page, Math.max(0, pages - 1));
   const hasPicks = rows.some((r) => r.stages);
   // Why an augment ranks where it does (visitor feedback 2026-11-06): what it does, then how much it moves this
   // champion's win rate, in plain words. The biggest boost on the champion says so.
-  const champ = champion ? names("champions", champion, champion.replace(/([a-z])([A-Z])/g, "$1 $2")) : "";
-  const topLift = Math.max(...rows.map((r) => r.lift ?? -Infinity));
   const augName = (id: number) => {
     const r = byId.get(id);
     return r ? names("augments", id, r.name) : String(id);
@@ -282,12 +303,6 @@ export default function AugmentTable({
       // The reason translates as a template with the augments' names in the page's language.
       const w = p.why ? synergyWhyTemplate(p.why, [[byId.get(a.id)?.name ?? "", a.id], [byId.get(p.with)?.name ?? "", p.with]]) : null;
       parts.push(w ? `${line} ${t(w.key, Object.fromEntries(w.ids.map((id, i) => [String(i + 1), augName(id)])))}` : line);
-    }
-    const n = Math.abs((a.lift ?? 0) * 100).toFixed(1);
-    if (champ && a.lift !== undefined) {
-      if (a.lift === topLift && a.lift >= 0.005) parts.push(t("The biggest win rate boost of any augment on {champ}: +{n} pts.", { champ, n }));
-      else if (a.lift >= 0.005) parts.push(t("Raises {champ}'s win rate by {n} pts.", { champ, n }));
-      else if (a.lift <= -0.005) parts.push(t("Lowers {champ}'s win rate by {n} pts.", { champ, n }));
     }
     return parts.filter(Boolean).join(" ");
   };
@@ -448,7 +463,7 @@ export default function AugmentTable({
       <div className="cp-th cp-aug" data-cols={cols} ref={top}>
         <span>{t("Rank")}</span>
         <span>{t("Augment")}</span>
-        {head("deepScore", "DeepScore")}
+        {showScore && head("deepScore", "DeepScore")}
         {est &&
           (sortKey === "combo"
             ? head("combo", "With combos")
@@ -544,6 +559,7 @@ export default function AugmentTable({
           );
           const cells = (
             <>
+            {showScore && (
             <div className="cp-cell">
               {a.deepScore !== undefined ? (
                 <>
@@ -578,6 +594,7 @@ export default function AugmentTable({
                 );
               })()}
             </div>
+            )}
             {est && (
               <div className="cp-cell">
                 {sortKey === "combo" && a.combo !== undefined ? (
@@ -682,6 +699,29 @@ export default function AugmentTable({
                     {a.name}
                   </NameWords>
                 </span>
+                {ctx?.[a.id] && <AugmentChips c={ctx[a.id]} />}
+                {destiny && a.id === destiny.augment && (() => {
+                  const tip = `${td("Best item")}: ${names("items", destiny.item.id, destiny.item.name)}`;
+                  // Not a <button>: the row is a link (the "+" and "Details" handle their own clicks the same way).
+                  return (
+                  <span
+                    className="tip-btn cp-wod-item"
+                    role="img"
+                    tabIndex={0}
+                    data-no-link
+                    data-tip={tip}
+                    title={tip}
+                    aria-label={tip}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a 20px local item icon */}
+                    <img src={destiny.item.icon} alt="" width={20} height={20} loading="lazy" />
+                  </span>
+                  );
+                })()}
                 {compact ? (
                   // the marks stay together when a long name pushes them onto a line of their own
                   <span className="cp-aug-marks">

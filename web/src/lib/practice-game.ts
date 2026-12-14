@@ -13,7 +13,6 @@ export const LEGENDARY_AT: [number, number, number][] = [[176, 238, 347], [382, 
 export const GAME_LENGTH: [number, number, number] = [765, 1054, 1408];
 export const AUGMENT_LEVELS = [1, 7, 11, 15];
 export const TIERS = ["silver", "gold", "prismatic"] as const;
-export const PACES: Record<string, number> = { slow: 0.15, typical: 0.5, fast: 0.85 };
 
 export type Rng = () => number;
 /** mulberry32: a seeded random source, so a self-play game can be played again from its seed. */

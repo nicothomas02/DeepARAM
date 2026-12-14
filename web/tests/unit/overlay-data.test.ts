@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { GET } from "@/app/data/overlay.json/route";
 import { GET as watch } from "@/app/data/watch.json/route";
 import { feed } from "./feed";
+import itemBuySlot from "@/data/item-buy-slot.json";
 
 type Named = { name: string; icon: string | null };
 type Champ = {
@@ -21,6 +22,25 @@ type Champ = {
 describe("overlay.json", async () => {
   const body = (await feed(GET)) as { patch: string | null; champions: Champ[] };
   const watchBody = (await feed(watch)) as { champions: { id: string; items: string[]; augments: Record<string, string[]> }[] };
+
+  it("marks items players buy after the core (lateItems) for the ranked next-item list", () => {
+    // Every late item is one of the champion's scored items whose median buy slot (its own players' where 30+, else all
+    // champions') is after the 3-item core; an item its players buy within the core never is.
+    const bs = itemBuySlot as { items: Record<string, number>; champions: Record<string, Record<string, number>> };
+    const all = body.champions as (Champ & { itemScores?: Record<string, number>; lateItems?: number[]; lateSlots?: Record<string, number> })[];
+    let n = 0;
+    for (const c of all) {
+      const own = bs.champions[c.id.toLowerCase().replace(/[^a-z]/g, "")] ?? {};
+      const slot = (i: number) => own[String(i % 10000)] ?? bs.items[String(i % 10000)] ?? 0;
+      const late = new Set(c.lateItems ?? []);
+      for (const i of Object.keys(c.itemScores ?? {}).map(Number)) expect(late.has(i), `${c.id} ${i}`).toBe(slot(i) > 3);
+      for (const i of late) expect(c.itemScores?.[i], `${c.id} ${i}`).toBeTypeOf("number");
+      // lateSlots: every scored item its players buy 3rd or later (so every late item), with its median buy slot
+      for (const i of Object.keys(c.itemScores ?? {}).map(Number)) expect(c.lateSlots?.[i], `${c.id} ${i}`).toBe(slot(i) >= 3 ? slot(i) : undefined);
+      n += late.size;
+    }
+    expect(n).toBeGreaterThan(0);
+  });
 
   it("names the patch the way players do", () => {
     expect(body.patch).toMatch(/^2\d\.\d{1,2}$/);

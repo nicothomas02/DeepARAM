@@ -223,6 +223,20 @@
    "role_adjusted": 0.608,
    "taken": 0.727,
    "n": 173
+  },
+  {
+   "commit": "9c7a0d00",
+   "date": "2026-12-10",
+   "pr": 1193,
+   "title": "Surge Field modeled; projected scores for new augments every patch day",
+   "spearman": 0.61,
+   "ci95": [
+    0.484,
+    0.702
+   ],
+   "role_adjusted": 0.661,
+   "taken": 0.879,
+   "n": 173
   }
  ],
  "note": "Each simulator version scored with the same yardstick: today's most-played real builds and real damage shares."

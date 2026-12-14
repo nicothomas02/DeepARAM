@@ -224,7 +224,9 @@ def calibration_point(date):
             "augment": {k: a.get(k) for k in ("direction_agreement", "direction_ci95", "clear_pairs", "calibration_slope")},
             # the most any predictor could score: how often real win rates order the same kind of pairs the same way
             # in an independent sample (tools/reproducibility.py, Nico 2026-12-05)
-            "reachable": reproducibility.ceiling()}
+            "reachable": reproducibility.ceiling(),
+            # real games one held-out simulator call is worth, per kind, with a 95% range (roadmap M0, Nico 2026-12-11)
+            "games_worth": cal["held_out"].get("games_worth")}
 
 
 # When the simulator is ready to lean on for build choices it makes alone (the overlay's augment advisor first;

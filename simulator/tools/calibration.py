@@ -214,9 +214,12 @@ def predict(champion, role, with_results, without_results, cal=None):
     return raw * cal["champion_multiplier"].get(champion, 1.0)
 
 
+SEED = 7  # the simulator's seed for every run (--seed; knob trials repeat a test on a second seed)
+
+
 def sim(champ, items, augs, trials, extra):
     cmd = [SIM_BIN, "--champ", champ, "--items", ",".join(items), "--trials", str(trials),
-           "--seed", "7", "--threads", "1", "--json"] + extra
+           "--seed", str(SEED), "--threads", "1", "--json"] + extra
     if augs:
         cmd += ["--augs", ",".join(augs)]
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=SIM)
@@ -411,6 +414,56 @@ def grade(ds, pred):
             "error_points_zero": round(float(np.mean(np.abs(y))), 3)}
 
 
+GW_BOOT = 1000  # champion resamples for the games-worth range
+GW_KINDS = ("item", "augment", "core")
+
+
+def games_worth(ds, pred):
+    """How many real games the simulator's held-out call is worth (roadmap M0, Nico 2026-12-11): the number of games
+    whose real win-rate lead would tell as much about an option's true lead as the calibrated prediction does.
+    With real noise per game c (median se^2 x games: about 2,500 at a 50% win rate), true spread of leads tau^2 (real
+    spread minus noise) and rho^2 the share of the true spread the prediction explains (cov(real, pred)^2 / (var(pred)
+    tau^2), real noise being independent of the simulator), the prediction rescaled by its slope is worth
+    n = c / tau^2 x rho^2 / (1 - rho^2) games. 95% range from resampling champions. ~300 = useful on thin data, ~1,000 =
+    trusted (roadmap). Combos (augment pairs) have no held-out rows yet, so they are not graded."""
+    def point(dd, pp):
+        if len(dd) < 10:
+            return None
+        y = np.array([d["y"] for d in dd])
+        p = np.array(pp, dtype=float)
+        se = np.array([d["se_pts"] for d in dd])
+        g = np.array([d["games"] for d in dd], dtype=float)
+        if np.var(p) <= 0:
+            return 0.0, 0.0, 0.0
+        c = float(np.median(se ** 2 * g))
+        tau2 = max(float(np.var(y) - np.mean(se ** 2)), 1e-9)
+        cov = float(np.mean((y - y.mean()) * (p - p.mean())))
+        rho2 = min(max(cov, 0.0) ** 2 / (float(np.var(p)) * tau2), 0.999)
+        return c / tau2 * rho2 / (1 - rho2), rho2, cov / float(np.var(p))
+    rng = np.random.default_rng(11)
+    out = {}
+    for kind in GW_KINDS + ("all",):
+        idx = [i for i, d in enumerate(ds) if kind == "all" or d["kind"] == kind]
+        dd, pp = [ds[i] for i in idx], [pred[i] for i in idx]
+        pt = point(dd, pp)
+        if pt is None:
+            continue
+        by = defaultdict(list)
+        for i, d in enumerate(dd):
+            by[d["champ"]].append(i)
+        champs = list(by)
+        boots = []
+        for _ in range(GW_BOOT):
+            pick = [i for c in rng.choice(len(champs), len(champs)) for i in by[champs[c]]]
+            b = point([dd[i] for i in pick], [pp[i] for i in pick])
+            if b is not None:
+                boots.append(b[0])
+        lo, hi = np.percentile(boots, [2.5, 97.5]) if boots else (None, None)
+        out[kind] = {"games": round(pt[0]), "ci95": [round(float(lo)), round(float(hi))] if boots else None,
+                     "explained": round(pt[1], 3), "slope": round(pt[2], 3), "pairs": len(dd), "champions": len(champs)}
+    return out
+
+
 def disagreements(ds, pred):
     """Per champion, where the held-out prediction and real win rates disagree on its own options (the owner's
     disagreement list reads this): clear pairs called the wrong way, and the option whose real gap it misses most."""
@@ -507,6 +560,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--trials", type=int, default=400)
     ap.add_argument("--set", action="append", default=[])
+    ap.add_argument("--seed", type=int, default=7, help="the simulator's seed (default 7)")
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--sim", help="simulator to run (default simulator/mayhem_sim), e.g. a wrapper that adds --rules")
     ap.add_argument("--rows", help="cache of the simulator runs: read if it exists, else written (for refitting only)")
@@ -514,7 +568,8 @@ def main():
     ap.add_argument("--fit-cores", action="store_true", help="fit on the core comparisons too (an experiment; default grade only)")
     a = ap.parse_args()
     fit_kinds = FIT_KINDS + (("core",) if a.fit_cores else ())
-    global SIM_BIN
+    global SIM_BIN, SEED
+    SEED = a.seed
     SIM_BIN = os.path.abspath(a.sim) if a.sim else SIM_BIN
     extra = [x for s in a.set for x in ("--set", s)]
     if a.rows and os.path.exists(a.rows):
@@ -608,6 +663,7 @@ def main():
         hb[d["champ"]][1] += abs(d["y"])
         hb[d["champ"]][2] += 1
     out["held_out_by_champion"] = {c: [round(a, 4), round(b, 4), n] for c, (a, b, n) in sorted(hb.items())}
+    out["held_out"]["games_worth"] = games_worth(held_ds + core_ds, held_pred + core_pred)
     out["disagreements"] = disagreements(held_ds, held_pred)
     out["option_misses"] = option_misses(held_ds, held_pred)
     out["build_gaps"] = build_gaps(held_ds + core_ds, held_pred + core_pred)

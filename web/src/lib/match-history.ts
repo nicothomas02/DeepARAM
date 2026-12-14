@@ -103,6 +103,16 @@ export async function historyGamesSince(account: string, since: number): Promise
   return results.map((r) => JSON.parse(r.data) as HistoryGame);
 }
 
+/** Which of these game ids the owner account holds (GET /api/history?has=). */
+export async function ownerHasGames(ids: string[]): Promise<string[]> {
+  const d = await table();
+  const { results } = await d
+    .prepare(`SELECT game_id FROM account_games WHERE account IN (SELECT id FROM accounts WHERE owner = 1) AND game_id IN (${ids.map(() => "?").join(",")})`)
+    .bind(...ids)
+    .all<{ game_id: string }>();
+  return results.map((r) => r.game_id);
+}
+
 export async function removeHistory(account: string) {
   await (await table()).prepare("DELETE FROM account_games WHERE account = ?").bind(account).run();
 }

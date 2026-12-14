@@ -51,6 +51,8 @@ interface CompGame {
   /** null until the app has seen this game's headliner. */
   headliner?: string | null;
   live?: CompLive | null;
+  /** Owner build only: your skin's name and the other players' (empty names left out). */
+  skins?: { mine: string; others: string[] } | null;
 }
 
 /** The game's last update kept for the review, with what you took. */
@@ -107,28 +109,48 @@ interface CompTrendGame {
   kp: number;
   deathsPer10: number;
 }
-/** practice_drills (owner's PC, apps/desktop/src-tauri/src/practice.rs): Practice Tool drills and their verdicts. */
-interface CompDrillStep {
-  step: string;
-  level: number;
-  items: number[];
+/** practice_drills (owner's PC, apps/desktop/src-tauri/src/practice.rs): Practice Tool sessions and verdicts. */
+interface CompSessionStep {
+  step: "alone" | "context" | "item";
+  items?: number[];
   names?: string[];
+  id?: string;
+  item?: { key: string; id: number; name: string };
+  why?: "worst" | "miss" | "usual";
+  checks?: string[];
   expect: Record<string, number>;
 }
-interface CompDrill {
+interface CompItemVerdict {
+  id: string;
+  status: "match" | "off";
+  off?: string[];
+  itemStep?: Record<string, [number, number]>;
+}
+interface CompSession {
   id: string;
   champ: string;
   champName: string;
+  championId: number;
+  level: number;
+  games: number;
+  steps: CompSessionStep[];
+  verdict: { read: boolean[]; items: (CompItemVerdict | null)[]; aloneOff?: string[] };
+}
+interface CompDrillDone {
+  champ: string;
+  champName: string;
   item: { key: string; id: number; name: string };
-  checks: string[];
-  steps: CompDrillStep[];
-  verdict: { read: boolean[]; status?: "match" | "off"; off?: string[]; itemStep?: Record<string, [number, number]>; aloneOff?: string[] };
+  why?: string;
+  status: "match" | "off";
+  off?: string[];
+  itemStep?: Record<string, [number, number]>;
 }
 interface CompDrills {
   date: string;
   level: number;
-  done: CompDrill[];
-  open: CompDrill[];
+  done: CompDrillDone[];
+  open: CompSession[];
+  left: number;
 }
 interface CompTrends {
   sharing?: boolean;
@@ -137,6 +159,21 @@ interface CompTrends {
   offers?: boolean;
   offersAsked?: boolean;
   games?: CompTrendGame[];
+}
+
+/** /api/games/compare (web/src/lib/shared-games.ts sharedCompare): each champion's typical line across shared games,
+ *  quartiles [25th, 50th, 75th], or only a count while too few players are in. */
+interface CompCompareRow {
+  n: number;
+  dmg?: [number, number, number];
+  taken?: [number, number, number];
+  kp?: [number, number, number];
+  d10?: [number, number, number];
+}
+interface CompCompare {
+  games: number;
+  min: number;
+  champs: Record<string, CompCompareRow>;
 }
 
 // ---- The site's data files the page reads ----

@@ -58,7 +58,11 @@ champs_sim = {c["champion_id"]: c for c in json.load(open(os.path.join(R, "simul
 role = json.load(open(os.path.join(R, "data/estimates/role_scores.json")))
 SCORE = {int(c): (v if isinstance(v, str) else v.get("score")) for c, v in role.get("champions", {}).items()}
 SUBS = rs.subclasses()
-group = lambda c: "Enchanter" if "Enchanter" in (SUBS.get(c) or ()) else (SUBS.get(c) or ("?",))[0]
+# Champions are pooled by what they build and what their role outcome is (measured), not by Riot's class (Nico
+# 2026-12-11: no class generalizations): the measured build style (research/rare-items/champion-styles.json: Tank / AP /
+# AD from real builds) and the role outcome the gain is scored on (kind_of: damage, support heals and shields, soak...).
+STYLE = json.load(open(os.path.join(R, "research/rare-items/champion-styles.json")))
+group = lambda c: f"{STYLE.get(str(c), '?')} {kind_of(c)}"
 cname = lambda c: ids.get(int(c), str(c))
 
 
@@ -143,6 +147,23 @@ for g in sorted(by_group, key=lambda g: -len(by_group[g])):
 def cands(c, v=latest):
     gen = json.load(open(P(v, "items")))
     return [int(i) for i, (g, _) in gen.get(str(c), {"items": {}})["items"].items() if i in wod and g >= MIN_GAMES_ITEM]
+
+
+# The real Weapon rows: AramHex lists each champion's top few Weapons per patch (16.22 top 3, since then mostly 1), so a
+# Weapon players made in an earlier patch of the last three still counts (each patch's own games; newest first wins).
+PATCHES = json.load(open(os.path.join(R, "data/aramhex/patches/index.json")))["patches"]
+
+
+def made_weapons(c):
+    """{item: its share of the most made Weapon's games in the patch that lists it} (shares compare within a patch: the
+    tables' game counts differ by patch)."""
+    out = {}
+    for v in [p for p in reversed(PATCHES) if os.path.exists(P(p, "destiny"))][:3]:
+        rows = json.load(open(P(v, "destiny"))).get(str(c), {"items": {}})["items"]
+        top = max((n for n, _ in rows.values()), default=0)
+        for i, (n, _) in rows.items():
+            if top: out.setdefault(int(i), n / top)
+    return out
 
 
 def stat_value(how, c, x, ctx):
@@ -384,9 +405,8 @@ if SITE:
     real = json.load(open(P(latest, "destiny")))
     for c in sorted(full):
         # the items players make this champion's Weapon: 25%+ of its most made Weapon's games (the site's MIN_SHARE)
-        made = {int(i): n for i, (n, _) in real.get(str(c), {"items": {}})["items"].items()}
-        top = max(made.values(), default=0)
-        cand = [i for i in cands(c) if top and made.get(i, 0) >= 0.25 * top]
+        made = made_weapons(c)
+        cand = [i for i in made if str(i) in wod and made[i] >= 0.25]
         if not cand:
             continue
         opts = []

@@ -1,7 +1,7 @@
 {
  "min_both": 30,
  "z_prune": -2.0,
- "players": 12650,
+ "players": 13180,
  "non_damage_scores": 31,
  "pairs": [
   {
@@ -13,11 +13,11 @@
    ],
    "points": 2,
    "both": 4,
-   "z_win": -1.35,
+   "z_win": -1.32,
    "scores": {
     "damage": 4
    },
-   "z_lead": -1.28,
+   "z_lead": -1.26,
    "verdict": "too few"
   },
   {
@@ -29,13 +29,13 @@
    ],
    "points": 2,
    "both": 3,
-   "z_win": 0.66,
+   "z_win": 1.3,
    "scores": {
     "bruiser": 1,
     "support": 1,
     "damage": 1
    },
-   "z_lead": 0.97,
+   "z_lead": 1.15,
    "verdict": "too few"
   },
   {
@@ -46,13 +46,13 @@
     1092
    ],
    "points": 2,
-   "both": 5,
-   "z_win": -0.08,
+   "both": 6,
+   "z_win": 0.42,
    "scores": {
-    "damage": 4,
+    "damage": 5,
     "support": 1
    },
-   "z_lead": -0.22,
+   "z_lead": 0.24,
    "verdict": "too few"
   },
   {
@@ -405,11 +405,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -0.18,
+   "z_win": -0.01,
    "scores": {
     "damage": 2
    },
-   "z_lead": 0.34,
+   "z_lead": 0.28,
    "verdict": "too few"
   },
   {
@@ -495,12 +495,12 @@
    ],
    "points": 1,
    "both": 22,
-   "z_win": -0.66,
+   "z_win": -0.79,
    "scores": {
     "damage": 12,
     "support": 1
    },
-   "z_lead": -0.38,
+   "z_lead": -0.32,
    "verdict": "too few"
   },
   {
@@ -526,12 +526,12 @@
    ],
    "points": 1,
    "both": 25,
-   "z_win": -0.7,
+   "z_win": -0.76,
    "scores": {
     "damage": 17,
     "bruiser": 1
    },
-   "z_lead": 0.22,
+   "z_lead": 0.2,
    "verdict": "too few"
   },
   {
@@ -543,11 +543,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 0.76,
+   "z_win": 0.71,
    "scores": {
     "damage": 2
    },
-   "z_lead": -0.72,
+   "z_lead": -0.74,
    "verdict": "too few"
   },
   {
@@ -559,12 +559,12 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 2.05,
+   "z_win": 2.03,
    "scores": {
     "support": 1,
     "damage": 1
    },
-   "z_lead": 1.81,
+   "z_lead": 1.79,
    "verdict": "too few"
   },
   {
@@ -591,12 +591,12 @@
     1018
    ],
    "points": 1,
-   "both": 19,
-   "z_win": 0.01,
+   "both": 20,
+   "z_win": -0.18,
    "scores": {
     "damage": 12
    },
-   "z_lead": -0.8,
+   "z_lead": -0.76,
    "verdict": "too few"
   },
   {
@@ -608,11 +608,11 @@
    ],
    "points": 1,
    "both": 14,
-   "z_win": 0.2,
+   "z_win": 0.18,
    "scores": {
     "damage": 9
    },
-   "z_lead": -1.68,
+   "z_lead": -1.63,
    "verdict": "too few"
   },
   {
@@ -624,7 +624,7 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -0.99,
+   "z_win": -1.04,
    "scores": {
     "damage": 3
    },
@@ -653,13 +653,13 @@
     1181
    ],
    "points": 1,
-   "both": 73,
-   "z_win": 0.27,
+   "both": 76,
+   "z_win": 0.01,
    "scores": {
-    "damage": 29,
+    "damage": 30,
     "bruiser": 1
    },
-   "z_lead": 0.02,
+   "z_lead": -0.15,
    "verdict": "keep"
   },
   {
@@ -671,12 +671,12 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -0.53,
+   "z_win": -0.71,
    "scores": {
     "damage": 4,
     "support": 1
    },
-   "z_lead": -0.2,
+   "z_lead": -0.46,
    "verdict": "too few"
   },
   {
@@ -688,12 +688,12 @@
    ],
    "points": 1,
    "both": 23,
-   "z_win": 0.9,
+   "z_win": 0.91,
    "scores": {
     "damage": 15,
     "bruiser": 2
    },
-   "z_lead": 0.41,
+   "z_lead": 0.37,
    "verdict": "too few"
   },
   {
@@ -705,12 +705,12 @@
    ],
    "points": 1,
    "both": 6,
-   "z_win": -3.1,
+   "z_win": -3.12,
    "scores": {
     "damage": 4,
     "support": 1
    },
-   "z_lead": -2.07,
+   "z_lead": -1.83,
    "verdict": "too few"
   },
   {
@@ -721,12 +721,12 @@
     3129
    ],
    "points": 1,
-   "both": 6,
-   "z_win": 0.37,
+   "both": 7,
+   "z_win": 0.49,
    "scores": {
-    "damage": 6
+    "damage": 7
    },
-   "z_lead": 0.32,
+   "z_lead": 0.51,
    "verdict": "too few"
   },
   {
@@ -743,7 +743,7 @@
     "damage": 7,
     "bruiser": 1
    },
-   "z_lead": 0.58,
+   "z_lead": 0.64,
    "verdict": "too few"
   },
   {
@@ -755,11 +755,11 @@
    ],
    "points": 1,
    "both": 28,
-   "z_win": 1.21,
+   "z_win": 0.97,
    "scores": {
     "damage": 17
    },
-   "z_lead": -0.09,
+   "z_lead": -0.19,
    "verdict": "too few"
   },
   {
@@ -771,13 +771,13 @@
    ],
    "points": 1,
    "both": 6,
-   "z_win": 1.59,
+   "z_win": 1.75,
    "scores": {
     "damage": 3,
     "bruiser": 1,
     "support": 1
    },
-   "z_lead": 0.1,
+   "z_lead": -0.05,
    "verdict": "too few"
   },
   {
@@ -821,12 +821,12 @@
    ],
    "points": 1,
    "both": 9,
-   "z_win": 0.94,
+   "z_win": 0.96,
    "scores": {
     "damage": 7,
     "support": 1
    },
-   "z_lead": 0.08,
+   "z_lead": 0.16,
    "verdict": "too few"
   },
   {
@@ -854,12 +854,12 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": 1.16,
+   "z_win": 1.54,
    "scores": {
     "damage": 3,
     "support": 1
    },
-   "z_lead": 0.15,
+   "z_lead": 0.71,
    "verdict": "too few"
   },
   {
@@ -887,12 +887,12 @@
    ],
    "points": 1,
    "both": 6,
-   "z_win": 0.02,
+   "z_win": 0.13,
    "scores": {
     "support": 1,
     "damage": 4
    },
-   "z_lead": -1.72,
+   "z_lead": -1.51,
    "verdict": "too few"
   },
   {
@@ -931,10 +931,10 @@
     1332
    ],
    "points": 1,
-   "both": 1,
+   "both": 2,
    "z_win": null,
    "scores": {
-    "damage": 1
+    "damage": 2
    },
    "z_lead": null,
    "verdict": "too few"
@@ -962,11 +962,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": 0.14,
+   "z_win": 0.13,
    "scores": {
     "damage": 4
    },
-   "z_lead": 0.5,
+   "z_lead": 0.49,
    "verdict": "too few"
   },
   {
@@ -978,11 +978,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -0.32,
+   "z_win": -0.46,
    "scores": {
     "damage": 3
    },
-   "z_lead": -0.61,
+   "z_lead": -0.69,
    "verdict": "too few"
   },
   {
@@ -993,12 +993,12 @@
     3078
    ],
    "points": 1,
-   "both": 13,
-   "z_win": -0.35,
+   "both": 16,
+   "z_win": -0.43,
    "scores": {
-    "damage": 9
+    "damage": 12
    },
-   "z_lead": -1.79,
+   "z_lead": -1.76,
    "verdict": "too few"
   },
   {
@@ -1010,11 +1010,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": -2.33,
+   "z_win": -2.35,
    "scores": {
     "damage": 4
    },
-   "z_lead": -1.23,
+   "z_lead": -1.21,
    "verdict": "too few"
   },
   {
@@ -1025,14 +1025,14 @@
     1058
    ],
    "points": 2,
-   "both": 32,
-   "z_win": 0.14,
+   "both": 35,
+   "z_win": 0.55,
    "scores": {
     "damage": 23,
-    "bruiser": 1,
+    "bruiser": 2,
     "support": 1
    },
-   "z_lead": -0.09,
+   "z_lead": 0.31,
    "verdict": "keep"
   },
   {
@@ -1043,13 +1043,13 @@
     2016
    ],
    "points": 1,
-   "both": 20,
-   "z_win": 1.54,
+   "both": 21,
+   "z_win": 1.53,
    "scores": {
-    "damage": 14,
+    "damage": 15,
     "bruiser": 3
    },
-   "z_lead": 1.01,
+   "z_lead": 0.69,
    "verdict": "too few"
   },
   {
@@ -1060,16 +1060,16 @@
     1048
    ],
    "points": 2,
-   "both": 29,
-   "z_win": 0.52,
+   "both": 32,
+   "z_win": 0.57,
    "scores": {
-    "damage": 16,
+    "damage": 17,
     "support": 2,
     "bruiser": 3,
     "frontline": 1
    },
-   "z_lead": 0.96,
-   "verdict": "too few"
+   "z_lead": 1.26,
+   "verdict": "keep"
   },
   {
    "a": "vulnerability",
@@ -1079,14 +1079,14 @@
     3123
    ],
    "points": 1,
-   "both": 9,
-   "z_win": -0.2,
+   "both": 12,
+   "z_win": 0.26,
    "scores": {
-    "bruiser": 1,
+    "bruiser": 2,
     "damage": 5,
     "support": 1
    },
-   "z_lead": 0.14,
+   "z_lead": 0.69,
    "verdict": "too few"
   },
   {
@@ -1097,14 +1097,14 @@
     1358
    ],
    "points": 2,
-   "both": 24,
-   "z_win": 0.48,
+   "both": 25,
+   "z_win": 0.85,
    "scores": {
     "damage": 19,
     "support": 2,
     "bruiser": 1
    },
-   "z_lead": 1.7,
+   "z_lead": 1.99,
    "verdict": "too few"
   },
   {
@@ -1115,14 +1115,14 @@
     2088
    ],
    "points": 1,
-   "both": 19,
-   "z_win": 0.55,
+   "both": 20,
+   "z_win": 0.63,
    "scores": {
-    "damage": 14,
+    "damage": 15,
     "bruiser": 2,
     "frontline": 1
    },
-   "z_lead": 1.37,
+   "z_lead": 1.51,
    "verdict": "too few"
   },
   {
@@ -1150,12 +1150,12 @@
    ],
    "points": 1,
    "both": 11,
-   "z_win": -0.13,
+   "z_win": -0.04,
    "scores": {
     "damage": 9,
     "bruiser": 2
    },
-   "z_lead": 1.68,
+   "z_lead": 1.76,
    "verdict": "too few"
   },
   {
@@ -1167,12 +1167,12 @@
    ],
    "points": 1,
    "both": 17,
-   "z_win": 0.45,
+   "z_win": 0.19,
    "scores": {
     "damage": 13,
     "bruiser": 1
    },
-   "z_lead": 1.92,
+   "z_lead": 1.56,
    "verdict": "too few"
   },
   {
@@ -1199,13 +1199,13 @@
     2018
    ],
    "points": null,
-   "both": 3,
-   "z_win": null,
+   "both": 4,
+   "z_win": -0.75,
    "scores": {
-    "damage": 1,
+    "damage": 2,
     "bruiser": 1
    },
-   "z_lead": null,
+   "z_lead": -1.68,
    "verdict": "too few"
   },
   {
@@ -1216,10 +1216,10 @@
     1103
    ],
    "points": 1,
-   "both": 2,
+   "both": 3,
    "z_win": null,
    "scores": {
-    "damage": 1
+    "damage": 2
    },
    "z_lead": null,
    "verdict": "too few"
@@ -1232,12 +1232,12 @@
     1151
    ],
    "points": 1,
-   "both": 2,
-   "z_win": null,
+   "both": 3,
+   "z_win": 1.24,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": null,
+   "z_lead": 0.37,
    "verdict": "too few"
   },
   {
@@ -1249,11 +1249,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.75,
+   "z_win": 0.78,
    "scores": {
     "damage": 3
    },
-   "z_lead": 0.36,
+   "z_lead": 0.44,
    "verdict": "too few"
   },
   {
@@ -1292,10 +1292,11 @@
     1349
    ],
    "points": 1,
-   "both": 1,
+   "both": 2,
    "z_win": null,
    "scores": {
-    "bruiser": 1
+    "bruiser": 1,
+    "damage": 1
    },
    "z_lead": null,
    "verdict": "too few"
@@ -1308,13 +1309,14 @@
     3051
    ],
    "points": 1,
-   "both": 4,
-   "z_win": -0.15,
+   "both": 6,
+   "z_win": -0.43,
    "scores": {
-    "damage": 3,
-    "support": 1
+    "damage": 4,
+    "support": 1,
+    "bruiser": 1
    },
-   "z_lead": 0.95,
+   "z_lead": 0.62,
    "verdict": "too few"
   },
   {
@@ -1325,15 +1327,15 @@
     1058
    ],
    "points": 1,
-   "both": 16,
-   "z_win": -1.63,
+   "both": 17,
+   "z_win": -1.36,
    "scores": {
-    "damage": 11,
+    "damage": 12,
     "bruiser": 1,
     "support": 1,
     "frontline": 1
    },
-   "z_lead": -0.93,
+   "z_lead": -0.83,
    "verdict": "too few"
   },
   {
@@ -1345,12 +1347,12 @@
    ],
    "points": 1,
    "both": 10,
-   "z_win": -0.04,
+   "z_win": 0.08,
    "scores": {
     "damage": 6,
     "bruiser": 1
    },
-   "z_lead": 0.06,
+   "z_lead": 0.18,
    "verdict": "too few"
   },
   {
@@ -1362,11 +1364,11 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -1.15,
+   "z_win": -1.05,
    "scores": {
     "damage": 4
    },
-   "z_lead": -1.69,
+   "z_lead": -1.58,
    "verdict": "too few"
   },
   {
@@ -1392,12 +1394,12 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -1.18,
+   "z_win": -1.15,
    "scores": {
     "damage": 4,
     "bruiser": 1
    },
-   "z_lead": -1.17,
+   "z_lead": -1.22,
    "verdict": "too few"
   },
   {
@@ -1409,11 +1411,11 @@
    ],
    "points": 1,
    "both": 18,
-   "z_win": -0.94,
+   "z_win": -0.93,
    "scores": {
     "damage": 14
    },
-   "z_lead": -1.26,
+   "z_lead": -1.24,
    "verdict": "too few"
   },
   {
@@ -1425,12 +1427,12 @@
    ],
    "points": 1,
    "both": 6,
-   "z_win": -0.96,
+   "z_win": -1.04,
    "scores": {
     "damage": 5,
     "support": 1
    },
-   "z_lead": 0.17,
+   "z_lead": 0.11,
    "verdict": "too few"
   },
   {
@@ -1458,12 +1460,13 @@
     1058
    ],
    "points": 1,
-   "both": 3,
-   "z_win": 0.48,
+   "both": 4,
+   "z_win": 0.25,
    "scores": {
-    "damage": 3
+    "damage": 3,
+    "bruiser": 1
    },
-   "z_lead": -0.37,
+   "z_lead": -1.05,
    "verdict": "too few"
   },
   {
@@ -1519,12 +1522,12 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": -1.57,
+   "z_win": -1.46,
    "scores": {
     "damage": 6,
     "support": 1
    },
-   "z_lead": -2.48,
+   "z_lead": -2.37,
    "verdict": "too few"
   },
   {
@@ -1536,11 +1539,11 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": 0.09,
+   "z_win": 0.0,
    "scores": {
     "damage": 7
    },
-   "z_lead": 0.25,
+   "z_lead": 0.19,
    "verdict": "too few"
   },
   {
@@ -1552,11 +1555,11 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": -1.81,
+   "z_win": -1.75,
    "scores": {
     "damage": 6
    },
-   "z_lead": -1.44,
+   "z_lead": -1.42,
    "verdict": "too few"
   },
   {
@@ -1583,13 +1586,13 @@
     1036
    ],
    "points": 1,
-   "both": 15,
-   "z_win": 0.65,
+   "both": 16,
+   "z_win": 0.47,
    "scores": {
-    "damage": 12,
+    "damage": 13,
     "support": 1
    },
-   "z_lead": -0.54,
+   "z_lead": -0.65,
    "verdict": "too few"
   },
   {
@@ -1600,13 +1603,13 @@
     1074
    ],
    "points": 1,
-   "both": 8,
-   "z_win": -1.1,
+   "both": 9,
+   "z_win": -1.16,
    "scores": {
-    "damage": 5,
+    "damage": 6,
     "bruiser": 3
    },
-   "z_lead": -0.38,
+   "z_lead": -0.29,
    "verdict": "too few"
   },
   {
@@ -1617,9 +1620,11 @@
     3058
    ],
    "points": 1,
-   "both": 0,
+   "both": 2,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "damage": 2
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -1632,14 +1637,14 @@
    ],
    "points": 1,
    "both": 34,
-   "z_win": -0.44,
+   "z_win": -0.46,
    "scores": {
     "damage": 24,
     "bruiser": 3,
     "support": 2,
     "frontline": 1
    },
-   "z_lead": -0.79,
+   "z_lead": -0.97,
    "verdict": "keep"
   },
   {
@@ -1650,14 +1655,14 @@
     1415
    ],
    "points": 1,
-   "both": 38,
-   "z_win": 0.48,
+   "both": 40,
+   "z_win": 0.92,
    "scores": {
-    "damage": 18,
+    "damage": 20,
     "bruiser": 2,
     "frontline": 1
    },
-   "z_lead": -0.28,
+   "z_lead": 0.22,
    "verdict": "keep"
   },
   {
@@ -1669,14 +1674,14 @@
    ],
    "points": 1,
    "both": 28,
-   "z_win": -0.07,
+   "z_win": -0.17,
    "scores": {
     "damage": 16,
     "bruiser": 2,
     "support": 1,
     "frontline": 1
    },
-   "z_lead": -0.41,
+   "z_lead": -0.48,
    "verdict": "too few"
   },
   {
@@ -1702,12 +1707,12 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": 0.59,
+   "z_win": 0.24,
    "scores": {
     "damage": 2,
     "bruiser": 1
    },
-   "z_lead": -0.51,
+   "z_lead": -0.66,
    "verdict": "too few"
   },
   {
@@ -1723,7 +1728,7 @@
    "scores": {
     "damage": 4
    },
-   "z_lead": 0.04,
+   "z_lead": 0.08,
    "verdict": "too few"
   },
   {
@@ -1734,12 +1739,13 @@
     1047
    ],
    "points": 1,
-   "both": 17,
-   "z_win": 0.25,
+   "both": 18,
+   "z_win": 1.05,
    "scores": {
-    "damage": 13
+    "damage": 13,
+    "support": 1
    },
-   "z_lead": 0.68,
+   "z_lead": 1.29,
    "verdict": "too few"
   },
   {
@@ -1750,14 +1756,14 @@
     1415
    ],
    "points": 1,
-   "both": 12,
-   "z_win": -1.64,
+   "both": 13,
+   "z_win": -1.85,
    "scores": {
     "damage": 6,
     "bruiser": 1,
     "support": 1
    },
-   "z_lead": -0.09,
+   "z_lead": -0.21,
    "verdict": "too few"
   },
   {
@@ -1785,7 +1791,7 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -0.48,
+   "z_win": -0.46,
    "scores": {
     "damage": 2
    },
@@ -1801,11 +1807,11 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": 0.73,
+   "z_win": 0.52,
    "scores": {
     "damage": 4
    },
-   "z_lead": 0.61,
+   "z_lead": 0.48,
    "verdict": "too few"
   },
   {
@@ -1817,12 +1823,12 @@
    ],
    "points": 1,
    "both": 9,
-   "z_win": -0.39,
+   "z_win": -0.62,
    "scores": {
     "damage": 7,
     "bruiser": 1
    },
-   "z_lead": -1.45,
+   "z_lead": -1.55,
    "verdict": "too few"
   },
   {
@@ -1909,13 +1915,13 @@
     1067
    ],
    "points": 1,
-   "both": 3,
-   "z_win": -1.04,
+   "both": 4,
+   "z_win": -0.61,
    "scores": {
     "support": 1,
     "damage": 2
    },
-   "z_lead": 0.1,
+   "z_lead": 0.72,
    "verdict": "too few"
   },
   {
@@ -1926,9 +1932,11 @@
     1077
    ],
    "points": 1,
-   "both": 0,
+   "both": 1,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "damage": 1
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -1954,12 +1962,12 @@
     1027
    ],
    "points": 1,
-   "both": 3,
+   "both": 4,
    "z_win": 0.29,
    "scores": {
-    "damage": 3
+    "damage": 4
    },
-   "z_lead": 1.01,
+   "z_lead": 0.42,
    "verdict": "too few"
   },
   {
@@ -1971,11 +1979,11 @@
    ],
    "points": 1,
    "both": 20,
-   "z_win": -0.66,
+   "z_win": -0.68,
    "scores": {
     "damage": 14
    },
-   "z_lead": -0.71,
+   "z_lead": -0.7,
    "verdict": "too few"
   },
   {
@@ -1987,12 +1995,12 @@
    ],
    "points": 1,
    "both": 29,
-   "z_win": 1.06,
+   "z_win": 1.05,
    "scores": {
     "support": 1,
     "damage": 8
    },
-   "z_lead": 1.57,
+   "z_lead": 1.6,
    "verdict": "too few"
   },
   {
@@ -2003,12 +2011,12 @@
     1315
    ],
    "points": 1,
-   "both": 8,
-   "z_win": 1.4,
+   "both": 9,
+   "z_win": 1.32,
    "scores": {
-    "damage": 8
+    "damage": 9
    },
-   "z_lead": -0.63,
+   "z_lead": -0.64,
    "verdict": "too few"
   },
   {
@@ -2020,11 +2028,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -1.25,
+   "z_win": -1.27,
    "scores": {
     "damage": 3
    },
-   "z_lead": -0.72,
+   "z_lead": -0.7,
    "verdict": "too few"
   },
   {
@@ -2036,11 +2044,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.28,
+   "z_win": 0.26,
    "scores": {
     "damage": 3
    },
-   "z_lead": 2.9,
+   "z_lead": 2.82,
    "verdict": "too few"
   },
   {
@@ -2052,12 +2060,12 @@
    ],
    "points": 1,
    "both": 18,
-   "z_win": -0.9,
+   "z_win": -0.84,
    "scores": {
     "damage": 13,
     "bruiser": 2
    },
-   "z_lead": -1.35,
+   "z_lead": -1.18,
    "verdict": "too few"
   },
   {
@@ -2069,12 +2077,12 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": -0.26,
+   "z_win": -0.27,
    "scores": {
     "damage": 4,
     "bruiser": 3
    },
-   "z_lead": 0.76,
+   "z_lead": 0.74,
    "verdict": "too few"
   },
   {
@@ -2086,11 +2094,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 0.7,
+   "z_win": 0.67,
    "scores": {
     "damage": 2
    },
-   "z_lead": 1.71,
+   "z_lead": 1.68,
    "verdict": "too few"
   },
   {
@@ -2102,11 +2110,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": 0.05,
+   "z_win": 0.03,
    "scores": {
     "damage": 4
    },
-   "z_lead": -1.15,
+   "z_lead": -1.18,
    "verdict": "too few"
   },
   {
@@ -2118,12 +2126,12 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": 1.4,
+   "z_win": 1.24,
    "scores": {
     "damage": 5,
     "support": 1
    },
-   "z_lead": 0.15,
+   "z_lead": -0.12,
    "verdict": "too few"
   },
   {
@@ -2260,15 +2268,15 @@
     1068
    ],
    "points": 1,
-   "both": 19,
-   "z_win": 2.11,
+   "both": 20,
+   "z_win": 1.91,
    "scores": {
-    "damage": 13,
+    "damage": 14,
     "support": 2,
     "bruiser": 1,
     "frontline": 1
    },
-   "z_lead": 0.55,
+   "z_lead": 0.96,
    "verdict": "too few"
   },
   {
@@ -2280,14 +2288,14 @@
    ],
    "points": 1,
    "both": 38,
-   "z_win": -0.55,
+   "z_win": -0.71,
    "scores": {
     "damage": 24,
     "support": 2,
     "bruiser": 5,
     "frontline": 1
    },
-   "z_lead": -1.02,
+   "z_lead": -1.25,
    "verdict": "keep"
   },
   {
@@ -2298,14 +2306,14 @@
     1030
    ],
    "points": 1,
-   "both": 61,
-   "z_win": 0.89,
+   "both": 65,
+   "z_win": 1.19,
    "scores": {
-    "damage": 27,
+    "damage": 28,
     "support": 4,
     "bruiser": 5
    },
-   "z_lead": 1.42,
+   "z_lead": 1.81,
    "verdict": "keep"
   },
   {
@@ -2317,12 +2325,12 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 2.2,
+   "z_win": 3.29,
    "scores": {
     "damage": 1,
     "support": 1
    },
-   "z_lead": 0.71,
+   "z_lead": 1.3,
    "verdict": "too few"
   },
   {
@@ -2334,11 +2342,11 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": 0.48,
+   "z_win": 0.44,
    "scores": {
     "damage": 5
    },
-   "z_lead": 0.67,
+   "z_lead": 0.61,
    "verdict": "too few"
   },
   {
@@ -2350,13 +2358,13 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": 0.16,
+   "z_win": 0.19,
    "scores": {
     "damage": 5,
     "support": 1,
     "bruiser": 1
    },
-   "z_lead": -0.19,
+   "z_lead": -0.14,
    "verdict": "too few"
   },
   {
@@ -2368,12 +2376,12 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": 0.69,
+   "z_win": 0.6,
    "scores": {
     "damage": 2,
     "bruiser": 2
    },
-   "z_lead": -0.68,
+   "z_lead": -0.76,
    "verdict": "too few"
   },
   {
@@ -2428,15 +2436,15 @@
     1081
    ],
    "points": 1,
-   "both": 29,
-   "z_win": -0.5,
+   "both": 30,
+   "z_win": -0.16,
    "scores": {
-    "damage": 16,
+    "damage": 17,
     "bruiser": 1,
     "support": 2
    },
-   "z_lead": 0.09,
-   "verdict": "too few"
+   "z_lead": 0.37,
+   "verdict": "keep"
   },
   {
    "a": "typhoon",
@@ -2446,14 +2454,14 @@
     1051
    ],
    "points": 1,
-   "both": 21,
-   "z_win": -1.0,
+   "both": 22,
+   "z_win": -0.92,
    "scores": {
     "damage": 10,
     "bruiser": 1,
     "support": 1
    },
-   "z_lead": -0.8,
+   "z_lead": -0.7,
    "verdict": "too few"
   },
   {
@@ -2481,12 +2489,12 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": -1.46,
+   "z_win": -1.79,
    "scores": {
     "support": 1,
     "damage": 3
    },
-   "z_lead": -0.91,
+   "z_lead": -1.01,
    "verdict": "too few"
   },
   {
@@ -2497,13 +2505,13 @@
     1054
    ],
    "points": 1,
-   "both": 10,
-   "z_win": 0.92,
+   "both": 11,
+   "z_win": 1.27,
    "scores": {
-    "damage": 5,
+    "damage": 6,
     "bruiser": 1
    },
-   "z_lead": 0.91,
+   "z_lead": 0.68,
    "verdict": "too few"
   },
   {
@@ -2531,13 +2539,13 @@
    ],
    "points": 1,
    "both": 6,
-   "z_win": -0.61,
+   "z_win": -0.59,
    "scores": {
     "bruiser": 1,
     "damage": 3,
     "support": 1
    },
-   "z_lead": -0.69,
+   "z_lead": -0.65,
    "verdict": "too few"
   },
   {
@@ -2548,14 +2556,14 @@
     1051
    ],
    "points": 1,
-   "both": 36,
-   "z_win": 0.3,
+   "both": 37,
+   "z_win": 0.28,
    "scores": {
     "bruiser": 2,
     "damage": 17,
     "support": 1
    },
-   "z_lead": 1.01,
+   "z_lead": 0.91,
    "verdict": "keep"
   },
   {
@@ -2581,11 +2589,11 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": 0.54,
+   "z_win": 0.34,
    "scores": {
     "damage": 4
    },
-   "z_lead": 0.35,
+   "z_lead": 0.29,
    "verdict": "too few"
   },
   {
@@ -2611,11 +2619,11 @@
    ],
    "points": 1,
    "both": 16,
-   "z_win": 0.44,
+   "z_win": 0.47,
    "scores": {
     "damage": 11
    },
-   "z_lead": -0.23,
+   "z_lead": -0.21,
    "verdict": "too few"
   },
   {
@@ -2626,14 +2634,14 @@
     1051
    ],
    "points": 1,
-   "both": 28,
-   "z_win": 0.48,
+   "both": 29,
+   "z_win": 0.4,
    "scores": {
     "damage": 14,
     "support": 1,
     "bruiser": 1
    },
-   "z_lead": 0.5,
+   "z_lead": 0.49,
    "verdict": "too few"
   },
   {
@@ -2659,12 +2667,12 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": 1.47,
+   "z_win": 1.5,
    "scores": {
     "damage": 3,
     "bruiser": 1
    },
-   "z_lead": 0.81,
+   "z_lead": 0.8,
    "verdict": "too few"
   },
   {
@@ -2676,12 +2684,12 @@
    ],
    "points": 1,
    "both": 12,
-   "z_win": 1.57,
+   "z_win": 1.74,
    "scores": {
     "damage": 5,
     "support": 1
    },
-   "z_lead": 1.25,
+   "z_lead": 1.35,
    "verdict": "too few"
   },
   {
@@ -2707,12 +2715,12 @@
    ],
    "points": 1,
    "both": 12,
-   "z_win": -0.28,
+   "z_win": -0.1,
    "scores": {
     "damage": 9,
     "support": 1
    },
-   "z_lead": -2.34,
+   "z_lead": -2.24,
    "verdict": "too few"
   },
   {
@@ -2724,13 +2732,13 @@
    ],
    "points": 1,
    "both": 9,
-   "z_win": -0.38,
+   "z_win": -0.31,
    "scores": {
     "damage": 6,
     "bruiser": 2,
     "frontline": 1
    },
-   "z_lead": 0.87,
+   "z_lead": 0.94,
    "verdict": "too few"
   },
   {
@@ -2742,13 +2750,13 @@
    ],
    "points": 1,
    "both": 11,
-   "z_win": 0.47,
+   "z_win": 0.48,
    "scores": {
     "damage": 4,
     "bruiser": 3,
     "support": 1
    },
-   "z_lead": -0.61,
+   "z_lead": -0.56,
    "verdict": "too few"
   },
   {
@@ -2775,14 +2783,14 @@
     1054
    ],
    "points": 1,
-   "both": 19,
-   "z_win": -1.14,
+   "both": 20,
+   "z_win": -1.32,
    "scores": {
     "damage": 10,
     "bruiser": 3,
     "support": 1
    },
-   "z_lead": -2.1,
+   "z_lead": -1.95,
    "verdict": "too few"
   },
   {
@@ -2794,11 +2802,11 @@
    ],
    "points": 1,
    "both": 6,
-   "z_win": -0.03,
+   "z_win": -0.07,
    "scores": {
     "damage": 6
    },
-   "z_lead": 0.04,
+   "z_lead": -0.07,
    "verdict": "too few"
   },
   {
@@ -2810,11 +2818,11 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -0.16,
+   "z_win": -0.12,
    "scores": {
     "damage": 5
    },
-   "z_lead": -0.69,
+   "z_lead": -0.83,
    "verdict": "too few"
   },
   {
@@ -2826,12 +2834,12 @@
    ],
    "points": 1,
    "both": 9,
-   "z_win": 0.65,
+   "z_win": 0.86,
    "scores": {
     "support": 1,
     "damage": 8
    },
-   "z_lead": -1.46,
+   "z_lead": -1.16,
    "verdict": "too few"
   },
   {
@@ -2842,14 +2850,14 @@
     1026
    ],
    "points": 1,
-   "both": 9,
-   "z_win": 0.55,
+   "both": 10,
+   "z_win": 0.54,
    "scores": {
     "bruiser": 2,
     "damage": 5,
     "support": 1
    },
-   "z_lead": 1.4,
+   "z_lead": 1.41,
    "verdict": "too few"
   },
   {
@@ -2861,12 +2869,12 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -10.51,
+   "z_win": -10.77,
    "scores": {
     "damage": 1,
     "bruiser": 1
    },
-   "z_lead": -1.32,
+   "z_lead": -1.3,
    "verdict": "too few"
   },
   {
@@ -2878,13 +2886,13 @@
    ],
    "points": 1,
    "both": 8,
-   "z_win": -0.41,
+   "z_win": -0.35,
    "scores": {
     "damage": 5,
     "bruiser": 2,
     "support": 1
    },
-   "z_lead": -0.54,
+   "z_lead": -0.46,
    "verdict": "too few"
   },
   {
@@ -2910,12 +2918,12 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -0.86,
+   "z_win": -0.68,
    "scores": {
     "bruiser": 2,
     "damage": 1
    },
-   "z_lead": -0.32,
+   "z_lead": -0.13,
    "verdict": "too few"
   },
   {
@@ -2984,13 +2992,13 @@
     1015
    ],
    "points": 1,
-   "both": 4,
-   "z_win": -1.63,
+   "both": 5,
+   "z_win": -1.33,
    "scores": {
-    "support": 2,
+    "support": 3,
     "damage": 1
    },
-   "z_lead": -0.48,
+   "z_lead": -0.86,
    "verdict": "too few"
   },
   {
@@ -3002,11 +3010,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 1.21,
+   "z_win": 1.11,
    "scores": {
     "support": 3
    },
-   "z_lead": 0.54,
+   "z_lead": 0.58,
    "verdict": "too few"
   },
   {
@@ -3017,9 +3025,11 @@
     3025
    ],
    "points": 1,
-   "both": 0,
+   "both": 1,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "support": 1
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -3032,12 +3042,12 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -1.29,
+   "z_win": -1.44,
    "scores": {
     "support": 3,
     "damage": 1
    },
-   "z_lead": -0.27,
+   "z_lead": -0.2,
    "verdict": "too few"
   },
   {
@@ -3048,12 +3058,12 @@
     2104
    ],
    "points": 1,
-   "both": 3,
-   "z_win": 2.01,
+   "both": 4,
+   "z_win": 1.99,
    "scores": {
     "support": 3
    },
-   "z_lead": 2.8,
+   "z_lead": 1.16,
    "verdict": "too few"
   },
   {
@@ -3079,12 +3089,12 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -1.0,
+   "z_win": -0.99,
    "scores": {
     "support": 1,
     "damage": 1
    },
-   "z_lead": -0.56,
+   "z_lead": -0.55,
    "verdict": "too few"
   },
   {
@@ -3096,11 +3106,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 1.45,
+   "z_win": 1.26,
    "scores": {
     "support": 3
    },
-   "z_lead": 1.21,
+   "z_lead": 1.09,
    "verdict": "too few"
   },
   {
@@ -3112,11 +3122,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 0.62,
+   "z_win": 0.63,
    "scores": {
     "support": 2
    },
-   "z_lead": 1.45,
+   "z_lead": 1.41,
    "verdict": "too few"
   },
   {
@@ -3128,13 +3138,13 @@
    ],
    "points": 1,
    "both": 16,
-   "z_win": 0.44,
+   "z_win": 0.3,
    "scores": {
     "damage": 4,
     "support": 6,
     "bruiser": 1
    },
-   "z_lead": -0.6,
+   "z_lead": -0.72,
    "verdict": "too few"
   },
   {
@@ -3145,12 +3155,12 @@
     2104
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 3,
+   "z_win": 3.46,
    "scores": {
-    "support": 1
+    "support": 3
    },
-   "z_lead": null,
+   "z_lead": 0.33,
    "verdict": "too few"
   },
   {
@@ -3192,11 +3202,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.2,
+   "z_win": 0.12,
    "scores": {
     "support": 3
    },
-   "z_lead": 0.61,
+   "z_lead": 0.72,
    "verdict": "too few"
   },
   {
@@ -3440,11 +3450,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 4.15,
+   "z_win": 4.11,
    "scores": {
     "damage": 2
    },
-   "z_lead": 1.36,
+   "z_lead": 1.35,
    "verdict": "too few"
   },
   {
@@ -3602,10 +3612,10 @@
     3049
    ],
    "points": 1,
-   "both": 1,
+   "both": 2,
    "z_win": null,
    "scores": {
-    "damage": 1
+    "damage": 2
    },
    "z_lead": null,
    "verdict": "too few"
@@ -3632,13 +3642,13 @@
     3078
    ],
    "points": 1,
-   "both": 3,
-   "z_win": null,
+   "both": 4,
+   "z_win": 1.34,
    "scores": {
     "bruiser": 1,
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": null,
+   "z_lead": 0.97,
    "verdict": "too few"
   },
   {
@@ -3649,10 +3659,10 @@
     3129
    ],
    "points": 1,
-   "both": 1,
+   "both": 2,
    "z_win": null,
    "scores": {
-    "damage": 1
+    "damage": 2
    },
    "z_lead": null,
    "verdict": "too few"
@@ -3680,11 +3690,11 @@
    ],
    "points": 1,
    "both": 8,
-   "z_win": -1.34,
+   "z_win": -1.1,
    "scores": {
     "damage": 7
    },
-   "z_lead": -0.59,
+   "z_lead": -0.51,
    "verdict": "too few"
   },
   {
@@ -3737,12 +3747,13 @@
     3060
    ],
    "points": 1,
-   "both": 3,
-   "z_win": 0.81,
+   "both": 4,
+   "z_win": 0.37,
    "scores": {
-    "damage": 2
+    "damage": 2,
+    "support": 1
    },
-   "z_lead": 1.26,
+   "z_lead": 0.09,
    "verdict": "too few"
   },
   {
@@ -3753,14 +3764,14 @@
     1098
    ],
    "points": 1,
-   "both": 8,
-   "z_win": 1.15,
+   "both": 10,
+   "z_win": 1.63,
    "scores": {
-    "damage": 5,
+    "damage": 7,
     "support": 1,
     "bruiser": 1
    },
-   "z_lead": 0.45,
+   "z_lead": 1.21,
    "verdict": "too few"
   },
   {
@@ -3771,13 +3782,13 @@
     3060
    ],
    "points": 1,
-   "both": 5,
-   "z_win": 2.01,
+   "both": 7,
+   "z_win": 3.05,
    "scores": {
-    "damage": 4,
+    "damage": 6,
     "bruiser": 1
    },
-   "z_lead": 2.16,
+   "z_lead": 3.14,
    "verdict": "too few"
   },
   {
@@ -3789,11 +3800,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 1.17,
+   "z_win": 1.26,
    "scores": {
     "damage": 3
    },
-   "z_lead": 0.03,
+   "z_lead": 0.15,
    "verdict": "too few"
   },
   {
@@ -3818,12 +3829,12 @@
     1098
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 3,
+   "z_win": 4.39,
    "scores": {
-    "damage": 1
+    "damage": 3
    },
-   "z_lead": null,
+   "z_lead": 1.47,
    "verdict": "too few"
   },
   {
@@ -3834,12 +3845,12 @@
     3060
    ],
    "points": 1,
-   "both": 6,
-   "z_win": -0.66,
+   "both": 7,
+   "z_win": -0.76,
    "scores": {
-    "damage": 5
+    "damage": 6
    },
-   "z_lead": 0.03,
+   "z_lead": 0.1,
    "verdict": "too few"
   },
   {
@@ -3866,14 +3877,14 @@
     1098
    ],
    "points": 1,
-   "both": 18,
-   "z_win": -0.22,
+   "both": 20,
+   "z_win": -0.27,
    "scores": {
-    "damage": 11,
+    "damage": 13,
     "support": 2,
     "bruiser": 4
    },
-   "z_lead": 0.39,
+   "z_lead": 0.18,
    "verdict": "too few"
   },
   {
@@ -3885,11 +3896,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -0.57,
+   "z_win": -0.42,
    "scores": {
     "damage": 3
    },
-   "z_lead": -0.21,
+   "z_lead": -0.12,
    "verdict": "too few"
   },
   {
@@ -3915,12 +3926,12 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 1.61,
+   "z_win": 1.58,
    "scores": {
     "damage": 2,
     "support": 1
    },
-   "z_lead": 0.56,
+   "z_lead": 0.53,
    "verdict": "too few"
   },
   {
@@ -3931,12 +3942,12 @@
     1996
    ],
    "points": 1,
-   "both": 3,
-   "z_win": 10.74,
+   "both": 4,
+   "z_win": 10.91,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": 2.21,
+   "z_lead": 2.49,
    "verdict": "too few"
   },
   {
@@ -3979,10 +3990,10 @@
     3048
    ],
    "points": 1,
-   "both": 2,
+   "both": 3,
    "z_win": null,
    "scores": {
-    "damage": 1,
+    "damage": 2,
     "bruiser": 1
    },
    "z_lead": null,
@@ -4013,13 +4024,13 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": 0.05,
+   "z_win": 0.24,
    "scores": {
     "damage": 4,
     "bruiser": 1,
     "support": 1
    },
-   "z_lead": -0.23,
+   "z_lead": -0.24,
    "verdict": "too few"
   },
   {
@@ -4047,11 +4058,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 0.48,
+   "z_win": 0.65,
    "scores": {
     "damage": 2
    },
-   "z_lead": 1.0,
+   "z_lead": 1.23,
    "verdict": "too few"
   },
   {
@@ -4063,11 +4074,11 @@
    ],
    "points": 1,
    "both": 10,
-   "z_win": 0.02,
+   "z_win": 0.05,
    "scores": {
     "damage": 10
    },
-   "z_lead": -0.92,
+   "z_lead": -0.9,
    "verdict": "too few"
   },
   {
@@ -4079,12 +4090,12 @@
    ],
    "points": 1,
    "both": 17,
-   "z_win": -1.71,
+   "z_win": -1.7,
    "scores": {
     "damage": 11,
     "support": 2
    },
-   "z_lead": -1.32,
+   "z_lead": -1.26,
    "verdict": "too few"
   },
   {
@@ -4125,12 +4136,12 @@
     3036
    ],
    "points": 1,
-   "both": 2,
-   "z_win": 1.46,
+   "both": 3,
+   "z_win": 0.94,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": 1.37,
+   "z_lead": 0.47,
    "verdict": "too few"
   },
   {
@@ -4172,11 +4183,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -0.7,
+   "z_win": -0.51,
    "scores": {
     "damage": 3
    },
-   "z_lead": -0.6,
+   "z_lead": -0.4,
    "verdict": "too few"
   },
   {
@@ -4188,11 +4199,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 1.44,
+   "z_win": 1.51,
    "scores": {
     "damage": 2
    },
-   "z_lead": -0.77,
+   "z_lead": 0.28,
    "verdict": "too few"
   },
   {
@@ -4204,14 +4215,14 @@
    ],
    "points": 1,
    "both": 21,
-   "z_win": 0.6,
+   "z_win": 0.48,
    "scores": {
     "damage": 9,
     "bruiser": 1,
     "support": 1,
     "frontline": 1
    },
-   "z_lead": -0.24,
+   "z_lead": -0.1,
    "verdict": "too few"
   },
   {
@@ -4250,12 +4261,13 @@
     3036
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 2,
+   "z_win": -0.37,
    "scores": {
-    "support": 1
+    "support": 1,
+    "frontline": 1
    },
-   "z_lead": null,
+   "z_lead": -0.03,
    "verdict": "too few"
   },
   {
@@ -4267,12 +4279,12 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": -0.99,
+   "z_win": -0.87,
    "scores": {
     "damage": 3,
     "bruiser": 1
    },
-   "z_lead": -1.57,
+   "z_lead": -1.5,
    "verdict": "too few"
   },
   {
@@ -4284,12 +4296,12 @@
    ],
    "points": 1,
    "both": 10,
-   "z_win": 0.39,
+   "z_win": 0.48,
    "scores": {
     "damage": 8,
     "support": 1
    },
-   "z_lead": -0.78,
+   "z_lead": -0.56,
    "verdict": "too few"
   },
   {
@@ -4314,12 +4326,12 @@
     3078
    ],
    "points": 1,
-   "both": 3,
-   "z_win": null,
+   "both": 4,
+   "z_win": 0.06,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": null,
+   "z_lead": -0.4,
    "verdict": "too few"
   },
   {
@@ -4331,11 +4343,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": 0.28,
+   "z_win": 0.25,
    "scores": {
     "damage": 3
    },
-   "z_lead": 0.81,
+   "z_lead": 0.79,
    "verdict": "too few"
   },
   {
@@ -4346,12 +4358,12 @@
     2087
    ],
    "points": 1,
-   "both": 2,
-   "z_win": 0.75,
+   "both": 3,
+   "z_win": 1.32,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": 0.58,
+   "z_lead": 1.25,
    "verdict": "too few"
   },
   {
@@ -4393,11 +4405,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": 0.32,
+   "z_win": 0.28,
    "scores": {
     "damage": 4
    },
-   "z_lead": 0.3,
+   "z_lead": 0.25,
    "verdict": "too few"
   },
   {
@@ -4408,11 +4420,11 @@
     1996
    ],
    "points": 1,
-   "both": 2,
+   "both": 4,
    "z_win": null,
    "scores": {
-    "bruiser": 1,
-    "damage": 1
+    "damage": 3,
+    "bruiser": 1
    },
    "z_lead": null,
    "verdict": "too few"
@@ -4469,14 +4481,14 @@
     1211
    ],
    "points": 1,
-   "both": 10,
-   "z_win": -0.81,
+   "both": 12,
+   "z_win": -0.61,
    "scores": {
-    "damage": 5,
+    "damage": 6,
     "bruiser": 1,
     "support": 1
    },
-   "z_lead": -1.39,
+   "z_lead": -0.45,
    "verdict": "too few"
   },
   {
@@ -4515,12 +4527,12 @@
     1349
    ],
    "points": 1,
-   "both": 4,
-   "z_win": 2.37,
+   "both": 5,
+   "z_win": 2.41,
    "scores": {
-    "damage": 4
+    "damage": 5
    },
-   "z_lead": 0.71,
+   "z_lead": 1.11,
    "verdict": "too few"
   },
   {
@@ -4547,12 +4559,13 @@
     1011
    ],
    "points": 1,
-   "both": 3,
-   "z_win": 0.05,
+   "both": 4,
+   "z_win": -0.01,
    "scores": {
-    "damage": 3
+    "damage": 3,
+    "support": 1
    },
-   "z_lead": -0.38,
+   "z_lead": -0.08,
    "verdict": "too few"
   },
   {
@@ -4564,7 +4577,7 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -0.2,
+   "z_win": -0.19,
    "scores": {
     "damage": 5
    },
@@ -4580,11 +4593,11 @@
    ],
    "points": 1,
    "both": 9,
-   "z_win": -0.38,
+   "z_win": -0.47,
    "scores": {
     "damage": 9
    },
-   "z_lead": 0.22,
+   "z_lead": 0.25,
    "verdict": "too few"
   },
   {
@@ -4633,7 +4646,7 @@
     "support": 1,
     "damage": 4
    },
-   "z_lead": 0.71,
+   "z_lead": 0.7,
    "verdict": "too few"
   },
   {
@@ -4661,12 +4674,12 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 0.75,
+   "z_win": 0.69,
    "scores": {
     "support": 1,
     "damage": 1
    },
-   "z_lead": -0.13,
+   "z_lead": -0.19,
    "verdict": "too few"
   },
   {
@@ -4678,11 +4691,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.37,
+   "z_win": 0.36,
    "scores": {
     "damage": 3
    },
-   "z_lead": -0.62,
+   "z_lead": -0.67,
    "verdict": "too few"
   },
   {
@@ -4693,14 +4706,14 @@
     1211
    ],
    "points": 1,
-   "both": 5,
-   "z_win": 0.04,
+   "both": 6,
+   "z_win": -0.66,
    "scores": {
     "damage": 2,
     "bruiser": 2,
     "support": 1
    },
-   "z_lead": -0.03,
+   "z_lead": -0.52,
    "verdict": "too few"
   },
   {
@@ -4741,12 +4754,12 @@
     1349
    ],
    "points": 1,
-   "both": 3,
-   "z_win": 0.59,
+   "both": 4,
+   "z_win": -0.9,
    "scores": {
-    "damage": 3
+    "damage": 4
    },
-   "z_lead": -0.46,
+   "z_lead": -0.86,
    "verdict": "too few"
   },
   {
@@ -4757,9 +4770,10 @@
     1112
    ],
    "points": 1,
-   "both": 1,
+   "both": 2,
    "z_win": null,
    "scores": {
+    "support": 1,
     "damage": 1
    },
    "z_lead": null,
@@ -4774,11 +4788,11 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -1.88,
+   "z_win": -1.83,
    "scores": {
     "damage": 4
    },
-   "z_lead": -1.38,
+   "z_lead": -1.34,
    "verdict": "too few"
   },
   {
@@ -4795,7 +4809,7 @@
     "damage": 1,
     "support": 1
    },
-   "z_lead": 0.43,
+   "z_lead": 1.05,
    "verdict": "too few"
   },
   {
@@ -4806,10 +4820,10 @@
     1081
    ],
    "points": 1,
-   "both": 7,
+   "both": 8,
    "z_win": null,
    "scores": {
-    "damage": 3
+    "damage": 4
    },
    "z_lead": null,
    "verdict": "too few"
@@ -4882,13 +4896,13 @@
     1081
    ],
    "points": 1,
-   "both": 13,
-   "z_win": -0.79,
+   "both": 14,
+   "z_win": -0.7,
    "scores": {
-    "damage": 12,
+    "damage": 13,
     "support": 1
    },
-   "z_lead": -0.38,
+   "z_lead": -0.13,
    "verdict": "too few"
   },
   {
@@ -4900,11 +4914,11 @@
    ],
    "points": 1,
    "both": 16,
-   "z_win": 0.08,
+   "z_win": -0.0,
    "scores": {
     "damage": 13
    },
-   "z_lead": -0.21,
+   "z_lead": -0.3,
    "verdict": "too few"
   },
   {
@@ -4948,12 +4962,12 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -2.34,
+   "z_win": -2.3,
    "scores": {
     "damage": 2,
     "support": 1
    },
-   "z_lead": -2.11,
+   "z_lead": -2.06,
    "verdict": "too few"
   },
   {
@@ -5022,12 +5036,12 @@
     1081
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 2,
+   "z_win": 0.3,
    "scores": {
-    "damage": 1
+    "damage": 2
    },
-   "z_lead": null,
+   "z_lead": -0.22,
    "verdict": "too few"
   },
   {
@@ -5055,11 +5069,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.39,
+   "z_win": 0.52,
    "scores": {
     "damage": 3
    },
-   "z_lead": 0.2,
+   "z_lead": 0.29,
    "verdict": "too few"
   },
   {
@@ -5115,11 +5129,11 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -0.03,
+   "z_win": -0.12,
    "scores": {
     "damage": 5
    },
-   "z_lead": 0.74,
+   "z_lead": 0.65,
    "verdict": "too few"
   },
   {
@@ -5131,12 +5145,12 @@
    ],
    "points": 1,
    "both": 8,
-   "z_win": -0.94,
+   "z_win": -1.21,
    "scores": {
     "damage": 7,
     "support": 1
    },
-   "z_lead": -1.17,
+   "z_lead": -1.23,
    "verdict": "too few"
   },
   {
@@ -5208,9 +5222,11 @@
     1026
    ],
    "points": 1,
-   "both": 0,
+   "both": 1,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "damage": 1
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -5223,12 +5239,12 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.22,
+   "z_win": 0.28,
    "scores": {
     "bruiser": 2,
     "damage": 1
    },
-   "z_lead": 0.68,
+   "z_lead": 0.7,
    "verdict": "too few"
   },
   {
@@ -5240,11 +5256,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": null,
+   "z_win": 2.25,
    "scores": {
     "bruiser": 1
    },
-   "z_lead": null,
+   "z_lead": 2.05,
    "verdict": "too few"
   },
   {
@@ -5314,11 +5330,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": -1.18,
+   "z_win": -1.12,
    "scores": {
     "damage": 4
    },
-   "z_lead": 0.87,
+   "z_lead": 1.11,
    "verdict": "too few"
   },
   {
@@ -5330,11 +5346,11 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -0.52,
+   "z_win": -0.53,
    "scores": {
     "damage": 4
    },
-   "z_lead": -0.8,
+   "z_lead": -0.81,
    "verdict": "too few"
   },
   {
@@ -5345,12 +5361,12 @@
     1315
    ],
    "points": 1,
-   "both": 2,
-   "z_win": 0.41,
+   "both": 3,
+   "z_win": 0.15,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": 0.16,
+   "z_lead": 0.29,
    "verdict": "too few"
   },
   {
@@ -5362,11 +5378,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -0.76,
+   "z_win": -0.74,
    "scores": {
     "damage": 2
    },
-   "z_lead": -0.27,
+   "z_lead": -0.26,
    "verdict": "too few"
   },
   {
@@ -5378,11 +5394,11 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": 0.61,
+   "z_win": 0.58,
    "scores": {
     "damage": 7
    },
-   "z_lead": -0.75,
+   "z_lead": -0.76,
    "verdict": "too few"
   },
   {
@@ -5394,11 +5410,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.76,
+   "z_win": 0.79,
    "scores": {
     "damage": 2
    },
-   "z_lead": -0.87,
+   "z_lead": -0.86,
    "verdict": "too few"
   },
   {
@@ -5410,11 +5426,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -0.5,
+   "z_win": -0.45,
    "scores": {
     "damage": 3
    },
-   "z_lead": -1.82,
+   "z_lead": -1.77,
    "verdict": "too few"
   },
   {
@@ -5542,11 +5558,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 0.87,
+   "z_win": 0.99,
    "scores": {
     "damage": 2
    },
-   "z_lead": 0.06,
+   "z_lead": 0.03,
    "verdict": "too few"
   },
   {
@@ -5575,12 +5591,12 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -1.07,
+   "z_win": -1.05,
    "scores": {
     "damage": 2,
     "support": 1
    },
-   "z_lead": 0.62,
+   "z_lead": 0.63,
    "verdict": "too few"
   },
   {
@@ -5682,11 +5698,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.95,
+   "z_win": 0.91,
    "scores": {
     "damage": 3
    },
-   "z_lead": 1.62,
+   "z_lead": 1.58,
    "verdict": "too few"
   },
   {
@@ -5698,11 +5714,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -0.96,
+   "z_win": -0.95,
    "scores": {
     "damage": 2
    },
-   "z_lead": -0.4,
+   "z_lead": -0.38,
    "verdict": "too few"
   },
   {
@@ -5785,12 +5801,12 @@
     1027
    ],
    "points": 1,
-   "both": 2,
-   "z_win": -0.71,
+   "both": 3,
+   "z_win": -1.48,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": 0.45,
+   "z_lead": -0.56,
    "verdict": "too few"
   },
   {
@@ -5802,11 +5818,11 @@
    ],
    "points": 1,
    "both": 8,
-   "z_win": -1.05,
+   "z_win": -0.86,
    "scores": {
     "damage": 8
    },
-   "z_lead": 0.02,
+   "z_lead": 0.21,
    "verdict": "too few"
   },
   {
@@ -5823,7 +5839,7 @@
     "damage": 6,
     "support": 1
    },
-   "z_lead": -0.79,
+   "z_lead": -0.78,
    "verdict": "too few"
   },
   {
@@ -5835,11 +5851,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.37,
+   "z_win": 0.53,
    "scores": {
     "damage": 3
    },
-   "z_lead": 2.24,
+   "z_lead": 1.98,
    "verdict": "too few"
   },
   {
@@ -5938,10 +5954,10 @@
     1073
    ],
    "points": 1,
-   "both": 3,
+   "both": 4,
    "z_win": null,
    "scores": {
-    "damage": 3
+    "damage": 4
    },
    "z_lead": null,
    "verdict": "too few"
@@ -5971,7 +5987,7 @@
    ],
    "points": 1,
    "both": 30,
-   "z_win": -0.34,
+   "z_win": -0.32,
    "scores": {
     "damage": 13,
     "support": 1
@@ -6018,11 +6034,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.62,
+   "z_win": 0.65,
    "scores": {
     "damage": 3
    },
-   "z_lead": 0.97,
+   "z_lead": 0.99,
    "verdict": "too few"
   },
   {
@@ -6078,11 +6094,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": 2.09,
+   "z_win": 2.2,
    "scores": {
     "damage": 4
    },
-   "z_lead": 3.63,
+   "z_lead": 3.71,
    "verdict": "too few"
   },
   {
@@ -6108,11 +6124,11 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": 0.16,
+   "z_win": 0.29,
    "scores": {
     "damage": 5
    },
-   "z_lead": -0.2,
+   "z_lead": -0.25,
    "verdict": "too few"
   },
   {
@@ -6168,11 +6184,11 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": 0.28,
+   "z_win": 0.29,
    "scores": {
     "support": 5
    },
-   "z_lead": -0.11,
+   "z_lead": -0.16,
    "verdict": "too few"
   },
   {
@@ -6255,12 +6271,12 @@
     1015
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 2,
+   "z_win": -1.24,
    "scores": {
-    "damage": 1
+    "damage": 2
    },
-   "z_lead": null,
+   "z_lead": -1.28,
    "verdict": "too few"
   },
   {
@@ -6301,12 +6317,12 @@
     2104
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 2,
+   "z_win": -0.42,
    "scores": {
-    "support": 1
+    "support": 2
    },
-   "z_lead": null,
+   "z_lead": 0.22,
    "verdict": "too few"
   },
   {
@@ -6317,10 +6333,11 @@
     1095
    ],
    "points": 1,
-   "both": 1,
+   "both": 2,
    "z_win": null,
    "scores": {
-    "damage": 1
+    "damage": 1,
+    "support": 1
    },
    "z_lead": null,
    "verdict": "too few"
@@ -6361,9 +6378,11 @@
     1015
    ],
    "points": 1,
-   "both": 0,
+   "both": 1,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "damage": 1
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -6406,12 +6425,12 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.81,
+   "z_win": 0.72,
    "scores": {
     "support": 1,
     "damage": 2
    },
-   "z_lead": 1.13,
+   "z_lead": 1.0,
    "verdict": "too few"
   },
   {
@@ -6450,12 +6469,12 @@
     1015
    ],
    "points": 1,
-   "both": 2,
-   "z_win": 9.48,
+   "both": 3,
+   "z_win": 9.32,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": 5.28,
+   "z_lead": 4.31,
    "verdict": "too few"
   },
   {
@@ -6496,9 +6515,11 @@
     2104
    ],
    "points": 1,
-   "both": 0,
+   "both": 1,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "support": 1
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -6511,11 +6532,11 @@
    ],
    "points": 1,
    "both": 6,
-   "z_win": 0.19,
+   "z_win": 0.53,
    "scores": {
     "support": 2
    },
-   "z_lead": 1.47,
+   "z_lead": 1.92,
    "verdict": "too few"
   },
   {
@@ -6542,9 +6563,11 @@
     2104
    ],
    "points": 1,
-   "both": 0,
+   "both": 1,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "support": 1
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -6556,12 +6579,12 @@
     1095
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 2,
+   "z_win": -1.52,
    "scores": {
-    "support": 1
+    "support": 2
    },
-   "z_lead": null,
+   "z_lead": -0.94,
    "verdict": "too few"
   },
   {
@@ -6573,12 +6596,12 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.32,
+   "z_win": -0.03,
    "scores": {
     "support": 1,
     "damage": 2
    },
-   "z_lead": 0.86,
+   "z_lead": 0.8,
    "verdict": "too few"
   },
   {
@@ -6646,11 +6669,11 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": 0.4,
+   "z_win": 0.27,
    "scores": {
     "support": 6
    },
-   "z_lead": 0.46,
+   "z_lead": 0.47,
    "verdict": "too few"
   },
   {
@@ -6662,11 +6685,11 @@
    ],
    "points": 1,
    "both": 17,
-   "z_win": -1.27,
+   "z_win": -1.43,
    "scores": {
     "support": 7
    },
-   "z_lead": -0.68,
+   "z_lead": -0.88,
    "verdict": "too few"
   },
   {
@@ -6677,12 +6700,12 @@
     1095
    ],
    "points": 1,
-   "both": 24,
-   "z_win": 0.51,
+   "both": 25,
+   "z_win": 0.5,
    "scores": {
     "support": 9
    },
-   "z_lead": -0.0,
+   "z_lead": -0.2,
    "verdict": "too few"
   },
   {
@@ -6890,11 +6913,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": 0.82,
+   "z_win": 0.76,
    "scores": {
     "support": 4
    },
-   "z_lead": -0.83,
+   "z_lead": -0.87,
    "verdict": "too few"
   },
   {
@@ -6923,7 +6946,7 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 0.26,
+   "z_win": 0.27,
    "scores": {
     "damage": 2
    },
@@ -6982,12 +7005,12 @@
     1095
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 2,
+   "z_win": -1.4,
    "scores": {
     "support": 1
    },
-   "z_lead": null,
+   "z_lead": -2.76,
    "verdict": "too few"
   },
   {
@@ -6999,11 +7022,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 0.73,
+   "z_win": 0.75,
    "scores": {
     "support": 2
    },
-   "z_lead": -0.66,
+   "z_lead": -0.67,
    "verdict": "too few"
   },
   {
@@ -7059,11 +7082,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -0.33,
+   "z_win": -0.45,
    "scores": {
     "support": 2
    },
-   "z_lead": -4.1,
+   "z_lead": -3.92,
    "verdict": "too few"
   },
   {
@@ -7075,7 +7098,7 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -2.0,
+   "z_win": -1.98,
    "scores": {
     "support": 1,
     "damage": 2
@@ -7119,9 +7142,11 @@
     2104
    ],
    "points": 1,
-   "both": 0,
+   "both": 1,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "support": 1
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -7164,11 +7189,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 1.55,
+   "z_win": 1.68,
    "scores": {
     "support": 2
    },
-   "z_lead": -0.06,
+   "z_lead": -0.07,
    "verdict": "too few"
   },
   {
@@ -7196,11 +7221,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -3.23,
+   "z_win": -3.18,
    "scores": {
     "support": 2
    },
-   "z_lead": -0.31,
+   "z_lead": -0.39,
    "verdict": "too few"
   },
   {
@@ -7212,11 +7237,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 2.46,
+   "z_win": 2.53,
    "scores": {
     "support": 2
    },
-   "z_lead": 1.38,
+   "z_lead": 1.5,
    "verdict": "too few"
   },
   {
@@ -7227,12 +7252,12 @@
     2133
    ],
    "points": 1,
-   "both": 15,
-   "z_win": -0.51,
+   "both": 17,
+   "z_win": -0.74,
    "scores": {
     "support": 7
    },
-   "z_lead": -0.87,
+   "z_lead": -1.05,
    "verdict": "too few"
   },
   {
@@ -7243,12 +7268,12 @@
     3025
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 2,
+   "z_win": -0.26,
    "scores": {
-    "support": 1
+    "support": 2
    },
-   "z_lead": null,
+   "z_lead": -0.97,
    "verdict": "too few"
   },
   {
@@ -7260,12 +7285,12 @@
    ],
    "points": 1,
    "both": 22,
-   "z_win": -1.21,
+   "z_win": -1.32,
    "scores": {
     "support": 8,
     "damage": 1
    },
-   "z_lead": -1.64,
+   "z_lead": -1.74,
    "verdict": "too few"
   },
   {
@@ -7307,11 +7332,11 @@
    ],
    "points": 1,
    "both": 9,
-   "z_win": 1.4,
+   "z_win": 1.56,
    "scores": {
     "support": 5
    },
-   "z_lead": 2.18,
+   "z_lead": 2.21,
    "verdict": "too few"
   },
   {
@@ -7336,13 +7361,13 @@
     2104
    ],
    "points": 1,
-   "both": 15,
-   "z_win": 1.23,
+   "both": 16,
+   "z_win": 1.28,
    "scores": {
     "support": 7,
     "damage": 1
    },
-   "z_lead": 0.58,
+   "z_lead": 0.94,
    "verdict": "too few"
   },
   {
@@ -7370,11 +7395,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 1.8,
+   "z_win": 2.1,
    "scores": {
     "support": 2
    },
-   "z_lead": -0.87,
+   "z_lead": -0.4,
    "verdict": "too few"
   },
   {
@@ -7386,12 +7411,12 @@
    ],
    "points": 1,
    "both": 10,
-   "z_win": -0.13,
+   "z_win": -0.18,
    "scores": {
     "support": 7,
     "damage": 1
    },
-   "z_lead": -1.64,
+   "z_lead": -1.87,
    "verdict": "too few"
   },
   {
@@ -7417,11 +7442,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": null,
+   "z_win": -0.52,
    "scores": {
     "support": 2
    },
-   "z_lead": null,
+   "z_lead": -0.12,
    "verdict": "too few"
   },
   {
@@ -7465,11 +7490,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": null,
+   "z_win": -0.89,
    "scores": {
     "support": 2
    },
-   "z_lead": null,
+   "z_lead": 1.04,
    "verdict": "too few"
   },
   {
@@ -7495,11 +7520,11 @@
    ],
    "points": 1,
    "both": 6,
-   "z_win": 0.69,
+   "z_win": 1.02,
    "scores": {
     "support": 5
    },
-   "z_lead": -0.6,
+   "z_lead": -0.29,
    "verdict": "too few"
   },
   {
@@ -7511,11 +7536,11 @@
    ],
    "points": 1,
    "both": 20,
-   "z_win": -0.67,
+   "z_win": -0.76,
    "scores": {
     "support": 9
    },
-   "z_lead": -0.58,
+   "z_lead": -0.63,
    "verdict": "too few"
   },
   {
@@ -7527,13 +7552,13 @@
    ],
    "points": 1,
    "both": 25,
-   "z_win": 1.41,
+   "z_win": 1.4,
    "scores": {
     "damage": 11,
     "bruiser": 1,
     "support": 1
    },
-   "z_lead": 0.89,
+   "z_lead": 0.73,
    "verdict": "too few"
   },
   {
@@ -7545,11 +7570,11 @@
    ],
    "points": 1,
    "both": 8,
-   "z_win": -1.15,
+   "z_win": -1.24,
    "scores": {
     "damage": 7
    },
-   "z_lead": 1.12,
+   "z_lead": 1.16,
    "verdict": "too few"
   },
   {
@@ -7576,14 +7601,14 @@
     1181
    ],
    "points": 1,
-   "both": 49,
-   "z_win": 0.47,
+   "both": 50,
+   "z_win": 0.43,
    "scores": {
-    "damage": 22,
+    "damage": 23,
     "bruiser": 2,
     "support": 1
    },
-   "z_lead": 0.69,
+   "z_lead": 0.39,
    "verdict": "keep"
   },
   {
@@ -7600,7 +7625,7 @@
     "damage": 3,
     "bruiser": 1
    },
-   "z_lead": 1.21,
+   "z_lead": 1.23,
    "verdict": "too few"
   },
   {
@@ -7617,7 +7642,7 @@
     "damage": 2,
     "support": 1
    },
-   "z_lead": 0.75,
+   "z_lead": 0.72,
    "verdict": "too few"
   },
   {
@@ -7759,12 +7784,12 @@
    ],
    "points": 1,
    "both": 14,
-   "z_win": -0.06,
+   "z_win": -0.09,
    "scores": {
     "damage": 10,
     "support": 1
    },
-   "z_lead": -1.12,
+   "z_lead": -1.17,
    "verdict": "too few"
   },
   {
@@ -7776,12 +7801,12 @@
    ],
    "points": 1,
    "both": 6,
-   "z_win": -0.42,
+   "z_win": -0.49,
    "scores": {
     "damage": 4,
     "bruiser": 2
    },
-   "z_lead": -0.64,
+   "z_lead": -0.67,
    "verdict": "too few"
   },
   {
@@ -7806,13 +7831,13 @@
     1181
    ],
    "points": 1,
-   "both": 62,
-   "z_win": 1.4,
+   "both": 66,
+   "z_win": 1.56,
    "scores": {
-    "damage": 23,
+    "damage": 25,
     "bruiser": 3
    },
-   "z_lead": 2.0,
+   "z_lead": 2.14,
    "verdict": "keep"
   },
   {
@@ -7823,12 +7848,12 @@
     3094
    ],
    "points": 1,
-   "both": 6,
-   "z_win": -0.54,
+   "both": 7,
+   "z_win": -0.79,
    "scores": {
-    "damage": 5
+    "damage": 6
    },
-   "z_lead": 0.25,
+   "z_lead": 0.29,
    "verdict": "too few"
   },
   {
@@ -7855,13 +7880,13 @@
     3129
    ],
    "points": 1,
-   "both": 6,
-   "z_win": -1.14,
+   "both": 7,
+   "z_win": -1.42,
    "scores": {
-    "damage": 5,
+    "damage": 6,
     "bruiser": 1
    },
-   "z_lead": -1.24,
+   "z_lead": -1.13,
    "verdict": "too few"
   },
   {
@@ -7873,12 +7898,12 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -2.16,
+   "z_win": -1.58,
    "scores": {
     "damage": 1,
     "bruiser": 1
    },
-   "z_lead": -1.77,
+   "z_lead": -1.49,
    "verdict": "too few"
   },
   {
@@ -7933,12 +7958,12 @@
     1181
    ],
    "points": 1,
-   "both": 7,
-   "z_win": 0.71,
+   "both": 9,
+   "z_win": 1.13,
    "scores": {
-    "damage": 7
+    "damage": 9
    },
-   "z_lead": -0.35,
+   "z_lead": 0.47,
    "verdict": "too few"
   },
   {
@@ -7949,12 +7974,12 @@
     3094
    ],
    "points": 1,
-   "both": 3,
-   "z_win": 0.07,
+   "both": 4,
+   "z_win": -1.14,
    "scores": {
-    "damage": 3
+    "damage": 4
    },
-   "z_lead": -0.68,
+   "z_lead": -2.13,
    "verdict": "too few"
   },
   {
@@ -7966,12 +7991,12 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": 1.91,
+   "z_win": 1.05,
    "scores": {
     "damage": 1,
     "bruiser": 1
    },
-   "z_lead": 0.37,
+   "z_lead": -0.27,
    "verdict": "too few"
   },
   {
@@ -7982,12 +8007,12 @@
     3129
    ],
    "points": 1,
-   "both": 2,
-   "z_win": null,
+   "both": 3,
+   "z_win": -0.29,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": null,
+   "z_lead": -0.13,
    "verdict": "too few"
   },
   {
@@ -7999,7 +8024,7 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": 1.32,
+   "z_win": 1.3,
    "scores": {
     "damage": 3
    },
@@ -8015,12 +8040,12 @@
    ],
    "points": 1,
    "both": 10,
-   "z_win": 1.31,
+   "z_win": 1.35,
    "scores": {
     "damage": 7,
     "support": 2
    },
-   "z_lead": 0.26,
+   "z_lead": 0.32,
    "verdict": "too few"
   },
   {
@@ -8061,13 +8086,13 @@
     1181
    ],
    "points": 1,
-   "both": 6,
-   "z_win": 1.31,
+   "both": 7,
+   "z_win": 1.6,
    "scores": {
     "damage": 4,
     "bruiser": 1
    },
-   "z_lead": 0.37,
+   "z_lead": 0.53,
    "verdict": "too few"
   },
   {
@@ -8078,13 +8103,13 @@
     3094
    ],
    "points": 1,
-   "both": 2,
-   "z_win": 2.05,
+   "both": 3,
+   "z_win": 0.78,
    "scores": {
-    "damage": 1,
+    "damage": 2,
     "support": 1
    },
-   "z_lead": 0.75,
+   "z_lead": 0.44,
    "verdict": "too few"
   },
   {
@@ -8096,13 +8121,13 @@
    ],
    "points": 1,
    "both": 10,
-   "z_win": 0.38,
+   "z_win": 0.35,
    "scores": {
     "damage": 8,
     "bruiser": 1,
     "support": 1
    },
-   "z_lead": 0.31,
+   "z_lead": 0.28,
    "verdict": "too few"
   },
   {
@@ -8245,12 +8270,12 @@
    ],
    "points": 1,
    "both": 21,
-   "z_win": 0.15,
+   "z_win": 0.11,
    "scores": {
     "damage": 12,
     "bruiser": 1
    },
-   "z_lead": -0.35,
+   "z_lead": -0.37,
    "verdict": "too few"
   },
   {
@@ -8261,14 +8286,14 @@
     1323
    ],
    "points": 1,
-   "both": 17,
-   "z_win": -0.07,
+   "both": 18,
+   "z_win": 0.11,
    "scores": {
     "support": 2,
     "damage": 11,
     "bruiser": 1
    },
-   "z_lead": 0.15,
+   "z_lead": 0.07,
    "verdict": "too few"
   },
   {
@@ -8309,13 +8334,13 @@
     1181
    ],
    "points": 1,
-   "both": 32,
-   "z_win": -0.01,
+   "both": 33,
+   "z_win": 0.31,
    "scores": {
-    "damage": 15,
+    "damage": 16,
     "bruiser": 1
    },
-   "z_lead": -0.39,
+   "z_lead": -0.35,
    "verdict": "keep"
   },
   {
@@ -8343,12 +8368,12 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -4.38,
+   "z_win": -5.32,
    "scores": {
     "damage": 1,
     "support": 1
    },
-   "z_lead": -1.34,
+   "z_lead": -1.32,
    "verdict": "too few"
   },
   {
@@ -8376,11 +8401,11 @@
    ],
    "points": 1,
    "both": 29,
-   "z_win": 0.31,
+   "z_win": 0.39,
    "scores": {
     "damage": 13
    },
-   "z_lead": -1.08,
+   "z_lead": -1.12,
    "verdict": "too few"
   },
   {
@@ -8391,13 +8416,13 @@
     1323
    ],
    "points": 1,
-   "both": 23,
-   "z_win": 0.24,
+   "both": 24,
+   "z_win": 0.28,
    "scores": {
-    "damage": 10,
+    "damage": 11,
     "bruiser": 1
    },
-   "z_lead": 0.58,
+   "z_lead": 0.57,
    "verdict": "too few"
   },
   {
@@ -8425,12 +8450,12 @@
    ],
    "points": 1,
    "both": 78,
-   "z_win": 1.49,
+   "z_win": 1.38,
    "scores": {
     "damage": 34,
     "bruiser": 2
    },
-   "z_lead": 1.9,
+   "z_lead": 1.63,
    "verdict": "keep"
   },
   {
@@ -8442,13 +8467,13 @@
    ],
    "points": 1,
    "both": 7,
-   "z_win": -0.19,
+   "z_win": -0.02,
    "scores": {
     "damage": 5,
     "support": 1,
     "bruiser": 1
    },
-   "z_lead": -0.13,
+   "z_lead": -0.07,
    "verdict": "too few"
   },
   {
@@ -8460,12 +8485,12 @@
    ],
    "points": 1,
    "both": 8,
-   "z_win": 2.14,
+   "z_win": 2.1,
    "scores": {
     "damage": 7,
     "bruiser": 1
    },
-   "z_lead": 3.55,
+   "z_lead": 3.5,
    "verdict": "too few"
   },
   {
@@ -8476,12 +8501,12 @@
     3129
    ],
    "points": 1,
-   "both": 3,
-   "z_win": -0.24,
+   "both": 4,
+   "z_win": -0.52,
    "scores": {
-    "damage": 3
+    "damage": 4
    },
-   "z_lead": -0.4,
+   "z_lead": -0.27,
    "verdict": "too few"
   },
   {
@@ -8548,9 +8573,10 @@
     3049
    ],
    "points": 1,
-   "both": 1,
+   "both": 3,
    "z_win": null,
    "scores": {
+    "damage": 2,
     "support": 1
    },
    "z_lead": null,
@@ -8578,10 +8604,10 @@
     3263
    ],
    "points": 1,
-   "both": 1,
+   "both": 2,
    "z_win": null,
    "scores": {
-    "damage": 1
+    "damage": 2
    },
    "z_lead": null,
    "verdict": "too few"
@@ -8594,12 +8620,12 @@
     3049
    ],
    "points": 1,
-   "both": 5,
+   "both": 7,
    "z_win": 1.15,
    "scores": {
-    "damage": 5
+    "damage": 6
    },
-   "z_lead": 1.8,
+   "z_lead": 1.55,
    "verdict": "too few"
   },
   {
@@ -8712,12 +8738,12 @@
     3049
    ],
    "points": 1,
-   "both": 5,
-   "z_win": 0.47,
+   "both": 6,
+   "z_win": 0.26,
    "scores": {
-    "damage": 2
+    "damage": 3
    },
-   "z_lead": 1.11,
+   "z_lead": 1.21,
    "verdict": "too few"
   },
   {
@@ -8772,12 +8798,12 @@
     3049
    ],
    "points": 1,
-   "both": 5,
-   "z_win": 0.86,
+   "both": 9,
+   "z_win": -0.12,
    "scores": {
-    "damage": 5
+    "damage": 8
    },
-   "z_lead": 2.55,
+   "z_lead": 1.21,
    "verdict": "too few"
   },
   {
@@ -8832,12 +8858,12 @@
     1324
    ],
    "points": 1,
-   "both": 4,
-   "z_win": -2.4,
+   "both": 5,
+   "z_win": -2.16,
    "scores": {
     "support": 4
    },
-   "z_lead": -2.22,
+   "z_lead": -2.6,
    "verdict": "too few"
   },
   {
@@ -8876,9 +8902,12 @@
     3264
    ],
    "points": 1,
-   "both": 0,
+   "both": 2,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "bruiser": 1,
+    "damage": 1
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -8997,7 +9026,7 @@
    "scores": {
     "damage": 3
    },
-   "z_lead": -0.82,
+   "z_lead": -0.83,
    "verdict": "too few"
   },
   {
@@ -9024,9 +9053,11 @@
     2107
    ],
    "points": 1,
-   "both": 0,
+   "both": 1,
    "z_win": null,
-   "scores": null,
+   "scores": {
+    "frontline": 1
+   },
    "z_lead": null,
    "verdict": "too few"
   },
@@ -9039,11 +9070,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": -0.2,
+   "z_win": 0.62,
    "scores": {
     "damage": 4
    },
-   "z_lead": -0.9,
+   "z_lead": -0.5,
    "verdict": "too few"
   },
   {
@@ -9055,12 +9086,12 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -0.96,
+   "z_win": -0.97,
    "scores": {
     "bruiser": 1,
     "damage": 1
    },
-   "z_lead": -1.26,
+   "z_lead": -1.28,
    "verdict": "too few"
   },
   {
@@ -9101,13 +9132,13 @@
     3116
    ],
    "points": 1,
-   "both": 8,
-   "z_win": 0.58,
+   "both": 10,
+   "z_win": 0.88,
    "scores": {
-    "damage": 5,
-    "bruiser": 3
+    "damage": 6,
+    "bruiser": 4
    },
-   "z_lead": 1.34,
+   "z_lead": 1.43,
    "verdict": "too few"
   },
   {
@@ -9132,12 +9163,12 @@
     3016
    ],
    "points": 1,
-   "both": 1,
-   "z_win": null,
+   "both": 2,
+   "z_win": -3.96,
    "scores": {
-    "damage": 1
+    "damage": 2
    },
-   "z_lead": null,
+   "z_lead": -2.62,
    "verdict": "too few"
   },
   {
@@ -9225,11 +9256,11 @@
    ],
    "points": 1,
    "both": 3,
-   "z_win": -1.31,
+   "z_win": -1.53,
    "scores": {
     "damage": 3
    },
-   "z_lead": -2.4,
+   "z_lead": -2.46,
    "verdict": "too few"
   },
   {
@@ -9328,13 +9359,13 @@
     1044
    ],
    "points": 1,
-   "both": 3,
-   "z_win": -0.56,
+   "both": 5,
+   "z_win": -0.37,
    "scores": {
-    "damage": 2,
+    "damage": 4,
     "support": 1
    },
-   "z_lead": -0.29,
+   "z_lead": -0.01,
    "verdict": "too few"
   },
   {
@@ -9361,13 +9392,13 @@
     3163
    ],
    "points": 1,
-   "both": 2,
-   "z_win": 1.87,
+   "both": 3,
+   "z_win": 1.71,
    "scores": {
     "support": 1,
-    "damage": 1
+    "damage": 2
    },
-   "z_lead": 0.78,
+   "z_lead": 1.28,
    "verdict": "too few"
   },
   {
@@ -9411,11 +9442,11 @@
    ],
    "points": 1,
    "both": 2,
-   "z_win": -0.08,
+   "z_win": -0.01,
    "scores": {
     "support": 2
    },
-   "z_lead": -0.04,
+   "z_lead": 0.03,
    "verdict": "too few"
   },
   {
@@ -9427,11 +9458,11 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": -0.87,
+   "z_win": -0.72,
    "scores": {
     "support": 3
    },
-   "z_lead": -0.71,
+   "z_lead": -0.5,
    "verdict": "too few"
   },
   {
@@ -9443,11 +9474,11 @@
    ],
    "points": 1,
    "both": 19,
-   "z_win": 0.75,
+   "z_win": 0.76,
    "scores": {
     "support": 10
    },
-   "z_lead": 0.55,
+   "z_lead": 0.48,
    "verdict": "too few"
   },
   {
@@ -9458,13 +9489,13 @@
     3163
    ],
    "points": 1,
-   "both": 6,
-   "z_win": -1.0,
+   "both": 8,
+   "z_win": -1.01,
    "scores": {
     "support": 5,
     "damage": 1
    },
-   "z_lead": 0.15,
+   "z_lead": -0.15,
    "verdict": "too few"
   },
   {
@@ -9476,12 +9507,12 @@
    ],
    "points": 1,
    "both": 4,
-   "z_win": -0.62,
+   "z_win": -0.72,
    "scores": {
     "support": 2,
     "damage": 1
    },
-   "z_lead": 0.45,
+   "z_lead": 0.41,
    "verdict": "too few"
   },
   {
@@ -9509,12 +9540,12 @@
    ],
    "points": 1,
    "both": 5,
-   "z_win": -0.44,
+   "z_win": -0.48,
    "scores": {
     "support": 4,
     "damage": 1
    },
-   "z_lead": -0.31,
+   "z_lead": -0.52,
    "verdict": "too few"
   },
   {
@@ -9542,13 +9573,13 @@
    ],
    "points": 1,
    "both": 16,
-   "z_win": 0.93,
+   "z_win": 0.95,
    "scores": {
     "support": 7,
     "bruiser": 1,
     "damage": 2
    },
-   "z_lead": 0.0,
+   "z_lead": -0.16,
    "verdict": "too few"
   },
   {
@@ -9559,12 +9590,12 @@
     3163
    ],
    "points": 1,
-   "both": 8,
-   "z_win": -0.65,
+   "both": 9,
+   "z_win": -0.18,
    "scores": {
     "support": 6
    },
-   "z_lead": -0.08,
+   "z_lead": 0.39,
    "verdict": "too few"
   }
  ]

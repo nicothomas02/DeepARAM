@@ -53,6 +53,9 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/converter-flips.json
   ${ENGINE_WEB_DATA}/sim-kit-short.json
   ${ENGINE_WEB_DATA}/augment-opens.json
+  ${ENGINE_WEB_DATA}/converter-beats.json
+  ${ENGINE_WEB_DATA}/style-aug-shift.json
+  ${ENGINE_WEB_DATA}/augment-rounds.json
   ${ENGINE_WEB_DATA}/grit-stacks.json
   ${ENGINE_WEB_DATA}/crit-overcap.json
   ${ENGINE_WEB_DATA}/kit-lists.json
@@ -64,6 +67,8 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/part-ranks.json
   ${ENGINE_WEB_DATA}/elixir-values.json
   ${ENGINE_WEB_DATA}/heal-profile.json
+  ${ENGINE_WEB_DATA}/cc-profile.json
+  ${ENGINE_WEB_DATA}/shield-profile.json
   ${ENGINE_WEB_DATA}/dctc-strength.json
   ${ENGINE_WEB_DATA}/item-buy-slot.json
   ${ENGINE_WEB_DATA}/core-strictness.json

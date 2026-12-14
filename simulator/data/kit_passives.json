@@ -229,9 +229,11 @@
  },
  "Zac": {
   "effects": {
-   "w_cdr_on_cast_hit": 1
+   "w_cdr_on_cast_hit": 1,
+   "goo_heal_max_hp_l1": 0.04,
+   "goo_heal_max_hp_l18": 0.08
   },
-  "why": "Goo: each ability that hits drops a chunk; picking it up takes 1s off Unstable Matter"
+  "why": "Goo: each ability that hits drops a chunk; picking it up takes 1s off Unstable Matter; reabsorbing a chunk restores 4-8% max Health by level (bin ZacPassiveChunkDrop HealPercent; tooltip 'Each time Zac hits an enemy with an Ability, he sheds a chunk of Goo that can be reabsorbed to restore ... Max Health'). ASSUMPTION, as for the W cut: one chunk per cast that hits, and Zac picks it up"
  },
  "Olaf": {
   "stats": {
@@ -251,12 +253,13 @@
   },
   "effects": {
    "stack_on": 3,
+   "stack_per_target": 1,
    "stack_max": 12,
    "stack_duration": 5,
    "stack_ad_l1": 1.8,
    "stack_ad_l18": 15.0
   },
-  "why": "Determination: a stack per hit on a champion (5s, up to 12), each 1.5-2.8% AD, doubled at 12 stacks (about 15 AD a stack at 18 counting the doubling evenly); Grim Deliverance passive: 30% armor penetration"
+  "why": "Determination: a stack per champion hit by each attack and ability (5s, up to 12; League wiki Cultivation of War), each 1.5-2.8% AD, doubled at 12 stacks (about 15 AD a stack at 18 counting the doubling evenly); Grim Deliverance passive: 30% armor penetration"
  },
  "Hecarim": {
   "stats": {
@@ -273,9 +276,13 @@
  },
  "Annie": {
   "effects": {
-   "magic_pen_pct_kit": 0.2
+   "magic_pen_pct_kit": 0.2,
+   "cast_cc_every": 4,
+   "cast_stun": 1.25,
+   "cast_stun_lv6": 0.25,
+   "cast_stun_lv11": 0.25
   },
-  "why": "Summon: Tibbers passive: 20% magic penetration at rank 3 (RPercentPenBuff)"
+  "why": "Summon: Tibbers passive: 20% magic penetration at rank 3 (RPercentPenBuff); Pyromania: every ability cast adds a stack, and at 4 (MaxStacks) her next ability that hits stuns for 1.25 s, +0.25 at levels 6 and 11 (StunDuration breakpoints, game file AnniePassive)"
  },
  "Azir": {
   "effects": {
@@ -298,9 +305,15 @@
   "effects": {
    "ad_per_bonus_hp": 0.032,
    "regen_max_hp_l1": 0.0008,
-   "regen_max_hp_l18": 0.0046
+   "regen_max_hp_l18": 0.0046,
+   "w_gray_window": 3,
+   "w_gray_early": 0.75,
+   "w_gray_store_early_l1": 0.8,
+   "w_gray_store_early_l18": 0.95,
+   "w_gray_store": 0.25,
+   "w_gray_heal": 1
   },
-  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health. Goes Where He Pleases: regenerates MaxHealthRegen max Health every 5 seconds (bin: 0.4% at level 1 to 2.3% at 18), as a share per second; straight line between levels 1 and 18, while the game's curve is lower in mid levels (level 11: 1.15% real vs 1.5% here)"
+  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health. Goes Where He Pleases: regenerates MaxHealthRegen max Health every 5 seconds (bin: 0.4% at level 1 to 2.3% at 18), as a share per second; straight line between levels 1 and 18, while the game's curve is lower in mid levels (level 11: 1.15% real vs 1.5% here); Heart Zapper (W, bin DrMundoW): stores 80-95% (by level) of the damage taken in its first 0.75 s and 25% for the rest of its 3 s as gray health; the recast restores 100% of it when it hits a champion (GrayHealthBigMod; 50% otherwise). ASSUMPTION: recast at the end of the 3 s, hitting a champion"
  },
  "Viego": {
   "effects": {
@@ -383,9 +396,10 @@
  },
  "Kalista": {
   "effects": {
-   "attack_rate": 0.57
+   "attack_rate": 0.57,
+   "attack_dash": 1
   },
-  "why": "Attack rate 0.57 refit 2026-12-06 with Rend growing per spear (per_stack_calc): both split halves of her 52 archive players fit the same rate (0.55-0.56 seed 7, 0.59-0.60 seed 8), each half's gap under 0.15 points from the other's fit; at 0.45 the held-out half sat 2.8-3.9 points below real. Her physical share drifts from real as the rate rises (-2.4 points at 0.45, -2.9 at 0.57), past the 0.3 tolerance, so part of her gap is still kit (likely on-hit magic high next to her physical damage). Before: attack rate 0.45 from Kalista's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (52 players) the team damage share gap is +13.4, +9.8, +6.5 and +2.4 points at rates 1.0, 0.8, 0.65 and 0.5, and +0.3 at 0.45. Physical share (real 82%) is 81% at 1.0 and 82% at 0.45 (her kit is almost all physical, so it barely moves). With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
+  "why": "Attack rate 0.57 refit 2026-12-06 with Rend growing per spear (per_stack_calc): both split halves of her 52 archive players fit the same rate (0.55-0.56 seed 7, 0.59-0.60 seed 8), each half's gap under 0.15 points from the other's fit; at 0.45 the held-out half sat 2.8-3.9 points below real. Her physical share drifts from real as the rate rises (-2.4 points at 0.45, -2.9 at 0.57), past the 0.3 tolerance, so part of her gap is still kit (likely on-hit magic high next to her physical damage). Before: attack rate 0.45 from Kalista's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (52 players) the team damage share gap is +13.4, +9.8, +6.5 and +2.4 points at rates 1.0, 0.8, 0.65 and 0.5, and +0.3 at 0.45. Physical share (real 82%) is 81% at 1.0 and 82% at 0.45 (her kit is almost all physical, so it barely moves). With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py attack_dash: Martial Poise, she dashes with every attack (League wiki), which sets off dash augments (Swift and Safe, Earthwake, Outlaw's Grit)."
  },
  "Ashe": {
   "effects": {
@@ -544,5 +558,33 @@
    "form_attack_range": 500
   },
   "why": "Transform (JayceStanceHtG): R swaps Mercury Hammer and Mercury Cannon, each form with its own Q, W and E on their own cooldowns (the variants in champion_overrides.json); he turns when his form's abilities are down and the other form has one up. Fights open in Cannon Form, poking before the engage (an assumption: the game data doesn't say which form a fight starts in). Cannon Form attacks from 500 (125 + RangedFormRangeIncrease 375, form_attack_range); Transform's next-attack bonuses are left out. Form choice (Nico 2026-12-06): players poke in Cannon Form and take Hammer only when jumped on or to catch an enemy out (one held in crowd control), then go back once the hammer abilities are spent (form_ranged 2: the toggled form is the ranged one). Thresholds are assumptions: jumped on = an enemy within 300 units plus both hitboxes; caught out = the target is held in crowd control or below 35% health."
+ },
+ "Vex": {
+  "effects": {
+   "cast_cc_cd": 25,
+   "cast_cc_cd_lv6": -3,
+   "cast_cc_cd_lv11": -3,
+   "cast_cc_cd_lv16": -3,
+   "cast_fear": 0.75,
+   "cast_fear_lv6": 0.25,
+   "cast_fear_lv9": 0.25,
+   "cast_fear_lv13": 0.25
+  },
+  "why": "Doom 'n Gloom: when Doom is up her next ability that hits fears for 0.75 s, +0.25 at levels 6, 9 and 13 (FearDuration); Doom comes back after 25 s, -3 at levels 6, 11 and 16 (DoomCD; game file VexP). ASSUMPTION: Gloom's cooldown cut (25% per marked champion hit, after enemies dash) is left out, so Doom comes back no sooner than its cooldown"
+ },
+ "Kennen": {
+  "effects": {
+   "mark_stun": 1.25,
+   "mark_stun_again": 0.5,
+   "mark_stun_marks": 3,
+   "mark_window": 6
+  },
+  "why": "Mark of the Storm: each ability hit marks the enemy for 6 s (MarkDuration); the third mark stuns it for 1.25 s (StunDuration), or 0.5 s if it was stunned by the marks in the last 6 s (ReducedStunDuration, DiminishingReturnDuration; game file KennenPassive). Slicing Maelstrom's 6 bolts mark 6 times (marks in champion_overrides.json). ASSUMPTION: Electrical Surge's every-5th-attack mark is left out, and all of a cast's marks land at once"
+ },
+ "Graves": {
+  "effects": {
+   "sword_attack_mult": 1.5
+  },
+  "why": "New Destiny (bin GravesPassive): each attack fires 4 bullets; the first on a target deals SingleBulletDamage, each later one a third of it (MultiBulletDamage = 0.333 x single), and bullets stop on the first unit hit. The simulator's attack stands for about 2 bullets landing at range (as Quickdraw's note: about 2 pellets hit per attack). With Draw Your Sword he fights in melee range, where all 4 land, as one damage instance (Nico 2026-12-12: 'graves guarantees all pellets hit', 'Graves pellets become one instance'), so on-hit effects apply once: (1 + 3 x 0.333) / (1 + 0.333) = 1.5 times the attack. ASSUMPTION: 2 of 4 bullets at range"
  }
 }

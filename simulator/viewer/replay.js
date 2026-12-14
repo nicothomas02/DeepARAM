@@ -216,7 +216,9 @@
     showPlay(true);
     // Titles ("the Loose Cannon") are English only, so other languages show the name alone.
     $("title").textContent = champ.name;
-    $("total").textContent = fight.duration.toFixed(1);
+    // The clock reads the fight's own length, as "This fight" does (site review 2026-12-12: 12.4 s there, 16.4 s here):
+    // a fight that ends with your death plays on a few seconds after it (prepare), with the clock stopped at the end.
+    $("total").textContent = fight.length.toFixed(1);
     try { history.replaceState(null, "", "#" + champ.id); } catch (e) { /* sandboxed */ }
     renderBuild();
     renderAbilities();
@@ -2024,6 +2026,10 @@
   track.addEventListener("pointerup", () => { dragging = false; });
 
   // ---------- 3D models ----------
+  // Enemy models already asked for in this fight (prefetchModels), and how many seconds of the fight ahead to fetch.
+  /** @type {Set<string>} */
+  const modelsAhead = new Set();
+  const MODELS_AHEAD = 6;
   // Starts loading every champion's model (and drops the last fight's).
   function teamModels() {
     const M = window.Models3D;
@@ -2049,7 +2055,10 @@
     const M = window.Models3D;
     if (!M || !M.ok || !champ) return;
     const id = champ.id;
-    M.setFight(id, trace.fight.team).then((ok) => {
+    // Only your champion here: a replay's enemies (up to 32, one after another) load just before they come in
+    // (prefetchModels). Loading them all at once downloaded 10 to 40 MB of models on every visit.
+    modelsAhead.clear();
+    M.setFight(id, []).then((ok) => {
       if (!champ || champ.id !== id) return;
       modelMode = ok;
       video.pause();
@@ -2058,6 +2067,19 @@
         ? T("Click an ability (or press Q, W, E, R) and your champion casts it in the arena.")
         : T("No model for this champion yet, so casts play the ability's preview instead.");
     });
+  }
+  // The models of the enemies who come in within the next few seconds of the fight (more at a faster speed),
+  // so each one is there when it arrives without fetching the ones who come in later, or never once the
+  // visitor moves on. Each champion is asked for once per fight (models3d.js keeps what it loaded).
+  /** @param {number} time */
+  function prefetchModels(time) {
+    const M = window.Models3D;
+    if (!FULL || !M || !M.ok || !fight) return;
+    const until = time + MODELS_AHEAD * Math.max(1, speed);
+    for (const sp of fight.spawns.values()) {
+      const key = String(sp.x).toLowerCase();
+      if (sp.t <= until && !modelsAhead.has(key)) { modelsAhead.add(key); M.prefetch(sp.x); }
+    }
   }
   // Ability button or key: the model's animation, or the clip without a model.
   /** @param {string} slot */
@@ -2443,6 +2465,13 @@
   }
 
   // ---------- side panels ----------
+  /** Whether the enemies came in one after another (each at its own moment, as with one enemy per fight) rather than
+   *  several together. They can overlap: the next one arrives on a schedule, not when the last falls.
+   *  @param {SimFight} f */
+  function oneByOne(f) {
+    const at = f.events.filter((e) => e.k === "spawn").map((e) => e.t.toFixed(2));
+    return new Set(at).size === at.length;
+  }
   function renderBuild() {
     const b = $("build"); b.textContent = "";
     for (const it of trace.build.items) {
@@ -2464,7 +2493,9 @@
       [T("Time alive"), T("{n} s", { n: (sm.time_alive || 0).toFixed(1) })],
       [T("Kills / min"), sm.kills_per_minute.toFixed(1)],
       [T("This fight"), T("{n} s", { n: f.duration.toFixed(1) })],
-      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.length === 1 ? enemyName(f.team[0]) : T("vs {n} champions", { n: f.team.length })],
+      // One after another (a 1v1 replay brings its opponents in one by one, site review 2026-12-12: "vs 5 champions"
+      // read as five at once) or several together.
+      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.length === 1 ? enemyName(f.team[0]) : oneByOne(fight) ? T("{n} opponents, one after another", { n: f.team.length }) : T("vs {n} champions", { n: f.team.length })],
     ];
     const box = $("stats"); box.textContent = "";
     for (const [k, v] of st) {
@@ -3391,12 +3422,13 @@
         }
         mapEvents(before, t);
       }
+      prefetchModels(t);
       syncAmbience();
       const s = drawArena(t, reduceMotion ? 0 : dt);
       drawPlayhead();
       drawCooldowns(t);
       renderBars(s);
-      $("now").textContent = t.toFixed(1);
+      $("now").textContent = Math.min(t, fight.length).toFixed(1);
     }
     lastWork = performance.now() - now;
     requestAnimationFrame(frame);

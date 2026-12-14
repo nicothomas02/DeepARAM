@@ -138,6 +138,7 @@ class Tracker {
 
   std::optional<size_t> card_at(double x, double y_rel) const;
   bool unread_slot(double x, double y_rel) const;
+  std::optional<int64_t> title_at(double now, double x, const Ids& cards) const;
   void accept(double now, Ids ids);
   void gone(double now, std::optional<std::pair<double, double>> cursor);
   bool count_close(const Ids& cards);
@@ -170,6 +171,8 @@ class Tracker {
   std::optional<Click> last_click_;
   // a pick-zone click on a card place with no card read there: the screen's cards then, and when
   std::optional<std::pair<Ids, double>> unread_click_;
+  // the card such a pick click landed on, from a title read alone at that place (Katarina 2026-12-10, round 2)
+  std::optional<std::pair<Ids, int64_t>> unread_card_;
   std::vector<CardClick> card_clicks_;
   std::vector<Early> early_clicks_;
   double low_at_;

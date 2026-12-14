@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RULES, offerWeightsFor, rankAugments, rerollAdvice, rerolledBetween, type Picks } from "@/lib/engine/build-engine";
+import { OFFER_SLOPE, RULES, offerWeightsFor, partnerOdds, partnerPicks, rankAugments, rerollAdvice, rerolledBetween, roundsOf, screenRound, type Picks } from "@/lib/engine/build-engine";
 
 // Augment reroll review (2026-11-28, thread "Check if reroll advice is right"): the reroll calls checked against the
 // app's own card reads (DeepARAM-PC archive/offers.jsonl, 42 single rerolls on 65 screens). The draw model held
@@ -104,7 +104,7 @@ describe("reroll advice", () => {
     // G0 has the highest pick rate of the 14 Gold rows, G11 the lowest
     expect(w(200)).toBeGreaterThan(1);
     expect(w(211)).toBeLessThan(1);
-    expect(w(200) - w(211)).toBeLessThanOrEqual(0.84 + 1e-9);
+    expect(w(200) - w(211)).toBeLessThanOrEqual(OFFER_SLOPE + 1e-9);
     // weighting toward the stronger (more picked) augments raises the expected reroll
     const ranked = rankAugments(picks, "Ashe", []);
     const offered = [209, 210, 211].map((id) => ranked.find((a) => a.id === id)!);
@@ -141,5 +141,40 @@ describe("reroll advice", () => {
     expect(rerolledBetween([1, 2, 3], [1, 2, 3])).toEqual([]);
     expect(rerolledBetween([], [1, 2, 3])).toEqual([]);
     expect(rerolledBetween([1, 2, 3, 4], [1, 2, 3, 9])).toEqual([4, 9]); // Maestro's 4 cards
+  });
+
+  it("draws and combo odds follow the rounds an augment can be offered in (roundGates)", () => {
+    // Phenomenal Evil is only offered on the first two screens, Bread And Jam only on the last two (augment-rounds.json)
+    const rp: Picks = {
+      augments: { "1": ["Phenomenal Evil", "gold"], "2": ["Bread And Jam", "gold"], "3": ["A", "gold"], "4": ["B", "gold"], "5": ["C", "gold"], "6": ["D", "gold"], "7": ["E", "gold"], "8": ["F", "gold"], "9": ["G", "gold"], "10": ["H", "gold"] },
+      champions: { Lux: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((id) => [id, 0.06 - id * 0.005, 50, 0, 0.5, 0.1] as [number, number, number, number, number, number]) },
+      pairs: {}, styles: {},
+    } as unknown as Picks;
+    expect(roundsOf(rp, 1)).toEqual([1, 2]);
+    expect(roundsOf(rp, 3)).toBeUndefined();
+    expect(screenRound(0)).toBe(1);
+    expect(screenRound(2)).toBe(3);
+    expect(screenRound(2, { extraScreen: true })).toBeNull();
+    // picks left that can still show it: on the first screen, Phenomenal Evil only the second; from the second, none
+    expect(partnerPicks(0, "gold", { rounds: [1, 2] })).toBe(1);
+    expect(partnerPicks(1, "gold", { rounds: [1, 2] })).toBe(0);
+    expect(partnerPicks(1, "gold", { rounds: [3, 4] })).toBe(2);
+    expect(partnerOdds(1, "gold", 10, { rounds: [1, 2] })).toBe(0);
+    expect(partnerOdds(1, "gold", 10, { rounds: [3, 4] })).toBeCloseTo(partnerOdds(1, "gold", 10), 12);
+    // a screen's draw pool holds only its round's augments: round 1 draws 6 of the 7 gold cards not on screen (no
+    // Bread And Jam), round 3 another 6 (no Phenomenal Evil)
+    const offered = [6, 7, 8].map((id) => ({ id }));
+    const r1 = rerollAdvice(rp, rankAugments(rp, "Lux", []), offered, [])!;
+    const r3 = rerollAdvice(rp, rankAugments(rp, "Lux", [91, 92]), offered, [91, 92])!;
+    // Phenomenal Evil (the best card in the pool) beats the offered best only in round 1; Bread And Jam only in round 3
+    expect(r1.beats).toBeCloseTo(4 / 6, 9); // pool: 1,3,4,5 beat the best offered card (6); Bread And Jam is out
+    expect(r3.beats).toBeCloseTo(4 / 6, 9); // pool: 2,3,4,5 beat it; Phenomenal Evil is out
+    RULES.roundGates.on = false;
+    try {
+      const all = rerollAdvice(rp, rankAugments(rp, "Lux", [91, 92]), offered, [91, 92])!;
+      expect(all.beats).toBeCloseTo(5 / 7, 9);
+    } finally {
+      RULES.roundGates.on = true;
+    }
   });
 });

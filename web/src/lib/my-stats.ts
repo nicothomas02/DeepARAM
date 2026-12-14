@@ -1,7 +1,8 @@
 // My Stats on /account (components/AppStats.tsx), from the games the DeepARAM app saved to this account: the totals,
 // every champion played, and one champion's own games, augments and items. No data imports, so it runs in the browser.
 
-import { grade, lowerBound, type Graded } from "./deepscore";
+import { grade, gradeAgainst, lowerBound, type Graded } from "./deepscore";
+import { playParts, playScore } from "./play-score";
 import { setOf } from "./sets";
 
 export type MyStats = {
@@ -46,10 +47,56 @@ export function personalScores(picks: { n: number; w: number }[], mean: number):
   return grade(picks.map((p) => lowerBound(p.w / Math.max(1, p.n), p.n, mean, PERSONAL_PRIOR)));
 }
 
-type Tally = { n: number; w: number; k: number; d: number; a: number; dmg: number; secs: number; last: number };
-const empty = (): Tally => ({ n: 0, w: 0, k: 0, d: 0, a: 0, dmg: 0, secs: 0, last: 0 });
+/** Pseudo-games of an average game added to each champion's results and contribution parts (lib/play-score.ts), so
+ *  a few good games don't lift a champion on their own. Each is game-to-game noise over the real spread between the
+ *  player's champions (empirical Bayes, research/personal-score/shrink.py): results settle faster than contribution. */
+export const PLAY_PRIOR = { res: 6, con: 13 } as const;
+/** One game's spread on each part (takedowns, fewer deaths; damage, taken, healing): each average is ranked on the
+ *  low end of its likely range (one spread over the root of games), as the win-rate part is (lib/deepscore.ts
+ *  lowerBound), so champions with few games sit lower instead of riding one or two big games. */
+const PLAY_SPREAD = { res: [0.98, 0.91], con: [1.21, 0.65, 1.27] } as const;
+
+const zs = (v: number[]) => {
+  const m = v.reduce((a, b) => a + b, 0) / v.length;
+  const sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length) || 1;
+  return v.map((x) => (x - m) / sd);
+};
+/** Several columns put on one scale across the list each, averaged, then put on one scale again. */
+const zMean = (cols: number[][]) => {
+  const zc = cols.map(zs);
+  return zs(zc[0].map((_, i) => zc.reduce((a, c) => a + c[i], 0) / zc.length));
+};
+
+/** Champion DeepScore in balanced thirds (Nico 2026-12-11: "make sure personal champ deepscores aren't
+ *  overweighting anything"): win rate (as personalScores), results (takedowns, fewer deaths) and contribution
+ *  (damage, damage taken, healing, leaning to the champion's usual role), the last two against other players on that
+ *  champion and build (lib/play-score.ts playParts). Every part is put on one scale across the list, so none outweighs
+ *  the others; games played only decide how far each champion is trusted. The edge stays the win-rate one.
+ *  Falls back to personalScores when no game can be compared. research/personal-score/balance_eq.py. */
+export function blendedScores(picks: { n: number; w: number; pn: number; res: number[]; con: number[] }[], mean: number): Graded[] {
+  const wins = picks.map((p) => lowerBound(p.w / Math.max(1, p.n), p.n, mean, PERSONAL_PRIOR));
+  const base = gradeAgainst(wins, wins);
+  if (picks.length < 2 || !picks.some((p) => p.pn > 0)) return base;
+  const avg = (key: "res" | "con", i: number) =>
+    picks.map((p) => p[key][i] / (p.pn + PLAY_PRIOR[key]) - PLAY_SPREAD[key][i] / Math.sqrt(p.pn + PLAY_PRIOR[key]));
+  const results = zMean([avg("res", 0), avg("res", 1)]);
+  const contribution = zMean([avg("con", 0), avg("con", 1), avg("con", 2)]);
+  const zw = zs(wins);
+  return grade(zw.map((w, i) => w + results[i] + contribution[i])).map((g, i) => ({ ...g, edge: base[i].edge }));
+}
+
+type Tally = { n: number; w: number; k: number; d: number; a: number; dmg: number; secs: number; last: number; play: number; pn: number; res: number[]; con: number[] };
+const empty = (): Tally => ({ n: 0, w: 0, k: 0, d: 0, a: 0, dmg: 0, secs: 0, last: 0, play: 0, pn: 0, res: [0, 0], con: [0, 0, 0] });
 function add(t: Tally, { g, p }: Mine) {
   t.n++;
+  const ps = playScore(p.championId, p.stats, g.gameDuration);
+  const parts = ps === null ? null : playParts(p.championId, p.stats, g.gameDuration);
+  if (ps !== null && parts) {
+    t.play += ps;
+    t.pn++;
+    parts.results.forEach((v, i) => (t.res[i] += v));
+    parts.contribution.forEach((v, i) => (t.con[i] += v));
+  }
   if (p.stats.win) t.w++;
   t.k += p.stats.kills;
   t.d += p.stats.deaths;
@@ -75,7 +122,7 @@ export function summary(games: HistoryGame[], me: string, alias: (id: number) =>
   }
   const rate = all.w / all.n;
   const rows = [...champs].map(([id, c]) => ({ id, alias: alias(id) ?? "", ...c, kda: kda(c) }));
-  const scores = personalScores(rows, rate);
+  const scores = blendedScores(rows, rate);
   return {
     games: all.n,
     wins: all.w,
@@ -87,8 +134,54 @@ export function summary(games: HistoryGame[], me: string, alias: (id: number) =>
       .sort(newestFirst)
       .slice(0, recent)
       .map((x) => ({ id: x.g.gameId ?? x.g.gameCreation, win: x.p.stats.win, champ: alias(x.p.championId) ?? "" })),
+    /** Average play score over every game that has one: Play columns show each champion and game against it. */
+    playMean: all.pn ? all.play / all.pn : 0,
     champions: rows.map((c, i) => ({ ...c, deepScore: scores[i].deepScore, edge: scores[i].edge })),
   };
+}
+
+/** Between-champion spread of each part of the balanced champion DeepScore (win rate; results and contribution, each
+ *  the mean of its columns), from research/personal-score/shrink.py: one game's parts weighted like the champion
+ *  score, so a trend moves with the same mix as the score itself. */
+const PART_SPREAD = { win: 0.08, res: 0.26, con: 0.21 } as const;
+/** Fewest games on each side of a trend, and how many standard errors a change needs: 2.5 keeps chance arrows under one
+ *  across the ~30 champions that usually qualify (at 2, about one and a half would be noise). */
+const TREND_MIN = 5;
+const TREND_Z = 2.5;
+
+export type ScoreTrend = { dir: "up" | "down"; set: string; recent: number; before: number };
+
+/** Champion DeepScore trend: each champion's games in the newest set you played against its games before, on the
+ *  balanced score's own mix of win, results and contribution (not win rate alone). Only changes beyond noise for the
+ *  games played (TREND_Z standard errors) get a direction; others are left out. */
+export function scoreTrends(games: HistoryGame[], me: string): Map<number, ScoreTrend> {
+  const out = new Map<number, ScoreTrend>();
+  const list = mine(games, me);
+  const newest = list.reduce<Mine | null>((a, x) => (!a || x.g.gameCreation > a.g.gameCreation ? x : a), null);
+  const set = newest ? setOfGame(newest.g) : null;
+  if (!set) return out;
+  const by = new Map<number, { recent: number[]; before: number[] }>();
+  for (const { g, p } of list) {
+    const parts = playParts(p.championId, p.stats, g.gameDuration);
+    if (!parts) continue;
+    const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+    const v = ((p.stats.win ? 1 : 0) - 0.5) / PART_SPREAD.win + mean(parts.results) / PART_SPREAD.res + mean(parts.contribution) / PART_SPREAD.con;
+    const c = by.get(p.championId) ?? { recent: [], before: [] };
+    (setOfGame(g) === set ? c.recent : c.before).push(v);
+    by.set(p.championId, c);
+  }
+  const stat = (v: number[]) => {
+    const m = v.reduce((a, b) => a + b, 0) / v.length;
+    return { m, v: v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1) };
+  };
+  for (const [id, c] of by) {
+    if (c.recent.length < TREND_MIN || c.before.length < TREND_MIN) continue;
+    const r = stat(c.recent);
+    const b = stat(c.before);
+    const se = Math.sqrt(r.v / c.recent.length + b.v / c.before.length);
+    if (Math.abs(r.m - b.m) > TREND_Z * se) out.set(id, { dir: r.m > b.m ? "up" : "down", set, recent: c.recent.length, before: c.before.length });
+  }
+  return out;
 }
 
 const AUGMENT_SLOTS = [1, 2, 3, 4, 5, 6] as const;
@@ -96,19 +189,23 @@ const ITEM_SLOTS = [0, 1, 2, 3, 4, 5, 6] as const;
 
 /** One champion's games: totals against the player's other games, its augments and finished items (`known` says
  *  which item ids count) with their own DeepScores, and every game, newest first. Null if they haven't played it. */
-export function championStats(games: HistoryGame[], me: string, championId: number, known: (item: number) => boolean) {
+export function championStats(games: HistoryGame[], me: string, championId: number, known: (item: number) => boolean, tierOf: (item: number) => string = () => "") {
   const list = mine(games, me);
   const on = list.filter((x) => x.p.championId === championId).sort(newestFirst);
   if (!on.length) return null;
   const t = empty();
   on.forEach((x) => add(t, x));
   const others = list.filter((x) => x.p.championId !== championId);
+  const everyone = empty();
+  list.forEach((x) => add(everyone, x));
   const otherRate = others.length ? others.filter((x) => x.p.stats.win).length / others.length : null;
   const played = new Map<number, number>();
   for (const x of list) played.set(x.p.championId, (played.get(x.p.championId) ?? 0) + 1);
   const rank = [...played.values()].filter((n) => n > on.length).length + 1;
 
-  const picks = (ids: (x: Mine) => number[]) => {
+  // Each pick scored against the others of its group only (items: of its tier, so a legendary isn't ranked against
+  // components, Nico 2026-12-11; augments: one group).
+  const picks = (ids: (x: Mine) => number[], groupOf: (id: number) => string = () => "") => {
     const m = new Map<number, { n: number; w: number }>();
     for (const x of on)
       for (const id of new Set(ids(x))) {
@@ -117,9 +214,13 @@ export function championStats(games: HistoryGame[], me: string, championId: numb
         if (x.p.stats.win) c.w++;
         m.set(id, c);
       }
-    const rows = [...m].map(([id, c]) => ({ id, ...c }));
-    const scores = personalScores(rows, t.w / t.n);
-    return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+    const rows = [...m].map(([id, c]) => ({ id, ...c, tier: groupOf(id) }));
+    const out = new Map<number, { deepScore: number; edge: number }>();
+    for (const tier of new Set(rows.map((r) => r.tier))) {
+      const part = rows.filter((r) => r.tier === tier);
+      personalScores(part, t.w / t.n).forEach((g, i) => out.set(part[i].id, g));
+    }
+    return rows.map((r) => ({ ...r, deepScore: out.get(r.id)!.deepScore, edge: out.get(r.id)!.edge }));
   };
   const augments = (x: Mine) => AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((id) => id > 0);
   const items = (x: Mine) => ITEM_SLOTS.map((i) => x.p.stats[`item${i}`] ?? 0).filter((id) => id > 0 && known(id));
@@ -133,10 +234,14 @@ export function championStats(games: HistoryGame[], me: string, championId: numb
     assists: t.a / t.n,
     damage: Math.round(t.dmg / t.n),
     duration: Math.round(t.secs / t.n),
+    /** Average play score (lib/play-score.ts) in log-odds, null when no game has one. */
+    play: t.pn ? t.play / t.pn : null,
+    /** The same over all the player's games, to show this champion's against. */
+    playMean: everyone.pn ? everyone.play / everyone.pn : 0,
     otherRate,
     rank,
     augments: picks(augments),
-    items: picks(items),
+    items: picks(items, tierOf),
     list: on.map((x) => ({
       id: x.g.gameId ?? x.g.gameCreation,
       played: x.g.gameCreation,
@@ -146,6 +251,7 @@ export function championStats(games: HistoryGame[], me: string, championId: numb
       deaths: x.p.stats.deaths,
       assists: x.p.stats.assists,
       damage: x.p.stats.totalDamageDealtToChampions,
+      play: playScore(x.p.championId, x.p.stats, x.g.gameDuration),
       augments: augments(x),
       items: items(x),
     })),
@@ -401,7 +507,7 @@ export function teamMakeup(games: HistoryGame[], me: string, classOf: (championI
 }
 
 // ---------- set recaps ----------
-// Mayhem Tracker-style season recaps (Nico 2026-12-10): the whole page can show one Mayhem set (lib/sets.ts) or all
+// Per-set recaps (Nico 2026-12-10): the whole page can show one Mayhem set (lib/sets.ts) or all
 // time, and a recap card sums that span up.
 
 /** The set a saved game was played in ("Set 3"), from its client version; null without one. */
@@ -553,10 +659,17 @@ export function badges(games: HistoryGame[], me: string) {
 
 const SESSION_GAP = 60 * 60 * 1000;
 const REVENGE_WINDOW = 90;
+/** Kill lead that counts as far ahead or far behind for big comebacks and throws. */
+const BIG_LEAD = 5;
+/** The closing seconds of a won game whose kills count as clutch. */
+const CLUTCH_WINDOW = 120;
 
 /** Fun facts from your games: first blood and first death, revenge kills, time to your first death, deathless games,
- *  your longest run on one champion, champion variety, late-night and last-game-of-the-night win rates, and comebacks
- *  (wins after your team was behind on kills at 10 minutes). Rates are null when nothing counts toward them. */
+ *  your longest run on one champion, champion variety, late-night and last-game-of-the-night win rates, comebacks
+ *  (wins after your team was behind on kills at 10 minutes), big comebacks and throws (won after 5+ kills behind, lost
+ *  after 5+ ahead, at any point), the tilt check (next game of a session after a loss against after a win), your
+ *  fastest three kills and clutch kills (share of your kills in won games that came in the last 2 minutes). Rates are
+ *  null when nothing counts toward them. */
 export function funFacts(games: HistoryGame[], me: string) {
   const list = mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation);
   if (!list.length) return null;
@@ -569,6 +682,13 @@ export function funFacts(games: HistoryGame[], me: string) {
   let firstDeathGames = 0;
   let behind = 0;
   let comebacks = 0;
+  let wayBehind = 0;
+  let bigComebacks = 0;
+  let wayAhead = 0;
+  let throws = 0;
+  let triple: { secs: number; championId: number } | null = null;
+  let winKills = 0;
+  let clutch = 0;
   for (const { g, p } of list) {
     const pid = (p as { participantId?: number }).participantId;
     if (!Array.isArray(g.killMap) || pid === undefined || !g.killMap.length) continue;
@@ -593,7 +713,41 @@ export function funFacts(games: HistoryGame[], me: string) {
       behind++;
       if (p.stats.win) comebacks++;
     }
+    // Running kill lead, counted by whose champion died (executions have no killing champion).
+    let lead = 0;
+    let low = 0;
+    let high = 0;
+    for (const k of kills) {
+      const side = team.get(k[4]);
+      if (side === undefined) continue;
+      lead += side === p.teamId ? -1 : 1;
+      low = Math.min(low, lead);
+      high = Math.max(high, lead);
+    }
+    if (low <= -BIG_LEAD) {
+      wayBehind++;
+      if (p.stats.win) bigComebacks++;
+    }
+    if (high >= BIG_LEAD) {
+      wayAhead++;
+      if (!p.stats.win) throws++;
+    }
+    const myKills = kills.filter((k) => k[3] === pid && team.get(k[4]) !== p.teamId).map((k) => k[0]);
+    for (let i = 2; i < myKills.length; i++) {
+      const secs = myKills[i] - myKills[i - 2];
+      if (!triple || secs < triple.secs) triple = { secs, championId: p.championId };
+    }
+    if (p.stats.win && g.gameDuration > CLUTCH_WINDOW) {
+      winKills += myKills.length;
+      clutch += myKills.filter((t) => t >= g.gameDuration - CLUTCH_WINDOW).length;
+    }
   }
+  // Tilt check: the next game of the same session after a loss, against after a win.
+  const after = { loss: [] as Mine[], win: [] as Mine[] };
+  list.forEach((x, i) => {
+    const next = list[i + 1];
+    if (next && next.g.gameCreation - x.g.gameCreation <= SESSION_GAP) after[x.p.stats.win ? "win" : "loss"].push(next);
+  });
   // Longest run of games on one champion in a row.
   let loyal = { championId: list[0].p.championId, n: 0 };
   let run = 0;
@@ -620,6 +774,11 @@ export function funFacts(games: HistoryGame[], me: string) {
     sessions,
     gamesPerSession: list.length / Math.max(1, sessions),
     comeback: behind ? { n: behind, rate: comebacks / behind } : null,
+    bigComeback: wayBehind ? { n: wayBehind, wins: bigComebacks, rate: bigComebacks / wayBehind } : null,
+    throws: wayAhead ? { n: wayAhead, losses: throws, rate: throws / wayAhead } : null,
+    tilt: after.loss.length && after.win.length ? { afterLoss: rateOf(after.loss)!, afterWin: rateOf(after.win)! } : null,
+    fastestTriple: triple,
+    clutch: winKills ? { kills: clutch, rate: clutch / winKills } : null,
   };
 }
 
@@ -686,7 +845,7 @@ export function mateFun(games: HistoryGame[], me: string, min = 5) {
 
 // ---------- one game ----------
 
-/** One saved game in full (Mayhem Tracker-style breakdown, Nico 2026-12-10): your stats, augments and items, both
+/** One saved game in full (Nico 2026-12-10): your stats, augments and items, both
  *  teams (teammates with their Riot ID and stats; the other team champions only, with kills and deaths counted from
  *  the kill list when there is one) and every kill with its time and place. Null when it isn't one of your games. */
 export function gameDetail(games: HistoryGame[], me: string, id: number) {

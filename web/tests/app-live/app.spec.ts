@@ -70,6 +70,9 @@ async function openCompanion(page: Page, owner = true) {
 
 async function settle(page: Page) {
   await page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => {});
+  // embedded pages (the Simulator's fight frames) load after the page: wait for each, so a button that talks to a
+  // frame isn't pressed before the frame can answer
+  for (const f of page.frames().slice(1)) await f.waitForLoadState("load", { timeout: 10_000 }).catch(() => {});
   await page.waitForTimeout(200);
 }
 
@@ -130,7 +133,12 @@ async function deadButtons(page: Page, at: string, max = 40) {
         w.__changes = 0;
         w.__mo?.disconnect();
         w.__mo = new MutationObserver((m) => { w.__changes += m.length; });
-        w.__mo.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+        const opts = { subtree: true, childList: true, attributes: true, characterData: true };
+        w.__mo.observe(document, opts);
+        // a button may change only what an embedded same-site page shows (the Simulator's Random)
+        for (const f of document.querySelectorAll("iframe")) {
+          try { if (f.contentDocument) w.__mo.observe(f.contentDocument, opts); } catch { /* another site's frame */ }
+        }
       });
       let asked = 0;
       const onReq = () => { asked++; };

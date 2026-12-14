@@ -4,5 +4,16 @@
  "Base Mana 480 → 455, resource stat 28 → 38": "mixed",
  "E root 1.5s → 0.8–1s, up to 1.6–2.2s": "mixed",
  "Mayhem only, W: 80 shield at every rank → 80/140/200/260/320 shield": "buff",
- "champion:K'Sante": "buff"
+ "champion:K'Sante": "buff",
+ "Passive bonus Attack Damage now also grows with 4% bonus Health": "buff",
+ "champion:Darius": "mixed",
+ "Tentacle damage now also grows with 3% bonus Health": "buff",
+ "champion:Illaoi": "mixed",
+ "Passive damage keeps growing at levels 15 and 17": "buff",
+ "R bonus Health now also grows with his bonus Attack Damage": "buff",
+ "Mayhem only, W: 15/25/35/45/55 base damage per shard → 20/35/50/65/80 base damage per shard": "buff",
+ "Mayhem only, P: 20% Ability Power ratio → 40% Ability Power ratio": "buff",
+ "Now grants 10% Omnivamp": "buff",
+ "No longer slows after 3 attacks": "nerf",
+ "Now deals more damage to revealed enemies": "buff"
 }

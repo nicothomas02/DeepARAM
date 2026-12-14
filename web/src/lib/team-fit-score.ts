@@ -48,23 +48,6 @@ export type Pick = {
 
 export const SERPENTS_FANG = 6695;
 
-/** Who on the team should build anti-heal or Serpent's Fang: the listed champion with the highest score (Fang: AD
- *  champions only), or null when none of them is scored. */
-export function bestApplier(d: TeamFitData, team: string[], kind: "antiheal" | "fang"): string | null {
-  const scores = d.buildWho?.[kind];
-  if (!scores) return null;
-  let best: string | null = null;
-  for (const id of team) if (scores[id] !== undefined && (best === null || scores[id] > scores[best])) best = id;
-  return best;
-}
-
-/** The n best and n worst champions for anti-heal or Serpent's Fang, best first and worst first. */
-export function applierEnds(d: TeamFitData, kind: "antiheal" | "fang", n = 10): { top: string[]; bottom: string[] } {
-  const scores = d.buildWho?.[kind] ?? {};
-  const order = Object.keys(scores).sort((a, b) => scores[b] - scores[a] || a.localeCompare(b));
-  return { top: order.slice(0, n), bottom: order.slice(-n).reverse() };
-}
-
 export const pairKey = (a: string, b: string) => [a, b].sort().join(" ");
 
 export function pairBoost(

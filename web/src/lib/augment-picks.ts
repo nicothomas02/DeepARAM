@@ -6,7 +6,7 @@ import { readRepoJson } from "./repo-data";
 import { championPage } from "./champion-page";
 import { champList } from "./champions";
 import { championEstimates } from "./estimates";
-import { augmentLeads, augmentScores, byScore } from "./champion-augments";
+import { augmentLeadErrors, augmentLeads, augmentScores, byScore } from "./champion-augments";
 import { livePatch } from "./highlights";
 import { patchName } from "./patch-name";
 
@@ -28,9 +28,12 @@ export type AugmentPicks = {
   /** alias -> augment ids, best first: [id, ranking score (boost, as a fraction), DeepScore on this champion (as on
    *  the champion page; -1 when there's none), 1 when the score is the estimated boost, 0 when it stands in from
    *  DeepScore, 2 for a new augment with no games on the champion yet (label it Projected; DeepScore -1 when
-   *  nothing projects it yet, ranked last), the score's standard error in win-rate points (real games only, else -1), pick rate on the champion]
-   *  The last two let the engine's Feeling lucky tilt tell near-ties apart (lib/engine luckyOrder). */
-  champions: Record<string, [number, number, number, number, number, number][]>;
+   *  nothing projects it yet, ranked last), the win rate's standard error in win-rate points (real games only, else -1), pick rate on the champion,
+   *  the ranking score's own standard error in win-rate points (the shrunk lead's, card-score priorLeadErrors; real
+   *  games only, else -1)]
+   *  The win rate's error and pick rate let the engine's Feeling lucky tilt tell near-ties apart (lib/engine
+   *  luckyOrder); the score's error is what nearTies compares two cards with. */
+  champions: Record<string, [number, number, number, number, number, number, number][]>;
   /** alias -> [a, b, points] synergy pairs (points: estimated win-rate points; order-dependent pairs use the larger) */
   pairs: Record<string, [number, number, number][]>;
   /** augment id -> the build styles it points to (crit, onhit, ap, lethality, fighter, tank, enchanter) */
@@ -41,7 +44,7 @@ export type AugmentPicks = {
   builds: Record<string, [string, number, number[], number[], number[], number[]?][]>;
   /** alias -> the same rows as `champions`, ranked on the live patch's games alone ("16.23 only"); only champions
    *  where pooling earlier patches changes something. `champions` is the pooled default ("16.23+"). */
-  only: Record<string, [number, number, number, number, number, number][]>;
+  only: Record<string, [number, number, number, number, number, number, number][]>;
   /** The live patch's name ("16.23"), for the switch's labels. */
   patch: string | null;
 };
@@ -93,6 +96,7 @@ export function augmentPicks(): AugmentPicks {
       // (augmentLeads, earlier patches pooled in where nothing changed), so the app and the page agree (2026-11-23: the
       // old estimated boost disagreed with the page's #1 in 63% of champion x rarity lists). Shown as DeepScore only.
       const real = deep.real ? augmentLeads(alias, thisPatch) : new Map<number, number>();
+      const realErr = deep.real ? augmentLeadErrors(alias, thisPatch) : new Map<number, number>();
       // Without real games (a new patch's first days, before its counts arrive) the page ranks by letter grade, then
       // DeepScore (byScore). The app follows the same order: each augment's estimated boost, capped just under the one
       // ranked above it (patch-day rehearsal 2026-11-28: ranking by the boost alone put another augment first in 20%
@@ -119,7 +123,9 @@ export function augmentPicks(): AugmentPicks {
         const g = use(a);
         const se = lead !== undefined && g && g.games > 0 ? Math.round(Math.sqrt((g.winRate * (1 - g.winRate)) / g.games) * 10000) / 100 : -1;
         const kind = deep.projected?.has(a.id) || unscored ? 2 : lift === undefined ? 0 : 1;
-        return [a.id, r4(score), deep.get(a.id) ?? -1, kind, se, r4(a.pickRate)] as [number, number, number, number, number, number];
+        const err = lead !== undefined ? realErr.get(a.id) : undefined;
+        const scoreSe = err !== undefined ? Math.round(err * 10000) / 100 : -1;
+        return [a.id, r4(score), deep.get(a.id) ?? -1, kind, se, r4(a.pickRate), scoreSe] as [number, number, number, number, number, number, number];
       });
     };
     const rows = rank(false);

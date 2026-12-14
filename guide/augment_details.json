@@ -5,7 +5,8 @@
    "name": "ADAPt",
    "tier": "Silver",
    "text": "Convert Bonus Attack Damage to Ability Power. Gain 15% Ability Power.",
-   "tooltip": "Converts at a rate of 1.66666 Ability Power per point of Attack Damage.",
+   "tooltip": "Convert Bonus Attack Damage to Ability Power. Gain 15% Ability Power.\nConverts at a rate of 1.66666 Ability Power per point of Attack Damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "ConversionRate": 1.6667,
@@ -17,8 +18,9 @@
   "2138": {
    "name": "Adaptive Ward",
    "tier": "Silver",
-   "text": "This effect can stack.",
-   "tooltip": "This effect can stack.",
+   "text": "Striking an enemy champion with your chosen ability grants you 7–12 (by level) Armor or Magic Resist based on their damage type for 6 seconds. This effect can stack.",
+   "tooltip": "Striking an enemy champion with your chosen ability grants you 7–12 (by level) Armor or Magic Resist based on their damage type for 6 seconds. This effect can stack.",
+   "extra": "Cooldown: 4 s",
    "grants": [],
    "values": {
     "Buff_Duration": 6.0,
@@ -29,8 +31,9 @@
   "3051": {
    "name": "Blue Barrier",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 200%–450% (by level) of the Mana you spend as a Shield for 1.5 seconds.",
+   "tooltip": "Gain 200%–450% (by level) of the Mana you spend as a Shield for 1.5 seconds.\n\nShields up to 300–800 (by level)",
+   "extra": "",
    "grants": [],
    "values": {
     "ShieldDuration": 1.5
@@ -41,7 +44,8 @@
    "name": "Blunt Force",
    "tier": "Silver",
    "text": "Gain 20% Attack Damage.",
-   "tooltip": "",
+   "tooltip": "Gain 20% Attack Damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "ADAmp": 0.2
@@ -52,7 +56,8 @@
    "name": "Bolstered",
    "tier": "Silver",
    "text": "Shields granted from your chosen ability are stronger and scaling with target's missing Health.",
-   "tooltip": "Shields granted from your chosen ability are up to 60% stronger, scaling with target's missing Health.\n\nMost effective at 30% max health.",
+   "tooltip": "Shields granted from your chosen ability are up to 60% stronger, scaling with target's missing Health.\nMost effective at 30% max health.",
+   "extra": "",
    "grants": [],
    "values": {
     "BonusRatioMax": 0.6,
@@ -65,6 +70,7 @@
    "tier": "Silver",
    "text": "Gain 60% Attack Speed.",
    "tooltip": "Gain 60% Attack Speed.",
+   "extra": "",
    "grants": [],
    "values": {
     "AttackSpeed": 0.6
@@ -76,6 +82,7 @@
    "tier": "Silver",
    "text": "Explodes when you die, dealing massive true damage.",
    "tooltip": "Explodes when you die, dealing 20% of the target's max Health as true damage to nearby enemies.",
+   "extra": "Radius: 500",
    "grants": [],
    "values": {
     "ExplosionRadius": 500.0,
@@ -88,6 +95,7 @@
    "tier": "Silver",
    "text": "Gain 1% bonus damage per 10 Move Speed you have more than the target.",
    "tooltip": "Gain 1% bonus damage per 10 Movement Speed more you have than the target.",
+   "extra": "",
    "grants": [],
    "values": {
     "BonusDamagePerMSDifference": 0.001
@@ -98,7 +106,8 @@
    "name": "Don't Change the Channel",
    "tier": "Silver",
    "text": "Gain a Shield for every second you spend Channeling.",
-   "tooltip": "It decays when you are not Channeling.",
+   "tooltip": "While Channeling gain 50–200 (by level) (+50% AD) (+25% AP) (+10% bonus Health) Shield every second. It decays when you are not Channeling.",
+   "extra": "",
    "grants": [],
    "values": {
     "Shield_Interval": 1.0
@@ -109,7 +118,8 @@
    "name": "Erosion",
    "tier": "Silver",
    "text": "Damaging enemies adds a stacking Armor and Magic Resist shred for 4s.",
-   "tooltip": "",
+   "tooltip": "Damaging enemies shreds 1.5% Armor and Magic Resist for 4s, up to 30.01% at 20 stacks.",
+   "extra": "",
    "grants": [],
    "values": {
     "Shred": 0.015,
@@ -122,7 +132,8 @@
    "name": "Escape Plan",
    "tier": "Silver",
    "text": "Gain a massive decaying Shield, decaying Movement Speed, and a decaying shrink effect upon reaching 35% Health.",
-   "tooltip": "",
+   "tooltip": "Gain a massive 65% max Health decaying Shield, decaying 150% Movement Speed, and a decaying shrink effect upon reaching 35% Health (75 seconds Cooldown).",
+   "extra": "",
    "grants": [],
    "values": {
     "SizeMod": 0.2,
@@ -139,7 +150,8 @@
    "name": "FireFox",
    "tier": "Silver",
    "text": "Autocast Gain Movement Speed and conjure three flames that orbit you, targetting the closest visible enemy in range and dealing magic damage.",
-   "tooltip": "Subsequent hits do 30% damage.",
+   "tooltip": "Autocast: Gain 25% movement speed and conjure three flames that orbit you every 7 seconds, targetting the closest visible enemy in range and dealing 45–200 (by level) (+40% AP) (+25% bonus AD) adaptive damage. Subsequent hits do 30% damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "MovementSpeed": 0.25,
@@ -172,6 +184,7 @@
    "tier": "Silver",
    "text": "Gain 20% Heal and Shield Power.",
    "tooltip": "Gain 20% Heal and Shield Power.",
+   "extra": "",
    "grants": [],
    "values": {
     "HealShieldAmp": 0.2
@@ -183,6 +196,7 @@
    "tier": "Silver",
    "text": "Gain a second Flash Summoner Spell and 70 Summoner Haste.",
    "tooltip": "Gain a second Flash Summoner Spell and 70 Summoner Haste.",
+   "extra": "",
    "grants": [],
    "values": {
     "Cooldown": 60.0,
@@ -194,7 +208,8 @@
    "name": "Flashbang",
    "tier": "Silver",
    "text": "Your Flash causes an explosion that damages and Slows (resets on death).",
-   "tooltip": "",
+   "tooltip": "Your Flash causes an explosion that deals 70–240 (by level) (+60% AP) (+70% AD) damage and Slows (resets on death).",
+   "extra": "",
    "grants": [],
    "values": {
     "SlowAmount": 0.35,
@@ -207,7 +222,8 @@
    "name": "Flow of Spirit",
    "tier": "Silver",
    "text": "Casting your chosen ability grants you Attack Speed for a duration.",
-   "tooltip": "",
+   "tooltip": "Casting your chosen ability grants you 60%–120% (by level) Attack Speed for 4 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "Buff_Duration": 4.0
@@ -217,8 +233,9 @@
   "2127": {
    "name": "Forged By The Master",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Increase your Item and Augment damage by 45%.",
+   "tooltip": "Your Item and Augment damage are increased by 45%.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -226,8 +243,9 @@
   "3265": {
    "name": "Fortified",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 20 Armor, then increase your bonus Armor by 25%.",
+   "tooltip": "Gain 20 Armor, then increase your bonus Armor by 25%.",
+   "extra": "",
    "grants": [],
    "values": {
     "BonusArmorPercent": 0.25,
@@ -239,7 +257,8 @@
    "name": "Fruitify",
    "tier": "Silver",
    "text": "Takedowns create explosions of Fruit. Fruit restores Health and Mana.",
-   "tooltip": "",
+   "tooltip": "Scoring a Takedown causes the slain champion to explode into 3–6 (by level) Fruit.\nFruit restores 6% of your maximum health and restores 6% of your maximum Mana.\n\nFruit also grant 10 Energy, Fury, Rage, Dragonfury, and Courage.",
+   "extra": "",
    "grants": [],
    "values": {
     "FruitDuration": 10.0
@@ -249,8 +268,9 @@
   "3063": {
    "name": "Gift of the Drowned",
    "tier": "Silver",
-   "text": "Bonus Health is converted into Lethality.",
-   "tooltip": "Bonus Health is converted into Lethality.",
+   "text": "Bonus Health is converted into Lethality. Gain 10–25 (by level) Lethality.",
+   "tooltip": "Bonus Health is converted into Lethality.\n(100 Health to 5 Lethality)\n\nGain 10–25 (by level) Lethality.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -260,6 +280,7 @@
    "tier": "Silver",
    "text": "Gain 15% Omnivamp.",
    "tooltip": "Gain 15% Omnivamp.",
+   "extra": "",
    "grants": [],
    "values": {
     "Omnivamp": 0.15
@@ -270,7 +291,8 @@
    "name": "Hands off the Talent",
    "tier": "Silver",
    "text": "Attacks fired close to your max Attack Range deal bonus physical damage On-Hit.",
-   "tooltip": "",
+   "tooltip": "Attacks fired at more than 75% of max Attack Range deal bonus 22% bonus AD (+20% AP) physical damage On-Hit.",
+   "extra": "",
    "grants": [],
    "values": {
     "MaxDistanceProximity": 0.75,
@@ -282,7 +304,8 @@
    "name": "Heavy Hitter",
    "tier": "Silver",
    "text": "Your Attacks deal additional physical damage equal to 3.5% of your max Health.",
-   "tooltip": "",
+   "tooltip": "Your Attacks deal additional 3.5% max Health physical damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "HealthPercent": 0.035
@@ -294,6 +317,7 @@
    "tier": "Silver",
    "text": "Periodically your next damaging Ability or Attack triggers a lightning blast, chaining through enemies to deal damage and Slow.",
    "tooltip": "Periodically your next damaging Ability or Attack triggers a lightning blast, chaining through enemies to deal damage and Slow.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -303,6 +327,7 @@
    "tier": "Silver",
    "text": "Gain 100% Movement Speed, disabled for 6 seconds after taking damage.",
    "tooltip": "Gain 100% Movement Speed, disabled for 6 seconds after taking damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "MovementSpeed": 1.0,
@@ -316,6 +341,7 @@
    "tier": "Silver",
    "text": "Your Slowing effects reduce Movement Speed by an extra 75.",
    "tooltip": "Your Slowing effects reduce Movement Speed by an extra 75.",
+   "extra": "",
    "grants": [],
    "values": {
     "ExtraSlowAmount": 75.0,
@@ -328,6 +354,7 @@
    "tier": "Silver",
    "text": "You gain the Infernal Dragon Soul, dealing bonus damage when you hit enemies with Abilities or Attacks.",
    "tooltip": "You gain the Infernal Soul, dealing bonus damage when you hit enemies with Abilities or Attacks.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -336,7 +363,8 @@
    "name": "It's Go Time",
    "tier": "Silver",
    "text": "Activating your chosen ability grants you Movement Speed for its duration.",
-   "tooltip": "",
+   "tooltip": "Activating your chosen ability grants you 25%–45% (by level) Movement Speed for its duration.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -344,8 +372,9 @@
   "2016": {
    "name": "Juiced",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "On-Hit deal 7% max Mana melee / 5.6% max Mana ranged magic damage, this damage can Critically Strike.",
+   "tooltip": "On-Hit deal 7% max Mana melee / 5.6% max Mana ranged magic damage, this damage can Critically Strike.",
+   "extra": "",
    "grants": [],
    "values": {
     "ManaPercentDamagePercent": 0.07,
@@ -360,6 +389,7 @@
    "tier": "Silver",
    "text": "Gain increased Movement Speed towards enemies at low Health.",
    "tooltip": "Gain 60% Movement Speed towards enemies below 40% health.",
+   "extra": "",
    "grants": [],
    "values": {
     "MovementSpeed": 0.6,
@@ -373,6 +403,7 @@
    "tier": "Silver",
    "text": "Gain 50 Movement Speed and 50% Slow Resist.",
    "tooltip": "Gain 50 Movement Speed and 50% Slow Resist.",
+   "extra": "",
    "grants": [],
    "values": {
     "MovementSpeed": 50.0,
@@ -383,8 +414,9 @@
   "3094": {
    "name": "Lich Brain",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 30 (+4% bonus Health) Ability Power.",
+   "tooltip": "Gain 30 (+4% bonus Health) Ability Power.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -393,7 +425,8 @@
    "name": "Light 'Em Up!",
    "tier": "Silver",
    "text": "Every 4th Attack shoots 4 missiles dealing magic damage On-Hit.",
-   "tooltip": "",
+   "tooltip": "Every 4th Attack shoots 4 missiles dealing 44–320 (by level) (+140% bonus AD) (+76% AP) magic damage.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -402,7 +435,8 @@
    "name": "Lonely Warrior",
    "tier": "Silver",
    "text": "Gain Attack Speed, Armor, and Magic Resist for each nearby enemy champion.",
-   "tooltip": "",
+   "tooltip": "Gain 15% Attack Speed, 10 Armor, and 10 Magic Resist for each nearby enemy champion within 600 Range.",
+   "extra": "",
    "grants": [],
    "values": {
     "ASPerEnemy": 0.15,
@@ -415,8 +449,9 @@
   "1314": {
    "name": "Mighty Shield",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 40–100 (by level) Adaptive Force for 3 seconds when you gain a Shield (5 seconds Cooldown).",
+   "tooltip": "Gain 40–100 (by level) Adaptive Force for 3 seconds when you gain a Shield (5 seconds Cooldown).",
+   "extra": "",
    "grants": [],
    "values": {
     "ShieldDuration": 3.0,
@@ -428,7 +463,8 @@
    "name": "Mind to Matter",
    "tier": "Silver",
    "text": "Increase max Health by half of your Mana.",
-   "tooltip": "",
+   "tooltip": "Gain 50% max Mana Health.",
+   "extra": "",
    "grants": [],
    "values": {
     "ConvertCap": 99999.0
@@ -440,6 +476,7 @@
    "tier": "Silver",
    "text": "You gain the Mountain Soul, gaining a Shield after being out of combat for a short time.",
    "tooltip": "You gain the Mountain Soul, gaining Shield after being out of combat for a short time.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -447,8 +484,9 @@
   "3264": {
    "name": "Mystic Guard",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 20 Magic Resist, then increase your bonus Magic Resist by 25%.",
+   "tooltip": "Gain 20 Magic Resist, then increase your bonus Magic Resist by 25%.",
+   "extra": "",
    "grants": [],
    "values": {
     "BonusMRPercent": 0.25,
@@ -460,7 +498,8 @@
    "name": "No Mana, No Problem",
    "tier": "Silver",
    "text": "Mana from your items is converted into Ability Power. Increase your total Ability Power by 15%.",
-   "tooltip": "Mana from your items is converted into Ability Power.\n\nIncrease your total Ability Power by 15%.",
+   "tooltip": "Mana from your items is converted into Ability Power.\n(10 Mana to 1 Ability Power)\n\nIncrease your total Ability Power by 15%.",
+   "extra": "",
    "grants": [],
    "values": {
     "APAmp": 0.15
@@ -472,6 +511,7 @@
    "tier": "Silver",
    "text": "Gain the Ocean Soul, granting high Health and Mana regen after damaging enemies.",
    "tooltip": "Gain the Ocean Soul, granting high Health and Mana Regen after damaging enemies.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -481,6 +521,7 @@
    "tier": "Silver",
    "text": "Gain Poltergeist as a Summoner Spell. Poltergeist casts both Barrier and Ghost.",
    "tooltip": "Gain Poltergeist as a Summoner Spell.\n\nPoltergeist casts both Barrier and Ghost.",
+   "extra": "",
    "grants": [],
    "values": {
     "Duration": 5.0,
@@ -493,7 +534,8 @@
    "name": "Purist - Caster",
    "tier": "Silver",
    "text": "Gain percent cooldown reduction and convert all of your Attack Speed into Ability Haste.",
-   "tooltip": "Conversion Rate: 0.65 Ability Haste per 1% Attack Speed",
+   "tooltip": "Gain percent cooldown reduction and convert all of your Attack Speed into Ability Haste.\nConversion Rate: 0.65 Ability Haste per 1% Attack Speed",
+   "extra": "",
    "grants": [],
    "values": {
     "Haste_Per_AS": 0.65,
@@ -504,8 +546,9 @@
   "1170": {
    "name": "Scoped Weapons",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 75 melee / 50 ranged Attack Range.",
+   "tooltip": "Gain 75 melee / 50 ranged Attack Range.",
+   "extra": "",
    "grants": [],
    "values": {
     "MeleeRangeIncrease": 75.0,
@@ -518,6 +561,7 @@
    "tier": "Silver",
    "text": "After using a Dash, Blink, or Teleport Ability or exiting Stealth, gain Movement Speed.",
    "tooltip": "After using a Dash, Blink, or Teleport Ability or exiting Stealth, gain 300 Movement Speed for 2 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "MSAmount": 300.0,
@@ -530,6 +574,7 @@
    "tier": "Silver",
    "text": "Damaging enemy champions with your chosen ability heals you.",
    "tooltip": "Heal for 30% of the damage dealt to enemy champions by your chosen ability.",
+   "extra": "",
    "grants": [],
    "values": {
     "Lifesteal": 0.3
@@ -541,6 +586,7 @@
    "tier": "Silver",
    "text": "Gain 10 Adaptive Force when you Immobilize or Ground an enemy. Lose 50% on death.",
    "tooltip": "Each time you Immobilize or Ground an enemy, gain a stack granting 10 Adaptive Force. Lose 50% stacks on death.",
+   "extra": "",
    "grants": [],
    "values": {
     "AdaptiveForce": 10.0,
@@ -553,7 +599,8 @@
    "name": "Slime Time",
    "tier": "Silver",
    "text": "Every few seconds, Autocast a burst of slime from your body, dealing magic damage to nearby enemies. If you hit a champion, secrete a blob that heals you when walked over.",
-   "tooltip": "If you hit a champion, secrete a blob nearby.",
+   "tooltip": "Every 6 seconds, Autocast a burst of slime from your body, dealing 40–80 (by level) plus 3%–8% (by level) (+1.5% / 100 AP) (+1.5% / 100 bonus AD) max Health magic damage to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores 6%–15% (by level) Health to you, while enemies destroy the blob.",
+   "extra": "Radius: 450",
    "grants": [],
    "values": {
     "Cooldown": 6.0,
@@ -575,6 +622,7 @@
    "tier": "Silver",
    "text": "Gain 100 Ability Haste on your Snowball. It deals additional magic damage when hitting an enemy. If you don't have one, gain a Snowball.",
    "tooltip": "Snowball gains 100 Ability Haste and deals 100% increased damage.",
+   "extra": "",
    "grants": [
     "Snowball"
    ],
@@ -588,7 +636,8 @@
    "name": "Sonic Boom",
    "tier": "Silver",
    "text": "Buffing, Healing, or Shielding your ally deals damage and Slows enemies surrounding them.",
-   "tooltip": "",
+   "tooltip": "Buffing, healing, or Shielding your ally deals 30–150 (by level) true damage and Slows enemies surrounding them by 30% for 2 seconds (2 seconds Cooldown).",
+   "extra": "Radius: 450",
    "grants": [],
    "values": {
     "Radius": 450.0,
@@ -601,7 +650,8 @@
    "name": "Sound Barrier",
    "tier": "Silver",
    "text": "Shielding an ally grants Move Speed and Ghost decaying over 1.5 seconds.",
-   "tooltip": "Cooldown per target: 1.5 seconds.",
+   "tooltip": "Shielding an ally grants 20%–40% (by level) (+0.5% / 1% Heal and Shield Power) Move Speed and Ghost decaying over 1.5 seconds.\n\nCooldown per target: 1.5 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "BurstDecayDuration": 1.5,
@@ -614,6 +664,7 @@
    "tier": "Silver",
    "text": "Replace a Summoner Spell with Heroic Swing. Heroic Swing fires a grappling hook, sticking into terrain, after which you can Recast to swing around it. While swinging, automatically Attack the nearest enemy. Colliding with an enemy champion or Recasting ends the swing.",
    "tooltip": "Replace a Summoner Spell with Heroic Swing.\n\nHeroic Swing fires a grappling hook, sticking into terrain, after which you can Recast to swing around it. While swinging, automatically Attack the nearest enemy. Colliding with an enemy champion or Recasting ends the swing.",
+   "extra": "",
    "grants": [
     "Heroic Swing"
    ],
@@ -648,8 +699,9 @@
   "1214": {
    "name": "Spin To Win",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Your spin Abilities gain 30 Ability Haste and deal 30% more damage, increase to 50% for Ultimates",
+   "tooltip": "Your spin Abilities gain 30 Ability Haste and deal 30% more damage, increase to 50% for Ultimates",
+   "extra": "",
    "grants": [],
    "values": {
     "SpinHaste": 30.0
@@ -661,6 +713,7 @@
    "tier": "Silver",
    "text": "When you gain permanent Stacks of an Ability, gain 100% more!",
    "tooltip": "When you gain permanent Stacks of an Ability, gain 100% more!",
+   "extra": "",
    "grants": [],
    "values": {
     "StackModifier": 1.0
@@ -672,6 +725,7 @@
    "tier": "Silver",
    "text": "Gain 2 Stat Anvils!",
    "tooltip": "Gain 2 Stat Anvils!",
+   "extra": "",
    "grants": [],
    "values": {
     "AmountOfStatAnvils": 2.0
@@ -681,8 +735,9 @@
   "2076": {
    "name": "Stay Resolute",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "If this is not your first augment, gain 20 Armor and Magic Resistance.",
+   "text": "When your chosen ability damages enemy champions, gain 2–3 (by level) Armor and Magic Resistance.",
+   "tooltip": "Damaging enemy champions with your chosen ability grants you 2–3 (by level) Armor or Magic Resistance based on their Damage Type.\n\nIf this is not your first augment, gain 20 Armor and Magic Resistance.",
+   "extra": "",
    "grants": [],
    "values": {
     "AdditionalARMR": 20.0,
@@ -694,7 +749,8 @@
    "name": "Swift and Safe",
    "tier": "Silver",
    "text": "Gain a Shield after a Dash or Blink.",
-   "tooltip": "",
+   "tooltip": "Gain a 65–290 (by level) (+26% AP) (+65% bonus AD) Shield for 2 seconds after a Dash or Blink (5 seconds Cooldown).",
+   "extra": "",
    "grants": [],
    "values": {
     "Cooldown": 5.0,
@@ -709,6 +765,7 @@
    "tier": "Silver",
    "text": "You can Critically Defend using your Crit Chance (max 50% chance), giving you a chance to reduce damage. Gain 25% Crit Chance.",
    "tooltip": "You can Critically Defend using your Crit Chance (max 50% chance), giving you a chance to reduce damage taken by 20%. Gain 25% Crit Chance.",
+   "extra": "",
    "grants": [],
    "values": {
     "DamageReduction": 0.2,
@@ -723,6 +780,7 @@
    "tier": "Silver",
    "text": "Gain a random Gold Augment.",
    "tooltip": "Gain a random Gold Augment.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -730,8 +788,9 @@
   "2136": {
    "name": "Trusty Weapon",
    "tier": "Silver",
-   "text": "Striking enemy champions with your chosen ability forges a bond of Friendship. your chosen ability gains temporarily increased damage based on your level of Friendship.",
-   "tooltip": "This effect can stack.\n\n\"It's—it's not like I like you or anything!!\" — your chosen ability",
+   "text": "Striking enemy champions with your chosen ability forges a bond of Friendship. Your chosen ability gains temporarily increased damage based on your level of Friendship.",
+   "tooltip": "When you strike an enemy champion with your chosen ability, forge a bond of Friendship that grants it 5% increased damage for 6 seconds. This effect can stack.",
+   "extra": "",
    "grants": [],
    "values": {
     "Buff_Duration": 6.0
@@ -741,8 +800,9 @@
   "1415": {
    "name": "Twin Fire",
    "tier": "Silver",
-   "text": "Gain 25% Critical Strike Chance.",
-   "tooltip": "Gain 25% Critical Strike Chance.",
+   "text": "On ability damage, fire 1 plus 0.03 / 1% Critical Strike Chance missiles that deal 10–30 (by level) (+7% bonus AD) (+7% AP) magic damage each. Gain 25% Critical Strike Chance.",
+   "tooltip": "On ability damage, fire 1 plus 0.03 / 1% Critical Strike Chance missiles that deal 10–30 (by level) (+7% bonus AD) (+7% AP) magic damage each.\n\nGain 25% Critical Strike Chance.",
+   "extra": "Cooldown: 5 s",
    "grants": [],
    "values": {
     "ADRatio": 0.07,
@@ -759,6 +819,7 @@
    "tier": "Silver",
    "text": "Your Attacks shoot a missile at an additional target, dealing reduced damage and applying On-Hit effects.",
    "tooltip": "Your Attacks shoot a missile at an additional target, dealing 30% damage and applying On-Hit effects.",
+   "extra": "",
    "grants": [],
    "values": {
     "ADRatio": 0.3
@@ -768,8 +829,9 @@
   "3055": {
    "name": "Ultimate Recursion",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 50 Ultimate Ability Haste.",
+   "tooltip": "Gain 50 Ultimate Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -779,6 +841,7 @@
    "tier": "Silver",
    "text": "After using your Ultimate, you become immune to crowd control for 3 seconds. (8 second Cooldown).",
    "tooltip": "After using your Ultimate, you become immune to crowd control for 3 seconds. (8 second Cooldown).",
+   "extra": "",
    "grants": [],
    "values": {
     "Cooldown": 8.0,
@@ -791,6 +854,7 @@
    "tier": "Silver",
    "text": "Executing enemies with The Collector's Passive increases its execute threshold and grants bonus Gold. Gain 250 Gold.",
    "tooltip": "Executing enemies with The Collector's Passive increases execute threshold by 0.5% and grant additional 50 Gold.\n\nGain 250 Gold.",
+   "extra": "",
    "grants": [],
    "values": {
     "UpgradedGoldAmount": 50.0,
@@ -804,8 +868,9 @@
   "2157": {
    "name": "Upgrade Death's Dance",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 250. Death's Dance's Ignore Pain is increased to 40% melee / 15% ranged of damage received, and heals for more instantly when scoring a takedown.",
+   "tooltip": "Gain 250.\n\nDeath's Dance's Ignore Pain is increased to 40% melee / 15% ranged of damage received, and heals for 125% bonus AD instantly when scoring a takedown.",
+   "extra": "",
    "grants": [],
    "values": {
     "HealPercent": 1.25,
@@ -818,6 +883,7 @@
    "tier": "Silver",
    "text": "Hollow Radiance and Sunfire Aegis grant 12 Gold per target affected with Immolate. Gain 250 Gold.",
    "tooltip": "Hollow Radiance and Sunfire Aegis grant 12 Gold per target affected with Immolate. Gain 250 Gold.",
+   "extra": "",
    "grants": [],
    "values": {
     "GoldPerTick": 12.0
@@ -829,6 +895,7 @@
    "tier": "Silver",
    "text": "Reduce Zhonya's Hourglass Cooldown to 45 seconds. You can now move and gain Movement Speed when in Zhonya's Hourglass, Seeker's Armguard, or Wooglet's Witchcap stasis. Gain 250 Gold.",
    "tooltip": "Reduce Zhonya's Hourglass Cooldown to 45 seconds. You can now move when in Zhonya's Hourglass, Seeker's Armguard, or Wooglet's Witchcap stasis and gain 50% Movement Speed during it.",
+   "extra": "",
    "grants": [],
    "values": {
     "UpgradeCD": 45.0,
@@ -841,6 +908,7 @@
    "tier": "Silver",
    "text": "Gain a Spell Shield every 30 seconds that blocks the next enemy Ability.",
    "tooltip": "Gain a Spell Shield every 30 seconds that blocks the next enemy Ability.",
+   "extra": "",
    "grants": [],
    "values": {
     "ShieldDuration": 2500.0,
@@ -852,8 +920,9 @@
   "1097": {
    "name": "Witchful Thinking",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 20–80 (by level) Ability Power.",
+   "tooltip": "Gain 20–80 (by level) Ability Power.",
+   "extra": "",
    "grants": [],
    "values": {
     "APFlat": 70.0
@@ -863,8 +932,9 @@
   "2009": {
    "name": "Zealot",
    "tier": "Silver",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 25% (+5% / 100 AP) Critical Strike Chance and 35% (+5% / 100 AP) Attack Speed.",
+   "tooltip": "Gain 25% (+5% / 100 AP) Critical Strike Chance and 35% (+5% / 100 AP) Attack Speed.",
+   "extra": "",
    "grants": [],
    "values": {
     "ASAPRatio": 0.0005,
@@ -879,7 +949,8 @@
    "name": "escAPADe",
    "tier": "Silver",
    "text": "Convert Ability Power to Bonus Attack Damage. Gain 15% Attack Damage.",
-   "tooltip": "Converts at a rate of 0.6 Attack Damage per point of Ability Power.",
+   "tooltip": "Convert Ability Power to Bonus Attack Damage and gain 15% AD Attack Damage.\n\nConverts at a rate of 0.6 Attack Damage per point of Ability Power.",
+   "extra": "",
    "grants": [],
    "values": {
     "ConversionRate": 0.6,
@@ -893,6 +964,7 @@
    "tier": "Gold",
    "text": "Your Heals and Shields are stronger when used on an ally.",
    "tooltip": "Your Heals and Shields are 30% stronger when used on an ally.",
+   "extra": "",
    "grants": [],
    "values": {
     "HealShieldAmp": 0.3
@@ -904,6 +976,7 @@
    "tier": "Gold",
    "text": "Gain 100 Item Haste (equivalent to 50% Item CDR). Item Haste reduces the cooldown of all Item Abilities.",
    "tooltip": "Gain 100 Item Haste (equivalent to 50% Item CDR).\n\nItem Haste reduces the cooldown of all Item Abilities.",
+   "extra": "",
    "grants": [],
    "values": {
     "ItemHaste": 100.0,
@@ -915,7 +988,8 @@
    "name": "Arcane Axiom",
    "tier": "Gold",
    "text": "When a champion that you damaged within 3 seconds dies, refund a portion of your Ultimate Ability's total cooldown.",
-   "tooltip": "",
+   "tooltip": "When a champion that you damaged within 3 seconds dies, refund 15%–30% (by level) of your Ultimate Ability's total cooldown.",
+   "extra": "",
    "grants": [],
    "values": {
     "ResetWindow": 3.0
@@ -925,8 +999,9 @@
   "3049": {
    "name": "Armored Impact",
    "tier": "Gold",
-   "text": "",
-   "tooltip": "",
+   "text": "After casting an Ability, your next Attack deals 25–125 (by level) (+220% bonus Armor) bonus physical damage to nearby enemies.",
+   "tooltip": "After casting an Ability, your next Attack deals 25–125 (by level) (+220% bonus Armor) bonus physical damage to nearby enemies.",
+   "extra": "",
    "grants": [],
    "values": {
     "ArmorPercent": 2.2,
@@ -940,7 +1015,8 @@
    "name": "BEES!!!",
    "tier": "Gold",
    "text": "Periodically, your next Ability hit against an enemy champion launches a hive of Bees that explodes, Slowing and dealing magic damage over a short duration. Bees apply On-Hit effects.",
-   "tooltip": "According to all known laws of aviation, there is no way a bee should be able to fly...",
+   "tooltip": "Every 15–10 (by level) seconds, your next Ability hit against an enemy champion throws a beehive at the target. Upon arriving, the hive explodes and Bees swarm to all nearby enemy champions, Slowing them by 20% and dealing 75–140 (by level) (+150% bonus AD) (+70% AP) magic damage over 2 seconds.\n\nBees apply On-Hit effects at 40% effectiveness.",
+   "extra": "Radius: 425",
    "grants": [],
    "values": {
     "Damage_Duration": 2.0,
@@ -954,6 +1030,7 @@
    "tier": "Gold",
    "text": "Attacks and Abilities empowered by your chosen ability deal additional damage to the target and nearby enemies.",
    "tooltip": "Attacks and Abilities empowered by your chosen ability deal an additional 30% damage to the target and nearby enemies.",
+   "extra": "",
    "grants": [],
    "values": {
     "DamageMultiplier": 0.3,
@@ -965,7 +1042,8 @@
    "name": "Big Brain",
    "tier": "Gold",
    "text": "Gain 3 Shield for every 1 Ability Power. Resets on death or 70 seconds after depletion.",
-   "tooltip": "Resets on death or 70 seconds after depletion.",
+   "tooltip": "Gain a 300% AP Shield. Resets on death or 70 seconds after depletion.",
+   "extra": "",
    "grants": [],
    "values": {
     "ShieldBase": 3.0,
@@ -978,7 +1056,8 @@
    "name": "Brass Blast",
    "tier": "Gold",
    "text": "Replace a Summoner Spell with Brass Blast. Brass Blast: Charge up a large trumpet, Knocking Back and dealing magic damage to enemies.",
-   "tooltip": "Replace a Summoner Spell with Brass Blast.\n\nBegin Charging: Charge up a large trumpet for up to 1.5 seconds.\n\nMinimum Charge Time: 0.25 seconds",
+   "tooltip": "Replace a Summoner Spell with Brass Blast.\n\nBegin Charging: Charge up a large trumpet for up to 1.5 seconds.\n\nRelease: Blow the trumpet, Knock Back and deal between 90–160 (by level) (+60% AP) (+80% bonus AD) to 200–700 (by level) (+90% AP) (+125% bonus AD) magic damage based on charge time.\n\nMinimum Charge Time: 0.25 seconds",
+   "extra": "",
    "grants": [
     "Brass Blast"
    ],
@@ -998,8 +1077,9 @@
   "1103": {
    "name": "Bread And Butter",
    "tier": "Gold",
-   "text": "Your your chosen ability gains 100 Ability Haste.",
-   "tooltip": "Your your chosen ability gains 100 Ability Haste.",
+   "text": "Your chosen ability gains 100 Ability Haste.",
+   "tooltip": "Your chosen ability gains 100 Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {
     "QAbilityHaste": 100.0,
@@ -1010,8 +1090,9 @@
   "1150": {
    "name": "Bread And Jam",
    "tier": "Gold",
-   "text": "Your your chosen ability gains 100 Ability Haste.",
-   "tooltip": "Your your chosen ability gains 100 Ability Haste.",
+   "text": "Your chosen ability gains 100 Ability Haste.",
+   "tooltip": "Your chosen ability gains 100 Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {
     "WAbilityHaste": 100.0
@@ -1021,8 +1102,9 @@
   "1151": {
    "name": "Bread and Cheese",
    "tier": "Gold",
-   "text": "Your your chosen ability gains 100 Ability Haste.",
-   "tooltip": "Your your chosen ability gains 100 Ability Haste.",
+   "text": "Your chosen ability gains 100 Ability Haste.",
+   "tooltip": "Your chosen ability gains 100 Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {
     "EAbilityHaste": 100.0
@@ -1033,7 +1115,8 @@
    "name": "CRIMSON COBALT",
    "tier": "Gold",
    "text": "Enemy champions damaged by your chosen ability are marked. Attacking a marked enemy deals bonus magic damage and reduces the cooldown of your chosen ability.",
-   "tooltip": "Enemy champions damaged by your chosen ability are marked for 4 seconds.",
+   "tooltip": "Enemy champions damaged by your chosen ability are marked for 4 seconds. Attacking a marked enemy consumes the mark to deal 100–250 (by level) (+70% bonus AD) (+35% AP) magic damage and reduce the cooldown of your chosen ability by 65%.",
+   "extra": "",
    "grants": [],
    "values": {
     "Debuff_Duration": 4.0
@@ -1045,6 +1128,7 @@
    "tier": "Gold",
    "text": "Gain 1500 Health, but you deal 10% less damage.",
    "tooltip": "Gain 1500 Health, but you deal 10% less damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "Health": 1500.0,
@@ -1056,7 +1140,8 @@
    "name": "Chain Reaction",
    "tier": "Gold",
    "text": "If a target Knocked Back by your chosen ability hits another champion, they are Knocked Up and dealt damage. When colliding with terrain, the Knock Up duration is extended and they are dealt bonus damage.",
-   "tooltip": "Knock Up Duration and Height scale with your spell's cooldown.",
+   "tooltip": "If a champion you Knock Back with your chosen ability hits another champion, they are Knocked Up for 0.5 seconds and are dealt 100–400 (by level) magic damage. If enemy champions collide with terrain, they are Knocked Up for 0.75 seconds and are dealt 150–800 (by level) magic damage.\n\nKnock Up Duration and Height scale with your spell's cooldown.\nDamage is increased to 250% for Ultimate Abilities.",
+   "extra": "",
    "grants": [],
    "values": {
     "WallStunDuration": 0.5,
@@ -1079,6 +1164,7 @@
    "tier": "Gold",
    "text": "Your healing and Shields can Critically Strike for 40% bonus amount. Gain 25% Crit Chance.",
    "tooltip": "Your healing and Shields can Critically Strike for 40% bonus amount. Gain 25% Crit Chance.",
+   "extra": "",
    "grants": [],
    "values": {
     "CritHeal": 0.4,
@@ -1093,6 +1179,7 @@
    "tier": "Gold",
    "text": "Your basic Attack stacks Attack Speed on Critical Strikes. Gain 25% Crit chance.",
    "tooltip": "Your basic Attack stacks 6% Attack Speed on Critical Strikes up to 10 stacks.\n\nGain 25% Crit chance.",
+   "extra": "",
    "grants": [],
    "values": {
     "ASPerStack": 0.06,
@@ -1109,6 +1196,7 @@
    "tier": "Gold",
    "text": "When dropping below 50% Health, heal for 35% max Health over 3 seconds. Resets on death or every 45 seconds.",
    "tooltip": "When dropping below 50% Health, heal for 35% max Health over 3 seconds.\nResets on death or every 45 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "HealthThreshold": 0.5,
@@ -1123,6 +1211,7 @@
    "tier": "Gold",
    "text": "Every 35 seconds, Autocast a protective star. Upon its landing, you and nearby allies become Invulnerable for a few seconds.",
    "tooltip": "Every 35 seconds, Autocast a protective star that slowly descends upon you. When it lands, you and nearby allies become Invulnerable for 2.5 seconds.",
+   "extra": "Radius: 400",
    "grants": [],
    "values": {
     "BaseCD": 35.0,
@@ -1138,6 +1227,7 @@
    "tier": "Gold",
    "text": "Get 1750 Gold. No questions asked.",
    "tooltip": "Receive 1750 Gold. Thanks chat! :)",
+   "extra": "",
    "grants": [],
    "values": {
     "GoldAmount": 1750.0,
@@ -1150,7 +1240,8 @@
    "name": "Double Time",
    "tier": "Gold",
    "text": "Damaging an enemy champion with 2 separate Abilities in quick succession deals magic damage and grants max Mana.",
-   "tooltip": "4 second Cooldown Per Target",
+   "tooltip": "Damaging an enemy champion with 2 separate Abilities within 4 seconds deals 10% max Mana magic damage and grants 25 max Mana.\n\n4 second Cooldown Per Target",
+   "extra": "",
    "grants": [],
    "values": {
     "DamageWindowSeconds": 4.0,
@@ -1161,8 +1252,9 @@
   "3163": {
    "name": "Enchanting Butterflies",
    "tier": "Gold",
-   "text": "Healing or Shielding allied champions gathers Butterflies.",
-   "tooltip": "Healing or Shielding allied champions gathers Butterflies around you.",
+   "text": "Healing or Shielding allied champions gathers Butterflies. After collecting 7 Butterflies, damaging an enemy champion fires all of them to deal Magic damage.",
+   "tooltip": "Healing or Shielding allied champions gathers Butterflies around you.\n\nAfter collecting 7 Butterflies, damaging an enemy champion fires all of them each dealing 50–100 (by level) (+1% bonus Health) (+3 / 1% Heal and Shield Power) (+10% AP) Magic damage with subsequent hits dealing 75% damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "OrbitRadius": 150.0
@@ -1173,7 +1265,8 @@
    "name": "Endless Decimation",
    "tier": "Gold",
    "text": "While in combat, Autocast a circular axe that deals physical damage. Enemies on the outer edge take additional damage and heal you.",
-   "tooltip": "Autocast a circular axe swing that deals physical damage every 8 seconds in combat. Each enemy hit along the outer edge reduces this ability's cooldown by 10% down to a minimum of 3 seconds.",
+   "tooltip": "Autocast a circular axe swing that deals physical damage every 8 seconds in combat. Enemies along the outer edge take increased damage (100–400 (by level) (+40% AP) (+60% AD)) and heal you 18% of your Missing Health. Each enemy hit along the outer edge reduces this ability's cooldown by 10% down to a minimum of 3 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "BaseHealPercent": 0.18,
@@ -1190,6 +1283,7 @@
    "tier": "Gold",
    "text": "Your Abilities apply On-Hit effects. 1 second Cooldown per target.",
    "tooltip": "Your Abilities apply On-Hit effects. 1 second Cooldown per target.",
+   "extra": "",
    "grants": [],
    "values": {
     "Cooldown": 1.5
@@ -1201,6 +1295,7 @@
    "tier": "Gold",
    "text": "Your Attacks apply an infinitely stacking Burn On-Hit, dealing damage over time.",
    "tooltip": "Your Attacks also Burn enemies, dealing 0.4% max Health magic damage damage per second over 5 seconds. This Burn stacks infinitely.",
+   "extra": "",
    "grants": [],
    "values": {
     "PercentMaxHPDamagePer5Seconds": 0.02,
@@ -1213,6 +1308,7 @@
    "tier": "Gold",
    "text": "Your Flash has 3 charges. After 120 seconds, regain all charges.",
    "tooltip": "Your Flash has 3 charges. After 120 seconds, regain all charges.",
+   "extra": "",
    "grants": [],
    "values": {
     "FlashCooldown": 2.0,
@@ -1226,6 +1322,7 @@
    "tier": "Gold",
    "text": "Gain the First Strike and Dark Harvest Keystone Runes.",
    "tooltip": "Gain the First Strike and Dark Harvest Keystone Runes.\nFirst Strike: When you initiate champion combat, deal 10% extra damage for 3 seconds and gain Gold based on damage dealt.\nDark Harvest: Damaging a low Health champion inflicts adaptive damage and harvests a soul from the victim.",
+   "extra": "",
    "grants": [
     "First Strike",
     "Dark Harvest"
@@ -1256,8 +1353,9 @@
   "2103": {
    "name": "From Downtown",
    "tier": "Gold",
-   "text": "",
-   "tooltip": "",
+   "text": "QUEST: Snipe 15 enemy champions with abilities REWARD: Send a meteor at Sniped enemy champions, dealing Magic damage in an area around them",
+   "tooltip": "QUEST: Snipe 15 enemy champions with abilities REWARD: Send a meteor at Sniped enemy champions, dealing Magic damage in an area around them",
+   "extra": "",
    "grants": [],
    "values": {
     "SnipeDistance": 600.0,
@@ -1282,6 +1380,7 @@
    "tier": "Gold",
    "text": "Increase Movement Speed and Attack Speed for 4 seconds on takedown.",
    "tooltip": "Gain 100% Movement Speed and 15% Attack Speed for 4 seconds on takedown.",
+   "extra": "",
    "grants": [],
    "values": {
     "BuffDuration": 4.0,
@@ -1295,7 +1394,8 @@
    "name": "Get Jinxed",
    "tier": "Gold",
    "text": "Replace a Summoner Spell with Get Jinxed! Get Jinxed!: Ride a rocket that explodes after hitting an enemy champion, structure, or wall. Enemies within the blast radius take physical damage.",
-   "tooltip": "Replace a Summoner Spell with Get Jinxed!\n\nGet Jinxed!: Ride a rocket that explodes upon hitting an enemy champion, structure, or terrain.\n\nThe impact radius of the rocket grows as it travels.\nYou are Invulnerable and Untargetable while riding the rocket.\n\n\"Aww, c'mon. What's the worst that could happen?\" — Jinx, the Loose Cannon",
+   "tooltip": "Replace a Summoner Spell with Get Jinxed!\n\nGet Jinxed!: Ride a rocket that explodes upon hitting an enemy champion, structure, or terrain. The rocket deals from 20–80 (by level) (+12% bonus AD) (+8% AP) + 3% missing Health physical damage to 160–640 (by level) (+96% bonus AD) (+64% AP) + 24% missing Health physical damage to the target and nearby enemies, based on how far the rocket traveled.\n\nThe impact radius of the rocket grows as it travels.\nYou are Invulnerable and Untargetable while riding the rocket.",
+   "extra": "",
    "grants": [
     "Get Jinxed!"
    ],
@@ -1327,7 +1427,8 @@
    "name": "Growth Spurt",
    "tier": "Gold",
    "text": "Gain Growth Spurt as a Summoner Spell. Growth Spurt suddenly increases your size, Knocking Up nearby enemies and granting max Health.",
-   "tooltip": "Gain Growth Spurt as a Summoner Spell.",
+   "tooltip": "Gain Growth Spurt as a Summoner Spell.\n\nGrowth Spurt suddenly increases your size, Knocking Up nearby enemies for 1 second and granting 300 (+20% max Health) max Health for 7 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "BonusHealth": 300.0,
@@ -1353,7 +1454,8 @@
    "name": "Heavy Is The Crown",
    "tier": "Gold",
    "text": "Gain Attack Damage, Ability Power, and Attack Speed but decreased Move Speed. Getting a takedown grants you a stack of Burden that increases this effect. Lose half your stacks on death",
-   "tooltip": "Gain 10 Attack Damage, 25 Ability Power, and increase your Bonus Attack Damage, Bonus Ability Power, and Total Attack Speed by 10%. Decrease your total Move Speed by 5% in combat.\n\nGetting a takedown grants you a stack of Burden, increasing your Bonus Attack Damage, Bonus Ability Power, and Total Attack Speed by 5%, while further decreasing your Move Speed by 2.5% per stack to a minimum of 50%.\n\nLose 50% of your stacks on death.\n\nThis is what you asked for...",
+   "tooltip": "Gain 10 Attack Damage, 25 Ability Power, and increase your Bonus Attack Damage, Bonus Ability Power, and Total Attack Speed by 10%. Decrease your total Move Speed by 5% in combat.\n\nGetting a takedown grants you a stack of Burden, increasing your Bonus Attack Damage, Bonus Ability Power, and Total Attack Speed by 5%, while further decreasing your Move Speed by 2.5% per stack to a minimum of 50%.\n\nLose 50% of your stacks on death.",
+   "extra": "",
    "grants": [],
    "values": {
     "StatIncreasePercentPerTakedown": 0.05,
@@ -1377,6 +1479,7 @@
    "tier": "Gold",
    "text": "Gain the Aftershock and Glacial Augment Keystone Runes.",
    "tooltip": "Gain the Aftershock and Glacial Augment Keystone Runes.\nAftershock: After Immobilizing an enemy champion, gain defenses and later deal a burst of magic damage around you.Glacial Augment: Immobilizing an enemy champion will spawn 3 glacial rays that Slow nearby enemies and reduce their damage to your allies.",
+   "extra": "",
    "grants": [
     "Aftershock",
     "Glacial Augment"
@@ -1415,6 +1518,7 @@
    "tier": "Gold",
    "text": "Gain 50% Crit chance.",
    "tooltip": "Gain 50% Crit chance.",
+   "extra": "",
    "grants": [],
    "values": {
     "CritChance": 0.5
@@ -1426,6 +1530,7 @@
    "tier": "Gold",
    "text": "After casting your Ultimate, mark all enemies and store up damage you deal to them. When it ends, detonate the damage.",
    "tooltip": "After casting your Ultimate, mark all enemies and store 40% of damage you deal to them. After 5 seconds, detonate the stored damage (8 second Cooldown).",
+   "extra": "",
    "grants": [],
    "values": {
     "MarkDuration": 5.0,
@@ -1438,8 +1543,9 @@
   "3123": {
    "name": "Jeweled Bracelet",
    "tier": "Gold",
-   "text": "your chosen ability can Critically Strike.",
-   "tooltip": "",
+   "text": "Your chosen ability can Critically Strike. Gain 25% Critical Strike Chance.",
+   "tooltip": "Your chosen ability can Critically Strike for 45% increased damage.\n\nGain 25% Critical Strike Chance.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -1447,8 +1553,9 @@
   "2096": {
    "name": "Lil' Extra Help",
    "tier": "Gold",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 150 melee / 100 ranged Attack Range and 75% melee / 40% ranged Attack Speed during your chosen ability duration.",
+   "tooltip": "Gain 150 melee / 100 ranged Attack Range and 75% melee / 40% ranged Attack Speed during your chosen ability duration.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -1458,6 +1565,7 @@
    "tier": "Gold",
    "text": "Dealing Ability damage fires 3 missiles, each dealing percent max Health true damage based on distance traveled.",
    "tooltip": "Dealing Ability damage fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage based on distance traveled.",
+   "extra": "Cooldown: 6 s",
    "grants": [],
    "values": {
     "NumberOfMissiles": 3.0,
@@ -1472,7 +1580,8 @@
    "name": "Marksmage",
    "tier": "Gold",
    "text": "Your Attacks deal additional physical damage equal to 75% Ability Power.",
-   "tooltip": "",
+   "tooltip": "Your Attacks deal an additional 75% AP physical damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "APRatio": 0.75
@@ -1483,7 +1592,8 @@
    "name": "Mercy's Strike",
    "tier": "Gold",
    "text": "After healing or shielding your ally with your chosen ability, your next basic attack gains attack range, attack speed and deals bonus max Health magic damage.",
-   "tooltip": "Turret take 2.5% max health magic damage.",
+   "tooltip": "After healing or shielding your ally with your chosen ability, your next basic attack gains 300 bonus attack range, 75% attack speed and deals an additional 2.5% (+0.2% / 1% Heal and Shield Power) max Health magic damage.\nTurret take 2.5% max health magic damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "AttackRangeInc": 300.0,
@@ -1498,6 +1608,7 @@
    "tier": "Gold",
    "text": "Your summons gain 40% increased size, health, and damage.",
    "tooltip": "Your summons gain 40% increased size, health, and damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "MinionSizeIncrease": 0.4,
@@ -1510,7 +1621,8 @@
    "name": "Nature is Healing",
    "tier": "Gold",
    "text": "Entering Brush regenerates a large amount of Health.",
-   "tooltip": "",
+   "tooltip": "Entering Brush restores 40–300 (by level) + 15% Missing Health, 20 second cooldown per brush.",
+   "extra": "",
    "grants": [],
    "values": {
     "BrushCooldown": 20.0,
@@ -1523,6 +1635,7 @@
    "tier": "Gold",
    "text": "Takedowns against enemy champions within 3 seconds of damaging them grants you Movement Speed and renders you invisible.",
    "tooltip": "Takedowns against enemy champions within 3 seconds of damaging them grants you 40% Move Speed and renders you invisible for 1.5 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "StealthDuration": 1.5,
@@ -1536,7 +1649,8 @@
    "name": "Ok Boomerang",
    "tier": "Gold",
    "text": "Autocast throw a boomerang at a nearby enemy every 7 seconds.",
-   "tooltip": "",
+   "tooltip": "Autocast a boomerang at a nearby enemy every 7 seconds, dealing 40–200 (by level) (+30% bonus AD) (+20% AP) adaptive damage to enemies hit.",
+   "extra": "",
    "grants": [],
    "values": {
     "BaseCooldown": 7.0
@@ -1546,8 +1660,9 @@
   "3060": {
    "name": "One Hit Wonder",
    "tier": "Gold",
-   "text": "",
-   "tooltip": "",
+   "text": "Your chosen ability's damage is increased by 75% per 100 Ability Haste, but no longer benefits from Ability Haste.",
+   "tooltip": "Your chosen ability's damage is increased by 75% per 100 Ability Haste, but no longer benefits from Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -1556,7 +1671,8 @@
    "name": "Outlaw's Grit",
    "tier": "Gold",
    "text": "After using a Dash, Blink, or Teleport Ability you gain 12 Armor and Magic Resist up to 5 stacks.",
-   "tooltip": "Resets every 15 seconds.",
+   "tooltip": "After using a Dash, Blink, or Teleport Ability you gain 12 Armor and Magic Resist up to 60 at 5 stacks.\nResets every 15 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "MaxStacks": 5.0,
@@ -1570,6 +1686,7 @@
    "tier": "Gold",
    "text": "Recall to enter your Cannon Launcher. It has significantly increased range, travel speed, and damage.",
    "tooltip": "Your Cannon Launcher has significantly increased range, travel speed, and damage. Recall to enter your Cannon Launcher.",
+   "extra": "",
    "grants": [],
    "values": {
     "DamageIncrease": 0.5,
@@ -1581,7 +1698,8 @@
    "name": "Overflow",
    "tier": "Gold",
    "text": "Your Mana costs are doubled. Your Ability Heals, Shields, and damage are increased based on your max Mana.",
-   "tooltip": "Your Mana costs double.",
+   "tooltip": "Your Mana costs double. Your Ability Heals, Shields, and damage are 10% (+0.5% / 100 max Mana) more effective.",
+   "extra": "",
    "grants": [],
    "values": {
     "InitialAmpPercent": 10.0
@@ -1592,7 +1710,8 @@
    "name": "Phenomenal Evil",
    "tier": "Gold",
    "text": "Permanently gain 1 Ability Power when you damage enemy champions with Abilities. If taken as your second Augment, starts with 40 Ability Power.",
-   "tooltip": "Permanently gain 1 Ability Power when you damage enemy champions with Abilities.\n\nIf taken as your second Augment, starts with 40 Ability Power.\n\nVeigar would be proud!",
+   "tooltip": "Permanently gain 1 Ability Power when you damage enemy champions with Abilities. If taken as your second Augment, starts with 40 Ability Power.\nVeigar would be proud!",
+   "extra": "",
    "grants": [],
    "values": {
     "ProcCooldown": 1.0,
@@ -1606,7 +1725,8 @@
    "name": "Pinball",
    "tier": "Gold",
    "text": "Your Snowball gains Ability Haste and deals extra True Damage. When the Snowball bounces off walls, it increases in size and damage and has a reduced Cooldown.",
-   "tooltip": "Each bounce increases its size by 25%, increases its damage dealt by 20% and reduces its Cooldown by 30%.",
+   "tooltip": "Your Snowball gains 50 Ability Haste, deals extra 100–500 (by level) true damage and bounces off walls. Each bounce increases its size by 25%, increases its damage dealt by 20% and reduces its Cooldown by 30%.",
+   "extra": "",
    "grants": [
     "Snowball"
    ],
@@ -1624,7 +1744,8 @@
    "name": "Porcupine",
    "tier": "Gold",
    "text": "Taking damage from champions builds up a burst of needles that fly out of you, dealing damage and slowing nearby enemies.",
-   "tooltip": "Taking damage from champions builds up a burst of needles.",
+   "tooltip": "Taking damage from champions builds up a burst of needles. At critical mass, the needles burst, dealing 75–200 (by level) (+125% bonus Armor) (+125% bonus Magic Resist) physical damage and Slowing nearby enemies by 30% for 2 seconds.",
+   "extra": "Radius: 400",
    "grants": [],
    "values": {
     "Radius": 400.0,
@@ -1641,6 +1762,7 @@
    "tier": "Gold",
    "text": "Every second, apply a stacking Burn to nearby enemy champions, scaling with your max Health. QUEST: Deal Burn damage to enemy Champions. REWARD: Size and damage increase per Quest Level.",
    "tooltip": "Every second, apply a stacking Burn to nearby enemy champions, scaling with your max Health. QUEST: Deal Burn damage to enemy Champions. REWARD: Size and damage increase per Quest Level.",
+   "extra": "",
    "grants": [],
    "values": {
     "Range": 300.0,
@@ -1654,8 +1776,9 @@
   "2100": {
    "name": "Pursuit of Haste",
    "tier": "Gold",
-   "text": "",
-   "tooltip": "",
+   "text": "QUEST: Hit enemy champions with your chosen ability 10 times. REWARD: Gain Ability Haste on your chosen ability per Quest Level up to 160.",
+   "tooltip": "QUEST: Hit enemy champions with your chosen ability 10 times. REWARD: Gain Ability Haste on your chosen ability per Quest Level up to 160.",
+   "extra": "",
    "grants": [],
    "values": {
     "AbilityHastePer10CD": 1.0,
@@ -1675,8 +1798,9 @@
   "2116": {
    "name": "Pursuit of Power",
    "tier": "Gold",
-   "text": "REWARD: Permanently increase your chosen ability damage.",
-   "tooltip": "REWARD: Permanently increase your chosen ability damage.",
+   "text": "QUEST: Hit enemy champions with your chosen ability 10 times. REWARD: Permanently increase your chosen ability damage.",
+   "tooltip": "QUEST: Hit enemy champions with your chosen ability 10 times. REWARD: Permanently increase your chosen ability damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "DamageAmpReward": 30.0
@@ -1688,6 +1812,7 @@
    "tier": "Gold",
    "text": "When you use your chosen ability, dash towards your cursor.",
    "tooltip": "When you use your chosen ability, dash towards your cursor.",
+   "extra": "",
    "grants": [],
    "values": {
     "ChargeRange": 350.0
@@ -1698,7 +1823,8 @@
    "name": "Ravenous Bind",
    "tier": "Gold",
    "text": "Immobilizing or Grounding enemy champions with your chosen ability deals extra damage and heals you.",
-   "tooltip": "Healing increases up to 50% based on spell cooldown.",
+   "tooltip": "Immobilizing or Grounding enemy champions with your chosen ability deals extra damage and heals you.\nMinimum healing: 75–300 (by level) (+5% AP) (+12% bonus Health)\nHealing increases up to 50% based on spell cooldown.",
+   "extra": "",
    "grants": [],
    "values": {
     "BounceRangeCheck": 500.0,
@@ -1714,8 +1840,9 @@
   "3075": {
    "name": "Recoil",
    "tier": "Gold",
-   "text": "Your your chosen ability deals increased damage and knocks you backward.",
-   "tooltip": "",
+   "text": "Your chosen ability deals increased damage and knocks you backward.",
+   "tooltip": "Your chosen ability deals 25% increased damage and knocks you backward.",
+   "extra": "",
    "grants": [],
    "values": {
     "RecoilDistance": 450.0,
@@ -1731,6 +1858,7 @@
    "tier": "Gold",
    "text": "Gain 60 Ability Haste.",
    "tooltip": "Gain 60 Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {
     "AbilityHaste": 60.0
@@ -1741,7 +1869,8 @@
    "name": "Rejuvenation",
    "tier": "Gold",
    "text": "Using your chosen ability restores Health.",
-   "tooltip": "",
+   "tooltip": "Using your chosen ability restores Health.\nHeal amount equal to 30–100 (by level) (+5% bonus Health) (+15% AP) (+25% bonus AD), scale up to 50% more for longer cooldown abilities.",
+   "extra": "",
    "grants": [],
    "values": {
     "MaxHealthPercentageHeal": 0.015,
@@ -1756,7 +1885,8 @@
    "name": "Reload",
    "tier": "Gold",
    "text": "Basic Attacks On-Hit during your chosen ability reduce its cooldown.",
-   "tooltip": "",
+   "tooltip": "Basic Attacks On-Hit during your chosen ability reduce its cooldown.",
+   "extra": "",
    "grants": [],
    "values": {
     "Buff_Duration": 6.0,
@@ -1767,8 +1897,9 @@
   "3039": {
    "name": "Salvation",
    "tier": "Gold",
-   "text": "",
-   "tooltip": "",
+   "text": "Taking damage that would reduce your Health below 50% releases a shockwave which damages and Knocks Back nearby enemies and restores health to all allied champions in a large area around you.",
+   "tooltip": "Taking damage that would reduce your Health below 50% releases a shockwave which deals 100–500 (by level) (+125% bonus AD) (+75% AP) magic damage and Knocks Back enemy champions while restoring 200–550 (by level) (+200% bonus AD) (+120% AP) health to all allied champions hit.",
+   "extra": "Cooldown: 70 s",
    "grants": [],
    "values": {
     "Increment": 2.0,
@@ -1788,8 +1919,9 @@
   "3129": {
    "name": "Sap Magic",
    "tier": "Gold",
-   "text": "Casting an Ability reduces this effect's cooldown.",
-   "tooltip": "",
+   "text": "Every 20 seconds, your next Attack deals bonus physical damage and restores Health On-Hit. Casting an Ability reduces this effect's cooldown.",
+   "tooltip": "Every 20 seconds, your next Attack deals 80–300 (by level) (+5% bonus Health) bonus physical damage and restores 50–250 (by level) (+8% max Health) Health On-Hit.\n\nCasting an Ability reduces this effect's cooldown by 3 seconds.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -1797,8 +1929,9 @@
   "1071": {
    "name": "Scopier Weapons",
    "tier": "Gold",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 150 melee / 100 ranged Attack Range.",
+   "tooltip": "Gain 150 melee / 100 ranged Attack Range.",
+   "extra": "",
    "grants": [],
    "values": {
     "MeleeRangeIncrease": 150.0,
@@ -1810,7 +1943,8 @@
    "name": "Searing Dawn",
    "tier": "Gold",
    "text": "Your Abilities mark enemies, causing them to take additional magic damage from your ally's next Attack or Ability.",
-   "tooltip": "",
+   "tooltip": "Your Abilities mark enemies, causing them to take an additional 40–200 (by level) magic damage from your ally's next Attack or Ability.",
+   "extra": "",
    "grants": [],
    "values": {
     "ProcCooldown": 0.75
@@ -1821,7 +1955,8 @@
    "name": "Shark Bait",
    "tier": "Gold",
    "text": "A few seconds after death, a shark chomps all nearby enemies. You can move after death to aim the shark attack.",
-   "tooltip": "On death, become Shark Bait. You can take no actions other than moving, which slows nearby enemies by 40%.",
+   "tooltip": "On death, become Shark Bait. You can take no actions other than moving, which slows nearby enemies by 40%. After a few seconds, a Shark emerges, knocking up all nearby Enemies and biting them for 120–350 (by level) + 30% Missing Health Magic Damage.",
+   "extra": "Duration: 3.5 s",
    "grants": [],
    "values": {
     "AOESize": 400.0,
@@ -1837,7 +1972,8 @@
    "name": "Shrink Engine",
    "tier": "Gold",
    "text": "Takedowns makes you smaller and grant Ability Haste and Movement Speed. Lose 65% stacks on death.",
-   "tooltip": "Takedowns grant a stack that makes you 4% smaller, grants 8 Ability Haste, and 1% Movement Speed.\n\nLose 65% stacks on death.\n------------------------------------------------------------",
+   "tooltip": "Takedowns makes you smaller and grant Ability Haste and Movement Speed. Lose 65% stacks on death.\nTakedowns grant a stack that makes you 4% smaller, grants 8 Ability Haste, and 1% Movement Speed.",
+   "extra": "",
    "grants": [],
    "values": {
     "SizeReductionPerStack": 0.04,
@@ -1854,6 +1990,7 @@
    "tier": "Gold",
    "text": "Your Attacks reduce the target's damage and size by 15% On-Hit.",
    "tooltip": "Your Attacks reduce an enemy's damage by 15% for 3 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "DamageReduction": 0.15
@@ -1865,6 +2002,7 @@
    "tier": "Gold",
    "text": "Snipe an enemy with a non-Ultimate Ability refunds 80% Cooldown (65% for periodic Abilities).",
    "tooltip": "Snipe an enemy with a non-Ultimate Ability refunds 80% Cooldown (65% for periodic Abilities).\n\nSnipe - Damage enemies over 600 distance away",
+   "extra": "",
    "grants": [],
    "values": {
     "SnipeDistance": 600.0,
@@ -1877,7 +2015,8 @@
    "name": "Snowblast",
    "tier": "Gold",
    "text": "Recasting Snowball deals increased damage, Knocks Up the target, and Knocks Back nearby enemies.",
-   "tooltip": "Your Snowball gains 100 Ability Haste.",
+   "tooltip": "Your Snowball gains 100 Ability Haste. The ability's recast deals 100% increased damage, Knocks Up the target, and knocks back nearby enemies.",
+   "extra": "",
    "grants": [
     "Snowball"
    ],
@@ -1891,6 +2030,7 @@
    "tier": "Gold",
    "text": "Every 10 seconds, automatically cast the Aria of Perseverence and Song of Celerity in an alternating melody. Aria of Perseverence heals nearby allies and grants a temporary shielding aura. Song of Celerity grants a temporary aura that provides bonus Movement Speed.",
    "tooltip": "Every 10 seconds, automatically cast the Aria of Perseverence and Song of Celerity in an alternating melody.\n\nAria of Perseverence heals nearby allies and grants a temporary shielding aura.\n\nSong of Celerity grants a temporary aura that provides bonus Movement Speed.",
+   "extra": "",
    "grants": [
     "Aria of Perseverence",
     "Song of Celerity"
@@ -1904,8 +2044,9 @@
   "1375": {
    "name": "Soul Eater",
    "tier": "Gold",
-   "text": "Immobilizing an enemy champion grants 30 max Health.",
-   "tooltip": "Immobilizing an enemy champion grants 30 max Health.",
+   "text": "Immobilizing an enemy champion grants 30 max Health. If taken as your second Augment, starts with 300 Health.",
+   "tooltip": "Immobilizing an enemy champion grants 30 max Health.\n\nTotal Health Gained: 30 per stack\nIf taken as your second Augment, starts with 300 Health.",
+   "extra": "",
    "grants": [],
    "values": {
     "HealthGainPerStack": 30.0,
@@ -1918,6 +2059,7 @@
    "tier": "Gold",
    "text": "Heal for 12% of damage done by Critical Strikes. Gain 25% Crit chance.",
    "tooltip": "Gain 25% Crit Chance and 12% Lifesteal on Critical Strikes.",
+   "extra": "",
    "grants": [],
    "values": {
     "HealPercentage": 0.12,
@@ -1930,6 +2072,7 @@
    "tier": "Gold",
    "text": "Gain 3 Stat Anvils, with a higher chance of Gold and Prismatic Anvils!",
    "tooltip": "Gain 3 Stat Anvils, with a higher chance of Gold and Prismatic Anvils!",
+   "extra": "",
    "grants": [],
    "values": {
     "AmountOfStatAnvils": 3.0
@@ -1939,8 +2082,9 @@
   "3263": {
    "name": "Steadfaster Presence",
    "tier": "Gold",
-   "text": "Gain bonus Armor, Magic Resist, and Tenacity.",
-   "tooltip": "",
+   "text": "Gain bonus Armor, Magic Resist, and Tenacity. This bonus increases when you're below 40% maximum Health.",
+   "tooltip": "Gain 20% Tenacity. Increase your bonus Armor and Magic Resist by 16%.\n\nIncreased to 32% Armor, Magic Resist, and 40% Tenacity while below 40% maximum Health .",
+   "extra": "",
    "grants": [],
    "values": {
     "PassiveResistPercent": 0.16,
@@ -1956,6 +2100,7 @@
    "tier": "Gold",
    "text": "QUEST: Possess Heartsteel with 300+ stacks. REWARD: Multiply your Heartsteel stacks by 3.",
    "tooltip": "QUEST: Possess Heartsteel with 300+ stacks.\n\nREWARD: Multiply your Heartsteel stacks by 3.",
+   "extra": "",
    "grants": [],
    "values": {
     "StackThreshold": 300.0,
@@ -1968,6 +2113,7 @@
    "tier": "Gold",
    "text": "Gain Attack Speed and Lifesteal based on your missing Health.",
    "tooltip": "Gain 2% Attack Speed and 0.35% Lifesteal for each 1% of missing Health.",
+   "extra": "",
    "grants": [],
    "values": {
     "ASPerMissingPercentHP": 0.02,
@@ -1980,7 +2126,8 @@
    "name": "Take'em Down Down Down",
    "tier": "Gold",
    "text": "Attacks and Abilities deal bonus magic damage and apply stacks to enemy champions. At max stacks, consume them to deal missing Health magic damage and you restore Health based on the damage dealt.",
-   "tooltip": "",
+   "tooltip": "Attacks and Abilities deal bonus magic damage and apply stacks to enemy champions. At max stacks, consume them to deal missing Health magic damage and you restore Health based on the damage dealt.\nAttacks and Abilities apply a stack to enemy champions for 5 seconds and deal 5–30 (by level) (+35% bonus AD) (+15% AP) melee / 2.5–15 (by level) (+17.5% bonus AD) (+7.5% AP) ranged magic damage + 1–6 (by level) (+7% bonus AD) (+3% AP) melee / 0.5–3 (by level) (+3.5% bonus AD) (+1.5% AP) ranged magic damage per stack.",
+   "extra": "",
    "grants": [],
    "values": {
     "Stacks_Max_Minus_One": 4.0,
@@ -1997,6 +2144,7 @@
    "tier": "Gold",
    "text": "On takedown, gain a stack that increases your size and max Health. Lose stacks on death.",
    "tooltip": "On takedown, gain a stack that grants 5% increased size and 5% max Health. Lose 65% of stacks on death.",
+   "extra": "",
    "grants": [],
    "values": {
     "SizeIncrement": 0.05,
@@ -2008,8 +2156,9 @@
   "2129": {
    "name": "Terrain'd",
    "tier": "Gold",
-   "text": "Your your chosen ability deals damage in an area around it.",
-   "tooltip": "",
+   "text": "Your chosen ability deals damage in an area around it.",
+   "tooltip": "Your terrain created by your chosen ability deals 20–180 (by level) (+20% AP) magic damage per second to nearby enemies.\n\nDamage is increased by 200% for Ultimate Abilities.",
+   "extra": "",
    "grants": [],
    "values": {
     "AHMin": 20.0,
@@ -2025,6 +2174,7 @@
    "tier": "Gold",
    "text": "Whenever you cast your chosen ability, Fear enemies around you.",
    "tooltip": "Whenever you cast your chosen ability, Fear enemies around you for 1.75 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "FearDurationCDDenominator": 20.0,
@@ -2037,7 +2187,8 @@
    "name": "The Boom and the Bass",
    "tier": "Gold",
    "text": "After casting an Ability, your next Attack is faster, deals bonus magic damage, and grants you decaying Move Speed.",
-   "tooltip": "",
+   "tooltip": "After casting an Ability, your next Attack within 6 seconds is faster, deals 50–175 (by level) (+40% bonus AD) (+25% AP) melee / 25–87.5 (by level) (+20% bonus AD) (+12.5% AP) ranged magic damage On-Hit, and grants you 75%–150% (by level) Move Speed decaying over 2 seconds.",
+   "extra": "Max stacks: 2",
    "grants": [],
    "values": {
     "Charge_Duration": 6.0,
@@ -2051,6 +2202,7 @@
    "tier": "Gold",
    "text": "Gain 18% Armor Penetration and Magic Penetration.",
    "tooltip": "Gain 18% Armor Penetration and Magic Penetration.",
+   "extra": "",
    "grants": [],
    "values": {
     "PercentPen": 0.18
@@ -2061,7 +2213,8 @@
    "name": "Tickle Monster",
    "tier": "Gold",
    "text": "Attack Damage is converted into Attack Speed. Attacks deal bonus magic damage On-Hit.",
-   "tooltip": "Attack Damage is converted into Attack Speed.",
+   "tooltip": "Attack Damage is converted into Attack Speed. Attacks deal bonus magic damage On-Hit.\n(1 Attack Damage to 1.75% Attack Speed)\nAttacks deal 5–50 (by level) bonus magic damage On-Hit.",
+   "extra": "",
    "grants": [],
    "values": {
     "ADMultiplier": 1.75,
@@ -2073,7 +2226,8 @@
    "name": "Tooth Fairy",
    "tier": "Gold",
    "text": "Bursting enemies drops Teeth. Picking up Teeth grants you permanent Lethality and Magic Penetration.",
-   "tooltip": "4 seconds cooldown per target",
+   "tooltip": "Bursting enemies drops Teeth. Picking up Teeth grants you permanent Lethality and Magic Penetration.\nWhen you deal more than 25% of an enemy champion's Health in less than 2.5 seconds, they drop a Tooth.\n4 seconds cooldown per target",
+   "extra": "",
    "grants": [],
    "values": {
     "BurstDurationCheck": 2.5,
@@ -2086,6 +2240,7 @@
    "tier": "Gold",
    "text": "Gain a random Prismatic Augment.",
    "tooltip": "Gain a random Prismatic Augment.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -2095,6 +2250,7 @@
    "tier": "Gold",
    "text": "Gain 500 Gold. Having Infinity Edge allows your Critical Strike Chance to grant random Critical Strike Damage each Attack.",
    "tooltip": "Gain 500 Gold.\nHaving Infinity Edge allows your Critical Strikes to deal random bonus Critical Strike Damage, scaling up to 50% of your Critical Strike Chance.",
+   "extra": "",
    "grants": [],
    "values": {
     "BonusCritDMG": 0.1,
@@ -2105,8 +2261,9 @@
   "2140": {
    "name": "Upgrade Ravenous Hydra",
    "tier": "Gold",
-   "text": "Your spell hits trigger Cleave against enemies.",
-   "tooltip": "Your spell hits trigger Cleave against enemies.\n\nGain 500 Gold.",
+   "text": "Your spell hits trigger Cleave against enemies. Increase Ravenous Hydra's Life Steal to 20% Gain 500 Gold.",
+   "tooltip": "Your spell hits trigger Cleave against enemies. Increase Ravenous Hydra's Life Steal to 20%\n\nGain 500 Gold.",
+   "extra": "Cooldown: 1 s",
    "grants": [],
    "values": {
     "Cooldown": 1.0,
@@ -2119,6 +2276,7 @@
    "tier": "Gold",
    "text": "Your Spellblade effects deal additional damage and heal you for a percent of the target's health. Additionally, gain 250 Gold.",
    "tooltip": "Your Spellblade effects deal additional damage equal to 4% of the target's health and heal you for 3.5% of the target's health. Additionally, gain 250 Gold.",
+   "extra": "",
    "grants": [],
    "values": {
     "DamageMaxHP": 0.04,
@@ -2129,8 +2287,9 @@
   "3150": {
    "name": "Upgrade Stormsurge",
    "tier": "Gold",
-   "text": "Stormsurge's Squall now always detonates in an area, dealing max Health magic damage. Enemy champions caught in the initial blast are marked by Squall.",
-   "tooltip": "Enemy champions caught in the initial blast are marked by Squall.",
+   "text": "Stormsurge's Squall now always detonates in an area, dealing max Health magic damage. Enemy champions caught in the initial blast are marked by Squall. Gain 500 Gold.",
+   "tooltip": "Stormsurge's Squall now always detonates in an area, dealing 10% (+2% / 100 AP) maximum Health magic damage to all nearby enemies.\n\nEnemy champions caught in the initial blast are marked by Squall.\n\nGain 500 Gold.",
+   "extra": "Radius: 350",
    "grants": [],
    "values": {
     "BlastRadius": 350.0,
@@ -2143,8 +2302,9 @@
   "2143": {
    "name": "Upgrade Sundered Sky",
    "tier": "Gold",
-   "text": "",
-   "tooltip": "",
+   "text": "Reduce Sundered Sky's per target cooldown to 5 seconds and heal you for 15% of missing health. Gain 500 Gold.",
+   "tooltip": "Reduce Sundered Sky's per target cooldown to 5 seconds and heal you for 15% of missing health.\n\nGain 500 Gold.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -2154,6 +2314,7 @@
    "tier": "Gold",
    "text": "Your Item and damage over time effects can Critically Strike. Gain 25% Crit chance.",
    "tooltip": "Your Item and damage over time effects can Critically Strike for 145% extra damage.\n\nGain 25% Crit chance.",
+   "extra": "",
    "grants": [],
    "values": {
     "CritDamage": 1.45,
@@ -2165,8 +2326,9 @@
   "2132": {
    "name": "Warlock Juicebox",
    "tier": "Gold",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 10% (+3.5% / 100 AP) Omnivamp.",
+   "tooltip": "Gain 10% (+3.5% / 100 AP) Omnivamp.",
+   "extra": "",
    "grants": [],
    "values": {
     "MaxLevel": 1.0
@@ -2178,6 +2340,7 @@
    "tier": "Gold",
    "text": "Your first Legendary Item becomes the Weapon of Destiny, gaining increased stats for every earned champion takedown.",
    "tooltip": "Your first Legendary Item becomes the Weapon of Destiny. When a champion you damaged within the last 3 seconds dies, increase the Weapon of Destiny's stats.\n\nThe Weapon of Destiny cannot be sold.",
+   "extra": "",
    "grants": [],
    "values": {
     "GoldValue": 200.0,
@@ -2207,7 +2370,8 @@
    "name": "Wee Woo Wee Woo",
    "tier": "Gold",
    "text": "When moving towards allies with low Health, gain Movement Speed. Your Healing and Shielding are greater based on how low your target's Health is.",
-   "tooltip": "",
+   "tooltip": "Gain up to 50% Move Speed toward nearby allies based on their missing Health. Your healing and shielding are also increased up to 50% based on the target's missing Health.",
+   "extra": "",
    "grants": [],
    "values": {
     "VFX_Health_Threshold": 0.5,
@@ -2220,7 +2384,8 @@
    "name": "With Haste",
    "tier": "Gold",
    "text": "Gain Move Speed equal to 70% of your Ability Haste.",
-   "tooltip": "",
+   "tooltip": "Gain 70% Ability Haste Move Speed.",
+   "extra": "",
    "grants": [],
    "values": {
     "AbilityHasteToMSConversion": 0.7
@@ -2232,6 +2397,7 @@
    "tier": "Prismatic",
    "text": "Casting a spell refunds another random spell's cost by 30% of the original spell's Cooldown.",
    "tooltip": "Casting a spell refunds another random spell's cost by 30% of the original spell's Cooldown.",
+   "extra": "",
    "grants": [],
    "values": {
     "RefundPercent": 0.3,
@@ -2244,6 +2410,7 @@
    "tier": "Prismatic",
    "text": "Gain increased Ability Damage, Healing, Shielding, and Ability Haste, but you cannot use your Ultimate Ability.",
    "tooltip": "Your Ultimate Ability is sealed. Gain 35% Ability Damage, Healing, Shielding, and 70 Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {
     "DamageAmp": 0.35,
@@ -2256,8 +2423,9 @@
   "3018": {
    "name": "Big Shot",
    "tier": "Prismatic",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 35% Critical Strike Damage, 10% bonus Attack Damage, and 40 bonus Attack Damage. 75% of your Attack Speed is converted into Critical Strike Damage.",
+   "tooltip": "Gain 35% Critical Strike Damage, 10% bonus Attack Damage, and 40 bonus Attack Damage.\n\n75% of your Attack Speed is converted into Critical Strike Damage.\n(1% Attack Speed to 0.67% Critical Strike Damage)",
+   "extra": "",
    "grants": [],
    "values": {
     "KillTrackDuration": 3.0,
@@ -2272,7 +2440,8 @@
    "name": "Biggest Snowball Ever",
    "tier": "Prismatic",
    "text": "Gain 100 Ability Haste on Snowball. Your snowball is BIG and will pass through minions. It Slows, Knocks Up champions, and deals additional damage. If you don't have one, gain a Snowball.",
-   "tooltip": "Gain 100 Ability Haste on Snowball.\n\nYour snowball is BIG and will pass through minions.\n\nIf you don't have one, gain a Snowball.",
+   "tooltip": "Gain 100 Ability Haste on Snowball.\n\nYour snowball is BIG and will pass through minions. It Slows enemies for 20% for 2 seconds, Knocks Up for 0.75 seconds, and deals an additional 200–350 (by level) (+60% AP) (+100% bonus AD) damage.\n\nIf you don't have one, gain a Snowball.",
+   "extra": "",
    "grants": [
     "Snowball"
    ],
@@ -2291,7 +2460,8 @@
    "name": "Blade Waltz",
    "tier": "Prismatic",
    "text": "Gain Blade Waltz as a Summoner Spell.",
-   "tooltip": "",
+   "tooltip": "Makes you untargetable while you dash at and deal 30–150 (by level) (+10% bonus AD) (+6% AP) damage to enemies 8 times (deals 50% On-Hit damage).",
+   "extra": "",
    "grants": [],
    "values": {
     "TotalHits": 8.0
@@ -2303,6 +2473,7 @@
    "tier": "Prismatic",
    "text": "After casting an ability, your next Attack bounces to the nearest enemy QUEST: Bounce Attacks onto enemy Champions REWARD: Gain +30 Attack Damage and an extra bounce per Quest Level",
    "tooltip": "After using an ability, your next attack bounces to the nearest enemy.\n\nQUEST: Bounce attacks onto enemy Champions\n\nREWARD: Gain +30AD and an extra bounce per Quest Level",
+   "extra": "",
    "grants": [],
    "values": {
     "BounceDistance": 700.0,
@@ -2318,6 +2489,7 @@
    "tier": "Prismatic",
    "text": "Casting your Ultimate makes you Invulnerable for a short duration.",
    "tooltip": "Casting your Ultimate makes you Invulnerable for 2 seconds (8s Cooldown).",
+   "extra": "",
    "grants": [],
    "values": {
     "Cooldown": 8.0,
@@ -2330,6 +2502,7 @@
    "tier": "Prismatic",
    "text": "Healing and Health Regen also deals magic damage to the nearest enemy champion.",
    "tooltip": "Your healing and Health Regen deal 70% of the value magic damage to the nearest enemy champion.",
+   "extra": "",
    "grants": [],
    "values": {
     "HealToDamageConversion": 0.7,
@@ -2341,7 +2514,8 @@
    "name": "Clown College",
    "tier": "Prismatic",
    "text": "Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, deal a large amount of true damage and Fear nearby enemies.",
-   "tooltip": "Deceive: You teleport and become Invisible for 3 seconds.\n\nHallucinate: Death: On death, deal 25% maximum Health true damage and fear for 1s around you.",
+   "tooltip": "Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, deal a large amount of true damage and Fear nearby enemies.\nBackstab: You deal 20–35 (by level) (+35% AP) (+50% bonus AD) bonus physical damage when striking from behind.\nDeceive: You teleport and become Invisible for 3 seconds. Your next Attack while Invisible deals an additional 100 (+150% bonus AD) (+55% AP) physical damage.\nHallucinate: Death: On death, deal 25% maximum Health true damage and fear for 1s around you.",
+   "extra": "",
    "grants": [
     "Backstab",
     "Deceive",
@@ -2362,8 +2536,9 @@
   "1018": {
    "name": "Courage of the Colossus",
    "tier": "Prismatic",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 150–450 (by level) (+4% max Health) Shield after Immobilizing or Grounding an enemy champion.",
+   "tooltip": "Gain 150–450 (by level) (+4% max Health) Shield after Immobilizing or Grounding an enemy champion.",
+   "extra": "",
    "grants": [],
    "values": {
     "HealthScalar": 0.04,
@@ -2375,7 +2550,8 @@
    "name": "Cruelty",
    "tier": "Prismatic",
    "text": "On Immobilizing or Grounding a champion, summon a comet that lands after a delay, dealing magic damage to nearby enemies.",
-   "tooltip": "On Immobilizing or Grounding an enemy champion, summon a comet above them.\nThis effect has a 6 seconds Cooldown per target per spell cast.",
+   "tooltip": "On Immobilizing or Grounding an enemy champion, summon a comet above them. The comet lands after 1 second, dealing 50–150 (by level) (+40% AP) (+4% max Health) magic damage to nearby enemies.\nThis effect has a 6 seconds Cooldown per target per spell cast.",
+   "extra": "Radius: 300",
    "grants": [],
    "values": {
     "DelayTime": 1.0,
@@ -2389,6 +2565,7 @@
    "tier": "Prismatic",
    "text": "Your dash, leap, blink, or teleport Abilities gain 175 Ability Haste.",
    "tooltip": "Your dash, leap, blink, or teleport Abilities gain 175 Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {
     "Haste": 175.0
@@ -2398,8 +2575,9 @@
   "2010": {
    "name": "Double Tap",
    "tier": "Prismatic",
-   "text": "Your Critical Strikes apply On-Hit effects an additional time.",
-   "tooltip": "Your Critical Strikes apply On-Hit effects an additional time.",
+   "text": "Your Critical Strikes apply On-Hit effects an additional time. Gain 25% Crit chance.",
+   "tooltip": "Your Critical Strikes apply On-Hit effects an additional time.\n\nGain 25% Crit chance.",
+   "extra": "",
    "grants": [],
    "values": {
     "MaxLevel": 2.0,
@@ -2413,6 +2591,7 @@
    "tier": "Prismatic",
    "text": "Become melee and gain Attack Damage, Health, Attack Speed, Lifesteal, and Movement Speed (scaling with the range you give up).",
    "tooltip": "You are now melee. Gain 24% Attack Damage, 24% Health, 20% Attack Speed, 20% Lifesteal, and 20% Move Speed (each further increased based on Attack Range lost).",
+   "extra": "",
    "grants": [],
    "values": {
     "BonusAD": 0.24,
@@ -2432,6 +2611,7 @@
    "tier": "Prismatic",
    "text": "Attacks fire a bolt that applies On-Hit effects at reduced strength. Gain 10% total Attack Speed.",
    "tooltip": "When you Attack, fire a bolt that deals 40% damage and applies your On-Hit effects at 40% effectiveness.\n\nGain 10% total Attack Speed.",
+   "extra": "",
    "grants": [],
    "values": {
     "AttackSpeed": 0.1,
@@ -2445,7 +2625,8 @@
    "name": "Earthwake",
    "tier": "Prismatic",
    "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
-   "tooltip": "",
+   "tooltip": "Your dash, leap, blink, or teleport Abilities leave behind a trail that detonates after 1 second, dealing 90–250 (by level) (+60% AP) (+125% bonus AD) physical damage.",
+   "extra": "Radius: 300",
    "grants": [],
    "values": {
     "ExplosionRadius": 300.0,
@@ -2463,6 +2644,7 @@
    "tier": "Prismatic",
    "text": "Casting your chosen ability sends a clone toward your mouse position and recasts it.",
    "tooltip": "Casting your chosen ability sends a clone of the ability toward your mouse position and recasts it after 0.25 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "DelayTime": 0.25,
@@ -2477,7 +2659,8 @@
    "name": "Empowered By The Faithful",
    "tier": "Prismatic",
    "text": "Healing or Shielding allies blesses them, causing their damage to fill you with devotion. When you have enough devotion, unleash a shockwave dealing magic damage and executes low health enemies.",
-   "tooltip": "Healing or Shielding an ally blesses them for 8 seconds. When blessed allies deal damage to enemy champions, gain stacks of Devotion.",
+   "tooltip": "Healing or Shielding an ally blesses them for 8 seconds. When blessed allies deal damage to enemy champions, gain stacks of Devotion. At 50 Devotion, unleash a shockwave that deals 50–300 (by level) (+7.5 / 1% Heal and Shield Power) magic damage and executes enemies below 0.25% / 1% Heal and Shield Power Health.",
+   "extra": "",
    "grants": [],
    "values": {
     "Buff_Duration": 8.0,
@@ -2489,8 +2672,9 @@
   "1331": {
    "name": "Empyrean Promise",
    "tier": "Prismatic",
-   "text": "Gain 15% Heal and Shield power. Gain Empyrean Promise as a Summoner Spell.",
-   "tooltip": "Gain 15% Heal and Shield power. Gain Empyrean Promise as a Summoner Spell.\n\nVigilance",
+   "text": "Gain 15% Heal and Shield power. Gain Empyrean Promise as a Summoner Spell. Vigilance Teleport to an ally and grant 100–250 (by level) (+100% AP) (+10% bonus Health) Shield for 3 seconds after landing.",
+   "tooltip": "Gain 15% Heal and Shield power. Gain Empyrean Promise as a Summoner Spell.\n\nVigilance\nTeleport to an ally and grant 100–250 (by level) (+100% AP) (+10% bonus Health) Shield for 3 seconds after landing.",
+   "extra": "",
    "grants": [
     "Empyrean Promise"
    ],
@@ -2508,7 +2692,8 @@
    "name": "En Passant",
    "tier": "Prismatic",
    "text": "Periodically identify Vitals on enemy champions. Hitting them with Attacks or Abilities deals max Health true damage, restores Health, and grants Movement Speed. These effects can stack.",
-   "tooltip": "Periodically identify Vitals on enemy champions.",
+   "tooltip": "Periodically identify Vitals on enemy champions. Hitting Vitals with Attacks or Abilities deals an additional 6% + 1.5% per stack max Health true damage, restores 50–200 (by level) + 5% Missing Health, and grants 50% + 5% per stack Bonus Movement Speed, decaying over 2 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "BaseVitalDamage": 0.06,
@@ -2524,7 +2709,8 @@
    "name": "Eureka",
    "tier": "Prismatic",
    "text": "Gain Ability Haste equal to 30% Ability Power.",
-   "tooltip": "",
+   "tooltip": "Gain 30% AP Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {
     "APToHasteConversion": 0.3
@@ -2536,6 +2722,7 @@
    "tier": "Prismatic",
    "text": "Damaging with your Ultimate Polymorphs enemies for a few seconds.",
    "tooltip": "Damaging with your Ultimate Polymorphs enemies for 2 seconds (15 second Cooldown).",
+   "extra": "",
    "grants": [],
    "values": {
     "WEnemySlow": 60.0,
@@ -2549,6 +2736,7 @@
    "tier": "Prismatic",
    "text": "After casting your Ultimate, gain a max Health Shield, Omnivamp and Movement Speed for 10 seconds.",
    "tooltip": "After casting your Ultimate, gain a 50% max Health Shield, 20% Omnivamp and 30% bonus Movement Speed for 10 seconds. (20 seconds Cooldown).",
+   "extra": "",
    "grants": [],
    "values": {
     "MaxHealthShield": 0.5,
@@ -2565,6 +2753,7 @@
    "tier": "Prismatic",
    "text": "Become tiny, gain Movement Speed, and gain bonus damage to champions based on how much larger they are than you.",
    "tooltip": "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.",
+   "extra": "",
    "grants": [],
    "values": {
     "SizeMod": 0.25,
@@ -2579,8 +2768,9 @@
   "1325": {
    "name": "Glass Cannon",
    "tier": "Prismatic",
-   "text": "Reduce max Health by 30%.",
-   "tooltip": "Reduce max Health by 30%.",
+   "text": "Reduce max Health by 30%. Deal an extra 25% melee / 15% ranged damage as true damage.",
+   "tooltip": "Reduce max Health by 30%. Deal an extra 25% melee / 15% ranged damage as true damage.",
+   "extra": "",
    "grants": [],
    "values": {
     "TrueDamagePerc": 0.25,
@@ -2602,7 +2792,8 @@
    "name": "Goldrend",
    "tier": "Prismatic",
    "text": "Damaging a champion with Attacks or Abilities deals additional magic damage, and grants you Gold and Movement Speed.",
-   "tooltip": "",
+   "tooltip": "Damaging a champion with Attacks or Abilities deals an additional 50–150 (by level) (+20% AP) (+40% bonus AD) magic damage, grants you 30 Gold and 25% Movement Speed for 1.5 seconds (30 seconds Cooldown per champion).",
+   "extra": "",
    "grants": [],
    "values": {
     "MovementSpeedDuration": 1.5,
@@ -2620,6 +2811,7 @@
    "tier": "Prismatic",
    "text": "Become large, gaining 35% Health and 15% Adaptive Force.",
    "tooltip": "Become large, gaining 35% Health and 15% Adaptive Force.",
+   "extra": "",
    "grants": [],
    "values": {
     "SizeAmp": 0.5,
@@ -2634,7 +2826,8 @@
    "name": "Group Hug",
    "tier": "Prismatic",
    "text": "Healing or Shielding an allied champion with your chosen ability casts that spell again on 2 other nearby allied champions.",
-   "tooltip": "Healing or Shielding an allied champion with your chosen ability casts that spell again on 2 other nearby allied champions.\n\nThe power of friendship!",
+   "tooltip": "Healing or Shielding an allied champion with your chosen ability casts that spell again on 2 other nearby allied champions.\n\nHeals and Shields are 100% effective.",
+   "extra": "",
    "grants": [],
    "values": {
     "TargetToPick": 2.0,
@@ -2647,6 +2840,7 @@
    "tier": "Prismatic",
    "text": "Gain 25% Adaptive Force. Nearby allied minions are greatly empowered.",
    "tooltip": "Gain 25% Adaptive Force. Nearby allied minions are greatly empowered.",
+   "extra": "",
    "grants": [],
    "values": {
     "AFAmp": 0.25
@@ -2657,7 +2851,8 @@
    "name": "Hellbent",
    "tier": "Prismatic",
    "text": "Damaging enemy champions with Attacks or Abilities grants stacks. At max stacks, you revive empowered upon death.",
-   "tooltip": "Striking enemy champions with Attacks or Abilities grants you a stack of Revivemaxxing for 6 seconds (max: 10). At max stacks become Hellbent.\n\nThis has a 90 second cooldown.",
+   "tooltip": "Striking enemy champions with Attacks or Abilities grants you a stack of Revivemaxxing for 6 seconds (max: 10). At max stacks become Hellbent.\n\nHellbent: Upon dying, revive over the course of 4 seconds at 35%–75% (by level) max Health. Afterwards, you gain 25–200 (by level) Adaptive Force, 20%–40% (by level) Move Speed towards enemy champions, and 15%–30% (by level) Omnivamp for 15 seconds.\n\nThis has a 90 second cooldown.",
+   "extra": "",
    "grants": [],
    "values": {
     "Revive_Duration": 4.0,
@@ -2674,6 +2869,7 @@
    "tier": "Prismatic",
    "text": "Gain 100 Ability Haste on Snowball. You are briefly Invulnerable when you dash with Snowball. If you don't have one, gain a Snowball.",
    "tooltip": "Gain 100 Ability Haste on Snowball.\n\nYou become Invulnerable for 1.5 seconds when you dash with Snowball.\n\nIf you don't have one, gain a Snowball.",
+   "extra": "",
    "grants": [
     "Snowball"
    ],
@@ -2688,6 +2884,7 @@
    "tier": "Prismatic",
    "text": "Immediately: Gain a Bami's Cinder. QUEST: Possess Sunfire Aegis and Hollow Radiance. REWARD: These Items combine into Void Immolation.",
    "tooltip": "Immediately: Gain a Bami's Cinder.\n\nRequirement: Possess Sunfire Aegis and Hollow Radiance.\n\nReward: Combine Sunfire Aegis and Hollow Radiance into Void Immolation.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -2696,7 +2893,8 @@
    "name": "Infernal Conduit",
    "tier": "Prismatic",
    "text": "Your Abilities apply stacking Burn that deals damage over time. Your Burn effects reduce your basic Ability Cooldowns.",
-   "tooltip": "All your Burn effects lower your basic Ability Cooldowns by 0.08 seconds when they damage enemy champions.",
+   "tooltip": "Your Abilities apply an infinitely stacking Burn, dealing 2–20 (by level) (+1.2% AP) (+2.8% bonus AD) magic damage per second for 3 seconds.\n\nAll your Burn effects lower your basic Ability Cooldowns by 0.08 seconds when they damage enemy champions.",
+   "extra": "",
    "grants": [],
    "values": {
     "BleedDuration": 3.0,
@@ -2709,7 +2907,8 @@
    "name": "Infinite Recursion",
    "tier": "Prismatic",
    "text": "Gain 60 Ability Haste, plus 3 Ability Haste per takedown.",
-   "tooltip": "Gain 60 Ability Haste, plus 3 Ability Haste per takedown.",
+   "tooltip": "Gain 60 Ability Haste, plus 3 Ability Haste per takedown.\n\nCurrent Ability Haste: 60 (+3 per stack)",
+   "extra": "",
    "grants": [],
    "values": {
     "HastePerStack": 3.0,
@@ -2721,8 +2920,9 @@
   "1048": {
    "name": "Jeweled Gauntlet",
    "tier": "Prismatic",
-   "text": "Your Abilities can Critically Strike.",
-   "tooltip": "Your Abilities can Critically Strike for 45% increased damage.",
+   "text": "Your Abilities can Critically Strike. Gain 25% (+4.5% / 100 AP) Crit Chance.",
+   "tooltip": "Your Abilities can Critically Strike for 45% increased damage.\n\nGain 25% (+4.5% / 100 AP) Crit Chance.",
+   "extra": "",
    "grants": [],
    "values": {
     "CritDamage": 1.45,
@@ -2737,6 +2937,7 @@
    "tier": "Prismatic",
    "text": "The first time you take the enemy transport with a Legendary Item you become Kinged, upgrading your item and gaining a random Prismatic Augment.",
    "tooltip": "The first time you take the enemy transport with a Legendary Item you become Kinged, upgrading your item and gaining a random Prismatic Augment.",
+   "extra": "",
    "grants": [],
    "values": {
     "MasterworkLevel": 13.0,
@@ -2758,6 +2959,7 @@
    "tier": "Prismatic",
    "text": "On each Revive, you grow large (gaining Adaptive Force and Health) or tiny (gaining Ability Haste and Movement Speed).",
    "tooltip": "On each Revive, you grow large (gaining 30% Adaptive Force and 20% Health) or tiny (gaining 70 Ability Haste and 40% Movement Speed).",
+   "extra": "",
    "grants": [],
    "values": {
     "ADAmp": 0.3,
@@ -2773,7 +2975,8 @@
    "name": "Master of Duality",
    "tier": "Prismatic",
    "text": "Your Attacks grant you stacking Ability Power and your Abilities that damage enemies grant you Attack Damage.",
-   "tooltip": "This buff stacks and refreshes infinitely but lasts 5 seconds.",
+   "tooltip": "Your Attacks grant you 6–18 (by level) Ability Power and your Abilities that damage enemies grant you 3–9 (by level) Attack Damage.\n\nThis buff stacks and refreshes infinitely but lasts 5 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "StackDuration": 5.0
@@ -2783,8 +2986,9 @@
   "3053": {
    "name": "Mosh Monster",
    "tier": "Prismatic",
-   "text": "",
-   "tooltip": "Takedowns earned while using your chosen ability are worth triple.",
+   "text": "Casting your chosen ability grants 300–750 (by level) bonus Health and Slows nearby enemies for the duration of your chosen ability Getting a takedown permanently increases this effect.",
+   "tooltip": "Casting your chosen ability grants 300–750 (by level) bonus Health and Slows nearby enemies by 50% for the duration of your chosen ability\n\nGetting takedowns permanently increases the Health gained by 15–30 (by level) and increases the area of the slow zone.\n\nTakedowns earned while using your chosen ability are worth triple.",
+   "extra": "",
    "grants": [],
    "values": {
     "InitialAOESize": 350.0,
@@ -2796,8 +3000,9 @@
   "2055": {
    "name": "Multishot",
    "tier": "Prismatic",
-   "text": "REWARD: Fire additional missiles per Quest Level.",
-   "tooltip": "REWARD: Fire additional missiles per Quest Level.",
+   "text": "QUEST: Hit enemy Champions with your chosen ability 50 times. REWARD: Fire additional missiles per Quest Level.",
+   "tooltip": "QUEST: Hit enemy Champions with your chosen ability 50 times.\n\nREWARD: Fire additional missiles per Quest Level.",
+   "extra": "",
    "grants": [],
    "values": {
     "DamageDeductionRatio": 0.3
@@ -2809,6 +3014,7 @@
    "tier": "Prismatic",
    "text": "On-Hit reduce the cooldown of your abilities by 1.25 seconds .",
    "tooltip": "On-Hit reduce the cooldown of your abilities by 1.25 seconds .",
+   "extra": "",
    "grants": [],
    "values": {
     "CooldownRefund": 1.25,
@@ -2820,7 +3026,8 @@
    "name": "Ominous Pact",
    "tier": "Prismatic",
    "text": "Gain Ability Power, Movement Speed, and Omnivamp based on missing Health, taking damage each time you cast.",
-   "tooltip": "Spell casts cost 5% of your current Health.\n\nMax benefit at 30% Health.",
+   "tooltip": "Gain 75–150 (by level) Ability Power, 50% Movement Speed, and 20% Omnivamp based on missing Health. Spell casts cost 5% of your current Health.\n\nMax benefit at 30% Health.",
+   "extra": "",
    "grants": [],
    "values": {
     "MaxOmnivamp": 0.2,
@@ -2836,6 +3043,7 @@
    "tier": "Prismatic",
    "text": "Gain 3 random Dragon Souls.",
    "tooltip": "Gain 3 random Dragon Souls.",
+   "extra": "",
    "grants": [],
    "values": {
     "SoulsToAdd": 3.0
@@ -2846,7 +3054,8 @@
    "name": "Overloaded",
    "tier": "Prismatic",
    "text": "Using another Ability resets the cooldown of your chosen ability.",
-   "tooltip": "Using another Ability resets the cooldown of your chosen ability.\n\n\"They come for the scroll... Stick to the plan... EQEQEQ...\" — The Blue One",
+   "tooltip": "Using another Ability resets the cooldown of your chosen ability.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -2856,6 +3065,7 @@
    "tier": "Prismatic",
    "text": "Transmute all of your augments into random PrismaticAugments.",
    "tooltip": "Transmute all of your augments into random PrismaticAugments.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -2864,7 +3074,8 @@
    "name": "Pin Cushion",
    "tier": "Prismatic",
    "text": "Attacks during your chosen ability gouge your target with Nails. Nails accumulate damage, execute, and grant Movement Speed upon expiration.",
-   "tooltip": "Attacks during your chosen ability gouge your target with Nails.\n\nNails will explode early and execute if the accumulated damage would kill the enemy champion.",
+   "tooltip": "Attacks during your chosen ability gouge your target with Nails.\n\nNails explode once your chosen ability expires, dealing 20–60 (by level) Physical Damage and granting 10 Move Speed per stack for 3 seconds. Nails will explode early and execute if the accumulated damage would kill the enemy champion.",
+   "extra": "",
    "grants": [],
    "values": {
     "MSPerStack": 10.0,
@@ -2877,6 +3088,7 @@
    "tier": "Prismatic",
    "text": "Every 35 seconds, Autocast a sparkly tiara descends upon you. When it lands, gain Rakan's Ultimate, charming enemies you touch.",
    "tooltip": "Every 35 seconds, Autocast a sparkly tiara descends upon you. When it lands, gain Rakan's Ultimate, charming enemies you touch.",
+   "extra": "",
    "grants": [],
    "values": {
     "BaseCD": 35.0,
@@ -2891,8 +3103,9 @@
   "1324": {
    "name": "Protein Shake",
    "tier": "Prismatic",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 25% (+35% / 100 bonus Armor) (+35% / 100 bonus Magic Resist) Heal and Shield Power based on bonus Armor and Magic Resist.",
+   "tooltip": "Gain 25% (+35% / 100 bonus Armor) (+35% / 100 bonus Magic Resist) Heal and Shield Power based on bonus Armor and Magic Resist.",
+   "extra": "",
    "grants": [],
    "values": {
     "ConversionRate": 0.35,
@@ -2905,7 +3118,8 @@
    "name": "RISE",
    "tier": "Prismatic",
    "text": "If you use your chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecast deals additional damage.",
-   "tooltip": "Each subsequent Recast deals additional damage.\n\nMake 'em remember you.",
+   "tooltip": "If you use your chosen ability to kill an enemy champion, you may Recast it once within 5 seconds. Each subsequent Recast deals additional damage.\n\nYou may Recast up to two additional times, each dealing 25% more damage than the last.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -2914,7 +3128,8 @@
    "name": "Rite of Ascension",
    "tier": "Prismatic",
    "text": "On takedown, enemy champions leave behind their Essence. Attacking the Essence grants movement speed and resets basic ability cooldowns.",
-   "tooltip": "Champion takedowns within 3 seconds of damaging them causes them to leave behind their Essence for 8 seconds. Attacking an Essence consumes it.\n\nToday, you will see the power of Ascension! — Azir, the Emperor of the Sands",
+   "tooltip": "Champion takedowns within 3 seconds of damaging them causes them to leave behind their Essence for 8 seconds. Attacking an Essence consumes it.\n\nConsuming an Essence blinks you to its location, makes you Untargetable and Unstoppable, grants 100% Move Speed decaying over 2 seconds, heals you 75–300 (by level) (+50% bonus AD) (+25% AP) to 150–600 (by level) (+100% bonus AD) (+50% AP) based on your Missing Health, and resets your basic Ability cooldowns.",
+   "extra": "",
    "grants": [],
    "values": {
     "Soul_Duration": 8.0,
@@ -2930,8 +3145,9 @@
   "1115": {
    "name": "Scopiest Weapons",
    "tier": "Prismatic",
-   "text": "",
-   "tooltip": "",
+   "text": "Gain 250 melee / 150 ranged Attack Range.",
+   "tooltip": "Gain 250 melee / 150 ranged Attack Range.",
+   "extra": "",
    "grants": [],
    "values": {
     "MeleeRangeIncrease": 250.0,
@@ -2942,8 +3158,9 @@
   "2072": {
    "name": "Spell Split",
    "tier": "Prismatic",
-   "text": "Your your chosen ability missile splits into two on hit, at max Range, or when Recast.",
-   "tooltip": "Your your chosen ability missile splits into two on hit, at max Range, or when Recast.\n\nEnemies take less damage if hit by the same spell.",
+   "text": "Your chosen ability missile splits into two on hit, at max Range, or when Recast.",
+   "tooltip": "Your chosen ability missile splits into two on hit, at max Range, or when Recast.\nEnemies take less damage if hit by the same spell.",
+   "extra": "",
    "grants": [],
    "values": {
     "DelayTime": 0.25,
@@ -2958,7 +3175,8 @@
    "name": "Spirit Bomb",
    "tier": "Prismatic",
    "text": "Healing and Shielding allied champions builds up a Spirit Bomb. At max stacks, toss the bomb onto lowest Health ally to heal and shield them and nearby allies.",
-   "tooltip": "Healing and Shielding builds up a Spirit Bomb. At max stacks, toss the Spirit Bomb at your lowest Health ally.",
+   "tooltip": "Healing and Shielding builds up a Spirit Bomb. At max stacks, toss the Spirit Bomb at your lowest Health ally. After reaching the target, it heals nearby allies for 12% (+2.5% / 100 AP) of their missing Health and grants them a 15% (+2% / 100 AP) current Health shield for 2 seconds.",
+   "extra": "Radius: 475",
    "grants": [],
    "values": {
     "Radius": 475.0,
@@ -2974,7 +3192,8 @@
    "name": "Squishy Slappy Grab",
    "tier": "Prismatic",
    "text": "Occasionally send out squishy, slappy hands towards all nearby enemy champions, tethering them. Your next attack will pull in all tethered enemies.",
-   "tooltip": "Occasionally send out Squishy Slappy Hands that latch on to all nearby enemy champions for 4 seconds.\n\nThis has a 30 second cooldown.",
+   "tooltip": "Occasionally send out Squishy Slappy Hands that latch on to all nearby enemy champions for 4 seconds. While you're latched onto enemies, your next attack will pull them to you, deal 50–150 (by level) (+15% bonus Health) magic damage, and stun them for 0.25 seconds. You gain 100–300 (by level) (+70% bonus Armor) (+70% bonus Magic Resist) shield for 2.5 seconds per pulled enemy.\n\nThis has a 30 second cooldown.",
+   "extra": "Radius: 800",
    "grants": [],
    "values": {
     "Cooldown": 30.0,
@@ -2995,6 +3214,7 @@
    "tier": "Prismatic",
    "text": "Gain 4 Stat Anvils, with a higher chance of Gold and Prismatic Anvils! On your next Augment selection, gain one additional reroll per slot.",
    "tooltip": "Gain 4 Stat Anvils, with a higher chance of Gold and Prismatic Anvils!\n\nOn your next Augment selection, gain one additional reroll per slot.",
+   "extra": "",
    "grants": [],
    "values": {
     "AmountOfStatAnvils": 4.0
@@ -3005,7 +3225,8 @@
    "name": "Stuck In Here With Me",
    "tier": "Prismatic",
    "text": "Using your Ultimate Taunts nearby enemies and grants you damage reduction. Gain 30 Ultimate Ability Haste.",
-   "tooltip": "Gain 30 Ultimate Ability Haste.",
+   "tooltip": "After using your Ultimate, gain 50% damage reduction for 2 seconds, after which you Taunt enemies inside for 2 seconds.\n\nGain 30 Ultimate Ability Haste.",
+   "extra": "",
    "grants": [],
    "values": {
     "TauntRadius": 500.0,
@@ -3020,8 +3241,9 @@
   "2134": {
    "name": "Surge Field",
    "tier": "Prismatic",
-   "text": "Gain Surge Field Summoner Spell. On cast, spawn a Zone that grants you Movement Speed and Ability Haste.",
-   "tooltip": "Gain Surge Field Summoner Spell.\n\nOn cast, spawn a Zone for 10 seconds.\n\nCooldown starts when the Zone expires.",
+   "text": "Gain Surge Field Summoner Spell. On cast, spawn a Zone that grants you Movement Speed and Ability Haste. While you're inside, it fires missiles that deal 30% of your damage.",
+   "tooltip": "Gain Surge Field Summoner Spell.\n\nOn cast, spawn a Zone for 10 seconds. While inside, gain 40% Movement Speed and 150 Basic Ability Haste, and fire missiles that deal 30% of damage dealt to enemies.\n\nCooldown starts when the Zone expires.",
+   "extra": "",
    "grants": [
     "Surge Field"
    ],
@@ -3038,6 +3260,7 @@
    "tier": "Prismatic",
    "text": "Gain the Lethal Tempo and Conqueror Keystone Runes.",
    "tooltip": "Gain the Lethal Tempo and Conqueror Keystone Runes.\nLethal Tempo - Attacking champions grants Attack Speed, stacking up to 6 times. At 6 stacks, your Attacks launch a bolt that deals additional damage.\nConqueror: Gain stacks of Adaptive Force when attacking enemy champions. After reaching 12 stacks, heal for a portion of damage you deal to champions.",
+   "extra": "",
    "grants": [
     "Lethal Tempo",
     "Conqueror"
@@ -3062,7 +3285,8 @@
    "name": "Tap Dancer",
    "tier": "Prismatic",
    "text": "Your Attacks grant you Movement Speed. Gain Attack Speed based on your Movement Speed.",
-   "tooltip": "Your Attacks grant you 10 Movement Speed.\n\nThe buff stacks and refreshes infinitely but lasts 5 seconds.",
+   "tooltip": "Your Attacks grant you 10 Movement Speed. Gain 10% / 100 Move Speed Attack Speed.\n\nThe buff stacks and refreshes infinitely but lasts 5 seconds.",
+   "extra": "",
    "grants": [],
    "values": {
     "MSPerHit": 10.0,
@@ -3076,7 +3300,8 @@
    "name": "Third Times the Harm",
    "tier": "Prismatic",
    "text": "Every third consecutive Attack against an enemy champion deals true damage and permanently increases the damage dealt by this effect.",
-   "tooltip": "",
+   "tooltip": "Every third consecutive Attack against an enemy champion deals true damage and permanently increases the damage dealt by this effect.",
+   "extra": "",
    "grants": [],
    "values": {
     "Mark_Duration": 4.0
@@ -3087,7 +3312,8 @@
    "name": "Titan's Resolve",
    "tier": "Prismatic",
    "text": "Gain stacks when taking or dealing damage. For every 8 stacks, gain Adaptive Force, Armor, Magic Resist, Size, and Tenacity.",
-   "tooltip": "Dealing and receiving champion damage grants you 1 stack of Juggernauting for 6 seconds.\n\nStacks fall off faster the more you have.",
+   "tooltip": "Dealing and receiving champion damage grants you 1 stack of Juggernauting for 6 seconds. For every 8 stacks of Juggernauting you gain 25–75 (by level) Adaptive Force, 5–10 (by level) Armor, 5–10 (by level) Magic Resist, 10% Size, and 8% Tenacity.\n\nStacks fall off faster the more you have.",
+   "extra": "",
    "grants": [],
    "values": {
     "Stacks_Max": 8.0,
@@ -3101,7 +3327,8 @@
    "name": "Totentanz",
    "tier": "Prismatic",
    "text": "Replace a Summoner Spell with A Dance with Death. A Dance with Death: Blink forward and become Unkillable. Get a takedown within 5 seconds or else YOU DIE.",
-   "tooltip": "Replace a Summoner Spell with A Dance with Death.\n\nA Dance with Death: Become Unkillable for 5 seconds and blink forward.\n\nIf not, YOU DIE.\n\n\"You all die, why not choose how?\" — Karthus, the Deathsinger",
+   "tooltip": "Replace a Summoner Spell with A Dance with Death.\n\nA Dance with Death: Become Unkillable for 5 seconds and blink forward.\n\nIf you get a takedown before the end of the duration, restore 250–1000 (by level) (+1000% Lethality) (+1000% Magic Penetration) Health, blink back to your original position, and reduce this Summoner Spell's cooldown by 20 seconds. If not, YOU DIE.",
+   "extra": "",
    "grants": [
     "A Dance with Death"
    ],
@@ -3119,6 +3346,7 @@
    "tier": "Prismatic",
    "text": "Gain 2 random Augments.",
    "tooltip": "Gain 2 random Augments.",
+   "extra": "",
    "grants": [],
    "values": {
     "Augment1SilverChance": 30.0,
@@ -3133,7 +3361,8 @@
    "name": "Triggered Inferno",
    "tier": "Prismatic",
    "text": "Gain Daredevil Impulse. When you reach S Style, automatically use Inferno Trigger.",
-   "tooltip": "Damaging enemy champions with Attacks or Abilities different from the previous one grants Style (from F to S).\n\nAt S Style consume your Style to unleash a torrent of gunshots at all nearby enemies 10 times over 2 seconds.\n\nShots apply Lifesteal and deal 25% damage to minions.",
+   "tooltip": "Gain Daredevil Impulse. When you reach S Style, automatically use Inferno Trigger.\nDamaging enemy champions with Attacks or Abilities different from the previous one grants Style (from F to S).\nGain 4.25%–5% (by level) Movement Speed per Style rank.\nAt S Style consume your Style to unleash a torrent of gunshots at all nearby enemies 10 times over 2 seconds. Each shot deals 20–40 (by level) (+40% AD) (+25% AP) physical damage.\nShots apply Lifesteal and deal 25% damage to minions.",
+   "extra": "",
    "grants": [],
    "values": {
     "Style_Duration": 6.0,
@@ -3146,8 +3375,9 @@
   "2054": {
    "name": "Tripleshot",
    "tier": "Prismatic",
-   "text": "Your your chosen ability targets 2 additional enemies in front of you.",
-   "tooltip": "Your your chosen ability targets 2 additional enemies in front of you.\n\nUnits take less damage from the same spell.",
+   "text": "Your chosen ability targets 2 additional enemies in front of you.",
+   "tooltip": "Your chosen ability targets 2 additional enemies in front of you.\nUnits take less damage from the same spell.",
+   "extra": "",
    "grants": [],
    "values": {
     "FuzzyRange": 150.0,
@@ -3164,6 +3394,7 @@
    "tier": "Prismatic",
    "text": "Gain 30 Ultimate Ability Haste. After using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
    "tooltip": "Gain 30 Ultimate Ability Haste.\nAfter using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
+   "extra": "",
    "grants": [],
    "values": {
     "Cooldown": 20.0,
@@ -3178,6 +3409,7 @@
    "tier": "Prismatic",
    "text": "Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).",
    "tooltip": "Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).",
+   "extra": "",
    "grants": [],
    "values": {
     "Cooldown": 75.0
@@ -3189,6 +3421,7 @@
    "tier": "Prismatic",
    "text": "Gain a Tiamat when completing a Hydra Item. QUEST: Gain Ravenous Hydra, Profane Hydra and Titanic Hydra. REWARD: Gain Ultra Hydra.",
    "tooltip": "Gain a Tiamat when completing a Hydra Item.\n\nQUEST: Gain Ravenous Hydra, Profane Hydra and Titanic Hydra.\n\nREWARD: Gain Ultra Hydra.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -3198,6 +3431,7 @@
    "tier": "Prismatic",
    "text": "Gain 100% Attack Speed. Increase Sword of Blossoming Dawn's healing to 250% when you attack enemy champions.",
    "tooltip": "Gain 100% Attack Speed.\n\nIncrease Sword of Blossoming Dawn's healing to 250% when you attack enemy champions.",
+   "extra": "",
    "grants": [],
    "values": {
     "AttackSpeed": 1.0,
@@ -3210,8 +3444,9 @@
   "1154": {
    "name": "Urf's Champion",
    "tier": "Prismatic",
-   "text": "REWARD: Golden Spatula",
-   "tooltip": "REWARD: Golden Spatula",
+   "text": "QUEST: Score 18 takedowns. REWARD: Golden Spatula",
+   "tooltip": "QUEST: Score 18 takedowns.\n\nREWARD: Golden Spatula",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -3220,7 +3455,8 @@
    "name": "Windspeaker's Blessing",
    "tier": "Prismatic",
    "text": "Your Healing and Shielding also increases the target's Armor and Magic Resist for 3 seconds.",
-   "tooltip": "",
+   "tooltip": "Your Healing and Shielding also increases the target's Armor and Magic Resist by 30–60 (by level) for 3 seconds.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null
@@ -3230,6 +3466,7 @@
    "tier": "Prismatic",
    "text": "Immediately gain a Needlessly Large Rod. QUEST: Possess Rabadon's Deathcap and Zhonya's Hourglass. REWARD: Gain Wooglet's Witchcap.",
    "tooltip": "Immediately gain a Needlessly Large Rod.\n\nQUEST: Possess Rabadon's Deathcap and Zhonya's Hourglass.\n\nREWARD: Gain Wooglet's Witchcap.",
+   "extra": "",
    "grants": [],
    "values": {},
    "unlockLevel": null

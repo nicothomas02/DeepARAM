@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Intro from "@/components/Intro";
 import DownloadButtons from "@/components/DownloadButtons";
 import { pageMeta } from "@/lib/meta";
@@ -77,7 +77,7 @@ export default function Download() {
           </div>
           <p className="download-note">
             Your shares are tied together only by a random code made on your computer, never your Riot account. Turning sharing off
-            removes the games you sent. Turning it on also sends the Mayhem games among your last 100 in the League client. Shared games go into a pool
+            removes the games you sent. Turning it on also sends your recent Mayhem games that the League client still lists (usually about the last 20 games). Shared games go into a pool
             that, once enough players share, will make DeepARAM&apos;s tier lists and builds more accurate; no single game or player is ever shown. Your
             trends are worked out and kept on your computer. More in{" "}
             <Link href="/privacy">Privacy</Link>.

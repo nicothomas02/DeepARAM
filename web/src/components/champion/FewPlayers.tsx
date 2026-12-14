@@ -1,7 +1,6 @@
 "use client";
 
 import { useNames, useT } from "@/components/I18n";
-import { SITUATIONS, type Situation } from "@/lib/situations";
 
 /** Why a high-scoring item isn't in the card's build: few players buy it (Nico 2026-11-23). Tap or hover for the
  *  reason, like the DeepScore badge. */
@@ -39,7 +38,6 @@ export const SPELL_MIXED =
 
 /** What the page already shows that explains a tagged item (lib/champion-lists.ts, 2026-11-25). */
 export const FEW_BUILD = "It belongs to the {build} build: pick that tab on the card.";
-export const FEW_SITUATION = "It is a situational pick on this card ({situation}), so most players skip it in other games.";
 
 export type SpellWhy = { verdict: "holds" | "tie" | "mixed"; template: string | null; key: string; ability: string; edge: number | null; patches: number };
 
@@ -50,8 +48,6 @@ type FewProps = {
   augment?: string;
   /** Another build tab on the card that holds the item ("Niche: Enchanter"). */
   build?: string;
-  /** The card's situational list holds the item. */
-  situation?: Situation;
   spellPickRate?: number;
   /** The pair has Flash: the generic reason doesn't say "no Flash". */
   spellFlash?: boolean;
@@ -59,7 +55,7 @@ type FewProps = {
   champion?: { alias: string; name: string };
 };
 
-function useFewWhy({ augment, build, situation, spellPickRate, spellFlash, spellWhy, champion }: FewProps): string {
+function useFewWhy({ augment, build, spellPickRate, spellFlash, spellWhy, champion }: FewProps): string {
   const t = useT("champions");
   const names = useNames();
   let why: string;
@@ -79,9 +75,7 @@ function useFewWhy({ augment, build, situation, spellPickRate, spellFlash, spell
       ? t("Mostly built with {augment}.", { augment })
       : build
         ? t(FEW_BUILD, { build: t(build) })
-        : situation
-          ? t(FEW_SITUATION, { situation: t(SITUATIONS[situation]) })
-          : "";
+        : "";
     why = extra ? `${t(FEW_PLAYERS_WHY)} ${extra}` : t(FEW_PLAYERS_WHY);
   }
   return why;

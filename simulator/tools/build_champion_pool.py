@@ -48,8 +48,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PBE = "--pbe" in sys.argv
 if PBE:
     sys.argv.remove("--pbe")
+# --rift builds the live patch as Summoner's Rift plays it, into data/rift/: no per-mode overrides at all (MODE_LAYERS
+# empty). The Practice Tool is Summoner's Rift, so its drills' expected stat sheets use it
+# (tools/practice_drills.py; Nico 2026-12-11: "Mayhem balances won't apply").
+RIFT = "--rift" in sys.argv
+if RIFT:
+    sys.argv.remove("--rift")
+    if PBE:
+        sys.exit("--rift builds the live patch only")
 DATA = os.path.join(HERE, "..", "data")
-DEFAULT_OUT = os.path.join(DATA, "pbe" if PBE else "", "champions.json")
+DEFAULT_OUT = os.path.join(DATA, "pbe" if PBE else "rift" if RIFT else "", "champions.json")
 DEFAULT_POOL = os.path.join(DATA, "cn_enemy_pool.json")
 DEFAULT_CACHE = os.path.join(os.path.expanduser("~"), ".cache", "deeparam-sim", "pbe" if PBE else "")
 
@@ -62,6 +70,7 @@ CHAMP_BIN = CDRAGON + "/game/data/characters/{c}/{c}.bin.json"
 MAYHEM_MODIFIERS = os.path.join(HERE, "..", "..", "data", "wiki", "mayhem_modifiers.json")
 # The League wiki's ability data (data/wiki/ability_tags.py): its cast time per ability.
 WIKI_ABILITIES = os.path.join(HERE, "..", "..", "data", "wiki", "ability_tags.json")
+KIT_FACTS = os.path.join(HERE, "..", "..", "data", "wiki", "kit_facts.json")
 
 LEVEL = 18
 RANKS = {"Q": 5, "W": 5, "E": 5, "R": 3}
@@ -118,7 +127,7 @@ SKIP_CALC = re.compile(r"minion|monster|structure|turret|tower|heal(?!th)|shield
 # ARAM is overridden, Mayhem plays the base value: the wiki's ARAM: Mayhem page lists Sona Q 8 s (ARAM 10),
 # Sona W 30% AP heal (ARAM 20%), Volibear E 14% shield (ARAM 11%) and Karma Q 40-220 (ARAM 40-190), exactly the
 # base values. Checked by tests/simulator/test_mode_values.py.
-MODE_LAYERS = ("Kiwi",)
+MODE_LAYERS = () if RIFT else ("Kiwi",)
 # Per-mode cooldowns sit under this hashed key in each spell, with the same mode layers.
 COOLDOWN_OVERRIDE = "{f9c2333e}"
 
@@ -244,8 +253,25 @@ class Evaluator:
         if t == "StatByNamedDataValueCalculationPart":
             return self.stat(p.get("mStat", 0), p.get("mStatFormula", 0), self.dv(p.get("mDataValue")))
         if t == "StatBySubPartCalculationPart":
+            outer, self.notes = self.notes, set()
             sub = self.part(p.get("mSubpart") or {})
-            return self.stat(p.get("mStat", 0), p.get("mStatFormula", 0), sub.const())
+            inner, self.notes = self.notes, outer
+            self.notes |= inner
+            r = self.stat(p.get("mStat", 0), p.get("mStatFormula", 0), sub.const())
+            if any(n.startswith("unsupported stat") for n in inner):
+                return r  # the growth uses a stat we can't read (Caitlyn's headshot: crit damage), so it stays out
+            # A stat ratio that itself grows with another stat (Katarina R: 16% bonus AD x (1 + 3.125 per bonus attack
+            # speed)) keeps that growth as a product key "<stat>_x_<other>", e.g. bonus_ad_x_as.
+            for k, v in sub.items():
+                if k == "const" or abs(v) < 1e-12:
+                    continue
+                for sk, sv in self.stat(p.get("mStat", 0), p.get("mStatFormula", 0), 1.0).items():
+                    if sk == "const":
+                        r = r + Lin({"const": sv * 0})  # a base-stat part times a stat isn't modeled
+                        self.notes.add("base stat times a stat simplified")
+                    else:
+                        r = r + Lin({f"{sk}_x_{k}": sv * v})
+            return r
         if t == "EffectValueCalculationPart":
             idx = int(p.get("mEffectIndex", 1)) - 1
             eff = self.spell.get("mEffectAmount") or []
@@ -504,8 +530,14 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
             cooldown = mode_cd
     cd = float(cooldown[min(rank, len(cooldown) - 1)])
     recharge = spell.get("mAmmoRechargeTime") or []
+    max_ammo = spell.get("mMaxAmmo") or []
+    ammo = {}
     if recharge and float(recharge[min(rank, len(recharge) - 1)]) > cd:
-        # Ammo abilities: sustained use is one cast per recharge.
+        # Ammo abilities: sustained use is one cast per recharge; the charges stored beyond the first can go
+        # right after it (mMaxAmmo, with the spell's own cooldown between casts).
+        n_ammo = int(max_ammo[min(rank, len(max_ammo) - 1)]) if max_ammo else 1
+        if n_ammo > 1:
+            ammo = {"ammo": n_ammo, "ammo_gap": round(cd, 3)}
         cd = float(recharge[min(rank, len(recharge) - 1)])
         notes.add("cooldown is the ammo recharge time")
     durations = [v for k, v in ev.values.items() if "duration" in k and v]
@@ -525,6 +557,7 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         "name": spell_obj.get("mScriptName", ""),
         "rank": rank,
         "cooldown": round(cd, 3),
+        **ammo,
         **cast_timing(spell, rank, targeting),
         **({"cc": cc} if (cc := parse_cc(text, ev)) else {}),
         **({"shield": sh} if (sh := parse_shield(body, ev)) else {}),
@@ -863,6 +896,19 @@ def wiki_cast_time(field):
     return float(m.group(1)) if m else None
 
 
+def wiki_lifesteal(a, kit, game_name):
+    """lifesteal_eff from the League wiki's kit text (data/wiki/kit_facts.json "lifesteal"): the ability's damage
+    applies life steal (Samira's Q and R, Warwick's Q, Smolder's Q at 50%). Matched by the ability's name, so the
+    other form of a two-form slot doesn't take it (Nidalee's Takedown applies it; her Javelin Toss, modeled, doesn't).
+    Hand overrides still win."""
+    name = game_name.split(" / ")[0].strip().lower()
+    for w in kit:
+        if w.get("slot") == a["slot"] and w.get("name", "").lower() == name and w.get("lifesteal"):
+            eff = w["lifesteal"]["effectiveness"] / 100
+            a["lifesteal_eff"] = round(eff, 3)
+            a["notes"].append(f"applies life steal at {eff:.0%} (League wiki)")
+
+
 def wiki_cast_fix(a, wiki_ability):
     """A cast time the game record leaves out: none in the record (and none read from it) but one on the wiki
     (Aatrox Q, Cassiopeia R, Pyke R, self-cast ultimates). Hand overrides still win. Archive check 2026-11-30 (1,244
@@ -1074,7 +1120,7 @@ def parse_geometry(spell, slot, area, attack_range):
     return g
 
 
-def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
+def parse_passives(bin_data, record, rules, strings, base, attack_range, notes, spell_objs=None, wiki_lifesteal=0.0):
     """The champion's passive damage (its tooltip's damage numbers, as for abilities) with
     when it lands, from data/passives.json."""
     path = record.get("mCharacterPassiveSpell")
@@ -1086,7 +1132,7 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
     parsed = parse_spell("P", obj, strings, base, attack_range)
     ev = Evaluator(obj.get("mSpell") or {}, RANKS.get("P", 1), base, set())
 
-    def value(v, default):
+    def value(v, default, ev=ev):
         if isinstance(v, (int, float)):
             return float(v)
         if isinstance(v, str):
@@ -1099,7 +1145,15 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
     out = []
     for rule in rules:
         want = rule.get("calcs")
-        hits = [dict(h, per_second=False) for h in parsed["hits"]
+        src, rev = parsed, ev
+        if rule.get("spell"):  # numbers from an ability's spell (Blitzcrank's Static Field passive is R's)
+            sobj = (spell_objs or {}).get(rule["spell"])
+            if sobj is None:
+                notes.append(f"P: {rule['spell']} spell data not found")
+                continue
+            src = parse_spell(rule["spell"], sobj, strings, base, attack_range)
+            rev = Evaluator(sobj.get("mSpell") or {}, RANKS.get(rule["spell"], 1), base, set())
+        hits = [dict(h, per_second=False) for h in src["hits"]
                 if (want is None and not h["alt"]) or (want and h["calc"].split("~")[0] in want)]
         if rule.get("hits"):  # whole hits by hand: an ability's passive on-hit that the passive tooltip lacks
             hits = [dict(h, per_second=False) for h in rule["hits"]]
@@ -1145,6 +1199,21 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
             **({"aoe_hits": aoe_hits, "aoe_radius": round(value(rule.get("aoe_radius"), 350.0), 3)} if aoe_hits else {}),
             **({"charged_as": round(value(rule["charged_as"], 0.0), 4)} if rule.get("charged_as") else {}),
             **({"charge_duration": round(value(rule["charge_duration"], 0.0), 3)} if rule.get("charge_duration") else {}),
+            **({"ready_slot": rule["ready_slot"]} if rule.get("ready_slot") else {}),
+            **({"stack_tick": round(value(rule["stack_tick"], 0.0, rev), 3)} if rule.get("stack_tick") else {}),
+            **({"ability_damage": True} if rule.get("ability_damage") else {}),
+            **({"onhit_effect": True} if rule.get("onhit_effect") else {}),
+            # Re-armed whenever the champion becomes unseen (Kha'Zix Unseen Threat): stealth resets its cooldown.
+            **({"unseen": True} if rule.get("unseen") else {}),
+            # Samira's blade (League wiki): attacks only within reach, hits from the listed abilities, more damage the
+            # more Health the target is missing.
+            **({"within": float(rule["within"])} if rule.get("within") else {}),
+            **({"slots": rule["slots"]} if rule.get("slots") else {}),
+            **({"missing_amp": float(rule["missing_amp"])} if rule.get("missing_amp") else {}),
+            **({"missing_max": float(rule["missing_max"])} if rule.get("missing_max") else {}),
+            # The innate's damage applies life steal (League wiki kit text, data/wiki/kit_facts.json); "lifesteal": false
+            # in passives.json when the wiki's sentence is about another part of the innate.
+            **({"lifesteal_eff": wiki_lifesteal} if wiki_lifesteal and rule.get("lifesteal", True) else {}),
             "hits": hits,
         })
     return out
@@ -1165,6 +1234,61 @@ def eval_hits(specs, spell_obj, slot, base):
                     "scaling": {k: round_coef(v * mult) for k, v in (lin or {}).items() if abs(v) > 1e-9},
                     "target": h.get("target", "flat"), "per_second": h.get("per_second", False), "alt": False})
     return out
+
+
+def spell_cooldown(spell, rank):
+    """The spell's cooldown at this rank, as parse_spell reads it (Mayhem's own cooldown layer; an ammo ability's
+    recharge time when it is longer)."""
+    cooldown = spell.get("cooldownTime") or [0.0] * 7
+    for mode in MODE_LAYERS:
+        mode_cd = ((spell.get(COOLDOWN_OVERRIDE) or {}).get(mode) or {}).get("value")
+        if mode_cd:
+            cooldown = mode_cd
+    cd = float(cooldown[min(rank, len(cooldown) - 1)])
+    recharge = spell.get("mAmmoRechargeTime") or []
+    if recharge and float(recharge[min(rank, len(recharge) - 1)]) > cd:
+        cd = float(recharge[min(rank, len(recharge) - 1)])
+    return cd
+
+
+def add_rank_values(a, spell_obj, base):
+    """Values at every rank below the level-18 one, for fights at lower levels with a skill order (the simulator's
+    --skill-order): each hit's "by_rank" scaling (index = rank - 1) and the ability's "cooldown_by_rank". A hit's
+    final scaling (after hand fixes) is scaled term by term by how its calculation changes with rank, so fixes that
+    multiply it (hit_mults, weights) carry over; terms its calculation doesn't have stay as they are. A cooldown set by
+    hand (it differs from the spell's own) gets no per-rank list."""
+    spell = (spell_obj or {}).get("mSpell") or {}
+    top = int(a.get("rank") or 1)
+    if not spell or top <= 1:
+        return
+    evs = {r: Evaluator(spell, r, base, set()) for r in range(1, top + 1)}
+    for h in a.get("hits", []):
+        name = h.get("calc")
+        if not name:
+            continue
+        lin_top = evs[top].calc(name)[0]
+        if lin_top is None:
+            continue
+        rows, differs = [], False
+        for r in range(1, top + 1):
+            lin = evs[r].calc(name)[0] if r != top else lin_top
+            if lin is None:
+                rows = None
+                break
+            row = {}
+            for k, v in h["scaling"].items():
+                t = lin_top.get(k, 0.0)
+                row[k] = round_coef(v * lin.get(k, 0.0) / t) if abs(t) > 1e-12 else v
+            differs = differs or row != h["scaling"]
+            rows.append(row)
+        if rows and differs:
+            h["by_rank"] = rows
+    try:
+        cds = [spell_cooldown(spell, r) for r in range(1, top + 1)]
+    except (TypeError, ValueError, IndexError):
+        return
+    if abs(cds[-1] - a.get("cooldown", -1)) < 1e-6 and any(abs(c - cds[-1]) > 1e-6 for c in cds):
+        a["cooldown_by_rank"] = [round(c, 3) for c in cds]
 
 
 def apply_fix(a, fix, spell_obj, base):
@@ -1385,6 +1509,8 @@ def main():
     log(f"game version {version}: {len(champs)} champions")
     strings = {k.lower(): v for k, v in json.loads(fetch(STRINGTABLE, cache, "stringtable.json"))["entries"].items()}
     balance, balance_patch = load_mayhem_balance(MAYHEM_MODIFIERS)
+    if RIFT:  # Summoner's Rift has no Mayhem balance table: every champion gets the neutral values
+        balance = {}
     log(f"Mayhem balance table ({balance_patch}): {len(balance)} champions")
     mark_shares, mark_patch = load_mark_shares(version)
     takedowns_pm, takedowns_role = load_takedown_rates()
@@ -1396,6 +1522,8 @@ def main():
         overrides = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
     with open(WIKI_ABILITIES, encoding="utf-8") as f:
         wiki_abilities = json.load(f)
+    with open(KIT_FACTS, encoding="utf-8") as f:  # League wiki kit text, data/wiki/kit_facts.py
+        kit_facts = json.load(f)["champions"]
     with open(os.path.join(DATA, "kit_passives.json"), encoding="utf-8") as f:
         kit_passives = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
     with open(args.passives, encoding="utf-8") as f:
@@ -1474,6 +1602,10 @@ def main():
             if any("Trait_AttackBuff_Duration" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
                    for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
                 abilities[-1]["attack_buff_duration"] = True
+            # Trait_CreateTerrain: the ability raises terrain (Trundle E, Jarvan IV R, Anivia W...): Terrain'd goes on it.
+            if any("Trait_CreateTerrain" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
+                   for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
+                abilities[-1]["creates_terrain"] = True
             # DestroyOnHit: the ability's missile (its own spell or a sibling in its folder, LuxLightBindingAbility/
             # LuxLightBindingMis, as build_vfx.py reads it) ends on the first unit it hits. Read with the text below.
             destroy_on_hit[slot] = any(
@@ -1530,6 +1662,9 @@ def main():
                     a["notes"].append("refreshes " + a["resets"] + "'s cooldown (ability text)")
         for a in abilities:
             wiki_cast_fix(a, (wiki_abilities.get(c["id"]) or wiki_abilities.get(c["name"]) or {}).get(a["slot"]))
+        kit = (kit_facts.get(c["id"]) or kit_facts.get(c["name"]) or {}).get("abilities", [])
+        for a in abilities:
+            wiki_lifesteal(a, kit, (by_key.get(a["slot"]) or {}).get("name") or "")
         for slot, fix in overrides.get(c["id"], {}).items():
             if slot == "death":
                 continue
@@ -1542,6 +1677,8 @@ def main():
                     a["notes"].append("hand override: " + fix.get("why", ""))
         abilities = [a for a in abilities if not a.get("skip")]
         for a in abilities:
+            add_rank_values(a, spell_objs.get(a["slot"]), base)
+        for a in abilities:
             move = (anims.get(c["id"], {}).get(a["slot"]) or {}).get("move")
             if move and "move" not in a["geometry"]:
                 a["geometry"]["move"] = move  # "dash" or "blink": the caster travels with the ability
@@ -1553,7 +1690,9 @@ def main():
             if a["geometry"]["shape"] == "line" and not dash_only and missile_stops(text, dho):
                 a["geometry"]["missile_stops"] = True
 
-        passives = parse_passives(bin_data, record, passive_rules.get(c["id"]), strings, base, s["attackrange"], notes)
+        innate_ls = max([w["lifesteal"]["effectiveness"] / 100 for w in kit if w.get("slot") == "P" and w.get("lifesteal")] or [0.0])
+        passives = parse_passives(bin_data, record, passive_rules.get(c["id"]), strings, base, s["attackrange"], notes, spell_objs,
+                                  round(innate_ls, 3))
 
         bal = balance.get(norm(c["name"])) or balance.get(norm(c["id"]))
         if not bal:
@@ -1642,7 +1781,8 @@ def main():
             "built_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "game_version": version,
             "cdragon": "pbe" if PBE else "latest",
-            "mayhem_balance_patch": balance_patch,
+            **({"mode": "rift"} if RIFT else {}),
+            "mayhem_balance_patch": None if RIFT else balance_patch,
             "mark_share_patch": mark_patch,
             "level": LEVEL,
             "ranks": RANKS,

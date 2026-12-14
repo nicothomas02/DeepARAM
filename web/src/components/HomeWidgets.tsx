@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- small local icons */
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import RowLink from "@/components/RowLink";
 import { useEffect, useRef, useState } from "react";
 import { useNames, useT } from "./I18n";

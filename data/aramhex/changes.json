@@ -27,6 +27,16 @@
  {
   "date": "2026-12-11",
   "note": "New dataset: 16.24 normal (patches/16.24/normal)",
-  "reported": false
+  "reported": true
+ },
+ {
+  "date": "2026-12-14",
+  "note": "New tables in patches/16.24/normal: bands/casual/hero_augments.json, bands/casual/hero_spells.json, bands/casual/heroes.json, bands/high/hero_augments.json, bands/high/hero_spells.json, bands/high/heroes.json, bands/mid/hero_augments.json, bands/mid/hero_spells.json, bands/mid/heroes.json, bands/top/hero_augments.json, bands/top/hero_spells.json, bands/top/heroes.json",
+  "reported": true
+ },
+ {
+  "date": "2026-12-14",
+  "note": "MMR bands now available for 16.24 normal",
+  "reported": true
  }
 ]

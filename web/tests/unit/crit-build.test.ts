@@ -84,8 +84,9 @@ describe("per-champion engine inputs", () => {
       await breathe();
       const p = championPage(alias), d = championBuildData(alias);
       if (!p || !d) continue;
-      // the apps' tabs: played styles are page tabs only, listed last (Nico 2026-12-05)
-      const tabsOf = p.builds.filter((b) => !b.played);
+      // the apps' tabs: played styles are page tabs only, listed last (Nico 2026-12-05), unless one took the default
+      // (styleContender, Nico 2026-12-11)
+      const tabsOf = p.builds.filter((b) => !b.played || b.contends);
       const cores = tabsOf.length > 1 ? tabsOf.map((b, i) => [b.core, i] as const) : [[p.core[0], null] as const];
       for (const [core, tab] of cores) {
         if (!core) continue;
@@ -147,16 +148,21 @@ describe("crit path", () => {
   });
 
   it("Yunara's Runaan's Hurricane gives way past 100% crit, with It's Critical or with Stat Anvil shards", () => {
-    const d = championBuildData("Yunara")!;
-    for (const slots of [critPath(d, null, card("Yunara"), [1047], 0, 0)!, critPath(d, null, card("Yunara"), [], 0, 2)!]) {
-      const swap = slots.find((s) => s.was);
-      expect(swap?.was?.id).toBe(3085);
-      expect(swap?.cap).toBe(true);
-      expect(slots.map((s) => s.id % 10000)).not.toContain(3085);
-      // Lord Dominik's lands past 100% and stays: its swap loses in the simulator
-      expect(slots.find((s) => s.id % 10000 === 3036)?.kept).toBe(true);
+    // Yunara's card has Statikk Shiv for Lord Dominik's since the 2026-12-11 "Data first" card swaps, so the crit item
+    // that lands past 100% and stays is checked on Zeri, whose card still holds Runaan's and Lord Dominik's
+    for (const alias of ["Yunara", "Zeri"]) {
+      const d = championBuildData(alias)!;
+      for (const slots of [critPath(d, null, card(alias), [1047], 0, 0)!, critPath(d, null, card(alias), [], 0, 2)!]) {
+        const swap = slots.find((s) => s.was);
+        expect(swap?.was?.id).toBe(3085);
+        expect(swap?.cap).toBe(true);
+        expect(slots.map((s) => s.id % 10000)).not.toContain(3085);
+        // Lord Dominik's lands past 100% and stays where the card holds it: its swap loses in the simulator
+        if (card(alias).some((c) => c.id === 3036)) expect(slots.find((s) => s.id % 10000 === 3036)?.kept).toBe(true);
+      }
+      // one Silver shard (8%) is far from 100%: nothing changes
+      expect(critPath(d, null, card(alias), [], 1, 0)!.some((s) => s.was)).toBe(false);
     }
-    // one Silver shard (8%) is far from 100%: nothing changes
-    expect(critPath(d, null, card("Yunara"), [], 1, 0)!.some((s) => s.was)).toBe(false);
+    expect(card("Zeri").some((c) => c.id === 3036)).toBe(true);
   });
 });

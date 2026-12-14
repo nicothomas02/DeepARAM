@@ -5,13 +5,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Preview } from "@/lib/previews";
 import { useDescription, useNames } from "@/components/I18n";
+import { CARD_EVENT, onCloseAll, type CardRequest } from "@/lib/touch-tip";
 
 // Hovering a link to a champion, augment or item page for a moment shows a small card with its
 // live-patch numbers. Mouse and trackpad only; the data loads on the first hover.
 // Hovering any item or augment icon, link or not, shows its card with the official description (Nico 2026-11-25),
 // matched by the icon's address (lib/previews.ts "icon:<src>"); the icon's own title tooltip is held back meanwhile.
-// On touch screens, an item or augment icon inside [data-tap-preview] (the Simulator leaderboards' builds) shows the
-// same card on a first tap, and a second tap on it opens its page (Nico 2026-12-10: augments "viewed on hover").
+// On touch screens (components/TouchTips.tsx) a tap on an item or augment icon that isn't a link shows the same card,
+// and so does a first tap on one inside [data-tap-preview] (the Simulator leaderboards' builds), whose second tap opens
+// its page (Nico 2026-12-10: augments "viewed on hover"; 2026-12-11: hover has a touch equivalent everywhere).
 
 const SELECTOR = 'a[href^="/champions/"], a[href^="/augments/"], a[href^="/items/"]';
 const DELAY = 350;
@@ -40,32 +42,32 @@ export default function HoverPreview() {
   useEffect(() => setShown(null), [pathname]);
 
   useEffect(() => {
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    let tapped: Element | null = null;
+    // Touch: TouchTips (lib/touch-tip.ts) hands over a tapped item or augment icon; with no card, its title instead.
+    // A tap elsewhere, a second tap, Escape or a scroll close it there (closeAll).
+    let asked: Element | null = null;
     const hide = () => {
-      tapped = null;
+      asked = null;
       setShown(null);
     };
-    const tap = (e: MouseEvent) => {
-      const t = e.target as Element;
-      const img = t.tagName === "IMG" && t.closest("[data-tap-preview]") ? t : null;
-      if (!img || img === tapped) return hide(); // a second tap on the same icon opens its page, if it has one
+    const card = (e: Event) => {
+      const { el: img, fallback } = (e as CustomEvent<CardRequest>).detail;
       const key = `icon:${img.getAttribute("src")}`;
-      e.preventDefault();
-      tapped = img;
+      asked = img;
       load().then((all) => {
+        if (asked !== img) return;
         const p = all[key] ?? all[decodeURI(key)];
-        if (!p || tapped !== img) return;
+        if (!p) return fallback();
         const r = img.getBoundingClientRect();
+        const vw = document.documentElement.clientWidth || innerWidth;
         const above = r.bottom + 180 > innerHeight && r.top > 200;
-        setShown({ p, x: Math.min(Math.max(12, r.left), innerWidth - 292), y: above ? r.top - 8 : r.bottom + 8, above });
+        setShown({ p, x: Math.min(Math.max(12, r.left), vw - 292), y: above ? r.top - 8 : r.bottom + 8, above });
       });
     };
-    addEventListener("click", tap, { capture: true });
-    addEventListener("scroll", hide, { passive: true, capture: true });
+    const off = onCloseAll(hide);
+    addEventListener(CARD_EVENT, card);
     return () => {
-      removeEventListener("click", tap, { capture: true });
-      removeEventListener("scroll", hide, { capture: true });
+      off();
+      removeEventListener(CARD_EVENT, card);
     };
   }, []);
 

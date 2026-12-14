@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import championNames from "@/data/champion-names.json";
 import DataTable, { type Column, type Row } from "@/components/DataTable";
 import type { HeartsteelRow, StickerSummary } from "@/lib/heartsteel";

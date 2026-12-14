@@ -36,6 +36,8 @@ Usage: mayhem_sim [options]
   --extra-augs a,b    headliner pieces or stat shards added to every build (data/headliners.json):
                       Pentakill's heavy/power/thrash/doom, HEARTSTEEL stickers, stat shards
   --augment-slots N   augments the search fills (default 4; 5 with K/DA or Superfans)
+  --skill-order O     with --champ and --set level=N: ability ranks at that level from a max order (WQE) or a
+                      level-up sequence (QWEQQRQEQEREEWW) instead of the level-18 ranks
   --all               find the best build for every champion and compare with
                       real-game damage shares
   --kit NAME          show what the simulator read from a champion's abilities
@@ -381,10 +383,10 @@ std::string summaryJson(const Summary& s) {
                   "{\"mean_dps\": %.1f, \"ci95\": %.1f, \"p5\": %.1f, \"median\": %.1f, \"p95\": %.1f, "
                   "\"single_target_dps\": %.1f, \"kills_per_minute\": %.3f, \"survival_rate\": %.4f, "
                   "\"time_alive\": %.2f, \"damage_per_fight\": %.0f, \"damage_taken_per_s\": %.1f, \"dps_short_fight\": %.1f, \"dps_long_fight\": %.1f, "
-                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"heal_shield_out\": %.0f, \"heal_shield_allies\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"ally_amp\": %.4f, \"ally_gain\": %.0f, \"bonus_move_speed\": %.1f, \"share_by_source\": {",
+                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"heal_shield_out\": %.0f, \"heal_shield_allies\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"cc_score\": %.2f, \"ally_amp\": %.4f, \"ally_gain\": %.0f, \"bonus_move_speed\": %.1f, \"share_by_source\": {",
                   s.meanDps, s.ci95, s.p5, s.median, s.p95, s.singleTargetDps, s.killsPerMinute, s.survivalRate,
                   s.meanTimeAlive, s.damagePerFight, s.damageTakenPerSec, s.shortDps, s.longDps, s.damageTaken, s.damageMitigated, s.healing,
-                  s.shielding, s.healShieldOut, s.healShieldAllies, s.ccSeconds, s.ccHardSeconds, s.allyAmp, s.allyGain, s.bonusMs);
+                  s.shielding, s.healShieldOut, s.healShieldAllies, s.ccSeconds, s.ccHardSeconds, s.ccScore, s.allyAmp, s.allyGain, s.bonusMs);
     std::string out = buf;
     for (int i = 0; i < SrcCount; ++i) {
         std::snprintf(buf, sizeof buf, "%s\"%s\": %.4f", i ? ", " : "", kSourceNames[i], s.shareBySource[i]);
@@ -412,9 +414,11 @@ void printKit(const ChampionKit& c) {
         simio::printf("Real Mayhem games: %.1f%% of team damage, %.1f%% of damage taken, %.1f%% win rate\n",
                     c.cnDamageShare * 100, c.cnTakenShare * 100, c.cnWinRate * 100);
     for (const auto& a : c.abilities) {
-        simio::printf("  %c %-28s cd %5.1fs  %s%s\n", a.slot, a.name.c_str(), a.cooldown,
+        simio::printf("  %c %-28s cd %5.1fs  %s%s", a.slot, a.name.c_str(), a.cooldown,
                     a.area == Area::Aoe ? "area" : a.area == Area::Line ? "line" : "single target",
                     a.aura ? ", always on" : "");
+        if (a.ammo > 1) simio::printf(", %d charges %gs apart", a.ammo, a.ammoGap);
+        simio::printf("\n");
         for (const auto& h : a.hits) {
             std::string scale;
             for (const auto& [k, v] : h.scaling) {
@@ -470,7 +474,7 @@ double spearman(std::vector<double> a, std::vector<double> b) {
 }  // namespace
 
 int mayhem::cliMain(int argc, char** argv) {
-    std::string rulesPath = MAYHEM_DEFAULT_RULES, gameDir, champName, kitName, sheetsPath;
+    std::string rulesPath = MAYHEM_DEFAULT_RULES, gameDir, champName, kitName, sheetsPath, skillOrder;
     bool sheet = false;
     std::vector<std::string> items, augs;
     bool all = false, asJson = false, list = false, customBuild = false, anyItems = false, smartSearch = false, teamMode = false, team5 = false;
@@ -498,6 +502,7 @@ int mayhem::cliMain(int argc, char** argv) {
         else if (a == "--rules") rulesPath = next();
         else if (a == "--game-data") gameDir = next();
         else if (a == "--champ") champName = next();
+        else if (a == "--skill-order") skillOrder = next();
         else if (a == "--kit") kitName = next();
         else if (a == "--sheet") sheet = true;
         else if (a == "--sheets") sheetsPath = next();
@@ -561,6 +566,12 @@ int mayhem::cliMain(int argc, char** argv) {
             if (champName.empty()) throw std::runtime_error("--combo needs --champ");
             const ChampionKit* c = lib.find(champName);
             if (c) Library::setCombo(lib.champions[static_cast<size_t>(c - lib.champions.data())], combo);
+        }
+        if (!skillOrder.empty()) {
+            if (champName.empty()) throw std::runtime_error("--skill-order needs --champ");
+            const ChampionKit* sk = lib.find(champName);
+            if (!sk || !lib.setSkillOrder(champName, skillOrder, lib.scenarioFor(*sk).level))
+                throw std::runtime_error("--skill-order " + skillOrder + ": unknown champion or slot");
         }
     } catch (const std::exception& e) {
         simio::err() << "error: " << e.what() << "\n";
@@ -629,7 +640,7 @@ int mayhem::cliMain(int argc, char** argv) {
             {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder},
             {"stasis_hp", r.stasisHp}, {"stasis_react", r.stasisReact},
             {"team5_minions", r.team5Minions}, {"minion_fill_lo", r.minionFillLo}, {"minion_attack_gap", r.minionAttackGap},
-            {"minion_hop_in_reach", r.minionHopInReach}, {"stacks_from_cs", r.stacksFromCs},
+            {"minion_hop_in_reach", r.minionHopInReach}, {"stacks_from_cs", r.stacksFromCs}, {"poke_mean", r.soloPokeMean}, {"aim_most", r.aimMost}, {"prefight_stacks", r.prefightStacks},
             {"realistic", r.realistic}};
         simio::printf("],\n \"settings\": [");
         bool first = true;

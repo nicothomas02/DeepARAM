@@ -51,6 +51,7 @@ struct Hit {
     std::string whileSlots;  // lands only while one of these slots' casts lasts (Zed's shadow shuriken: W or R)
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
     Bag stackAdds;        // the part of scaling that is permanent stacks assumed at level 18 (Nasus Q): Stackosaurus Rex
+    std::vector<Bag> byRank;  // scaling at each rank (index rank - 1) for fights with a skill order (Library::setSkillOrder)
 };
 
 // Where an ability reaches and what it covers on the ground, in game units
@@ -107,9 +108,14 @@ struct Ability {
     char slot = 'Q';
     std::string name;
     double cooldown = 10, castTime = 0.25, duration = 0;
+    int rank = 0;                         // its rank at level 18 (5, ultimates 3; data rank)
+    std::vector<double> cooldownByRank;   // cooldown at each rank (index rank - 1), when the spell's own changes with rank
+    int ammo = 1;               // charges it stores (the game's mMaxAmmo); cooldown is then the recharge per charge
+    double ammoGap = 0;         // seconds between two stored charges (the game's lockout cooldown)
     double lock = 0;            // seconds a channel keeps the caster busy after it fires
     double castFromAttack = 0;  // > 0: the cast time is this share of the attack wind-up
     bool attackReset = false;   // the next attack can start as soon as it's cast
+    bool createsTerrain = false;  // the game's Trait_CreateTerrain: raises terrain (Terrain'd goes on it)
     bool attackBuffDuration = false;  // the game's Trait_AttackBuff_Duration: attacks empowered for a while (Pin Cushion)
     double noCritFlat = 0;            // flat damage per cast its crits don't multiply (Yasuo's Q: only the AD part crits)
     bool needsAirborne = false;       // cast only on an airborne (knocked-up) target (Yasuo's Last Breath)
@@ -117,6 +123,7 @@ struct Ability {
     int ccEvery = 1;                  // its crowd control only on every this many casts (Yasuo's and Yone's third Q)
     int castEveryAttacks = 0;         // > 0: every this many basic attacks one is this ability's cast (Zeri Q woven with passive attacks)
     bool nailOnly = false;            // kept only for Pin Cushion (no other modelled effect): never cast without it
+    bool terrainOnly = false;         // a wall with no other modelled effect (Anivia W): cast only for Terrain'd
     // Crowd control it puts on enemies it hits: stun, root, knockup, slow... ("" for none).
     std::string cc;
     double ccDuration = 0, ccSlow = 0;
@@ -142,6 +149,12 @@ struct Ability {
     Geometry geo;
     bool aura = false;  // per-second damage on a toggle or very short cooldown: always on
     bool toggle = false; // switched on while enemies are in reach (Singed Q, Karthus E, Amumu W)
+    double uptime = 0;   // an on-hit buff lasting this long each cooldown (Kog'Maw W, 8 s): its hits count for that share
+    bool lockCasts = false;  // its lock holds your attacks only: other abilities can be cast meanwhile (Vladimir E's charge)
+    int marks = 1;       // Mark of the Storm marks one cast puts on each enemy hit (Kennen R: 6 bolts)
+    bool minionStacks = false;  // its stacks can be built on minions before the fight (stacks_from_minions; model key prefight_stacks)
+    bool once = false;   // cast once a fight (Quinn R: flown in out of combat before the fight)
+    bool takedownCast = false;  // its active needs a takedown first (Bel'Veth R's Void Coral): cast as the takedown happens
     // A placed toggle (Anivia R): the area stays where it was put, deals placedForming of its damage while it
     // forms (placedForm seconds) and placedFormed after; it ends when no enemy has been in it for a second, you
     // are hard crowd controlled, walk beyond placedTether, or can't pay placedDrain mana a second, and its
@@ -158,6 +171,21 @@ struct Ability {
     double recastGap = 0, recastWindow = 0;
     int afterAttacks = 0; // > 0: cast only once this many attacks have hit the target since its last cast (stacks to build: Twitch E)
     std::string perStackCalc;
+    // Per-stack hit count: the hit counts (stacks, capped at perStackMax when > 0) + perStackOffset times (Kalista's Rend
+    // -1: spears beyond the first; Gwen's Snip Snip! +1: one snip plus one per Snippy stack, at most 4).
+    int perStackOffset = -1, perStackMax = 0;
+    // perStackShare > 0: the hit is worth 1 + perStackShare x stacks (capped at perStackMax) instead of a count (Darius R:
+    // +20% per Hemorrhage stack). perStackFromHits > 0: the stacks are the target's own, from your attacks and ability
+    // hits on it, each lasting this many seconds and refreshed by the next (Hemorrhage), not used up by the cast.
+    double perStackShare = 0, perStackFromHits = 0;
+    // Self stacks an ability builds when it hits (Hecarim's Rampage): up to selfStackMax, lasting selfStackDuration
+    // (refreshed on hit); each cuts the base cooldown by selfStackCd seconds and adds selfStackDmg (+ selfStackDmgBonusAd
+    // per bonus AD) to its damage. Fights start at 0.
+    int selfStackMax = 0;
+    double selfStackDuration = 0, selfStackCd = 0, selfStackDmg = 0, selfStackDmgBonusAd = 0;
+    // passivePerHit: the champion's ability-triggered passive goes off once per damage instance of the cast on the main
+    // target (each per-stack hit counting as many times as it lands: Gwen's Snip Snip! snips), not once a cast.
+    bool passivePerHit = false;
     int perStackCashout = 0;  // per-stack ability: also cast at this many stacks without a kill (0: only when it kills)  // this hit counts once per stack beyond the first: the attacks on the target since the last cast (Kalista's Rend spears)
     double ramp = 0;    // on-hit passives: each proc on the same target adds a stack that multiplies the damage,
                         // lost after this many seconds without a hit (Bel'Veth R)
@@ -171,6 +199,7 @@ struct Ability {
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
     double onHitEff = 1.0;     // the on-hit effectiveness it applies them at (Urgot W: 50%; data/onhit_effects.json)
+    bool onHitFromData = false;  // its effectiveness comes from the game files (spell value OnHitRatio), not the wiki list
     int onHitRepeat = 0;       // later strikes on the same target that apply them again (Master Yi Q: 3 more marks)
     double onHitRepeatEff = 0; // at this effectiveness (Master Yi Q: 18.75%)
     bool onHitEachTarget = false;  // every target the cast hits gets them, not only the first (Katarina R's daggers)
@@ -197,6 +226,8 @@ struct Ability {
     // (Brand E and R, Vayne E, Tristana R, Lee Sin R, Vi R...); others in the area still can.
     bool unitTargeted = false;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
+    double lifestealEff = 0;  // its damage applies your life steal at this effectiveness (League wiki kit text: Samira Q and R,
+                              // Warwick Q, Smolder Q at 50%; data/wiki/kit_facts.json "lifesteal")
     double critPartial = 0;  // its hits deal this much more when the attack crits (Garen Q: ~6.5%, a known League bug)
     double invuln = 0;
     double refund = 0;
@@ -237,6 +268,7 @@ struct Ability {
     // A buff on yourself when cast, for buffDuration seconds: bonus attack speed, attack damage
     // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp, healing received, and
     // bonus move speed (a share, plus buffMsAp per AP: Viego's Harrowed Path).
+    bool buffLiftsAsCap = false;  // its attack speed may go past the kit's own cap (Zeri R), see updateAs
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
     Bag buffStats;  // every number of the buff, for the generic stats (ms, ms_pct, armor, mr, ap) and their ratios
     bool toTerrain = false;
@@ -325,6 +357,21 @@ struct Passive {
     int onHitExtra = 0;
     bool ownInstance = false;  // on an attack, a damage instance of its own: Black Cleaver's Carve stacks again in the
                                // same frame (Qiyana's Royal Privilege: a bug; Senna's Relic Cannon; League wiki)
+    // Blitzcrank's Static Field (League wiki kit data): readySlot: only while that ability is off cooldown;
+    // stackTick > 0: each proc puts a stack on the target instead of hitting, and one stack strikes it every stackTick
+    // seconds (bin ZapCountdown); abilityDamage: the strike is that ability's damage (spell damage, wiki: ability amps,
+    // Jeweled Gauntlet's crits, ability-damage items such as Liandry's and Malignance).
+    char readySlot = 0;
+    bool unseen = false;  // re-armed by becoming unseen (Kha'Zix Unseen Threat): stealth resets its cooldown
+    double stackTick = 0;
+    bool abilityDamage = false;
+    // within > 0: an attack procs it only on a target this close (Samira's blade: attacks within 200 units, League
+    // wiki); slots: the abilities whose hits proc it (empty: all); missingAmp: its damage grows by this much per 1% of
+    // the target's missing Health, up to missingMax missing (Samira's blade: +1% per 1%).
+    double within = 0;
+    std::string slots;
+    double missingAmp = 0, missingMax = 0;
+    double lifestealEff = 0;  // its damage applies your life steal at this effectiveness (League wiki: Riven's Runic Blade)
     std::vector<Hit> hits;
     std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };
@@ -355,8 +402,10 @@ struct ChampionKit {
     std::string combo;  // recommended cast order, e.g. "EQRW" (data/combos.json); empty = by damage
     // Cheating death once a fight (Karthus, Sion, Zilean R, Anivia's egg...): keep acting for
     // deathAct seconds before dying, or go down for reviveDelay seconds and come back with
-    // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up).
+    // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up). deathNeedsStacks: only while
+    // the kit's own stacks (kit "stack_" keys) are at least that many, as built during this fight (Zaahen at 12).
     double deathAct = 0, reviveFrac = 0, reviveDelay = 0, deathChance = 1;
+    int deathNeedsStacks = 0;
     bool deathNeedsR = false;
     bool reviveUntargetable = false;  // while down to revive it's also untargetable (targetability.json "revives")
     // While acting on after death (Sion's Glory in Death): fixed attack speed, on-hit damage from the
@@ -404,6 +453,8 @@ struct Rules {
     // 1: % Ability Power boosts (Rabadon's) apply before escAPADe turns AP into AD (rule ap_amp_before_conversion,
     // 1 in mayhem_rules.json from real games' stats; 0 converts first).
     double ampBeforeConvert = 0;
+    double convertStacks = 0;  // stack AD/AP go through converters and amplifiers (rule convert_stacks)
+    double energizeAbilityOnhit = 0;  // abilities that apply on-hit add 6 Energize stacks (Statikk Shiv)
     double grievous = 0.4;  // healing cut by Grievous Wounds
     double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
@@ -466,6 +517,7 @@ struct Rules {
     // ASSUMPTION (Nico 2026-12-04): an ability's on-hit through Ethereal Weapon sets off an armed Spellblade (model
     // ethereal_spellblade, 1 on); Spellblade then arms as such a cast starts. 0: only attacks do.
     double etherealSpellblade = 0;
+    double abilityOnhitEmpowered = 0;  // model ability_onhit_empowered (README)
     // Positions: whether a skillshot lands comes from where everyone stands and moves.
     double dodgeChance = 0.5;   // chance an enemy sees a skillshot coming and sidesteps
     // Share of real Mayhem fights a cooldown of this many seconds (after haste) is back for at the fight's start
@@ -588,6 +640,20 @@ struct Rules {
     // seconds), or once any champion is seen under team5PokeHp of its Health (a pick to go on), or at the first death.
     // team5PokeMean 0: no poke phase.
     double team5PokeMean = 0, team5PokeRange = 750, team5PokeHp = 0.6;
+    // The same poke phase outside the 5v5 (Nico 2026-12-11: poke and siege between fights). Each time a new enemy
+    // steps in with no other enemy left standing (the first at the engage, each replacement after a kill), you and it
+    // hold at team5PokeRange, you cast only what reaches that far (no ultimates, dashes or blinks), it casts what
+    // reaches you (no ultimate) and its attacks wait. It turns into the all-in at a time drawn per enemy (exponential,
+    // mean soloPokeMean seconds), or once you or it is under team5PokeHp of its Health. Realistic mode only, never
+    // against a fight dummy. Model key poke_mean; 0: off.
+    double soloPokeMean = 0;
+    // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
+    // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
+    double aimMost = 0;
+    // Stacks an ability can build on minions before a trade (Nico 2026-12-11: Gwen's Snippy, Hecarim's Rampage): the
+    // share of their maximum held when the fight starts, on abilities marked stacks_from_minions. Model key
+    // prefight_stacks; 0: every fight starts at 0 stacks.
+    double prefightStacks = 0;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];
@@ -673,6 +739,12 @@ struct Library {
     // the live patch; data/pbe for the PBE patch).
     static Library load(const std::string& rulesPath, const Settings& settings = {}, const std::string& gameDir = "");
     const ChampionKit* find(const std::string& nameOrId) const;
+    // Ability ranks at the scenario's level from a skill order instead of the level-18 ranks: order is a max order
+    // ("WQE": one point in each at levels 1-3, the ultimate at 6/11/16, the rest into the first slot not maxed) or a
+    // level-up sequence ("QWEQQRQEQEREEWW", the rest filled by the slots' order of maxing). Hits and cooldowns take
+    // their values at that rank (data by_rank, cooldown_by_rank); a slot with no point yet is never cast. Heals,
+    // shields and passives keep their level-18 values. Returns false for an unknown champion or order.
+    bool setSkillOrder(const std::string& nameOrId, const std::string& order, int level);
     // find's answers by lowercased id, lowercased name and champion number, built by load (a fight looks up
     // every enemy's kit, so this is hot). Empty: find scans the list.
     std::map<std::string, size_t, std::less<>> findIndex;
@@ -708,6 +780,9 @@ struct Result {
                                // otherwise every heal and shield you put on an ally in full (an upper bound, no real teammates)
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
+    // The game's crowd control score (match data timeCCingOthers): a second of a slow counts 1/6 (kCcScoreSlow), any
+    // other crowd control the simulator deals 1 (League wiki "Crowd Control Score", via Dot Esports 2025-02).
+    double ccScore = 0;
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
     double allyAmp = 0;   // how much more damage your allies deal because of your Armor/Magic Resist cuts, averaged over the fight
     double bonusMs = 0;   // bonus move speed (after the soft caps) over the time alive, averaged
@@ -792,6 +867,7 @@ struct Summary {
     double healShieldOut = 0;  // per fight, Result::healShieldOut
     double healShieldAllies = 0;  // per fight, Result::careAllies
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
+    double ccScore = 0;        // per fight, Result::ccScore (the game's crowd control score)
     double allyAmp = 0;        // Result::allyAmp, averaged over fights
     double allyGain = 0;       // Result::allyGain, per fight
     double bonusMs = 0;        // Result::bonusMs, averaged over fights

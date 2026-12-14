@@ -1,0 +1,137 @@
+{
+ "_note": "Regular augment rounds (1 = first screen, then levels 7, 11, 15) each augment can be offered in; augments not listed come in every round. Derived 2026-12-13: owner archive picks 16.12+ (players with exactly 4 augments, pick order = round) and shared offer reads (Dec 2026, card reads by level); a round is left out when both sources see (almost) nothing there (archive picks <= 10% of expected from the augment's tier, no offer read, combined Poisson log10 P <= -4). research/deep-review/reroll/rounds-2026-12-13/gates.py.",
+ "rounds": {
+  "breadandbutter": [
+   2,
+   3,
+   4
+  ],
+  "breadandjam": [
+   3,
+   4
+  ],
+  "breadandcheese": [
+   3,
+   4
+  ],
+  "donation": [
+   2,
+   3,
+   4
+  ],
+  "frombeginningtoend": [
+   1,
+   2
+  ],
+  "fromdowntown": [
+   1,
+   2
+  ],
+  "goldrend": [
+   1,
+   2,
+   3
+  ],
+  "handofbaron": [
+   2,
+   3,
+   4
+  ],
+  "heavyisthecrown": [
+   1,
+   2,
+   3
+  ],
+  "icathiasfall": [
+   1,
+   2
+  ],
+  "infiniterecursion": [
+   1,
+   2
+  ],
+  "multishot": [
+   1,
+   2
+  ],
+  "phenomenalevil": [
+   1,
+   2
+  ],
+  "pressurecooker": [
+   1,
+   2
+  ],
+  "pursuitofhaste": [
+   1,
+   2
+  ],
+  "pursuitofpower": [
+   1,
+   2
+  ],
+  "statsonstatsonstats": [
+   2,
+   3
+  ],
+  "statsonstats": [
+   2,
+   3,
+   4
+  ],
+  "steelyourheart": [
+   1,
+   2
+  ],
+  "toothfairy": [
+   1,
+   2
+  ],
+  "ultrahydra": [
+   1,
+   2
+  ],
+  "upgradecollector": [
+   1,
+   2,
+   3
+  ],
+  "upgradeimmolate": [
+   1,
+   2,
+   3
+  ],
+  "upgradeinfinityedge": [
+   1,
+   2,
+   3
+  ],
+  "upgraderavenoushydra": [
+   1,
+   2,
+   3
+  ],
+  "upgradesheen": [
+   1,
+   2,
+   3
+  ],
+  "upgradezhonyas": [
+   1,
+   2,
+   3
+  ],
+  "urfschampion": [
+   1,
+   2
+  ],
+  "weaponofdestiny": [
+   1,
+   2
+  ],
+  "woogletswitchcap": [
+   1,
+   2
+  ]
+ }
+}

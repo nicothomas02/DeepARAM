@@ -119,6 +119,10 @@ function playGame(champ) {
   for (let screen = 0; screen < 4; screen++) {
     const tier = pick(TIERS);
     const opts = { seen: [...seen], tier, headliner, items: [...items], ...(lucky ? { lucky: true } : {}) };
+    // styleAugShift: the plan's style when it isn't the default, else now and then one of the champion's other styles
+    const others = (picks.builds?.[ck] ?? []).slice(1).map((b) => b[0]);
+    const style = p?.switched?.style ?? p?.luckyStyle ?? (others.length && rnd() < 0.3 ? pick(others) : null);
+    if (style) opts.style = style;
     if (headliner === "K/DA" && screen >= 2) { opts.extraTaken = rnd() < 0.5 ? 1 : 0; opts.extraScreen = rnd() < 0.3; }
     if (headliner === "HEARTSTEEL" && rnd() < 0.6) opts.stickers = Object.fromEntries(sample((picks.champions[ck] ?? []).map((r) => r[0]), 2).map((id) => [id, Math.round(rnd() * 200) / 100]));
     if (headliner === "Pentakill" && rnd() < 0.5) opts.empower = p?.empower ?? pick(["Q", "W", "E"]);

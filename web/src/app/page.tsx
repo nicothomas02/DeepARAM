@@ -1,6 +1,6 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import AugmentCounts from "@/components/AugmentCounts";
-import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerChefWinRate } from "@/components/OwnerWinRate";
 import RowLink from "@/components/RowLink";
 import { text } from "@/lib/content";
@@ -20,7 +20,7 @@ import { liveWithChange } from "@/lib/champions";
 import championIds from "@/data/champion-ids.json";
 import { KITCHEN } from "@/lib/tabs";
 import championNames from "@/data/champion-names.json";
-import buildWhoData from "@/data/build-who.json";
+import { buildWho } from "@/lib/build-who";
 import { item as itemById } from "@/lib/items";
 
 const NAMES = championNames as Record<string, string>;
@@ -64,12 +64,11 @@ export default function Home() {
   const tiers = liveTiers();
   const augs = topAugments();
   const gear = topItems();
-  const bw = buildWhoData as { antiheal: Record<string, number>; fang: Record<string, number>; item: Record<string, number> };
+  const bw = buildWho();
   const bwTop = (["antiheal", "fang"] as const).map((k) => {
-    const scores = bw[k];
-    const top = Object.keys(scores).sort((a, b) => scores[b] - scores[a] || a.localeCompare(b)).slice(0, 3);
-    // Anti-heal shows the Grievous Wounds item the best of them buys; Serpent's Fang its own icon.
-    const it = itemById(k === "fang" ? 6695 : (bw.item[top[0]] ?? 3033));
+    const top = bw[k].slice(0, 3).map((r) => r.champion);
+    // Anti-heal shows the Grievous Wounds item the best of them should finish; Serpent's Fang its own icon.
+    const it = itemById(k === "fang" ? 6695 : (bw.antiheal[0]?.item ?? 3033));
     return { icon: it?.icon, name: it?.name ?? k, top };
   });
   const patch = livePatch() && patchName(livePatch());
@@ -201,7 +200,7 @@ export default function Home() {
           <section className="card span-5" data-accent="gold">
             <div className="card-head">
               <h2>
-                <T>Best augments</T>
+                {SHOW_AUGMENT_SCORES ? <T>Best augments</T> : <T>Most picked augments</T>}
               </h2>
               <Link href="/tier-list?tab=augments">
                 <T>All →</T>
@@ -217,8 +216,16 @@ export default function Home() {
                       {a.name}
                     </Name>
                   </span>
-                  <span className={`chip tier-${a.tier?.toLowerCase()}`}>{a.tier && <T>{a.tier}</T>}</span>
-                  <span className="rank-v">{Math.round(a.deepScore)}</span>
+                  {SHOW_AUGMENT_SCORES ? (
+                    <>
+                      <span className={`chip tier-${a.tier?.toLowerCase()}`}>{a.tier && <T>{a.tier}</T>}</span>
+                      <span className="rank-v">{Math.round(a.deepScore)}</span>
+                    </>
+                  ) : (
+                    <span className="rank-v" title="Pick rate">
+                      {pct(a.pickRate)}
+                    </span>
+                  )}
                 </RowLink>
               ))}
             </div>
@@ -248,7 +255,7 @@ export default function Home() {
                 </RowLink>
               ))}
             </div>
-            {/* Who should build anti-heal and Serpent's Fang (Tier List > Champions > Best pick): each item's icon and
+            {/* Who should build anti-heal and Serpent's Fang (Tier List > Champions > Anti-heal & anti-shield): each item's icon and
                 the three champions whose damage reaches the most dying enemies in real games (build-who.json). */}
             <Link className="home-bw" href="/tier-list?cview=team#build-who">
               {bwTop.map(({ icon, name, top }) => (
@@ -307,7 +314,7 @@ export default function Home() {
               <h2>
                 <T>Most simulated damage</T>
               </h2>
-              <Link href="/simulator/leaderboards">
+              <Link href="/simulator?tab=leaderboards">
                 <T ns="tables">Full leaderboard →</T>
               </Link>
             </div>

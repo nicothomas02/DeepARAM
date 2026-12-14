@@ -4,6 +4,11 @@
 
 pub mod archive {
     pub fn watch(_app: tauri::AppHandle) {}
+    /// No backup in the public build, so never one being sent.
+    #[cfg_attr(not(windows), allow(dead_code))]
+    pub fn busy() -> bool {
+        false
+    }
     #[tauri::command]
     pub fn my_champions(_app: tauri::AppHandle) -> serde_json::Value {
         serde_json::Value::Null
@@ -27,6 +32,8 @@ pub mod practice {
     use serde_json::Value;
     use tauri::AppHandle;
     pub(crate) const PRACTICE_MODE: &str = "PRACTICETOOL";
+    /// Nothing is read in the Practice Tool here: the watcher keeps its usual pace.
+    pub(crate) const PRACTICE_EVERY: std::time::Duration = std::time::Duration::from_secs(5);
     pub fn tick(_app: &AppHandle, _agent: &ureq::Agent) {}
     #[tauri::command]
     pub fn practice_drills(_app: AppHandle) -> Value {

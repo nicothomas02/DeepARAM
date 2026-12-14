@@ -6,7 +6,8 @@ import { champName, livePatch } from "./highlights";
 import { localAsset } from "./assets";
 import { official } from "./dd-swap";
 import { readRepoCsv, readRepoJson } from "./repo-data";
-import { champStats, type ChampStats, type PatchRow, type TierSplits } from "./tiers";
+import { champStats, livePlusStats, type ChampStats, type PatchRow, type TierSplits } from "./tiers";
+import { poolChanged } from "./pool-change";
 import { statRanges, type RangeKey, type StatRange } from "./stat-ranges";
 import { matchesByPatch } from "./sample";
 import { radarFor, type RadarAxis } from "./radar";
@@ -44,8 +45,15 @@ export const patchList = () => (readRepoCsv("data/cn/history/patches.csv") ?? []
 
 export type Mover = { id: string; name: string; tier: string; winRate: number; change: number };
 
-/** Each champion's live-patch stats with its win-rate change since the previous patch (null if it wasn't there). */
-let cache: { live: (ChampStats & { change: number | null; rank: number })[]; patch: string | null; prev: string | null } | null = null;
+/** Each champion's "{live}+" stats (lib/tiers.ts livePlusStats, the default since 2026-12-11) with its win-rate change
+ *  since the previous patch on the live patch's own numbers (null if it wasn't there). `liveOnly`: the live patch
+ *  alone, for the Biggest movers (a patch-to-patch comparison). */
+let cache: {
+  live: (ChampStats & { change: number | null; rank: number })[];
+  liveOnly: (ChampStats & { change: number | null; rank: number })[];
+  patch: string | null;
+  prev: string | null;
+} | null = null;
 export function liveWithChange() {
   if (cache) return cache;
   const rows = patchRows();
@@ -53,19 +61,23 @@ export function liveWithChange() {
   const patch = livePatch();
   const prev = patches.length > 1 ? patches[patches.length - 2] : null;
   const before = new Map(prev ? champStats(rows, new Set([prev])).map((c) => [c.name, c.win_rate]) : []);
-  const live = patch
-    ? champStats(rows, new Set([patch]), matchesByPatch()).map((c, i) => {
-        const was = before.get(c.name);
-        return { ...c, rank: i + 1, change: was === undefined ? null : c.win_rate - was };
-      })
-    : [];
-  cache = { live, patch, prev };
+  const own = new Map<string, number>();
+  const withChange = (list: ChampStats[]) =>
+    list.map((c, i) => {
+      const was = before.get(c.name);
+      const now = own.get(c.name) ?? c.win_rate;
+      return { ...c, rank: i + 1, change: was === undefined ? null : now - was };
+    });
+  const liveOnly = patch ? withChange(champStats(rows, new Set([patch]), matchesByPatch())) : [];
+  for (const c of liveOnly) own.set(c.name, c.win_rate);
+  const live = patch ? withChange(livePlusStats(rows, patch, prev ?? undefined, matchesByPatch(), prev ? poolChanged(prev, patch) : [])) : [];
+  cache = { live, liveOnly, patch, prev };
   return cache;
 }
 
-/** Biggest win-rate gains and drops since the previous patch. */
+/** Biggest win-rate gains and drops since the previous patch, on the live patch's own numbers. */
 export function movers(n = 4): { up: Mover[]; down: Mover[]; prev: string | null } {
-  const { live, prev } = liveWithChange();
+  const { liveOnly: live, prev } = liveWithChange();
   const withChange = live
     .filter((c) => c.change !== null)
     .map((c) => ({ id: c.name, name: champName(c.name), tier: c.tier, winRate: c.win_rate, change: c.change! }));

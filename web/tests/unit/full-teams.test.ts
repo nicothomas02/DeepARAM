@@ -4,8 +4,8 @@ import { fullTeams, teamShapes } from "@/lib/teams";
 // Full teams (lib/teams.ts): five champions per row, a champions-vs-synergy split between 0 and 1, and no win rate.
 describe("fullTeams", () => {
   it("gives five-champion rows with a split between 0 and 1", () => {
-    const { data, frontline } = fullTeams();
-    for (const r of [...data, ...frontline]) {
+    const { data } = fullTeams();
+    for (const r of data) {
       expect(r.champions).toHaveLength(5);
       expect(r.fromChampions).toBeGreaterThanOrEqual(0);
       expect(r.fromChampions).toBeLessThanOrEqual(1);

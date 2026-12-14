@@ -87,3 +87,26 @@ def test_ksante_mark_deals_max_health_damage():
     c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "KSante")
     hits = c["passives"][0]["hits"]
     assert any(h["target"] == "target_max_hp" and h["scaling"]["const"] == 0.02 for h in hits)
+
+
+def test_cc_score_counts_slows_at_a_sixth(run_json):
+    """cc_score is the game's crowd control score (match data timeCCingOthers): a slow's second counts 1/6, other crowd
+    control 1. Rylai's Crystal Scepter adds mostly slow seconds, so it raises cc_seconds far more than cc_score (the
+    missing-mechanic finder 2026-12-11 read raw seconds against the real score: Rylai's holders 6.6 points high)."""
+    def cc(items):
+        args = ["--champ", "Lillia", "--items", items, "--trials", 200, "--seed", 7, "--json", "--set", "level=14"]
+        s = run_json("mayhem_sim", args)["builds"][0]["summary"]
+        return s["cc_seconds"], s["cc_score"]
+    raw0, score0 = cc("liandrys,ludens,shadowflame")
+    raw1, score1 = cc("rylais,liandrys,ludens")
+    assert score0 < raw0 and score1 < raw1
+    assert raw1 - raw0 > 3 * (score1 - score0) > 0
+
+
+def test_hits_after_a_cheated_death_are_not_mitigated(run_json):
+    """Karthus' Death Defied: enemy hits while he is a zombie don't count as damage mitigated (the game counts none;
+    real Karthus players' mitigated share ran 45 points under a simulator that counted them, 5,447 a fight against
+    1,821 taken). The same holds for revives, Totentanz and Hellbent; ultimates that keep you up still count."""
+    args = ["--champ", "Karthus", "--trials", 200, "--seed", 7, "--json", "--set", "level=14"]
+    s = run_json("mayhem_sim", args)["builds"][0]["summary"]
+    assert s["damage_mitigated"] < s["damage_taken"]

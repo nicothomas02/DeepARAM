@@ -16,6 +16,13 @@ all players by 5). Kept: z >= 3 and at least 3 more than expected. Written per a
 [holders before, observed, expected, share of the augment's holders who took it that early]. augment_free.py turns
 them into each champion's shares with the live patch's augment picks.
 
+Champion level too (Nico 2026-12-11: "check all augments", e.g. Qiyana Rod of Ages with Overloaded, which the pooled
+test underrates because other champions rarely follow it): for every champion, item and augment, the champion's
+buyers holding the augment before the decision against its holders' share of the champion's players (one-sided
+hypergeometric), every augment tested, 3+ such buyers. Kept at Benjamini-Hochberg q 0.05 over all champion tests.
+Written per champion x decision x item x augment: [the champion's holders before, of them buyers, buyers, players,
+rise = buyer rate with it / without it (half counts added), share of the champion's holders that early].
+
 Only aggregates are written (no players, no games). Rerun after the archive grows:
 
     python3 data/estimates/augment_drivers.py /path/to/timelines-compact.jsonl.gz
@@ -27,6 +34,7 @@ import collections, gzip, json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(HERE, "augment_drivers.json")
 START_S, MIN_HOLDERS, PRIOR, Z = 60, 15, 5, 3.0
+MIN_CHAMP, FDR = 3, 0.05
 
 
 def item_sets():
@@ -89,10 +97,48 @@ def main(path):
                 e = sum(ex); var = sum(x * (1 - x) for x in ex)
                 if var > 0 and (obs - e) / math.sqrt(var) >= Z and obs - e >= 3:
                     out.setdefault(str(a), {}).setdefault(d, {})[str(i)] = [len(ps), obs, round(e, 1), round(len(ps) / held[a], 3)]
+    champ = champion_drivers(players, when)
     json.dump({"about": __doc__.split("\n\n")[0], "players": n_all,
                "format": "augment -> decision (start | hold) -> item -> [holders before the decision, observed, expected, share of holders that early]",
-               "augments": out}, open(OUT, "w"), separators=(",", ":"))
-    print("augments with drivers:", len(out), "pairs:", sum(len(v) for x in out.values() for v in x.values()))
+               "augments": out,
+               "champions_format": "champion id -> decision -> item -> augment -> [champion's holders before, of them buyers, buyers, players, rise, share of holders that early]",
+               "champions": champ}, open(OUT, "w"), separators=(",", ":"))
+    print("augments with drivers:", len(out), "pairs:", sum(len(v) for x in out.values() for v in x.values()),
+          "champion pairs:", sum(len(a) for c in champ.values() for d in c.values() for a in d.values()))
+
+
+def hyper_sf(n, K, m, k):
+    """P(X >= k), X hypergeometric: m draws from n players of whom K hold the augment."""
+    lc = lambda a, b: math.lgamma(a + 1) - math.lgamma(b + 1) - math.lgamma(a - b + 1)
+    lo = lc(n, m)
+    return min(1.0, sum(math.exp(lc(K, x) + lc(n - K, m - x) - lo) for x in range(k, min(K, m) + 1)))
+
+
+def champion_drivers(players, when):
+    by = collections.defaultdict(list)
+    for p in players: by[p["c"]].append(p)
+    tests = []
+    for c, ps in by.items():
+        n = len(ps)
+        held = collections.Counter(a for p in ps for a in {a for a, _ in p["augs"]})
+        for d, t in when.items():
+            before = [{a for a, ta in p["augs"] if ta <= t} for p in ps]
+            hc = collections.Counter(a for b in before for a in b)
+            buyers = collections.Counter(i for p in ps for i in p[d])
+            for i, m in buyers.items():
+                if m < MIN_CHAMP: continue
+                kc = collections.Counter(a for p, b in zip(ps, before) if i in p[d] for a in b)
+                for a, k in kc.items():
+                    if k >= MIN_CHAMP: tests.append((hyper_sf(n, hc[a], m, k), c, d, i, a, hc[a], k, m, n, hc[a] / held[a]))
+    tests.sort(key=lambda x: x[0])
+    keep = max((r for r, x in enumerate(tests, 1) if x[0] <= FDR * r / len(tests)), default=0)
+    out = {}
+    for _, c, d, i, a, K, k, m, n, early in tests[:keep]:
+        rise = ((k + 0.5) / (K + 1)) / ((m - k + 0.5) / (n - K + 1))
+        if rise > 1:
+            out.setdefault(str(c), {}).setdefault(d, {}).setdefault(str(i), {})[str(a)] = [K, k, m, n, round(rise, 2), round(early, 3)]
+    print("champion tests:", len(tests), "kept (BH q %.2f):" % FDR, keep)
+    return out
 
 
 if __name__ == "__main__":

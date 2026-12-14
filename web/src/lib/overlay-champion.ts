@@ -6,8 +6,8 @@ import { critSellOrder } from "@/lib/crit-sell";
 import { pentakillForOverlay } from "@/lib/pentakill";
 
 export function overlayChampion(
-  { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, coreScores }: QuickBuild,
-  { destiny, destinySim }: { destiny: Named | null; destinySim?: OverlayChamp["destinySim"] },
+  { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, rareItems, coreScores, lateItems, lateSlots }: QuickBuild,
+  { destiny, destinyReal, destinySim }: { destiny: Named | null; destinyReal?: number; destinySim?: OverlayChamp["destinySim"] },
 ) {
   return {
     id,
@@ -54,11 +54,19 @@ export function overlayChampion(
     ...(bought?.length ? { bought } : {}),
     // Each item's DeepScore on this champion, by id: the apps' ranked next-item list shows it (Nico 2026-12-07).
     ...(itemScores && Object.keys(itemScores).length ? { itemScores } : {}),
+    // Its items under 2% of games: the ranked list holds them to its usual items' median unless the game gives a reason (2026-12-11).
+    ...(rareItems?.length ? { rareItems } : {}),
     // Its 3-item cores with their DeepScore: the ranked list scores a 2nd or 3rd item by them (Nico 2026-12-10).
     ...(coreScores?.length ? { coreScores } : {}),
+    // Items its players buy after the core: the ranked list holds them to its usual items' median at a core slot unless the game gives a reason (2026-12-13).
+    ...(lateItems?.length ? { lateItems } : {}),
+    // Their median buy slots: past the core, an item leads a slot before its usual one only with a reason (2026-12-13).
+    ...(lateSlots && Object.keys(lateSlots).length ? { lateSlots } : {}),
     // The champion's Weapon of Destiny item vs usual enemies (simulator; real games where it has none): the build
     // engine makes it the first legendary once Weapon of Destiny is taken.
     destiny,
+    // Its item id when that pick is the holders' own best with enough real games (engine destinySwitch).
+    ...(destinyReal ? { destinyReal } : {}),
     // The options it weighs against the game's enemy team (engine destinyFor, lib/weapon-of-destiny.ts).
     ...(destinySim ? { destinySim } : {}),
     // Pentakill's Empower picks (lib/pentakill.ts): the app ranks the Empower cards and flags the level 18 pick.

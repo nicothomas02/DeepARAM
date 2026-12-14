@@ -1,7 +1,7 @@
 // What players send to the site (published profiles, shared games, admin text) is cleaned before it is stored.
 import { describe, expect, it } from "vitest";
 import { cleanProfile, nameKey } from "@/lib/profiles";
-import { cleanGame } from "@/lib/shared-games";
+import { cleanGame, offersFitGame } from "@/lib/shared-games";
 import { cleanContent, FIELDS } from "@/lib/content";
 
 describe("cleanProfile", () => {
@@ -65,6 +65,22 @@ describe("cleanGame", () => {
     expect(seated.offers!.length).toBeLessThanOrEqual(60);
     expect((await cleanGame({ ...game, offers }))!.offers).toBeNull(); // no seat: no cards
     expect((await cleanGame({ ...game, me: 2 }))!.offers).toBeNull();
+  });
+
+  it("drops card reads that hold none of the sharer's final augments, keeping the game", async () => {
+    const players = game.players.map((p, i) => (i === 2 ? { ...p, augs: [1012, 3086] } : p));
+    const own = [[9, 3, [1012, 1205, 1044]], [400, 9, [3086, 1300, 1044]]];
+    const other = [[9, 3, [2141, 1205, 1044]], [400, 9, [3085, 1300, 1044]]]; // another game's reads
+    expect((await cleanGame({ ...game, players, me: 2, offers: own }))!.offers).toEqual(own);
+    const wrong = (await cleanGame({ ...game, players, me: 2, offers: other }))!;
+    expect(wrong.offers).toBeNull();
+    expect(wrong.game.players).toHaveLength(10);
+    // a sharer with no augments recorded keeps their reads as they are
+    const none = game.players.map((p, i) => (i === 2 ? { ...p, augs: [] } : p));
+    expect((await cleanGame({ ...game, players: none, me: 2, offers: other }))!.offers).toEqual(other);
+    expect(offersFitGame([[5, 3, [1, 2, 3]]], [])).toBe(true);
+    expect(offersFitGame([[5, 3, [1, 2, 3]]], [9, 3])).toBe(true);
+    expect(offersFitGame([[5, 3, [1, 2, 3]]], [9])).toBe(false);
   });
 
   it("gives the same game the same key whoever shares it", async () => {

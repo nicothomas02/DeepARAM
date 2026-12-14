@@ -1,0 +1,112 @@
+{"game":[221.89659118652344,7,false,1920.0],"now":225.4853266}
+{"cursor":[543.0,0.3466666666666667],"now":225.5476994,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1254.0,0.15583333333333332],"now":226.6016651,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"game":[224.10537719726565,7,false,1920.0],"now":227.6813788}
+{"cursor":[1310.0,0.30333333333333334],"now":227.7231856,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1260.0,0.135],"now":228.7886674,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"game":[226.29283142089844,7,false,1920.0],"now":229.8777127}
+{"cursor":[602.0,0.41333333333333333],"now":229.95709540000001,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[883.0,0.43416666666666665],"now":231.0125036,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"game":[228.49012756347656,7,true,1920.0],"now":232.2673977}
+{"cursor":[786.0,0.46416666666666667],"now":232.3207556,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"lines":[],"now":232.3207556,"png":"1796885513762-partial.png"}
+{"cursor":[795.0,0.47583333333333333],"now":232.6945978,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"lines":[],"now":232.6945978,"png":null}
+{"cursor":[829.0,0.4675],"now":232.9241006,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"lines":[],"now":232.9241006,"png":null}
+{"cursor":[834.0,0.46416666666666667],"now":233.1219736,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"lines":[],"now":233.1219736,"png":null}
+{"cursor":[828.0,0.46166666666666667],"now":233.3618699,"read":{"blank":false,"from_window":false,"ids":[1071,2091],"xs":[550.0,960.5]}}
+{"lines":[["Scopier Weapons",461.0,484.0,178.0,22.0],["Genera'",529.0,519.0,43.0,9.0],["Gain X 150 Attack Range.",469.0,565.0,163.0,15.0],["Endle s Decimation",860.0,484.0,201.0,17.0],["Damage",936.0,519.0,47.0,12.0],["While in combat, Autocast a circular axe",832.0,566.0,254.0,14.0],["that deals physical damage. Enemies on the",826.0,585.0,268.0,14.0],["outer edge take additional damage and heal",824.0,604.0,269.0,14.0],["lashy",1348.0,484.0,53.0,22.0],["Your Flash has 3 charges. After 120",1257.0,566.0,222.0,14.0],["seconds, regain all charges.",1283.0,585.0,170.0,14.0]],"now":233.3618699,"png":null}
+{"cursor":[820.0,0.47],"now":233.5914908,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,960.0,1368.5]}}
+{"lines":[],"now":233.5914908,"png":null}
+{"cursor":[828.0,0.465],"now":233.8249745,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"game":[230.66412353515625,7,true,1920.0],"now":234.2471949}
+{"cursor":[952.0,0.44083333333333335],"now":234.3240148,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[964.0,0.43583333333333335],"now":234.5506369,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[968.0,0.4325],"now":234.7894384,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[1058.0,0.48583333333333334],"now":235.7949485,"read":null}
+{"game":[233.28060913085935,8,true,1920.0],"now":236.856968}
+{"cursor":[1067.0,0.4191666666666667],"now":236.9346969,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[1102.0,0.43833333333333335],"now":237.1777708,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[1142.0,0.49333333333333335],"now":237.3933864,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[1144.0,0.5],"now":238.4034161,"read":null}
+{"game":[235.49354553222656,8,true,1920.0],"now":239.0679835}
+{"cursor":[1083.0,0.6241666666666666],"now":239.1522409,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[771.0,0.715],"now":239.3773957,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[1009.0,0.6625],"now":239.6099382,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[980.0,0.6875],"now":239.8225833,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"click":[972.0,0.7091666666666666],"now":240.0359844}
+{"cursor":[972.0,0.7091666666666666],"now":240.0399584,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[971.0,0.7091666666666666],"now":240.2567981,"read":{"blank":false,"from_window":false,"ids":[1071,2091,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[967.0,0.7091666666666666],"now":240.4733767,"read":{"blank":false,"from_window":false,"ids":[1071,1326,1116],"xs":[550.0,953.5,1368.5]}}
+{"cursor":[967.0,0.7091666666666666],"now":240.6888187,"read":{"blank":false,"from_window":false,"ids":[1071,1326,1116],"xs":[550.0,959.5,1368.5]}}
+{"game":[237.64849853515625,8,true,1920.0],"now":241.2231245}
+{"cursor":[648.0,0.71],"now":241.2982322,"read":{"blank":false,"from_window":false,"ids":[1071,1326,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[583.0,0.7133333333333334],"now":241.5220077,"read":{"blank":false,"from_window":false,"ids":[1071,1326,1116],"xs":[550.0,959.5,1368.5]}}
+{"click":[575.0,0.7141666666666666],"now":241.7144348}
+{"cursor":[575.0,0.7141666666666666],"now":241.7378061,"read":{"blank":false,"from_window":false,"ids":[1071,1326,1116],"xs":[550.0,959.5,1368.5]}}
+{"cursor":[575.0,0.7141666666666666],"now":241.951811,"read":{"blank":false,"from_window":false,"ids":[1326,1116],"xs":[959.5,1368.5]}}
+{"lines":[["Take'e",437.0,454.0,71.0,17.0],["n",584.0,460.0,11.0,11.0],["n",651.0,460.0,11.0,11.0],["Attacks an A liti deal bonus magic",431.0,566.0,240.0,14.0],["listacks to enemy",544.0,584.0,114.0,15.0],["damage",442.0,585.0,49.0,14.0],["mp.ons.",538.0,608.0,48.0,10.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Flashy",1336.0,484.0,65.0,22.0],["Your Flash has 3 charges. After 120",1257.0,566.0,222.0,14.0],["seconds, regain all charges.",1283.0,585.0,170.0,14.0]],"now":241.951811,"png":"1796885523393-partial.png"}
+{"cursor":[885.0,0.6841666666666667],"now":242.3041343,"read":{"blank":false,"from_window":false,"ids":[1326,1116],"xs":[959.5,1368.5]}}
+{"lines":[["BIDE",339.0,592.0,28.0,9.0],["Take'em Down Down",437.0,454.0,226.0,17.0],["Down",520.0,485.0,61.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Flashy",1336.0,484.0,65.0,22.0],["Your Flash has 3 charges. After 120",1257.0,566.0,222.0,14.0],["seconds, regain all charges.",1283.0,585.0,170.0,14.0]],"now":242.3041343,"png":null}
+{"game":[239.9558258056641,8,true,1920.0],"now":243.5656086}
+{"cursor":[957.0,0.6291666666666667],"now":243.5678691,"read":null}
+{"cursor":[957.0,0.6291666666666667],"now":244.2571235,"read":{"blank":false,"from_window":false,"ids":[1326,1116],"xs":[959.5,1368.5]}}
+{"lines":[["IDEN V.",325.0,424.0,47.0,9.0],["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Flashy",1336.0,484.0,65.0,22.0],["Your Flash has 3 charges. After 120",1257.0,566.0,222.0,14.0],["seconds, regain all charges.",1283.0,585.0,170.0,14.0]],"now":244.2571235,"png":null}
+{"cursor":[957.0,0.6275],"now":244.4117799,"read":null}
+{"cursor":[1357.0,0.6983333333333334],"now":245.0965082,"read":{"blank":false,"from_window":false,"ids":[1326,1116],"xs":[959.5,1368.5]}}
+{"lines":[["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Flashy",1336.0,484.0,65.0,22.0],["Your Flash has 3 charges. After 120",1257.0,566.0,222.0,14.0],["seconds, regain all charges.",1283.0,585.0,170.0,14.0]],"now":245.0965082,"png":null}
+{"cursor":[1387.0,0.7158333333333333],"now":245.3239198,"read":{"blank":false,"from_window":false,"ids":[1326,1116],"xs":[959.5,1368.5]}}
+{"lines":[["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Flashy",1336.0,484.0,65.0,22.0],["Your Flash has 3 charges. After 120",1257.0,566.0,222.0,14.0],["seconds, regain all charges.",1283.0,585.0,170.0,14.0]],"now":245.3239198,"png":null}
+{"click":[1388.0,0.7158333333333333],"now":245.3918516}
+{"game":[241.9623260498047,8,true,1920.0],"now":245.5311344}
+{"cursor":[1389.0,0.7158333333333333],"now":245.6162118,"read":{"blank":false,"from_window":false,"ids":[1326,1116],"xs":[959.5,1368.5]}}
+{"lines":[["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Flashy",1336.0,484.0,65.0,22.0],["Your Flash has 3 charges. After 120",1257.0,566.0,222.0,14.0],["seconds, regain all charges.",1283.0,585.0,170.0,14.0]],"now":245.6162118,"png":null}
+{"cursor":[1389.0,0.7158333333333333],"now":245.8350161,"read":{"blank":false,"from_window":false,"ids":[3116],"xs":[549.5]}}
+{"lines":[["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Divine I",1269.0,484.0,77.0,17.0],["Every 35 seconds",1244.0,566.0,108.0,14.0],["terventio",1361.0,484.0,96.0,17.0],["Autocast a protective",1360.0,567.0,134.0,13.0],["star. Upon •ts landing, you and nearby allies",1232.0,585.0,272.0,14.0],["become nvulneråble for a few second",1245.0,604.0,237.0,11.0]],"now":245.8350161,"png":null}
+{"cursor":[1389.0,0.7158333333333333],"now":246.0587755,"read":{"blank":false,"from_window":false,"ids":[1326,1301],"xs":[959.5,1369.5]}}
+{"lines":[["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Divine Intervention",1269.0,484.0,201.0,17.0],["Resilience",1339.0,519.0,58.0,9.0],["Every 35 seconds, Autocast a protective",1244.0,566.0,250.0,14.0],["star. Upon its landing, you and nearby allies",1232.0,585.0,272.0,14.0],["become Invulnerable for a few seconds.",1245.0,604.0,247.0,11.0]],"now":246.0587755,"png":null}
+{"cursor":[1213.0,0.5891666666666666],"now":246.8457799,"read":{"blank":false,"from_window":false,"ids":[1326,1301],"xs":[959.5,1369.0]}}
+{"lines":[["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Divine Intervention",1269.0,484.0,200.0,17.0],["Resilience",1339.0,519.0,58.0,9.0],["Every 35 seconds, Autocast a protective",1244.0,566.0,250.0,14.0],["star. Upon its landing, you and nearby allies",1232.0,585.0,272.0,14.0],["become Invulnerable for a few seconds.",1245.0,604.0,247.0,11.0]],"now":246.8457799,"png":null}
+{"cursor":[1211.0,0.5866666666666667],"now":247.1365959,"read":null}
+{"game":[244.65147399902344,8,true,1920.0],"now":248.2443692}
+{"cursor":[1211.0,0.5875],"now":248.2464513,"read":null}
+{"cursor":[1211.0,0.5875],"now":248.4231308,"read":{"blank":false,"from_window":false,"ids":[1326,1301],"xs":[959.5,1369.0]}}
+{"lines":[["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Divine Intervention",1269.0,484.0,200.0,17.0],["Resilience",1339.0,519.0,58.0,9.0],["Every 35 seconds, Autocast a protective",1244.0,566.0,250.0,14.0],["star. Upon its landing, you and nearby allies",1232.0,585.0,272.0,14.0],["become Invulnerable for a few seconds.",1245.0,604.0,247.0,11.0]],"now":248.4231308,"png":"1796885529865-partial.png"}
+{"cursor":[936.0,0.575],"now":248.8217875,"read":{"blank":false,"from_window":false,"ids":[1326,1301],"xs":[959.5,1369.0]}}
+{"lines":[["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities deal bonus magic",430.0,566.0,241.0,14.0],["damage and apply stacks to enemy",442.0,585.0,216.0,14.0],["champions.",515.0,604.0,71.0,14.0],["Nightstalking",890.0,484.0,139.0,22.0],["Utility",941.0,519.0,37.0,12.0],["T akedowns against enemy c hampions",840.0,566.0,238.0,14.0],["within 3 seconds of damaging them grants",828.0,585.0,264.0,14.0],["you Movement Speed and renders you",839.0,604.0,240.0,14.0],["Divine Intervention",1269.0,484.0,200.0,17.0],["Resilience",1339.0,519.0,58.0,9.0],["Every 35 seconds, Autocast a protective",1244.0,566.0,250.0,14.0],["star. Upon its landing, you and nearby allies",1232.0,585.0,272.0,14.0],["become Invulnerable for a few seconds.",1245.0,604.0,247.0,11.0]],"now":248.8217875,"png":null}
+{"cursor":[631.0,0.49666666666666665],"now":249.0528659,"read":{"blank":false,"from_window":false,"ids":[1326,1301],"xs":[959.5,1369.0]}}
+{"lines":[["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities d",430.0,566.0,142.0,12.0],["damage and apply s",442.0,585.0,122.0,14.0],["champi",515.0,604.0,45.0,14.0],["Take'em",661.0,543.0,82.0,17.0],["Down",754.0,543.0,57.0,17.0],["Down",821.0,543.0,57.0,17.0],["Nightstalking",890.0,484.0,139.0,22.0],["Down",888.0,543.0,57.0,17.0],["Divine Intervention",1269.0,484.0,200.0,17.0],["Resilience",1339.0,519.0,58.0,9.0],["A utocast a protective",1360.0,567.0,134.0,13.0],["g, you and nearby allies",1357.0,585.0,147.0,14.0],["ble for a few seconds.",1358.0,604.0,134.0,11.0]],"now":249.0528659,"png":null}
+{"cursor":[629.0,0.495],"now":249.2086969,"read":null}
+{"game":[246.6920623779297,8,false,1920.0],"now":250.262471}
+{"cursor":[584.0,0.4716666666666667],"now":250.3335554,"read":{"blank":false,"from_window":false,"ids":[1326,1301],"xs":[959.5,1369.0]}}
+{"lines":[["AIRS",1553.0,412.0,28.0,9.0],["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities d",430.0,566.0,142.0,12.0],["damage and apply s",442.0,585.0,122.0,14.0],["champi",515.0,604.0,45.0,14.0],["Take'em",661.0,543.0,82.0,17.0],["Down",754.0,543.0,57.0,17.0],["Down",821.0,543.0,57.0,17.0],["Nightstalking",890.0,484.0,139.0,22.0],["Down",888.0,543.0,57.0,17.0],["Divine Intervention",1269.0,484.0,200.0,17.0],["Resilience",1339.0,519.0,58.0,9.0],["A utocast a protective",1360.0,567.0,134.0,13.0],["g, you and nearby allies",1357.0,585.0,147.0,14.0],["ble for a few seconds.",1358.0,604.0,134.0,11.0]],"now":250.3335554,"png":null}
+{"cursor":[585.0,0.45416666666666666],"now":250.547122,"read":{"blank":false,"from_window":false,"ids":[1326,1301],"xs":[959.5,1369.0]}}
+{"lines":[["AIRS",1553.0,412.0,28.0,9.0],["Take'em Down Down",437.0,454.0,225.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities d",430.0,566.0,142.0,12.0],["damage and apply s",442.0,585.0,122.0,14.0],["champi",515.0,604.0,45.0,14.0],["Take'em",661.0,543.0,82.0,17.0],["Down",754.0,543.0,57.0,17.0],["Down",821.0,543.0,57.0,17.0],["Nightstalking",890.0,484.0,139.0,22.0],["Down",888.0,543.0,57.0,17.0],["Divine Intervention",1269.0,484.0,200.0,17.0],["Resilience",1339.0,519.0,58.0,9.0],["A utocast a protective",1360.0,567.0,134.0,13.0],["g, you and nearby allies",1357.0,585.0,147.0,14.0],["ble for a few seconds.",1358.0,604.0,134.0,11.0]],"now":250.547122,"png":null}
+{"cursor":[585.0,0.4375],"now":250.7557831,"read":{"blank":false,"from_window":false,"ids":[1326,1301],"xs":[959.5,1369.0]}}
+{"lines":[["AIRS",1552.0,412.0,29.0,9.0],["Take'em Down Down",437.0,454.0,226.0,17.0],["Down",520.0,485.0,60.0,16.0],["Damage",527.0,519.0,47.0,12.0],["Attacks and Abilities d",430.0,566.0,142.0,12.0],["damage and apply s",442.0,585.0,122.0,14.0],["champi",515.0,604.0,45.0,14.0],["Take'em",661.0,543.0,82.0,17.0],["Down",754.0,543.0,57.0,17.0],["Down",821.0,543.0,57.0,17.0],["Nightstalking",890.0,484.0,139.0,22.0],["Down",888.0,543.0,57.0,17.0],["Divine Intervention",1269.0,484.0,200.0,17.0],["Resilience",1339.0,519.0,58.0,9.0],["A utocast a protective",1360.0,567.0,134.0,13.0],["g, you and nearby allies",1357.0,585.0,147.0,14.0],["ble for a few seconds.",1358.0,604.0,134.0,11.0]],"now":250.7557831,"png":null}
+{"click":[585.0,0.4375],"now":250.7959883}
+{"cursor":[897.0,0.57],"now":250.9527158,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1312.0,0.9483333333333334],"now":251.1665219,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1267.0,0.9791666666666666],"now":251.3669709,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"click":[1257.0,0.975],"now":251.4847767}
+{"cursor":[1257.0,0.975],"now":251.5637226,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1400.0,0.44916666666666666],"now":251.759452,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1455.0,0.3175],"now":251.9555173,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1494.0,0.26666666666666666],"now":252.1757965,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"game":[248.8097686767578,8,false,1920.0],"now":252.3837164}
+{"cursor":[1028.0,0.4575],"now":252.4486981,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[388.0,0.5541666666666667],"now":252.6670656,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[336.0,0.5516666666666666],"now":252.8625193,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[341.0,0.5291666666666667],"now":253.0580465,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1166.0,0.7575],"now":253.2606724,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1217.0,0.8916666666666667],"now":253.4594814,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1229.0,0.8933333333333333],"now":253.6575581,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"click":[1230.0,0.8933333333333333],"now":253.6775474}
+{"cursor":[1262.0,0.9266666666666666],"now":253.876178,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1269.0,0.9316666666666666],"now":254.0701677,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"cursor":[1052.0,0.7458333333333333],"now":254.2874191,"read":{"blank":false,"from_window":false,"ids":[],"xs":[]}}
+{"game":[250.92080688476565,8,false,1920.0],"now":254.5797642}
+{"game":[253.0843505859375,8,false,1920.0],"now":256.6759847}
+{"game":[255.1550445556641,8,false,1920.0],"now":258.74568}

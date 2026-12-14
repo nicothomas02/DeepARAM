@@ -1,6 +1,7 @@
 // The one build engine (lib/engine/build-engine.ts) the site and both apps share (Nico 2026-11-23). Small made-up data
 // pins each rule; the last tests run the engine over every champion's real data.
 import { createHash } from "node:crypto";
+import realLeadData from "@/data/item-real-lead.json";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GET as overlayGET } from "@/app/data/overlay.json/route";
@@ -35,6 +36,8 @@ import {
   rankAugments,
   rerollAdvice,
   RULES,
+  CLEAR_LEAD_MARGIN,
+  clearLead,
   situational,
   skillUp,
   slotCue,
@@ -52,11 +55,13 @@ import {
   partnerPicks,
   partnerOdds,
   nearTies,
+  NEAR_TIE_Z,
   augmentConflict,
   tieBreak,
   TIER_ODDS,
   triggers,
   healerCount,
+  attackerCount,
   type Fit,
   type Kinds,
   type OverlayChamp,
@@ -79,8 +84,9 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
+import buySlot from "@/data/item-buy-slot.json";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
 const item = (id: number, extra: object = {}) => ({ name: `#${id}`, icon: icon(id), ...extra });
@@ -138,10 +144,37 @@ describe("build engine", () => {
       expect(RULES[r].on, r).toBe(false);
     for (const [name, r] of Object.entries(RULES)) if (r.on && r.source === "assumption") expect(r.why, name).toMatch(/Nico (decides|approved)/);
     // only the triggers that passed a test
-    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs high health"]);
+    // (Lux W and Annie E shield a lot by the simulator's measure: "Vs shields" is shieldReaver's, a rule Nico approved)
+    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs shields", "Vs high health"]);
   });
 
-  it("3+ enemies built to lock you down make a tenacity or cleanse item a swap (ccCounters)", () => {
+  it("counts enemies who fight with auto attacks by what they built, the Marksman class only before their first legendary (attackerCount)", () => {
+    const arch = (c: string) => (fit.champions[c]?.[1] ?? []) as string[];
+    // Nico 2026-12-11 (no class generalizations): a crit-built fighter counts, an AP-built marksman doesn't
+    expect(attackerCount([{ champ: "Garen", items: [3031, 3046] }, { champ: "Jinx", items: [3003] }], kinds, arch)).toBe(1);
+    expect(attackerCount([{ champ: "Jinx", items: [] }, { champ: "Ashe", items: [] }], kinds, arch)).toBe(2);
+    expect(triggers(kinds, fit, [{ champ: "Garen", items: [3031, 3046] }, { champ: "Lux", items: [3046, 3094] }])["Vs auto attacks"]).toBe("2 enemies fight with auto attacks.");
+  });
+
+  it("counts shielders by measured shielding, not Riot's Enchanter class (shieldCount, Nico 2026-12-11)", () => {
+    const ench = (c: string) => (["Soraka", "Nami", "Lulu", "Janna", "NewChamp"].includes(c) ? ["Enchanter"] : []);
+    const none = () => false;
+    const one = (c: string) => shieldCount([{ champ: c, items: [] }], ench, none);
+    // Soraka and Nami heal, they don't shield; K'Sante, Riven and Sett shield a lot without the class
+    expect([one("Soraka"), one("Nami")]).toEqual([0, 0]);
+    expect([one("KSante"), one("Riven"), one("Sett"), one("Janna")]).toEqual([1, 1, 1, 1]);
+    // a kit shield the simulator doesn't produce yet (Lulu E) and an unmeasured champion fall back to the class
+    expect([one("Lulu"), one("NewChamp"), one("Shen")]).toEqual([1, 1, 0]);
+    // a shield item counts whoever owns it
+    expect(shieldCount([{ champ: "Soraka", items: [1] }], ench, (e) => e.items.length > 0)).toBe(1);
+  });
+
+  it("3+ enemies who crowd-control a lot make a tenacity or cleanse item a swap (ccCounters)", () => {
+    // the counter rule itself, on a test champion: the clear-lead bar is tested on its own (clearLeadBar)
+    RULES.clearLeadBar.on = false;
+    try { ccCountersCase(); } finally { RULES.clearLeadBar.on = true; }
+  });
+  const ccCountersCase = () => {
     const f: Fit = { champions: { ...fit.champions, Leona: [0, ["Vanguard"]], Nautilus: [0, ["Vanguard"]], Blitzcrank: [0, ["Catcher"]] } };
     const c = { ...champ, situational: [...champ.situational!, item(3140, { when: "Vs healing" })] };
     const cc = plan({ champ: c, kinds, picks, fit: f, game: game(["Leona", "Nautilus", "Blitzcrank"]), taken: [] });
@@ -149,11 +182,19 @@ describe("build engine", () => {
     expect(cc.rules).toContain("ccCounters");
     // two catchers aren't heavy crowd control
     expect(plan({ champ: c, kinds, picks, fit: f, game: game(["Leona", "Nautilus", "Jinx"]), taken: [] }).swaps).toEqual([]);
-  });
+    // who counts is measured CC (cc-profile.json), not Riot's class (Nico 2026-12-11): three Vanguards whose real CC per
+    // minute is low don't light it, three high-CC mages and a catcher do; a champion without archive games counts by class
+    const f2: Fit = { champions: { ...f.champions, Malphite: [0, ["Vanguard"]], Sejuani: [0, ["Vanguard"]], Ornn: [0, ["Vanguard"]], NewChamp: [0, ["Catcher"]] } };
+    const swaps = (e: string[]) => plan({ champ: c, kinds, picks, fit: f2, game: game(e), taken: [] }).swaps.map((s) => itemId(s.item.icon));
+    expect(swaps(["Malphite", "Sejuani", "Ornn"])).not.toContain(3140);
+    expect(swaps(["Lux", "Morgana", "Nautilus"])).toContain(3140);
+    expect(swaps(["NewChamp", "Leona", "Nautilus"])).toContain(3140);
+  };
 
   it("2+ enemies whose kit heals a lot make the anti-heal item a swap unless an ally applies it often (kitHealers)", () => {
-    // the counter rule itself, on a test champion: the real-data veto is tested on its own (dataVeto)
+    // the counter rule itself, on a test champion: the real-data veto and the clear-lead bar are tested on their own
     RULES.dataVeto.on = false;
+    RULES.clearLeadBar.on = false;
     try {
       const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
       const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
@@ -174,7 +215,7 @@ describe("build engine", () => {
       expect(swaps([{ champ: "Lillia", items: [], antiHealSoon: 0.3 }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
       // one healer isn't enough
       expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
-    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; }
+    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; RULES.clearLeadBar.on = true; }
   });
 
   it("a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)", () => {
@@ -182,8 +223,12 @@ describe("build engine", () => {
     const k2 = { ...kinds, items: { ...kinds.items, "3140": ["mr"], "3302": ["armor"] } };
     const c = { ...champ, situational: [item(3140, { when: "Vs heavy crowd control" }), item(3302, { when: "Vs auto attacks" })] };
     const swaps = (taken: number[]) => plan({ champ: c, kinds: k2, picks, fit: f, game: game(["Leona", "Nautilus", "Blitzcrank", "Jinx", "Ashe"]), taken }).swaps.map((s) => itemId(s.item.icon));
-    expect(swaps([])).toEqual([3140, 3302]);
-    expect(swaps([3265])).toEqual([3302, 3140]); // Fortified: armor first
+    // the ordering itself: the clear-lead bar would hold the kit answer Quicksilver Sash back (tested on its own, clearLeadBar)
+    RULES.clearLeadBar.on = false;
+    try {
+      expect(swaps([])).toEqual([3140, 3302]);
+      expect(swaps([3265])).toEqual([3302, 3140]); // Fortified: armor first
+    } finally { RULES.clearLeadBar.on = true; }
   });
 
   it("on death, buys the Stat Bonus and elixirs the simulator values most over the time left, per champion (fullBuildShop)", () => {
@@ -263,6 +308,102 @@ describe("build engine", () => {
     // already holding the first two legendaries: it's the next buy
     const later = plan({ champ, kinds, picks, fit, game: { ...game(["Lux", "Brand", "Annie"]), items: [3031, 3046, 3036] }, taken: [] });
     expect(ids(later.next)[0]).toBe(3065);
+  });
+
+  it("after a full build, a proven counter still takes an owned item's place, sold once gold covers it (fullBuildSwap)", () => {
+    RULES.enemyAnswers.on = false;
+    const full = [3006, 3031, 3046, 6333, 3036, 3094];
+    // Mercurial Scimitar (AD + MR) is buyable: Ashe's real games score it above Spirit Visage (4.6 +- 0.31 vs 4.4 +- 0.37,
+    // item-real-lead.json), not clearly (clearLead), so the card's Spirit Visage stays the answer and, of neither damage
+    // type, doesn't replace a damage item
+    const k2 = { ...kinds, items: { ...kinds.items, 3139: ["ad", "mr"] }, recipes: { ...kinds.recipes, 3139: ["#3139", 3000, []] } } as Kinds;
+    const at = (gold: number, foes: string[], kk: Kinds = k2) => plan({ champ, kinds: kk, picks, fit, game: { ...game(foes), items: full, gold, dead: true, level: 18 }, taken: [] });
+    const ashe = (realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number]>> });
+    const row = ashe.champions[ashe.keys.ashe];
+    const saved = row["3139"];
+    let poor: ReturnType<typeof plan>, rich: ReturnType<typeof plan>, quiet: ReturnType<typeof plan>, neutral: ReturnType<typeof plan>, close: ReturnType<typeof plan>;
+    try {
+      close = at(0, ["Lux", "Brand", "Annie"]);
+      // a clear lead: Scimitar 6.6 +- 0.1 (made up) vs Spirit Visage 4.4 +- 0.37
+      row["3139"] = [6.6, 0.1];
+      poor = at(0, ["Lux", "Brand", "Annie"]); rich = at(3000, ["Lux", "Brand", "Annie"]); quiet = at(3000, ["Garen", "Darius", "Jax"]);
+      neutral = at(3000, ["Lux", "Brand", "Annie"], kinds);
+    } finally { RULES.enemyAnswers.on = true; row["3139"] = saved; }
+    expect(close.next).toEqual([]);
+    expect(close.rules).not.toContain("fullBuildSwap");
+    // the best-scoring MR answer of the build's own damage type takes Death's Dance's place and is Next, not the card's
+    // Spirit Visage (neither type: an AD crit build keeps its damage); the path never changes with gold
+    expect(ids(poor.next)).toEqual([3139]);
+    expect([...ids(poor.path)].sort()).toEqual([3006, 3031, 3036, 3046, 3094, 3139]);
+    expect(ids(rich.path)).toEqual(ids(poor.path));
+    expect(poor.rules).toContain("fullBuildSwap");
+    expect(poor.why[ids(poor.path).indexOf(3139)]).toMatch(/ Sell .+ for it\.$/);
+    // no parts while short: selling first would drop Death's Dance for a part
+    expect(poor.tips.filter((t) => t.kind === "sell" || t.kind === "buy")).toEqual([]);
+    expect(rich.tips.filter((t) => t.kind === "sell").map((t) => t.item)).toEqual([6333]);
+    expect(rich.tips.filter((t) => t.kind === "buy").map((t) => t.item)).toEqual([3139]);
+    // no MR item of the build's type to buy: Spirit Visage alone doesn't replace a damage item
+    expect(neutral.rules).not.toContain("fullBuildSwap");
+    expect(neutral.next).toEqual([]);
+    // nothing lit: the build stays as it is
+    expect(quiet.rules).not.toContain("fullBuildSwap");
+    expect(quiet.next).toEqual([]);
+  });
+
+  it("a part you hold keeps Next on the item it builds into, unless Next's item clearly leads it (heldPartSticky, clearLeadBar)", () => {
+    // Last Whisper builds Lord Dominik's (2.6 +- 0.07 on Ashe's real games), Kircheis Shard Rapid Firecannon (0.2 +- 0.34);
+    // the path's Next, Infinity Edge (2.4 +- 0.05), clearly leads only the second
+    const k2 = { ...kinds, recipes: { ...kinds.recipes, 3036: ["#3036", 3000, [3035]], 3094: ["#3094", 3000, [2015]], 3035: ["#3035", 1300, []], 2015: ["#2015", 700, []] } } as Kinds;
+    const at = (items: number[]) => plan({ champ, kinds: k2, picks, fit, game: { ...game([]), items }, taken: [] });
+    expect(ids(at([3006]).next)[0]).toBe(3031);
+    const lw = at([3006, 3035]);
+    expect(ids(lw.next)[0]).toBe(3036);
+    expect(lw.rules).toContain("heldPartSticky");
+    const ks = at([3006, 2015]);
+    expect(ids(ks.next)[0]).toBe(3031);
+    expect(ks.rules).toContain("clearLeadBar");
+    RULES.clearLeadBar.on = false;
+    try { expect(ids(at([3006, 2015]).next)[0]).toBe(3094); } finally { RULES.clearLeadBar.on = true; }
+    RULES.heldPartSticky.on = false;
+    try { expect(ids(at([3006, 3035]).next)[0]).toBe(3031); } finally { RULES.heldPartSticky.on = true; }
+  });
+
+  it("an alternative leaves the default path only with a clear real lead (clearLead, clearLeadBar)", () => {
+    // more than CLEAR_LEAD_MARGIN points past twice the combined error, on the champion's own real games
+    expect(CLEAR_LEAD_MARGIN).toBe(1);
+    expect(clearLead("Ashe", 3031, 3094)).toBe(true); // 2.4 +- 0.05 vs 0.2 +- 0.34
+    expect(clearLead("Ashe", 3094, 3031)).toBe(false);
+    expect(clearLead("Ashe", 3046, 3031)).toBe(false); // 3.0 vs 2.4: a lead, not a clear one
+    expect(clearLead("Ashe", 3031, 3006)).toBe(false); // no data on one side: the default stays
+    // a kit answer with no clear lead over the item it would replace is an option under the path, not a swap
+    RULES.dataVeto.on = false;
+    RULES.enemyAnswers.on = false;
+    try {
+      const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
+      const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
+      const p = plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"]), taken: [] });
+      expect(p.swaps).toEqual([]);
+      expect(p.pointers.map((x) => itemId(x.item.icon))).toEqual([3165]);
+      expect(p.rules).toContain("clearLeadBar");
+      expect(ids(p.path)).not.toContain(3165);
+    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; }
+  });
+
+  it("places a swap at the champion's own median slot when its own players bought it 30+ times (swapsInPath)", () => {
+    // item-buy-slot.json champions: only where the champion's own median differs from all champions' (1st-6th)
+    for (const [c, row] of Object.entries(buySlot.champions)) for (const [i, s] of Object.entries(row)) {
+      expect(s >= 1 && s <= 6, `${c} ${i}`).toBe(true);
+      expect(s, `${c} ${i}`).not.toBe((buySlot.items as Record<string, number>)[i]);
+    }
+    const own = buySlot.champions as Record<string, Record<string, number>>;
+    const saved = own.ashe;
+    RULES.enemyAnswers.on = false;
+    own.ashe = { "3065": 4 };
+    let p: ReturnType<typeof plan>;
+    try { p = plan({ champ, kinds, picks, fit, game: game(["Lux", "Brand", "Annie"]), taken: [] }); }
+    finally { RULES.enemyAnswers.on = true; if (saved) own.ashe = saved; else delete own.ashe; }
+    // Ashe's own players' 4th legendary, not all champions' 3rd
+    expect(ids(p.path)).toEqual([3006, 3031, 3046, 3036, 3065, 3094]);
   });
 
   it("replaces the item a counter can't be owned with, not the last slot", () => {
@@ -684,6 +825,131 @@ describe("build engine", () => {
     expect(p.rules).toContain("ownedDropLeast");
   }, 60_000);
 
+  it("a held converter swaps planned boots for boots it makes strictly better (converterBeats: Purist - Caster)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's Sona 2026-12-11: with Purist - Caster, Berserker's Greaves give 19.5 ability haste against Ionian Boots' 10
+    const game = (champ: string, items: number[] = []) => ({ champ, items, level: 9, gold: 500, t: 600, dead: false });
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
+    const ionian = champs.filter((c) => (c.items ?? []).some((it) => itemId(it.icon) % 10000 === 3158));
+    expect(ionian.length).toBeGreaterThan(5);
+    let checked = 0;
+    for (const c of ionian.slice(0, 12)) {
+      const base = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] });
+      if (!ids(base).includes(3158)) continue;
+      checked++;
+      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [2018] });
+      expect(ids(p), c.id).toContain(3006);
+      expect(ids(p), c.id).not.toContain(3158);
+      expect(p.rules).toContain("converterBeats");
+      expect(p.why[ids(p).indexOf(3006)]).toMatch(/19\.5 ability haste instead of Ionian Boots of Lucidity's 10 ability haste \(gives up 10 summoner spell haste, costs 200 gold more\)/);
+      // owned Ionian Boots stay (selling is the sell tips' call)
+      expect(ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id, [3158]), taken: [2018] }))).toContain(3158);
+    }
+    expect(checked).toBeGreaterThan(5);
+    // other boots aren't beaten (Sorcerer's Shoes keep their pen)
+    const sorc = champs.find((c) => (c.items ?? []).some((it) => itemId(it.icon) % 10000 === 3020))!;
+    expect(plan({ champ: sorc, kinds: k, picks: p0, fit: null, game: game(sorc.id), taken: [2018] }).rules).not.toContain("converterBeats");
+  }, 60_000);
+
+  it("augment cards follow the planned build style (styleAugShift, Projected)", async () => {
+    const p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-11, enchanter Lux: card "Yes, by planned style"
+    const [ck, styles] = Object.entries(STYLE_AUG_SHIFT)[0];
+    const [style, shifts] = Object.entries(styles)[0];
+    const alias = Object.keys(p0.champions).find((a) => a.toLowerCase().replace(/[^a-z]/g, "") === ck)!;
+    const base = rankAugments(p0, alias, []);
+    const styled = rankAugments(p0, alias, [], { style });
+    let checked = 0;
+    for (const [id, pts] of Object.entries(shifts)) {
+      const a = base.find((r) => r.id === Number(id)), b = styled.find((r) => r.id === Number(id));
+      if (!a || !b) continue;
+      checked++;
+      expect(b.styled).toBe(pts);
+      expect(b.score - a.score).toBeCloseTo(pts, 6);
+    }
+    expect(checked).toBeGreaterThan(0);
+    // the default style (the champion's first build) adds nothing
+    const first = p0.builds?.[alias]?.[0]?.[0];
+    if (first) expect(rankAugments(p0, alias, [], { style: first }).every((r) => !r.styled)).toBe(true);
+  }, 60_000);
+
+  it("the simulator tier of converterBeats swaps boots only for its champions (Projected)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's card 2026-12-11 "Ship the 5": e.g. Armored Impact (3049) on Leona and Braum, Plated Steelcaps over Mercury's
+    const game = (champ: string) => ({ champ, items: [], level: 9, gold: 500, t: 600, dead: false });
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
+    let checked = 0;
+    for (const row of CONVERTER_BEATS.filter((r) => r.champions && r.source !== "converter_waste")) {
+      expect(row.why).toMatch(/Projected\.$/);
+      for (const id of row.champions!) {
+        const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+        if (!c) continue;
+        if (!ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] })).includes(row.replaces)) continue;
+        checked++;
+        const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [row.augment] });
+        expect(ids(p), c.id).toContain(row.by);
+        expect(ids(p), c.id).not.toContain(row.replaces);
+        expect(p.why[ids(p).indexOf(row.by)]).toBe(row.why);
+      }
+      // another champion planning the same boots keeps them
+      const other = champs.find((c) => !row.champions!.includes(c.id.toLowerCase().replace(/[^a-z]/g, ""))
+        && ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] })).includes(row.replaces));
+      if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
+    }
+    expect(checked).toBeGreaterThan(0);
+  }, 60_000);
+
+  it("after a converter switch, an item whose scaling the augment zeroes gives way where the simulator clearly favors another (converterBeats, Projected)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-13, Vayne with escAPADe was sent to Nashor's Tooth, whose on-hit ability power ratio the conversion
+    // zeroes; card "Yes, by simulator": e.g. Liandry's Torment takes its place on Vayne's switched path
+    const game = (champ: string) => ({ champ, items: [], level: 11, gold: 0, t: 600, dead: false });
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
+    const rows = CONVERTER_BEATS.filter((r) => r.source === "converter_waste");
+    expect(rows.length).toBeGreaterThan(0);
+    let checked = 0;
+    for (const row of rows) {
+      expect(row.why).toMatch(/scaling the augment zeroes.*Projected\.$/);
+      for (const id of row.champions!) {
+        const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+        if (!c) continue;
+        // Nico 2026-12-13: only items the champion's own players build ("Liandry in Vayne is waste for her kit")
+        expect((c.bought ?? []).some(([b]) => b % 10000 === row.by % 10000), `${c.id} builds ${row.by}`).toBe(true);
+        const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [row.augment] });
+        // a stats update can re-plan the switched path without the item (Cassiopeia's Death's Dance, 12-14 stats)
+        if (!p.switched || (!ids(p).includes(row.replaces) && !ids(p).includes(row.by))) continue;
+        checked++;
+        expect(ids(p), c.id).toContain(row.by);
+        expect(ids(p), c.id).not.toContain(row.replaces);
+        expect(p.why[ids(p).indexOf(row.by)]).toBe(row.why);
+        expect(p.rules).toContain("converterBeats");
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+    // the winner already bought: its first confirmed alternate takes the place (Vayne who owns Lord Dominik's Regards
+    // had Nashor's Tooth back as her 6th item)
+    let alts = 0;
+    for (const row of rows.filter((r) => r.alts?.length)) for (const id of row.champions!) {
+      const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+      if (!c) continue;
+      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { ...game(c.id), items: [row.by] }, taken: [row.augment] });
+      // owning the winner can re-plan the rest; only paths that still hold the beaten item's place count
+      if (!p.switched || (!ids(p).includes(row.replaces) && !ids(p).includes(row.alts![0].by))) continue;
+      alts++;
+      expect((c.bought ?? []).some(([b]) => b % 10000 === row.alts![0].by % 10000)).toBe(true);
+      expect(ids(p), c.id).not.toContain(row.replaces);
+      expect(ids(p), c.id).toContain(row.alts![0].by);
+      expect(p.why[ids(p).indexOf(row.alts![0].by)]).toBe(row.alts![0].why);
+    }
+    expect(alts).toBeGreaterThan(0);
+    const vayne = champs.find((x) => x.id === "Vayne")!;
+    const v = plan({ champ: vayne, kinds: k, picks: p0, fit: null, game: game("Vayne"), taken: [1206] });
+    if (v.switched) expect(ids(v)).not.toContain(3115);
+  }, 60_000);
+
   it("an owned item in an earlier later-slot doesn't skip the full path's pick for good (laterPicks: Morgana's Rabadon's)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -702,10 +968,12 @@ describe("build engine", () => {
     // Mikael's Blessing beat the app's 6th item, Shurelya's Battlesong
     const ids = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null,
       game: { champ: c, items: [], level: 9, gold: 0, t: 500, dead: false }, taken }).path.map((x) => itemId(x.icon) % 10000);
-    // since the 12-08 stats Yuumi's own path already ends in a heal and shield power item with no Shurelya's (Mikael's
-    // Blessing, then since 2026-12-11 Echoes of Helia: a card slot swap, Nico's card "Swap when real + sim agree")
+    // since the 12-08 stats Yuumi's own path already holds a heal and shield power item with no Shurelya's (Mikael's
+    // Blessing, then since 2026-12-11 Echoes of Helia: a card slot swap, Nico's card "Swap when real + sim agree"; since
+    // the 12-12 stats Dawncore, Ardent Censer and Staff of Flowing Water, the items the volleys' openings name)
+    const hsp = new Set([3222, 6620, ...Object.values((AUGMENT_OPENS["3163"] ?? {}) as Record<string, { item: number; alts: number[] }>).flatMap((o) => [o.item, ...o.alts]).map((x) => x % 10000)]);
     expect(ids("Yuumi", [3163])).not.toContain(2065);
-    expect(ids("Yuumi", [3163]).some((i) => i === 3222 || i === 6620)).toBe(true);
+    expect(ids("Yuumi", [3163]).some((i) => hsp.has(i))).toBe(true);
     // Each opening is tied to the utility item it beat on the path it was tested on (vs). Where that item is on the
     // champion's path today it gives way to the heal and shield power item, in its slot, and the path keeps six items;
     // where today's path no longer plans it the opening changes nothing. (16.24's first day: Renata's 5th item became
@@ -859,12 +1127,21 @@ describe("build engine", () => {
     const f: Fit = { champions: { ...fit.champions, Braum: [0, ["Warden"]], Leona: [0, ["Vanguard"]], Ornn: [0, ["Vanguard"]], Vayne: [0, ["Marksman"]] } };
     // shares of team damage (real games): the pick is by damage dealt, not a list of champions
     const k2 = { ...kinds, recipes: { ...kinds.recipes, "3109": ["Knight's Vow", 2300, []] }, dealt: { Lux: 0.24, Vayne: 0.27, Brand: 0.19, Janna: 0.08 } } as Kinds;
-    const vow = (allies: string[], enemies: string[]) =>
-      plan({ champ: { ...champ, id: "Braum" }, kinds: k2, picks, fit: f, game: { ...game(enemies), champ: "Braum", allies: allies.map((c) => ({ champ: c, level: 10 })) }, taken: [] }).swaps.filter((s) => itemId(s.item.icon) === 3109);
+    // Braum on a tank path (magic resist and armor legendaries): a frontliner by what he builds, not his class
+    const tank = { ...champ, id: "Braum", items: [item(3006), item(3065), item(3075)], laterSlots: [] };
+    const vow = (allies: string[], enemies: string[], me: Parameters<typeof plan>[0]["champ"] = tank, enemyItems: Record<string, number[]> = {}) => {
+      const g = game(enemies);
+      return plan({ champ: me, kinds: k2, picks, fit: f, game: { ...g, enemies: g.enemies?.map((e) => ({ ...e, items: enemyItems[e.champ] ?? e.items })), champ: "Braum", allies: allies.map((c) => ({ champ: c, level: 10 })) }, taken: [] }).swaps.filter((s) => itemId(s.item.icon) === 3109);
+    };
     expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"])).toEqual([expect.objectContaining({ kind: "kit", why: expect.stringContaining("Vayne") })]);
     expect(vow(["Janna", "Lux"], ["Leona", "Ornn"])).toEqual([expect.objectContaining({ why: expect.stringContaining("Lux") })]);
     expect(vow(["Lux", "Vayne"], ["Leona", "Lux"])).toEqual([]); // one frontliner
     expect(vow(["Janna", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no ally above an even fifth of the damage
+    // Nico 2026-12-11 (no class generalizations): a crit Braum isn't a frontliner, and an enemy Leona who built damage
+    // isn't one either; enemies with no legendary yet still count by class
+    expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"], { ...champ, id: "Braum" })).toEqual([]);
+    expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"], tank, { Leona: [3031, 3046] })).toEqual([]);
+    expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"], tank, { Leona: [3075] })).toHaveLength(1);
   });
 
   it("a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir, Yunara)", async () => {
@@ -897,13 +1174,16 @@ describe("build engine", () => {
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
     // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
-    // (+11.5%) while Infinity Edge and Lord Dominik's after it stay
+    // (+11.5%) while Infinity Edge and the card's other crit items after it stay (since the 2026-12-11 "Data first" card
+    // swaps her card has Statikk Shiv for Lord Dominik's)
     const yunara = champs.find((x) => x.id === "Yunara")!;
     const yp = (taken: number[], stats?: number[]) => plan({ champ: yunara, kinds: k, picks: p0, fit: null, game: { champ: "Yunara", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
     const yBase = yp([]), yCap = yp([1047], [0.5]);
     expect(yBase).toContain(3085);
     expect(yCap).not.toContain(3085);
-    expect(yCap).toEqual(expect.arrayContaining([6672, 3031, 3036]));
+    const yCrit = yBase.filter((i) => i !== 3085 && (k.items[String(i)] ?? []).includes("crit"));
+    expect(yCrit).toContain(3031);
+    expect(yCap).toEqual(expect.arrayContaining([6672, ...yCrit]));
   }, 30_000);
 
   it("Aurora with Ethereal Weapon follows the generic rules, no owner pick: Lich Bane, not Nashor's Tooth (Nico 2026-11-30)", async () => {
@@ -935,15 +1215,17 @@ describe("build engine", () => {
     expect(path("Aurora", [1029])).toContain(3100);
   }, 30_000);
 
-  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {
+  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Corki)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
     const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
-    expect(AUGMENT_OPENS["2016"]?.akshan?.item).toBe(3004);
-    expect(path("Akshan", [])).not.toContain(3004);
-    expect(path("Akshan", [2016])).toContain(3004);
-    expect(go("Akshan", [2016]).rules).toContain("augmentOpens");
+    // Corki, not Akshan: the opening is against the card's Infinity Edge (augment-opens.json "vs"), and since 2026-12-12
+    // Akshan's card swaps Infinity Edge for Voltaic Cyclosword (card-slot-swaps.json, real data only)
+    expect(AUGMENT_OPENS["2016"]?.corki?.item).toBe(3004);
+    expect(path("Corki", [])).not.toContain(3004);
+    expect(path("Corki", [2016])).toContain(3004);
+    expect(go("Corki", [2016]).rules).toContain("augmentOpens");
   }, 30_000);
 
   it("Jeweled Gauntlet's Infinity Edge only goes to champions who buy crit (pairCritFit: Braum, Leona, Lulu)", async () => {
@@ -1183,15 +1465,22 @@ describe("build engine", () => {
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const brand = champs.find((x) => x.id === "Brand")!;
     const sells = (items: number[], gold: number) => plan({ champ: brand, kinds: k, picks: p0, fit: null, game: { champ: "Brand", items, gold, t: 600 }, taken: [] }).tips.filter((t) => t.kind === "sell");
-    // archive replay: Brand full with Oblivion Orb and Kindlegem and 11,249 gold got no tip (only 2,000+ items counted)
-    const full = sells([2503, 6653, 3158, 3116, 3916, 3067], 11000);
+    // archive replay: Brand full with Oblivion Orb and Kindlegem and 11,249 gold got no tip (only 2,000+ items counted).
+    // Since the 12-12 evening stats Brand's path holds Morellonomicon, which is built from both, so those two are parts
+    // of his next item and the case uses parts nothing on his path is built from (Hextech Alternator, Caulfield's).
+    const path = plan({ champ: brand, kinds: k, picks: p0, fit: null, game: { champ: "Brand", items: [], t: 600 }, taken: [] }).path.map((x) => itemId(x.icon));
+    const partOfPath = (i: number) => path.some((p) => (k.recipes[String(p)]?.[2] ?? []).includes(i));
+    expect([3145, 3133].some(partOfPath)).toBe(false);
+    const full = sells([2503, 6653, 3158, 3116, 3145, 3133], 11000);
     expect(full).toHaveLength(1);
-    expect([3916, 3067]).toContain(full[0].item);
+    expect([3145, 3133]).toContain(full[0].item);
     expect(full[0].text).toMatch(/^Inventory full: sell /);
     // a stray part goes before a finished item off the path
-    expect(sells([2503, 6653, 3158, 3116, 3031, 3067], 11000)).toEqual([expect.objectContaining({ item: 3067 })]);
+    expect(sells([2503, 6653, 3158, 3116, 3031, 3133], 11000)).toEqual([expect.objectContaining({ item: 3133 })]);
     // the Stat Bonus anvil takes no slot
-    expect(sells([2503, 6653, 3158, 3116, 3067, 6032], 11000)).toEqual([]);
+    expect(sells([2503, 6653, 3158, 3116, 3133, 6032], 11000)).toEqual([]);
+    // parts of an item still on the path are never sold for room: buying that item uses them
+    if (path.includes(3165)) expect(sells([2503, 6653, 3158, 3116, 3916, 3067], 11000)).toEqual([]);
   }, 30_000);
 
   // Nico 2026-12-06 (Morgana): "only sell tear if it doesn't build into anything".
@@ -1303,6 +1592,7 @@ describe("build engine", () => {
   it("against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)", () => {
     // the counter rule itself, on a test champion: the real-data veto is tested on its own (dataVeto)
     RULES.dataVeto.on = false;
+    RULES.clearLeadBar.on = false;
     try {
       const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
       const swaps = (g: Parameters<typeof plan>[0]["game"]) => plan({ champ: c, kinds, picks, fit, game: g, taken: [] }).swaps.map((x) => [itemId(x.item.icon), x.kind]);
@@ -1317,7 +1607,7 @@ describe("build engine", () => {
       expect(plan({ champ: c, kinds, picks, fit, game: game([], { headliner: "La Ilusion" }), taken: [] }).rules).toContain("shieldReaver");
       // one shielder alone doesn't
       expect(swaps({ ...game(["Garen"]), enemies: [shielding[0]] })).toEqual([]);
-    } finally { RULES.dataVeto.on = true; }
+    } finally { RULES.dataVeto.on = true; RULES.clearLeadBar.on = true; }
   });
 
   it("reads the enemy damage lean from the champions, not their items; haste is math only", () => {
@@ -1565,8 +1855,10 @@ describe("build engine", () => {
     expect(startFor(ahri, [], 1400, k)).toMatchObject({ filled: false, start: ahri?.start });
     // Debonair +1,000: a part of the first core item (Lost Chapter for Luden's Echo, Fated Ashes for Blackfire Torch).
     // On 16.23 Guardian's Orb was kept; since 16.24's first day her players' own rich start (Aether Wisp + Hextech
-    // Alternator, both toward Luden's Echo) takes its place, so the check is the first item's part.
-    const firstParts = new Set<number>(k.recipes[String(itemId(ahri!.items![0].icon))]?.[2] ?? []);
+    // Alternator, both toward Luden's Echo) takes its place, so the check is the first item's part. Since the
+    // 2026-12-12 common-item card swaps her first item is Blackfire Torch in Luden's Echo's place (card-slot-swaps.json):
+    // her players' rich start still goes toward Luden's Echo, so the parts of the item it replaced count too.
+    const firstParts = new Set<number>([...(k.recipes[String(itemId(ahri!.items![0].icon))]?.[2] ?? []), ...(k.recipes["6655"]?.[2] ?? [])]);
     const richStart = startFor(ahri, [], 2400, k);
     const rich = richStart.start.map((s) => itemId(s.icon));
     expect(richStart.filled).toBe(true);
@@ -1667,11 +1959,23 @@ describe("build engine", () => {
     } finally { RULES.tieHeldOnly.on = true; }
   });
 
-  it("calls cards within noise of the best a near-tie (engine scorecard)", () => {
-    const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5], [2, 0.045, 50, 1, 0.5], [3, 0.03, 50, 1, 0.5], [4, 0.049, 50, 0, -1]] } };
-    // 5.0 vs 4.5 points, standard error 0.5 each: band 1.39, a tie; 3.0 is not; an estimate is never a tie.
-    expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 3, score: 3 }])).toEqual([2]);
+  it("calls cards within one standard error of the best a near-tie (held-out check)", () => {
+    const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5], [2, 0.045, 50, 1, 0.5], [3, 0.03, 50, 1, 0.5], [4, 0.049, 50, 0, -1], [5, 0.041, 50, 1, 0.5]] } };
+    // 5.0 vs 4.5 points, standard error 0.5 each: cut 0.71 (1 x combined), a tie; 4.1 (0.9 behind) no longer is (it
+    // was inside the old 1.96 band, 1.39); 3.0 is not; an estimate is never a tie.
+    expect(NEAR_TIE_Z).toBe(1);
+    expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 5, score: 4.1 }, { id: 3, score: 3 }])).toEqual([2]);
     expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 4, score: 4.9 }])).toEqual([]);
+  });
+
+  it("near ties use the score's own standard error when the data has it (tieScoreSe)", () => {
+    // row[6], the shrunk score's error: 0.3 each -> cut 0.42, so 0.5 behind is not a tie even though row[4] says 0.5
+    const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5, 0.1, 0.3], [2, 0.045, 50, 1, 0.5, 0.1, 0.3], [3, 0.047, 50, 1, 0.5, 0.1, 0.3]] } };
+    expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 3, score: 4.7 }])).toEqual([3]);
+    RULES.tieScoreSe.on = false;
+    try {
+      expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 3, score: 4.7 }])).toEqual([2, 3]);
+    } finally { RULES.tieScoreSe.on = true; }
   });
 
   it("Command Line's first reroll draws a tier higher; Debonair's gold breaks a tie", () => {
@@ -1736,6 +2040,54 @@ describe("build engine", () => {
     const after = run([destiny]);
     expect(itemId(after.next.find((x) => !k.boots.includes(itemId(x.icon)!))!.icon)).toBe(before);
     expect(after.rules).not.toContain("ownedReplan");
+  }, 60_000);
+
+  it("Weapon of Destiny's off-type Weapon switches to the champion's build of its type (destinySwitch, every champion's real data)", async () => {
+    // Nico 2026-12-13 card "Switch build": the holders' own best Weapon of the other damage type than the path (Jax's
+    // Endless Hunger on an AP path) was left out by destinyFirst's type check; the plan now takes the champion's own
+    // build of the Weapon's type, and not once another legendary is finished
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, pk = (await picksJSON()) as Picks;
+    const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : ""; };
+    const typeOf = (list: number[]) => { const ap = list.filter((i) => pure(i) === "ap").length, ad = list.filter((i) => pure(i) === "ad").length; return ap > ad ? "ap" : ad > ap ? "ad" : ""; };
+    const switched: string[] = [], bad: string[] = [];
+    for (const c of champs) {
+      const p = plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [3081] });
+      if (!p.rules.includes("destinySwitch")) continue;
+      switched.push(c.id);
+      const d = c.destinyReal!;
+      if (!ids(p.path).map((i) => ownedId(i!)).includes(d)) bad.push(`${c.id}: ${d} not in ${ids(p.path)}`);
+      if (typeOf(ids(p.path).map((i) => ownedId(i!))) !== pure(d)) bad.push(`${c.id}: path ${ids(p.path)} not ${pure(d)}`);
+      // the path is one of the champion's own style tabs
+      if (!(c.builds ?? []).some((b) => ids(b.items ?? []).every((i) => ids(p.path).includes(i)))) bad.push(`${c.id}: path ${ids(p.path)} is not a tab's core`);
+      // another legendary finished first: no switch
+      const other = ids(c.items ?? []).find((i) => (k.recipes[i!]?.[1] ?? 0) >= 2000 && !k.boots.includes(i!) && ownedId(i!) !== d);
+      if (other && plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [other] }, taken: [3081] }).rules.includes("destinySwitch")) bad.push(`${c.id}: switched after ${other}`);
+      // without the augment, nothing changes
+      if (plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [] }).rules.includes("destinySwitch")) bad.push(`${c.id}: switched without the augment`);
+    }
+    expect(bad).toEqual([]);
+    expect(switched.length).toBeGreaterThan(0);
+  }, 60_000);
+
+  it("Weapon of Destiny's item is Next with the augment held even when every core place is a must-have (destinyFirst, every champion's real data)", async () => {
+    // Nico 2026-12-13: "Endless hunger item isn't recommended first when augment is taken first". With every core
+    // place a must-have, the Weapon went after the core and a path reading its later slots from slotRows dropped it
+    // (Zeri's Endless Hunger, Morgana's and Nidalee's Stormsurge were never Next)
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, pk = (await picksJSON()) as Picks;
+    const lost: string[] = [];
+    for (const c of champs) {
+      if (!c.destiny) continue;
+      const d = itemId(c.destiny.icon)!;
+      const p = plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [3081] });
+      // the path holds it whenever the engine added it (an item of the other damage type is left out: wrongType)
+      if (p.rules.includes("destinyFirst") && !ids(p.path).includes(d)) lost.push(`${c.id}: ${d} not in ${ids(p.path)}`);
+      if (p.rules.includes("destinyFirst") && ids(p.next.filter((x) => !k.boots.includes(itemId(x.icon)!)))[0] !== d) lost.push(`${c.id}: Next ${ids(p.next)} not ${d}`);
+    }
+    expect(lost).toEqual([]);
+    const zeri = champs.find((x) => x.id === "Zeri")!;
+    if (zeri.destiny) expect(ids(plan({ champ: zeri, kinds: k, picks: pk, fit: null, game: { champ: "Zeri", items: [] }, taken: [3081] }).next)[0]).toBe(itemId(zeri.destiny.icon));
   }, 60_000);
 
   it("never plans two items of one limit group, on any champion's real data", async () => {
