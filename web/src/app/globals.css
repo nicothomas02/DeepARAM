@@ -2501,6 +2501,19 @@ html[data-device="mobile"] .theme-toggle button {
   border-color: var(--accent);
 }
 
+/* Signed in with a champion icon: the icon fills the round button inside the accent ring. */
+.account-btn.has-icon {
+  border-width: 2px;
+}
+
+.account-btn.has-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12); /* trims the icon's dark frame */
+}
+
 @media (max-width: 640px) {
   .site-header-inner {
     gap: 0.4rem;

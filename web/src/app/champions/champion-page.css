@@ -370,6 +370,11 @@
 .cp-row[data-cols="2"] {
   grid-template-columns: 2.6rem minmax(0, 1fr) repeat(2, 5.4rem);
 }
+/* Augments in the public pick rate view: pick rate only (lib/augment-policy.ts SHOW_AUGMENT_SCORES). */
+.cp-th.cp-aug[data-cols="1"],
+.cp-row.cp-aug[data-cols="1"] {
+  grid-template-columns: 2.6rem minmax(0, 1fr) 5.4rem;
+}
 .cp-th[data-cols="4"],
 .cp-row[data-cols="4"] {
   grid-template-columns: 2.6rem minmax(0, 1fr) repeat(4, 5.4rem);
@@ -834,6 +839,10 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   .cp-th.cp-aug[data-cols="2"],
   .cp-row.cp-aug[data-cols="2"] {
     grid-template-columns: minmax(0, 1fr) 2.8rem 2.8rem;
+  }
+  .cp-th.cp-aug[data-cols="1"],
+  .cp-row.cp-aug[data-cols="1"] {
+    grid-template-columns: minmax(0, 1fr) 2.8rem;
   }
   /* A smaller augment icon leaves the name more of the row. */
   .cp-row.cp-aug .cp-icon {

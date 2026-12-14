@@ -5,7 +5,8 @@ name: Engine queue
 # an engine change its version and rebuilt WebAssembly, wait for CI, run the archive before/after check on the XPS
 # (DeepARAM-PC, engine changes only), then squash-merge when all of it is green. A failure, a FLAG or WORSE check, or a
 # snapshot / locked-verdict change without Nico's OK stops the pull request with a label and a comment for Claude.
-# Each prepare and merge starts the next run itself, so the schedule is only a fallback.
+# Each prepare and merge starts the next run itself, and engine-queue-kick.yml starts one when a PR is queued or
+# un-paused, so the schedule is only a fallback.
 # Queue a pull request with the label engine-queue (or <!-- engine-queue: ready --> in its body). engine/merge-queue.md
 # in the project files has the rules.
 #

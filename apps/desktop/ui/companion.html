@@ -255,6 +255,7 @@
   .chg .d.up, .chg .ok { color: var(--good); } .chg .d.down { color: var(--bad); }
   .trend { display: grid; grid-template-columns: 1fr 120px 52px 52px; align-items: center; gap: 8px; }
   .trend svg { width: 120px; height: 24px; } .trend polyline { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .trend.cmp { grid-template-columns: 1fr 52px 52px 112px; } .trend.cmp .num:last-child { font-size: 12px; color: var(--muted); } .trend.cmp.head img { width: 22px; height: 22px; border-radius: 50%; }
   .trend .num { font-size: 14px; color: var(--fg); } .trend.head .num { font-size: 11px; color: var(--muted); }
   .champs { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 10px; } .champs span { display: grid; justify-items: center; gap: 2px; font-size: 12px; color: var(--muted); }
   .champs img { width: 40px; height: 40px; border-radius: 10px; }
@@ -2641,7 +2642,7 @@
       try { seen = Number(localStorage.getItem("trendsTeaser") ?? 0); } catch {}
       if (st.never || Date.now() - seen < 864e5 || document.querySelector("#invite .invite")) return;
       try { localStorage.setItem("trendsTeaser", String(Date.now())); } catch {}
-      box.innerHTML = `<div class="box why" title="Sharing sends your Mayhem games with no name or account. Your trends are worked out and kept on this computer.">${ico("up")} Share your games to see your trends here: damage share, kill participation, deaths and your champions over your last 20 games.
+      box.innerHTML = `<div class="box why" title="Sharing sends your Mayhem games with no name or account. Your trends are worked out and kept on this computer.">${ico("up")} Share your games to see your trends here (damage share, kill participation, deaths and your champions over your last 20 games) and how you compare with other players on your champion.
         <div class="filters" data-style="margin:8px 0 0"><button class="chip on" data-share="yes">Share my games</button></div></div>`;
       box.querySelector("[data-share]")?.addEventListener("click", () => {
         invoke("share_choice", { enabled: true, seat: false }).catch(() => {});
@@ -2703,9 +2704,44 @@
     const sum = (kd) => log.reduce((a, x) => [a[0] + (x[kd]?.[0] ?? 0), a[1] + (x[kd]?.[1] ?? 0)], [0, 0]);
     const [fa, na] = sum("aug"), [fi, ni] = sum("item");
     const follow = na || ni ? `<div class="box why" title="The app's calls you followed over your last ${log.length} reviewed games">Followed the app: ${na ? `Augments <b>${fa}/${na}</b>` : ""}${na && ni ? " · " : ""}${ni ? `Items <b>${fi}/${ni}</b>` : ""}</div>` : "";
+    const compare = await compareHtml(games[games.length - 1], byId);
     box.innerHTML = `<h2 title="From your own last ${games.length} Mayhem games, kept on this computer while you share">Your trends</h2>
       <div class="box"><div class="trend head"><span></span><span></span><span class="num">Last 5</span><span class="num">Last ${games.length}</span></div>${rows}</div>
-      ${champs ? `<div class="champs">${champs}</div>` : ""}${follow}`;
+      ${champs ? `<div class="champs">${champs}</div>` : ""}${compare}${follow}`;
+  }
+
+  // How you compare (Nico 2026-12-14, "make sharing worth turning on"): your newest game next to other players on the
+  // same champion, from everyone's shared games (site /api/games/compare: pooled quartiles, never one game or player).
+  // Sharers only, after the game. Words, not a verdict: above or below most players isn't good or bad on its own
+  // (a tank takes more damage). No win rates. While a champion has too few shared players, it says how many are in.
+  /** @type {Promise<CompCompare | null> | null} */
+  let compareData = null;
+  const loadCompare = () => compareData ?? (compareData = fetch(`${SITE}/api/games/compare`).then((r) => r.json()).catch(() => null));
+  /** @param {CompTrendGame | undefined} g @param {Record<string, string>} byId */
+  async function compareHtml(g, byId) {
+    const alias = g ? byId[g.champ] : undefined;
+    if (!g || !alias) return "";
+    const c = await loadCompare();
+    if (!c || !c.min) return "";
+    const row = c.champs?.[g.champ] ?? { n: 0 };
+    const name = esc(label(alias));
+    if (!row.dmg || !row.taken || !row.kp || !row.d10) {
+      return `<div class="box why" title="From the Mayhem games players share">${icon(alias)} How you compare on ${name} shows once ${c.min} ${name} players are in the shared games (${row.n} so far). Every shared game adds to it.</div>`;
+    }
+    /** @param {number} v */
+    const pctOf = (v) => `${Math.round(v * 100)}%`;
+    /** @param {number} v */
+    const one = (v) => v.toFixed(1);
+    /** @param {number} v @param {[number, number, number]} q */
+    const where = (v, q) => (v > q[2] ? "higher than most" : v < q[0] ? "lower than most" : "typical");
+    const lines = /** @type {[string, number, [number, number, number], (v: number) => string][]} */ ([
+      ["Damage share", g.dmgShare, row.dmg, pctOf],
+      ["Damage taken", g.takenShare, row.taken, pctOf],
+      ["Kill participation", g.kp, row.kp, pctOf],
+      ["Deaths per 10 min", g.deathsPer10, row.d10, one],
+    ]).map(([lbl, v, q, fmt]) => `<div class="trend cmp" title="${esc(`Other ${label(alias)} players: middle half ${fmt(q[0])} to ${fmt(q[2])}`)}"><span>${lbl}</span><span class="num">${fmt(v)}</span><span class="num">${fmt(q[1])}</span><span class="num">${where(v, q)}</span></div>`).join("");
+    return `<h2 title="Your last game next to ${row.n} ${esc(label(alias))} players in the Mayhem games players share">How you compare</h2>
+      <div class="box"><div class="trend cmp head"><span>${icon(alias)}</span><span class="num">You</span><span class="num">Typical</span><span></span></div>${lines}</div>`;
   }
 
   // What you built and took this game, and what the enemy hit you with: kept off the in-game screen, shown here.

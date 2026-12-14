@@ -23,7 +23,7 @@ import { augmentHref, augmentPages } from "@/lib/augments";
 import { augmentTiers, STYLES } from "@/lib/augment-tiers";
 import AugmentTiers from "@/components/AugmentTiers";
 import { augmentRows, augmentsWithoutData, type RawAugment } from "@/lib/augment-winrate";
-import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import championIds from "@/data/champion-ids.json";
 import type { PatchRow, TierSplits } from "@/lib/tiers";
@@ -181,7 +181,8 @@ export default function TierListPage() {
       format: "pts" as const,
       hint: "Win rate minus what the champions who take it win anyway. Above zero means it helps them.",
     };
-    const shownAugCols = augCols.filter((c) => SHOW_AUGMENT_WIN_RATES || c.key !== "win_rate");
+    // Pick rate view (Nico 2026-12-14): no augment DeepScore either, since it starts from the win rate; the owner keeps it.
+    const shownAugCols = augCols.filter((c) => (SHOW_AUGMENT_WIN_RATES || c.key !== "win_rate") && (SHOW_AUGMENT_SCORES || c.key !== "deepScore"));
     // The signed-in owner keeps the win rate column (lib/owner-view.ts fills it in after load).
     const ownerAugCols = augCols.flatMap((c) => (c.key === "deepScore" ? [c, liftCol] : [c]));
     const topPickerCol = {
@@ -201,6 +202,7 @@ export default function TierListPage() {
             columns={[...shownAugCols.slice(0, -1), pickCol]}
             // Most useful on the left: DeepScore, pick rate, then the augment's own columns and its rarity.
             advancedColumns={[...shownAugCols.slice(0, -1), pickCol, topPickerCol, augCols[4]]}
+            initialSort={SHOW_AUGMENT_SCORES ? "deepScore" : "pick_rate"}
             // The owner's columns add the win rate boost, how it varies by champion and the champion with the biggest boost.
             ownerColumns={[...ownerAugCols.slice(0, -1), pickCol]}
             ownerAdvancedColumns={[
@@ -226,8 +228,8 @@ export default function TierListPage() {
                 name: augName(a),
                 tier: String(a.tier ?? ""),
                 styles: (graded.get(Number(a.augment_id))?.styles ?? []).join(","),
-                grade: graded.get(Number(a.augment_id))?.tier ?? null,
-                deepScore: graded.get(Number(a.augment_id))?.deepScore ?? null,
+                grade: SHOW_AUGMENT_SCORES ? (graded.get(Number(a.augment_id))?.tier ?? null) : null,
+                deepScore: SHOW_AUGMENT_SCORES ? (graded.get(Number(a.augment_id))?.deepScore ?? null) : null,
                 win_rate: SHOW_AUGMENT_WIN_RATES ? Number(a.win_rate) : (null as unknown as number),
                 pick_rate: Number(a.pick_rate),
                 best: pickerById.get(Number(a.augment_id)) ?? null,
@@ -256,7 +258,11 @@ export default function TierListPage() {
             note={
               <p className="patch-note">
                 {/* The patch is in the page's eyebrow and the 0-100 scale in the DeepScore legend above (2026-12-05). */}
-                <T ns="tier-list">{"Each augment's DeepScore compares it with the others of its rarity."}</T>
+                {SHOW_AUGMENT_SCORES ? (
+                  <T ns="tier-list">{"Each augment's DeepScore compares it with the others of its rarity."}</T>
+                ) : (
+                  <T ns="tier-list">Augments are listed by how often players pick them.</T>
+                )}
                 {augmentsWithoutData().length > 0 && (
                   <>
                     {" "}

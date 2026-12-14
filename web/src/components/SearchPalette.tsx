@@ -47,7 +47,11 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
   const t = useT();
   const names = useNames();
   // Each entry's name in the page's language (pages through the shared dictionary); English still matches.
-  const local = useCallback((i: SearchItem) => (i.ref ? names(i.ref[0], i.ref[1], i.name) : i.group === "Pages" ? t(i.name) : i.name), [names, t]);
+  const local = useCallback(
+    (i: SearchItem) =>
+      i.ref ? names(i.ref[0], i.ref[1], i.name) : i.group === "Pages" ? t(i.name) : i.group === "Patches" ? t("Patch {patch}", { patch: i.href.split("/").pop() ?? "" }) : i.name,
+    [names, t],
+  );
   // An item's shop search words: English from the server, plus the page's language.
   const itemWords = useItemWords();
   const words = useCallback((i: SearchItem) => (i.ref?.[0] === "items" ? [...(i.words ?? []), ...itemWords(i.ref[1]).split(" ").filter(Boolean)] : []), [itemWords]);

@@ -68,10 +68,14 @@ def sim_key(i):
 
 def candidates(path, stat, bought):
     """Legendaries the champion's own players build (the overlay's `bought`: 1,000+ games and 0.5%+ of its games, the
-    engine's ownStyleBuild / augmentItemsOwn bar) that don't read the zeroed stat and aren't in the path. Nico 2026-12-13:
-    'make sure items are actually built and not just recommended by simulator' (Liandry's on Vayne)."""
+    engine's ownStyleBuild / augmentItemsOwn bar) that aren't in the path. Nico 2026-12-13: 'make sure items are actually
+    built and not just recommended by simulator' (Liandry's on Vayne). An item that also reads the zeroed stat stays a
+    candidate (2026-12-14: Terminus, whose on-hit has a 10% ability power ratio next to its flat damage and penetration,
+    was skipped for Vayne): the fight runs with the augment held, so the zeroed part already counts for nothing there
+    (Nico 2026-12-13: 'if items have scalings zeroed by augment but are still stronger than other options stat-wise,
+    then it's ok')."""
     own = {sim_key(i) for i in bought} - {None}
-    return sorted(k for k in own if ITEMS[k].get("slot") == "legendary" and k not in path and not wasted(k, stat))
+    return sorted(k for k in own if ITEMS[k].get("slot") == "legendary" and k not in path)
 
 
 def job(j):
