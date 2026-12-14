@@ -132,13 +132,15 @@ export const searchPages = (): SearchItem[] => [
 ];
 
 // Every champion's name in each site language, folded, so search finds a champion typed in any language
-// (阿狸 or Ари on the English site). Only names that differ from the English one are kept.
+// (阿狸 or Ари on the English site). Only names that differ from the English one are kept. Chinese players call
+// a champion by the short name the client shows as its title (阿狸, 金克丝), so the Chinese titles count as names too.
 function championNamesEverywhere(): Record<string, string[]> {
   const out: Record<string, Set<string>> = {};
   for (const { code } of languages) {
     if (code === "en") continue;
-    const d = readRepoJson<{ champions?: Record<string, string> }>(`web/public/i18n/names/${code}.json`);
-    for (const [alias, name] of Object.entries(d?.champions ?? {})) (out[alias] ??= new Set()).add(foldName(name));
+    const d = readRepoJson<{ champions?: Record<string, string>; titles?: Record<string, string> }>(`web/public/i18n/names/${code}.json`);
+    const names = [d?.champions ?? {}, code.startsWith("zh") ? (d?.titles ?? {}) : {}];
+    for (const list of names) for (const [alias, name] of Object.entries(list)) (out[alias] ??= new Set()).add(foldName(name));
   }
   return Object.fromEntries(
     Object.entries(out).map(([alias, set]) => {
