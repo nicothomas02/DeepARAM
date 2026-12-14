@@ -175,6 +175,20 @@ describe("Weapon of Destiny by champion", () => {
     }
     expect(listed).toBeGreaterThan(50);
   });
+
+  it("gives the simulator's options their real DeepScore, never the simulator's gain in its place", () => {
+    let scored = 0;
+    for (const r of destinyByChampion()) {
+      const o = destinyForOverlay(r.champion);
+      if (!o.destinySim) continue;
+      for (const opt of o.destinySim.options) {
+        const real = r.options.find((x) => x.item.name === opt.item.name);
+        expect(opt.score, `${r.champion} ${opt.item.name}`).toBe(real?.score);
+        if (opt.score !== undefined) scored++;
+      }
+    }
+    expect(scored).toBeGreaterThan(40);
+  });
 });
 
 // "{live}+" pooling for the AramHex tabs (lib/aramhex-real.ts poolTables, the same as data/aramhex/common.py pool).

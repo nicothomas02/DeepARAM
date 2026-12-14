@@ -321,7 +321,7 @@ export function destinyByChampion(): DestinyChampionRow[] {
 /** The overlay feed's Weapon of Destiny data for one champion: its pick vs usual enemies (`destiny`, the players' best)
  *  and the options the build engine weighs against the game's enemy team (`destinySim`, engine destinyFor; the
  *  default first, which the engine keeps unless another option scores strictly higher). */
-export function destinyForOverlay(alias: string): { destiny: Named | null; destinyReal?: number; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>> }[] }; destinyOptions?: { item: Named; score: number; games: number; patch?: string }[] } {
+export function destinyForOverlay(alias: string): { destiny: Named | null; destinyReal?: number; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>>; score?: number }[] }; destinyOptions?: { item: Named; score: number; games: number; patch?: string }[] } {
   const named = (i: ItemRef) => ({ name: i.name, icon: i.icon || null });
   const { options: opts } = hybridOptions(alias);
   const r = realPicks().get(alias);
@@ -340,7 +340,12 @@ export function destinyForOverlay(alias: string): { destiny: Named | null; desti
   return {
     destiny: named(opts[0].item),
     ...(r && opts[0].id === r.id ? real : {}),
-    ...(opts.length > 1 ? { destinySim: { magic: usualMagic(), options: opts.map((o) => ({ item: named(o.item), gain: o.gain, shift: o.shift })) } } : realList),
+    // each simulator option carries its real DeepScore as players' Weapon when it has one: the apps show DeepScores,
+    // never the simulator's gain, which is on another scale (Nico 2026-12-14). The order stays the simulator's.
+    ...(opts.length > 1 ? { destinySim: { magic: usualMagic(), options: opts.map((o) => {
+      const ds = realOptions(alias).find((x) => x.item.id === o.id)?.score;
+      return { item: named(o.item), gain: o.gain, shift: o.shift, ...(typeof ds === "number" && { score: ds }) };
+    }) } } : realList),
   };
 }
 
