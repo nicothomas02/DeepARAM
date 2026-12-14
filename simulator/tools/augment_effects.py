@@ -402,7 +402,10 @@ SPEC = {
                    "split by the enemy team's physical share"},
     2139: {"effects": {"trig_on": TAKEN, "trig_taken": lvl("{86966509}"), "trig_type": PHYS,
                        "trig_around_me": dv("Radius"), "trig_": calc("Calc_Damage")}},
-    2144: {"effects": {"heal_shield_amp": 0.3}, "note": "about half of the 60% assumed"},
+    # Bolstered (DoubleDefense, an ability augment): the bound ability's shield grows from 0% at full Health to
+    # BonusRatioMax at MinHealthThreshold Health and below (kiwi.bin; wiki "by target's missing health 0 to 70").
+    2144: {"spell_bind": "shield", "effects": {"bound_shield_amp": dv("BonusRatioMax"), "bound_shield_amp_hp": dv("MinHealthThreshold")},
+           "note": "on one ability that shields; ASSUMPTION: an ally's shield grows by your own missing Health (the ally's isn't tracked outside the 5v5 care pick)"},
     1025: {"effects": {"death_blast_max_hp": dv("PercentMaxHPDamage"), "death_blast_radius": dv("ExplosionRadius")}},
     1034: {"effects": {"spell_shield_cd": dv("Cooldown")}},
     1152: {"requires_item": "heartsteel", "stats": {"hp": 800},
