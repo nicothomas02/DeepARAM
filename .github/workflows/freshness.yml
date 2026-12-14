@@ -49,7 +49,7 @@ jobs:
             data/aramhex/patches
             data/estimates/core_strictness.py
             data/estimates/enemy_fight_stats.py
-            data/estimates/augment_free.json
+            data/estimates/*.json
             research/calibration/real_lead.py
             research/selection-bias/item-situation-offsets-*.json
             simulator/data/items.json
