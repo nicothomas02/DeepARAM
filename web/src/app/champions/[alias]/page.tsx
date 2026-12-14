@@ -37,7 +37,6 @@ import {
   buildOrder,
   buildTabStyles,
   championPage,
-  slotDeepScores,
   scoreRows,
   MIN_PAIR_PICK,
   type ItemRow,
@@ -66,15 +65,11 @@ import {
   RatedCells,
   Row,
   signed,
-  SlotChip,
   tone,
 } from "@/components/champion/Ranked";
 import SlotPicker from "@/components/champion/SlotPicker";
-import { slotAll } from "@/lib/slot-options";
-import type { SlotCounts } from "@/lib/card-score";
-import { readRepoJson } from "@/lib/repo-data";
 import ShowMore from "@/components/champion/ShowMore";
-import { ItemsView, ItemsViewToggle, LazyItems, LazyMates } from "@/components/champion/LazyLists";
+import { ItemsViewToggle, LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
 import SimTag from "@/components/champion/SimTag";
 import { CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
@@ -397,9 +392,6 @@ export default async function ChampionPage({
   if (!c || !p) notFound();
   const all = champList();
   const info = p.itemInfo;
-  // Purchase order per legendary slot (data/estimates/item_slots.json), for the Full build's slot picker.
-  const slotCounts = readRepoJson<{ champions: Record<string, SlotCounts> }>("data/estimates/item_slots.json")?.champions[String((championIds as Record<string, number>)[alias] ?? -1)];
-  const slotRows = new Map(p.items.map((r) => [r.items[0], r] as const));
   // Simulator-made panels stay off while the Simulator is a fun tool only (lib/sim-policy.ts).
   const upgrades = SIMULATOR_IN_STATS ? championUpgrades(c.alias) : null;
   const headliners = championHeadliners(c.alias);
@@ -1469,37 +1461,15 @@ export default async function ChampionPage({
               >
                 {/* Old #situational links land here: the Situational items box became notes on these tiles. */}
                 <span id="situational" aria-hidden="true" />
-                {/* By buying slot (Nico 2026-12-11: "compare first items with each other, or 5th"): All is every item by tier,
-                    loaded when the panel comes near the screen (about a quarter of the page's elements,
-                    lib/champion-lists.ts); a slot lists what players buy there, ranked against each other. The card's
-                    Full build had its own picker; this is the one. */}
+                {/* Every item by tier, loaded when the panel comes near the screen (about a quarter of the page's elements,
+                    lib/champion-lists.ts). The By buying slot lists (1 to 6, #1216: each slot's items with their share of
+                    that slot's buys) are off the public page (Nico 2026-12-14): their buy counts came from the owner's
+                    archived lobbies (data/estimates/item_slots.json), and he'd rather his data not appear on the public
+                    site. The picker shows All only; lib/slot-options.ts slotAll still builds them for an owner view. */}
                 <SlotPicker
                   all={<LazyItems alias={alias} help={ITEM_DEEPSCORE_HELP} earlierHelp={EARLIER_HELP} />}
                   allBar={<ItemsViewToggle />}
-                  slots={(() => {
-                    // Each slot in both views of the No augments | Any augments switch (Nico chose 2026-12-12 "All three"):
-                    // the same buyers, scored without or with the players an augment led to the item.
-                    const path = glancePath.map((x) => x.id).filter((i) => itemTier(i) !== "boots");
-                    const anyOf = new Map(slotAll(p.items, slotCounts, path, undefined, slotDeepScores(alias, p.items, true)).map((v) => [v.slot, v]));
-                    return slotAll(p.items, slotCounts, path, undefined, slotDeepScores(alias, p.items)).map((v) => ({ v, a: anyOf.get(v.slot) ?? v }));
-                  })().map(({ v, a }) => {
-                    const one = (l: typeof v.deep) => (
-                      <ol className="cp-slot-opts">
-                        {l.map((o) => {
-                          const r = slotRows.get(o.id) ?? { items: [o.id], winRate: NaN, pickRate: NaN, lift: 0 };
-                          // The DeepScore when bought in this slot (Nico 2026-12-12), marked with the slot.
-                          return <SlotChip key={o.id} r={{ ...r, pickRate: o.share, deepScore: o.deepScore }} info={info} inBuild={o.inPath} slot={v.slot} />;
-                        })}
-                      </ol>
-                    );
-                    const list = (no: typeof v.deep, any: typeof v.deep) => <ItemsView no={one(no)} any={one(any)} />;
-                    return {
-                      slot: v.slot,
-                      deep: list(v.deep, a.deep),
-                      popular: list(v.popular, a.popular),
-                      mark: v.thin ? <Mark kind="estimated" parts={[{ t: "Estimated", ns: "common" }, { t: "Few games: the buying order comes from {n} buys of this slot.", v: { n: v.buys } }]} /> : undefined,
-                    };
-                  })}
+                  slots={[]}
                 />
               </Panel>
             </Fold>
