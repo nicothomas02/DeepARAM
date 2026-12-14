@@ -428,8 +428,9 @@
    },
    "confidence": "approx",
    "destiny": {
-    "ad": 3.0,
-    "as": 0.04
+    "ad": 2.0,
+    "as": 0.02667,
+    "crit": 0.01667
    },
    "note": "crit at its full 25% (Practice Makes Perfect stacks are permanent: Mayhem 1% per attack, ranged 0.5%); assumed built by the time the item is held"
   },

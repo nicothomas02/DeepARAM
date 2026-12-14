@@ -72,6 +72,16 @@ UPGRADES = {
 }
 
 
+# Stats an item's stacking passive grants count as the item's own (innate) stats since V25.05 (wiki patch notes: "Item
+# effects that grant stacking statistics will now print (if the stat did not exist innately on the item before) or sum
+# ... the bonuses gained from them on the item's innate stats and count them for any applicable effect"), so Weapon of
+# Destiny upgrades them too, though the item bin has no base field for them. Per item, from each page's V25.05 note:
+# Yun Tal Wildarrows' Practice Makes Lethal crit, Heartsteel's Colossal Consumption health, Manaflow's mana (Tear items),
+# Rod of Ages' Timeless health, mana and ability power. Only a stat the bin lacks changes anything (Yun Tal's crit: its
+# 200 gold splits three ways, not two; Nico 2026-12-14, Zeri game: "Yun tal did add crit look at wiki").
+INNATE_STACKS = {3032: ("crit",), 3084: ("hp",), 3004: ("mana",), 3003: ("mana",), 3119: ("mana",), 3042: ("mana",),
+                 3040: ("mana",), 3121: ("mana",), 6657: ("hp", "mana", "ap")}
+
 # The upgrade sizes VALUE was set against (patch 26.21). Each stat's weight scales with how much the augment
 # now gives of it, so a nerf (26.22 cut the penetration upgrades by about 40%) lowers the items that rely on it.
 REFERENCE = {
@@ -136,7 +146,8 @@ def main():
     legendary = {v["id"] for v in sim_items.values() if v.get("slot") == "legendary"}
     legendary |= {int(k) for k, g in groups.items() if g.get("e") == 5 and g.get("m") == 1}
     stats = {
-        gid: [k for k, (_, field) in UPGRADES.items() if bins.get(f"Items/{gid}", {}).get(field)] for gid in legendary
+        gid: [k for k, (_, field) in UPGRADES.items()
+              if bins.get(f"Items/{gid}", {}).get(field) or k in INNATE_STACKS.get(gid, ())] for gid in legendary
     }
     stats = {gid: s for gid, s in stats.items() if s}
 
