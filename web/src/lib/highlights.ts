@@ -1,6 +1,7 @@
 import "server-only";
 import augmentNames from "@/data/augment-names.json";
 import championNames from "@/data/champion-names.json";
+import championNicknames from "@/data/champion-nicknames.json";
 import type { SearchItem } from "@/components/SearchPalette";
 import languages from "@/i18n/languages.json";
 import { augmentHref } from "./augments";
@@ -12,6 +13,8 @@ import { items as allItems } from "./items";
 import { itemWords } from "./item-keywords";
 import { readRepoCsv, readRepoJson } from "./repo-data";
 import { navPages } from "./tabs";
+import { patchName } from "./patch-name";
+import { recapPatches } from "./patches";
 import { champStats, livePlusStats, type PatchRow } from "./tiers";
 import { matchesByPatch } from "./sample";
 import { poolChanged } from "./pool-change";
@@ -144,6 +147,9 @@ function championNamesEverywhere(): Record<string, string[]> {
     const names = [d?.champions ?? {}, code.startsWith("zh") ? (d?.titles ?? {}) : {}];
     for (const list of names) for (const [alias, name] of Object.entries(list)) (out[alias] ??= new Set()).add(foldName(name));
   }
+  // The short names English players use that aren't the start of a word in the name (TF, MF, J4); "Kat" or "Yi"
+  // already find their champion, so they need no entry (data/champion-nicknames.json).
+  for (const [alias, nicks] of Object.entries(championNicknames as Record<string, string[]>)) for (const n of nicks) (out[alias] ??= new Set()).add(foldName(n));
   return Object.fromEntries(
     Object.entries(out).map(([alias, set]) => {
       set.delete(foldName(champName(alias)));
@@ -179,8 +185,11 @@ export function searchItems(): SearchItem[] {
     const words = itemWords(i.id);
     return { group: "Items", name: i.name, hint: i.cost ? `${i.cost} gold` : "Item", href: `/items/${i.slug}`, icon: i.icon, ref: ["items", String(i.id)] as SearchItem["ref"], ...(words.length ? { words } : {}) };
   });
+  // One entry per patch recap, found only by its number ("26.24", "patch 16.24"; lib/search-rank.ts patchQuery).
+  const patches = recapPatches().map((p) => ({ group: "Patches", name: `Patch ${patchName(p)}`, hint: "Page", href: `/patches/${patchName(p)}` }));
   return [
     ...pages,
+    ...patches,
     ...champs.sort((a, b) => a.name.localeCompare(b.name)),
     ...augs.sort((a, b) => a.name.localeCompare(b.name)),
     ...builtItems,

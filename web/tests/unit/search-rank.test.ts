@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { SearchItem } from "@/components/SearchPalette";
 import { itemWords } from "@/lib/item-keywords";
-import { closestPages, rankSearch } from "@/lib/search-rank";
+import { closestPages, patchQuery, rankSearch } from "@/lib/search-rank";
 
 const champ = (name: string, alias = name, alt?: string[]): SearchItem => ({ group: "Champions", name, hint: "", href: `/champions/${alias}`, ref: ["champions", alias], alt });
 const aug = (name: string, slug: string): SearchItem => ({ group: "Augments", name, hint: "", href: `/augments/${slug}` });
@@ -86,5 +86,32 @@ describe("item shop search words", () => {
     expect(rankSearch(ITEMS, "bork").map((i) => i.name)).toEqual(["Blade of The Ruined King"]);
     expect(rankSearch(ITEMS, "tabi").map((i) => i.name)).toEqual(["Tabi Test Sword", "Plated Steelcaps"]);
     expect(rankSearch(ITEMS, "zzz")).toEqual([]);
+  });
+});
+
+describe("patch search", () => {
+  const patch = (v: string): SearchItem => ({ group: "Patches", name: `Patch ${v}`, hint: "Page", href: `/patches/${v}` });
+  const LIST = [page("Patches", "/patches"), patch("26.23"), patch("26.24"), champ("Ahri"), item("Infinity Edge", "infinity-edge")];
+  const top = (q: string) => rankSearch(LIST, q)[0]?.href;
+
+  it("reads a patch number in the forms players type", () => {
+    expect(patchQuery("26.24")).toBe("26.24");
+    expect(patchQuery("Patch 26.24")).toBe("26.24");
+    expect(patchQuery("26.24 patch")).toBe("26.24");
+    expect(patchQuery("16.24")).toBe("26.24");
+    expect(patchQuery("26.01")).toBe("26.1");
+    expect(patchQuery("ahri")).toBeNull();
+    expect(patchQuery("26")).toBeNull();
+  });
+
+  it("puts that patch's page first, and only when it exists", () => {
+    for (const q of ["26.24", "patch 26.24", "26.24 patch", "16.24"]) expect(top(q)).toBe("/patches/26.24");
+    expect(rankSearch(LIST, "26.24").filter((i) => i.group === "Patches")).toHaveLength(1);
+    expect(rankSearch(LIST, "26.99").some((i) => i.group === "Patches")).toBe(false);
+    expect(rankSearch(LIST, "patch").map((i) => i.href)).toEqual(["/patches"]);
+  });
+
+  it("leaves patch pages out of the not-found suggestions", () => {
+    expect(closestPages(LIST, "patch-26.24").some((i) => i.group === "Patches")).toBe(false);
   });
 });
