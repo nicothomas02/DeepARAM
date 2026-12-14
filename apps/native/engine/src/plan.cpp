@@ -330,6 +330,7 @@ struct PlanRun {
 
   Arr baseList;
   Val picked;
+  std::string followStyle;  // the style key of the build the path follows (swapsInPath's style slot)
   Arr build;
   double coreLen = 0;
 
@@ -1283,6 +1284,15 @@ void PlanRun::pick() {
   }
   baseStyle = js::coalesce(baseStyle, Val(nullptr));
   picked = pick_build(Val(baseList), picks, k, gchamp, taken, owned, rules, forced, baseStyle, champ0.get("bought"));
+  // the style key of the build the path follows (swapsInPath's style slot): the switched style, else the path's own
+  if (picked.get("style").truthy()) {
+    const std::string shown = picked.get("style").str();
+    followStyle = shown;
+    for (const char* st : {"crit", "onhit", "ap", "lethality", "fighter", "tank", "enchanter"})
+      if (style_name(st) == shown) { followStyle = st; break; }
+  } else if (baseStyle.is_str()) {
+    followStyle = baseStyle.str();
+  }
   if (picked.get("style").truthy()) {
     slotRows = Val(nullptr);
     applied(picked.get("niche").truthy()                                                         ? "nicheBuilds"
@@ -2916,7 +2926,8 @@ void PlanRun::swaps_in_path() {
       penWhy = "";
     }
     const Val own = BUY_SLOT_OWN().get(gkey).get(owned_id(id));
-    const Val slot = own.is_undef() ? BUY_SLOT().get(owned_id(id)) : own;
+    const Val byStyle = followStyle.empty() ? Val() : BUY_SLOT_STYLE().get(followStyle).get(owned_id(id));
+    const Val slot = !own.is_undef() ? own : !byStyle.is_undef() ? byStyle : BUY_SLOT().get(owned_id(id));
     double at = r;
     if (slot.truthy()) {
       std::vector<double> legs;
