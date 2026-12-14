@@ -142,7 +142,7 @@
   .plan { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
   .plan .keys { font-size: 16px; } .plan .spells img { width: 36px; height: 36px; } .buildline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 
-  .aug .num.big { font-size: 17px; white-space: nowrap; } .num.big.even { font-size: 26px; line-height: 1; }
+  .aug .num.big { font-size: 17px; white-space: nowrap; } .num.big.even .ap { opacity: .75; margin-right: 2px; }
   .plan .keys b { color: var(--accent); }
   .filters { display: flex; gap: 6px; margin-bottom: 8px; }
   .chip.f, .chip.br, .chip.po { padding: 3px 10px; }
@@ -1180,7 +1180,6 @@
     // The near-even group (the top card and its near ties), when the card that says Take is one of them.
     const evenIds = ties.length ? [offered[0].id, ...ties] : [];
     const evenSet = new Set(evenIds.length >= 2 && offered.some((a, i) => evenIds.includes(a.id) && takes(a, i)) ? evenIds : []);
-    const evenTop = Math.max(-1, ...offered.filter((a) => evenSet.has(a.id) && typeof a.score === "number").map((a) => gameDeep(d, ck, /** @type {number} */ (a.score) / 100)));
     // The tiebreaker, on hover of each near-even card (Nico 2026-12-07: "when options are about even, still like to see
     // if app can explain tiebreaker when hovering"): which card gets Take and why, and what was left out of it.
     const tieWhy = (() => {
@@ -1193,7 +1192,7 @@
       const why = tb && tb.id === tk.id ? `${tb.why}${tk.mate !== null ? ` (${name(tk.mate)})` : ""}`
         : tk.id === top.id ? (grp.every((a) => gdOf(a) === gdOf(tk)) ? `a slightly higher score in this game (all round to ${gdOf(tk)})` : "the higher DeepScore in this game")
         : advice.cards ? "the reroll plan below the cards keeps it" : "the tie-break rule";
-      const lines = [`About even: ${grp.map((a) => `${name(a.id)} ${gdOf(a)}`).join(", ")}. The gap is within noise, so the data can't tell them apart.`, `Tiebreaker: Take ${name(tk.id)}, ${why}.`];
+      const lines = [`About even: ${grp.map((a) => `${name(a.id)} ${gdOf(a)}`).join(", ")}. The gap is under one standard error, so the data can't tell them apart.`, `Tiebreaker: Take ${name(tk.id)}, ${why}.`];
       // what else differs, and that it didn't decide (Nico 2026-12-07 card: "Higher score, unless held pair")
       const pot = grp.filter((a) => a.id !== tk.id && a.combo !== null && a.potential >= 0.3 && a.potential > tk.potential + 0.05);
       for (const a of pot) lines.push(`${name(a.id)} has more combo potential with ${name(/** @type {number} */ (a.combo))} (+${a.potential.toFixed(1)}), but that needs a later offer, so it doesn't decide.`);
@@ -1237,8 +1236,8 @@
         : take ? `<span class="badge green">${ico(ties.length && !advice.cards ? "approx" : "check")} Take</span>` : "";
       // The engine scores in points (row score × 100).
       const gd = typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : -1;
-      // Near even (Nico 2026-12-04): the cards within noise of each other show "≈" instead of their numbers, so the
-      // Take card never reads as "take the lower number" (Yuumi: Take on 56, Reroll on 58). The number stays on hover.
+      // Near even (Nico 2026-12-04): the cards within noise of each other show "≈" so the Take card never reads as
+      // "take the lower number" (Yuumi: Take on 56, Reroll on 58). Nico 2026-12-13: the DeepScore stays next to it.
       const even = evenSet.has(a.id) && gd >= 0;
       // A card whose reroll is spent says so (2026-12-05, Aurora 7:50: "reroll X" on a near tie while a weaker card was
       // left alone read as a mistake; that card had been rerolled already). A short mark only, no sentence in game.
@@ -1247,7 +1246,7 @@
       <div class="row aug card${take ? " best" : ""}" data-r="${d.augments[a.id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
         ${augIcon(a.id)}
         <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${used}${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${badge}${take ? whyLine(aw) : ""}</div>
-        <div class="num big${even ? " even" : ""} ${gd >= 0 ? tierCls(even ? evenTop : gd) : ""}" title="${esc(even ? `${tieWhy}\nDeepScore in this game: ${gd}` : "DeepScore in this game: this champion's DeepScore with synergy, combo odds and the headliner counted")}">${even ? "≈" : gd >= 0 ? gd : ""}</div>
+        <div class="num big${even ? " even" : ""} ${gd >= 0 ? tierCls(gd) : ""}" title="${esc(even ? `${tieWhy}\nDeepScore in this game: ${gd}` : "DeepScore in this game: this champion's DeepScore with synergy, combo odds and the headliner counted")}">${even ? `<span class="ap">≈</span>${gd}` : gd >= 0 ? gd : ""}</div>
       </div>`;
     };
     /** @param {CompRanked} a @param {boolean} best */
@@ -1388,6 +1387,22 @@
     }
     planMemo = { champ: g.champ, ids, taken };
     return buildLog.list;
+  }
+
+  const WOD = E.WEAPON_OF_DESTINY ?? 3081;
+  // Weapon of Destiny's item options, best first, scored as the engine picks them (destinyEnemy: simulated gain plus
+  // the shifts this enemy team is along; a tie keeps the usual-enemies pick first), while the augment is taken or its
+  // card is on screen; one item when the champion has no simulator options. Estimated.
+  /** @param {any} champ @param {any} k @returns {{ item: CompNamed, v: number | null }[]} */
+  function weaponOptions(champ, k) {
+    if (!game || !(getTaken(game).includes(WOD) || offer.includes(WOD))) return [];
+    const sim = champ?.destinySim;
+    if (sim?.options?.length && E.destinyContext) {
+      const at = /** @type {Record<string, number>} */ (E.destinyContext(/** @type {CompEngineGame} */ (/** @type {unknown} */ (game)), sim.magic, k));
+      const opts = sim.options.map((/** @type {{ item: CompNamed, gain: number, shift?: Record<string, number> }} */ o) => ({ item: o.item, v: o.gain + Object.entries(o.shift ?? {}).reduce((t, [sh, d]) => t + (at[sh] ?? 0) * d, 0) }));
+      return opts.sort((/** @type {{ v: number }} */ a, /** @type {{ v: number }} */ b) => b.v - a.v);
+    }
+    return champ?.destiny?.icon ? [{ item: champ.destiny, v: null }] : [];
   }
 
   async function renderItems() {
@@ -1559,6 +1574,9 @@
     const usualScores = Object.entries(itemDs).filter(([i]) => !rareIds.has(Number(i))).map(([, d]) => d).sort((a, b) => a - b);
     const usualMedian = usualScores.length ? usualScores[Math.floor(usualScores.length / 2)] : -Infinity;
     const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
+    // Weapon of Destiny's item options, best first (shown below the Next list), while the augment is on offer or taken
+    const destinyOpts = weaponOptions(champ, k);
+    const weaponId = destinyOpts.length ? itemId(destinyOpts[0].item.icon ?? "") % 10000 : -1;
     const scoreOf = new Map(nextRanked.map((x) => [itemId(x.icon ?? "") % 10000, slotScore(itemId(x.icon ?? "") % 10000)]));
     const byScore = nextRanked.map((x, j) => ({ x, j, s: scoreOf.get(itemId(x.icon ?? "") % 10000)?.score ?? -Infinity }));
     byScore.sort((a, b) => b.s - a.s || a.j - b.j);
@@ -1574,7 +1592,12 @@
     // 54 archived app games (1,975 moments): the top left the engine's Next 44.6% of the time before, 21.8% after,
     // and the top was his actual next item 26.7% before, 37.4% after.
     const topId = nextRanked[0]?.icon ? itemId(nextRanked[0].icon) % 10000 : -1;
-    if (plannedId >= 0 && !bootIds.has(plannedId) && topId !== plannedId && !reasoned(topId) && !(E.clearLead && E.clearLead(String(game?.champ ?? ""), topId, plannedId))) {
+    // Weapon of Destiny held and no Legendary yet: the first one you finish becomes the Weapon, so the Weapon pick the
+    // engine planned (destinyFirst) leads whatever else scores higher; a champion's real lead without the augment
+    // isn't one with it (Nico's Ekko game 2026-12-13: Nashor's Tooth's real lead over Stormsurge put it first on the
+    // list and the path, so nothing said to make Stormsurge the Weapon).
+    const weaponPin = weaponId >= 0 && weaponId === plannedId && ownedLeg.length === 0 && getTaken(game).includes(WOD);
+    if (plannedId >= 0 && !bootIds.has(plannedId) && topId !== plannedId && (weaponPin || (!reasoned(topId) && !(E.clearLead && E.clearLead(String(game?.champ ?? ""), topId, plannedId))))) {
       const j = nextRanked.findIndex((x) => itemId(x.icon ?? "") % 10000 === plannedId);
       if (j > 0) nextRanked.unshift(...nextRanked.splice(j, 1));
     }
@@ -1850,23 +1873,14 @@
       return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${sold ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${sellFor(sold)}` : j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(x.name)}</span>${partsFor(id)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
     // Weapon of Destiny taken (Nico 2026-12-11: "Want to see list of best weapon of destiny options in order when
-    // augment is taken"): its item options best first, scored as the engine picks them (destinyEnemy: simulated gain
-    // plus the shifts this enemy team is along), the top one marked as the Weapon pick. One item when the champion
-    // has no simulator options. Estimated.
+    // augment is taken"), or its card on screen (so the pick can weigh them): its item options best first
+    // (weaponOptions), the top one marked as the Weapon pick.
     const destinyRow = (() => {
-      if (!getTaken(game).includes(E.WEAPON_OF_DESTINY ?? 3081)) return "";
-      const cr = /** @type {any} */ (champ);
-      const sim = cr?.destinySim;
-      /** @type {{ item: CompNamed, v: number | null }[]} */
-      let opts = [];
-      if (sim?.options?.length && E.destinyContext) {
-        const at = /** @type {Record<string, number>} */ (E.destinyContext(/** @type {CompEngineGame} */ (/** @type {unknown} */ (game)), sim.magic, k));
-        opts = sim.options.map((/** @type {{ item: CompNamed, gain: number, shift?: Record<string, number> }} */ o) => ({ item: o.item, v: o.gain + Object.entries(o.shift ?? {}).reduce((t, [sh, d]) => t + (at[sh] ?? 0) * d, 0) }));
-        opts.sort((a, b) => /** @type {number} */ (b.v) - /** @type {number} */ (a.v));
-      } else if (cr?.destiny?.icon) opts = [{ item: cr.destiny, v: null }];
+      const opts = destinyOpts;
       if (!opts.length) return "";
+      const onOffer = !getTaken(game).includes(WOD);
       const line = (/** @type {{ item: CompNamed, v: number | null }} */ o, /** @type {number} */ j) => `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${o.item.name}${o.v != null ? `\nSimulated gain ${o.v.toFixed(1)} pts against this enemy team (estimated)` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(o.item.icon ?? "")}" alt="" data-drop><span class="nm">${esc(o.item.name)}</span>${j ? "" : `<em class="tg pl">Weapon pick</em>`}${o.v != null ? `<span class="ds">${o.v.toFixed(1)}</span>` : ""}</li>`;
-      return `<div class="rank"><div class="rankh" title="Items Weapon of Destiny can upgrade for you, best first: players' best Weapon items, scored by the simulator against this game's enemy team (estimated).">Weapon of Destiny, best first</div><ol>${opts.slice(0, 6).map(line).join("")}</ol></div>`;
+      return `<div class="rank"><div class="rankh" title="Items Weapon of Destiny can upgrade for you, best first: players' best Weapon items, scored by the simulator against this game's enemy team (estimated). The first Legendary you finish becomes the Weapon.">${onOffer ? "If you take Weapon of Destiny" : "Weapon of Destiny, best first"}</div><ol>${opts.slice(0, 6).map(line).join("")}</ol></div>`;
     })();
     const nextRow = nextRanked.length >= 2 || (fullSwap && nextRanked.length) ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best DeepScore first for the slot you're on, given what you own. Planned marks the build's next item; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
     logShown("ranked", { next: nextRanked.map((x) => itemId(x.icon ?? "")), taken: getTaken(game) });
@@ -2100,17 +2114,21 @@
     const key = (x) => JSON.stringify([x.champ, x.items, x.dead, x.t < 60, x.t >= 600, x.enemies, x.skills, x.level, x.stats && [x.stats[0] >= 0.995, x.stats[1] >= 4.5, x.stats[2] >= 100 ? Math.floor(x.stats[2] / 10) : 0], x.dead && Math.round((x.gold ?? 0) / 100),
       // Ornn's Living Forge: redraw when it comes ready, and as gold changes while it is
       x.champ.toLowerCase() === "ornn" && !x.dead && (x.t ?? 0) >= 60 && (x.t ?? 0) - forgedAt >= 120 && Math.round((x.gold ?? 0) / 100)]);
+    const wod = offer.includes(WOD);
     if (setOffer(g.offer)) renderAugments();
-    if (!prev || key(prev) !== key(g)) renderItems();
+    if (!prev || key(prev) !== key(g) || wod !== offer.includes(WOD)) renderItems();
     // Before the first buy, extra gold (the Debonair headliner pays gold per augment pick) can change the start.
     if (!bought(g) && prev && Math.round((prev.gold ?? 0) / 50) !== Math.round((g.gold ?? 0) / 50)) renderItems();
   };
 
   // The offer changed (read off the screen the moment it did): re-rank right away instead of at the next update.
   window.showOffer = (ids) => {
+    const wod = offer.includes(WOD);
     if (setOffer(ids) && game) {
       renderAugments();
       setAugHead();
+      // Weapon of Destiny's card came or went: its item options show under the build while it is on offer
+      if (wod !== offer.includes(WOD)) renderItems();
     }
   };
 

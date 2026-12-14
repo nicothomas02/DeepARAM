@@ -1757,6 +1757,17 @@ void PlanRun::converters() {
     return o.get("projected").truthy() ? Val("Projected: " + d.str()) : d;
   };
   // augmentOpens: an item a held augment opens takes the planned item's place where the simulator says it wins
+  // holderTiming: the augment's real holders clearly buy this item later than other players (rule text): it waits for
+  // the first slot after the core instead of the simulator's slot inside it
+  auto open_at = [&](double a, double i, const Val& slot) -> std::pair<Val, bool> {
+    const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj());
+    const Val v = tbl.get(owned_id(i));
+    double after = 1;
+    for (const Val& x : slice(build, 0, coreLen)) if (!bootIds.has(iid(x))) after += 1;
+    if (!rule("holderTiming") || !v.truthy() || v.get(5).num() > -RUSH_Z_EARLY || slot.num() >= after) return {slot, false};
+    applied("holderTiming");
+    return {Val(after), true};
+  };
   for (double a : taken) {
     const Val o = open_of(a);
     if (!o.truthy()) continue;
@@ -1806,7 +1817,8 @@ void PlanRun::converters() {
       const RefSet claimed = claimed_items();
       if (claimed.has(build[*vsAt]) || must.has(idl[*vsAt])) continue;
       std::swap(build[*vsAt], build[*lateAt]);
-      converted.push_back({build[*vsAt], a, opens_does(a, o), o.get("slot"), false, o.get("projected").truthy()});
+      const auto [at, late] = open_at(a, o.get("item").num(), o.get("slot"));
+      converted.push_back({build[*vsAt], a, opens_does(a, o), at, late, o.get("projected").truthy()});
       applied("augmentOpens");
       continue;
     }
@@ -1873,7 +1885,8 @@ void PlanRun::converters() {
     } else {
       swap_out(*j, it);
     }
-    converted.push_back({it, a, opens_does(a, o), o.get("slot"), false, o.get("projected").truthy(), was});
+    const auto [at, late] = open_at(a, *id, o.get("slot"));
+    converted.push_back({it, a, opens_does(a, o), at, late, o.get("projected").truthy(), was});
     applied("augmentOpens");
   }
 }

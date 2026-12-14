@@ -282,6 +282,10 @@ def decide():
             break
         print(f"waiting on PR {res['pr']}; checking again in 60 s")
         time.sleep(60)
+    if res["action"] == "wait" and os.environ.get("QUEUE_POLL_S"):
+        # Still waiting after the whole polling window: hand over to a fresh run (cron is unreliable). The CI and
+        # XPS-check give-up times above end the chain.
+        kick()
     output(**res)
 
 
@@ -314,7 +318,8 @@ def decide_once():
         if prepared_main:
             moved = changed_files(prepared_main.group(1), main)
             conflicts = subprocess.run(["git", "merge-tree", "--write-tree", main, head], capture_output=True).returncode
-            stale = conflicts != 0 or bool(kinds_of(moved) & {"engine", "sim"}) or any(f == CHANGELOG for f in moved)
+            # A new changelog row on main alone doesn't make the build stale: merge-tree above catches a real conflict.
+            stale = conflicts != 0 or bool(kinds_of(moved) & {"engine", "sim"})
         if stale:
             return dict(action="prepare", pr=pr, branch=branch, kinds=",".join(sorted(kinds)) or "none")
         prepared_at = int(re.search(r"at (\d+)", st["description"]).group(1))
@@ -324,6 +329,11 @@ def decide_once():
         if ci.startswith("rerun:"):
             api(f"repos/{REPO}/actions/runs/{ci[6:]}/rerun-failed-jobs", "POST")
             return dict(action="wait", pr=pr)
+        if ci != "ok" and not main.startswith(prepared_main.group(1)):
+            # Red, but main has moved since this build: main may carry the fix (a data test, a CI job), so rebuild on
+            # today's main before asking Claude.
+            print(f"PR {pr}: CI red on a build of an older main; preparing again on {main[:12]}")
+            return dict(action="prepare", pr=pr, branch=branch, kinds=",".join(sorted(kinds)) or "none")
         if ci != "ok":
             block(pr, "claude", f"CI on `{head[:12]}`: {ci.split(':', 1)[1]} ({ci.split(':', 1)[0]}).")
             continue
