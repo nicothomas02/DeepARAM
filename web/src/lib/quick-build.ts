@@ -9,7 +9,7 @@ import itemBuySlot from "@/data/item-buy-slot.json";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, type SkillSplit } from "./augment-skills";
 import { augmentScores, byScore as augmentOrder, offeredAlone } from "@/lib/champion-augments";
 import type { AugmentSwap } from "@/lib/augment-swaps";
-import { buildOrder, championPage, RECOMMENDED_MIN_PICK, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
+import { buildOrder, championPage, recommendedFloor, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
 import { fewPlayersSpell, LATER_ITEMS, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { FIT } from "@/lib/deepscore";
 import { champList } from "@/lib/champions";
@@ -330,7 +330,7 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
       critShare: p.critShare,
       bought: p.bought,
       itemScores: Object.fromEntries(p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [[r.items[0], Math.round(r.deepScore)]] : []))),
-      rareItems: p.items.flatMap((r) => (r.items.length === 1 && r.pickRate < RECOMMENDED_MIN_PICK ? [r.items[0]] : [])),
+      rareItems: p.items.flatMap((r) => (r.items.length === 1 && r.pickRate < recommendedFloor(id, r.items[0]) ? [r.items[0]] : [])),
       coreScores: p.core.flatMap((r): [number[], number][] => (r.items.length === 3 && typeof r.deepScore === "number" ? [[r.items.map((i) => i % 10000), Math.round(r.deepScore)]] : [])),
       lateItems: lateItems(id, p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [r.items[0]] : []))),
       lateSlots: lateSlots(id, p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [r.items[0]] : []))),
