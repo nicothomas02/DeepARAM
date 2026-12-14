@@ -314,7 +314,8 @@ def decide_once():
         if prepared_main:
             moved = changed_files(prepared_main.group(1), main)
             conflicts = subprocess.run(["git", "merge-tree", "--write-tree", main, head], capture_output=True).returncode
-            stale = conflicts != 0 or bool(kinds_of(moved) & {"engine", "sim"}) or any(f == CHANGELOG for f in moved)
+            # A new changelog row on main alone doesn't make the build stale: merge-tree above catches a real conflict.
+            stale = conflicts != 0 or bool(kinds_of(moved) & {"engine", "sim"})
         if stale:
             return dict(action="prepare", pr=pr, branch=branch, kinds=",".join(sorted(kinds)) or "none")
         prepared_at = int(re.search(r"at (\d+)", st["description"]).group(1))
