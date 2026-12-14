@@ -507,5 +507,11 @@
  "Clutch kills": "Clutch kills",
  "Share of your kills in won games that came in the last 2 minutes": "Share of your kills in won games that came in the last 2 minutes",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.",
+ "Replays": "Replays",
+ "Looking for the DeepARAM app on this computer…": "Looking for the DeepARAM app on this computer…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.",
+ "Look again": "Look again",
+ "Open in its own window →": "Open in its own window →",
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them."
 }

@@ -62,7 +62,7 @@ VERSION_RE = re.compile(r'ENGINE_VERSION = "(\d+)\.(\d+)\.(\d+)"')
 # CI that must have reported on the head (by check name) before a merge, per kind of change.
 REQUIRED = {"any": ["Website"], "engine": ["Engine parity (native + WebAssembly)", "Core and engine parity"],
             "sim": ["Simulator", "Simulator C++ unit tests and WebAssembly parity"]}
-# Runner trouble, not the change: re-run once before asking Claude (Flatpak "Invalid cross-device link", 12-12/12-13).
+# Runner trouble, not the change: re-run once, then treat as advisory (Flatpak "Invalid cross-device link", 12-12/12-13).
 FLAKY = ("Flatpak",)
 IGNORED_CHECKS = ("auto-merge",)
 CI_GIVE_UP_S = 3 * 3600
@@ -226,6 +226,10 @@ def ci_state(sha, kinds, prepared_at):
         run = re.search(r"/actions/runs/(\d+)", bad[0].get("details_url") or "")
         if run and int(api(f"repos/{REPO}/actions/runs/{run.group(1)}")["run_attempt"]) < 2:
             return "rerun:" + run.group(1)
+        # Still red after its one re-run: the Flatpak runtime download breaks on the runner ("Invalid cross-device
+        # link", red on main too on 12-13) and it gates nothing the other installers don't, so it is advisory.
+        print("advisory only, still failing after a re-run:", ", ".join(c["name"] for c in bad))
+        return "ok"
     return "fail:" + ", ".join(sorted(c["name"] for c in bad))
 
 
@@ -269,6 +273,23 @@ def gate_step(pr, head, base_main, token):
 
 
 def decide():
+    """One queue step. While the first PR only waits on CI or the XPS check, keep polling inside this run (up to
+    QUEUE_POLL_S seconds) instead of relying on the schedule: GitHub's cron runs are often hours late on this repo."""
+    deadline = time.time() + int(os.environ.get("QUEUE_POLL_S") or 0)
+    while True:
+        res = decide_once()
+        if res["action"] != "wait" or time.time() + 60 > deadline:
+            break
+        print(f"waiting on PR {res['pr']}; checking again in 60 s")
+        time.sleep(60)
+    if res["action"] == "wait" and os.environ.get("QUEUE_POLL_S"):
+        # Still waiting after the whole polling window: hand over to a fresh run (cron is unreliable). The CI and
+        # XPS-check give-up times above end the chain.
+        kick()
+    output(**res)
+
+
+def decide_once():
     token = os.environ.get("PC_GATE_TOKEN") or None
     sh("git", "fetch", "-q", "origin", "main")
     main = sh("git", "rev-parse", "origin/main").strip()
@@ -297,27 +318,24 @@ def decide():
         if prepared_main:
             moved = changed_files(prepared_main.group(1), main)
             conflicts = subprocess.run(["git", "merge-tree", "--write-tree", main, head], capture_output=True).returncode
-            stale = conflicts != 0 or bool(kinds_of(moved) & {"engine", "sim"}) or any(f == CHANGELOG for f in moved)
+            # A new changelog row on main alone doesn't make the build stale: merge-tree above catches a real conflict.
+            stale = conflicts != 0 or bool(kinds_of(moved) & {"engine", "sim"})
         if stale:
-            output(action="prepare", pr=pr, branch=branch, kinds=",".join(sorted(kinds)) or "none")
-            return
+            return dict(action="prepare", pr=pr, branch=branch, kinds=",".join(sorted(kinds)) or "none")
         prepared_at = int(re.search(r"at (\d+)", st["description"]).group(1))
         ci = ci_state(head, kinds, prepared_at)
         if ci == "wait":
-            output(action="wait", pr=pr)
-            return
+            return dict(action="wait", pr=pr)
         if ci.startswith("rerun:"):
             api(f"repos/{REPO}/actions/runs/{ci[6:]}/rerun-failed-jobs", "POST")
-            output(action="wait", pr=pr)
-            return
+            return dict(action="wait", pr=pr)
         if ci != "ok":
             block(pr, "claude", f"CI on `{head[:12]}`: {ci.split(':', 1)[1]} ({ci.split(':', 1)[0]}).")
             continue
         if "engine" in kinds:
             g = gate_step(pr, head, main, token)
             if g == "wait":
-                output(action="wait", pr=pr)
-                return
+                return dict(action="wait", pr=pr)
             if g == "blocked":
                 continue
             if g == "flag" and APPROVED not in names:
@@ -325,9 +343,14 @@ def decide():
                     block(pr, "nico", "The archive before/after check flagged this change (see the comment above). "
                           f"Claude puts it to Nico on a card and adds `{APPROVED}` if he says merge.")
                 continue
-        output(action="merge", pr=pr, head=head, kinds=",".join(sorted(kinds)) or "none")
-        return
-    output(action="idle")
+        return dict(action="merge", pr=pr, head=head, kinds=",".join(sorted(kinds)) or "none")
+    return dict(action="idle")
+
+
+def kick():
+    # Start the next queue run now (it waits for this one: concurrency group engine-queue). workflow_dispatch is the
+    # one event the workflow token may start.
+    sh("gh", "workflow", "run", "engine-queue.yml", "--repo", REPO, "--ref", "main")
 
 
 # ---------------------------------------------------------------- merge
@@ -353,9 +376,12 @@ def merge(pr, head):
     # with its rollback as a push would (the site itself deploys through Cloudflare Workers Builds either way).
     sh("gh", "workflow", "run", "deploy-watch.yml", "--repo", REPO, "--ref", "main", "-f", "rollback=true")
     sh("gh", "workflow", "run", "tests.yml", "--repo", REPO, "--ref", "main")
+    # The owner's app build (DeepARAM-PC), so a new engine reaches his PC app between games, not hours later.
+    sh("gh", "workflow", "run", "owner-build-kick.yml", "--repo", REPO, "--ref", "main", check=False)
     if v:
         sh("gh", "workflow", "run", "engine-parity.yml", "--repo", REPO, "--ref", "main")
     comment(pr, note + ".")
+    kick()
 
 
 # ---------------------------------------------------------------- prepare (inside the pull request's checkout)
@@ -464,6 +490,7 @@ def prepare(pr):
     for w in wf:
         sh("gh", "workflow", "run", w, "--repo", REPO, "--ref", branch)
     set_status(head, CTX_PREPARED, "success", f"main {main[:12]} at {int(time.time())}")
+    kick()
     print(f"prepared {head} ({', '.join(sorted(kinds)) or 'no engine or simulator change'}); started {', '.join(wf)}")
 
 

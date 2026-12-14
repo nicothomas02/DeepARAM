@@ -33,7 +33,8 @@ const CSP = [
   "font-src 'self' data:",
   // 127.0.0.1:8787: My Stats importing through Mayhem Stats on the player's own computer (dashboard/app.js).
   "connect-src 'self' https://cloudflareinsights.com http://127.0.0.1:8787",
-  "frame-src 'self' https://challenges.cloudflare.com",
+  // 127.0.0.1:8787/replay/: the owner's Replays tab on My Stats framing his app's replay page (components/OwnerReplays.tsx).
+  "frame-src 'self' https://challenges.cloudflare.com http://127.0.0.1:8787",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",

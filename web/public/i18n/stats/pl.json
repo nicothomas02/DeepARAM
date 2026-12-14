@@ -507,5 +507,11 @@
  "Clutch kills": "Zabójstwa w ostatniej chwili",
  "Share of your kills in won games that came in the last 2 minutes": "Odsetek twoich zabójstw w wygranych grach, które padły w ostatnich 2 minutach",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Trend DeepScore: w {set} ({n} gier) grasz tym bohaterem lepiej niż w swoich {m} wcześniejszych grach. To nie zmiana odsetka wygranych.",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Trend DeepScore: w {set} ({n} gier) grasz tym bohaterem gorzej niż w swoich {m} wcześniejszych grach. To nie zmiana odsetka wygranych."
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Trend DeepScore: w {set} ({n} gier) grasz tym bohaterem gorzej niż w swoich {m} wcześniejszych grach. To nie zmiana odsetka wygranych.",
+ "Replays": "Powtórki",
+ "Looking for the DeepARAM app on this computer…": "Szukam aplikacji DeepARAM na tym komputerze…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Twoje powtórki przechowuje aplikacja DeepARAM na twoim PC. Otwórz tę kartę tam albo w przeglądarce na tym PC, gdy aplikacja działa.",
+ "Look again": "Szukaj ponownie",
+ "Open in its own window →": "Otwórz w osobnym oknie →",
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Twój raport powtórek z prywatnego źródła. Zrzuty ekranu i nagrania aplikacji zostają na twoim PC: otwórz tę kartę tam w aplikacji DeepARAM, aby je zobaczyć."
 }
