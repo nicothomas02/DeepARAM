@@ -35,6 +35,7 @@ export default function AugmentTiers({
   ownerAdvancedColumns,
   styles,
   note,
+  initialSort = "deepScore",
 }: {
   rows: Row[];
   columns: Column[];
@@ -45,6 +46,8 @@ export default function AugmentTiers({
   styles: Record<string, string>;
   /** Shown under the table. */
   note?: React.ReactNode;
+  /** The public table's first sort; the owner's table always starts on DeepScore. */
+  initialSort?: string;
 }) {
   const t = useT("tier-list");
   const [rarity, setRarity] = useState("");
@@ -78,7 +81,7 @@ export default function AugmentTiers({
   const allRows = owner
     ? rows.map((r) => {
         const o = owner[String(r.id)];
-        return o ? { ...r, lift: o.lift, edge: o.edge, spread: o.spread, best: o.best, win_rate: o.wr } : r;
+        return o ? { ...r, lift: o.lift, edge: o.edge, spread: o.spread, best: o.best, win_rate: o.wr, deepScore: o.score ?? r.deepScore } : r;
       })
     : rows;
   const shown = allRows.filter(
@@ -150,10 +153,12 @@ export default function AugmentTiers({
         </EmptyState>
       ) : (
         <DataTable
+          // A new table when the owner's numbers arrive, so it starts on their sort.
+          key={owner ? "owner" : "public"}
           columns={owner && ownerColumns ? ownerColumns : columns}
           advancedColumns={owner && ownerAdvancedColumns ? ownerAdvancedColumns : advancedColumns}
           rows={shown}
-          initialSort={{ key: "deepScore", desc: true }}
+          initialSort={{ key: owner ? "deepScore" : initialSort, desc: true }}
           searchKey="name"
           searchLabel="Find an augment"
           urlTab="augments"

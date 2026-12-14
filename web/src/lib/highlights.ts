@@ -5,6 +5,7 @@ import type { SearchItem } from "@/components/SearchPalette";
 import languages from "@/i18n/languages.json";
 import { augmentHref } from "./augments";
 import { foldName } from "./fold";
+import { SHOW_AUGMENT_SCORES } from "./augment-policy";
 import { augmentTiers } from "./augment-tiers";
 import { itemPages } from "./item-pages";
 import { items as allItems } from "./items";
@@ -35,9 +36,10 @@ export function topChampions(n = 6): Ranked[] {
     .slice(0, n);
 }
 
-/** The best augments by DeepScore, the same score and order as the Tier List's Augments tab. */
+/** The best augments by DeepScore, the same score and order as the Tier List's Augments tab; the most picked ones in the
+ *  public pick rate view (lib/augment-policy.ts SHOW_AUGMENT_SCORES). */
 export function topAugments(n = 6) {
-  return [...augmentTiers()].sort((a, b) => b.deepScore - a.deepScore).slice(0, n);
+  return [...augmentTiers()].sort((a, b) => (SHOW_AUGMENT_SCORES ? b.deepScore - a.deepScore : b.pickRate - a.pickRate)).slice(0, n);
 }
 
 /** The best legendary items by DeepScore (item scores compare within a tier, so legendaries are ranked together). */

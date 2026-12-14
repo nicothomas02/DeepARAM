@@ -12,15 +12,16 @@ type N = number | null;
 
 export type OwnerPoints = {
   /** Tier List augments tab: augment id -> win rate boost, lead over its rarity's average (for the DeepScore hover),
-   *  how much the boost varies by champion, the champion with the biggest boost, and the live win rate. Fractions. */
-  tierList: Record<string, { lift: N; edge: N; spread: N; best: string | null; wr: N }>;
+   *  how much the boost varies by champion, the champion with the biggest boost, and the live win rate (fractions), plus
+   *  its DeepScore (0-100), which the public site leaves out too (lib/augment-policy.ts SHOW_AUGMENT_SCORES). */
+  tierList: Record<string, { lift: N; edge: N; spread: N; best: string | null; wr: N; score?: N }>;
   /** Augment pages: id -> DeepScore lead, best champions by boost [alias, boost], each champion's synergy score, and the
-   *  live win rate with its rank among all augments. */
-  augments: Record<string, { edge: N; best: [string, N][]; champions: Record<string, number>; wr: N; rank: N }>;
+   *  live win rate with its rank among all augments, and its DeepScore (0-100). */
+  augments: Record<string, { edge: N; best: [string, N][]; champions: Record<string, number>; wr: N; rank: N; score?: N }>;
   /** Champion pages: alias -> each augment's [boost, DeepScore lead (pooled), DeepScore lead (live patch only), estimated
-   *  win rate on this champion], and the
+   *  win rate on this champion, DeepScore on this champion (0-100)], and the
    *  synergy pairs' points [a, b, points, then the two pick-order points when order matters]. */
-  champions: Record<string, { rows: Record<string, [N, N, N, N?]>; pairs: [number, number, number, ...number[]][] }>;
+  champions: Record<string, { rows: Record<string, [N, N, N, N?, N?]>; pairs: [number, number, number, ...number[]][] }>;
   /** Patches page scorecard: from-patch -> augment [DeepScore picks' lead, most picked's lead] (fractions). */
   patches: Record<string, [number, number]>;
   /** Home: the Chef's Special core's win rate. */

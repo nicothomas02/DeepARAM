@@ -6,7 +6,7 @@ import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
 import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
 import type { Metadata } from "next";
-import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { Breadcrumbs } from "@/components/JsonLd";
 import Link from "@/components/Link";
 import RowLink from "@/components/RowLink";
@@ -97,7 +97,7 @@ import {
 import { itemClasses, itemRecipe, itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
-import { augmentScores, byScore, offeredAlone, rankedAugments } from "@/lib/champion-augments";
+import { augmentScores, byPicks, offeredAlone, publicOrder, rankedAugments } from "@/lib/champion-augments";
 import { championPairOdds } from "@/lib/champion-pair-odds";
 import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
 import TipButton, { Mark, type TipPart } from "@/components/TipButton";
@@ -279,9 +279,13 @@ export async function generateMetadata({
     c.winRate !== undefined
       ? ` ${c.tier} tier, ${pct(c.winRate)} win rate on patch ${patchName(c.patch)}.`
       : "";
-  const best = rankedAugments(c.alias).filter((a) => offeredAlone(a.id) && !a.projected).slice(0, 3);
+  // The page's order: by DeepScore, or most picked first in the public pick rate view (lib/augment-policy.ts).
+  const best = [...rankedAugments(c.alias)]
+    .sort(SHOW_AUGMENT_SCORES ? () => 0 : byPicks)
+    .filter((a) => offeredAlone(a.id) && !a.projected)
+    .slice(0, 3);
   const augs = best.length
-    ? ` Best augments: ${best.map((a) => a.name).join(", ")}.`
+    ? ` ${SHOW_AUGMENT_SCORES ? "Best" : "Most picked"} augments: ${best.map((a) => a.name).join(", ")}.`
     : "";
   const meta = pageMeta(
     `/champions/${c.alias}`,
@@ -579,17 +583,19 @@ export default async function ChampionPage({
     </>
     );
   };
-  // Augments rank by their DeepScore on this champion, the same ranking the rest of the site uses (lib/champion-augments.ts).
+  // Augments rank by their DeepScore on this champion, the same ranking the rest of the site uses (lib/champion-augments.ts),
+  // or by pick rate in the public pick rate view (lib/augment-policy.ts SHOW_AUGMENT_SCORES; the owner's table re-ranks).
   const scores = augmentScores(c.alias);
+  const augOrder = publicOrder(scores);
   // The card's crit picker (buildPlan): the crit augments of the champion's pool, best first, and the crit items.
-  const critAugs = critPool([...p.augments].filter((a) => offeredAlone(a.id)).sort(byScore(scores)).map((a) => a.id)).map((id) => ({
+  const critAugs = critPool([...p.augments].filter((a) => offeredAlone(a.id)).sort(augOrder).map((a) => a.id)).map((id) => ({
     id,
     name: AUG_NAMES[id] ?? "",
     rarity: p.augments.find((a) => a.id === id)?.rarity ?? "",
   }));
   const critItems = new Set(Object.entries(damageTypes().items).filter(([, tags]) => tags.includes("crit")).map(([id]) => Number(id)));
   // Each augment's Tier List DeepScore across all champions, for the table's "vs all champions" marker.
-  const everywhere = Object.fromEntries(augmentTiers().map((x) => [x.id, x.deepScore]));
+  const everywhere = SHOW_AUGMENT_SCORES ? Object.fromEntries(augmentTiers().map((x) => [x.id, x.deepScore])) : undefined;
   // Each augment's share of this champion's picks at the 1st to 4th augment pick (estimated).
   const pickStages = championAugmentStages(p.augments);
   const augRows = p.augments
@@ -601,7 +607,8 @@ export default async function ChampionPage({
       // Pooled numbers feed the two scores below and stay off the page.
       pooled: undefined,
       stages: pickStages.get(a.id),
-      deepScore: scores.get(a.id),
+      // The DeepScore itself is the owner's in the pick rate view (AugmentTable fetches it after sign-in).
+      deepScore: SHOW_AUGMENT_SCORES ? scores.get(a.id) : undefined,
       // No games with it yet (a new patch's new augment): its DeepScore is projected, or missing where nothing projects
       // it yet (lib/champion-augments.ts).
       projected: scores.projected?.has(a.id) || scores.unscored?.has(a.id) || undefined,
@@ -612,7 +619,7 @@ export default async function ChampionPage({
       desc: AUG_DESC[String(a.id)],
       changesBuild: changers.has(a.id),
     }))
-    .sort(byScore(scores));
+    .sort(augOrder);
   // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy) that games
   // back (a new augment's projected DeepScore stays in the table). The table below still lists every augment.
   const offeredRows = augRows.filter((a) => offeredAlone(a.id));
