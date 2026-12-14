@@ -1518,6 +1518,9 @@
     /** @type {Record<string, number>} */
     const itemDs = /** @type {any} */ (champ)?.itemScores ?? {};
     const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
+    // Weapon of Destiny's item options, best first (shown below the Next list), while the augment is on offer or taken.
+    // No pin needed here: the list keeps the engine's order, so its Weapon pick (destinyFirst) already leads.
+    const destinyOpts = weaponOptions(champ, k);
     /** @param {number} id @returns {{ score: number, how: string } | null} */
     const scoreOf = (id) => (typeof itemDs[id] === "number" ? { score: itemDs[id], how: "the item on this champion" } : null);
     // The list's top is the engine's next item (the list keeps the engine's order), so the arrow, Buy now and the
