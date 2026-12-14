@@ -262,10 +262,12 @@
       if (lineRerolls && Number(lineRerolls) !== rerolls.length) confused.push(`The line says to reroll ${lineRerolls} marked card(s) but ${rerolls.length} card(s) say Reroll`);
       if (/no reroll/i.test(line) && rerolls.length) confused.push(`The line says "no reroll" but ${rerolls.map((c) => `"${c.name}"`).join(", ")} says Reroll`);
       // "then take the best card on screen": the player takes the card with the highest number on it.
-      const bestOnScreen = BEST.test(line) ? [...cards].filter((c) => !says(c, /\bReroll\b/i)).sort((x, y) => (parseFloat(y.score) || -1) - (parseFloat(x.score) || -1))[0]?.name ?? null : null;
-      // Take on a lower number than a card it doesn't take reads as a mistake, unless the numbers say they're even (≈).
-      const num = (/** @type {PlayerCard} */ c) => parseFloat(c.score);
-      for (const t of takes) for (const c of cards) if (c !== t && !says(c, /\bTake\b/i) && num(c) > num(t))
+      const bestOnScreen = BEST.test(line) ? [...cards].filter((c) => !says(c, /\bReroll\b/i)).sort((x, y) => (parseFloat(y.score.replace(/^\s*≈\s*/, "")) || -1) - (parseFloat(x.score.replace(/^\s*≈\s*/, "")) || -1))[0]?.name ?? null : null;
+      // Take on a lower number than a card it doesn't take reads as a mistake, unless the numbers say they're even (≈,
+      // shown before the number: "≈58").
+      const even = (/** @type {PlayerCard} */ c) => c.score.trim().startsWith("≈");
+      const num = (/** @type {PlayerCard} */ c) => parseFloat(c.score.replace(/^\s*≈\s*/, ""));
+      for (const t of takes) for (const c of cards) if (c !== t && !says(c, /\bTake\b/i) && !(even(t) && even(c)) && num(c) > num(t))
         confused.push(`"${t.name}" says Take on ${t.score} but "${c.name}" shows the higher ${c.score}`);
       const take = takes.length === 1 ? takes[0].name : bestOnScreen ?? lineTake ?? (takes.length ? takes[0].name : null);
       decision = { take, reroll: rerolls.map((c) => c.name) };

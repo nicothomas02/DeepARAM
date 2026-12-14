@@ -552,6 +552,7 @@ fn respond(mut stream: &TcpStream, code: u16, origin: Option<&str>, extra: &[(&s
         200 => "OK",
         202 => "Accepted",
         204 => "No Content",
+        301 => "Moved Permanently",
         403 => "Forbidden",
         404 => "Not Found",
         _ => "Error",
@@ -614,6 +615,10 @@ fn handle(app: &AppHandle, stats: &Arc<Stats>, stream: TcpStream) {
                 None => send_json(&stream, 404, origin, &json!({ "error": "no archive yet" })),
             }
         }
+        #[cfg(feature = "owner")]
+        ("GET", path) if path == "/replay" || path.starts_with("/replay/") => {
+            replay_page(app, &stream, origin, path, &req.query)
+        }
         ("POST", path) => {
             // A POST from a page elsewhere names it; only the site's pages (or none, a local tool) may.
             if req.header("x-mayhem") != Some("1") || (req.header("origin").is_some() && origin.is_none()) {
@@ -637,6 +642,43 @@ fn handle(app: &AppHandle, stats: &Arc<Stats>, stream: TcpStream) {
         }
         _ => send_json(&stream, 404, origin, &json!({ "error": "not found" })),
     }
+}
+
+/// Pages that may show the replay in a frame: the account page (its Replays tab) and the replay page itself (the
+/// companion it plays a game into).
+#[cfg(feature = "owner")]
+const REPLAY_FRAMES: &str = "frame-ancestors 'self' https://deeparam.com https://www.deeparam.com";
+
+/// The owner's replay (Nico 2026-12-13: "include app replays in profile as tab"): the tray's "Replay my games" page
+/// under /replay/, from the app's own files, with its calls answered here (replay::http) the way the phone companion
+/// answers them. The account page's owner-only Replays tab asks /replay/ping (CORS: the site's pages only), then
+/// shows /replay/ in a frame; only the site's pages may frame it. Owner's PC only (the `record-offers` file); the games
+/// and the older games' report (tools/replay, the private replay-history feed) never leave this computer from here.
+#[cfg(feature = "owner")]
+fn replay_page(app: &AppHandle, stream: &TcpStream, origin: Option<&str>, path: &str, query: &str) {
+    let not_found = || send_json(stream, 404, origin, &json!({ "error": "not found" }));
+    if !app.path().app_data_dir().is_ok_and(|d| crate::owner_dir(&d)) {
+        return not_found();
+    }
+    // The address without its last slash: the page's relative links need it.
+    let Some(file) = path.strip_prefix("/replay/") else {
+        return respond(stream, 301, None, &[("Location", "/replay/")], b"");
+    };
+    if file == "ping" {
+        return send_json(stream, 200, origin, &json!({ "ok": true }));
+    }
+    if let Some((code, mime, body)) = crate::replay::http(app, file, query) {
+        return respond(stream, code, None, &[("Content-Type", mime)], &body);
+    }
+    let file = if file.is_empty() { "replay.html" } else { file };
+    // The replay and what it loads (the companion it plays games into): never the main window's page, and nothing
+    // outside the app's files.
+    if file == "index.html" || file.contains("..") {
+        return not_found();
+    }
+    let Some(asset) = app.asset_resolver().get(file.to_owned()) else { return not_found() };
+    let mime = asset.mime_type().to_owned();
+    respond(stream, 200, None, &[("Content-Type", &mime), ("Content-Security-Policy", REPLAY_FRAMES)], asset.bytes());
 }
 
 fn serve(app: AppHandle, stats: Arc<Stats>) {
