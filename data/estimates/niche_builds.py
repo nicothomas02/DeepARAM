@@ -45,7 +45,7 @@ import common as cm
 from build_archetypes import BOOTS_FLOOR, KIN, buy_shares, fits, item_styles
 
 OUT = os.path.join(cm.HERE, "niche_builds.json")
-PATCHES = ["16.22", "16.23"]
+PATCHES = cm.aramhex_patches(2)
 MIN_GAMES = 1000
 Z_ITEM = 1.96
 MAX_SHARE = 0.05

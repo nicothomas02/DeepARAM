@@ -1,6 +1,11 @@
 {
+ "patches": [
+  "16.22",
+  "16.23",
+  "16.24"
+ ],
  "meta": {
-  "source": "AramHex real games, all MMR bands, 16.21, 16.22, 16.23",
+  "source": "AramHex real games, all MMR bands, 16.22, 16.23, 16.24",
   "edge": "pair win rate minus the champion's win rate over all its pairs, points, pooled",
   "rule": "holds: above 0 on every patch with 500+ games and above 2 SE, 1+ pt; tie: holds under 1 pt; mixed: otherwise (generic line, flagged)",
   "estimated": "kit reasons are the likely why, not a measured cause"
@@ -16,14 +21,9 @@
    "key": "R",
    "ability": "Spirit Rush",
    "kit": "Spirit Rush: dashes forward, up to three casts",
-   "edge": 3.9,
-   "se": 1.1,
+   "edge": 5.6,
+   "se": 0.9,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 792,
-     "edge": 5.2
-    },
     {
      "patch": "16.22",
      "games": 1255,
@@ -31,34 +31,34 @@
     },
     {
      "patch": "16.23",
-     "games": 107,
-     "edge": 13.3
+     "games": 1164,
+     "edge": 6.9
+    },
+    {
+     "patch": "16.24",
+     "games": 564,
+     "edge": 10.4
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00031
+   "pick": 0.00056
   },
   "Amumu": {
    "spells": [
     14,
     32
    ],
-   "verdict": "holds",
-   "template": "engage",
+   "verdict": "mixed",
+   "template": null,
    "key": "Q",
    "ability": "Bandage Toss",
    "kit": "Bandage Toss: pulls himself to the target",
-   "edge": 2.2,
-   "se": 1.0,
+   "edge": 0.2,
+   "se": 0.9,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 894,
-     "edge": 1.6
-    },
     {
      "patch": "16.22",
      "games": 1282,
@@ -66,15 +66,20 @@
     },
     {
      "patch": "16.23",
-     "games": 103,
-     "edge": 6.7
+     "games": 1481,
+     "edge": -0.9
+    },
+    {
+     "patch": "16.24",
+     "games": 275,
+     "edge": -3.5
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00048
+   "pick": 0.00046
   },
   "Ashe": {
    "spells": [
@@ -86,14 +91,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash or blink in Q/W/E/R",
-   "edge": 6.5,
-   "se": 0.7,
+   "edge": 6.9,
+   "se": 0.6,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 2299,
-     "edge": 6.5
-    },
     {
      "patch": "16.22",
      "games": 2604,
@@ -101,15 +101,20 @@
     },
     {
      "patch": "16.23",
-     "games": 238,
-     "edge": 2.1
+     "games": 4129,
+     "edge": 6.6
+    },
+    {
+     "patch": "16.24",
+     "games": 1236,
+     "edge": 7.6
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00033
+   "pick": 0.00054
   },
   "AurelionSol": {
    "spells": [
@@ -121,14 +126,9 @@
    "key": "W",
    "ability": "Astral Flight",
    "kit": "Astral Flight: flies over terrain in a targeted direction",
-   "edge": 7.9,
-   "se": 0.7,
+   "edge": 8.0,
+   "se": 0.6,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1122,
-     "edge": 6.5
-    },
     {
      "patch": "16.22",
      "games": 3016,
@@ -136,15 +136,20 @@
     },
     {
      "patch": "16.23",
-     "games": 230,
-     "edge": 13.1
+     "games": 2341,
+     "edge": 7.4
+    },
+    {
+     "patch": "16.24",
+     "games": 451,
+     "edge": 11.2
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.0004
+   "pick": 0.00029
   },
   "Belveth": {
    "spells": [
@@ -156,14 +161,9 @@
    "key": "",
    "ability": "",
    "kit": "",
-   "edge": 0.2,
-   "se": 0.4,
+   "edge": 0.7,
+   "se": 0.3,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 6521,
-     "edge": -0.4
-    },
     {
      "patch": "16.22",
      "games": 8599,
@@ -171,15 +171,20 @@
     },
     {
      "patch": "16.23",
-     "games": 739,
-     "edge": 1.5
+     "games": 11872,
+     "edge": 1.1
+    },
+    {
+     "patch": "16.24",
+     "games": 2751,
+     "edge": -0.3
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00317
+   "pick": 0.00366
   },
   "Brand": {
    "spells": [
@@ -191,14 +196,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash or blink in Q/W/E/R",
-   "edge": 5.9,
-   "se": 0.8,
+   "edge": 6.5,
+   "se": 0.6,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1980,
-     "edge": 7.0
-    },
     {
      "patch": "16.22",
      "games": 2140,
@@ -206,15 +206,20 @@
     },
     {
      "patch": "16.23",
-     "games": 176,
-     "edge": 0.1
+     "games": 3200,
+     "edge": 6.1
+    },
+    {
+     "patch": "16.24",
+     "games": 914,
+     "edge": 10.3
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00031
+   "pick": 0.00053
   },
   "Caitlyn": {
    "spells": [
@@ -226,14 +231,9 @@
    "key": "E",
    "ability": "90 Caliber Net",
    "kit": "90 Caliber Net: the recoil knocks Caitlyn back",
-   "edge": 7.2,
-   "se": 0.7,
+   "edge": 7.9,
+   "se": 0.5,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 2538,
-     "edge": 7.5
-    },
     {
      "patch": "16.22",
      "games": 2799,
@@ -241,15 +241,20 @@
     },
     {
      "patch": "16.23",
-     "games": 238,
-     "edge": 5.9
+     "games": 4697,
+     "edge": 7.8
+    },
+    {
+     "patch": "16.24",
+     "games": 1375,
+     "edge": 10.2
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00036
+   "pick": 0.00064
   },
   "Chogath": {
    "spells": [
@@ -261,14 +266,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash in Q/W/E/R",
-   "edge": 0.8,
+   "edge": 0.7,
    "se": 0.2,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 18266,
-     "edge": 0.8
-    },
     {
      "patch": "16.22",
      "games": 24989,
@@ -276,15 +276,20 @@
     },
     {
      "patch": "16.23",
-     "games": 1986,
-     "edge": 0.0
+     "games": 25358,
+     "edge": 0.5
+    },
+    {
+     "patch": "16.24",
+     "games": 7045,
+     "edge": 0.8
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00508
+   "pick": 0.0056
   },
   "Darius": {
    "spells": [
@@ -300,26 +305,26 @@
    "se": 0.1,
    "patches": [
     {
-     "patch": "16.21",
-     "games": 83325,
-     "edge": 0.1
-    },
-    {
      "patch": "16.22",
      "games": 119433,
      "edge": 0.5
     },
     {
      "patch": "16.23",
-     "games": 9311,
-     "edge": 0.5
+     "games": 133299,
+     "edge": 0.2
+    },
+    {
+     "patch": "16.24",
+     "games": 30992,
+     "edge": 0.1
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.02617
+   "pick": 0.02606
   },
   "Ezreal": {
    "spells": [
@@ -331,14 +336,9 @@
    "key": "E",
    "ability": "Arcane Shift",
    "kit": "Arcane Shift: teleports to a nearby location",
-   "edge": 8.0,
-   "se": 0.7,
+   "edge": 8.2,
+   "se": 0.5,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 2294,
-     "edge": 7.8
-    },
     {
      "patch": "16.22",
      "games": 2691,
@@ -346,15 +346,20 @@
     },
     {
      "patch": "16.23",
-     "games": 204,
-     "edge": 6.8
+     "games": 4658,
+     "edge": 7.3
+    },
+    {
+     "patch": "16.24",
+     "games": 1319,
+     "edge": 10.8
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00032
+   "pick": 0.00061
   },
   "Gangplank": {
    "spells": [
@@ -366,14 +371,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash; E Powder Keg barrels are placed and shot",
-   "edge": 2.8,
-   "se": 0.7,
+   "edge": 1.5,
+   "se": 0.4,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1848,
-     "edge": 2.2
-    },
     {
      "patch": "16.22",
      "games": 2440,
@@ -381,15 +381,20 @@
     },
     {
      "patch": "16.23",
-     "games": 206,
-     "edge": 4.1
+     "games": 16460,
+     "edge": 1.0
+    },
+    {
+     "patch": "16.24",
+     "games": 1459,
+     "edge": 4.3
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00045
+   "pick": 0.0009
   },
   "Gnar": {
    "spells": [
@@ -401,14 +406,9 @@
    "key": "",
    "ability": "",
    "kit": "",
-   "edge": 1.0,
-   "se": 0.6,
+   "edge": 1.7,
+   "se": 0.5,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 3211,
-     "edge": 2.6
-    },
     {
      "patch": "16.22",
      "games": 4118,
@@ -416,15 +416,20 @@
     },
     {
      "patch": "16.23",
-     "games": 227,
-     "edge": -1.7
+     "games": 5887,
+     "edge": 2.7
+    },
+    {
+     "patch": "16.24",
+     "games": 987,
+     "edge": 4.0
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00136
+   "pick": 0.00201
   },
   "Gwen": {
    "spells": [
@@ -436,14 +441,9 @@
    "key": "",
    "ability": "",
    "kit": "E Skip 'n Slash: dashes a short distance",
-   "edge": 1.3,
+   "edge": 1.5,
    "se": 0.1,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 86466,
-     "edge": 1.8
-    },
     {
      "patch": "16.22",
      "games": 127287,
@@ -451,15 +451,20 @@
     },
     {
      "patch": "16.23",
-     "games": 13389,
-     "edge": 1.2
+     "games": 166738,
+     "edge": 1.7
+    },
+    {
+     "patch": "16.24",
+     "games": 41881,
+     "edge": 2.2
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.05209
+   "pick": 0.05246
   },
   "Hecarim": {
    "spells": [
@@ -471,14 +476,9 @@
    "key": "",
    "ability": "",
    "kit": "Warpath: AD equal to a percentage of his bonus Move Speed",
-   "edge": 1.5,
+   "edge": 1.4,
    "se": 0.0,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 707435,
-     "edge": 1.5
-    },
     {
      "patch": "16.22",
      "games": 879049,
@@ -486,42 +486,12 @@
     },
     {
      "patch": "16.23",
-     "games": 74049,
-     "edge": 1.5
-    }
-   ],
-   "usual": [
-    4,
-    32
-   ],
-   "pick": 0.15983
-  },
-  "Illaoi": {
-   "spells": [
-    6,
-    32
-   ],
-   "verdict": "tie",
-   "template": null,
-   "key": "",
-   "ability": "",
-   "kit": "W Harsh Lesson: leaps to her target from attack range",
-   "edge": 1.0,
-   "se": 0.4,
-   "patches": [
-    {
-     "patch": "16.21",
-     "games": 6440,
-     "edge": 0.8
+     "games": 920880,
+     "edge": 1.4
     },
     {
-     "patch": "16.22",
-     "games": 10822,
-     "edge": 1.1
-    },
-    {
-     "patch": "16.23",
-     "games": 987,
+     "patch": "16.24",
+     "games": 206015,
      "edge": 1.4
     }
    ],
@@ -529,7 +499,42 @@
     4,
     32
    ],
-   "pick": 0.00511
+   "pick": 0.15253
+  },
+  "Illaoi": {
+   "spells": [
+    6,
+    32
+   ],
+   "verdict": "holds",
+   "template": "stick",
+   "key": "",
+   "ability": "",
+   "kit": "W Harsh Lesson: leaps to her target from attack range",
+   "edge": 1.0,
+   "se": 0.3,
+   "patches": [
+    {
+     "patch": "16.22",
+     "games": 10822,
+     "edge": 1.1
+    },
+    {
+     "patch": "16.23",
+     "games": 9663,
+     "edge": 0.7
+    },
+    {
+     "patch": "16.24",
+     "games": 2078,
+     "edge": 2.2
+    }
+   ],
+   "usual": [
+    4,
+    32
+   ],
+   "pick": 0.00419
   },
   "Jayce": {
    "spells": [
@@ -541,14 +546,9 @@
    "key": "",
    "ability": "",
    "kit": "hammer Q leaps onto an enemy only, no escape dash",
-   "edge": 7.6,
-   "se": 1.1,
+   "edge": 8.5,
+   "se": 1.0,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 255,
-     "edge": 10.2
-    },
     {
      "patch": "16.22",
      "games": 1520,
@@ -556,15 +556,20 @@
     },
     {
      "patch": "16.23",
-     "games": 129,
-     "edge": 6.6
+     "games": 1046,
+     "edge": 10.5
+    },
+    {
+     "patch": "16.24",
+     "games": 126,
+     "edge": 7.3
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00025
+   "pick": 8e-05
   },
   "Jhin": {
    "spells": [
@@ -576,14 +581,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash or blink in Q/W/E/R",
-   "edge": 4.9,
-   "se": 0.8,
+   "edge": 5.8,
+   "se": 0.7,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 861,
-     "edge": 4.0
-    },
     {
      "patch": "16.22",
      "games": 2819,
@@ -591,15 +591,20 @@
     },
     {
      "patch": "16.23",
-     "games": 224,
-     "edge": 2.9
+     "games": 2090,
+     "edge": 6.0
+    },
+    {
+     "patch": "16.24",
+     "games": 410,
+     "edge": 7.0
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00035
+   "pick": 0.00022
   },
   "Jinx": {
    "spells": [
@@ -611,14 +616,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash or blink in Q/W/E/R",
-   "edge": 4.0,
-   "se": 0.9,
+   "edge": 6.3,
+   "se": 0.8,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 758,
-     "edge": 4.1
-    },
     {
      "patch": "16.22",
      "games": 2287,
@@ -626,34 +626,34 @@
     },
     {
      "patch": "16.23",
-     "games": 222,
-     "edge": 3.3
+     "games": 1642,
+     "edge": 9.6
+    },
+    {
+     "patch": "16.24",
+     "games": 265,
+     "edge": 5.1
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00048
+   "pick": 0.0002
   },
   "KSante": {
    "spells": [
     6,
     32
    ],
-   "verdict": "mixed",
+   "verdict": "holds",
    "template": null,
    "key": "",
    "ability": "",
    "kit": "",
-   "edge": 0.9,
+   "edge": 1.5,
    "se": 0.3,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 8519,
-     "edge": -0.3
-    },
     {
      "patch": "16.22",
      "games": 11209,
@@ -661,15 +661,20 @@
     },
     {
      "patch": "16.23",
-     "games": 901,
-     "edge": 3.0
+     "games": 8666,
+     "edge": 1.2
+    },
+    {
+     "patch": "16.24",
+     "games": 2291,
+     "edge": 2.1
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00605
+   "pick": 0.00751
   },
   "Karthus": {
    "spells": [
@@ -681,14 +686,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash or blink in Q/W/E/R",
-   "edge": 3.7,
-   "se": 1.1,
+   "edge": 4.3,
+   "se": 0.9,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 819,
-     "edge": 6.2
-    },
     {
      "patch": "16.22",
      "games": 1261,
@@ -696,15 +696,20 @@
     },
     {
      "patch": "16.23",
-     "games": 106,
-     "edge": -0.1
+     "games": 1302,
+     "edge": 6.0
+    },
+    {
+     "patch": "16.24",
+     "games": 698,
+     "edge": 4.7
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00017
+   "pick": 0.00035
   },
   "MasterYi": {
    "spells": [
@@ -716,14 +721,9 @@
    "key": "Q",
    "ability": "Alpha Strike",
    "kit": "Alpha Strike: teleports across the battlefield, untargetable",
-   "edge": 5.7,
-   "se": 0.9,
+   "edge": 7.5,
+   "se": 0.7,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1407,
-     "edge": 4.8
-    },
     {
      "patch": "16.22",
      "games": 1384,
@@ -731,15 +731,20 @@
     },
     {
      "patch": "16.23",
-     "games": 107,
-     "edge": 5.2
+     "games": 2480,
+     "edge": 8.0
+    },
+    {
+     "patch": "16.24",
+     "games": 687,
+     "edge": 7.6
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.0002
+   "pick": 0.0004
   },
   "MissFortune": {
    "spells": [
@@ -751,14 +756,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash or blink in Q/W/E/R",
-   "edge": 5.3,
-   "se": 0.7,
+   "edge": 5.7,
+   "se": 0.6,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 2407,
-     "edge": 5.7
-    },
     {
      "patch": "16.22",
      "games": 2692,
@@ -766,15 +766,20 @@
     },
     {
      "patch": "16.23",
-     "games": 203,
-     "edge": 4.5
+     "games": 4176,
+     "edge": 6.2
+    },
+    {
+     "patch": "16.24",
+     "games": 1183,
+     "edge": 5.4
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.0003
+   "pick": 0.00054
   },
   "Mordekaiser": {
    "spells": [
@@ -786,14 +791,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash; E Death's Grasp pulls enemies in",
-   "edge": 3.5,
-   "se": 1.3,
+   "edge": 2.8,
+   "se": 1.1,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 704,
-     "edge": 4.8
-    },
     {
      "patch": "16.22",
      "games": 623,
@@ -801,34 +801,34 @@
     },
     {
      "patch": "16.23",
-     "games": 109,
-     "edge": 1.7
+     "games": 1462,
+     "edge": 3.7
+    },
+    {
+     "patch": "16.24",
+     "games": 118,
+     "edge": -6.2
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00031
+   "pick": 0.00012
   },
   "Morgana": {
    "spells": [
     6,
     21
    ],
-   "verdict": "mixed",
+   "verdict": "holds",
    "template": null,
    "key": "",
    "ability": "",
    "kit": "",
-   "edge": 1.5,
-   "se": 0.9,
+   "edge": 3.1,
+   "se": 0.7,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1476,
-     "edge": 1.4
-    },
     {
      "patch": "16.22",
      "games": 1538,
@@ -836,15 +836,20 @@
     },
     {
      "patch": "16.23",
-     "games": 131,
-     "edge": 3.1
+     "games": 2348,
+     "edge": 3.3
+    },
+    {
+     "patch": "16.24",
+     "games": 663,
+     "edge": 6.2
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00026
+   "pick": 0.00044
   },
   "Ornn": {
    "spells": [
@@ -856,14 +861,9 @@
    "key": "",
    "ability": "",
    "kit": "",
-   "edge": 0.7,
-   "se": 0.5,
+   "edge": 0.4,
+   "se": 0.4,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 4951,
-     "edge": 0.5
-    },
     {
      "patch": "16.22",
      "games": 6359,
@@ -871,15 +871,20 @@
     },
     {
      "patch": "16.23",
-     "games": 490,
-     "edge": 2.8
+     "games": 7903,
+     "edge": 0.7
+    },
+    {
+     "patch": "16.24",
+     "games": 2623,
+     "edge": -1.1
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00238
+   "pick": 0.00383
   },
   "Ryze": {
    "spells": [
@@ -891,14 +896,9 @@
    "key": "",
    "ability": "",
    "kit": "R Realm Warp teleports after a few seconds, no instant escape",
-   "edge": 7.5,
-   "se": 0.8,
+   "edge": 8.7,
+   "se": 0.6,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1962,
-     "edge": 7.0
-    },
     {
      "patch": "16.22",
      "games": 1875,
@@ -906,15 +906,20 @@
     },
     {
      "patch": "16.23",
-     "games": 139,
-     "edge": -0.6
+     "games": 3047,
+     "edge": 8.7
+    },
+    {
+     "patch": "16.24",
+     "games": 855,
+     "edge": 8.8
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00027
+   "pick": 0.00056
   },
   "Shaco": {
    "spells": [
@@ -927,13 +932,8 @@
    "ability": "Deceive",
    "kit": "Deceive: becomes Invisible and teleports to target location",
    "edge": 3.6,
-   "se": 0.2,
+   "se": 0.1,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 35044,
-     "edge": 3.4
-    },
     {
      "patch": "16.22",
      "games": 48550,
@@ -941,15 +941,20 @@
     },
     {
      "patch": "16.23",
-     "games": 4368,
-     "edge": 2.9
+     "games": 56234,
+     "edge": 3.5
+    },
+    {
+     "patch": "16.24",
+     "games": 12295,
+     "edge": 3.0
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00907
+   "pick": 0.00777
   },
   "Singed": {
    "spells": [
@@ -961,14 +966,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash; Q Poison Trail is laid while moving",
-   "edge": 0.7,
+   "edge": 0.8,
    "se": 0.1,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 268761,
-     "edge": 0.7
-    },
     {
      "patch": "16.22",
      "games": 344766,
@@ -976,15 +976,20 @@
     },
     {
      "patch": "16.23",
-     "games": 27622,
+     "games": 434663,
      "edge": 0.9
+    },
+    {
+     "patch": "16.24",
+     "games": 90004,
+     "edge": 1.0
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.1018
+   "pick": 0.10106
   },
   "Sion": {
    "spells": [
@@ -996,14 +1001,9 @@
    "key": "",
    "ability": "",
    "kit": "",
-   "edge": 0.6,
-   "se": 0.7,
+   "edge": 0.8,
+   "se": 0.6,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1921,
-     "edge": -0.9
-    },
     {
      "patch": "16.22",
      "games": 2484,
@@ -1011,15 +1011,20 @@
     },
     {
      "patch": "16.23",
-     "games": 229,
-     "edge": 4.1
+     "games": 2912,
+     "edge": 0.9
+    },
+    {
+     "patch": "16.24",
+     "games": 625,
+     "edge": -2.4
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00092
+   "pick": 0.00082
   },
   "Smolder": {
    "spells": [
@@ -1031,14 +1036,9 @@
    "key": "E",
    "ability": "Flap, Flap, Flap",
    "kit": "Flap, Flap, Flap: takes flight ignoring terrain",
-   "edge": 8.4,
-   "se": 0.9,
+   "edge": 9.7,
+   "se": 0.7,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1577,
-     "edge": 9.0
-    },
     {
      "patch": "16.22",
      "games": 1508,
@@ -1046,15 +1046,20 @@
     },
     {
      "patch": "16.23",
-     "games": 229,
-     "edge": 9.4
+     "games": 3372,
+     "edge": 10.2
+    },
+    {
+     "patch": "16.24",
+     "games": 305,
+     "edge": 13.4
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00039
+   "pick": 0.00018
   },
   "Syndra": {
    "spells": [
@@ -1066,14 +1071,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash or blink in Q/W/E/R",
-   "edge": 3.8,
-   "se": 1.2,
+   "edge": 4.7,
+   "se": 1.1,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 265,
-     "edge": 4.8
-    },
     {
      "patch": "16.22",
      "games": 1291,
@@ -1081,15 +1081,20 @@
     },
     {
      "patch": "16.23",
-     "games": 113,
-     "edge": -0.5
+     "games": 685,
+     "edge": 5.0
+    },
+    {
+     "patch": "16.24",
+     "games": 99,
+     "edge": 11.8
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00036
+   "pick": 0.00012
   },
   "Taric": {
    "spells": [
@@ -1101,14 +1106,9 @@
    "key": "",
    "ability": "",
    "kit": "",
-   "edge": 0.2,
-   "se": 0.6,
+   "edge": 0.3,
+   "se": 0.5,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 3791,
-     "edge": -0.8
-    },
     {
      "patch": "16.22",
      "games": 4094,
@@ -1116,15 +1116,20 @@
     },
     {
      "patch": "16.23",
-     "games": 285,
-     "edge": 2.8
+     "games": 4232,
+     "edge": -0.5
+    },
+    {
+     "patch": "16.24",
+     "games": 1332,
+     "edge": 0.8
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00544
+   "pick": 0.00631
   },
   "Teemo": {
    "spells": [
@@ -1136,14 +1141,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash or blink; W Move Quick is speed only",
-   "edge": 3.7,
-   "se": 0.8,
+   "edge": 4.8,
+   "se": 0.6,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1884,
-     "edge": 3.8
-    },
     {
      "patch": "16.22",
      "games": 2086,
@@ -1151,15 +1151,20 @@
     },
     {
      "patch": "16.23",
-     "games": 157,
-     "edge": 5.4
+     "games": 3369,
+     "edge": 5.2
+    },
+    {
+     "patch": "16.24",
+     "games": 999,
+     "edge": 6.2
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00023
+   "pick": 0.00046
   },
   "Tristana": {
    "spells": [
@@ -1171,14 +1176,9 @@
    "key": "W",
    "ability": "Rocket Jump",
    "kit": "Rocket Jump: propels her to a distant location",
-   "edge": 5.0,
-   "se": 0.8,
+   "edge": 6.0,
+   "se": 0.7,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1810,
-     "edge": 6.9
-    },
     {
      "patch": "16.22",
      "games": 1837,
@@ -1186,15 +1186,20 @@
     },
     {
      "patch": "16.23",
-     "games": 144,
-     "edge": -1.8
+     "games": 2909,
+     "edge": 6.1
+    },
+    {
+     "patch": "16.24",
+     "games": 784,
+     "edge": 11.3
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00043
+   "pick": 0.00075
   },
   "TwistedFate": {
    "spells": [
@@ -1206,14 +1211,9 @@
    "key": "",
    "ability": "",
    "kit": "R Gate teleports after 1.5 s, no instant escape",
-   "edge": 5.4,
-   "se": 0.9,
+   "edge": 5.5,
+   "se": 0.8,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 552,
-     "edge": 5.7
-    },
     {
      "patch": "16.22",
      "games": 1973,
@@ -1221,22 +1221,27 @@
     },
     {
      "patch": "16.23",
-     "games": 185,
-     "edge": -1.3
+     "games": 1409,
+     "edge": 4.6
+    },
+    {
+     "patch": "16.24",
+     "games": 251,
+     "edge": 7.1
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.0003
+   "pick": 0.00014
   },
   "Urgot": {
    "spells": [
     6,
     32
    ],
-   "verdict": "mixed",
+   "verdict": "holds",
    "template": null,
    "key": "",
    "ability": "",
@@ -1245,26 +1250,26 @@
    "se": 0.3,
    "patches": [
     {
-     "patch": "16.21",
-     "games": 11070,
-     "edge": 0.6
-    },
-    {
      "patch": "16.22",
      "games": 17798,
      "edge": 1.6
     },
     {
      "patch": "16.23",
-     "games": 1408,
-     "edge": -0.2
+     "games": 15925,
+     "edge": 0.7
+    },
+    {
+     "patch": "16.24",
+     "games": 4222,
+     "edge": 0.4
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00818
+   "pick": 0.00819
   },
   "Viktor": {
    "spells": [
@@ -1276,14 +1281,9 @@
    "key": "",
    "ability": "",
    "kit": "no dash or blink in Q/W/E/R",
-   "edge": 5.2,
-   "se": 0.9,
+   "edge": 5.9,
+   "se": 1.0,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 971,
-     "edge": 6.3
-    },
     {
      "patch": "16.22",
      "games": 1644,
@@ -1291,34 +1291,34 @@
     },
     {
      "patch": "16.23",
-     "games": 125,
-     "edge": -0.8
+     "games": 500,
+     "edge": 6.0
+    },
+    {
+     "patch": "16.24",
+     "games": 110,
+     "edge": 17.4
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00037
+   "pick": 0.00014
   },
   "Vladimir": {
    "spells": [
     6,
     32
    ],
-   "verdict": "mixed",
+   "verdict": "tie",
    "template": null,
    "key": "",
    "ability": "",
    "kit": "",
    "edge": 0.5,
-   "se": 0.2,
+   "se": 0.1,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 38940,
-     "edge": 0.4
-    },
     {
      "patch": "16.22",
      "games": 48456,
@@ -1326,15 +1326,20 @@
     },
     {
      "patch": "16.23",
-     "games": 4087,
-     "edge": -0.4
+     "games": 59659,
+     "edge": 0.4
+    },
+    {
+     "patch": "16.24",
+     "games": 13558,
+     "edge": 0.1
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.0121
+   "pick": 0.01173
   },
   "Xayah": {
    "spells": [
@@ -1346,14 +1351,9 @@
    "key": "",
    "ability": "",
    "kit": "R Featherstorm is untargetable in place, no dash",
-   "edge": 6.5,
-   "se": 1.0,
+   "edge": 5.1,
+   "se": 1.1,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 876,
-     "edge": 8.0
-    },
     {
      "patch": "16.22",
      "games": 1561,
@@ -1361,34 +1361,34 @@
     },
     {
      "patch": "16.23",
-     "games": 131,
-     "edge": 6.1
+     "games": 472,
+     "edge": 3.2
+    },
+    {
+     "patch": "16.24",
+     "games": 136,
+     "edge": 6.6
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00048
+   "pick": 0.00022
   },
   "Yorick": {
    "spells": [
     6,
     32
    ],
-   "verdict": "holds",
-   "template": "stick",
+   "verdict": "mixed",
+   "template": null,
    "key": "",
    "ability": "",
    "kit": "no dash in Q/W/E/R",
-   "edge": 1.9,
+   "edge": 2.4,
    "se": 0.6,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 3263,
-     "edge": 0.6
-    },
     {
      "patch": "16.22",
      "games": 3477,
@@ -1396,15 +1396,20 @@
     },
     {
      "patch": "16.23",
-     "games": 185,
-     "edge": 3.2
+     "games": 2902,
+     "edge": 2.9
+    },
+    {
+     "patch": "16.24",
+     "games": 719,
+     "edge": -2.9
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.0051
+   "pick": 0.00623
   },
   "Yunara": {
    "spells": [
@@ -1416,14 +1421,9 @@
    "key": "E",
    "ability": "Kanmei's Steps",
    "kit": "Kanmei's Steps: Move Speed and Ghosted; a dash in her R state",
-   "edge": 6.6,
-   "se": 0.8,
+   "edge": 6.2,
+   "se": 0.9,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1227,
-     "edge": 8.2
-    },
     {
      "patch": "16.22",
      "games": 2069,
@@ -1431,15 +1431,20 @@
     },
     {
      "patch": "16.23",
-     "games": 163,
-     "edge": 5.8
+     "games": 680,
+     "edge": 7.9
+    },
+    {
+     "patch": "16.24",
+     "games": 160,
+     "edge": 5.5
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.00047
+   "pick": 0.00021
   },
   "Zac": {
    "spells": [
@@ -1451,14 +1456,9 @@
    "key": "",
    "ability": "",
    "kit": "",
-   "edge": 0.6,
+   "edge": -0.1,
    "se": 0.5,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 4094,
-     "edge": 0.7
-    },
     {
      "patch": "16.22",
      "games": 4149,
@@ -1466,34 +1466,34 @@
     },
     {
      "patch": "16.23",
-     "games": 199,
-     "edge": 0.9
+     "games": 3508,
+     "edge": -0.8
+    },
+    {
+     "patch": "16.24",
+     "games": 845,
+     "edge": -0.1
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00236
+   "pick": 0.00302
   },
   "Zed": {
    "spells": [
     6,
     7
    ],
-   "verdict": "mixed",
+   "verdict": "holds",
    "template": null,
    "key": "",
    "ability": "",
    "kit": "",
-   "edge": 0.8,
-   "se": 0.4,
+   "edge": 3.3,
+   "se": 0.5,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 7270,
-     "edge": 0.7
-    },
     {
      "patch": "16.22",
      "games": 6402,
@@ -1501,34 +1501,34 @@
     },
     {
      "patch": "16.23",
-     "games": 232,
-     "edge": -1.4
+     "games": 3363,
+     "edge": 7.5
+    },
+    {
+     "patch": "16.24",
+     "games": 597,
+     "edge": 3.4
     }
    ],
    "usual": [
     4,
     32
    ],
-   "pick": 0.00055
+   "pick": 0.00044
   },
   "Ziggs": {
    "spells": [
     6,
     21
    ],
-   "verdict": "mixed",
-   "template": null,
+   "verdict": "holds",
+   "template": "escape",
    "key": "W",
    "ability": "Satchel Charge",
    "kit": "Satchel Charge: Ziggs is also knocked away, takes no damage",
-   "edge": 1.7,
-   "se": 0.9,
+   "edge": 3.5,
+   "se": 0.7,
    "patches": [
-    {
-     "patch": "16.21",
-     "games": 1384,
-     "edge": 2.5
-    },
     {
      "patch": "16.22",
      "games": 1649,
@@ -1536,15 +1536,20 @@
     },
     {
      "patch": "16.23",
-     "games": 148,
-     "edge": -1.5
+     "games": 2315,
+     "edge": 4.3
+    },
+    {
+     "patch": "16.24",
+     "games": 653,
+     "edge": 6.3
     }
    ],
    "usual": [
     4,
     6
    ],
-   "pick": 0.0004
+   "pick": 0.0006
   }
  }
 }

@@ -18,6 +18,7 @@
   "checks": ["live_patch", "app_data", "engine_data"],
   "engine_data": {
     "_doc": "check_engine_data (hidden-issue sweep 2026-12-14). rebuild: engine tables built only from committed data, rebuilt and compared on every run (script, the function returning the table, extra import paths). scripts: where a patch-labelled file comes from, for the issue text. accept: files allowed to name an older patch, with the reason.",
+    "dirs": ["web/src/data", "data/estimates"],
     "rebuild": {
       "item-real-lead.json": {"script": "research/calibration/real_lead.py", "fn": "build", "path": ["data/aramhex"]},
       "core-strictness.json": {"script": "data/estimates/core_strictness.py", "fn": "build"},
@@ -29,6 +30,8 @@
       "item-purpose.json": "research/item-purpose/fit_purpose.py",
       "item-sim.json": "web/scripts/build_item_sim.py"
     },
-    "accept": {}
+    "accept": {
+      "kit_relations.json": "research only: nothing on the site, the engine or the apps reads it"
+    }
   }
 }

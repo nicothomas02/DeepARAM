@@ -98,8 +98,8 @@ def check_engine_data(cfg):
     merge queue's archive gate, so this only flags drift:
     (1) the tables built only from committed data (cfg "rebuild") are rebuilt here and compared with the committed
         file;
-    (2) every other engine file that names the patch it was made on ("patch"/"patches") must name the site's patch,
-        unless cfg "accept" says why not."""
+    (2) every other engine or site table that names the patch it was made on ("patch"/"patches"), in cfg "dirs"
+        (web/src/data, data/estimates), must name the site's patch, unless cfg "accept" says why not."""
     import importlib.util
     out = []
     data = os.path.join(ROOT, "web/src/data")
@@ -123,11 +123,13 @@ def check_engine_data(cfg):
         except Exception as e:
             out.append(("error:data:" + f, f"**Engine data**: `{f}` could not be rebuilt ({str(e)[:120]})"))
     accept = cfg.get("accept", {})
-    for f in sorted(os.listdir(data)):
+    files = [(d, f) for d in cfg.get("dirs", ["web/src/data"]) if os.path.isdir(os.path.join(ROOT, d))
+             for f in sorted(os.listdir(os.path.join(ROOT, d)))]
+    for folder, f in files:
         if not f.endswith(".json") or f in cfg.get("rebuild", {}) or f in accept:
             continue
         try:
-            d = json.load(open(os.path.join(data, f)))
+            d = json.load(open(os.path.join(ROOT, folder, f)))
         except ValueError:
             continue
         if not isinstance(d, dict):
@@ -136,7 +138,7 @@ def check_engine_data(cfg):
         ps = re.findall(r"\d+\.\d+", json.dumps(named)) if named else []
         if ps and max(map(key, ps)) < key(site):
             hint = cfg.get("scripts", {}).get(f)
-            out.append(("data:" + f, f"**Engine data**: `web/src/data/{f}` was made on {max(ps, key=key)} but the site is on {site}"
+            out.append(("data:" + f, f"**Generated data**: `{folder}/{f}` was made on {max(ps, key=key)} but the site is on {site}"
                         + (f"; its script: `{hint}`" if hint else "") + " (or add it to freshness.json engine_data.accept with the reason)"))
     return out
 

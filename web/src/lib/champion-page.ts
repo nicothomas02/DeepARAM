@@ -70,11 +70,11 @@ let augmentFreeCache: AugmentFree | null | undefined;
  *  (research/selection-bias/item-situation-offsets-clear.json: shift z >= 3, or >= 2 with both archive halves
  *  agreeing), in win-rate points, on its win rate before its DeepScore, as the engine's real lead already does
  *  (research/calibration/real_lead.py): Morellonomicon +2.0, Mortal Reminder +2.1, Thornmail +1.9. Shown win rates
- *  stay the real ones. The same file's other items (Randuin's +3.6, Blade of the Ruined King +1.4, Rabadon's -0.9)
- *  are left for Nico's call: they move far more scores. */
+ *  stay the real ones. Since 2026-12-14 (card default "Yes, all measured items", one general rule rather than an
+ *  anti-heal exception) every item in that file takes its offset: also Randuin's +3.6 (bought into crit teams), Blade of
+ *  the Ruined King +1.4 (into tanks) and Rabadon's -0.9 (bought when ahead). */
 const SITUATION = (readRepoJson<{ offsets: Record<string, { offset: number }> }>("research/selection-bias/item-situation-offsets-clear.json")?.offsets ?? {}) as Record<string, { offset: number }>;
-export const situationOffset = (item: number): number =>
-  /\bWounds\b/.test(itemDescription(item % 10000) ?? "") ? (SITUATION[String(item % 10000)]?.offset ?? 0) : 0;
+export const situationOffset = (item: number): number => SITUATION[String(item % 10000)]?.offset ?? 0;
 const augmentFreeOf = (id: number) =>
   (augmentFreeCache === undefined
     ? (augmentFreeCache = readRepoJson<{ champions: AugmentFree }>("data/estimates/augment_free.json")?.champions ?? null)

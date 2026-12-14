@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildOrder, buildTabStyles, championPage, OWN_ITEM_SHARE, PICK_FLOOR_BUFFER, previousShare, RECOMMENDED_MIN_PICK, recommendedFloor, scoreRows, STYLE_CONTEND_SHARE } from "@/lib/champion-page";
+import { buildOrder, buildTabStyles, championPage, OWN_ITEM_SHARE, PICK_FLOOR_BUFFER, previousShare, RECOMMENDED_MIN_PICK, recommendedFloor, scoreRows, STYLE_CONTEND_SHARE, situationOffset } from "@/lib/champion-page";
 import cardSlotSwaps from "@/data/card-slot-swaps.json";
 import championIds from "@/data/champion-ids.json";
 import { champList } from "@/lib/champions";
@@ -490,6 +490,17 @@ describe("augment-driven cores", () => {
 });
 
 // pickFloorBuffer (hidden-issue sweep 2026-12-14): the 2% floor keeps the side an item was on last patch within 10% of it.
+describe("situation offsets", () => {
+  it("gives every measured item its selection offset and nothing to the rest", () => {
+    const clear = readRepoJson<{ offsets: Record<string, { offset: number }> }>("research/selection-bias/item-situation-offsets-clear.json")!.offsets;
+    expect(Object.keys(clear).length).toBeGreaterThan(0);
+    for (const [id, o] of Object.entries(clear)) expect(situationOffset(Number(id))).toBe(o.offset);
+    // owned forms map to the base item; an unmeasured item gets none
+    expect(situationOffset(223165)).toBe(clear["3165"].offset);
+    expect(situationOffset(3031)).toBe(0);
+  });
+});
+
 describe("pick floor buffer", () => {
   it("lets last patch's 2%+ items stay down to 1.8% and asks new ones for 2.2%", () => {
     // Tahm Kench's Heartsteel: held by most of his players every patch
