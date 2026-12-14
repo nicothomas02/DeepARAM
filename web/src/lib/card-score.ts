@@ -173,6 +173,17 @@ export function augmentPrior(lists: Record<string, LeadRow[]>): AugmentPrior {
   return (champion, id) => out.get(`${champion}:${id}`) ?? all.get(id) ?? 0;
 }
 
+/** Each priorLeads score's own standard error, as a win-rate fraction: the shrunk lead's posterior spread
+ *  (sqrt(k v), k = tau2 / (tau2 + v), the same k priorLeads shrinks by) times the fit's carry-over. The raw win rate's
+ *  error sqrt(v) overstates it: the score already pulled the noisy part toward the prior. nearTies (engine) compares
+ *  two cards' scores with these. Empty when priorLeads is. */
+export function priorLeadErrors(list: LeadRow[], mu: (id: number) => number, fit: Fit): Map<number, number> {
+  if (!list.length || !list.every((r) => r.games > 0)) return new Map();
+  const ls = leadsOf(list);
+  const tau2 = trueSpread(ls.map((r) => r.lead - mu(r.id)), ls.map((r) => r.v));
+  return new Map(ls.map((r) => [r.id, fit.b * Math.sqrt((tau2 / (tau2 + r.v)) * r.v)]));
+}
+
 /** A projected lead (patch day, 2026-12-10) for an augment with no games on this champion yet, on priorLeads' scale,
  *  so a new augment gets a Projected DeepScore while the rest of the list keeps its real-games ranking: the
  *  simulator's lead for it (`sim`, win-rate fraction; data/estimates/augment_projected.json), else how it leads on the
