@@ -25,4 +25,12 @@ describe("augment context chips data", () => {
         for (const m of mixes) for (const s of [m.from, m.to]) expect(s.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 1);
       }
   });
+  it("leaves the lobby-measured damage shift and build counts off the public page (2026-12-14)", () => {
+    for (const alias of ["Ahri", "Zeri", "Jinx"])
+      for (const v of Object.values(augmentContext(alias) ?? {})) {
+        expect(v.mix).toBeUndefined();
+        expect(v.builds).toBeUndefined();
+        expect(v.from).toBeUndefined();
+      }
+  });
 });

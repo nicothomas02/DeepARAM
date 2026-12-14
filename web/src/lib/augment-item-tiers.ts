@@ -121,16 +121,17 @@ export function augmentItemLists(): AugmentItemList[] {
       games: a.games,
       spread: a.spread,
       items: rows.map((r, k) => {
-        const holders = r.archive?.holders ?? r.pair?.holders ?? 0;
         return {
           ...r.it,
           score: g[k].deepScore,
           tier: g[k].tier,
           rank: place.get(k)!,
           fits: r.fits,
-          built: r.pair ? r.pair.rate : r.archive && holders ? r.archive.built / holders : null,
-          base: r.pair ? r.pair.base : r.archive ? r.archive.base : null,
-          confirmed: !!r.pair,
+          // Holder shares and the confirmed-follow mark are counted in the owner's recorded lobbies: off the public
+          // site (Nico 2026-12-14). The real-data check above still gates which lists show.
+          built: null,
+          base: null,
+          confirmed: false,
           projected: !!r.projected,
         };
       }),

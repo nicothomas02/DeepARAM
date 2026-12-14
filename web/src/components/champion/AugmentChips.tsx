@@ -64,8 +64,8 @@ function StatList({ s, keys }: { s: Partial<Record<Stat, number>>; keys: Stat[] 
 
 export default function AugmentChips({ c }: { c: AugmentContext }) {
   const t = useT(NS);
-  const builds = (n: number, from: string) =>
-    from === "holders" ? t("the average over {n} real builds of players who took it", { n }) : t("the average over {n} real builds of this champion", { n });
+  // No build count or holder split: both are counted in the owner's recorded lobbies (lib/augment-context.ts).
+  const builds = () => t("averaged over real builds");
   const statText = (s: Partial<Record<Stat, number>>, keys: Stat[]) => keys.map((k) => `${signed(s[k] ?? 0)} ${STAT_LABEL[k]}`).join(", ");
   const chips: ReactNode[] = [];
   if (c.forms) {
@@ -73,7 +73,7 @@ export default function AugmentChips({ c }: { c: AugmentContext }) {
     const keys = topStats({ ad: big.ad, ap: big.ap, hp: big.hp });
     const tip = t("Rolls a form each fight. Big: {big} at level 18, {builds}. Small: +{ah} ability haste and +{ms}% move speed.", {
       big: statText(big, keys),
-      builds: builds(c.builds ?? 0, c.from ?? "all"),
+      builds: builds(),
       ah: c.forms.small.ah,
       ms: Math.round(c.forms.small.ms * 100),
     });
@@ -89,20 +89,18 @@ export default function AugmentChips({ c }: { c: AugmentContext }) {
       </Chip>,
     );
   }
-  const mix = c.mix ?? c.sim?.mix;
+  // Only the Simulator's damage-type shift: the one measured in real games is lobby data (lib/augment-context.ts).
+  const mix = c.sim?.mix;
   if (mix) {
-    const est = !c.mix;
     let i = 0;
     for (let k = 1; k < 3; k++) if (Math.abs(mix.to[k] - mix.from[k]) > Math.abs(mix.to[i] - mix.from[i])) i = k;
     const d = Math.round((mix.to[i] - mix.from[i]) * 100);
     const type = t(TYPES[i] === "physical" ? "physical damage" : TYPES[i] === "magic" ? "magic damage" : "true damage");
-    const v = { type, from: Math.round(mix.from[i] * 100), to: Math.round(mix.to[i] * 100), n: c.mix?.n ?? 0 };
-    const tip = est
-      ? `${EST} ${t("Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.", v)}`
-      : t("Share of this champion's damage that is {type}: {from}% without it, {to}% with it, in {n} real games with it.", v);
+    const v = { type, from: Math.round(mix.from[i] * 100), to: Math.round(mix.to[i] * 100) };
+    const tip = `${EST} ${t("Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.", v)}`;
     chips.push(
       <Chip key="mix" tip={tip} cls="cp-aug-chip-mix">
-        {est && <i>{EST}</i>}
+        <i>{EST}</i>
         <span className="cp-aug-chip-bar" aria-hidden="true">
           {mix.to.map((x, k) => (
             <span key={k} data-k={TYPES[k]} style={{ flexGrow: Math.max(x, 0.001) }} />
@@ -118,7 +116,7 @@ export default function AugmentChips({ c }: { c: AugmentContext }) {
     const keys = topStats(c.stat);
     if (keys.length)
       chips.push(
-        <Chip key="stat" tip={t("{stats} at level 18, {builds}.", { stats: statText(c.stat, keys), builds: builds(c.builds ?? 0, c.from ?? "all") })} cls="cp-aug-chip-gain">
+        <Chip key="stat" tip={t("{stats} at level 18, {builds}.", { stats: statText(c.stat, keys), builds: builds() })} cls="cp-aug-chip-gain">
           <StatList s={c.stat} keys={keys} />
         </Chip>,
       );

@@ -520,5 +520,6 @@
  "Different core items": "ไอเทมหลักต่างกัน",
  "Misses an item most players finish": "ขาดไอเทมที่ผู้เล่นส่วนใหญ่ทำเสร็จ",
  "Lost on the slot-by-slot item picks": "แพ้ในการเลือกไอเทมทีละช่อง",
- "The build at the top, with other boots": "บิลด์ด้านบน แต่รองเท้าต่างกัน"
+ "The build at the top, with other boots": "บิลด์ด้านบน แต่รองเท้าต่างกัน",
+ "averaged over real builds": "เฉลี่ยจากบิลด์จริง"
 }

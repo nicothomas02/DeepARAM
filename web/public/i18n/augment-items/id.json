@@ -32,5 +32,6 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Proyeksi: DeepScore-nya jika pemegangnya membangun item yang cocok dengannya (ditampilkan), dari performanya pada champion yang biasanya membangun item itu. Kebanyakan pemegang belum membangunnya.",
  "Most popular": "Paling populer",
  "The best by DeepScore: the items this augment adds the most to.": "Terbaik menurut DeepScore: item yang paling banyak ditambah nilainya oleh augment ini.",
- "What most of the augment's holders build.": "Yang dibangun sebagian besar pemegang augment ini."
+ "What most of the augment's holders build.": "Yang dibangun sebagian besar pemegang augment ini.",
+ "The items {augment} makes better for the champions who take it, simulated: their usual build with and without each item, with and without the augment.": "Item yang dibuat lebih baik oleh {augment} untuk champion yang mengambilnya, disimulasikan: build biasa mereka dengan dan tanpa tiap item, dengan dan tanpa augment."
 }

@@ -32,5 +32,6 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "予測：相性の良いアイテム（表示）を作った場合の DeepScore。それらを普段作るチャンピオンでの成績から算出。多くの使用者はまだ作っていません。",
  "Most popular": "人気順",
  "The best by DeepScore: the items this augment adds the most to.": "DeepScore で最良：このオーグメントが最も価値を高めるアイテム。",
- "What most of the augment's holders build.": "このオーグメントの使用者の多くが作るもの。"
+ "What most of the augment's holders build.": "このオーグメントの使用者の多くが作るもの。",
+ "The items {augment} makes better for the champions who take it, simulated: their usual build with and without each item, with and without the augment.": "{augment}を取るチャンピオンにとって、このオーグメントが強くするアイテム（シミュレーション）：いつものビルドで各アイテムあり・なし、オーグメントあり・なしを比較。"
 }

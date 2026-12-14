@@ -4,7 +4,7 @@ import itemFit from "@/data/item-fit.json";
 import { aramhexLatest } from "./aramhex-real";
 import { readRepoJson } from "./repo-data";
 import { whyBest, type WhyData } from "./engine/build-engine";
-import { mechanismProfiles, whatItDoes, type Effect } from "./mechanisms";
+import { mechanismProfiles, type Effect } from "./mechanisms";
 
 // The data behind the build engine's one-line "why it's best" (lib/engine whyBest; research/why-best section 5,
 // Nico approved 2026-11-23). Served at /data/why-best.json for the apps. Facts only, no win rates:
@@ -90,11 +90,8 @@ export function buildWhy(alias: string, ids: number[]): BuildWhy {
     if (!r) continue;
     if (r.kind === "follow") out.follow.push(id);
     else if (r.kind === "kit") out.lines.push({ id, kit: cached.kit[String(base(id))] as BuildWhy["lines"][number]["kit"] });
-    else if (r.kind === "does") {
-      // Only a gain is a reason to buy it: "-8% healing" (Hubris) explains nothing (2026-11-23, told the engine thread).
-      const effects = whatItDoes("items", base(id), { max: 5 }).filter((e) => e.n.startsWith(e.metric === "deaths" ? "-" : "+")).slice(0, 1);
-      if (effects.length) out.lines.push({ id, effects });
-    }
+    // "does" reasons ("+91% damage") are measured in the owner's recorded lobbies (lib/mechanisms.ts), so the public
+    // page leaves them out (Nico 2026-12-14: nothing from his games or lobbies on the public site). The apps keep them.
   }
   return out;
 }

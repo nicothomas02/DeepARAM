@@ -575,5 +575,6 @@
  "Different core items": "コアアイテムが違う",
  "Misses an item most players finish": "ほとんどのプレイヤーが完成させるアイテムがない",
  "Lost on the slot-by-slot item picks": "スロットごとのアイテム選びで外れた",
- "The build at the top, with other boots": "上のビルド（ブーツ違い）"
+ "The build at the top, with other boots": "上のビルド（ブーツ違い）",
+ "averaged over real builds": "実際のビルドの平均"
 }

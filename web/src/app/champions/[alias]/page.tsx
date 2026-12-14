@@ -66,7 +66,6 @@ import {
   RatedCells,
   Row,
   signed,
-  SkillCells,
   SlotChip,
   tone,
 } from "@/components/champion/Ranked";
@@ -95,14 +94,13 @@ import {
   type SpellRow,
 } from "@/lib/fill";
 import { itemClasses, itemRecipe, itemTier, rewardItems } from "@/lib/items";
-import { championAugmentStages, championEstimates } from "@/lib/estimates";
+import { championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byPicks, offeredAlone, publicOrder, rankedAugments } from "@/lib/champion-augments";
 import { championPairOdds } from "@/lib/champion-pair-odds";
 import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
 import TipButton, { Mark, type TipPart } from "@/components/TipButton";
 import { unlocksFor } from "@/lib/unlocks";
-import { tiedWith } from "@/lib/build-plan";
 import { CARD_GAP_TEXT, cardGaps, cardRowIndex, type CardGap } from "@/lib/card-vs-table";
 import { mustHave } from "@/lib/engine/build-engine";
 import { DeepScoreInline } from "@/components/DeepScore";
@@ -206,6 +204,19 @@ const vsAvg = (key: string, d: number) =>
 // DeepScore ranks these lists; it rewards a win rate above the champion's own, so the win rate boost sits beside it.
 const SCORED_COLS = ["DeepScore", "Win rate boost", "Win rate", "Pick rate"];
 function ScoredCells({ r }: { r: ItemRow }) {
+  // A boot start from the recorded lobbies (lib/card-score.ts ItemRow.estimated): listed and ranked, but its numbers
+  // are the owner's lobbies' and stay off the public site (Nico 2026-12-14).
+  if (r.estimated)
+    return (
+      <>
+        <div className="cp-cell">
+          <b>–</b>
+        </div>
+        <Cell value="–" label="Win rate boost" />
+        <Cell value="–" label="Win rate" />
+        <Cell value="–" label="Pick rate" />
+      </>
+    );
   return (
     <>
       <div className="cp-cell">
@@ -596,8 +607,8 @@ export default async function ChampionPage({
   const critItems = new Set(Object.entries(damageTypes().items).filter(([, tags]) => tags.includes("crit")).map(([id]) => Number(id)));
   // Each augment's Tier List DeepScore across all champions, for the table's "vs all champions" marker.
   const everywhere = SHOW_AUGMENT_SCORES ? Object.fromEntries(augmentTiers().map((x) => [x.id, x.deepScore])) : undefined;
-  // Each augment's share of this champion's picks at the 1st to 4th augment pick (estimated).
-  const pickStages = championAugmentStages(p.augments);
+  // No per-pick shares (1st to 4th augment pick) on the public page: their timing is counted in the owner's recorded
+  // lobbies (lib/estimates.ts championAugmentStages), which stay off the public site (Nico 2026-12-14).
   const augRows = p.augments
     .map((a) => ({
       ...a,
@@ -606,7 +617,6 @@ export default async function ChampionPage({
       ...(SHOW_AUGMENT_WIN_RATES ? {} : { winRate: undefined }),
       // Pooled numbers feed the two scores below and stay off the page.
       pooled: undefined,
-      stages: pickStages.get(a.id),
       // The DeepScore itself is the owner's in the pick rate view (AugmentTable fetches it after sign-in).
       deepScore: SHOW_AUGMENT_SCORES ? scores.get(a.id) : undefined,
       // No games with it yet (a new patch's new augment): its DeepScore is projected, or missing where nothing projects
@@ -812,9 +822,6 @@ export default async function ChampionPage({
           <T ns={NS}>Best skill order</T> <EstMark />
         </h4>
         <Keys keys={skill.max} labels={rankUpLabels(c.alias)} />
-        <div className="cp-mini">
-          <SkillCells r={skill} />
-        </div>
       </div>
     );
   // The card's tiles for one build, in the order Nico set (2026-12-05): the full build with its starter, then a style's
@@ -1545,17 +1552,11 @@ export default async function ChampionPage({
           {p.skills.length > 0 && (
             <Panel
               title="Skill order"
-              count={p.skills.length}
               note={
-                <>
-                  {/* The orders come from the players in recorded lobbies (lib/skill-orders.ts), not the champion's
-                      whole game count: say how many, so a 92% pick rate beside "Few games" reads right (sweep 2026-12-06). */}
-                  <T ns={NS} v={{ n: p.skills.reduce((t, s) => t + (s.games ?? 0), 0).toLocaleString("en-US") }}>
-                    {"Max order, then the most common level-by-level order. From {n} players in recorded games."}
-                  </T>
-                  {" "}
-                  <EstMark />
-                </>
+                // The orders are ranked on the owner's recorded lobbies (lib/skill-orders.ts). Their numbers (win rate,
+                // pick rate, players) stay off the public site (Nico 2026-12-14: nothing from his games or lobbies is
+                // shown publicly); the order and the ranking stay.
+                <EstMark />
               }
             >
               {/* Nico's order (Katarina, Kayn: a split, then the max) and the orders an augment switches to; the hero's
@@ -1585,17 +1586,12 @@ export default async function ChampionPage({
                   ))}
                 </div>
               )}
-              <Head what="Max order" className="cp-skill" />
-              <ShowMore total={p.skills.length} limit={5}>
-                {p.skills.map((s, i) => (
-                  <Row key={i} rank={i + 1} cells={<SkillCells r={s} />} className="cp-skill" pick={!pinnedSkill && !!glanceSkill && sameOrder(s.max, glanceSkill.max)}>
+              <Head what="Max order" className="cp-skill" cols={[]} />
+              {/* Only the site's pick: the other orders and their ranking are a readout of the recorded lobbies. */}
+              <ShowMore total={1} limit={5}>
+                {p.skills.slice(0, 1).map((s, i) => (
+                  <Row key={i} rank={i + 1} cols={0} cells={null} className="cp-skill" pick={!pinnedSkill && !!glanceSkill && sameOrder(s.max, glanceSkill.max)}>
                     <Keys keys={s.max} labels={rankUpLabels(c.alias)} />
-                    {/* "≈ #1" (site review 2026-12-12: a bare "Tied" didn't say with what), the words on hover or tap. */}
-                    {i > 0 && tiedWith(p.skills[0], s) && (
-                      <TipButton className="cp-tied" parts={[{ t: "Tied with #1" }, { t: "Within noise of the top pick: either is fine." }]}>
-                        <span aria-hidden="true">≈ #1</span>
-                      </TipButton>
-                    )}
                     {s.levels.length > 0 && (
                       <span
                         className="cp-levels"

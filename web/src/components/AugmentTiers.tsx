@@ -84,6 +84,9 @@ export default function AugmentTiers({
         return o ? { ...r, lift: o.lift, edge: o.edge, spread: o.spread, best: o.best, win_rate: o.wr, deepScore: o.score ?? r.deepScore } : r;
       })
     : rows;
+  // The pick filter only where rows carry their picks (the public Tier List leaves them out: counted in the owner's
+  // recorded lobbies, Nico 2026-12-14).
+  const hasStages = rows.some((r) => String(r.stages ?? "") !== "");
   const shown = allRows.filter(
     (a) =>
       (!rarity || String(a.tier).toLowerCase() === rarity) &&
@@ -92,6 +95,7 @@ export default function AugmentTiers({
           .split(",")
           .includes(style)) &&
       (!stage ||
+        !hasStages ||
         String(a.stages ?? "")
           .split(",")
           .includes(stage)),
@@ -112,13 +116,15 @@ export default function AugmentTiers({
               </button>
             ))}
           </div>
-          <div className="helper-threats" role="group" aria-label={t("Augment pick")}>
-            {PICKS.map(([k, l]) => (
-              <button key={k || "any"} type="button" className="chip-toggle" aria-pressed={stage === k} onClick={() => pick("pick", k)}>
-                {t(l)}
-              </button>
-            ))}
-          </div>
+          {hasStages && (
+            <div className="helper-threats" role="group" aria-label={t("Augment pick")}>
+              {PICKS.map(([k, l]) => (
+                <button key={k || "any"} type="button" className="chip-toggle" aria-pressed={stage === k} onClick={() => pick("pick", k)}>
+                  {t(l)}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="helper-threats" role="group" aria-label={t("Build style")}>
             <button type="button" className="chip-toggle" aria-pressed={style === ""} onClick={() => pick("style", "")}>
               {t("Any style")}

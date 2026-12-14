@@ -3543,3 +3543,19 @@ button.cp-avoid-tag {
   left: 0;
   right: auto;
 }
+/* Tables with no number columns (Skill order: its numbers come from the owner's recorded lobbies and stay off the
+   public site, Nico 2026-12-14). */
+.cp-th[data-cols="0"],
+.cp-row[data-cols="0"],
+.cp-th.cp-skill[data-cols="0"],
+.cp-row.cp-skill[data-cols="0"] {
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+}
+@media (max-width: 560px) {
+  .cp-th[data-cols="0"],
+  .cp-row[data-cols="0"],
+  .cp-th.cp-skill[data-cols="0"],
+  .cp-row.cp-skill[data-cols="0"] {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+}

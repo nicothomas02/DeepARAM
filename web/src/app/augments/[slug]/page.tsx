@@ -8,7 +8,6 @@ import { augmentBySlug, augmentPages } from "@/lib/augments";
 import { livePatch } from "@/lib/highlights";
 import { pageMeta } from "@/lib/meta";
 import { readRepoJson } from "@/lib/repo-data";
-import { augmentStages, rarityOdds } from "@/lib/estimates";
 import Synergies from "@/components/Synergies";
 import { augmentSynergies, fewGames, publicSynergies } from "@/lib/synergies";
 import ShareButton from "@/components/ShareButton";
@@ -19,7 +18,6 @@ import { patchName } from "@/lib/patch-name";
 import { augmentRanges } from "@/lib/stat-ranges";
 import { RangePicker, RangeView } from "@/components/StatRange";
 import AugmentDeepScore from "@/components/AugmentDeepScore";
-import { whatItDoes } from "@/lib/mechanisms";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
@@ -79,12 +77,10 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
   if (!a) notFound();
   const patch = livePatch() && patchName(livePatch());
   const offer = odds(a.tier);
-  const stages = augmentStages(a.id);
   // Items it makes better (simulated, lib/augment-item-tiers.ts) replace the Synergies "Items" tab, which only listed
   // what its champions usually build with or without it.
   const betterItems = augmentItemList(a.id);
   const synergies = publicSynergies(augmentSynergies(a.id)).filter((t) => !(betterItems && t.id === "items"));
-  const rarity = rarityOdds(a.tier);
   const score = augmentTiers().find((x) => x.id === a.id);
   // The live patch keeps the page's own numbers; other ranges come from saved patches.
   const { ranges: allRanges, stats: rangeStats } = augmentRanges();
@@ -174,7 +170,6 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                         id={a.id}
                         value={SHOW_AUGMENT_SCORES ? score?.deepScore : undefined}
                         help={AUGMENT_DEEPSCORE_HELP}
-                        effects={whatItDoes("augments", a.id, { shield: /shield/i.test(DESC.augments[String(a.id)] ?? "") })}
                       />
                       {SHOW_AUGMENT_SCORES && score?.rightItems && (
                         // Projected (lib/augment-tiers.ts rightItems): its score with the items it works with, for
@@ -379,38 +374,8 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
             </div>
           </section>
         )}
-        {stages && (
-          <section className="card span-6" data-accent="sim">
-            <div className="card-head">
-              <h2>
-                <T ns="augments">When it&apos;s picked</T>
-              </h2>
-              <EstMark />
-            </div>
-            <div className="rank plain aug-stages">
-              {stages.stages.map((share, k) => (
-                <div key={k} className={k + 1 === stages.usual ? "is-top" : undefined}>
-                  <span className="rank-name">
-                    <T ns="augments" v={{ n: k + 1 }}>
-                      {"Augment {n}"}
-                    </T>
-                  </span>
-                  <span className="rank-v">{pct(share)}</span>
-                  {rarity && (
-                    <span className="rank-v">
-                      <T ns="augments" v={{ pct: pct(rarity.byStage[k]) }}>
-                        {"{pct} of picks here are this rarity"}
-                      </T>
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-            <p className="table-note">
-              <T ns="augments">Share of this augment&apos;s picks at each augment selection, and how often a pick there is of its rarity.</T>
-            </p>
-          </section>
-        )}
+        {/* "When it's picked" (each augment selection's share of its picks, and the rarity odds there) is counted in
+            the owner's recorded lobbies, so it stays off the public site (Nico 2026-12-14). */}
       </div>
       <p className="patch-note">
         {synergies.length === 0 && a.pickers.length > 0 && (

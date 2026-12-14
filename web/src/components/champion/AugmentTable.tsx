@@ -238,7 +238,8 @@ export default function AugmentTable({
       : sort.key;
   const ranked = rows
     .filter((r) => rarity === "all" || r.rarity === rarity)
-    .filter((r) => pick === "any" || (r.stages?.[pick] ?? 0) >= FAIR_SHARE)
+    // A kept pick filter only applies where rows carry their picks (the public page leaves them out, 2026-12-14).
+    .filter((r) => pick === "any" || !rows.some((x) => x.stages) || (r.stages?.[pick] ?? 0) >= FAIR_SHARE)
     .sort((a, b) => {
       const x = a[sortKey];
       const y = b[sortKey];

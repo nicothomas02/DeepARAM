@@ -14,9 +14,9 @@ import DuosTable from "@/components/DuosTable";
 import FullTeams from "@/components/FullTeams";
 import Heartsteel from "@/components/Heartsteel";
 import { heartsteel } from "@/lib/heartsteel";
-import { fullTeams, teamShapes } from "@/lib/teams";
+import { fullTeams } from "@/lib/teams";
 import BuildWho from "@/components/BuildWho";
-import { buildWho } from "@/lib/build-who";
+import { buildWho, publicBuildWho } from "@/lib/build-who";
 import { questPairs } from "@/components/champion/Quests";
 import { archetypeRows, duoVersion, hasDuos } from "@/lib/duos";
 import { augmentHref, augmentPages } from "@/lib/augments";
@@ -32,8 +32,7 @@ import { T } from "@/components/I18n";
 import HowRankings from "@/components/HowRankings";
 import ItemIndex from "@/components/ItemIndex";
 import { itemWords } from "@/lib/item-keywords";
-import { PICK_TAG_SHARE } from "@/lib/augment-policy";
-import { augmentStages, itemEstimate, powerCurveLists } from "@/lib/estimates";
+import { itemEstimate, powerCurveLists } from "@/lib/estimates";
 import { augmentReliance } from "@/lib/augment-reliance";
 import { SIMULATOR_IN_STATS } from "@/lib/sim-policy";
 import { itemPages } from "@/lib/item-pages";
@@ -141,8 +140,8 @@ export default function TierListPage() {
             />
           }
           duos={duos ? <DuosTable archetypes={archetypeRows()} tagInfo={championTagData().info} version={duoVersion()} quests={teamQuests()} /> : undefined}
-          teams={teams.data.length ? <FullTeams data={teams.data} shapes={teamShapes()} tagInfo={championTagData().info} /> : undefined}
-          team={buildWho().antiheal.length ? <BuildWho data={buildWho()} /> : undefined}
+          teams={teams.data.length ? <FullTeams data={teams.data} tagInfo={championTagData().info} /> : undefined}
+          team={buildWho().antiheal.length ? <BuildWho data={publicBuildWho()} /> : undefined}
         />
       ),
     },
@@ -153,17 +152,8 @@ export default function TierListPage() {
     // Public "Top picker": the champion who picks it most. The champion with the biggest win rate boost, and the boost
     // itself, are for the signed-in owner only (lib/owner-view.ts), so no augment win-rate points reach the page.
     const pickerById = new Map(augmentPages().map((p) => [p.id, p.pickers[0]?.id ?? null]));
-    // The augment picks (1st to 4th) where a clear share of an augment's picks happen (estimated, PICK_TAG_SHARE).
-    const picksAt = (id: number) =>
-      (augmentStages(id)?.stages ?? []).flatMap((share, i) => (share >= PICK_TAG_SHARE ? [String(i + 1)] : []));
-    const pickCol = {
-      key: "picks",
-      label: "Augment pick",
-      format: "text" as const,
-      sortable: false,
-      phone: "hide" as const,
-      hint: "Estimated: the augment picks (1st to 4th) where it usually shows up.",
-    };
+    // No "Augment pick" column: when an augment is usually picked (1st to 4th) is counted in the owner's recorded lobbies,
+    // which stay off the public site (Nico 2026-12-14).
     // Same layout as the Champions and Items lists: name, DeepScore (its ring carries the tier letter, so no separate
     // Tier column since 2026-12-05), pick rate, the augment's own columns, Rarity last as the type column.
     const augCols = [
@@ -199,12 +189,12 @@ export default function TierListPage() {
         <>
           <AugmentTiers
             styles={STYLES}
-            columns={[...shownAugCols.slice(0, -1), pickCol]}
+            columns={shownAugCols.slice(0, -1)}
             // Most useful on the left: DeepScore, pick rate, then the augment's own columns and its rarity.
-            advancedColumns={[...shownAugCols.slice(0, -1), pickCol, topPickerCol, augCols[4]]}
+            advancedColumns={[...shownAugCols.slice(0, -1), topPickerCol, augCols[4]]}
             initialSort={SHOW_AUGMENT_SCORES ? "deepScore" : "pick_rate"}
             // The owner's columns add the win rate boost, how it varies by champion and the champion with the biggest boost.
-            ownerColumns={[...ownerAugCols.slice(0, -1), pickCol]}
+            ownerColumns={ownerAugCols.slice(0, -1)}
             ownerAdvancedColumns={[
               ...augCols.slice(0, 2),
               liftCol,
@@ -216,7 +206,6 @@ export default function TierListPage() {
                 hint: "Estimated. How far its win rate boost swings from one champion to another. High means great on some champions and weak on others.",
               },
               augCols[3],
-              pickCol,
               { key: "best", label: "Best champ", format: "champion-icon", sortable: false, hint: "The champion with the highest estimated win rate boost from this augment." },
               augCols[4],
             ]}
@@ -233,8 +222,6 @@ export default function TierListPage() {
                 win_rate: SHOW_AUGMENT_WIN_RATES ? Number(a.win_rate) : (null as unknown as number),
                 pick_rate: Number(a.pick_rate),
                 best: pickerById.get(Number(a.augment_id)) ?? null,
-                picks: picksAt(Number(a.augment_id)).join(" · ") || null,
-                stages: picksAt(Number(a.augment_id)).join(","),
               }))
               // Live augments with no stats yet: listed at the bottom so every augment in the pool shows up.
               .concat(
@@ -251,8 +238,6 @@ export default function TierListPage() {
                     win_rate: null as unknown as number,
                     pick_rate: null as unknown as number,
                     best: null,
-                    picks: picksAt(a.augment_id).join(" · ") || null,
-                    stages: picksAt(a.augment_id).join(","),
                   })),
               )}
             note={

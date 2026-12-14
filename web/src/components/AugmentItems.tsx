@@ -5,14 +5,12 @@ import DataTable, { type Column, type Row } from "@/components/DataTable";
 import type { AugmentItemList } from "@/lib/augment-item-tiers";
 import { getParam, setParams } from "@/lib/url-state";
 import { useNames, useT } from "./I18n";
-import TipButton from "./TipButton";
 
 // The Tier List's Augment items tab (?tab=augment-items, Nico 2026-11-30): pick an augment that changes what to build
 // (Apex Inventor first) and see its items ranked S to D by what the augment adds to them, simulated for the champions
 // who take it (lib/augment-item-tiers.ts). ?aug=<augment page slug> opens one; "By champion" (?aiview=champions) shows
 // each of those champions' own best items with it. Weapon of Destiny keeps its own list under Headliners.
 
-const pct = (n: number | null) => (n == null ? null : `${Math.round(n * 100)}%`);
 const PROJECTED_WHY =
   "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.";
 
@@ -38,22 +36,17 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
   const names = useNames();
   const [slug, setSlug] = useState(lists[0]?.slug ?? "");
   const [view, setView] = useState<"items" | "champions">("items");
-  // DeepScore first, Popular (most built by the augment's holders) a toggle (Nico 2026-12-06).
-  const [order, setOrder] = useState<"deepscore" | "popular">("deepscore");
+  // DeepScore only: the Most popular order and the "Holders build it" column came from the owner's recorded lobbies, which
+  // stay off the public site (Nico 2026-12-14).
   useEffect(() => {
     const want = getParam("aug");
     if (want && lists.some((l) => l.slug === want)) setSlug(want);
     if (getParam("aiview") === "champions") setView("champions");
-    if (getParam("sort") === "builtShare.desc") setOrder("popular");
   }, [lists]);
   const list = lists.find((l) => l.slug === slug) ?? lists[0];
   const pickAugment = (s: string) => {
     setSlug(s);
     setParams({ aug: s === lists[0]?.slug ? null : s, sort: null, q: null });
-  };
-  const pickOrder = (o: "deepscore" | "popular") => {
-    setOrder(o);
-    setParams({ sort: o === "popular" ? "builtShare.desc" : null });
   };
   const pickView = (v: "items" | "champions") => {
     setView(v);
@@ -67,14 +60,6 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
   const columns: Column[] = [
     { key: "name", label: t("Item"), format: "item", iconKey: "icon", hrefKey: "href", estKey: "est" },
     { key: "score", label: "DeepScore", format: "deepscore", sortKey: "rank", hint: scoreHelp },
-    {
-      key: "built",
-      label: t("Holders build it"),
-      format: "text",
-      sortKey: "builtShare",
-      phone: "hide",
-      hint: t("Real games: the share of players with the augment who built the item, then the share of the same champions' players without it."),
-    },
     {
       key: "fits",
       label: t("Fits"),
@@ -94,8 +79,6 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
         score: i.score,
         rank: i.rank,
         fits: i.fits,
-        built: i.built == null ? null : `${pct(i.built)} ${t("vs")} ${pct(i.base)}${i.confirmed ? " ✓" : ""}`,
-        builtShare: i.built,
         est: i.projected ? projectedWhy : null,
       })),
     [list, names, t, projectedWhy],
@@ -131,19 +114,6 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
             ))}
           </select>
         </label>{" "}
-        {view === "items" && (
-          <>
-            {/* DeepScore | Most popular, as the champion pages' switch (ChoiceToggle, Nico 2026-12-06). */}
-            <span className="ai-order" role="group" aria-label="DeepScore | Most popular">
-              <TipButton named className={order === "deepscore" ? "on" : undefined} pressed={order === "deepscore"} parts={[t("The best by DeepScore: the items this augment adds the most to.")]} onClick={() => pickOrder("deepscore")}>
-                DeepScore
-              </TipButton>
-              <TipButton named className={order === "popular" ? "on" : undefined} pressed={order === "popular"} parts={[t("What most of the augment's holders build.")]} onClick={() => pickOrder("popular")}>
-                {t("Most popular")}
-              </TipButton>
-            </span>{" "}
-          </>
-        )}
         {list.champions.length > 0 && (
           <>
             <button type="button" className="chip-toggle" aria-pressed={view === "items"} onClick={() => pickView("items")}>
@@ -157,7 +127,7 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
       </div>
       <p className="patch-note subtab-note">
         {t(
-          "The items {augment} makes better for the champions who take it, simulated: their usual build with and without each item, with and without the augment. ✓ marks items its holders really build far more often.",
+          "The items {augment} makes better for the champions who take it, simulated: their usual build with and without each item, with and without the augment.",
           { augment: names("augments", list.id, list.name) },
         )}{" "}
         {t("An item can also rank high by feeding the rest of the usual build.")}{" "}
@@ -179,10 +149,10 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
         />
       ) : (
         <DataTable
-          key={`items-${list.id}-${order}`}
+          key={`items-${list.id}`}
           columns={columns}
           rows={rows}
-          initialSort={order === "popular" ? { key: "builtShare", desc: true } : { key: "rank", desc: true }}
+          initialSort={{ key: "rank", desc: true }}
           searchKey="name"
           searchLabel={t("Find an item")}
           urlTab="augment-items"

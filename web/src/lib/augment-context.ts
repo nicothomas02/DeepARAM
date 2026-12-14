@@ -19,8 +19,18 @@ export type AugmentContext = {
 
 let cache: Record<string, Record<string, AugmentContext>> | null | undefined;
 
-/** The champion's augment context by augment id, or undefined when there is none. */
+/** The champion's augment context by augment id, or undefined when there is none. The damage-type shift measured in
+ *  real games (`mix`) and how many real builds the stats average over (`builds`, `from`) are counted in the owner's
+ *  recorded lobbies, so they never reach the public page (Nico 2026-12-14); the Simulator's estimates stay. */
 export function augmentContext(alias: string): Record<string, AugmentContext> | undefined {
   if (cache === undefined) cache = readRepoJson<{ champions: Record<string, Record<string, AugmentContext>> }>("data/estimates/augment_context.json")?.champions ?? null;
-  return cache?.[alias];
+  const rows = cache?.[alias];
+  if (!rows) return undefined;
+  return Object.fromEntries(
+    Object.entries(rows).map(([id, c]) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { mix, builds, from, ...rest } = c;
+      return [id, rest];
+    }),
+  );
 }

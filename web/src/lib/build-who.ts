@@ -123,6 +123,23 @@ export function buildWho(): BuildWho {
   return cache;
 }
 
+/** The Tier List's view: the same rows in the same order, without the score and the game counts. Both are measured in
+ *  the owner's recorded lobbies (build-who.json), which stay off the public site (Nico 2026-12-14); the order stays. */
+export type PublicBuildWho = Omit<BuildWho, "antiheal" | "fang"> & {
+  antiheal: Omit<AntihealRow, "score" | "games">[];
+  fang: Omit<FangRow, "score" | "games">[];
+};
+export function publicBuildWho(): PublicBuildWho {
+  const w = buildWho();
+  return {
+    ...w,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    antiheal: w.antiheal.map(({ score, games, ...r }) => r),
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    fang: w.fang.map(({ score, games, ...r }) => r),
+  };
+}
+
 /** Each champion's anti-heal item, for the desktop app's team-fit.json (alias -> item id). */
 export const antihealItems = (): Record<string, number> =>
   Object.fromEntries(buildWho().antiheal.flatMap((r) => (r.item ? [[r.champion, r.item]] : [])));

@@ -4,9 +4,6 @@ import type { Rated } from "@/lib/champion-page";
 import WinRate from "@/components/WinRate";
 import { DeepScoreInline } from "@/components/DeepScore";
 import TipButton, { Mark } from "@/components/TipButton";
-import TooFew from "@/components/champion/TooFew";
-import { TooFewPickRate } from "@/components/champion/FewPlayers";
-import { sampleLevel } from "@/lib/stats";
 
 // Champion page building blocks: a panel with a title and row count, a header row, and ranked rows whose
 // numbers sit in fixed columns (value on top, its label below). Rows past the first few hide behind a
@@ -149,19 +146,6 @@ export function RatedCells({
       <Cell value={<WinRate p={r.winRate} n={r.games} />} label="Win rate" />
       <Cell value={pct(r.pickRate)} label="Pick rate" />
       <Cell value={signed(l)} label={lift} tone={tone(l)} />
-    </>
-  );
-}
-
-/** A skill order's numbers. The orders come from the players in recorded lobbies (lib/skill-orders.ts), tens of games
- *  each, so under 10 games the win rate and its boost show "≈" (too few to tell) instead of a red or green gap. */
-export function SkillCells({ r }: { r: Rated & { games?: number } }) {
-  if (sampleLevel(r.games, r.winRate) !== "none") return <RatedCells r={r} />;
-  return (
-    <>
-      <Cell value={<TooFew n={r.games ?? 0} />} label="Win rate" />
-      <Cell value={<TooFewPickRate text={pct(r.pickRate)} n={r.games ?? 0} />} label="Pick rate" />
-      <Cell value={<TooFew n={r.games ?? 0} />} label="Win rate boost" />
     </>
   );
 }

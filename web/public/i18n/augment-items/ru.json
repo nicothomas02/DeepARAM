@@ -32,5 +32,6 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Прогноз: его DeepScore, если бы игроки собирали подходящие предметы (показаны), — по результатам на чемпионах, которые обычно их собирают. Большинство пока их не собирает.",
  "Most popular": "Самые популярные",
  "The best by DeepScore: the items this augment adds the most to.": "Лучшее по DeepScore: предметы, которым это усиление добавляет больше всего.",
- "What most of the augment's holders build.": "Что собирает большинство игроков с этим усилением."
+ "What most of the augment's holders build.": "Что собирает большинство игроков с этим усилением.",
+ "The items {augment} makes better for the champions who take it, simulated: their usual build with and without each item, with and without the augment.": "Предметы, которые {augment} усиливает для чемпионов, которые её берут, в симуляции: их обычная сборка с каждым предметом и без него, с аугментацией и без."
 }
