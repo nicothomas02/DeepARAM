@@ -92,6 +92,8 @@ pub struct State {
     tab_saved: (f64, u32),
     /// Augments named by a tooltip on a Tab scoreboard cell this game, for the enemies' augments (tabaugs.rs).
     pub tab: crate::tabaugs::Board,
+    /// The game time of the last tick (game seconds), for tooltips read between ticks (watch_tips).
+    game_time: f64,
     names: Option<Vec<(i64, String)>>,
     /// This game's card reads, for opt-in sharing (sharing::keep_offers): [game seconds, level, cards], and when the
     /// game started (Unix seconds).
@@ -890,31 +892,9 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
             s.tab_saved = (now, s.tab_saved.1 + 1);
             save_tab(app, game_time.max(0.0).round() as u64);
         }
+        s.game_time = game_time;
         if let Some(seen) = tip {
-            if s.tip_seen.as_ref() != Some(&seen) {
-                let (t, cell) = &seen;
-                let stats: Vec<_> = t.stats.iter().map(|(k, v)| serde_json::json!([k, v])).collect();
-                input_log(app, serde_json::json!({"now": now, "tooltip": t.id, "stats": stats, "cell": cell}));
-                record_tip(app, game_time.max(0.0).round() as u64, t, *cell);
-                // whose augment it is: the enemies' go to the engine with them (companion.rs, tabaugs.rs)
-                if let Some(c) = cell {
-                    s.tab.saw(*c, t.id);
-                }
-            }
-            // Pandora's Box and Transmute hand out random augments no card screen shows: a tooltip on one of your HUD
-            // slots names it (Nico 2026-12-11). Only once one of those is held, and only a slot not named this way yet.
-            if let Some(k) = tip_slot.filter(|_| seen.1.is_none()) {
-                let id = seen.0.id;
-                if s.track.picked.iter().any(|p| RANDOM_DRAW.contains(&(p % 10000)))
-                    && s.slot_named[k] != Some(id)
-                    && !s.track.picked.contains(&id)
-                {
-                    s.slot_named[k] = Some(id);
-                    input_log(app, serde_json::json!({"now": now, "slot_named": [k, id]}));
-                    crate::companion::held_slot(app, k, id);
-                }
-            }
-            s.tip_seen = Some(seen);
+            take_tip(app, &mut s, seen, tip_slot, now, game_time);
         }
         if let Some((filled, pick, cards)) = shown {
             if s.hud_seen != pick || pick.is_some() {
@@ -958,10 +938,116 @@ fn resource_of(active: &Value) -> Option<Value> {
 /// one (Pandora's Box), short ids (the Mayhem ids are these plus 1000 or 12000).
 const RANDOM_DRAW: [i64; 4] = [237, 238, 243, 317];
 
+/// A tooltip read (tick, or watch_tips between ticks): logged once, and one on a Tab scoreboard cell names that
+/// player's augment for the engine (tabaugs.rs). Called with the state locked.
+fn take_tip(
+    app: &AppHandle,
+    s: &mut State,
+    seen: crate::tooltip::Read,
+    tip_slot: Option<usize>,
+    now: f64,
+    game_time: f64,
+) {
+    if s.tip_seen.as_ref() != Some(&seen) {
+        let (t, cell) = &seen;
+        let stats: Vec<_> = t.stats.iter().map(|(k, v)| serde_json::json!([k, v])).collect();
+        input_log(app, serde_json::json!({"now": now, "tooltip": t.id, "stats": stats, "cell": cell}));
+        record_tip(app, game_time.max(0.0).round() as u64, t, *cell);
+        // whose augment it is: the enemies' go to the engine with them (companion.rs, tabaugs.rs)
+        if let Some(c) = cell {
+            s.tab.saw(*c, t.id);
+        }
+    }
+    // Pandora's Box and Transmute hand out random augments no card screen shows: a tooltip on one of your HUD
+    // slots names it (Nico 2026-12-11). Only once one of those is held, and only a slot not named this way yet.
+    if let Some(k) = tip_slot.filter(|_| seen.1.is_none()) {
+        let id = seen.0.id;
+        if s.track.picked.iter().any(|p| RANDOM_DRAW.contains(&(p % 10000)))
+            && s.slot_named[k] != Some(id)
+            && !s.track.picked.contains(&id)
+        {
+            s.slot_named[k] = Some(id);
+            input_log(app, serde_json::json!({"now": now, "slot_named": [k, id]}));
+            crate::companion::held_slot(app, k, id);
+        }
+    }
+    s.tip_seen = Some(seen);
+}
+
+/// Where the pointer rests: a Tab scoreboard augment cell, or one of your own HUD augment slots.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Spot {
+    Cell(crate::tooltip::Cell),
+    Hud(usize),
+}
+
+fn spot_now() -> Option<Spot> {
+    let (gx, gy, gw, gh) = augscan::game_window()?;
+    let (x, y) = augscan::pointer_at()?;
+    crate::tooltip::tab_cell(gw, gh, x - gx, y - gy)
+        .map(Spot::Cell)
+        .or_else(|| crate::hud::slot_at(gw, gh, x - gx, y - gy).map(Spot::Hud))
+}
+
+/// How often the pointer is looked at while dead or with Tab held, and how long it must rest on an augment icon
+/// before that icon's tooltip is read (the tooltip opens after a short hover).
+const TIP_POLL: Duration = Duration::from_millis(80);
+const TIP_REST: Duration = Duration::from_millis(250);
+
+/// Hover reads for enemy augments (Nico 2026-12-14: "Usually check enemy augments during death timer ... make app
+/// scan more frequently if it doesn't interfere with performance"). The 2 s tick read a tooltip only if one happened
+/// to be up at that moment, so a quick hover over an enemy's augment was often missed. Now: while dead or with Tab
+/// held, the pointer is looked at every 80 ms (where it is, as any app may ask the OS), and once it has rested
+/// 250 ms on a scoreboard augment cell or a HUD augment slot, that tooltip is read, once per rest. No other screen
+/// read: nothing outside the death timer or Tab, and nothing while an augment screen is up. Owner build only, as
+/// the tick's reads.
+fn watch_tips(app: AppHandle) {
+    thread::spawn(move || {
+        let mut rest: Option<(Spot, Instant)> = None;
+        let mut read_on: Option<Spot> = None;
+        loop {
+            let on = {
+                let state = app.state::<Shared>();
+                let s = state.lock().unwrap();
+                s.in_game && s.track.offer.is_empty() && (s.dead || augscan::tab_held())
+            } && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
+            if !on {
+                (rest, read_on) = (None, None);
+                thread::sleep(Duration::from_millis(250));
+                continue;
+            }
+            let spot = spot_now();
+            if spot != rest.map(|r| r.0) {
+                rest = spot.map(|p| (p, Instant::now()));
+                read_on = None;
+            }
+            if let Some((p, since)) = rest {
+                if read_on != Some(p) && since.elapsed() >= TIP_REST {
+                    read_on = Some(p);
+                    if let Some(seen) = read_tip(&app) {
+                        let slot = match p {
+                            Spot::Hud(k) => Some(k),
+                            Spot::Cell(_) => None,
+                        };
+                        let state = app.state::<Shared>();
+                        let mut s = state.lock().unwrap();
+                        let (now, gt) = (clock(&s), s.game_time);
+                        take_tip(&app, &mut s, seen, slot, now, gt);
+                    }
+                }
+            }
+            thread::sleep(TIP_POLL);
+        }
+    });
+}
+
 /// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer: the cell only when the pointer
 /// was on it both before the screen copy and after the text was read. Asked only after the read, a fifth of the cells
 /// were a row off, the pointer already on the next player (owner archive, 103 of 490 reads; tabaugs.rs).
 fn read_tip(app: &AppHandle) -> Option<crate::tooltip::Read> {
+    // one read at a time: the tick and watch_tips both read, and the screen copy and text recognition are shared
+    static READING: Mutex<()> = Mutex::new(());
+    let _one = READING.lock().unwrap_or_else(|e| e.into_inner());
     let (gx, gy, gw, gh) = augscan::game_window()?;
     let cell_now = || augscan::pointer_at().and_then(|(x, y)| crate::tooltip::tab_cell(gw, gh, x - gx, y - gy));
     let before = cell_now();
@@ -1164,6 +1250,7 @@ fn watch_clicks(app: AppHandle) {
 /// next to nothing, so this is light enough to run all the time.
 pub fn watch(app: AppHandle) {
     watch_clicks(app.clone());
+    watch_tips(app.clone());
     thread::spawn(move || {
         let agent = local_agent();
         let mut last_check: Option<Instant> = None;
