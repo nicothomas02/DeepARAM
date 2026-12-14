@@ -143,6 +143,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "Optimizare pentru daune: Optimizează caută buildul cu cele mai multe daune pe secundă.",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "Optimizare pentru {mode}: Simulează îl arată pe luptă, iar Optimizează caută buildul cu cel mai mult pe luptă.",
  "Other strong builds (click to load into the build slots)": "Alte builduri puternice (dă clic ca să le încarci în sloturile de build)",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "În afara 5v5: după aproximativ fight_mean secunde de luptă, eliminarea după care nu mai rămâne niciun inamic în picioare încheie lupta, iar următorul inamic intră în medie după atâtea secunde (timpii de reîncărcare, regenerarea și acumulările continuă, ca între lupte reale); 0: imediat",
  "PBE": "PBE",
  "PBE (test server)": "PBE (server de test)",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "Patch PBE: simulările folosesc acum valorile serverului de test. Reluarea de mai sus se schimbă când simulezi.",

@@ -143,6 +143,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "Optimalizálás erre: sebzés. Az Optimalizálás a legtöbb másodpercenkénti sebzést adó buildet keresi.",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "Optimalizálás erre: {mode}. A Szimulálás harconként mutatja, az Optimalizálás pedig a harconkénti legtöbbet adó buildet keresi.",
  "Other strong builds (click to load into the build slots)": "Más erős buildek (kattints a build helyekbe töltéshez)",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "Az 5v5-ön kívül: nagyjából fight_mean másodperc harc után az az ölés, amely után nem marad álló ellenfél, lezárja a harcot, és a következő ellenfél átlagosan ennyi másodperc múlva érkezik (töltési idők, regeneráció és halmozások megmaradnak, mint valódi harcok között); 0: azonnal",
  "PBE": "PBE",
  "PBE (test server)": "PBE (tesztszerver)",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "PBE frissítés: a szimulációk mostantól a tesztszerver értékeit használják. A fenti visszajátszás szimuláláskor változik.",

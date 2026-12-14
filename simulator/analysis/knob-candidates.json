@@ -92,6 +92,14 @@
    ],
    "since": "2026-12-14",
    "why": "12-14 disagreement list: augments that upgrade one ability (Bread and Butter, Siphon, Ultimate Recursion, Ravenous Bind) are 1.0 pt worse in real games than the sim thinks, and haste augments were -0.62 on 12-07. The sim recasts every basic ability the moment it is back up; players lose time moving into range and aiming. 1 s per basic cast. 12-14 trial: mixed (direction +0.67 / +0.55, error -0.009 on both seeds; improves on seed 7 only); kept one more week to see if it repeats. 0.5 s was weaker (+0.77 / +0.10)."
+  },
+  {
+   "id": "life-lull-10",
+   "set": [
+    "life_lull=10"
+   ],
+   "since": "2026-12-14",
+   "why": "Nico 2026-12-14: many gaps come from the sim scoring one fight, not the several fights in a life. Archive timelines (1,306 games, research/life-shape/): about 2 kill fights per life, 23 s median from one fight's last kill to the next's first (about 11 s after the next fight's ~12 s lead-up). After about fight_mean s of combat, the kill that leaves no enemy standing starts a lull: cooldowns, regen, mana and stacks carry through. Lull mean 10 s. 12-14 trial: mixed (direction +0.73 [+0.11,+1.36] / +0.75 [+0.10,+1.41], error -0.002 / +0.001); 20 s noise; with three enemies no better than three enemies alone (+1.31/+1.19 vs +1.65/+1.25). Family misses (Faithful, haste, sustain, one-ability, on-hit AD items) unchanged. Kept one more week: once three enemies is the default it tests the lull on top of it."
   }
  ]
 }

@@ -143,6 +143,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "Ottimizzazione per danni: Ottimizza cerca la build con più danni al secondo.",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "Ottimizzazione per {mode}: Simula lo mostra per scontro, e Ottimizza cerca la build con il valore più alto per scontro.",
  "Other strong builds (click to load into the build slots)": "Altre build forti (clicca per caricarle negli slot della build)",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "Fuori dal 5v5: dopo circa fight_mean secondi di combattimento, l'uccisione che non lascia nemici in piedi chiude lo scontro e il nemico successivo arriva in media dopo questi secondi (ricariche, rigenerazione e cariche proseguono, come tra scontri reali); 0: subito",
  "PBE": "PBE",
  "PBE (test server)": "PBE (server di prova)",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "Patch PBE: le simulazioni ora usano i valori del server di prova. Il replay qui sopra cambia quando simuli.",
