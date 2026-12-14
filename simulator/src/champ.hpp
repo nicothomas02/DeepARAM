@@ -538,6 +538,9 @@ struct Rules {
     // Seconds a ranged attacker (not a caster) loses per attack to kiting (Nico 2026-12-06: move-command misclicks and
     // wrong targets add up faster at high attack speed), so its attack uptime falls as attack speed rises (0: none).
     double rangedAttackGap = 0;
+    // Seconds lost before a basic ability is cast again once it is back up (Realistic mode, not the dummy): moving into
+    // range, aiming, waiting for a target. A fixed gap per cast makes haste worth less the shorter the cooldown (0 = off).
+    double castGap = 0;
     double focusRamp = 0;     // seconds over which the enemies' damage on you builds up to full
     double deathBlastLife = 0;  // damage dealt on death counts in full only after a life this long
     bool focusFromContact = false;  // the ramp starts when an enemy first has you in reach

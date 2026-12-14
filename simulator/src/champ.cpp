@@ -842,6 +842,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.casterAttackRate = std::clamp(m["caster_attack_rate"].asNumber(lib.rules.casterAttackRate), 0.05, 1.0);
     lib.rules.rangedAttackRate = std::clamp(m["ranged_attack_rate"].asNumber(lib.rules.rangedAttackRate), 0.05, 1.0);
     lib.rules.rangedAttackGap = std::clamp(m["ranged_attack_gap"].asNumber(0.0), 0.0, 2.0);
+    lib.rules.castGap = std::clamp(m["cast_gap"].asNumber(0.0), 0.0, 5.0);
     lib.rules.focusRamp = m["focus_ramp"].asNumber(lib.rules.focusRamp);
     lib.rules.deathBlastLife = m["death_blast_life"].asNumber(lib.rules.deathBlastLife);
     lib.rules.focusFromContact = m["focus_from_contact"].asNumber(0) > 0;
@@ -7248,6 +7249,11 @@ private:
     bool casterKit_ = false;  // ranged, and no ability deals physical damage (Rules::casterAttackRate)
     double attackRate_ = 1.0;  // share of attack windows used: kit attack_rate, else the caster or ranged rate
     double rangedGap_ = 0;     // Rules::rangedAttackGap for a ranged attacker in Realistic mode
+    // Rules::castGap after a basic ability's cast (Realistic mode, not on the training dummy; ultimates and auras keep
+    // their cooldown).
+    double castGapFor(const Ability& a) const {
+        return rules_.castGap > 0 && rules_.realistic >= 0.5 && !sc_.fixedTarget && a.slot != 'R' && !a.aura ? rules_.castGap : 0.0;
+    }
     double gritNow(const Ability& a, double now) const {
         double g = 0;
         for (const auto& [at, amt] : grit_)
@@ -8307,7 +8313,7 @@ bool Fight::step() {
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
             if (i < preStacks_.size()) preStacks_[i] = 0;
-            readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0);
+            readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0) + castGapFor(a);
             if (a.ammo > 1 && !isChain(a)) {  // stored charges: the next one is up after the gap; each recharges on its own
                 const double every = readyAt_[i] - t_;
                 while (rechargeAt_[i] <= t_ && charges_[i] < a.ammo) {
