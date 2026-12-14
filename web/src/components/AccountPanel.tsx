@@ -3,7 +3,7 @@
 import Link from "@/components/Link";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { browserSupportsWebAuthn, startAuthentication, startRegistration } from "@simplewebauthn/browser";
-import { ACCOUNT_EVENT, forgetAccount, syncAccount } from "@/lib/account-sync";
+import { ACCOUNT_EVENT, forgetAccount, rememberIcon, syncAccount } from "@/lib/account-sync";
 import { useBotCheck } from "@/lib/bot-check-client";
 import championNames from "@/data/champion-names.json";
 import { LocalDate, useNames, useT } from "./I18n";
@@ -333,6 +333,7 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
   // The owner's picture follows his most played champion and his banner the skin he plays most (lib/profile-art.ts).
   const icon = (account.owner && account.art?.icon) || account.icon;
   const banner = account.owner ? (account.art?.banner ?? null) : null;
+  useEffect(() => rememberIcon(icon), [icon]); // the header button shows the same icon
   const showSignIns = account.providers.length > 0 || account.logins.length > 0;
   // The page is your stats (Nico 2026-12-10: "primarily focused on this instead of things like riot account and
   // settings"): the Riot account, profile, sign-in, security and deleting the account sit behind the Profile settings
