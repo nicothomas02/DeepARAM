@@ -16,7 +16,7 @@ import DeepScore from "@/components/DeepScore";
 import { signedPts, tone } from "@/components/champion/Ranked";
 import type { AugmentRow } from "@/lib/champion-page";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
-import { PICK_TAG_SHARE, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { PICK_TAG_SHARE, SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { comboPotential, synergyWhyTemplate, synergyWith, type SynergyPair } from "@/lib/synergy-picks";
 import { ownerPairs, useOwnerPoints } from "@/lib/owner-view";
 
@@ -26,7 +26,8 @@ const PROJECTED_TIP: TipPart[] = [{ t: "Projected" }, { t: "New augment: no game
 // One nothing can project yet (the simulator can't model it): no score, the same mark.
 const UNSCORED_TIP: TipPart[] = [{ t: "New augment: no games with it on this champion yet, and no projection." }];
 
-// A champion's augments as one ranked table with rarity and augment pick filters, best DeepScore first, each with the game's
+// A champion's augments as one ranked table with rarity and augment pick filters, best DeepScore first (most picked first
+// in the public pick rate view, lib/augment-policy.ts), each with the game's
 // build tags, ten to a page. The number columns' headers re-sort it (highest first; a second click flips it). The search box
 // above it finds an augment by name (English or the page's language) and keeps its rank, so a visitor sees where it places.
 // The round "+" by a row's icon selects an augment the visitor already has: it leaves the list, and the rest re-rank by their boost
@@ -63,7 +64,7 @@ export default function AugmentTable({
   rows: publicRows,
   champion,
   synergy: publicSynergy = [],
-  everywhere,
+  everywhere: publicEverywhere,
   patch,
   compact = false,
   fit,
@@ -124,9 +125,18 @@ export default function AugmentTable({
   const givenRows = owner
     ? publicRows.map((r) => {
         const o = owner.rows[String(r.id)];
-        return o ? { ...r, lift: o[0] ?? undefined, deepEdge: o[1] ?? undefined, winRate: o[3] ?? undefined } : r;
+        return o ? { ...r, lift: o[0] ?? undefined, deepEdge: o[1] ?? undefined, winRate: o[3] ?? undefined, deepScore: o[4] ?? r.deepScore } : r;
       })
     : publicRows;
+  // In the public pick rate view (lib/augment-policy.ts SHOW_AUGMENT_SCORES) the DeepScore column and the Tier List
+  // scores behind "Fit" are the owner's only: both come back from /api/owner/points after sign-in.
+  const showScore = SHOW_AUGMENT_SCORES || full;
+  const tierOwner = useOwnerPoints("tierList");
+  const everywhere =
+    publicEverywhere ??
+    (tierOwner
+      ? Object.fromEntries(Object.entries(tierOwner).flatMap(([id, o]) => (typeof o.score === "number" ? [[Number(id), o.score]] : [])))
+      : undefined);
   const synergy = owner ? ownerPairs(publicSynergy, owner.pairs) : publicSynergy;
   // Win rates: hidden on the public site (lib/augment-policy.ts), back for the signed-in owner.
   const showWr = SHOW_AUGMENT_WIN_RATES || full;
@@ -220,9 +230,12 @@ export default function AugmentTable({
     if (!next.length && sort.key === "fit") setSort({ key: "deepScore", desc: true });
     setPage(0);
   };
-  // The public view has no win-rate-point sorts; a kept one falls back to DeepScore.
+  // The public view has no win-rate-point sorts; a kept one falls back to DeepScore, or to pick rate in the pick rate view.
+  const fallback: SortKey = showScore ? "deepScore" : "pickRate";
   const sortKey: SortKey =
-    (sort.key === "fit" && !taken.length) || (!full && (sort.key === "fit" || sort.key === "combo" || sort.key === "lift")) ? "deepScore" : sort.key;
+    (sort.key === "fit" && !taken.length) || (!full && (sort.key === "fit" || sort.key === "combo" || sort.key === "lift")) || (!showScore && sort.key === "deepScore")
+      ? fallback
+      : sort.key;
   const ranked = rows
     .filter((r) => rarity === "all" || r.rarity === rarity)
     .filter((r) => pick === "any" || (r.stages?.[pick] ?? 0) >= FAIR_SHARE)
@@ -261,7 +274,7 @@ export default function AugmentTable({
   );
   // Estimated win rates, when there are any: an extra column with each augment's win rate boost below it.
   const est = rows.some((r) => r.winRate !== undefined || r.lift !== undefined) || (full && taken.length > 0);
-  const cols = est ? 3 : 2;
+  const cols = 1 + (showScore ? 1 : 0) + (est ? 1 : 0);
   const per = PAGE;
   const pages = Math.ceil(shown.length / per);
   const at = Math.min(page, Math.max(0, pages - 1));
@@ -450,7 +463,7 @@ export default function AugmentTable({
       <div className="cp-th cp-aug" data-cols={cols} ref={top}>
         <span>{t("Rank")}</span>
         <span>{t("Augment")}</span>
-        {head("deepScore", "DeepScore")}
+        {showScore && head("deepScore", "DeepScore")}
         {est &&
           (sortKey === "combo"
             ? head("combo", "With combos")
@@ -546,6 +559,7 @@ export default function AugmentTable({
           );
           const cells = (
             <>
+            {showScore && (
             <div className="cp-cell">
               {a.deepScore !== undefined ? (
                 <>
@@ -580,6 +594,7 @@ export default function AugmentTable({
                 );
               })()}
             </div>
+            )}
             {est && (
               <div className="cp-cell">
                 {sortKey === "combo" && a.combo !== undefined ? (

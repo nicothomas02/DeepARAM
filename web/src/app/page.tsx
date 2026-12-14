@@ -1,6 +1,6 @@
 import Link from "@/components/Link";
 import AugmentCounts from "@/components/AugmentCounts";
-import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerChefWinRate } from "@/components/OwnerWinRate";
 import RowLink from "@/components/RowLink";
 import { text } from "@/lib/content";
@@ -200,7 +200,7 @@ export default function Home() {
           <section className="card span-5" data-accent="gold">
             <div className="card-head">
               <h2>
-                <T>Best augments</T>
+                {SHOW_AUGMENT_SCORES ? <T>Best augments</T> : <T>Most picked augments</T>}
               </h2>
               <Link href="/tier-list?tab=augments">
                 <T>All →</T>
@@ -216,8 +216,16 @@ export default function Home() {
                       {a.name}
                     </Name>
                   </span>
-                  <span className={`chip tier-${a.tier?.toLowerCase()}`}>{a.tier && <T>{a.tier}</T>}</span>
-                  <span className="rank-v">{Math.round(a.deepScore)}</span>
+                  {SHOW_AUGMENT_SCORES ? (
+                    <>
+                      <span className={`chip tier-${a.tier?.toLowerCase()}`}>{a.tier && <T>{a.tier}</T>}</span>
+                      <span className="rank-v">{Math.round(a.deepScore)}</span>
+                    </>
+                  ) : (
+                    <span className="rank-v" title="Pick rate">
+                      {pct(a.pickRate)}
+                    </span>
+                  )}
                 </RowLink>
               ))}
             </div>

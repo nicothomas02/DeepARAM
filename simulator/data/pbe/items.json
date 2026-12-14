@@ -428,8 +428,9 @@
    },
    "confidence": "approx",
    "destiny": {
-    "ad": 3.0,
-    "as": 0.04
+    "ad": 2.0,
+    "as": 0.02667,
+    "crit": 0.01667
    },
    "note": "crit at its full 25% (Practice Makes Perfect stacks are permanent: Mayhem 1% per attack, ranged 0.5%); assumed built by the time the item is held"
   },
@@ -1189,8 +1190,8 @@
    },
    "effects": {
     "ad_per_bonus_hp": 0.025,
-    "ad_missing_at": 0.7,
-    "ad_missing_pct": 0.1
+    "ad_missing_pct": 0.1,
+    "ad_missing_at": 0.7
    },
    "confidence": "approx",
    "destiny": {
@@ -1219,8 +1220,8 @@
     "lifeline_duration": 3,
     "lifeline_threshold": 0.3,
     "shield_ranged": 0.75,
-    "lifeline_cd": 60,
-    "lifeline_omnivamp": 0.1
+    "lifeline_omnivamp": 0.1,
+    "lifeline_cd": 60
    },
    "confidence": "approx",
    "destiny": {
@@ -1347,8 +1348,8 @@
     "lethality": 18
    },
    "effects": {
-    "nightstalker_leth~ranged": 2,
-    "nightstalker_leth": 3
+    "nightstalker_leth": 3,
+    "nightstalker_leth~ranged": 2
    },
    "confidence": "verified",
    "destiny": {
@@ -2090,8 +2091,8 @@
    "effects": {
     "aura_flat": 15,
     "aura_bonus_hp": 0.01,
-    "desolate_radius": 500,
-    "desolate_mult": 4
+    "desolate_mult": 4,
+    "desolate_radius": 500
    },
    "confidence": "approx",
    "destiny": {
@@ -2217,8 +2218,8 @@
    },
    "effects": {
     "ms_pct": 0.04,
-    "shipwreck_base_ad": 1,
-    "shipwreck_flat": 40
+    "shipwreck_flat": 40,
+    "shipwreck_base_ad": 1
    },
    "confidence": "verified",
    "destiny": {
@@ -2314,9 +2315,9 @@
    },
    "effects": {
     "ms_pct": 0.04,
-    "steadfast_every": 1,
     "steadfast_mr": 70,
-    "steadfast_stacks": 8
+    "steadfast_stacks": 8,
+    "steadfast_every": 1
    },
    "confidence": "verified",
    "destiny": {
@@ -2540,11 +2541,11 @@
    "effects": {
     "heal_shield_power": 0.12,
     "as_per_hsp": 1.2,
+    "pepper_range": 25000,
     "pepper_heal_flat_l1": 15,
     "pepper_heal_flat_l18": 45,
     "pepper_heal_bonus_ad": 0.1,
-    "pepper_heal_ap": 0.07,
-    "pepper_range": 25000
+    "pepper_heal_ap": 0.07
    },
    "confidence": "approx",
    "destiny": {

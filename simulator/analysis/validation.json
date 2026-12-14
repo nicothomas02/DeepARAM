@@ -1,38 +1,38 @@
 {
  "n": 173,
  "dps_vs_damage_share": {
-  "rho": 0.638,
+  "rho": 0.642,
   "n": 173,
   "ci95": [
-   0.52,
-   0.726
+   0.527,
+   0.735
   ]
  },
  "taken_vs_tank_share": {
-  "rho": 0.869,
+  "rho": 0.868,
   "n": 173,
   "ci95": [
-   0.812,
-   0.906
+   0.81,
+   0.903
   ]
  },
  "role_adjusted": {
   "spearman": {
-   "rho": 0.685,
+   "rho": 0.691,
    "n": 173,
    "ci95": [
-    0.578,
-    0.764
+    0.581,
+    0.775
    ]
   },
-  "r2_log": 0.726,
-  "calibration_slope": 0.982,
-  "mae_points": 1.71,
-  "dps_coefficient": 0.225,
+  "r2_log": 0.752,
+  "calibration_slope": 0.984,
+  "mae_points": 1.67,
+  "dps_coefficient": 0.256,
   "bins": [
    {
     "n": 34,
-    "predicted": 13.4,
+    "predicted": 13.42,
     "real": 13.93,
     "real_ci95": [
      12.61,
@@ -41,38 +41,38 @@
    },
    {
     "n": 35,
-    "predicted": 18.31,
-    "real": 18.68,
+    "predicted": 18.3,
+    "real": 18.55,
     "real_ci95": [
-     17.91,
-     19.45
+     17.81,
+     19.28
     ]
    },
    {
     "n": 34,
-    "predicted": 20.03,
-    "real": 20.81,
+    "predicted": 19.99,
+    "real": 20.91,
     "real_ci95": [
-     20.22,
-     21.4
+     20.35,
+     21.48
     ]
    },
    {
     "n": 35,
-    "predicted": 21.21,
-    "real": 21.12,
+    "predicted": 21.15,
+    "real": 21.41,
     "real_ci95": [
-     20.57,
-     21.67
+     20.81,
+     22.01
     ]
    },
    {
     "n": 35,
-    "predicted": 22.62,
-    "real": 21.55,
+    "predicted": 22.75,
+    "real": 21.29,
     "real_ci95": [
-     20.96,
-     22.14
+     20.74,
+     21.84
     ]
    }
   ]
@@ -94,91 +94,91 @@
    "role": "assassin",
    "n": 17,
    "within": {
-    "rho": 0.055,
+    "rho": 0.217,
     "n": 17,
     "ci95": [
-     -0.535,
-     0.598
+     -0.385,
+     0.703
     ]
    },
-   "raw_bias": 0.136,
-   "raw_bias_se": 0.059,
-   "resid_sd": 0.082
+   "raw_bias": 0.083,
+   "raw_bias_se": 0.055,
+   "resid_sd": 0.081
   },
   {
    "role": "fighter",
    "n": 50,
    "within": {
-    "rho": 0.435,
+    "rho": 0.38,
     "n": 50,
     "ci95": [
-     0.15,
-     0.666
+     0.065,
+     0.637
     ]
    },
-   "raw_bias": -0.018,
-   "raw_bias_se": 0.049,
-   "resid_sd": 0.098
+   "raw_bias": 0.001,
+   "raw_bias_se": 0.045,
+   "resid_sd": 0.104
   },
   {
    "role": "mage",
    "n": 35,
    "within": {
-    "rho": 0.559,
+    "rho": 0.557,
     "n": 35,
     "ci95": [
      0.249,
-     0.77
+     0.777
     ]
    },
-   "raw_bias": 0.061,
-   "raw_bias_se": 0.045,
-   "resid_sd": 0.105
+   "raw_bias": 0.07,
+   "raw_bias_se": 0.039,
+   "resid_sd": 0.104
   },
   {
    "role": "marksman",
    "n": 29,
    "within": {
-    "rho": -0.001,
+    "rho": 0.003,
     "n": 29,
     "ci95": [
-     -0.373,
-     0.389
+     -0.402,
+     0.391
     ]
    },
-   "raw_bias": 0.214,
-   "raw_bias_se": 0.063,
-   "resid_sd": 0.098
+   "raw_bias": 0.103,
+   "raw_bias_se": 0.062,
+   "resid_sd": 0.096
   },
   {
    "role": "support",
    "n": 18,
    "within": {
-    "rho": 0.761,
+    "rho": 0.858,
     "n": 18,
     "ci95": [
-     0.368,
-     0.911
+     0.562,
+     0.977
     ]
    },
-   "raw_bias": -0.148,
-   "raw_bias_se": 0.09,
-   "resid_sd": 0.259
+   "raw_bias": -0.303,
+   "raw_bias_se": 0.095,
+   "resid_sd": 0.226
   },
   {
    "role": "tank",
    "n": 24,
    "within": {
-    "rho": 0.501,
+    "rho": 0.518,
     "n": 24,
     "ci95": [
-     0.142,
-     0.758
+     0.178,
+     0.754
     ]
    },
-   "raw_bias": -0.444,
-   "raw_bias_se": 0.079,
-   "resid_sd": 0.133
+   "raw_bias": -0.354,
+   "raw_bias_se": 0.061,
+   "resid_sd": 0.129
   }
  ],
  "underrated": [
@@ -186,131 +186,123 @@
    "champion": "Thresh",
    "role": "support",
    "residual": 0.35,
-   "factor": 1.42,
+   "factor": 1.41,
    "real_share": 15.5,
-   "sim_dps": 162
+   "sim_dps": 308
   },
   {
    "champion": "Morgana",
    "role": "support",
-   "residual": 0.32,
-   "factor": 1.38,
+   "residual": 0.24,
+   "factor": 1.27,
    "real_share": 17.9,
-   "sim_dps": 351
-  },
-  {
-   "champion": "Seraphine",
-   "role": "support",
-   "residual": 0.31,
-   "factor": 1.37,
-   "real_share": 18.1,
-   "sim_dps": 382
-  },
-  {
-   "champion": "Senna",
-   "role": "support",
-   "residual": 0.22,
-   "factor": 1.24,
-   "real_share": 17.4,
-   "sim_dps": 495
-  },
-  {
-   "champion": "Pyke",
-   "role": "support",
-   "residual": 0.2,
-   "factor": 1.23,
-   "real_share": 14.3,
-   "sim_dps": 206
-  },
-  {
-   "champion": "Sion",
-   "role": "tank",
-   "residual": 0.2,
-   "factor": 1.22,
-   "real_share": 20.6,
-   "sim_dps": 190
-  },
-  {
-   "champion": "Samira",
-   "role": "marksman",
-   "residual": 0.19,
-   "factor": 1.21,
-   "real_share": 23.0,
-   "sim_dps": 284
+   "sim_dps": 828
   },
   {
    "champion": "Kayn",
    "role": "fighter",
-   "residual": 0.19,
-   "factor": 1.21,
+   "residual": 0.21,
+   "factor": 1.24,
    "real_share": 23.5,
-   "sim_dps": 275
-  },
-  {
-   "champion": "Rumble",
-   "role": "fighter",
-   "residual": 0.19,
-   "factor": 1.2,
-   "real_share": 24.1,
-   "sim_dps": 305
+   "sim_dps": 573
   },
   {
    "champion": "Karthus",
    "role": "mage",
+   "residual": 0.21,
+   "factor": 1.23,
+   "real_share": 26.6,
+   "sim_dps": 1153
+  },
+  {
+   "champion": "Rumble",
+   "role": "fighter",
+   "residual": 0.21,
+   "factor": 1.23,
+   "real_share": 24.1,
+   "sim_dps": 639
+  },
+  {
+   "champion": "Seraphine",
+   "role": "support",
+   "residual": 0.21,
+   "factor": 1.23,
+   "real_share": 18.1,
+   "sim_dps": 982
+  },
+  {
+   "champion": "Senna",
+   "role": "support",
+   "residual": 0.2,
+   "factor": 1.22,
+   "real_share": 17.4,
+   "sim_dps": 862
+  },
+  {
+   "champion": "Pyke",
+   "role": "support",
+   "residual": 0.19,
+   "factor": 1.21,
+   "real_share": 14.3,
+   "sim_dps": 399
+  },
+  {
+   "champion": "Sion",
+   "role": "tank",
    "residual": 0.18,
    "factor": 1.2,
-   "real_share": 26.6,
-   "sim_dps": 621
+   "real_share": 20.6,
+   "sim_dps": 483
+  },
+  {
+   "champion": "Sona",
+   "role": "support",
+   "residual": 0.18,
+   "factor": 1.19,
+   "real_share": 11.0,
+   "sim_dps": 153
   }
  ],
  "overrated": [
   {
    "champion": "Soraka",
    "role": "support",
-   "residual": -0.44,
-   "factor": 0.65,
+   "residual": -0.38,
+   "factor": 0.68,
    "real_share": 6.7,
-   "sim_dps": 103
+   "sim_dps": 168
   },
   {
    "champion": "Lulu",
    "role": "support",
-   "residual": -0.4,
-   "factor": 0.67,
+   "residual": -0.37,
+   "factor": 0.69,
    "real_share": 6.9,
-   "sim_dps": 98
-  },
-  {
-   "champion": "Ivern",
-   "role": "support",
-   "residual": -0.35,
-   "factor": 0.7,
-   "real_share": 7.8,
-   "sim_dps": 144
+   "sim_dps": 178
   },
   {
    "champion": "Braum",
    "role": "tank",
-   "residual": -0.35,
+   "residual": -0.34,
    "factor": 0.71,
    "real_share": 11.8,
-   "sim_dps": 161
-  },
-  {
-   "champion": "Karma",
-   "role": "mage",
-   "residual": -0.33,
-   "factor": 0.72,
-   "real_share": 12.8,
-   "sim_dps": 210
+   "sim_dps": 379
   },
   {
    "champion": "MonkeyKing",
    "role": "fighter",
+   "residual": -0.33,
+   "factor": 0.72,
+   "real_share": 18.3,
+   "sim_dps": 1680
+  },
+  {
+   "champion": "Karma",
+   "role": "mage",
    "residual": -0.3,
    "factor": 0.74,
-   "real_share": 18.3,
-   "sim_dps": 718
+   "real_share": 12.8,
+   "sim_dps": 445
   },
   {
    "champion": "Blitzcrank",
@@ -318,207 +310,215 @@
    "residual": -0.29,
    "factor": 0.75,
    "real_share": 13.2,
-   "sim_dps": 209
+   "sim_dps": 507
   },
   {
-   "champion": "Yuumi",
+   "champion": "Ivern",
    "role": "support",
-   "residual": -0.27,
-   "factor": 0.76,
-   "real_share": 7.2,
-   "sim_dps": 71
+   "residual": -0.29,
+   "factor": 0.75,
+   "real_share": 7.8,
+   "sim_dps": 219
   },
   {
    "champion": "Janna",
    "role": "support",
-   "residual": -0.26,
-   "factor": 0.77,
+   "residual": -0.23,
+   "factor": 0.79,
    "real_share": 8.1,
-   "sim_dps": 114
+   "sim_dps": 198
   },
   {
-   "champion": "Kayle",
-   "role": "marksman",
+   "champion": "Yuumi",
+   "role": "support",
+   "residual": -0.22,
+   "factor": 0.8,
+   "real_share": 7.2,
+   "sim_dps": 123
+  },
+  {
+   "champion": "Vi",
+   "role": "fighter",
    "residual": -0.19,
-   "factor": 0.83,
-   "real_share": 18.8,
-   "sim_dps": 580
+   "factor": 0.82,
+   "real_share": 19.2,
+   "sim_dps": 1201
   }
  ],
  "factors": {
-  "Aatrox": 1.1,
-  "Ahri": 1.05,
-  "Akali": 0.95,
-  "Akshan": 0.86,
-  "Alistar": 0.96,
+  "Aatrox": 1.04,
+  "Ahri": 1.01,
+  "Akali": 0.94,
+  "Akshan": 0.93,
+  "Alistar": 0.97,
   "Ambessa": 1.06,
-  "Amumu": 1.01,
-  "Anivia": 0.87,
-  "Annie": 0.93,
+  "Amumu": 0.99,
+  "Anivia": 0.9,
+  "Annie": 0.92,
   "Aphelios": 1.14,
-  "Ashe": 0.96,
-  "AurelionSol": 1.01,
-  "Aurora": 1.12,
-  "Azir": 0.97,
-  "Bard": 1.17,
-  "Belveth": 0.95,
+  "Ashe": 1.06,
+  "AurelionSol": 1.06,
+  "Aurora": 1.15,
+  "Azir": 1.03,
+  "Bard": 1.16,
+  "Belveth": 0.98,
   "Blitzcrank": 0.75,
-  "Brand": 1.1,
+  "Brand": 1.05,
   "Braum": 0.71,
-  "Briar": 0.94,
-  "Caitlyn": 1.01,
-  "Camille": 0.95,
-  "Cassiopeia": 0.9,
+  "Briar": 0.91,
+  "Caitlyn": 1.05,
+  "Camille": 0.96,
+  "Cassiopeia": 0.85,
   "Chogath": 1.15,
-  "Corki": 1.11,
-  "Darius": 1.02,
-  "Diana": 0.97,
-  "DrMundo": 1.19,
-  "Draven": 1.04,
-  "Ekko": 0.93,
-  "Elise": 0.89,
+  "Corki": 1.08,
+  "Darius": 1.01,
+  "Diana": 0.99,
+  "DrMundo": 1.18,
+  "Draven": 1.1,
+  "Ekko": 0.97,
+  "Elise": 0.92,
   "Evelynn": 1.09,
   "Ezreal": 1.03,
-  "Fiddlesticks": 1.12,
-  "Fiora": 0.92,
+  "Fiddlesticks": 1.1,
+  "Fiora": 0.93,
   "Fizz": 0.91,
-  "Galio": 1.06,
-  "Gangplank": 1.03,
-  "Garen": 0.92,
-  "Gnar": 1.01,
+  "Galio": 1.04,
+  "Gangplank": 1.06,
+  "Garen": 0.89,
+  "Gnar": 0.99,
   "Gragas": 0.85,
-  "Graves": 1.12,
-  "Gwen": 1.06,
-  "Hecarim": 1.09,
-  "Heimerdinger": 1.11,
-  "Hwei": 1.05,
+  "Graves": 1.08,
+  "Gwen": 1.03,
+  "Hecarim": 1.06,
+  "Heimerdinger": 1.08,
+  "Hwei": 1.03,
   "Illaoi": 0.99,
-  "Irelia": 0.94,
-  "Ivern": 0.7,
-  "Janna": 0.77,
-  "JarvanIV": 0.88,
-  "Jax": 0.98,
-  "Jayce": 1.06,
-  "Jhin": 0.96,
-  "Jinx": 1.0,
-  "KSante": 1.09,
-  "Kaisa": 0.96,
-  "Kalista": 1.09,
-  "Karma": 0.72,
-  "Karthus": 1.2,
-  "Kassadin": 0.96,
-  "Katarina": 1.17,
-  "Kayle": 0.83,
-  "Kayn": 1.21,
-  "Kennen": 1.0,
-  "Khazix": 1.04,
-  "Kindred": 0.97,
-  "Kled": 0.95,
-  "KogMaw": 1.1,
-  "Leblanc": 0.88,
-  "LeeSin": 0.98,
+  "Irelia": 1.0,
+  "Ivern": 0.75,
+  "Janna": 0.79,
+  "JarvanIV": 0.86,
+  "Jax": 0.96,
+  "Jayce": 1.09,
+  "Jhin": 1.02,
+  "Jinx": 0.96,
+  "KSante": 1.08,
+  "Kaisa": 0.97,
+  "Kalista": 1.06,
+  "Karma": 0.74,
+  "Karthus": 1.23,
+  "Kassadin": 1.05,
+  "Katarina": 1.18,
+  "Kayle": 0.84,
+  "Kayn": 1.24,
+  "Kennen": 1.04,
+  "Khazix": 1.02,
+  "Kindred": 0.94,
+  "Kled": 0.97,
+  "KogMaw": 1.04,
+  "Leblanc": 0.87,
+  "LeeSin": 1.04,
   "Leona": 0.93,
-  "Lillia": 1.16,
-  "Lissandra": 1.11,
-  "Locke": 1.04,
-  "Lucian": 1.07,
-  "Lulu": 0.67,
-  "Lux": 0.88,
-  "Malphite": 0.9,
-  "Malzahar": 0.92,
+  "Lillia": 1.15,
+  "Lissandra": 1.09,
+  "Locke": 1.06,
+  "Lucian": 1.14,
+  "Lulu": 0.69,
+  "Lux": 0.87,
+  "Malphite": 0.93,
+  "Malzahar": 0.94,
   "Maokai": 1.17,
-  "MasterYi": 1.18,
-  "Mel": 1.03,
-  "Milio": 1.06,
-  "MissFortune": 1.06,
-  "MonkeyKing": 0.74,
-  "Mordekaiser": 1.11,
-  "Morgana": 1.38,
-  "Naafiri": 1.03,
-  "Nami": 0.86,
-  "Nasus": 1.04,
-  "Nautilus": 0.93,
-  "Neeko": 0.97,
+  "MasterYi": 1.16,
+  "Mel": 0.99,
+  "Milio": 1.14,
+  "MissFortune": 1.08,
+  "MonkeyKing": 0.72,
+  "Mordekaiser": 1.12,
+  "Morgana": 1.27,
+  "Naafiri": 1.08,
+  "Nami": 0.88,
+  "Nasus": 1.0,
+  "Nautilus": 0.94,
+  "Neeko": 0.99,
   "Nidalee": 1.0,
-  "Nilah": 0.97,
-  "Nocturne": 0.95,
-  "Nunu": 0.96,
-  "Olaf": 1.15,
-  "Orianna": 0.86,
-  "Ornn": 0.99,
-  "Pantheon": 0.97,
-  "Poppy": 1.07,
-  "Pyke": 1.23,
-  "Qiyana": 0.99,
-  "Quinn": 0.88,
-  "Rakan": 0.98,
-  "Rammus": 1.0,
-  "RekSai": 1.1,
-  "Rell": 1.03,
-  "Renata": 0.91,
-  "Renekton": 1.02,
-  "Rengar": 1.05,
-  "Riven": 0.85,
-  "Rumble": 1.2,
-  "Ryze": 1.03,
-  "Samira": 1.21,
+  "Nilah": 0.96,
+  "Nocturne": 0.94,
+  "Nunu": 0.95,
+  "Olaf": 1.14,
+  "Orianna": 0.85,
+  "Ornn": 1.01,
+  "Pantheon": 0.98,
+  "Poppy": 1.04,
+  "Pyke": 1.21,
+  "Qiyana": 1.0,
+  "Quinn": 0.85,
+  "Rakan": 0.99,
+  "Rammus": 0.92,
+  "RekSai": 1.04,
+  "Rell": 1.06,
+  "Renata": 0.93,
+  "Renekton": 1.04,
+  "Rengar": 0.96,
+  "Riven": 0.88,
+  "Rumble": 1.23,
+  "Ryze": 1.08,
+  "Samira": 1.16,
   "Sejuani": 1.06,
-  "Senna": 1.24,
-  "Seraphine": 1.37,
-  "Sett": 1.12,
-  "Shaco": 0.93,
-  "Shen": 1.01,
-  "Shyvana": 0.96,
-  "Singed": 1.13,
-  "Sion": 1.22,
-  "Sivir": 0.92,
-  "Skarner": 1.09,
-  "Smolder": 0.94,
-  "Sona": 1.17,
-  "Soraka": 0.65,
-  "Swain": 1.15,
-  "Sylas": 1.0,
-  "Syndra": 0.94,
-  "TahmKench": 0.92,
-  "Taliyah": 0.93,
-  "Talon": 1.11,
-  "Taric": 1.12,
-  "Teemo": 0.84,
-  "Thresh": 1.42,
-  "Tristana": 0.87,
-  "Trundle": 0.9,
-  "Tryndamere": 1.02,
+  "Senna": 1.22,
+  "Seraphine": 1.23,
+  "Sett": 1.11,
+  "Shaco": 0.9,
+  "Shen": 0.97,
+  "Shyvana": 0.99,
+  "Singed": 1.17,
+  "Sion": 1.2,
+  "Sivir": 0.89,
+  "Skarner": 1.08,
+  "Smolder": 0.98,
+  "Sona": 1.19,
+  "Soraka": 0.68,
+  "Swain": 1.14,
+  "Sylas": 0.96,
+  "Syndra": 0.96,
+  "TahmKench": 0.96,
+  "Taliyah": 0.92,
+  "Talon": 1.05,
+  "Taric": 0.99,
+  "Teemo": 0.83,
+  "Thresh": 1.41,
+  "Tristana": 0.86,
+  "Trundle": 0.89,
+  "Tryndamere": 1.09,
   "TwistedFate": 1.02,
-  "Twitch": 1.04,
-  "Udyr": 1.07,
-  "Urgot": 0.96,
-  "Varus": 1.0,
+  "Twitch": 1.02,
+  "Udyr": 1.11,
+  "Urgot": 0.99,
+  "Varus": 0.97,
   "Vayne": 0.92,
-  "Veigar": 0.93,
-  "Velkoz": 1.14,
-  "Vex": 1.11,
-  "Vi": 0.9,
-  "Viego": 1.13,
-  "Viktor": 1.08,
-  "Vladimir": 0.99,
-  "Volibear": 0.89,
-  "Warwick": 1.02,
-  "Xayah": 1.0,
+  "Veigar": 0.86,
+  "Velkoz": 1.07,
+  "Vex": 1.07,
+  "Vi": 0.82,
+  "Viego": 1.12,
+  "Viktor": 1.09,
+  "Vladimir": 1.05,
+  "Volibear": 0.88,
+  "Warwick": 1.04,
+  "Xayah": 0.99,
   "Xerath": 1.02,
-  "XinZhao": 0.98,
-  "Yasuo": 0.93,
-  "Yone": 1.08,
-  "Yorick": 0.91,
-  "Yunara": 1.1,
-  "Yuumi": 0.76,
-  "Zaahen": 1.02,
-  "Zac": 0.88,
-  "Zed": 1.08,
-  "Zeri": 1.09,
-  "Ziggs": 0.94,
-  "Zilean": 1.14,
-  "Zoe": 1.04,
-  "Zyra": 0.92
+  "XinZhao": 1.01,
+  "Yasuo": 0.91,
+  "Yone": 1.06,
+  "Yorick": 0.92,
+  "Yunara": 1.08,
+  "Yuumi": 0.8,
+  "Zaahen": 1.06,
+  "Zac": 0.93,
+  "Zed": 1.06,
+  "Zeri": 1.06,
+  "Ziggs": 0.93,
+  "Zilean": 1.13,
+  "Zoe": 1.09,
+  "Zyra": 0.97
  },
  "patch": "16.24",
  "date": "2026-12-14",
@@ -765,13 +765,13 @@
   }
  ],
  "history_current": {
-  "spearman": 0.638,
+  "spearman": 0.642,
   "ci95": [
-   0.52,
-   0.726
+   0.527,
+   0.735
   ],
-  "role_adjusted": 0.685,
-  "taken": 0.869,
+  "role_adjusted": 0.691,
+  "taken": 0.868,
   "n": 173
  }
 }

@@ -67,6 +67,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/part-ranks.json
   ${ENGINE_WEB_DATA}/elixir-values.json
   ${ENGINE_WEB_DATA}/heal-profile.json
+  ${ENGINE_WEB_DATA}/heal-augments.json
   ${ENGINE_WEB_DATA}/cc-profile.json
   ${ENGINE_WEB_DATA}/shield-profile.json
   ${ENGINE_WEB_DATA}/dctc-strength.json

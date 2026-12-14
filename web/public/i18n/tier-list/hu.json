@@ -128,5 +128,6 @@
  "Share of this champion's games this patch that finished the item.": "E hős meccseinek aránya ebben a patchben, amelyekben befejezték a tárgyat.",
  "Share of this champion's games this patch that finished {item}.": "E hős meccseinek aránya ebben a patchben, amelyekben befejezték ezt: {item}.",
  "No other item cuts shields.": "Más tárgy nem csökkenti a pajzsokat.",
- "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Csak AD hősök. A közelharci hősök jobban csökkentik a pajzsokat (50% a 35%-kal szemben); a Ránts kardot a távolsági hőst közelharcivá teszi."
+ "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Csak AD hősök. A közelharci hősök jobban csökkentik a pajzsokat (50% a 35%-kal szemben); a Ránts kardot a távolsági hőst közelharcivá teszi.",
+ "Augments are listed by how often players pick them.": "A bővítések aszerint vannak sorba rendezve, hogy a játékosok milyen gyakran választják őket."
 }
