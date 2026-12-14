@@ -176,6 +176,7 @@
  "SUPPRESSED": "UNTERDRÜCKT",
  "Searching item and augment builds. This takes a few seconds…": "Builds aus Gegenständen und Augments werden gesucht. Das dauert ein paar Sekunden …",
  "Seconds before a dodging enemy starts moving": "Sekunden, bevor sich ein ausweichender Gegner bewegt",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Sekunden, die vergehen, bevor eine Grundfähigkeit nach Ablauf der Abklingzeit erneut gewirkt wird (Realistisch): in Reichweite laufen, zielen, auf ein Ziel warten; 0: sofort erneut wirken",
  "Seconds to reach the next target after a kill": "Sekunden bis zum nächsten Ziel nach einer Tötung",
  "Share": "Anteil",
  "Shielding": "Schilde",

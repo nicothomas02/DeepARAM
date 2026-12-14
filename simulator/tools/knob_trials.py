@@ -92,6 +92,13 @@ def compare(base_rows, cand_rows, boot=BOOT, seed=1):
     """Paired held-out comparison: direction agreement (points of %) and error (points of win rate)."""
     b, c = per_champion(base_rows), per_champion(cand_rows)
     champs = sorted(set(b) & set(c))
+    if len(champs) < len(b) / 2:
+        # The candidate's calibration run produced no usable pairs (e.g. a setting the simulator rejects): not a result.
+        return {"champions": len(champs), "verdict": "failed"}
+    if sorted((r["champ"], r["kind"], r["key"], r["pred"]) for r in base_rows) == \
+            sorted((r["champ"], r["kind"], r["key"], r["pred"]) for r in cand_rows):
+        # Identical predictions: the setting does nothing in the calibration fight (e.g. needs more than one enemy).
+        return {"champions": len(champs), "verdict": "no effect"}
     d0, e0 = totals(b, champs)
     d1, e1 = totals(c, champs)
     rng = random.Random(seed)

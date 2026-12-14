@@ -87,7 +87,9 @@ describe("per-champion engine inputs", () => {
       // the apps' tabs: played styles are page tabs only, listed last (Nico 2026-12-05), unless one took the default
       // (styleContender, Nico 2026-12-11)
       const tabsOf = p.builds.filter((b) => !b.played || b.contends);
-      const cores = tabsOf.length > 1 ? tabsOf.map((b, i) => [b.core, i] as const) : [[p.core[0], null] as const];
+      // The apps start from the page's Recommended path, in its style's tab (quick-build.ts, Nico 2026-12-14)
+      const rec = p.recommended;
+      const cores = tabsOf.length > 1 ? tabsOf.map((b, i) => [rec && b.style === rec.style ? rec.core : b.core, i] as const) : [[rec?.core ?? p.core[0], null] as const];
       for (const [core, tab] of cores) {
         if (!core) continue;
         const champ = styleChamp(d.champ, tab);

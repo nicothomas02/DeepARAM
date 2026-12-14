@@ -176,6 +176,7 @@
  "SUPPRESSED": "NEUTRALISÉ",
  "Searching item and augment builds. This takes a few seconds…": "Recherche de builds d'objets et d'augments. Cela prend quelques secondes…",
  "Seconds before a dodging enemy starts moving": "Secondes avant qu'un ennemi qui esquive commence à bouger",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Secondes perdues avant de relancer une compétence de base une fois disponible (mode Réaliste) : se mettre à portée, viser, attendre une cible ; 0 : relancer dès qu'elle est prête",
  "Seconds to reach the next target after a kill": "Secondes pour atteindre la cible suivante après une élimination",
  "Share": "Part",
  "Shielding": "Boucliers",

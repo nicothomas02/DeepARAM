@@ -176,6 +176,7 @@
  "SUPPRESSED": "ΚΑΤΑΣΤΟΛΗ",
  "Searching item and augment builds. This takes a few seconds…": "Αναζήτηση builds αντικειμένων και βελτιώσεων. Θα πάρει λίγα δευτερόλεπτα…",
  "Seconds before a dodging enemy starts moving": "Δευτερόλεπτα πριν αρχίσει να κινείται ένας εχθρός που αποφεύγει",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Δευτερόλεπτα που χάνονται πριν ξαναχρησιμοποιηθεί μια βασική ικανότητα όταν είναι έτοιμη (Ρεαλιστική λειτουργία): κίνηση εντός εμβέλειας, σημάδεμα, αναμονή στόχου· 0: ξανά μόλις είναι έτοιμη",
  "Seconds to reach the next target after a kill": "Δευτερόλεπτα για να φτάσεις στον επόμενο στόχο μετά από φόνο",
  "Share": "Μερίδιο",
  "Shielding": "Ασπίδες",

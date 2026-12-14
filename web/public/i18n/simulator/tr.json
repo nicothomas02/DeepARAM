@@ -176,6 +176,7 @@
  "SUPPRESSED": "BASTIRILDI",
  "Searching item and augment builds. This takes a few seconds…": "Eşya ve güçlendirme dizilimleri aranıyor. Bu birkaç saniye sürer…",
  "Seconds before a dodging enemy starts moving": "Kaçan bir rakibin hareket etmeye başlamadan önceki saniyeleri",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Temel yetenek yeniden hazır olduktan sonra tekrar kullanılmadan önce kaybedilen saniye (Gerçekçi mod): menzile girme, nişan alma, hedef bekleme; 0: hazır olur olmaz kullan",
  "Seconds to reach the next target after a kill": "Bir leşten sonra sonraki hedefe ulaşma süresi, saniye",
  "Share": "Pay",
  "Shielding": "Kalkanlar",

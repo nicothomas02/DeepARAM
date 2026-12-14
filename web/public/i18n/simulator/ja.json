@@ -176,6 +176,7 @@
  "SUPPRESSED": "サプレッション",
  "Searching item and augment builds. This takes a few seconds…": "アイテムとオーグメントのビルドを探しています。数秒かかります…",
  "Seconds before a dodging enemy starts moving": "回避する敵が動き始めるまでの秒数",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "基本スキルが再使用可能になってから再び使うまでに失う秒数（リアルモード）：射程まで移動、狙い、標的待ち。0：準備でき次第すぐ再使用",
  "Seconds to reach the next target after a kill": "キル後、次の対象に到達するまでの秒数",
  "Share": "割合",
  "Shielding": "シールド",

@@ -176,6 +176,7 @@
  "SUPPRESSED": "POTLAČEN",
  "Searching item and augment builds. This takes a few seconds…": "Hledání buildů předmětů a augmentů. Zabere to pár sekund…",
  "Seconds before a dodging enemy starts moving": "Sekundy, než se uhýbající nepřítel začne hýbat",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Sekundy ztracené před dalším seslání základní schopnosti, když je znovu připravena (realistický režim): přesun do dosahu, míření, čekání na cíl; 0: seslat hned, jak je připravena",
  "Seconds to reach the next target after a kill": "Sekundy k dosažení dalšího cíle po zabití",
  "Share": "Podíl",
  "Shielding": "Štíty",

@@ -176,6 +176,7 @@
  "SUPPRESSED": "제압",
  "Searching item and augment builds. This takes a few seconds…": "아이템과 증강 빌드를 찾는 중입니다. 몇 초 걸립니다…",
  "Seconds before a dodging enemy starts moving": "회피하는 적이 움직이기 시작하기까지의 시간(초)",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "기본 스킬이 다시 준비된 뒤 재사용까지 잃는 시간(초, 현실 모드): 사거리로 이동, 조준, 대상 대기; 0: 준비되는 즉시 재사용",
  "Seconds to reach the next target after a kill": "처치 후 다음 대상에 도달하기까지의 시간(초)",
  "Share": "비중",
  "Shielding": "보호막",

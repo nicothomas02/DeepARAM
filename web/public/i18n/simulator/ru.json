@@ -176,6 +176,7 @@
  "SUPPRESSED": "ПОДАВЛЕН",
  "Searching item and augment builds. This takes a few seconds…": "Поиск сборок из предметов и аугментаций. Это займёт несколько секунд…",
  "Seconds before a dodging enemy starts moving": "Секунды до того, как уклоняющийся враг начнёт двигаться",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Секунды, теряемые перед повторным применением базового умения после перезарядки (реалистичный режим): выход на дистанцию, прицеливание, ожидание цели; 0: сразу, как только готово",
  "Seconds to reach the next target after a kill": "Секунды, чтобы добраться до следующей цели после убийства",
  "Share": "Доля",
  "Shielding": "Щиты",

@@ -227,6 +227,7 @@
  "SUPPRESSED": "SUPPRESSED",
  "Searching item and augment builds. This takes a few seconds…": "Searching item and augment builds. This takes a few seconds…",
  "Seconds before a dodging enemy starts moving": "Seconds before a dodging enemy starts moving",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready",
  "Seconds to reach the next target after a kill": "Seconds to reach the next target after a kill",
  "Settings": "Settings",
  "Share": "Share",

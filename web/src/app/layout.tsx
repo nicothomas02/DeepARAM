@@ -21,6 +21,7 @@ import MobileTabBar from "@/components/MobileTabBar";
 import NavLinks from "@/components/NavLinks";
 import SearchPalette from "@/components/SearchPalette";
 import ErrorReporter from "@/components/ErrorReporter";
+import VisitCounter from "@/components/VisitCounter";
 import SettingsMenu from "@/components/SettingsMenu";
 import DocTitle from "@/components/DocTitle";
 import HeaderLanguage from "@/components/HeaderLanguage";
@@ -121,6 +122,7 @@ export default function RootLayout({
       <body>
         <DocTitle />
         <ErrorReporter />
+        <VisitCounter />
         <SkipLink />
         <header className="site-header">
           <div className="site-header-inner">

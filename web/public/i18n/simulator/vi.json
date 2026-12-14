@@ -176,6 +176,7 @@
  "SUPPRESSED": "BỊ ÁP CHẾ",
  "Searching item and augment builds. This takes a few seconds…": "Đang tìm lối lên trang bị và Lõi Nâng Cấp. Việc này mất vài giây…",
  "Seconds before a dodging enemy starts moving": "Số giây trước khi kẻ địch né bắt đầu di chuyển",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Số giây mất trước khi dùng lại kỹ năng cơ bản khi đã hồi xong (chế độ Thực tế): di chuyển vào tầm, nhắm, chờ mục tiêu; 0: dùng lại ngay khi sẵn sàng",
  "Seconds to reach the next target after a kill": "Số giây để đến mục tiêu kế tiếp sau một lần hạ gục",
  "Share": "Tỉ trọng",
  "Shielding": "Lá chắn",

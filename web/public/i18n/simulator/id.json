@@ -176,6 +176,7 @@
  "SUPPRESSED": "TERSUPRESI",
  "Searching item and augment builds. This takes a few seconds…": "Mencari build item dan augment. Butuh beberapa detik…",
  "Seconds before a dodging enemy starts moving": "Detik sebelum musuh yang menghindar mulai bergerak",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Detik yang hilang sebelum kemampuan dasar dipakai lagi setelah siap (mode Realistis): bergerak ke jangkauan, membidik, menunggu target; 0: dipakai lagi begitu siap",
  "Seconds to reach the next target after a kill": "Detik untuk mencapai target berikutnya setelah kill",
  "Share": "Porsi",
  "Shielding": "Shield",
