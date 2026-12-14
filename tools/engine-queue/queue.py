@@ -329,7 +329,7 @@ def decide_once():
         if ci.startswith("rerun:"):
             api(f"repos/{REPO}/actions/runs/{ci[6:]}/rerun-failed-jobs", "POST")
             return dict(action="wait", pr=pr)
-        if ci != "ok" and prepared_main.group(1) != main:
+        if ci != "ok" and not main.startswith(prepared_main.group(1)):
             # Red, but main has moved since this build: main may carry the fix (a data test, a CI job), so rebuild on
             # today's main before asking Claude.
             print(f"PR {pr}: CI red on a build of an older main; preparing again on {main[:12]}")
