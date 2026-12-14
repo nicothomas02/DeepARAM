@@ -189,8 +189,10 @@ export function damageTypes(): DamageTypes {
     else if (it.maps?.["12"] && it.gold && !it.gold.purchasable && it.gold.total >= 1000 && !out.upgrades![short(id)])
       out.upgrades![short(id)] = [it.name ?? "", it.gold.total];
     // flat pen from its own stat lines, components too (Serrated Dirk), the Mayhem copy first
-    const statLines = (it.description?.match(/<stats>(.*?)<\/stats>/)?.[1] ?? "").split(/<br\s*\/?>/).map((l) => l.replace(/<[^>]+>/g, "").trim());
-    const flat = (name: string) => Number(statLines.find((l) => new RegExp(`^[\\d.]+ ${name}$`).test(l))?.split(" ")[0] ?? 0);
+    // (read in place: markup around the number and the stat name is skipped, never stripped, so nothing here is HTML)
+    const statLines = (it.description?.match(/<stats>(.*?)<\/stats>/)?.[1] ?? "").split(/<br\s*\/?>/);
+    const gap = "(?:\\s|<[^>]*>)*";
+    const flat = (name: string) => Number(statLines.map((l) => new RegExp(`^${gap}([\\d.]+)${gap}${name}${gap}$`).exec(l)?.[1]).find((v) => v !== undefined) ?? 0);
     const pen: [number, number] = [flat("Lethality"), flat("Magic Penetration")];
     if ((pen[0] || pen[1]) && !out.flatPen![String(short(id))]) out.flatPen![String(short(id))] = pen;
     // Finished items and boots only: components say little about what a champion is building.
