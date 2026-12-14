@@ -237,6 +237,23 @@ export function styleDeepScores(alias: string, styles: { style: string; share: n
   return Object.fromEntries(rows.filter((r) => r.name === alias && r.build).map((r) => [r.build!, r.deepScore]));
 }
 
+/**
+ * The DeepScore each build tab shows, one function for the champion page and the apps' builds[].deepScore (hidden-issue
+ * sweep 2026-12-14: the app feed still carried the page's older style scores, Jax Fighter 41 in the app vs 52 on the
+ * site, Enchanter 86 vs 69). The champion's own build: its Tier List build row where the Tier List splits the champion,
+ * else the champion's Tier List score; another style: its Tier List row, else scored like one (styleDeepScores), else
+ * the style's own score.
+ */
+export function buildTabScores<B extends { style: string; share: number; winRate: number; main?: boolean; deepScore?: number }>(
+  alias: string,
+  builds: B[],
+): (b: B) => number | undefined {
+  const listed = tierListBuildScores(alias);
+  const scored = styleDeepScores(alias, builds.map((b) => ({ style: b.style, share: b.share, winRate: b.winRate })));
+  const champ = championSummary(alias)?.deepScore;
+  return (b) => (b.main ? (listed[b.style] ?? champ) : (listed[b.style] ?? scored[b.style])) ?? b.deepScore;
+}
+
 /** The Tier List's own rows for a champion's builds when it splits them (data/estimates/tier_splits.json), by style. */
 export function tierListBuildScores(alias: string): Record<string, number> {
   const patch = livePatch();

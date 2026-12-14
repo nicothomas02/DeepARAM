@@ -1235,7 +1235,9 @@ export function championPage(alias: string): ChampionPage | null {
       return m >= 0.01 && m >= 2 * se ? m : null;
     };
     return archetypes
-      .filter((a) => a.niche && !a.variant && a.share >= STYLE_CONTEND_SHARE && a.style !== mainArch?.style)
+      // any other style, not only niche ones (hidden-issue sweep 2026-12-14: Shaco's AP build, 45% of his games, never
+      // contended with his lethality card, though its tab scored 66 to 41; Nico: "Fix all these")
+      .filter((a) => !a.variant && a.share >= STYLE_CONTEND_SHARE && a.style !== mainArch?.style)
       .map((a) => ({ style: a.style, lead: lead(a) }))
       .filter((x): x is { style: string; lead: number } => x.lead !== null)
       .sort((x, y) => y.lead - x.lead)[0]?.style ?? null;
@@ -1292,7 +1294,7 @@ export function championPage(alias: string): ChampionPage | null {
           const augs = a.niche ? [...(a.triggers ?? [])] : Object.values(a.augments ?? {}).flat();
           const nicheOf = a.niche
             ? { niche: true, triggers: a.triggers ?? [], ...(a.style === contender ? { contends: true } : {}), ...(a.played ? { played: true } : {}), ...(a.variant ? { base: a.base, variant: a.variant, reason: a.reason, sim: a.sim } : {}) }
-            : {};
+            : a.style === contender ? { contends: true } : {};
           if (a === mainArch)
             return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
               core: core[0], itemStyle: pathStyle(tabPath(core[0]), labelRoles, a.style), start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
