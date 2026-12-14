@@ -235,6 +235,7 @@
   .foes { margin-left: auto; min-width: 170px; max-width: 220px; align-self: flex-end; }
   .foes .mates img { width: 26px; height: 26px; border-radius: 7px; }
   .foes .why.lbl { margin: 0 0 4px; }
+  .foes .foe { position: relative; display: inline-flex; } .foes .foe .unread { position: absolute; right: -4px; bottom: -4px; min-width: 14px; height: 14px; padding: 0 2px; border-radius: 7px; background: var(--gold); color: #000; font: 700 10px/14px system-ui, sans-serif; text-align: center; }
   .sbar { height: 4px; border-radius: 2px; background: var(--raised); margin-top: 5px; overflow: hidden; max-width: 160px; }
   .sbar span { display: block; height: 100%; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 10px; margin-top: 6px; }
@@ -1376,7 +1377,15 @@
     if (!box || !game || !k) return;
     const magic = enemyMagic(k, game.enemies ?? []);
     const foes = (game.enemies ?? []).filter((e) => e.champ);
-    box.innerHTML = magic === null ? "" : `<div class="why lbl">Enemy team</div><div class="mates">${foes.map((e) => icon(e.champ)).join("")}</div>${splitBar(magic)}`;
+    // While you're dead (when you check the scoreboard), owner build: how many of each enemy's augments the app hasn't
+    // read yet, as a small number on the portrait (Nico 2026-12-14: workarounds for reading enemy augments). The app
+    // names an enemy's augment only from its tooltip (hovered on Tab; an icon picture is shared by many augments), and
+    // Mayhem gives one at the start and at levels 7, 11 and 15.
+    /** @param {CompEnemy} e */
+    const unread = (e) => (OWNER && game?.dead && typeof e.level === "number"
+      ? Math.max(0, 1 + [7, 11, 15].filter((l) => /** @type {number} */ (e.level) >= l).length - (e.augments?.length ?? 0)) : 0);
+    const tip = foes.some((e) => unread(e) > 0) ? " title=\"A number on a portrait: that enemy's augments the app hasn't read yet. Hold Tab and rest the pointer on them to read them.\"" : "";
+    box.innerHTML = magic === null ? "" : `<div class="why lbl">Enemy team</div><div class="mates"${tip}>${foes.map((e) => unread(e) ? `<span class="foe">${icon(e.champ)}<b class="unread">${unread(e)}</b></span>` : icon(e.champ)).join("")}</div>${splitBar(magic)}`;
   }
 
   // Build changes (Nico 2026-12-07, Aurora: "having app document each time build adjusts so I know during game";
