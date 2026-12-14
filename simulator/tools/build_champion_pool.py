@@ -253,8 +253,25 @@ class Evaluator:
         if t == "StatByNamedDataValueCalculationPart":
             return self.stat(p.get("mStat", 0), p.get("mStatFormula", 0), self.dv(p.get("mDataValue")))
         if t == "StatBySubPartCalculationPart":
+            outer, self.notes = self.notes, set()
             sub = self.part(p.get("mSubpart") or {})
-            return self.stat(p.get("mStat", 0), p.get("mStatFormula", 0), sub.const())
+            inner, self.notes = self.notes, outer
+            self.notes |= inner
+            r = self.stat(p.get("mStat", 0), p.get("mStatFormula", 0), sub.const())
+            if any(n.startswith("unsupported stat") for n in inner):
+                return r  # the growth uses a stat we can't read (Caitlyn's headshot: crit damage), so it stays out
+            # A stat ratio that itself grows with another stat (Katarina R: 16% bonus AD x (1 + 3.125 per bonus attack
+            # speed)) keeps that growth as a product key "<stat>_x_<other>", e.g. bonus_ad_x_as.
+            for k, v in sub.items():
+                if k == "const" or abs(v) < 1e-12:
+                    continue
+                for sk, sv in self.stat(p.get("mStat", 0), p.get("mStatFormula", 0), 1.0).items():
+                    if sk == "const":
+                        r = r + Lin({"const": sv * 0})  # a base-stat part times a stat isn't modeled
+                        self.notes.add("base stat times a stat simplified")
+                    else:
+                        r = r + Lin({f"{sk}_x_{k}": sv * v})
+            return r
         if t == "EffectValueCalculationPart":
             idx = int(p.get("mEffectIndex", 1)) - 1
             eff = self.spell.get("mEffectAmount") or []
