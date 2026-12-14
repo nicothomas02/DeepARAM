@@ -945,6 +945,18 @@ pub fn row_sig(p: &Value) -> String {
     )
 }
 
+/// The end-of-game stats are still being read (a few polls of the end-of-game screen): an update waits for them.
+#[cfg_attr(not(windows), allow(dead_code))]
+pub fn eog_busy(app: &AppHandle) -> bool {
+    app.state::<Shared>().lock().unwrap().eog_tries > 0
+}
+
+/// The companion is up on screen (after a game it shows the result, what mattered and the review).
+#[cfg_attr(not(windows), allow(dead_code))]
+pub fn showing(app: &AppHandle) -> bool {
+    app.get_webview_window(LABEL).is_some_and(|w| w.is_visible().unwrap_or(false) && !w.is_minimized().unwrap_or(false))
+}
+
 /// Watches the League client's game phase and opens or fills the window.
 pub fn watch(app: AppHandle) {
     thread::spawn(move || {
