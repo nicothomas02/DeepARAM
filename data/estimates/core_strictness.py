@@ -25,7 +25,8 @@ def latest_patches():
     return tuple(ps[-POOL:])
 
 
-def main():
+def build():
+    """The table core-strictness.json holds (main writes it; tools/ci/freshness.py rebuilds it to spot drift)."""
     dd = json.load(open(sorted(glob.glob(os.path.join(ROOT, "web/public/assets/dd/*/data/en_US/item.json")))[-1]))["data"]
     fin = {int(i) % 10000 for i, it in dd.items() if it["gold"]["total"] >= 2000 and not it.get("into") and "Boots" not in it.get("tags", [])}
     champs = {int(v["key"]): v["id"] for v in json.load(open(sorted(glob.glob(os.path.join(ROOT, "web/public/assets/dd/*/data/en_US/champion.json")))[-1]))["data"].values()}
@@ -50,7 +51,12 @@ def main():
         must = [i for s, i, _ in sorted(rows, key=lambda r: -free(r[0], r[1])) if free(s, i) >= MUST]
         sizes[len(must)] += 1
         out[champs[c]] = {"must": must, "hold": {str(i): round(s, 2) for s, i, _ in rows if s >= 0.05}}
-    json.dump({"about": __doc__.split("\n\n")[0], "patches": list(patches), "champions": out}, open(os.path.join(ROOT, "web/src/data/core-strictness.json"), "w"), separators=(",", ":"))
+    return {"about": __doc__.split("\n\n")[0], "patches": list(patches), "champions": out}, sizes
+
+
+def main():
+    d, sizes = build()
+    json.dump(d, open(os.path.join(ROOT, "web/src/data/core-strictness.json"), "w"), separators=(",", ":"))
     print("must-have items per champion:", sorted(sizes.items()))
 
 

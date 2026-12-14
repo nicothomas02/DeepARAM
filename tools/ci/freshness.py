@@ -91,6 +91,56 @@ def check_live_patch():
              f"(Patch day refreshes them; check its latest run)")]
 
 
+def check_engine_data(cfg):
+    """Engine data that research scripts write into web/src/data and no workflow regenerates (hidden-issue sweep
+    2026-12-14: item-real-lead.json and core-strictness.json still read AramHex 16.22 + 16.23 while the site showed
+    16.24, and core-strictness.json was also behind its own augment-free input). Regenerating them needs the engine
+    merge queue's archive gate, so this only flags drift:
+    (1) the tables built only from committed data (cfg "rebuild") are rebuilt here and compared with the committed
+        file;
+    (2) every other engine file that names the patch it was made on ("patch"/"patches") must name the site's patch,
+        unless cfg "accept" says why not."""
+    import importlib.util
+    out = []
+    data = os.path.join(ROOT, "web/src/data")
+    site = json.load(open(os.path.join(ROOT, "web/public/assets/manifest.json")))["patch"]
+    key = lambda p: tuple(int(x) for x in re.findall(r"\d+", p)[:2])
+    for f, r in cfg.get("rebuild", {}).items():
+        try:
+            path = os.path.join(ROOT, r["script"])
+            sys.path[:0] = [os.path.dirname(path)] + [os.path.join(ROOT, x) for x in r.get("path", [])]
+            spec = importlib.util.spec_from_file_location("rebuild_" + re.sub(r"\W", "_", f), path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            got = getattr(mod, r.get("fn", "build"))()
+            got = got[0] if isinstance(got, tuple) else got
+            have = json.load(open(os.path.join(data, f)))
+            if json.loads(json.dumps(got)) != have:
+                pk = next((k for k in ("patch", "patches") if k in have), None)
+                why = f" (rebuilt: {got.get(pk)}, committed: {have.get(pk)})" if pk and got.get(pk) != have.get(pk) else ""
+                out.append(("data:" + f, f"**Engine data**: `web/src/data/{f}` is behind its inputs{why}. Run `python3 {r['script']}` "
+                            f"and queue the PR with the `engine-queue` label"))
+        except Exception as e:
+            out.append(("error:data:" + f, f"**Engine data**: `{f}` could not be rebuilt ({str(e)[:120]})"))
+    accept = cfg.get("accept", {})
+    for f in sorted(os.listdir(data)):
+        if not f.endswith(".json") or f in cfg.get("rebuild", {}) or f in accept:
+            continue
+        try:
+            d = json.load(open(os.path.join(data, f)))
+        except ValueError:
+            continue
+        if not isinstance(d, dict):
+            continue
+        named = d.get("patch") or d.get("patches")
+        ps = re.findall(r"\d+\.\d+", json.dumps(named)) if named else []
+        if ps and max(map(key, ps)) < key(site):
+            hint = cfg.get("scripts", {}).get(f)
+            out.append(("data:" + f, f"**Engine data**: `web/src/data/{f}` was made on {max(ps, key=key)} but the site is on {site}"
+                        + (f"; its script: `{hint}`" if hint else "") + " (or add it to freshness.json engine_data.accept with the reason)"))
+    return out
+
+
 WORKER = "https://deeparam.nico-ac-thomas.workers.dev"  # the production Worker's own address (deeparam.com can bot-check runners)
 
 
@@ -215,6 +265,11 @@ def main():
             problems += check_app_data()
         except Exception as e:
             problems.append(("error:app_data", f"**App data**: could not be checked ({str(e)[:120]})"))
+    if "engine_data" in cfg.get("checks", []):
+        try:
+            problems += check_engine_data(cfg.get("engine_data", {}))
+        except Exception as e:
+            problems.append(("error:engine_data", f"**Engine data**: could not be checked ({str(e)[:120]})"))
     for _, t in problems:
         print("-", t)
     print(f"{len(problems)} problem(s)")
