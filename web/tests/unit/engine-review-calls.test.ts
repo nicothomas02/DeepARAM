@@ -297,7 +297,9 @@ describe("augment rushes only to items the champion's own players build (ownAugm
     // (the real-games gate, which can undo a rush its own way, is tested on its own: augmentRealGate)
     E.RULES.ownAugmentRush.on = false; E.RULES.pairFdr.on = false; E.RULES.augmentRealGate.on = false;
     try {
-      expect((await path("Ornn", ["Double Time"])).out.why.join(" ")).toContain("Double Time: players who take it rush this");
+      // Malphite, not Ornn: Ornn's Recommended core (2026-12-14) holds Winter's Approach, a Tear item, so Double Time's
+      // Archangel's Staff can't join it either way
+      expect((await path("Malphite", ["Double Time"])).out.why.join(" ")).toContain("Double Time: players who take it rush this");
     } finally {
       E.RULES.ownAugmentRush.on = true; E.RULES.pairFdr.on = true; E.RULES.augmentRealGate.on = true;
     }
@@ -437,7 +439,11 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(o?.vs).toBe(3504);
     const without = (await path("Karma", [], [], 7)).names, withIt = (await path("Karma", ["Critical Healing"], [], 7)).names;
     expect(without).toContain("Ardent Censer");
-    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf("Ardent Censer"));
+    // in Ardent Censer's place, bought at its own decision slot, no later than Ardent Censer was (2026-12-14: the
+    // Recommended core plans Ardent Censer 5th, the simulator's decision for Rite of Ruin is the 3rd item)
+    expect(withIt).toContain("Rite of Ruin");
+    expect(withIt).not.toContain("Ardent Censer");
+    expect(withIt.indexOf("Rite of Ruin")).toBeLessThanOrEqual(without.indexOf("Ardent Censer"));
   }, 120_000);
 
   it("Critical Healing's entries: the augment's own gain beats the item's whole simulated lead without it", () => {
@@ -448,7 +454,7 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     const without = (await path("Nami", [], [], 7)).names, withIt = (await path("Nami", ["Critical Healing"], [], 7)).names;
     const vs = E.AUGMENT_OPENS["1118"]?.nami?.vs;
     const vsName = (await get()).k.recipes[vs!][0];
-    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf(vsName));
+    expect(withIt.indexOf("Rite of Ruin")).toBeLessThanOrEqual(without.indexOf(vsName));
     expect(withIt).toContain(vsName);
   }, 120_000);
 
