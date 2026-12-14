@@ -232,7 +232,7 @@
  "debonairNearTie": {
   "source": "data",
   "on": true,
-  "why": "Debonair pays gold on some cards: the gold breaks a tie between close cards (Nico 2026-11-28: 'Should gold just be used as tiebreaker between close augments?'). Close = inside the best card's 95% noise band (nearTies: 1.96 x the combined standard error of the two real-game scores), not only the same score to 0.1. Needs the champion (rerollAdvice opts.champ) and the card gold from the app."
+  "why": "Debonair pays gold on some cards: the gold breaks a tie between close cards (Nico 2026-11-28: 'Should gold just be used as tiebreaker between close augments?'). Close = a near tie with the best card (nearTies: within one combined standard error of the two real-game scores), not only the same score to 0.1. Needs the champion (rerollAdvice opts.champ) and the card gold from the app."
  },
  "stickerSynergy": {
   "source": "game data",
@@ -257,7 +257,7 @@
  "nearTies": {
   "source": "data",
   "on": true,
-  "why": "Cards on offer within the 95% noise band of the best (1.96 x their combined standard error) are shown as 'either is fine'. Engine scorecard on 9,399 archive picks since 16.21 (other players, game state at pick time controlled): a gap outside the band predicts wins (+0.043 log-odds per point, z 5.0); inside it, which side you're on doesn't (above -2.7 vs below -1.3 pts, se 1.7). Nico approved trying it 2026-11-24."
+  "why": "Cards on offer within one combined standard error of the best (NEAR_TIE_Z) are shown as 'either is fine'. Held-out check 2026-12-13 (AramHex 16.20-16.24, same champion, same rarity, 200+ games each, about 1.8M pairs; research/deep-review/near-tie): when the gap is under 1 standard error the higher card still wins more next patch only 52-66% of the time (next-patch gap +0.1 to +0.5 pts), close to a coin flip; between 1 and 1.96 (the old 95% band) it does 70-80% of the time (+0.6 to +1.0 pts), so those aren't ties (Nico 2026-12-13: the mark should show less often, only when the scores are closer). Earlier: engine scorecard on 9,399 archive picks since 16.21 (other players, game state at pick time controlled): a gap outside the band predicts wins (+0.043 log-odds per point, z 5.0); inside it, which side you're on doesn't (above -2.7 vs below -1.3 pts, se 1.7). Nico approved trying it 2026-11-24."
  },
  "augmentConflicts": {
   "source": "game data",
@@ -378,6 +378,11 @@
   "source": "assumption",
   "on": true,
   "why": "In a near-tie (nearTies), only a pair with an augment you already hold moves Take off the higher-scored card; combo potential, a team that suits it and fewer players no longer do (they are guesses about later offers, not evidence). Kalista 2026-12-06: Take went to Kill Secured (59, more combo potential) over Veil of Warding (62) and Deft (60); Nico took Deft. Nico decides (2026-12-07, decision card): 'Higher score, unless held pair'."
+ },
+ "tieScoreSe": {
+  "source": "data",
+  "on": true,
+  "why": "nearTies measures the gap against each score's own standard error (picks row[6]: the shrunk lead's posterior spread times the fit's carry-over, card-score priorLeadErrors), not the raw win rate's (row[4]), which overstated it by about 7% (median ratio 0.93 across 22,697 champion x augment rows, 2026-12-13). With it, the gap in score units over the score's error matches the raw z the NEAR_TIE_Z check was measured on."
  },
  "tieBreakTake": {
   "source": "assumption",
