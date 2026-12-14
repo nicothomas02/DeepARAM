@@ -61,7 +61,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.128";
+export const ENGINE_VERSION = "1.4.129";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -217,6 +217,7 @@ export const RULES: Record<string, Rule> = {
   partPick: { source: "data", on: true, why: "Short of the next item on death, which of its parts to buy (Nico 2026-12-05: 'Not sure if app tells what components to buy if full item can't be purchased on death ... data if possible, simulator, and utility (unique items often should be priority but not always)'; he chose the full rule). Before, the priciest affordable part: real players buy that one 80% of the time, the rest mostly a part with a passive or anti-heal first (archive timelines, 45,252 part buys: Sheen first toward Trinity Force 59%, Oblivion Orb toward Morellonomicon 85%, Executioner's Calling toward Mortal Reminder 74%), and the app said nothing in 27% of part buys, when no direct part was affordable. Now any part of the recipe you don't own (a part's own parts too, priced less what you hold of it): an anti-heal part first when 2+ enemies heal a lot and no ally applies anti-heal steadily (the counterInCore test); then the simulator's order for the champion (data/part-ranks.json, research/death-shopping/part_ranks.py: each part added to the card items before it, at the level players finish that many items, role-weighted five-enemy fights), parts within its noise keeping the order real players buy them in; else the price. Gold left after the first buys a second part. Estimated." },
   // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
   upgradeNext: { source: "assumption", on: false, why: "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them." },
+  augmentItemLead: { source: "data", on: true, why: "An augment's item is chosen by the champion's real games, not by how often holders build it (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; 2026-12-14 Next-list rebuild). Where an augment has several measured items (augmentItems: Ethereal Weapon -> Nashor's Tooth, Lich Bane, Blade of the Ruined King, Dusk and Dawn; Dual Wield, Double Tap, Overflow, Armored Impact, Steel Your Heart) or a converter several passing items (converterItems), the most-built one (or the list's first) gives way to another that passes the same checks when it has a clear real lead over it on this champion (clearLead: CLEAR_LEAD_MARGIN plus twice the combined error, 300+ games each); the best-scored of those. No lead or too few games: as before." },
   augmentItemsOwn: { source: "data", on: true, why: "An item an augment brings in (augmentItems, augmentShift) must be one this champion's own players build (bought: 1,000+ games and 0.5%+ of its games, the ownStyleBuild bar). The augment -> item patterns are measured over all champions, so First-Aid Kit put Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) and Windspeaker's Blessing put Moonstone and Dawncore into Mordekaiser (31 and 63). Nico 2026-11-30: 'The tag-only flips don't look right either.' Upgrade augments and the owner's picks are unaffected." },
   augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
   augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
@@ -1468,11 +1469,17 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
   const critFit = (id: number) => !RULES.pairCritFit.on || critShare == null || critShare >= TYPE_MIN || taken.includes(ADAPT)
     || !(k.items[String(id)] ?? []).includes("crit");
   const fitsPair = (x: AugmentItem) => fitsPair0(x) && critFit(x.item);
+  const pairOk = (x: AugmentItem) => taken.includes(x.augment) && !!k.recipes[x.item] && !own.some((it) => itemId(it.icon) === x.item) && !skip.has(x.item) && fitsPair(x);
   const extra: Situational[] = RULES.augmentItems.on
     ? [...AUGMENT_ITEMS]
         .sort((x, y) => y.rate - x.rate)
-        .filter((x, n, all) => taken.includes(x.augment) && k.recipes[x.item] && !own.some((it) => itemId(it.icon) === x.item) && !skip.has(x.item) && fitsPair(x)
-          && all.findIndex((y) => y.augment === x.augment && taken.includes(y.augment) && k.recipes[y.item] && !own.some((it) => itemId(it.icon) === y.item) && !skip.has(y.item) && fitsPair(y)) === n)
+        .filter((x, n, all) => pairOk(x) && all.findIndex((y) => y.augment === x.augment && pairOk(y)) === n)
+        // augmentItemLead: the augment's most-built item gives way to one of its other items with a clear real lead (rule text)
+        .map((x) => {
+          const mates = AUGMENT_ITEMS.filter((y) => y.augment === x.augment && pairOk(y));
+          const pick = champ ? leadPick(champ.id, x.item, mates.map((y) => y.item)) : x.item;
+          return mates.find((y) => y.item === pick) ?? x;
+        })
         .map((x) => ({ name: k.recipes[x.item][0], icon: `${prefix}${220000 + x.item}.png`, when: `With ${x.augmentName}`, why: augmentItemWhy(pairOfKind(x, champ?.typeShare)), augments: [x.augment] }))
     : [];
   // Every other augment you took: items its holders finish clearly more often than the same champion's players
@@ -2403,6 +2410,18 @@ export const CLEAR_LEAD_MARGIN = 1;
 export function clearLead(champ: string, alt: number, base: number): boolean {
   return scoreBeats(champ, alt, base, CLEAR_LEAD_MARGIN);
 }
+/** augmentItemLead: of an augment's (or converter's) passing items, the one the list puts first (`first`), unless another
+ *  has a clear real lead over it (clearLead); then the best-scored of those (rule text). */
+export function leadPick(champ: string, first: number, options: number[]): number {
+  if (!RULES.augmentItemLead.on) return first;
+  let best = first, top = -Infinity;
+  for (const i of options) {
+    if (i === first || !clearLead(champ, i, first)) continue;
+    const sc = itemScore(champ, i)!.score;
+    if (sc > top) { top = sc; best = i; }
+  }
+  return best;
+}
 /** dataVeto: true when the champion's own real games clearly favour `planned` over the swap `id` (rule text). */
 export function dataVeto(champ: string, id: number, planned: number): boolean {
   return RULES.dataVeto.on && scoreBeats(champ, planned, id);
@@ -3208,7 +3227,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
       const pays = (i: number) => convPays(a, i) !== false;
       if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && tankSkip(i))) applied("tankConverter");
-      const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !tankSkip(i) && early(i) && pays(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
+      const passing = cv.items.filter((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !tankSkip(i) && early(i) && pays(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
+      // augmentItemLead: the list's first passing item gives way to another passing one with a clear real lead (rule text)
+      const id = passing.length ? leadPick(game.champ, passing[0], passing) : undefined;
+      if (id !== undefined && id !== passing[0]) applied("augmentItemLead");
       if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && early(i) && !pays(i))) applied("converterTiming");
       if (id === undefined) {
         if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !early(i))) applied("augmentItemsEarly");
