@@ -3,9 +3,9 @@
  "counts": {
   "covered": 0,
   "no_owner_data": 34,
-  "no_number": 2296,
-  "consistent": 173,
-  "mismatch": 256
+  "no_number": 2317,
+  "consistent": 175,
+  "mismatch": 254
  },
  "mismatches": [
   {
@@ -218,22 +218,6 @@
     "17"
    ],
    "note": "The spread of the individual missiles is decreased by 35% (angle 1/1.35) to 17. / 22.."
-  },
-  {
-   "key": "7628d8c3467c",
-   "kind": "champion",
-   "owner": "Sett",
-   "where": "P Pit Grit",
-   "weight": 0.1131,
-   "not_in_data": [
-    "0.075",
-    "1.025",
-    "1.05",
-    "0.075",
-    "1.025",
-    "1.05"
-   ],
-   "note": "Alternatively, Pit Grit grants Sett 0.075*10;0.25*10;0.5*10;1*10;1.025*10;1.05*10 bonus health regeneration for every 5% missing health, up to 0.075*10*20;0.25*10*20;0.5*10*20;1*10*20;1.025*10*20;1.05*10*20 at the theoretical maximum of 100% missing health."
   },
   {
    "key": "137a6e5f6bf2",
@@ -678,24 +662,6 @@
    "note": "This means that purchasing Spirit Visage enables Sion to have regeneration and use healing effects at 25% effectiveness, and the life steal gained will be increased to 125% as expected. (this seems to no longer be true as of season 26.9)-->"
   },
   {
-   "key": "f6a992ff7595",
-   "kind": "champion",
-   "owner": "Sion",
-   "where": "P Glory in Death",
-   "weight": 0.0801,
-   "not_in_data": [
-    "0.264",
-    "2.3",
-    "24.4",
-    "2.3",
-    "17",
-    "0.264",
-    "0.7",
-    "20"
-   ],
-   "note": "By surviving for the full duration of 60 seconds, Sion will have suffered floor(60/0.264)*(2.3 + (24.4-2.3)/17*(x-1))*(1+(floor (60/0.264)-1)/2*0.7)/1000 for 20 in health costs."
-  },
-  {
    "key": "007087d68a3e",
    "kind": "champion",
    "owner": "Sion",
@@ -728,6 +694,18 @@
     "0.05"
    ],
    "note": "Sion is not immune to an allied Tempered Fate if it hits Sion during the 0.05-second delay before he starts the channel, he will not resist the effect and will initiate the slam immediately while in stasis. [bug]"
+  },
+  {
+   "key": "9406d5d0dc7e",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "weight": 0.0799,
+   "not_in_data": [
+    "10%",
+    "10%"
+   ],
+   "note": "Unlike the other stats, Mordekaiser does not steal enemy total size; instead he gains 10% of his own size and reduces the enemy's size by 10% of theirs (all size modifiers stack additively)."
   },
   {
    "key": "8bf61abd24f6",
@@ -968,28 +946,26 @@
    "note": "The bar has a <span style=\"color:white\">white</span> color when Awakened Spirit is under 80% charge, a <span style=\"color:yellow\">yellow</span> color when at 80% charge or above, and a <span style=\"color:red\">red</span> color when an Awaken cast is available."
   },
   {
-   "key": "4b0563109f5b",
+   "key": "887ca52825ee",
    "kind": "champion",
    "owner": "Udyr",
    "where": "Q Wilding Claw",
    "weight": 0.0671,
    "not_in_data": [
-    "17",
     "0.8"
    ],
-   "note": "The lightning strikes can deal up to 1.5*6 + (3*6-1.5*6)/17*(x-1) for 20 (+ 0.8*6% per 100 AP) of the target's maximum health bonus magic damage per empowered basic attack against an isolated target."
+   "note": "The lightning strikes can deal up to (+ 0.8*6% per 100 AP) of the target's maximum health bonus magic damage per empowered basic attack against an isolated target."
   },
   {
-   "key": "1e14086e7561",
+   "key": "f3ff1a19ec9b",
    "kind": "champion",
    "owner": "Udyr",
    "where": "Q Wilding Claw",
    "weight": 0.0671,
    "not_in_data": [
-    "17",
     "1.6"
    ],
-   "note": "If both empowered attacks are used on the same isolated target, the lightning strikes can deal up to 3*6 + (6*6-3*6)/17*(x-1) for 20 (+ 1.6*6% per 100 AP) of the target's maximum health bonus magic damage."
+   "note": "If both empowered attacks are used on the same isolated target, the lightning strikes can deal up to (+ 1.6*6% per 100 AP) of the target's maximum health bonus magic damage."
   },
   {
    "key": "1062371e13b8",
@@ -1310,18 +1286,15 @@
    "note": "Pyke converts bonus health to bonus AD at a gold efficiency of 93.75%."
   },
   {
-   "key": "e565528bff2d",
+   "key": "0abde11440c3",
    "kind": "champion",
    "owner": "Pyke",
    "where": "P Gift of the Drowned Ones",
    "weight": 0.051,
    "not_in_data": [
-    "55%",
-    "0.6",
-    "0.7025",
-    "0.0175"
+    "55%"
    ],
-   "note": "Since Pyke's maximum health cannot be increased, Gift of the Drowned Ones reaches the upper cap of 55% of maximum health at (0.6*(+*(x-1)*(0.7025+0.0175*(x-1)))-80)/8 for 20 bonus attack damage."
+   "note": "Since Pyke's maximum health cannot be increased, Gift of the Drowned Ones reaches the upper cap of 55% of maximum health at bonus attack damage."
   },
   {
    "key": "583b07950ea0",
@@ -2656,17 +2629,6 @@
     "0.25"
    ],
    "note": "Defy heals the user in 0.25-second intervals."
-  },
-  {
-   "key": "c2e391b3db23",
-   "kind": "item",
-   "owner": "Echoes of Helia",
-   "where": "",
-   "weight": 0.0,
-   "not_in_data": [
-    "70"
-   ],
-   "note": "Because the amount of soul charges you gain is based on pre-mitigation damage, you can gain full soul charges by dealing a total of (70+10*x)/0.3 for 20 damage before calculating for resistances."
   },
   {
    "key": "7c5d1e0b7cd2",
