@@ -40,7 +40,7 @@ for r in rows:
         continue
     keep.setdefault((r["aug"], r["old"], r["new"]), []).append(r)
 out = json.load(open(OUT))
-pairs = [p for p in out["pairs"] if "champions" not in p]
+pairs = [p for p in out["pairs"] if "champions" not in p or p.get("source") == "converter_waste"]
 for (aug, old, new), rs in sorted(keep.items()):
     a, b, o = A[aug], I[new], I[old]
     champs = sorted(key(r["champ"]) for r in rs)

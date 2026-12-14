@@ -7,7 +7,7 @@
   "Hooks and traps catch targets for burst.": "faded",
   "Engage locks enemies down for burst damage.": "holds",
   "A frontline peels for the carry.": "holds",
-  "Crowd control groups enemies for area damage.": "faded"
+  "Crowd control groups enemies for area damage.": "holds"
  },
  "patches": {
   "16.20": {
@@ -188,45 +188,45 @@
   },
   "16.24": {
    "unlabelled": {
-    "pairs": 6005,
-    "mean": 0.31
+    "pairs": 6012,
+    "mean": 0.3
    },
    "rules": {
     "Knock-ups set up Yasuo's ultimate.": {
      "pairs": 34,
-     "mean": 0.28,
-     "positive": 0.588,
-     "z_vs_unlabelled": -0.16
+     "mean": 0.27,
+     "positive": 0.618,
+     "z_vs_unlabelled": -0.12
     },
     "Heals and shields keep the carry fighting.": {
-     "pairs": 349,
-     "mean": 0.69,
-     "positive": 0.711,
-     "z_vs_unlabelled": 5.8
+     "pairs": 350,
+     "mean": 0.67,
+     "positive": 0.737,
+     "z_vs_unlabelled": 5.88
     },
     "Hooks and traps catch targets for burst.": {
-     "pairs": 235,
-     "mean": 0.24,
-     "positive": 0.638,
-     "z_vs_unlabelled": -1.01
+     "pairs": 237,
+     "mean": 0.22,
+     "positive": 0.624,
+     "z_vs_unlabelled": -1.12
     },
     "Engage locks enemies down for burst damage.": {
-     "pairs": 277,
-     "mean": 0.64,
-     "positive": 0.801,
-     "z_vs_unlabelled": 7.33
+     "pairs": 275,
+     "mean": 0.61,
+     "positive": 0.796,
+     "z_vs_unlabelled": 7.23
     },
     "A frontline peels for the carry.": {
      "pairs": 288,
-     "mean": 1.28,
-     "positive": 0.938,
-     "z_vs_unlabelled": 19.16
+     "mean": 1.27,
+     "positive": 0.941,
+     "z_vs_unlabelled": 19.78
     },
     "Crowd control groups enemies for area damage.": {
      "pairs": 50,
-     "mean": 0.26,
-     "positive": 0.58,
-     "z_vs_unlabelled": -0.29
+     "mean": 0.33,
+     "positive": 0.62,
+     "z_vs_unlabelled": 0.17
     }
    }
   }

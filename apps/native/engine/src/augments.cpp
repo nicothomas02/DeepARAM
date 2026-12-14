@@ -217,6 +217,7 @@ struct Own {
   double score = 0;
   Val deep, est;
   double se = -1, pick = -1;
+  Val score_se;  // row[6]: the ranking score's own standard error (absent in older data)
 };
 
 std::vector<Own> own_rows(const Val& rows) {
@@ -230,6 +231,7 @@ std::vector<Own> own_rows(const Val& rows) {
     o.est = dflt(r.get(3), Val(1));
     o.se = dflt(r.get(4), Val(-1)).num();
     o.pick = dflt(r.get(5), Val(-1)).num();
+    o.score_se = r.get(6);
     out.push_back(std::move(o));
   }
   return out;
@@ -765,12 +767,16 @@ Val sticker_value(const std::string& member, const Val& champ, const Val& kinds,
 
 // ---------------------------------------------------------------------------------------------------------------
 
+// NEAR_TIE_Z (build-engine.ts): the near-tie cut in combined standard errors.
+constexpr double kNearTieZ = 1;
+
 Val near_ties(const Val& picks, const std::string& champ, const Val& offered0) {
   js::Arr offered;
   for (const auto& o : offered0.items()) if (!o.get("conflict").truthy()) offered.push_back(o);
   if (!rule("nearTies") || offered.size() < 2) return Val::arr();
   NumMap<double> se;
-  for (const auto& o : champ_rows(picks, champ)) se.set(o.id, o.se);
+  // tieScoreSe (2026-12-13): the score's own error (row[6]) when the data has it, else the win rate's (row[4])
+  for (const auto& o : champ_rows(picks, champ)) se.set(o.id, rule("tieScoreSe") && o.score_se.is_num() ? o.score_se.num() : o.se);
   Val best = offered[0];
   for (size_t i = 1; i < offered.size(); ++i) if (offered[i].get("score").num() > best.get("score").num()) best = offered[i];
   const double eb = se.get_or(best.get("id").num(), -1);
@@ -779,7 +785,7 @@ Val near_ties(const Val& picks, const std::string& champ, const Val& offered0) {
   for (const auto& o : offered) {
     const double e = se.get_or(o.get("id").num(), -1);
     if (!js::strict_eq(o.get("id"), best.get("id")) && e >= 0 &&
-        best.get("score").num() - o.get("score").num() <= 1.96 * std::sqrt(e * e + eb * eb))
+        best.get("score").num() - o.get("score").num() <= kNearTieZ * std::sqrt(e * e + eb * eb))
       out.push_back(o.get("id"));
   }
   return Val(std::move(out));
@@ -1008,7 +1014,7 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
   const double beats = beats_n / static_cast<double>(pool.size());
   const double min = rule("rerollMinGain") ? REROLL_GAIN : 0;
   // Debonair: among cards that show the same score (to 0.1), the one with more gold; with the champion known
-  // (debonairNearTie), among the cards inside the best one's noise band (nearTies).
+  // (debonairNearTie), among the cards near-tied with the best one (nearTies).
   const long bi = index_of_best();
   const Val best_o = bi >= 0 ? offered[static_cast<size_t>(bi)] : Val();
   const Val champ = opts.get("champ");

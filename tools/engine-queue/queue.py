@@ -282,6 +282,10 @@ def decide():
             break
         print(f"waiting on PR {res['pr']}; checking again in 60 s")
         time.sleep(60)
+    if res["action"] == "wait" and os.environ.get("QUEUE_POLL_S"):
+        # Still waiting after the whole polling window: hand over to a fresh run (cron is unreliable). The CI and
+        # XPS-check give-up times above end the chain.
+        kick()
     output(**res)
 
 
@@ -314,7 +318,8 @@ def decide_once():
         if prepared_main:
             moved = changed_files(prepared_main.group(1), main)
             conflicts = subprocess.run(["git", "merge-tree", "--write-tree", main, head], capture_output=True).returncode
-            stale = conflicts != 0 or bool(kinds_of(moved) & {"engine", "sim"}) or any(f == CHANGELOG for f in moved)
+            # A new changelog row on main alone doesn't make the build stale: merge-tree above catches a real conflict.
+            stale = conflicts != 0 or bool(kinds_of(moved) & {"engine", "sim"})
         if stale:
             return dict(action="prepare", pr=pr, branch=branch, kinds=",".join(sorted(kinds)) or "none")
         prepared_at = int(re.search(r"at (\d+)", st["description"]).group(1))
@@ -324,6 +329,11 @@ def decide_once():
         if ci.startswith("rerun:"):
             api(f"repos/{REPO}/actions/runs/{ci[6:]}/rerun-failed-jobs", "POST")
             return dict(action="wait", pr=pr)
+        if ci != "ok" and not main.startswith(prepared_main.group(1)):
+            # Red, but main has moved since this build: main may carry the fix (a data test, a CI job), so rebuild on
+            # today's main before asking Claude.
+            print(f"PR {pr}: CI red on a build of an older main; preparing again on {main[:12]}")
+            return dict(action="prepare", pr=pr, branch=branch, kinds=",".join(sorted(kinds)) or "none")
         if ci != "ok":
             block(pr, "claude", f"CI on `{head[:12]}`: {ci.split(':', 1)[1]} ({ci.split(':', 1)[0]}).")
             continue
@@ -371,6 +381,8 @@ def merge(pr, head):
     # with its rollback as a push would (the site itself deploys through Cloudflare Workers Builds either way).
     sh("gh", "workflow", "run", "deploy-watch.yml", "--repo", REPO, "--ref", "main", "-f", "rollback=true")
     sh("gh", "workflow", "run", "tests.yml", "--repo", REPO, "--ref", "main")
+    # The owner's app build (DeepARAM-PC), so a new engine reaches his PC app between games, not hours later.
+    sh("gh", "workflow", "run", "owner-build-kick.yml", "--repo", REPO, "--ref", "main", check=False)
     if v:
         sh("gh", "workflow", "run", "engine-parity.yml", "--repo", REPO, "--ref", "main")
     comment(pr, note + ".")
@@ -490,27 +502,42 @@ def prepare(pr):
 # ---------------------------------------------------------------- live check
 
 def live(version, sha):
+    # The site serves /engine/* with max-age 3600 plus stale-while-revalidate, and Cloudflare's cache ignores query
+    # strings, so a deploy can take up to an hour or more to show.
+    # Wait up to 3 h, and count a newer served version as superseding this one.
     import urllib.request
-    for _ in range(60):
-        try:
-            js = urllib.request.urlopen(f"{LIVE}/engine/build-engine.js", timeout=30).read().decode()
-            if f'"{version}"' in js:
-                break
-        except OSError:
-            pass
-        time.sleep(60)
-    else:
-        print(f"::error::the site doesn't serve engine {version} after an hour")
-        sys.exit(1)
-    open("live.js", "w").write(js)
-    wasm = urllib.request.urlopen(f"{LIVE}/engine/cpp/deeparam_engine.wasm", timeout=60).read()
-    open("live.wasm", "wb").write(wasm)
-    got = sh("node", os.path.join(TOOLS, "check-engine.mjs"), "live.js", "live.wasm").split()
+
+    def fetch(path, timeout):
+        # Cloudflare answers Python's default User-Agent with 403, which most likely failed the 12-14 checks.
+        req = urllib.request.Request(f"{LIVE}{path}", headers={"User-Agent": "deeparam-engine-queue"})
+        return urllib.request.urlopen(req, timeout=timeout).read()
+
     want = subprocess.run(["git", "show", f"{sha}:web/public/engine/cpp/deeparam_engine.wasm"], capture_output=True).stdout
-    same = want == wasm
-    print(f"live: {' '.join(got)}; WebAssembly {'matches' if same else 'DIFFERS from'} {sha[:12]}")
-    if got[:2] != ["cpp", version] or not same:
-        sys.exit(1)
+    vt = tuple(int(x) for x in version.split("."))
+    seen = None
+    for _ in range(90):
+        try:
+            js = fetch("/engine/build-engine.js", 30).decode()
+            m = VERSION_RE.search(js)
+            served = tuple(int(x) for x in m.groups()) if m else None
+            seen = served
+            if served and served > vt:
+                print(f"live: the site already serves engine {'.'.join(map(str, served))}, which supersedes {version}")
+                return
+            if served == vt:
+                wasm = fetch("/engine/cpp/deeparam_engine.wasm", 60)
+                open("live.js", "w").write(js)
+                open("live.wasm", "wb").write(wasm)
+                got = sh("node", os.path.join(TOOLS, "check-engine.mjs"), "live.js", "live.wasm").split()
+                if got[:2] == ["cpp", version] and wasm == want:
+                    print(f"live: {' '.join(got)}; WebAssembly matches {sha[:12]}")
+                    return
+                print(f"served js is {version}; WebAssembly not yet ({' '.join(got)})")
+        except OSError as e:
+            print(f"fetch failed: {e}")
+        time.sleep(120)
+    print(f"::error::the site doesn't serve engine {version} after 3 h (last seen {seen})")
+    sys.exit(1)
 
 
 if __name__ == "__main__":

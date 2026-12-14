@@ -55,6 +55,7 @@ import {
   partnerPicks,
   partnerOdds,
   nearTies,
+  NEAR_TIE_Z,
   augmentConflict,
   tieBreak,
   TIER_ODDS,
@@ -880,7 +881,7 @@ describe("build engine", () => {
     const game = (champ: string) => ({ champ, items: [], level: 9, gold: 500, t: 600, dead: false });
     const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
     let checked = 0;
-    for (const row of CONVERTER_BEATS.filter((r) => r.champions)) {
+    for (const row of CONVERTER_BEATS.filter((r) => r.champions && r.source !== "converter_waste")) {
       expect(row.why).toMatch(/Projected\.$/);
       for (const id of row.champions!) {
         const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
@@ -898,6 +899,55 @@ describe("build engine", () => {
       if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
     }
     expect(checked).toBeGreaterThan(0);
+  }, 60_000);
+
+  it("after a converter switch, an item whose scaling the augment zeroes gives way where the simulator clearly favors another (converterBeats, Projected)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-13, Vayne with escAPADe was sent to Nashor's Tooth, whose on-hit ability power ratio the conversion
+    // zeroes; card "Yes, by simulator": e.g. Liandry's Torment takes its place on Vayne's switched path
+    const game = (champ: string) => ({ champ, items: [], level: 11, gold: 0, t: 600, dead: false });
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
+    const rows = CONVERTER_BEATS.filter((r) => r.source === "converter_waste");
+    expect(rows.length).toBeGreaterThan(0);
+    let checked = 0;
+    for (const row of rows) {
+      expect(row.why).toMatch(/scaling the augment zeroes.*Projected\.$/);
+      for (const id of row.champions!) {
+        const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+        if (!c) continue;
+        // Nico 2026-12-13: only items the champion's own players build ("Liandry in Vayne is waste for her kit")
+        expect((c.bought ?? []).some(([b]) => b % 10000 === row.by % 10000), `${c.id} builds ${row.by}`).toBe(true);
+        const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [row.augment] });
+        // a stats update can re-plan the switched path without the item (Cassiopeia's Death's Dance, 12-14 stats)
+        if (!p.switched || (!ids(p).includes(row.replaces) && !ids(p).includes(row.by))) continue;
+        checked++;
+        expect(ids(p), c.id).toContain(row.by);
+        expect(ids(p), c.id).not.toContain(row.replaces);
+        expect(p.why[ids(p).indexOf(row.by)]).toBe(row.why);
+        expect(p.rules).toContain("converterBeats");
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+    // the winner already bought: its first confirmed alternate takes the place (Vayne who owns Lord Dominik's Regards
+    // had Nashor's Tooth back as her 6th item)
+    let alts = 0;
+    for (const row of rows.filter((r) => r.alts?.length)) for (const id of row.champions!) {
+      const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+      if (!c) continue;
+      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { ...game(c.id), items: [row.by] }, taken: [row.augment] });
+      // owning the winner can re-plan the rest; only paths that still hold the beaten item's place count
+      if (!p.switched || (!ids(p).includes(row.replaces) && !ids(p).includes(row.alts![0].by))) continue;
+      alts++;
+      expect((c.bought ?? []).some(([b]) => b % 10000 === row.alts![0].by % 10000)).toBe(true);
+      expect(ids(p), c.id).not.toContain(row.replaces);
+      expect(ids(p), c.id).toContain(row.alts![0].by);
+      expect(p.why[ids(p).indexOf(row.alts![0].by)]).toBe(row.alts![0].why);
+    }
+    expect(alts).toBeGreaterThan(0);
+    const vayne = champs.find((x) => x.id === "Vayne")!;
+    const v = plan({ champ: vayne, kinds: k, picks: p0, fit: null, game: game("Vayne"), taken: [1206] });
+    if (v.switched) expect(ids(v)).not.toContain(3115);
   }, 60_000);
 
   it("an owned item in an earlier later-slot doesn't skip the full path's pick for good (laterPicks: Morgana's Rabadon's)", async () => {
@@ -1909,11 +1959,23 @@ describe("build engine", () => {
     } finally { RULES.tieHeldOnly.on = true; }
   });
 
-  it("calls cards within noise of the best a near-tie (engine scorecard)", () => {
-    const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5], [2, 0.045, 50, 1, 0.5], [3, 0.03, 50, 1, 0.5], [4, 0.049, 50, 0, -1]] } };
-    // 5.0 vs 4.5 points, standard error 0.5 each: band 1.39, a tie; 3.0 is not; an estimate is never a tie.
-    expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 3, score: 3 }])).toEqual([2]);
+  it("calls cards within one standard error of the best a near-tie (held-out check)", () => {
+    const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5], [2, 0.045, 50, 1, 0.5], [3, 0.03, 50, 1, 0.5], [4, 0.049, 50, 0, -1], [5, 0.041, 50, 1, 0.5]] } };
+    // 5.0 vs 4.5 points, standard error 0.5 each: cut 0.71 (1 x combined), a tie; 4.1 (0.9 behind) no longer is (it
+    // was inside the old 1.96 band, 1.39); 3.0 is not; an estimate is never a tie.
+    expect(NEAR_TIE_Z).toBe(1);
+    expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 5, score: 4.1 }, { id: 3, score: 3 }])).toEqual([2]);
     expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 4, score: 4.9 }])).toEqual([]);
+  });
+
+  it("near ties use the score's own standard error when the data has it (tieScoreSe)", () => {
+    // row[6], the shrunk score's error: 0.3 each -> cut 0.42, so 0.5 behind is not a tie even though row[4] says 0.5
+    const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5, 0.1, 0.3], [2, 0.045, 50, 1, 0.5, 0.1, 0.3], [3, 0.047, 50, 1, 0.5, 0.1, 0.3]] } };
+    expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 3, score: 4.7 }])).toEqual([3]);
+    RULES.tieScoreSe.on = false;
+    try {
+      expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 3, score: 4.7 }])).toEqual([2, 3]);
+    } finally { RULES.tieScoreSe.on = true; }
   });
 
   it("Command Line's first reroll draws a tier higher; Debonair's gold breaks a tie", () => {
