@@ -82,6 +82,9 @@ const NumMap<double>& TRANSFORMED_FROM();
 Val held_form(const Val& it, const Ids& items, const Val& k);
 /** champKey: lower case, letters only. */
 std::string champ_key(std::string_view s);
+/** augmentItemLead (TS leadPick): of an augment's or converter's passing items, `first` unless another has a clear real
+ *  lead over it (clearLead); then the best-scored of those. */
+double lead_pick(const std::string& champ, double first, const Ids& options);
 /** nameKey: lower case, letters and digits only. */
 std::string name_key(std::string_view s);
 /** headlinerKey ("K/DA" -> "kda"). */

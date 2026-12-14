@@ -644,6 +644,11 @@
   "on": false,
   "why": "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them."
  },
+ "augmentItemLead": {
+  "source": "data",
+  "on": true,
+  "why": "An augment's item is chosen by the champion's real games, not by how often holders build it (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; 2026-12-14 Next-list rebuild). Where an augment has several measured items (augmentItems: Ethereal Weapon -> Nashor's Tooth, Lich Bane, Blade of the Ruined King, Dusk and Dawn; Dual Wield, Double Tap, Overflow, Armored Impact, Steel Your Heart) or a converter several passing items (converterItems), the most-built one (or the list's first) gives way to another that passes the same checks when it has a clear real lead over it on this champion (clearLead: CLEAR_LEAD_MARGIN plus twice the combined error, 300+ games each); the best-scored of those. No lead or too few games: as before."
+ },
  "augmentItemsOwn": {
   "source": "data",
   "on": true,

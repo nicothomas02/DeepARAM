@@ -38,6 +38,7 @@ import {
   RULES,
   CLEAR_LEAD_MARGIN,
   clearLead,
+  leadPick,
   situational,
   skillUp,
   slotCue,
@@ -410,6 +411,19 @@ describe("build engine", () => {
     try { expect(ids(at([3006, 2015]).next)[0]).toBe(3094); } finally { RULES.clearLeadBar.on = true; }
     RULES.heldPartSticky.on = false;
     try { expect(ids(at([3006, 3035]).next)[0]).toBe(3031); } finally { RULES.heldPartSticky.on = true; }
+  });
+
+  it("an augment's or converter's item is the most-built one unless another has a clear real lead (augmentItemLead)", () => {
+    // Armored Impact's items on Malphite: Thornmail (most built) gives way to Randuin's Omen only on a clear real lead
+    const lead = clearLead("Malphite", 3143, 3075);
+    expect(leadPick("Malphite", 3075, [3075, 3143])).toBe(lead ? 3143 : 3075);
+    // no clear lead (or no data) keeps the list's first
+    expect(leadPick("Ashe", 3031, [3031, 3046])).toBe(3031); // 3.0 vs 2.4: a lead, not a clear one
+    expect(leadPick("Ashe", 3094, [3094, 3006])).toBe(3094);
+    // the best-scored of the clear leaders wins
+    expect(leadPick("Ashe", 3094, [3094, 3031])).toBe(3031);
+    RULES.augmentItemLead.on = false;
+    try { expect(leadPick("Ashe", 3094, [3094, 3031])).toBe(3094); } finally { RULES.augmentItemLead.on = true; }
   });
 
   it("an alternative leaves the default path only with a clear real lead (clearLead, clearLeadBar)", () => {
