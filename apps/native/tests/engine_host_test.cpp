@@ -49,7 +49,7 @@ int main() {
     gs << g.rdbuf();
     CHECK(host.load(gs.str(), &err));
     CHECK(host.set_global_json("live", R"({"activePlayer":{"riotId":"Me#NA1","currentGold":812.5,
-      "championStats":{"critChance":0.25,"attackSpeed":1.1,"abilityHaste":10},
+      "championStats":{"critChance":0.25,"attackSpeed":1.1,"abilityHaste":10,"physicalLethality":18,"magicPenetrationFlat":0},
       "abilities":{"Q":{"abilityLevel":3},"W":{"abilityLevel":1},"E":{"abilityLevel":1},"R":{"abilityLevel":1}}},
       "allPlayers":[
         {"riotId":"Me#NA1","team":"ORDER","level":7,"isDead":true,"rawChampionName":"game_character_displayname_Caitlyn",
@@ -61,7 +61,7 @@ int main() {
     CHECK(lg && *lg ==
           R"({"t":300,"champ":"Caitlyn","level":7,"kda":[3,1,4],"dead":true,"items":[3006,3031],)"
           R"("enemies":[{"champ":"Jinx","items":[3031],"level":8}],"allies":[{"champ":"Leona","items":[],"level":6}],)"
-          R"("gold":812.5,"stats":[0.25,1.1,10],"skills":[3,1,1,1],"offer":[1001],"headliner":"kda","live":null})");
+          R"("gold":812.5,"stats":[0.25,1.1,10,18,0],"skills":[3,1,1,1],"offer":[1001],"headliner":"kda","live":null})");
     if (lg) std::fprintf(stderr, "%s\n", lg->c_str());
     // a replay or spectating: activePlayer matches no allPlayers row, so no game for the overlay (game.jsonl
     // "played":false)
