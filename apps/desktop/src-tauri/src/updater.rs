@@ -149,11 +149,27 @@ pub fn relaunch_script(app: &str, arg: &str) -> String {
     format!("@echo off\r\nchcp 65001 >nul\r\nping -n 4 127.0.0.1 >nul\r\nstart \"\" \"{app}\" {arg}\r\n")
 }
 
+/// How long one GitHub request (its connection, then the whole answer) may take. Without a limit a connection that
+/// stalls mid-answer blocks the update thread for good: no more checks and no restart between games until the app is
+/// started again. The installer is ~3 MB and the replay history's files a few MB each, so 10 minutes is far beyond a
+/// slow line.
+pub const CONNECT_TIMEOUT: Duration = Duration::from_secs(30);
+pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(10 * 60);
+
+/// The update thread's HTTP client, with those limits (built on every platform so the tests compile it).
+pub(crate) fn agent() -> ureq::Agent {
+    ureq::Agent::config_builder()
+        .timeout_connect(Some(CONNECT_TIMEOUT))
+        .timeout_global(Some(REQUEST_TIMEOUT))
+        .build()
+        .into()
+}
+
 /// A GitHub request; with the owner's key for the private feed. A file asks for its bytes (`raw`), not its details.
 #[cfg(windows)]
 pub(crate) fn get(url: &str, key: Option<&str>, raw: bool) -> Option<ureq::http::Response<ureq::Body>> {
     let accept = if raw { "application/octet-stream" } else { "application/vnd.github+json" };
-    let req = ureq::get(url).header("User-Agent", "DeepARAM-app").header("Accept", accept);
+    let req = agent().get(url).header("User-Agent", "DeepARAM-app").header("Accept", accept);
     match key {
         Some(k) => req.header("Authorization", &format!("Bearer {k}")).call().ok(),
         None => req.call().ok(),
@@ -445,6 +461,14 @@ mod tests {
         let private = json!({"assets": [{"name": INSTALLER, "url": "https://api/x/1", "browser_download_url": "https://x/s.exe", "digest": format!("sha256:{sha}")}]});
         assert_eq!(installer_of(&private, true, |_| None), Some(("https://api/x/1".into(), sha.to_lowercase())));
         assert_eq!(installer_of(&with_file, false, |_| Some("not-a-sum".into())), None);
+    }
+
+    #[test]
+    fn requests_never_wait_forever() {
+        let agent = agent();
+        let t = agent.config().timeouts();
+        assert_eq!(t.connect, Some(CONNECT_TIMEOUT));
+        assert_eq!(t.global, Some(REQUEST_TIMEOUT));
     }
 
     #[test]

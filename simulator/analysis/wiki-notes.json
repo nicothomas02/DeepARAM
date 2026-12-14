@@ -1,6 +1,6 @@
 {
  "counts": {
-  "todo": 2759
+  "todo": 2780
  },
  "unread": [],
  "notes": [
@@ -1835,11 +1835,11 @@
    "weight": 0.1131
   },
   {
-   "key": "7628d8c3467c",
+   "key": "a1e1ea9a57a7",
    "kind": "champion",
    "owner": "Sett",
    "where": "P Pit Grit",
-   "note": "Alternatively, Pit Grit grants Sett 0.075*10;0.25*10;0.5*10;1*10;1.025*10;1.05*10 bonus health regeneration for every 5% missing health, up to 0.075*10*20;0.25*10*20;0.5*10*20;1*10*20;1.025*10*20;1.05*10*20 at the theoretical maximum of 100% missing health.",
+   "note": "Alternatively, Pit Grit grants Sett bonus health regeneration for every 5% missing health, up to at the theoretical maximum of 100% missing health.",
    "status": "todo",
    "by": "",
    "weight": 0.1131
@@ -6525,11 +6525,11 @@
    "weight": 0.0801
   },
   {
-   "key": "f6a992ff7595",
+   "key": "b0edd437ab67",
    "kind": "champion",
    "owner": "Sion",
    "where": "P Glory in Death",
-   "note": "By surviving for the full duration of 60 seconds, Sion will have suffered floor(60/0.264)*(2.3 + (24.4-2.3)/17*(x-1))*(1+(floor (60/0.264)-1)/2*0.7)/1000 for 20 in health costs.",
+   "note": "By surviving for the full duration of 60 seconds, Sion will have suffered in health costs.",
    "status": "todo",
    "by": "",
    "weight": 0.0801
@@ -6920,6 +6920,206 @@
    "owner": "Mordekaiser",
    "where": "P Darkness Rise",
    "note": "Under these conditions, Darkness Rise will fail to interact with effects that only do so once per cast instance (e.g Conqueror), but will interact with effects such as Spear of Shojin Focused Will's stacking, which would normally not interact with innate abilities.[https://www.youtube.com/watch?v=xv-FWFjvu0I&feature=youtu.be]",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "a4d053c6a49a",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Realm of Death will cancel and go on cooldown after its cast time if:",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "d5a26b5b8ff7",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "The target is displacement immune, crowd control immune or protected by a spell shield.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "8c1ff6f66f82",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "If the target becomes untargetable, dies, is too far away or Mordekaiser loses sight of them due to nearsight during the cast time, this ability will cancel but does not go on cooldown.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "138913044e52",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Realm of Death will not be dispelled if either of the two affected champions enter resurrection after taking lethal damage. It is dispelled if the target enters a zombie state.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "2445d6ebe7c7",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "If either Mordekaiser or the target dies at the same time as the transition into the Death Realm, Realm of Death will not be dispelled and will instead continue until its full duration has ended. [bug]",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "57294a86b790",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Spell shields and Void Shift will block the realm switch instead of the initial slow inflicted over Realm of Death's cast.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "e332846d4ef0",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "If Mordekaiser or the target cast another Realm of Death, the affected champions will remain stuck for the duration of the new arena.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "19f040ef0021",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Realm of Death's healing is affected by healing modifiers.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "af7db601ef8e",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Realm of Death's maximum health reduction ignores invulnerability, shields and resistances.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "e140ae8154c0",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Realm of Death's maximum health reduction does not interact with any effect (items, runes, etc).",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "a67cd7fff69c",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Realm of Death's maximum health reduction will always leave its target at 1 health if it would otherwise kill them. Mordekaiser will still get the intended amount of maximum health.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "9406d5d0dc7e",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Unlike the other stats, Mordekaiser does not steal enemy total size; instead he gains 10% of his own size and reduces the enemy's size by 10% of theirs (all size modifiers stack additively).",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "87cd859f8ced",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "An active Cease and Desist on a target outside the perimeter will cause Vi to continue her charge until her circle ends. She can knock back and damage secondary targets multiple times.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "b4a7d4f40654",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "However, targets already affected by it will be grounded for its full duration when switching realms. Leaving the spell's area will not remove the grounded effect. [bug]",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "00141a26a2d5",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Umbral Trespass will not deal damage if the spell is interrupted as a result of its target switching realms.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "934a47c98f51",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Prismatic Barrier will still grant her its second shield if she switches realms as the wand is coming back. <!--",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "298530ceea3c",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Apotheosis will only deal damage to enemies in the realm it was cast, but will still heal or shield allies in her realm at the end of the cast. [bug]",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "0f6aa0228e4a",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "target will still be dealt damage (if applicable) if the spell is interrupted by the realm switch.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "5e891315f278",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "Eulogy of the Isles will not die with him if he dies inside of the Death Realm. Eulogy of the Isles will still go on cooldown and Yorick will be able to summon a second Maiden once the spell is available. [bug]",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0799
+  },
+  {
+   "key": "7a4a379dc148",
+   "kind": "champion",
+   "owner": "Mordekaiser",
+   "where": "R Realm of Death",
+   "note": "If Yorick has more than one Maiden and one of them dies, Eulogy of the Isles will still go on cooldown even though a Maiden remains in the map.",
    "status": "todo",
    "by": "",
    "weight": 0.0799
@@ -9595,21 +9795,21 @@
    "weight": 0.0671
   },
   {
-   "key": "4b0563109f5b",
+   "key": "887ca52825ee",
    "kind": "champion",
    "owner": "Udyr",
    "where": "Q Wilding Claw",
-   "note": "The lightning strikes can deal up to 1.5*6 + (3*6-1.5*6)/17*(x-1) for 20 (+ 0.8*6% per 100 AP) of the target's maximum health bonus magic damage per empowered basic attack against an isolated target.",
+   "note": "The lightning strikes can deal up to (+ 0.8*6% per 100 AP) of the target's maximum health bonus magic damage per empowered basic attack against an isolated target.",
    "status": "todo",
    "by": "",
    "weight": 0.0671
   },
   {
-   "key": "1e14086e7561",
+   "key": "f3ff1a19ec9b",
    "kind": "champion",
    "owner": "Udyr",
    "where": "Q Wilding Claw",
-   "note": "If both empowered attacks are used on the same isolated target, the lightning strikes can deal up to 3*6 + (6*6-3*6)/17*(x-1) for 20 (+ 1.6*6% per 100 AP) of the target's maximum health bonus magic damage.",
+   "note": "If both empowered attacks are used on the same isolated target, the lightning strikes can deal up to (+ 1.6*6% per 100 AP) of the target's maximum health bonus magic damage.",
    "status": "todo",
    "by": "",
    "weight": 0.0671
@@ -12915,11 +13115,11 @@
    "weight": 0.051
   },
   {
-   "key": "e565528bff2d",
+   "key": "0abde11440c3",
    "kind": "champion",
    "owner": "Pyke",
    "where": "P Gift of the Drowned Ones",
-   "note": "Since Pyke's maximum health cannot be increased, Gift of the Drowned Ones reaches the upper cap of 55% of maximum health at (0.6*(+*(x-1)*(0.7025+0.0175*(x-1)))-80)/8 for 20 bonus attack damage.",
+   "note": "Since Pyke's maximum health cannot be increased, Gift of the Drowned Ones reaches the upper cap of 55% of maximum health at bonus attack damage.",
    "status": "todo",
    "by": "",
    "weight": 0.051
@@ -17190,6 +17390,16 @@
    "owner": "Briar",
    "where": "P Crimson Curse",
    "note": "area of effect damage around the target does not apply bleed stacks.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.028
+  },
+  {
+   "key": "1b52f5818f6f",
+   "kind": "champion",
+   "owner": "Briar",
+   "where": "P Crimson Curse",
+   "note": "The healing increase works only on the heals Briar herself generates. Ally heals do not benefit from her passive [bug].",
    "status": "todo",
    "by": "",
    "weight": 0.028
@@ -24035,11 +24245,11 @@
    "weight": 0.0
   },
   {
-   "key": "c2e391b3db23",
+   "key": "a04db7cb6399",
    "kind": "item",
    "owner": "Echoes of Helia",
    "where": "",
-   "note": "Because the amount of soul charges you gain is based on pre-mitigation damage, you can gain full soul charges by dealing a total of (70+10*x)/0.3 for 20 damage before calculating for resistances.",
+   "note": "Because the amount of soul charges you gain is based on pre-mitigation damage, you can gain full soul charges by dealing a total of damage before calculating for resistances.",
    "status": "todo",
    "by": "",
    "weight": 0.0
