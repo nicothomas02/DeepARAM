@@ -86,20 +86,12 @@
    "why": "Nico 2026-12-11: Gwen and Hecarim stack on minions before a trade. Abilities marked stacks_from_minions start each fight with 50% of their stacks (Gwen's Snippy, Hecarim's Rampage)."
   },
   {
-   "id": "cast-gap-0.5",
-   "set": [
-    "cast_gap=0.5"
-   ],
-   "since": "2026-12-14",
-   "why": "12-14 disagreement list: augments that upgrade one ability (Bread and Butter, Ultimate Recursion, Siphon, Ravenous Bind) are 1.0 pt worse in real games than the sim thinks [-1.65, -0.37], and haste augments were -0.62 on 12-07. The sim recasts every basic ability the moment it is back up; players lose time moving into range and aiming. 0.5 s per basic cast."
-  },
-  {
    "id": "cast-gap-1",
    "set": [
     "cast_gap=1"
    ],
    "since": "2026-12-14",
-   "why": "The same at 1 s per basic cast."
+   "why": "12-14 disagreement list: augments that upgrade one ability (Bread and Butter, Siphon, Ultimate Recursion, Ravenous Bind) are 1.0 pt worse in real games than the sim thinks, and haste augments were -0.62 on 12-07. The sim recasts every basic ability the moment it is back up; players lose time moving into range and aiming. 1 s per basic cast. 12-14 trial: mixed (direction +0.67 / +0.55, error -0.009 on both seeds; improves on seed 7 only); kept one more week to see if it repeats. 0.5 s was weaker (+0.77 / +0.10)."
   }
  ]
 }
