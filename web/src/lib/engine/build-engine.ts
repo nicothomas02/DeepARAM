@@ -31,6 +31,7 @@ import simKitShortData from "../../data/sim-kit-short.json";
 import augmentOpensData from "../../data/augment-opens.json";
 import converterBeatsData from "../../data/converter-beats.json";
 import styleAugShiftData from "../../data/style-aug-shift.json";
+import augmentRoundsData from "../../data/augment-rounds.json";
 import gritStacksData from "../../data/grit-stacks.json";
 import critOvercapData from "../../data/crit-overcap.json";
 import kitListsData from "../../data/kit-lists.json";
@@ -59,7 +60,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.125";
+export const ENGINE_VERSION = "1.4.126";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -194,6 +195,7 @@ export const RULES: Record<string, Rule> = {
   rerollConflicts: { source: "game data", on: true, why: "A card that can't work with an augment you took (augmentConflicts: Back To Basics and ultimate augments, a third summoner spell) is never the card to keep, and a reroll that draws one is worth nothing more than what you hold. Before, its full score could make it the best card ('Take') while a working card was marked Reroll. Augment reroll review 2026-11-28." },
   offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + OFFER_SLOPE x (its pick-rate percentile at that tier - 0.5). Refit 2026-12-13 on the opt-in shared offers (1,462 drawn cards, 88 games, 6 players, cards attached to the wrong game dropped): slope 0.57 (95% CI 0.40-0.74; 0.84 before, from the first 232 cards), same in every leave-one-player-out fit (0.55-0.58) and on 16.24 games alone (0.43, CI 0.08-0.77); drawn cards' pick-rate percentile 0.542 vs 0.494 for the pool; lowest pick-rate fifth came up 237 times vs 301 for an even draw, top fifth 356 vs 287. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
   rerollBurn: { source: "assumption", on: true, why: "Every card shown and not taken is gone for the rest of the game (seenAugments), so a reroll also burns the card it draws. A reroll is charged that loss: for each augment it can draw, the chance it would be offered again on a later screen (partnerOdds: tier odds, SCREEN_DRAWS cards a screen, offer weights) times how much it would beat the best of that screen's other draws (the expected (score - best of SCREEN_DRAWS - 1 draws)+ from this pool). A card says Reroll only when the expected gain now beats that charge; when no card does, the screen says Take now, no rerolls. The last screen burns nothing, so it stays free. Not on Command Line's hacked reroll (hackedWeakest). Nico decides (2026-12-06): 'indicate when augment should be taken immediately without rerolling others if it's a best in slot to minimize risk of eliminating another good augment from pool'. Estimated." },
+  roundGates: { source: "data", on: true, why: "Some augments are only offered in certain regular rounds (first screen, then levels 7, 11, 15): Phenomenal Evil, Infinite Recursion, Tooth Fairy, Steel Your Heart, Wooglet's Witchcap, Weapon of Destiny and other stackers only on the first two; the item upgrades (Infinity Edge, Zhonya's, Sheen, Collector...) never on the last; the Bread trio and Donation never on the first. A reroll on a screen draws only from the augments that round can offer (so a late pool no longer counts the strong early stackers, and an early one no longer counts the late Bread cards), a combo partner counts only the screens left that can show it, and a reroll that burns an early-only card costs nothing from screens that could never show it again. Data (web/src/data/augment-rounds.json): owner archive picks 16.12+ (players with exactly 4 augments: pick order is the round) and shared offer reads (Dec 2026, by level); a round is left out only where both see (almost) nothing (Poisson log10 P <= -4). Nico asked 2026-12-13 ('consider strong early augments that are only offered first couple rounds when rerolling, same with late'). K/DA and Superfans extra screens keep every augment (not known)." },
   weakBestNow: { source: "assumption", on: true, why: "rerollOrder holds the best card's reroll until the other cards have used theirs, so on a weak screen the best card shows Take first and Reroll only at the end. When the best card sits below this champion's average draw at its tier by the minimum gain (rerollMinGain) after its burn (rerollBurn), it says Reroll at once: judged by the score gap to the pool, not by rank. Not on the last screen. Replay of Nico's 38 games (Dec 7-10, 132 screens): the app called the weak best card's reroll at the end on 14 of 18 screens under 50 DeepScore; Nico took a weak best card before rerolling the others once. Nico approved 2026-12-10 ('gamble the best card sooner', 'value each augment's score rather than ranking'). Estimated." },
   rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
   pairCritFit: { source: "data", on: true, why: "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question." },
@@ -485,6 +487,17 @@ export const REQUIRES: Record<number, number[]> = { 1187: [1116], 187: [116] };
 /** Augments the game stops offering once you own an item (wiki note: Draw Your Sword "is not offered if the champion
  *  has built Runaan's Hurricane"). */
 export const BLOCKED_BY_ITEM: Record<number, number[]> = { 1134: [3085], 134: [3085] };
+/** roundGates: the regular rounds (1-4) an augment can be offered in, by name (web/src/data/augment-rounds.json); undefined = every round. */
+const AUGMENT_ROUNDS: Record<string, number[]> = (augmentRoundsData as { rounds: Record<string, number[]> }).rounds;
+export function roundsOf(picks: Picks, id: number): number[] | undefined {
+  if (!RULES.roundGates.on) return undefined;
+  return AUGMENT_ROUNDS[nameKey(picks.augments[id]?.[0] ?? "")];
+}
+/** The regular round of the screen on offer (1-4), or null on a headliner's extra screen (round gates unknown there). */
+export function screenRound(taken: number, x: ExtraPicks = {}): number | null {
+  if (RULES.extraRound.on && x.extraScreen) return null;
+  return Math.min(AUGMENT_SCREENS, Math.max(1, taken - (RULES.extraRound.on ? x.extraTaken ?? 0 : 0) + 1));
+}
 /** True when augment `id` can't be drawn now: it needs an augment you don't hold, or an item you own rules it out. */
 export const locked = (id: number, taken: number[], items: number[] = []) =>
   (!!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r))) || (!!BLOCKED_BY_ITEM[id] && items.some((i) => BLOCKED_BY_ITEM[id].includes(i % 10000)));
@@ -590,6 +603,14 @@ export const TIER_ODDS: { second: Record<string, Record<string, number>>; next: 
   },
   later: { gold: 0.453, prismatic: 0.25, silver: 0.296 },
 };
+/** roundGates: which of the `regular` screens left (k = 0 is the next one) can show an augment offered only in `rounds`,
+ *  and whether an extra (K/DA, Superfans) screen still can: while one of its rounds is at or after the latest regular
+ *  round reached (extra screens fall between rounds; estimated). No `rounds`: every screen. */
+export function roundGate(regular: number, rounds?: number[]): { at: (k: number) => boolean; extra: boolean } {
+  if (!rounds) return { at: () => true, extra: true };
+  const first = AUGMENT_SCREENS - regular + 1;
+  return { at: (k) => rounds.includes(first + k), extra: rounds.some((r) => r >= first - 1) };
+}
 /** Cards a screen can show: 3 offered plus one reroll each. */
 export const SCREEN_DRAWS = 6;
 
@@ -599,7 +620,7 @@ export const SCREEN_DRAWS = 6;
  * champion's augments left at that tier). `tier` is the screen on offer. Command Line screens are only Silver or Gold;
  * Maestro shows 8 cards.
  */
-export function partnerOdds(taken: number, rarity: string, pool: number, opts: { tier?: string; headliner?: string } & ExtraPicks = {}): number {
+export function partnerOdds(taken: number, rarity: string, pool: number, opts: { tier?: string; headliner?: string; rounds?: number[] } & ExtraPicks = {}): number {
   if (!rarity || pool <= 0) return 0;
   const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
   const draws = hl === "maestro" ? SCREEN_DRAWS * (MAESTRO_CARDS / 3) : SCREEN_DRAWS;
@@ -614,12 +635,14 @@ export function partnerOdds(taken: number, rarity: string, pool: number, opts: {
   // the regular screen after the one on offer follows its tier (an extra screen's tier says nothing about the next round)
   const firstNext = opts.tier && !(RULES.extraRound.on && opts.extraScreen);
   const regularTaken = taken - (RULES.extraRound.on ? opts.extraTaken ?? 0 : 0);
+  // roundGates: `rounds` are the regular rounds the partner can be offered in; a screen outside them can't show it
+  const gate = roundGate(regular, opts.rounds);
   for (let k = 0; k < regular; k++) {
     const t = k === 0 && firstNext ? (regularTaken === 0 ? TIER_ODDS.second[opts.tier!] : TIER_ODDS.next[opts.tier!]) ?? TIER_ODDS.later : TIER_ODDS.later;
-    screens.push({ p: odds(t), w: 1 });
+    screens.push({ p: gate.at(k) ? odds(t) : 0, w: 1 });
   }
   const extra = picksLeft(taken, opts.headliner, opts) - regular;
-  if (extra > 0) screens.push({ p: odds(TIER_ODDS.later), w: extra });
+  if (extra > 0 && gate.extra) screens.push({ p: odds(TIER_ODDS.later), w: extra });
   // An extra screen that comes only some of the time counts that share of its chance.
   return 1 - screens.reduce((miss, s) => miss * (1 - s.w * s.p * shown), 1);
 }
@@ -632,10 +655,20 @@ export const MAESTRO_CARDS = 4;
  * the picks left, minus the second screen for a Silver one when the first screen (`tier`) is Silver; none for a
  * Prismatic one under Command Line; 4/3 as many under Maestro.
  */
-export function partnerPicks(taken: number, rarity: string | undefined, opts: { tier?: string; headliner?: string } & ExtraPicks = {}): number {
+export function partnerPicks(taken: number, rarity: string | undefined, opts: { tier?: string; headliner?: string; rounds?: number[] } & ExtraPicks = {}): number {
   let n = picksLeft(taken, opts.headliner, opts);
   const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
-  if (RULES.screenTiers.on && taken === 0 && !opts.extraScreen && opts.tier === "silver" && rarity === "silver") n = Math.max(0, n - 1);
+  // roundGates: only the screens left that can show the partner (rounds), the extra screens only while a round of its is ahead
+  let second = true;
+  if (opts.rounds) {
+    const regular = regularLeft(taken, opts);
+    const gate = roundGate(regular, opts.rounds);
+    let reg = 0;
+    for (let k = 0; k < regular; k++) if (gate.at(k)) reg++;
+    second = gate.at(0);
+    n = reg + (gate.extra ? Math.max(0, n - regular) : 0);
+  }
+  if (RULES.screenTiers.on && taken === 0 && !opts.extraScreen && opts.tier === "silver" && rarity === "silver" && second) n = Math.max(0, n - 1);
   if (hl === "commandline" && rarity === "prismatic") n = 0;
   if (hl === "maestro") n *= MAESTRO_CARDS / 3;
   return n;
@@ -723,9 +756,10 @@ export function rankAugments(
   const odds = (other: number) => {
     if (!oddsAt.has(other)) {
       const r = picks.augments[other]?.[1] ?? "";
-      const flat = partnerPicks(taken.length, r, opts);
+      const o = { ...opts, rounds: roundsOf(picks, other) };
+      const flat = partnerPicks(taken.length, r, o);
       oddsAt.set(other, opts.lucky ? Math.min(LUCKY_CAP, LUCKY_ODDS * flat)
-        : RULES.tierOdds.on ? Math.min(COMBO_CAP, partnerOdds(taken.length, r, (left.get(r) ?? 0) / weightAt(other), opts))
+        : RULES.tierOdds.on ? Math.min(COMBO_CAP, partnerOdds(taken.length, r, (left.get(r) ?? 0) / weightAt(other), o))
         : Math.min(COMBO_CAP, COMBO_ODDS * flat));
     }
     return oddsAt.get(other)!;
@@ -1036,8 +1070,11 @@ export function rerollAdvice(
   const dead = (id: number) => RULES.rerollConflicts.on && !!ranked.find((a) => a.id === id)?.conflict;
   // offerWeights (estimated, Nico chose 2026-11-28): an augment's chance in a draw grows with its pick-rate percentile at its tier
   const weightAt = offerWeightsFor(picks, opts.champ);
-  const poolAt = (tier: string, up = 0) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items))
-    .map((a) => ({ x: dead(a.id) ? -Infinity : a.score + up, raw: a.score + up, w: weightAt(a.id) }));
+  // roundGates: a draw on this screen comes only from the augments its round can offer
+  const round = screenRound(taken.length, opts);
+  const inRound = (id: number) => { const rs = round === null ? undefined : roundsOf(picks, id); return !rs || rs.includes(round!); };
+  const poolAt = (tier: string, up = 0) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items) && inRound(a.id))
+    .map((a) => ({ id: a.id, x: dead(a.id) ? -Infinity : a.score + up, raw: a.score + up, w: weightAt(a.id) }));
   // hackedTierUp: a hacked draw (one tier higher) against this screen's cards
   const hackedAt = (tier: string) => { const t = NEXT_TIER[tier] ?? ""; return poolAt(t, RULES.hackedTierUp.on && t !== tier ? HACKED_TIER_UP[t] ?? 0 : 0); };
   const pool = poolAt(r);
@@ -1082,7 +1119,7 @@ export function rerollAdvice(
         return e;
       };
       let t = 0;
-      for (const d of draw) t = t + d.w * (Number.isFinite(d.x) ? partnerOdds(taken.length, tier, draw.length / d.w, odds) * edge(d.x) : 0);
+      for (const d of draw) t = t + d.w * (Number.isFinite(d.x) ? partnerOdds(taken.length, tier, draw.length / d.w, { ...odds, rounds: roundsOf(picks, d.id) }) * edge(d.x) : 0);
       c = t / total;
     }
     burnMemo.set(tier, c);
