@@ -320,6 +320,8 @@ struct PlanRun {
   StrMap<std::string> dead;
   bool sealed = false;
   NumSet bootIds;
+  /** headlinerSwap: La Ilusion's anti-shield items (situ -> swap_list). */
+  NumSet hlSwap;
   Val slotRows;  // null or an array of {slot, it, alts}
   Val forced = Val(nullptr);
 
@@ -2277,6 +2279,26 @@ void PlanRun::next_moves() {
   bool lead = false;
   if (!finished)
     for (const Val& it : next) if (FIRST_BUYS.has(owned_id(iid(it))) || STACKING.has(iid(it))) { lead = true; break; }
+  // augmentPen: the live flat pen (game.stats[3], [4]) less what your items give
+  std::array<double, 2> augPen{0, 0};
+  {
+    const Val st = game.get("stats");
+    const Val fp = k.get("flatPen");
+    if (rule("augmentPen") && st.is_arr() && st.items().size() >= 5 && fp.truthy()) {
+      double l = st.get(3).num_or(0), m = st.get(4).num_or(0);
+      for (const Val& i : each(game.get("items"))) {
+        const Val p = fp.get(key(owned_id(i.num())));
+        if (p.truthy()) { l -= p.get(0).num(); m -= p.get(1).num(); }
+      }
+      augPen = {std::max(0.0, l), std::max(0.0, m)};
+    }
+  }
+  // (counted only with a pen item still to buy)
+  if (augPen[0] >= 1 || augPen[1] >= 1) {
+    bool penItem = false;
+    for (const Val& it : next) { const double i = owned_id(iid(it)); if (pen_stat(i) && pathIds0.has(i)) { penItem = true; break; } }
+    if (penItem) applied("augmentPen");
+  }
   if (rule("penSecond") && finished < 6 && !any_hard_timing()) {
     Ids pids;
     for (const Val& it : next) {
@@ -2285,7 +2307,7 @@ void PlanRun::next_moves() {
     }
     double legs = 0;
     for (const Val& it : next) if (isLeg(it) && pathIds0.has(owned_id(iid(it)))) legs++;
-    penNow = pen_second(game, pids, finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + legs);
+    penNow = pen_second(game, pids, finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + legs, augPen);
   } else {
     penNow = Val(nullptr);
   }
@@ -2607,7 +2629,7 @@ void PlanRun::situ() {
       for (const Val& x : each(js::coalesce(picks.get("builds").get(key_in_or(picks.get("builds"), gchamp)), Val::arr())))
         for (int j : {2, 3, 4})
           for (const Val& i : each(x.get(j))) styleItems.add(owned_id(i.num()));
-    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems, game.get("allies")) : Val::arr();
+    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems, game.get("allies"), game.get("headliner")) : Val::arr();
     all.clear();
     for (const Val& x : each(s)) if (!ult_gated(x)) all.push_back(x);
   }
@@ -2624,7 +2646,11 @@ void PlanRun::situ() {
           it.set("why", Val(text));
           applied("headlinerItems");
           // shieldReaver: La Ilusion's candles make the anti-shield item a real swap
-          if (std::string_view(when) == "Vs shields" && rule("shieldReaver")) it.set("kit", true);
+          if (std::string_view(when) == "Vs shields" && rule("shieldReaver")) {
+            it.set("kit", true);
+            // headlinerSwap: first among the swaps, past dataVeto and clearLeadBar
+            if (rule("headlinerSwap")) hlSwap.add(iid(it));
+          }
         }
   }
   // Knight's Vow (vowPartner): a frontliner or enchanter heals off an ally who shreds the enemy's frontline
@@ -2775,9 +2801,12 @@ void PlanRun::swap_list() {
     for (const Val& x : candidates) if (boosted(x)) { any = true; break; }
     if (any) applied("resistAugmentSwaps");
   }
+  const auto hlForced = [&](const Val& x) { return hlSwap.has(iid(x)); };
+  for (const Val& x : candidates) if (hlForced(x)) { applied("headlinerSwap"); break; }
   Arr ordered;
   for (const Val& x : candidates) if (x.get("why").truthy() && boosted(x)) ordered.push_back(x);
-  for (const Val& x : candidates) if (!boosted(x)) ordered.push_back(x);
+  for (const Val& x : candidates) if (!boosted(x) && hlForced(x)) ordered.push_back(x);
+  for (const Val& x : candidates) if (!boosted(x) && !hlForced(x)) ordered.push_back(x);
   double bootsHeld = 0;
   for (const Val& it : ordered) {
     const double id = iid(it);
@@ -2855,10 +2884,11 @@ void PlanRun::swap_list() {
       for (const Val& a : each(it.get("augments"))) by.push_back(a.num());
       const Val r = target(id, claimed, isAug && !proven && !kit, by);
       // dataVeto: a counter or kit swap gives way where the champion's own real games clearly favour what it replaces
-      if (!isAug && r.truthy() && data_veto(gchamp, id, iid(r))) { applied("dataVeto"); continue; }
+      // (headlinerSwap: real games carry no headliner, so their scores don't speak for this game's)
+      if (!isAug && r.truthy() && !hlForced(it) && data_veto(gchamp, id, iid(r))) { applied("dataVeto"); continue; }
       // clearLeadBar: a kit answer that passed no mechanism test replaces a planned item only with a clear real lead
       // over it; else it stays an option under the path
-      if (rule("clearLeadBar") && !isAug && !proven && r.truthy() && !clear_lead(gchamp, id, iid(r))) {
+      if (rule("clearLeadBar") && !isAug && !proven && r.truthy() && !hlForced(it) && !clear_lead(gchamp, id, iid(r))) {
         applied("clearLeadBar");
         if (pointers.size() < 1) {
           const std::string label = situation_label(it.get("when"));
@@ -3064,6 +3094,20 @@ void PlanRun::held_part_sticky() {
   if (strong(n0) && !reason(cand).truthy()) return;
   // ...or to one the champion's real games clearly favour over it (clearLeadBar)
   if (rule("clearLeadBar") && clear_lead(gchamp, owned_id(iid(n0)), owned_id(iid(cand)))) { applied("clearLeadBar"); return; }
+  // ...and to an item an augment you hold rushes over a held part's item that only answers the game (rushBeatsParts)
+  if (rule("rushBeatsParts")) {
+    bool n0Rush = false, candRush = false;
+    for (const auto& r : rushed) {
+      if (!r.sim && iid(r.item) == iid(n0)) n0Rush = true;
+      if (iid(r.item) == iid(cand)) candRush = true;
+    }
+    if (n0Rush && !candRush) {
+      Arr nx{n0, cand};
+      next = nx;
+      applied("rushBeatsParts");
+      return;
+    }
+  }
   Arr nx{cand};
   for (const Val& x : next) if (iid(x) != iid(cand)) nx.push_back(x);
   if (nx.size() > 2) nx.resize(2);
@@ -3103,7 +3147,12 @@ void PlanRun::full_build_swap() {
   const Val realRow = realKey.is_str() ? realLead.get("champions").get(realKey.str()) : Val();
   const Val subs = rule("substitutes") ? k.get("substitutes") : Val();
   static const NumSet PROVEN_MR{2504, 3065, 3111};  // PROVEN "Vs magic damage" items
-  auto stat_of = [&](double id) -> std::string { return PROVEN_MR.has(id) ? "mr" : has_str(tags(id), "armor") ? "armor" : ""; };
+  // (dataCounters: the situation names the stat, so a data-picked MR item such as Mercurial Scimitar counts as MR)
+  auto stat_of = [&](double id, const Val& when) -> std::string {
+    if (js::strict_eq(when, Val("Vs magic damage")) && has_str(tags(id), "mr")) return "mr";
+    if (js::strict_eq(when, Val("Vs auto attacks")) && has_str(tags(id), "armor")) return "armor";
+    return PROVEN_MR.has(id) ? "mr" : has_str(tags(id), "armor") ? "armor" : "";
+  };
   auto best_answer = [&](const Val& it, const std::string& stat) -> Val {
     const double id = iid(it);
     if (stat.empty() || bootIds.has(id)) return it;
@@ -3132,7 +3181,7 @@ void PlanRun::full_build_swap() {
   };
   for (const Val& it0 : swapOrdered) {
     if (!it0.get("proven").truthy() || it0.get("aug").truthy()) continue;
-    const std::string stat = stat_of(iid(it0));
+    const std::string stat = stat_of(iid(it0), it0.get("when"));
     const Val it = best_answer(it0, stat);
     const double id = iid(it);
     if (owned.has(id) || owned.has(owned_id(id))) continue;
@@ -3300,7 +3349,22 @@ void PlanRun::tips_part() {
   if (rule("shopTips") && !shop.empty() && k.truthy() && !next.empty() && !fullSwap) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
     buy_anti = healer_count(js::coalesce(game.get("enemies"), Val::arr())) >= 2 && !ally_anti_heal(game.get("allies"));
-    const Val buy = buy_now(k, iid(next[0]), owned, game.get("gold").num_or(0), gchamp, buy_anti);
+    // tearEarly: Tear of the Goddess first while no legendary is finished and a Tear item is 2nd or 3rd
+    double gold = game.get("gold").num_or(0);
+    const double tearCost = js::coalesce(recipe(TEAR_OF_THE_GODDESS).get(1), Val(INF)).num();
+    bool tearHeld = false;
+    for (double i : owned) if (i == TEAR_OF_THE_GODDESS || TEAR_ITEMS.has(i)) { tearHeld = true; break; }
+    Arr legs;
+    for (const Val& it : path) if (recipe(owned_id(iid(it))).get(1).num_or(0) >= 2000 && !bootIds.has(owned_id(iid(it)))) legs.push_back(it);
+    int tearAt = -1;
+    for (size_t n = 0; n < legs.size(); ++n) if (TEAR_ITEMS.has(owned_id(iid(legs[n])))) { tearAt = static_cast<int>(n); break; }
+    if (rule("tearEarly") && finished == 0 && !noMana && !tearHeld && (tearAt == 1 || tearAt == 2) && !TEAR_ITEMS.has(owned_id(iid(next[0]))) && gold >= tearCost) {
+      tips.push_back(Val::obj({{"rank", Val(2)}, {"kind", Val("buy")}, {"item", Val(TEAR_OF_THE_GODDESS)},
+                               {"text", Val("Buy Tear of the Goddess now (" + js::num_str(tearCost) + " gold): it stacks for " + sv(legs[tearAt].get("name")) + " later.")}}));
+      gold -= tearCost;
+      applied("tearEarly");
+    }
+    const Val buy = buy_now(k, iid(next[0]), owned, gold, gchamp, buy_anti);
     if (buy.truthy()) {
       if (!buy.get("whole").truthy() && rule("partPick")) applied("partPick");
       tips.push_back(buy_tip_of(buy));

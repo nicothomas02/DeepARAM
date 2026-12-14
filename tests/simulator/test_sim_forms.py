@@ -92,9 +92,12 @@ def _jayce_without(run_sim, tmp_path, key, build=None):
 
 
 def _jayce(run_sim, extra, build=None):
-    """Jayce's first build: the build search's (build None) or the given one. Returns (summary, build)."""
+    """Jayce's first build: the build search's (build None) or the given one. Returns (summary, build).
+    One enemy at a time (team_size=1): with several, enemies are in melee reach often enough that Cannon Form's
+    range no longer shows in his attack share, which is what these checks are about."""
     fixed = ["--items", ",".join(build["items"]), "--augs", ",".join(build["augments"])] if build else []
-    out = run_sim("mayhem_sim", extra + fixed + ["--champ", "Jayce", "--trials", "100", "--seed", "7", "--json"], check=True)
+    out = run_sim("mayhem_sim", extra + fixed + ["--champ", "Jayce", "--trials", "100", "--seed", "7", "--json",
+                                                 "--set", "team_size=1"], check=True)
     b = json.loads(out.stdout)["builds"][0]
     return b["summary"], b["build"]
 

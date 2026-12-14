@@ -107,6 +107,8 @@ function playGame(champ) {
       allies: allies.map((a) => ({ champ: a, level })), skills: [1, 1, 1, 0].map((x, i) => Math.min(i === 3 ? 3 : 5, Math.floor(level / (i === 3 ? 6 : 3)))) };
     if (headliner) g.headliner = headliner;
     if (rnd() < 0.3) g.stats = [Math.round(rnd() * 120) / 100, 1 + Math.round(rnd() * 300) / 100, Math.round(rnd() * 120)];
+    // lethality and flat magic pen (augmentPen), from the draws above so the random stream stays as it was
+    if (g.stats) g.stats.push(Math.round(g.stats[2] * 1.5), Math.round(g.stats[1] * 20));
     if (rnd() < 0.1) g.anvilCrit = Math.round(rnd() * 40) / 100;
     if (rnd() < 0.2) g.offer = sample((picks.champions[ck] ?? []).map((r) => r[0]), 3);
     return g;

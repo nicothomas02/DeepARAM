@@ -49,6 +49,11 @@
   "on": true,
   "why": "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned."
  },
+ "dataCounters": {
+  "source": "data",
+  "on": true,
+  "why": "Each proven counter's legendary is chosen by data, not a fixed item (Nico 2026-12-13: 'Try to remove all rules like this and replace with data', after Xayah got Kaenic Rookern vs magic though her own players do better with Mercurial Scimitar): against a lit proven threat, the legendary with that threat's stat (magic resist vs magic-heavy teams, armor vs auto attackers, %-health damage vs high health) that the champion's own real games score highest (itemScore), of the card build's damage type (neutral items for a build of neither type, or when no item of its type has data), bought in 2%+ of its games. It is that situation's swap; the stat's other legendaries stay pointers. The mechanism test passed for magic resist items in general (research/counter-items Step 3: -6 +- 2 pts magic share taken, placebo -2 +- 1) and for any armor item vs 2+ marksmen, so the stat is the proven part and the champion's data picks the item. Champions with no such item in their data keep the earlier picks (the fixed Kaenic/Spirit Visage/Mercury's list, armorVsMarksmen, hpCounters). Shields the same way (Nico 2026-12-13, 'Serpent not recommended la illusion'): with 2+ shielding enemies, a shield augment or La Ilusion, a champion whose card lists no anti-shield item gets its own players' Shield Reaver item (2%+ of games, the build's damage type) as the 'Vs shields' option; shieldReaver and headlinerItems then treat it as before."
+ },
  "armorVsMarksmen": {
   "source": "data",
   "on": true,
@@ -599,6 +604,11 @@
   "on": true,
   "why": "Next stays on the default path unless an alternative has a clear lead (Nico 2026-12-13: 'Maybe make items less reactive. Closer to default build unless noticeable advantage'). One bar, clearLead: the champion's own real games (itemScore) favour the alternative over the default item by more than CLEAR_LEAD_MARGIN (1) points plus twice their combined standard error, the same form as dataVeto. It applies where Next would leave the default path without a tested reason: a kit answer that passed no mechanism test (enemyAnswers, kitHealers, ccCounters, shieldReaver, vowPartner) replaces a planned item only with a clear lead and is an option under the path otherwise; an item that isn't built from a part you hold keeps Next only with a clear lead over the held part's item (heldPartSticky); and the app's Next list opens on the engine's Next unless the option above it has a reason this game or a clear lead. Proven counters (a mechanism test), passed breakpoints and augment swaps keep their own gates. Archive replay (119,450 moments, 13,460 player-games): moments with a kit swap 27,212 to 18,784; in the 5,640 moments where the bar changed Next, players who bought the bar's pick won 54.4% (320) vs 49.2% (1,385) for the dropped alternative, +5.2 +- 3.1 pts. Margin 1 rather than 0: of those, the dropped alternatives whose lead cleared two standard errors but not one point lost to the default's buyers too (+24.5 +- 9.6 pts, 95 vs 32 buyers); nearly all others had no lead at all (+3.3 +- 3.7). Nico's 54 archived app games: the list's top left the engine's Next 44.6% of the time before, 21.8% after, and named his actual next item 26.7% before, 37.4% after."
  },
+ "rushBeatsParts": {
+  "source": "assumption",
+  "on": true,
+  "why": "An item an augment you hold rushes (augmentRush: its real holders build it far more and earlier) keeps Next over the item a held part builds into (heldPartSticky), even when that item answers this game (a lit counter), which then comes right after it. Nico approved (card 2026-12-13, 'Augment item first'; Irelia with Steel Your Heart: Next named Blade of the Ruined King from held Vampiric Scepter and Dagger, lit vs high health, before Heartsteel). Archive (13,270 player-games): 99% of Steel Your Heart holders build Heartsteel and 91% buy it as their first legendary; holders who bought it 2nd won 40% (35) vs 54.6% (427) as 1st, confounded by when the augment came. Stranding a held part costs only on the first legendary (research/next-list-rebuild, strand_archive2.py)."
+ },
  "heldPartSticky": {
   "source": "data",
   "on": true,
@@ -643,6 +653,11 @@
   "source": "assumption",
   "on": true,
   "why": "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield: champions that shield a lot (simulator shield per fight on their usual build, top fifth; match data has no shield stat; Riot's Enchanter class only for a champion not measured yet or whose kit shield the simulator doesn't produce yet; archive: Serpent's Fang buyers lose nothing where this fires (49.3 vs 49.3) and 4.9 pts where it doesn't, the class count split them the other way; Nico 2026-12-11, no class generalizations) or owners of shield items. Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)."
+ },
+ "headlinerSwap": {
+  "source": "assumption",
+  "on": true,
+  "why": "La Ilusion's anti-shield item (shieldReaver) is the first swap of the game, past dataVeto and clearLeadBar (Nico 2026-12-13: 'Serpent not recommended la illusion'; 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain ... or la ilusion'). Those two bars read the champion's real games, and real games carry no trace of the headliner (no augment id or mutator in match data, checked 2026-12-13 on 1,355 archive games), so they can't speak for a La Ilusion game. Estimated from the headliner's own numbers (research/headliners #13): about 7,500 candle shield a minute per team at 14:00, of which Serpent's Fang cuts about 1,470 a minute (melee; 35% instead of 50% ranged) against a median 1,840 damage a minute per player. Only champions whose own players build a Shield Reaver item (2%+ of games, the build's damage type: dataCounters). Estimated; Nico decides (he asked for it)."
  },
  "shieldAugments": {
   "source": "assumption",
@@ -693,6 +708,21 @@
   "source": "game data",
   "on": true,
   "why": "The path shows what you bought first, in inventory order, then the rest in Next's order, so an item bought early shows where you bought it (Nico 2026-11-27)."
+ },
+ "augmentPen": {
+  "source": "game data",
+  "on": true,
+  "why": "Flat penetration your augments add counts in penSecond (Nico 2026-12-13, Qiyana with Tooth Fairy at 160 lethality: 'ldr wasn't recommended against multiple warden mail but tooth fairy gave 160 flat lethality so that might be why'): the live lethality and flat magic penetration (the app's stat sheet) less what your items' own stat lines give is cut from the enemy resist a pen item has to beat, so a % pen item moves later when flat pen already covers the enemy's armor. Stat math (pen applies % first, then flat; using resist minus flat pen slightly understates a % item's gain, so it errs toward keeping the planned item). Real lobbies agree in direction: Tooth Fairy holders build Lord Dominik's 2% less (augment-item-shift.json, z -1.8). Needs the app to send the two stats; older apps send none and nothing changes."
+ },
+ "healAugments": {
+  "source": "data",
+  "on": true,
+  "why": "An enemy's healing augments count toward kitHealers (Nico 2026-12-13: 'Ahri game didn't recommend ... oblivion orb against still here'): the champion's usual healing per minute (heal-profile.json) times each held augment's lift reaches the healer cut. Lifts from the owner archive (research/antiheal/heal_augments.py -> heal-augments.json): holders' healing per minute over their champion's median, augments with 20+ holders that raise it clearly (one-sided z, Benjamini-Hochberg q 0.05 over 284 augments, both halves of the games agree): 53 augments, Vampirism x2.2, Warlock Juicebox x2.0, Goredrink x1.5, Still Here x1.5 (178 holders), Soul Siphon x1.4... A lift measures how much more holders heal, whatever the cause, which is what anti-heal answers. Needs the app to read enemy augments (Tab)."
+ },
+ "tearEarly": {
+  "source": "data",
+  "on": true,
+  "why": "While no legendary is finished, a champion whose path has a Tear item (Manamune, Archangel's Staff, Winter's Approach) 2nd or 3rd buys Tear of the Goddess first, on any shop visit with the gold, so it stacks mana before the item is built (Nico 2026-12-13: 'Make sure things like tear are recommended early to stack if things like manamune built later'). Archive (PC lobbies, 1,355 games, purchase timelines; research/tear-timing): of 1,564 players who finished a Tear item as their 2nd+ legendary, 76% bought the Tear before their 1st legendary (median minute 0.5) and won +6.5 +- 3.3 pts more than those who bought it later (within champion x item; halves +2.3 +- 5.0 and +8.5 +- 4.6, same sign; the late buyers may include mid-game replans, so it is an upper bound). By the item's slot: 2nd +3.2 +- 6.4, 3rd +8.4 +- 6.7, 4th-6th -2.2 +- 6.0, so a Tear item 4th or later gets no early Tear. Not on a champion without mana, not when a Tear or Tear item is held."
  },
  "stackingFirst": {
   "source": "assumption",

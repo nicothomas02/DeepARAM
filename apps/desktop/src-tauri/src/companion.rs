@@ -800,7 +800,8 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         })
         .collect();
     let skills = app.state::<Shared>().lock().unwrap().steady.skills(skills, raw_champ != champ);
-    let stats: Vec<f64> = ["critChance", "attackSpeed", "abilityHaste"]
+    // lethality and flat magic pen too: the engine's augmentPen counts what augments add (Tooth Fairy)
+    let stats: Vec<f64> = ["critChance", "attackSpeed", "abilityHaste", "physicalLethality", "magicPenetrationFlat"]
         .iter()
         .map(|k| data.get("activePlayer").and_then(|p| p.get("championStats")?.get(*k)?.as_f64()).unwrap_or(0.0))
         .collect();
