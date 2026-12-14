@@ -329,6 +329,11 @@ def decide_once():
         if ci.startswith("rerun:"):
             api(f"repos/{REPO}/actions/runs/{ci[6:]}/rerun-failed-jobs", "POST")
             return dict(action="wait", pr=pr)
+        if ci != "ok" and not main.startswith(prepared_main.group(1)):
+            # Red, but main has moved since this build: main may carry the fix (a data test, a CI job), so rebuild on
+            # today's main before asking Claude.
+            print(f"PR {pr}: CI red on a build of an older main; preparing again on {main[:12]}")
+            return dict(action="prepare", pr=pr, branch=branch, kinds=",".join(sorted(kinds)) or "none")
         if ci != "ok":
             block(pr, "claude", f"CI on `{head[:12]}`: {ci.split(':', 1)[1]} ({ci.split(':', 1)[0]}).")
             continue

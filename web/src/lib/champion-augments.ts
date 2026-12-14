@@ -1,6 +1,6 @@
 import "server-only";
 import championIds from "@/data/champion-ids.json";
-import { augmentPrior, priorLeads, projectedLead, scoreRows, type AugmentPrior, type LeadRow } from "./card-score";
+import { augmentPrior, priorLeadErrors, priorLeads, projectedLead, scoreRows, type AugmentPrior, type LeadRow } from "./card-score";
 import { FIT, grade, gradeAgainst } from "./deepscore";
 import { championPage } from "./champion-page";
 import { champList } from "./champions";
@@ -120,20 +120,27 @@ export function augmentLeads(alias: string, thisPatch = false): Map<number, numb
   return ranked(alias, thisPatch).leads;
 }
 
+/** Augment id -> the standard error of its augmentLeads score (card-score priorLeadErrors), win-rate fraction; only
+ *  augments with real games on this champion (projected leads have none). */
+export function augmentLeadErrors(alias: string, thisPatch = false): Map<number, number> {
+  return ranked(alias, thisPatch).errs;
+}
+
 /** projected: game-less rows with a projected lead; unscored: game-less rows nothing projects yet. */
-type Ranked = { leads: Map<number, number>; projected: Set<number>; unscored: Set<number> };
+type Ranked = { leads: Map<number, number>; errs: Map<number, number>; projected: Set<number>; unscored: Set<number> };
 function ranked(alias: string, thisPatch: boolean): Ranked {
   // Memoised per champion and switch, like the prior: the page, the card and the app feed each ask for it, and every
   // ask would otherwise rebuild the champion page (about 5 ms each, doubling /data/augment-picks.json's build time).
   const key = `${alias}:${thisPatch}`;
   let r = leadCache.get(key);
   if (!r) {
-    r = { leads: new Map<number, number>(), projected: new Set<number>(), unscored: new Set<number>() };
+    r = { leads: new Map<number, number>(), errs: new Map<number, number>(), projected: new Set<number>(), unscored: new Set<number>() };
     const rows = leadRows(alias, thisPatch);
     const fit = FIT.augments;
     if (rows && fit) {
       const mu = prior(thisPatch);
       r.leads = priorLeads(rows, (id) => mu(alias, id), fit);
+      r.errs = priorLeadErrors(rows, (id) => mu(alias, id), fit);
       const sim = SIM_PROJECTED[String(IDS[alias] ?? -1)] ?? {};
       for (const a of pageOf(alias)?.augments ?? []) {
         if (r.leads.has(a.id)) continue;

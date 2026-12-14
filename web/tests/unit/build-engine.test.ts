@@ -55,6 +55,7 @@ import {
   partnerPicks,
   partnerOdds,
   nearTies,
+  NEAR_TIE_Z,
   augmentConflict,
   tieBreak,
   TIER_ODDS,
@@ -1958,11 +1959,23 @@ describe("build engine", () => {
     } finally { RULES.tieHeldOnly.on = true; }
   });
 
-  it("calls cards within noise of the best a near-tie (engine scorecard)", () => {
-    const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5], [2, 0.045, 50, 1, 0.5], [3, 0.03, 50, 1, 0.5], [4, 0.049, 50, 0, -1]] } };
-    // 5.0 vs 4.5 points, standard error 0.5 each: band 1.39, a tie; 3.0 is not; an estimate is never a tie.
-    expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 3, score: 3 }])).toEqual([2]);
+  it("calls cards within one standard error of the best a near-tie (held-out check)", () => {
+    const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5], [2, 0.045, 50, 1, 0.5], [3, 0.03, 50, 1, 0.5], [4, 0.049, 50, 0, -1], [5, 0.041, 50, 1, 0.5]] } };
+    // 5.0 vs 4.5 points, standard error 0.5 each: cut 0.71 (1 x combined), a tie; 4.1 (0.9 behind) no longer is (it
+    // was inside the old 1.96 band, 1.39); 3.0 is not; an estimate is never a tie.
+    expect(NEAR_TIE_Z).toBe(1);
+    expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 5, score: 4.1 }, { id: 3, score: 3 }])).toEqual([2]);
     expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 4, score: 4.9 }])).toEqual([]);
+  });
+
+  it("near ties use the score's own standard error when the data has it (tieScoreSe)", () => {
+    // row[6], the shrunk score's error: 0.3 each -> cut 0.42, so 0.5 behind is not a tie even though row[4] says 0.5
+    const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5, 0.1, 0.3], [2, 0.045, 50, 1, 0.5, 0.1, 0.3], [3, 0.047, 50, 1, 0.5, 0.1, 0.3]] } };
+    expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 3, score: 4.7 }])).toEqual([3]);
+    RULES.tieScoreSe.on = false;
+    try {
+      expect(nearTies(p, "Ashe", [{ id: 1, score: 5 }, { id: 2, score: 4.5 }, { id: 3, score: 4.7 }])).toEqual([2, 3]);
+    } finally { RULES.tieScoreSe.on = true; }
   });
 
   it("Command Line's first reroll draws a tier higher; Debonair's gold breaks a tie", () => {
