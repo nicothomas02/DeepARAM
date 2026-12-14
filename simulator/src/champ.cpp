@@ -772,6 +772,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
         {"poke_mean", "outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off"},
         {"prefight_stacks", "share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0"},
+        {"cast_gap", "seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready"},
         {"aim_most", "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
@@ -782,7 +783,7 @@ static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
            k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
            k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean" ||
-           k == "aim_most" || k == "prefight_stacks";
+           k == "aim_most" || k == "prefight_stacks" || k == "cast_gap";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -842,6 +843,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.casterAttackRate = std::clamp(m["caster_attack_rate"].asNumber(lib.rules.casterAttackRate), 0.05, 1.0);
     lib.rules.rangedAttackRate = std::clamp(m["ranged_attack_rate"].asNumber(lib.rules.rangedAttackRate), 0.05, 1.0);
     lib.rules.rangedAttackGap = std::clamp(m["ranged_attack_gap"].asNumber(0.0), 0.0, 2.0);
+    lib.rules.castGap = std::clamp(m["cast_gap"].asNumber(0.0), 0.0, 5.0);
     lib.rules.focusRamp = m["focus_ramp"].asNumber(lib.rules.focusRamp);
     lib.rules.deathBlastLife = m["death_blast_life"].asNumber(lib.rules.deathBlastLife);
     lib.rules.focusFromContact = m["focus_from_contact"].asNumber(0) > 0;
@@ -948,6 +950,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     if (auto it = settings.find("poke_mean"); it != settings.end()) lib.rules.soloPokeMean = std::clamp(it->second, 0.0, 60.0);
     if (auto it = settings.find("aim_most"); it != settings.end()) lib.rules.aimMost = it->second > 0 ? 1.0 : 0.0;
     if (auto it = settings.find("prefight_stacks"); it != settings.end()) lib.rules.prefightStacks = std::clamp(it->second, 0.0, 1.0);
+    if (auto it = settings.find("cast_gap"); it != settings.end()) lib.rules.castGap = std::clamp(it->second, 0.0, 5.0);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
         lib.rules.dodgeChance = 0;
         lib.rules.enemyHitChance = 1;
@@ -7264,6 +7267,11 @@ private:
     bool casterKit_ = false;  // ranged, and no ability deals physical damage (Rules::casterAttackRate)
     double attackRate_ = 1.0;  // share of attack windows used: kit attack_rate, else the caster or ranged rate
     double rangedGap_ = 0;     // Rules::rangedAttackGap for a ranged attacker in Realistic mode
+    // Rules::castGap after a basic ability's cast (Realistic mode, not on the training dummy; ultimates and auras keep
+    // their cooldown).
+    double castGapFor(const Ability& a) const {
+        return rules_.castGap > 0 && rules_.realistic >= 0.5 && !sc_.fixedTarget && a.slot != 'R' && !a.aura ? rules_.castGap : 0.0;
+    }
     double gritNow(const Ability& a, double now) const {
         double g = 0;
         for (const auto& [at, amt] : grit_)
@@ -8323,7 +8331,7 @@ bool Fight::step() {
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
             if (i < preStacks_.size()) preStacks_[i] = 0;
-            readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0);
+            readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0) + castGapFor(a);
             if (a.ammo > 1 && !isChain(a)) {  // stored charges: the next one is up after the gap; each recharges on its own
                 const double every = readyAt_[i] - t_;
                 while (rechargeAt_[i] <= t_ && charges_[i] < a.ammo) {
@@ -8462,6 +8470,7 @@ bool Fight::step() {
             if (!tr.charges.empty() && tr.charges.back() >= t_) chargeAs += get(*tr.fx, "trig_charge_as");
         if (chargeAs > 0) { tempAs_ += chargeAs; updateAs(); }
         const double start = t_, wu = ticked(t_, windupTime());
+        const int attackUid = P().uid;  // the attack is aimed at this enemy, not whoever is focused when it lands
         if (stealthVeil_ && stealthVeil_->breaksAtStart) breakStealth(t_);  // attacking breaks stealth (wiki: at the
         busyUntil_ = t_ + wu;                                                // wind-up's start or end, per ability)
         t_ += wu;
@@ -8471,7 +8480,8 @@ bool Fight::step() {
         // The attack windows a ranged champion spends repositioning, and a caster at spell range, instead.
         if (attackRate_ < 1.0) nextAttack_ += (1.0 / attackRate_ - 1.0) / attackSpeed_;
         if (rangedGap_ > 0) nextAttack_ += rangedGap_;
-        if (!hasPrimary() || !canTarget(P(), t_)) return true;  // the target fell, or went untargetable, during the wind-up
+        // The target fell (another enemy is focused now), or went untargetable, during the wind-up: the attack is lost.
+        if (!hasPrimary() || P().uid != attackUid || !canTarget(P(), t_)) return true;
         if (stealthVeil_ && !stealthVeil_->breaksAtStart) breakStealth(t_);
         basicAttack(wu);
         // A teammate's on-hit buff or empowered attacks (5v5: Ardent Censer, Nami E).

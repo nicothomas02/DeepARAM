@@ -1,0 +1,16 @@
+players finishing a Tear item: 1866 by position {1: 266, 2: 767, 3: 414, 4: 256, 5: 142, 6: 16}
+Tear item 2nd+: 1564; Tear bought before 1st legendary: 1191 (76%)
+early vs late Tear (within champion x item): (6.5, 3.3, 1045, 333)
+  Manamune: n 484, early 410: (9.0, 8.3, 342, 45)
+  Archangel's: n 675, early 454: (6.6, 4.3, 400, 215)
+  Winter's Approach: n 405, early 327: (4.5, 6.5, 303, 73)
+Tear in first shop (<2 min) vs later, Tear item 2nd+: (4.6, 3.1, 1031, 395)
+  early: median Tear minute 0.5, item done 10.0, win 48.7%
+  late: median Tear minute 6.9, item done 13.3, win 41.0%
+half 0: (2.3, 5.0, 417, 144)
+half 1: (8.5, 4.6, 472, 167)
+slot 2-2: n 753, early 664: (3.2, 6.4, 453, 75)
+slot 3-3: n 410, early 295: (8.4, 6.7, 151, 90)
+slot 4-6: n 397, early 229: (-2.2, 6.0, 146, 120)
+  early: 1st legendary median minute 4.5
+  late: 1st legendary median minute 3.8

@@ -161,6 +161,21 @@ interface CompTrends {
   games?: CompTrendGame[];
 }
 
+/** /api/games/compare (web/src/lib/shared-games.ts sharedCompare): each champion's typical line across shared games,
+ *  quartiles [25th, 50th, 75th], or only a count while too few players are in. */
+interface CompCompareRow {
+  n: number;
+  dmg?: [number, number, number];
+  taken?: [number, number, number];
+  kp?: [number, number, number];
+  d10?: [number, number, number];
+}
+interface CompCompare {
+  games: number;
+  min: number;
+  champs: Record<string, CompCompareRow>;
+}
+
 // ---- The site's data files the page reads ----
 
 /** team-fit.json as the page reads it (the engine's Fit plus the pair and bracket tables). */

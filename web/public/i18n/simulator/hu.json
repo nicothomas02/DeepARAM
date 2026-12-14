@@ -175,6 +175,7 @@
  "SUPPRESSED": "LEFOGVA",
  "Searching item and augment builds. This takes a few seconds…": "Tárgy- és bővítésbuildek keresése. Ez néhány másodpercig tart…",
  "Seconds before a dodging enemy starts moving": "Másodpercek, mielőtt egy kitérő ellenfél mozogni kezd",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Elvesztett másodpercek, mielőtt egy alapképesség újra elsül, miután ismét elérhető (Valósághű mód): hatótávba lépés, célzás, célpontra várás; 0: azonnal újra, amint kész",
  "Seconds to reach the next target after a kill": "Másodpercek a következő célpont eléréséig egy ölés után",
  "Share": "Részesedés",
  "Shielding": "Pajzsok",
