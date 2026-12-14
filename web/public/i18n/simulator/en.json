@@ -226,6 +226,7 @@
  "SUPPRESSED": "SUPPRESSED",
  "Searching item and augment builds. This takes a few seconds…": "Searching item and augment builds. This takes a few seconds…",
  "Seconds before a dodging enemy starts moving": "Seconds before a dodging enemy starts moving",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready",
  "Seconds to reach the next target after a kill": "Seconds to reach the next target after a kill",
  "Settings": "Settings",
  "Share": "Share",
@@ -317,9 +318,9 @@
  "{name} goes down at {t} s": "{name} goes down at {t} s",
  "{n} dummies with {hp} HP, {armor} armor and {mr} magic resist, the average enemy's.": "{n} dummies with {hp} HP, {armor} armor and {mr} magic resist, the average enemy's.",
  "{n} dummies with {hp} HP, {armor} armor and {mr} magic resist.": "{n} dummies with {hp} HP, {armor} armor and {mr} magic resist.",
+ "{n} opponents, one after another": "{n} opponents, one after another",
  "{n} s": "{n} s",
  "{pct}% {what} vs default": "{pct}% {what} vs default",
  "{pct}% {what} vs the Realistic default": "{pct}% {what} vs the Realistic default",
- "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it.",
- "{n} opponents, one after another": "{n} opponents, one after another"
+ "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it."
 }
