@@ -175,6 +175,7 @@
  "SUPPRESSED": "SUPRIMAT",
  "Searching item and augment builds. This takes a few seconds…": "Se caută builduri de obiecte și augmentări. Durează câteva secunde…",
  "Seconds before a dodging enemy starts moving": "Secunde până când un inamic care se ferește începe să se miște",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Secunde pierdute înainte ca o abilitate de bază să fie folosită din nou când e gata (mod Realist): intrare în rază, țintire, așteptarea unei ținte; 0: folosită imediat ce e gata",
  "Seconds to reach the next target after a kill": "Secunde până la următoarea țintă după o ucidere",
  "Share": "Pondere",
  "Shielding": "Scuturi",

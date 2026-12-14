@@ -175,6 +175,7 @@
  "SUPPRESSED": "壓制",
  "Searching item and augment builds. This takes a few seconds…": "正在搜尋裝備和強化組合。需要幾秒鐘…",
  "Seconds before a dodging enemy starts moving": "閃避的敵人開始移動前的秒數",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "基礎技能冷卻完畢後再次施放前損失的秒數（真實模式）：走進射程、瞄準、等待目標；0：一好就立即施放",
  "Seconds to reach the next target after a kill": "擊殺後抵達下一個目標所需的秒數",
  "Share": "占比",
  "Shielding": "護盾",

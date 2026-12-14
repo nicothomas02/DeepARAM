@@ -175,6 +175,7 @@
  "SUPPRESSED": "مكبوح",
  "Searching item and augment builds. This takes a few seconds…": "جارٍ البحث في بنيات العناصر والتعزيزات. يستغرق ذلك بضع ثوانٍ…",
  "Seconds before a dodging enemy starts moving": "الثواني قبل أن يبدأ العدو المتفادي بالتحرك",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "الثواني الضائعة قبل إعادة استخدام القدرة الأساسية بعد جاهزيتها (الوضع الواقعي): التحرك إلى المدى، التصويب، انتظار هدف؛ 0: إعادة الاستخدام فور جاهزيتها",
  "Seconds to reach the next target after a kill": "الثواني للوصول إلى الهدف التالي بعد القتل",
  "Share": "الحصة",
  "Shielding": "الدروع",

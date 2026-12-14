@@ -175,6 +175,7 @@
  "SUPPRESSED": "ถูกกดทับ",
  "Searching item and augment builds. This takes a few seconds…": "กำลังค้นหาบิลด์ไอเทมและ Augments ใช้เวลาไม่กี่วินาที…",
  "Seconds before a dodging enemy starts moving": "วินาทีก่อนที่ศัตรูที่หลบจะเริ่มเคลื่อนที่",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "วินาทีที่เสียไปก่อนใช้สกิลพื้นฐานอีกครั้งเมื่อพร้อม (โหมดสมจริง): เดินเข้าระยะ เล็ง รอเป้าหมาย; 0: ใช้ทันทีที่พร้อม",
  "Seconds to reach the next target after a kill": "วินาทีที่ใช้ไปถึงเป้าหมายถัดไปหลังสังหาร",
  "Share": "สัดส่วน",
  "Shielding": "โล่",
