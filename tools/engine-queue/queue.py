@@ -502,27 +502,42 @@ def prepare(pr):
 # ---------------------------------------------------------------- live check
 
 def live(version, sha):
+    # The site serves /engine/* with max-age 3600 plus stale-while-revalidate, and Cloudflare's cache ignores query
+    # strings, so a deploy can take up to an hour or more to show.
+    # Wait up to 3 h, and count a newer served version as superseding this one.
     import urllib.request
-    for _ in range(60):
-        try:
-            js = urllib.request.urlopen(f"{LIVE}/engine/build-engine.js", timeout=30).read().decode()
-            if f'"{version}"' in js:
-                break
-        except OSError:
-            pass
-        time.sleep(60)
-    else:
-        print(f"::error::the site doesn't serve engine {version} after an hour")
-        sys.exit(1)
-    open("live.js", "w").write(js)
-    wasm = urllib.request.urlopen(f"{LIVE}/engine/cpp/deeparam_engine.wasm", timeout=60).read()
-    open("live.wasm", "wb").write(wasm)
-    got = sh("node", os.path.join(TOOLS, "check-engine.mjs"), "live.js", "live.wasm").split()
+
+    def fetch(path, timeout):
+        # Cloudflare answers Python's default User-Agent with 403, which most likely failed the 12-14 checks.
+        req = urllib.request.Request(f"{LIVE}{path}", headers={"User-Agent": "deeparam-engine-queue"})
+        return urllib.request.urlopen(req, timeout=timeout).read()
+
     want = subprocess.run(["git", "show", f"{sha}:web/public/engine/cpp/deeparam_engine.wasm"], capture_output=True).stdout
-    same = want == wasm
-    print(f"live: {' '.join(got)}; WebAssembly {'matches' if same else 'DIFFERS from'} {sha[:12]}")
-    if got[:2] != ["cpp", version] or not same:
-        sys.exit(1)
+    vt = tuple(int(x) for x in version.split("."))
+    seen = None
+    for _ in range(90):
+        try:
+            js = fetch("/engine/build-engine.js", 30).decode()
+            m = VERSION_RE.search(js)
+            served = tuple(int(x) for x in m.groups()) if m else None
+            seen = served
+            if served and served > vt:
+                print(f"live: the site already serves engine {'.'.join(map(str, served))}, which supersedes {version}")
+                return
+            if served == vt:
+                wasm = fetch("/engine/cpp/deeparam_engine.wasm", 60)
+                open("live.js", "w").write(js)
+                open("live.wasm", "wb").write(wasm)
+                got = sh("node", os.path.join(TOOLS, "check-engine.mjs"), "live.js", "live.wasm").split()
+                if got[:2] == ["cpp", version] and wasm == want:
+                    print(f"live: {' '.join(got)}; WebAssembly matches {sha[:12]}")
+                    return
+                print(f"served js is {version}; WebAssembly not yet ({' '.join(got)})")
+        except OSError as e:
+            print(f"fetch failed: {e}")
+        time.sleep(120)
+    print(f"::error::the site doesn't serve engine {version} after 3 h (last seen {seen})")
+    sys.exit(1)
 
 
 if __name__ == "__main__":
