@@ -350,28 +350,15 @@ test("champion build tabs: DeepBuild | Popular toggle where the paths differ", a
   await expect(page.locator("[role=tabpanel]:visible > .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
 });
 
-// 2026-12-11 (Nico: "display items by order picked ... view first item options by popularity and recommended"): the
-// slot picker lists a slot's options, DeepScore first, Most popular on the switch, the path's own item marked; All
-// closes it. It sits on All items now ("compare first items with each other"), one picker, none in the card.
-test("champion All items: item options by buying slot", async ({ page }) => {
-  await page.goto("/champions/Ahri#all-items");
-  await expect(page.locator("[role=tabpanel] .cp-slot-seg")).toHaveCount(0);
+// 2026-12-14 (Nico: his archived games stay off the public site): All items shows every item by tier with no By buying
+// slot lists (1 to 6, #1216), whose per-slot buy shares came from the owner's archived lobbies (item_slots.json).
+test("champion All items: no buying-slot lists from the owner's archive", async ({ page }) => {
+  await page.goto("/champions/Zeri#all-items");
   const panel = page.locator("#all-items");
   await panel.scrollIntoViewIfNeeded();
-  const seg = panel.locator(".cp-slot-seg").first();
-  await expect(seg.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
-  await seg.getByRole("button", { name: "1st item" }).click();
-  const open = panel.locator(".cp-slot-open");
-  await expect(open.locator(".cp-path:not([hidden]) li").first()).toBeVisible();
-  await expect(open.locator(".cp-path:not([hidden]) li.cp-slot-pick")).toHaveCount(1);
-  // 2026-12-12 (Nico: "deepscore adjusted for item when taken at certain slot like first"): the slot's own DeepScore
-  await expect(open.locator(".cp-path:not([hidden]) li .cp-slot-at").first()).toHaveText("Slot 1");
-  const deep = await open.locator(".cp-path:not([hidden]) li").allInnerTexts();
-  await open.getByRole("button", { name: "Most popular" }).click();
-  await expect.poll(() => open.locator(".cp-path:not([hidden]) li").allInnerTexts()).not.toEqual(deep);
-  await seg.getByRole("button", { name: "All" }).click();
-  await expect(panel.locator(".cp-slot-open")).toHaveCount(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(panel.locator(".cp-tile").first()).toBeVisible();
+  await expect(page.locator(".cp-slot-seg")).toHaveCount(0);
+  await expect(page.locator(".cp-slot-open")).toHaveCount(0);
 });
 
 // 2026-12-11 (Nico: "toggle for assuming no augments impacting build and toggle that assumes any, indicating affected
@@ -391,19 +378,12 @@ test("champion All items: No augments | Any augments", async ({ page }) => {
   await any.click();
   await expect(any).toHaveAttribute("aria-pressed", "true");
   await expect.poll(drivers).toBeGreaterThan(0);
-  // the view holds while a slot is open and back; the switch stays beside the slots and moves the slot's DeepScores too
-  // (Nico chose "All three", 2026-12-12)
-  await panel.locator(".cp-slot-seg").getByRole("button", { name: "1st item" }).click();
-  const slotList = () => panel.locator(".cp-slot-open .cp-path:not([hidden]) li").allInnerTexts();
-  await expect(panel.locator(".cp-slot-open .cp-path:not([hidden]) li").first()).toBeVisible();
-  const anyList = await slotList();
+  // back to No augments and again: the switch holds its view
   await none.click();
-  await expect.poll(slotList).not.toEqual(anyList);
+  await expect(none).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(drivers).toBe(0);
   await any.click();
-  await expect.poll(slotList).toEqual(anyList);
-  await panel.locator(".cp-slot-seg").getByRole("button", { name: "All" }).click();
-  await expect(panel.locator(".cp-items-view").getByRole("button", { name: "Any augments" })).toHaveAttribute("aria-pressed", "true");
-  expect(await drivers()).toBeGreaterThan(0);
+  await expect.poll(drivers).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
