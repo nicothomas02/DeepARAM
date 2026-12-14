@@ -31,6 +31,7 @@ import simKitShortData from "../../data/sim-kit-short.json";
 import augmentOpensData from "../../data/augment-opens.json";
 import converterBeatsData from "../../data/converter-beats.json";
 import styleAugShiftData from "../../data/style-aug-shift.json";
+import augmentRoundsData from "../../data/augment-rounds.json";
 import gritStacksData from "../../data/grit-stacks.json";
 import critOvercapData from "../../data/crit-overcap.json";
 import kitListsData from "../../data/kit-lists.json";
@@ -157,7 +158,7 @@ export const RULES: Record<string, Rule> = {
   opensType: { source: "data", on: true, why: "A projected opening (simulator only, no real holders yet) of an item whose damage type the champion's build has none of (an AD item for an AP or tank build, an AP item for an AD one) counts only with a converter (ADAPt, escAPADe): Nico's rules, IE on mages only with ADAPt and Jeweled Gauntlet (2026-11-24) and Ethereal Weapon taking AP champions to Lich Bane, not on-hit (2026-11-29). 35 of the 218 wide openings broke them (BotRK on AP Ekko, Kassadin, Mordekaiser and Rumble with Ethereal Weapon; Infinity Edge on AP Malphite with Jeweled Gauntlet; Lich Bane on AD Trundle with Upgrade Sheen; Stormsurge on AD Ashe with Upgrade Stormsurge), found 2026-12-04 checking openings against the champion's own build lists." },
   opensLaterSlot: { source: "data", on: true, why: "An item a held augment opens in place of a planned 4th-6th item (augmentOpens) takes that item's slot, and the planned item becomes the slot's option, as critCap and stickToType already swap a later slot. Before, the opened item went in right after the core while the planned item kept its slot, so the path's last item fell off: Enchanting Butterflies' Dawncore for Nami's 5th item (Imperial Mandate) pushed out her 6th, Staff of Flowing Water (2026-12-07)." },
   styleAugShift: { source: "assumption", on: true, why: "An augment card's score follows the build style you are on (Nico 2026-12-11, enchanter Lux: Back To Basics over Mad Scientist since her R isn't needed and its buff grows the W shield; Nico approved it on the card 'Yes, by planned style', Projected). Real augment rows are champion-level, so they can't split by style; the simulator measures each modeled augment on each of the champion's played styles in 5v5 fights (the style's boots and six items from the champion page, 2 seeds x 800 fights, research/augment-interactions/style_aug.py), and when your plan follows another style than the champion's default (a switched build or Feeling lucky's style) the card adds that style's shift against the default: (value on your style - value on the default) x 0.30 real points per simulated point (the team-frame slope, aug-shift 2026-12-11), squashed toward +-3 points, only where it clears twice its seed noise and 0.3 points (web/src/data/style-aug-shift.json). Checked on Lux: Back To Basics minus Mad Scientist +2.5 simulated points as a mage, +4.6 as an enchanter; the style flips the order on Karma, Morgana, Sona and Lulu." },
-  converterBeats: { source: "game data", on: true, why: "Boots or a legendary that a held augment's stat conversion makes strictly better than the planned one take its place in the path (Nico 2026-12-11, Sona with Purist - Caster: Berserker's Greaves turn into 19.5 ability haste against Ionian Boots' 10; he chose the general rule, 'make sure this isn't a specific but general rule... simple stat comparisons like this'). Every augment whose simulator effects convert or add stats (ADAPt, escAPADe, Purist - Caster, Big Shot, Tickle Monster, Gift of the Drowned, No Mana No Problem, Mind to Matter, Lich Brain, Eureka, Protein Shake, Warlock Juicebox) is applied to every item's stats as the simulator applies it; an item beats another of its kind when it has at least as much of every stat and effect after the conversion and more of one, it didn't already without the augment, and the other has no named passive or active it lacks (game text: Morellonomicon's and Chempunk Chainsword's anti-heal trigger on different damage, Actualizer's active isn't simulated, so those stay out). What the simulator doesn't value is said on the card: Ionian Boots' 10 summoner spell haste and the gold difference (research/augment-interactions/converter_beats.py, data/converter-beats.json: 1 pair on 16.24). Not an owned item (selling is the sell tips' call). Simulator tier (Nico 2026-12-11: 'for simple stat comparisons like this simulator can be helpful'; card 'Ship the 5'): boots that every stat-reading augment (Protein Shake, One Hit Wonder, Big Shot, Purist - Caster, With Haste, Armored Impact, Tap Dancer) might favor were tried in place of the champion's usual boots in 5v5 fights; a swap is kept for that champion when it wins by 1+ point past twice its seed noise (4 seeds), the augment brings most of it (its share past twice its noise and above what the boots do without it), and real holders in Nico's lobbies don't build those boots clearly less (z <= -2) or win clearly less with them: Armored Impact Leona and Braum Steelcaps over Mercury's, Big Shot Jhin Berserker's over Swiftness, Purist - Caster Shyvana and Sett Berserker's over Mercury's (Tap Dancer -> Gluttonous left out: holders build it less). Projected (research/augment-interactions/boots_swaps.py)." },
+  converterBeats: { source: "game data", on: true, why: "Boots or a legendary that a held augment's stat conversion makes strictly better than the planned one take its place in the path (Nico 2026-12-11, Sona with Purist - Caster: Berserker's Greaves turn into 19.5 ability haste against Ionian Boots' 10; he chose the general rule, 'make sure this isn't a specific but general rule... simple stat comparisons like this'). Every augment whose simulator effects convert or add stats (ADAPt, escAPADe, Purist - Caster, Big Shot, Tickle Monster, Gift of the Drowned, No Mana No Problem, Mind to Matter, Lich Brain, Eureka, Protein Shake, Warlock Juicebox) is applied to every item's stats as the simulator applies it; an item beats another of its kind when it has at least as much of every stat and effect after the conversion and more of one, it didn't already without the augment, and the other has no named passive or active it lacks (game text: Morellonomicon's and Chempunk Chainsword's anti-heal trigger on different damage, Actualizer's active isn't simulated, so those stay out). What the simulator doesn't value is said on the card: Ionian Boots' 10 summoner spell haste and the gold difference (research/augment-interactions/converter_beats.py, data/converter-beats.json: 1 pair on 16.24). Not an owned item (selling is the sell tips' call). Simulator tier (Nico 2026-12-11: 'for simple stat comparisons like this simulator can be helpful'; card 'Ship the 5'): boots that every stat-reading augment (Protein Shake, One Hit Wonder, Big Shot, Purist - Caster, With Haste, Armored Impact, Tap Dancer) might favor were tried in place of the champion's usual boots in 5v5 fights; a swap is kept for that champion when it wins by 1+ point past twice its seed noise (4 seeds), the augment brings most of it (its share past twice its noise and above what the boots do without it), and real holders in Nico's lobbies don't build those boots clearly less (z <= -2) or win clearly less with them: Armored Impact Leona and Braum Steelcaps over Mercury's, Big Shot Jhin Berserker's over Swiftness, Purist - Caster Shyvana and Sett Berserker's over Mercury's (Tap Dancer -> Gluttonous left out: holders build it less). Projected (research/augment-interactions/boots_swaps.py). Zeroed scaling (Nico 2026-12-13, Vayne with escAPADe was sent to Nashor's Tooth, whose on-hit ability power ratio the conversion zeroes; card 'Yes, by simulator'; 'if items have scalings zeroed by augment but are still stronger than other options stat-wise, then it's ok... we don't want exceptions'): after a converter switch (escAPADe zeroes ability power, ADAPt bonus attack damage), every item in the switched path whose simulator effects read the zeroed stat was tried against every legendary the champion's own players build (bought: 1,000+ games and 0.5%+ of its games; Nico 2026-12-13: 'make sure items are actually built and not just recommended by simulator. Liandry in Vayne is waste for her kit'), with the augment held, in 5v5 fights; the best swap is kept for that champion when it wins by 1+ point past twice its seed noise (4 seeds), one item at a time, and an item stays when nothing clearly beats it (research/augment-interactions/converter_waste.py: 11 rows on 9 champions, e.g. Vayne Lord Dominik's Regards over Nashor's Tooth). No real-data check yet: too few switched holders in the archive. Projected." },
   holderTiming: { source: "data", on: true, why: "An item a held augment opens (augmentOpens) is timed by the simulator's decision slot, but where the augment's real holders clearly buy that item later than other players do (early-buy z <= -2, augment-item-shift.json, pooled over real lobbies) the simulator can't move it inside the core: it comes right after the core instead (Nico 2026-12-13, data first: the simulator never overrides clear real data). Jeweled Gauntlet's Infinity Edge was opened at the 2nd-4th item on 18 champions while its holders build it far more (z 15.2) but later (z -3.1); in the archive, holders who bought it first won 36.4% (33 games) vs 44.2% buying it later (226), -7.9 +- 9.0 pts. Also Wit's End, Iceborn Gauntlet, Guinsoo's Rageblade and Liandry's on 14 champions with their augments (32 openings in all)." },
   augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise), and where no item the path buys later anyway clearly beats it there with the augment; when one does, that item goes first and the opened item is tried one decision later, up to the 5th item (Nico 2026-11-30: 'weigh opportunity cost of taking item over other options'; Tristana's Essence Reaver with Tickle Monster beat Navori by +3.9 but lost to her own Blade of the Ruined King by 31.9). Items of different kinds are compared only on the role metrics both produce (Cryptbloom's 33 healing against none had counted as a 100% gap): 26 of 422 (research/breakpoints/recheck_opens.py). An opening applies only to the build it was tested on: the compared item planned or owned, and most finished items you own on the champion's usual path (Nico 2026-11-30: a tank Rengar with Heartsteel, Unending Despair and Bloodmail got escAPADe's Nashor's Tooth). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Critical Healing (heals and shields crit) is found its own way (Nico 2026-12-04, Karma: 'Rite of ruin on karma was for critical healing', make it a general rule): the simulator already puts Rite of Ruin ahead of enchanter items without the augment (its shield passive counts in full, their ally buffs don't) while real players don't build it there, so the flip never shows; instead the augment's own gain must clear the noise bar and the item's whole lead without it, at the app's own decisions, an item bought for its support job judged on the support weights (research/breakpoints/crit_heal_opens.py); real holders build Rite of Ruin far more (+14 pts, z 15.8). When the path already lists the opened item later, the two trade places. Any other augment (Nico 2026-12-04: 'not sure if there's enough item variety when augments might adjust what to go'): every modeled augment was tried against every legendary of the champion's damage type (research/breakpoints/conv_breakpoints.py --augs wide), and the leads replayed in five-enemy fights scored by the role's weights with Critical Healing's test plus a stronger bar, since no real holders confirm them (with >= 5 pts, 8 for an item nobody builds, and the augment's own shift >= 4); where 50+ real holders of the augment don't build the item more it is left out, and without such holders the item must not already lead by more than 1 pt without the augment, the simulator's known overrating of rare items (Corki's Trinity Force led by 4 with no augment and 'opened' with Tank It Or Leave It) (research/breakpoints/wide_opens.py; 218 entries over 38 augments). These say 'Projected' on the card. Enchanting Butterflies (Nico 2026-12-07, Yuumi: his Mikael's Blessing over the app's 6th item Shurelya's Battlesong; 'Yes, marked Projected'): each volley grows 16.5 damage per 1% heal and shield power (wiki), so the last utility item without it on the path (Shurelya's Battlesong, Echoes of Helia, Imperial Mandate) gives way to the champion's most-built heal and shield power item; Redemption stays out, real holders build it less (research/breakpoints/hsp_opens.py: Yuumi, Nami, Renata). Heavy Hitter (Nico 2026-12-07: 'make sure heavy hitter changes builds for all champs'): every champion with it in its pool was replayed in 5v5 team fights on the engine's own path (research/augment-interactions/aug_swaps.py, 11 health items in place of each path item, then 2 seeds x 1,000 fights with and without the augment); an entry ('team5') needs a health item real holders don't lean against (Heartsteel +8.5, Warmog's +13.5 pts matched; Sunfire, Jak'Sho, Hollow Radiance, Sterak's -14 to -20 left out), no clear loss to the item it replaces with the augment, the augment's own share past the noise bar, and not the build's first item (the team frame says nothing about timing): Bel'Veth Warmog's, Garen and Maokai Heartsteel, Shen Titanic Hydra (swap_opens.py). Heavy Hitter adds only 0-1.5 pts to any health item in 5v5. Estimated." },
   gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
@@ -196,6 +197,7 @@ export const RULES: Record<string, Rule> = {
   rerollConflicts: { source: "game data", on: true, why: "A card that can't work with an augment you took (augmentConflicts: Back To Basics and ultimate augments, a third summoner spell) is never the card to keep, and a reroll that draws one is worth nothing more than what you hold. Before, its full score could make it the best card ('Take') while a working card was marked Reroll. Augment reroll review 2026-11-28." },
   offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + OFFER_SLOPE x (its pick-rate percentile at that tier - 0.5). Refit 2026-12-13 on the opt-in shared offers (1,462 drawn cards, 88 games, 6 players, cards attached to the wrong game dropped): slope 0.57 (95% CI 0.40-0.74; 0.84 before, from the first 232 cards), same in every leave-one-player-out fit (0.55-0.58) and on 16.24 games alone (0.43, CI 0.08-0.77); drawn cards' pick-rate percentile 0.542 vs 0.494 for the pool; lowest pick-rate fifth came up 237 times vs 301 for an even draw, top fifth 356 vs 287. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
   rerollBurn: { source: "assumption", on: true, why: "Every card shown and not taken is gone for the rest of the game (seenAugments), so a reroll also burns the card it draws. A reroll is charged that loss: for each augment it can draw, the chance it would be offered again on a later screen (partnerOdds: tier odds, SCREEN_DRAWS cards a screen, offer weights) times how much it would beat the best of that screen's other draws (the expected (score - best of SCREEN_DRAWS - 1 draws)+ from this pool). A card says Reroll only when the expected gain now beats that charge; when no card does, the screen says Take now, no rerolls. The last screen burns nothing, so it stays free. Not on Command Line's hacked reroll (hackedWeakest). Nico decides (2026-12-06): 'indicate when augment should be taken immediately without rerolling others if it's a best in slot to minimize risk of eliminating another good augment from pool'. Estimated." },
+  roundGates: { source: "data", on: true, why: "Some augments are only offered in certain regular rounds (first screen, then levels 7, 11, 15): Phenomenal Evil, Infinite Recursion, Tooth Fairy, Steel Your Heart, Wooglet's Witchcap, Weapon of Destiny and other stackers only on the first two; the item upgrades (Infinity Edge, Zhonya's, Sheen, Collector...) never on the last; the Bread trio and Donation never on the first. A reroll on a screen draws only from the augments that round can offer (so a late pool no longer counts the strong early stackers, and an early one no longer counts the late Bread cards), a combo partner counts only the screens left that can show it, and a reroll that burns an early-only card costs nothing from screens that could never show it again. Data (web/src/data/augment-rounds.json): owner archive picks 16.12+ (players with exactly 4 augments: pick order is the round) and shared offer reads (Dec 2026, by level); a round is left out only where both see (almost) nothing (Poisson log10 P <= -4). Nico asked 2026-12-13 ('consider strong early augments that are only offered first couple rounds when rerolling, same with late'). K/DA and Superfans extra screens keep every augment (not known)." },
   weakBestNow: { source: "assumption", on: true, why: "rerollOrder holds the best card's reroll until the other cards have used theirs, so on a weak screen the best card shows Take first and Reroll only at the end. When the best card sits below this champion's average draw at its tier by the minimum gain (rerollMinGain) after its burn (rerollBurn), it says Reroll at once: judged by the score gap to the pool, not by rank. Not on the last screen. Replay of Nico's 38 games (Dec 7-10, 132 screens): the app called the weak best card's reroll at the end on 14 of 18 screens under 50 DeepScore; Nico took a weak best card before rerolling the others once. Nico approved 2026-12-10 ('gamble the best card sooner', 'value each augment's score rather than ranking'). Estimated." },
   rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
   pairCritFit: { source: "data", on: true, why: "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question." },
@@ -497,6 +499,17 @@ export const REQUIRES: Record<number, number[]> = { 1187: [1116], 187: [116] };
 /** Augments the game stops offering once you own an item (wiki note: Draw Your Sword "is not offered if the champion
  *  has built Runaan's Hurricane"). */
 export const BLOCKED_BY_ITEM: Record<number, number[]> = { 1134: [3085], 134: [3085] };
+/** roundGates: the regular rounds (1-4) an augment can be offered in, by name (web/src/data/augment-rounds.json); undefined = every round. */
+const AUGMENT_ROUNDS: Record<string, number[]> = (augmentRoundsData as { rounds: Record<string, number[]> }).rounds;
+export function roundsOf(picks: Picks, id: number): number[] | undefined {
+  if (!RULES.roundGates.on) return undefined;
+  return AUGMENT_ROUNDS[nameKey(picks.augments[id]?.[0] ?? "")];
+}
+/** The regular round of the screen on offer (1-4), or null on a headliner's extra screen (round gates unknown there). */
+export function screenRound(taken: number, x: ExtraPicks = {}): number | null {
+  if (RULES.extraRound.on && x.extraScreen) return null;
+  return Math.min(AUGMENT_SCREENS, Math.max(1, taken - (RULES.extraRound.on ? x.extraTaken ?? 0 : 0) + 1));
+}
 /** True when augment `id` can't be drawn now: it needs an augment you don't hold, or an item you own rules it out. */
 export const locked = (id: number, taken: number[], items: number[] = []) =>
   (!!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r))) || (!!BLOCKED_BY_ITEM[id] && items.some((i) => BLOCKED_BY_ITEM[id].includes(i % 10000)));
@@ -602,6 +615,14 @@ export const TIER_ODDS: { second: Record<string, Record<string, number>>; next: 
   },
   later: { gold: 0.453, prismatic: 0.25, silver: 0.296 },
 };
+/** roundGates: which of the `regular` screens left (k = 0 is the next one) can show an augment offered only in `rounds`,
+ *  and whether an extra (K/DA, Superfans) screen still can: while one of its rounds is at or after the latest regular
+ *  round reached (extra screens fall between rounds; estimated). No `rounds`: every screen. */
+export function roundGate(regular: number, rounds?: number[]): { at: (k: number) => boolean; extra: boolean } {
+  if (!rounds) return { at: () => true, extra: true };
+  const first = AUGMENT_SCREENS - regular + 1;
+  return { at: (k) => rounds.includes(first + k), extra: rounds.some((r) => r >= first - 1) };
+}
 /** Cards a screen can show: 3 offered plus one reroll each. */
 export const SCREEN_DRAWS = 6;
 
@@ -611,7 +632,7 @@ export const SCREEN_DRAWS = 6;
  * champion's augments left at that tier). `tier` is the screen on offer. Command Line screens are only Silver or Gold;
  * Maestro shows 8 cards.
  */
-export function partnerOdds(taken: number, rarity: string, pool: number, opts: { tier?: string; headliner?: string } & ExtraPicks = {}): number {
+export function partnerOdds(taken: number, rarity: string, pool: number, opts: { tier?: string; headliner?: string; rounds?: number[] } & ExtraPicks = {}): number {
   if (!rarity || pool <= 0) return 0;
   const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
   const draws = hl === "maestro" ? SCREEN_DRAWS * (MAESTRO_CARDS / 3) : SCREEN_DRAWS;
@@ -626,12 +647,14 @@ export function partnerOdds(taken: number, rarity: string, pool: number, opts: {
   // the regular screen after the one on offer follows its tier (an extra screen's tier says nothing about the next round)
   const firstNext = opts.tier && !(RULES.extraRound.on && opts.extraScreen);
   const regularTaken = taken - (RULES.extraRound.on ? opts.extraTaken ?? 0 : 0);
+  // roundGates: `rounds` are the regular rounds the partner can be offered in; a screen outside them can't show it
+  const gate = roundGate(regular, opts.rounds);
   for (let k = 0; k < regular; k++) {
     const t = k === 0 && firstNext ? (regularTaken === 0 ? TIER_ODDS.second[opts.tier!] : TIER_ODDS.next[opts.tier!]) ?? TIER_ODDS.later : TIER_ODDS.later;
-    screens.push({ p: odds(t), w: 1 });
+    screens.push({ p: gate.at(k) ? odds(t) : 0, w: 1 });
   }
   const extra = picksLeft(taken, opts.headliner, opts) - regular;
-  if (extra > 0) screens.push({ p: odds(TIER_ODDS.later), w: extra });
+  if (extra > 0 && gate.extra) screens.push({ p: odds(TIER_ODDS.later), w: extra });
   // An extra screen that comes only some of the time counts that share of its chance.
   return 1 - screens.reduce((miss, s) => miss * (1 - s.w * s.p * shown), 1);
 }
@@ -644,10 +667,20 @@ export const MAESTRO_CARDS = 4;
  * the picks left, minus the second screen for a Silver one when the first screen (`tier`) is Silver; none for a
  * Prismatic one under Command Line; 4/3 as many under Maestro.
  */
-export function partnerPicks(taken: number, rarity: string | undefined, opts: { tier?: string; headliner?: string } & ExtraPicks = {}): number {
+export function partnerPicks(taken: number, rarity: string | undefined, opts: { tier?: string; headliner?: string; rounds?: number[] } & ExtraPicks = {}): number {
   let n = picksLeft(taken, opts.headliner, opts);
   const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
-  if (RULES.screenTiers.on && taken === 0 && !opts.extraScreen && opts.tier === "silver" && rarity === "silver") n = Math.max(0, n - 1);
+  // roundGates: only the screens left that can show the partner (rounds), the extra screens only while a round of its is ahead
+  let second = true;
+  if (opts.rounds) {
+    const regular = regularLeft(taken, opts);
+    const gate = roundGate(regular, opts.rounds);
+    let reg = 0;
+    for (let k = 0; k < regular; k++) if (gate.at(k)) reg++;
+    second = gate.at(0);
+    n = reg + (gate.extra ? Math.max(0, n - regular) : 0);
+  }
+  if (RULES.screenTiers.on && taken === 0 && !opts.extraScreen && opts.tier === "silver" && rarity === "silver" && second) n = Math.max(0, n - 1);
   if (hl === "commandline" && rarity === "prismatic") n = 0;
   if (hl === "maestro") n *= MAESTRO_CARDS / 3;
   return n;
@@ -735,9 +768,10 @@ export function rankAugments(
   const odds = (other: number) => {
     if (!oddsAt.has(other)) {
       const r = picks.augments[other]?.[1] ?? "";
-      const flat = partnerPicks(taken.length, r, opts);
+      const o = { ...opts, rounds: roundsOf(picks, other) };
+      const flat = partnerPicks(taken.length, r, o);
       oddsAt.set(other, opts.lucky ? Math.min(LUCKY_CAP, LUCKY_ODDS * flat)
-        : RULES.tierOdds.on ? Math.min(COMBO_CAP, partnerOdds(taken.length, r, (left.get(r) ?? 0) / weightAt(other), opts))
+        : RULES.tierOdds.on ? Math.min(COMBO_CAP, partnerOdds(taken.length, r, (left.get(r) ?? 0) / weightAt(other), o))
         : Math.min(COMBO_CAP, COMBO_ODDS * flat));
     }
     return oddsAt.get(other)!;
@@ -1048,8 +1082,11 @@ export function rerollAdvice(
   const dead = (id: number) => RULES.rerollConflicts.on && !!ranked.find((a) => a.id === id)?.conflict;
   // offerWeights (estimated, Nico chose 2026-11-28): an augment's chance in a draw grows with its pick-rate percentile at its tier
   const weightAt = offerWeightsFor(picks, opts.champ);
-  const poolAt = (tier: string, up = 0) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items))
-    .map((a) => ({ x: dead(a.id) ? -Infinity : a.score + up, raw: a.score + up, w: weightAt(a.id) }));
+  // roundGates: a draw on this screen comes only from the augments its round can offer
+  const round = screenRound(taken.length, opts);
+  const inRound = (id: number) => { const rs = round === null ? undefined : roundsOf(picks, id); return !rs || rs.includes(round!); };
+  const poolAt = (tier: string, up = 0) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items) && inRound(a.id))
+    .map((a) => ({ id: a.id, x: dead(a.id) ? -Infinity : a.score + up, raw: a.score + up, w: weightAt(a.id) }));
   // hackedTierUp: a hacked draw (one tier higher) against this screen's cards
   const hackedAt = (tier: string) => { const t = NEXT_TIER[tier] ?? ""; return poolAt(t, RULES.hackedTierUp.on && t !== tier ? HACKED_TIER_UP[t] ?? 0 : 0); };
   const pool = poolAt(r);
@@ -1094,7 +1131,7 @@ export function rerollAdvice(
         return e;
       };
       let t = 0;
-      for (const d of draw) t = t + d.w * (Number.isFinite(d.x) ? partnerOdds(taken.length, tier, draw.length / d.w, odds) * edge(d.x) : 0);
+      for (const d of draw) t = t + d.w * (Number.isFinite(d.x) ? partnerOdds(taken.length, tier, draw.length / d.w, { ...odds, rounds: roundsOf(picks, d.id) }) * edge(d.x) : 0);
       c = t / total;
     }
     burnMemo.set(tier, c);
@@ -1836,6 +1873,10 @@ export type ConverterBeat = {
   augment: number; augmentName: string; replaces: number; by: number; was: string; now: string; givesUp: string[]; gold: number;
   /** Simulator tier: only these champions (champKey), with the card's own why (Projected). */
   champions?: string[]; why?: string;
+  /** Which generator made the row: converter_waste (a zeroed-scaling item's sim-best replacement after a switch). */
+  source?: string;
+  /** converter_waste: confirmed alternates, best first, for when `by` is already planned or owned. */
+  alts?: { by: number; why: string }[];
 };
 export const CONVERTER_BEATS: ConverterBeat[] = (converterBeatsData as { pairs: ConverterBeat[] }).pairs;
 /** styleAugShift: champKey -> style -> augment id -> real points the style adds to the card vs the default style. */
@@ -3358,13 +3399,18 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (!taken.includes(p.augment) || !k.recipes[p.by] || owned.has(p.replaces)) continue;
     if (p.champions && !p.champions.includes(champKey(game.champ))) continue;
     const j = build.findIndex((it) => ownedId(itemId(it.icon)) === p.replaces);
-    if (j < 0 || build.some((it, n) => n !== j && ownedId(itemId(it.icon)) === p.by)) continue;
-    if ([...owned].some((o) => o !== p.replaces && !TIER1_BOOTS.has(o) && rules.clash(o, p.by))) continue;
+    if (j < 0) continue;
+    // the item that beats it is already planned or owned: its confirmed alternates take the place, in order; with none
+    // free, it stays (Vayne with escAPADe who bought Lord Dominik's Regards had Nashor's Tooth back as her 6th item)
+    const inBuild = (id: number) => build.some((it, n) => n !== j && ownedId(itemId(it.icon)) === id);
+    const clashes = (id: number) => [...owned].some((o) => o !== p.replaces && !TIER1_BOOTS.has(o) && rules.clash(o, id));
+    const pick = !inBuild(p.by) ? { by: p.by, why: p.why } : (p.alts ?? []).find((a) => k.recipes[a.by] && !inBuild(a.by) && !clashes(a.by));
+    if (!pick || clashes(pick.by)) continue;
     const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
-    const it: Named = { name: k.recipes[p.by][0], icon: `${prefix}${220000 + p.by}.png` };
+    const it: Named = { name: k.recipes[pick.by][0], icon: `${prefix}${220000 + pick.by}.png` };
     build[j] = it;
     const cost = [p.givesUp.length ? `gives up ${p.givesUp.join(" and ")}` : "", p.gold > 0 ? `costs ${p.gold} gold more` : ""].filter(Boolean).join(", ");
-    if (p.why) beatsWhy.set(it, p.why);
+    if (pick.why) beatsWhy.set(it, pick.why);
     else beatsWhy.set(it, `${p.augmentName}: ${p.now} instead of ${k.recipes[p.replaces][0]}'s ${p.was}${cost ? ` (${cost})` : ""}.`);
     applied("converterBeats");
   }
