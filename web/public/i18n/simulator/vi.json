@@ -143,6 +143,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "Tối ưu theo: sát thương. Tối ưu sẽ tìm lối lên đồ có sát thương mỗi giây cao nhất.",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "Tối ưu theo: {mode}. Mô phỏng hiển thị theo mỗi trận đánh, còn Tối ưu sẽ tìm lối lên đồ có mức cao nhất mỗi trận.",
  "Other strong builds (click to load into the build slots)": "Các lối lên đồ mạnh khác (nhấn để tải vào các ô lên đồ)",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "Ngoài 5v5: sau khoảng fight_mean giây giao tranh, pha hạ gục khiến không còn kẻ địch nào đứng sẽ kết thúc trận và kẻ địch tiếp theo vào sau trung bình bấy nhiêu giây (hồi chiêu, hồi phục và cộng dồn được giữ, như giữa các trận thật); 0: ngay",
  "PBE": "PBE",
  "PBE (test server)": "PBE (máy chủ thử nghiệm)",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "Phiên bản PBE: mô phỏng giờ dùng chỉ số của máy chủ thử nghiệm. Bản xem lại phía trên sẽ đổi khi bạn mô phỏng.",

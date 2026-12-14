@@ -143,6 +143,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "最佳化目標：傷害。最佳化會尋找每秒傷害最高的出裝。",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "最佳化目標：{mode}。模擬會顯示每場戰鬥的數值，最佳化會尋找每場數值最高的出裝。",
  "Other strong builds (click to load into the build slots)": "其他強勢出裝（點擊載入出裝欄位）",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "5v5 之外：戰鬥約 fight_mean 秒後，使場上不再有站著的敵人的擊殺會結束這場戰鬥，下一個敵人平均在這麼多秒後加入（冷卻、回復和層數會延續，和真實戰鬥之間一樣）；0：立即",
  "PBE": "PBE",
  "PBE (test server)": "PBE（測試伺服器）",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "PBE 版本：模擬現在使用測試伺服器的數值。上方重播會在你模擬後更新。",

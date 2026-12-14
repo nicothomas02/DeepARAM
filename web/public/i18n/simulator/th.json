@@ -143,6 +143,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "ปรับให้เหมาะสมกับ: ดาเมจ ปุ่ม “ปรับให้เหมาะสม” จะหาบิลด์ที่มีดาเมจต่อวินาทีสูงที่สุด",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "ปรับให้เหมาะสมกับ: {mode} ปุ่ม “จำลอง” จะแสดงค่านี้ต่อการต่อสู้ และปุ่ม “ปรับให้เหมาะสม” จะหาบิลด์ที่มีค่าสูงสุดต่อการต่อสู้",
  "Other strong builds (click to load into the build slots)": "บิลด์แรงอื่นๆ (คลิกเพื่อโหลดลงช่องบิลด์)",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "นอก 5v5: หลังต่อสู้ราว fight_mean วินาที การฆ่าที่ไม่เหลือศัตรูยืนอยู่จะจบการต่อสู้ และศัตรูคนต่อไปจะเข้ามาหลังจากนี้โดยเฉลี่ยตามจำนวนวินาที (คูลดาวน์ การฟื้นฟู และสแต็กยังคงอยู่ เหมือนระหว่างการต่อสู้จริง); 0: ทันที",
  "PBE": "PBE",
  "PBE (test server)": "PBE (เซิร์ฟเวอร์ทดสอบ)",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "แพตช์ PBE: การจำลองตอนนี้ใช้ค่าตัวเลขของเซิร์ฟเวอร์ทดสอบ รีเพลย์ด้านบนจะเปลี่ยนเมื่อคุณจำลอง",

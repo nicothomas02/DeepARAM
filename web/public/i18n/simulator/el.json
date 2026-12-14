@@ -143,6 +143,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "Βελτιστοποίηση για ζημιά: Η Βελτιστοποίηση αναζητά το build με τη μεγαλύτερη ζημιά ανά δευτερόλεπτο.",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "Βελτιστοποίηση για {mode}: Η Προσομοίωση το δείχνει ανά μάχη και η Βελτιστοποίηση αναζητά το build με το μέγιστο ανά μάχη.",
  "Other strong builds (click to load into the build slots)": "Άλλα δυνατά builds (κάνε κλικ για φόρτωση στις θέσεις του build)",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "Εκτός 5v5: μετά από περίπου fight_mean δευτερόλεπτα μάχης, η εξόντωση που δεν αφήνει εχθρό όρθιο τελειώνει τη μάχη και ο επόμενος εχθρός μπαίνει κατά μέσο όρο μετά από τόσα δευτερόλεπτα (χρόνοι επαναφόρτισης, αναγέννηση και στοίβες συνεχίζουν, όπως ανάμεσα σε πραγματικές μάχες)· 0: αμέσως",
  "PBE": "PBE",
  "PBE (test server)": "PBE (δοκιμαστικός διακομιστής)",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "Ενημέρωση PBE: οι προσομοιώσεις χρησιμοποιούν τώρα τις τιμές του δοκιμαστικού διακομιστή. Η επανάληψη παραπάνω αλλάζει όταν κάνεις προσομοίωση.",

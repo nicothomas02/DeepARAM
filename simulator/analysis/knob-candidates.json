@@ -84,6 +84,31 @@
    ],
    "since": "2026-12-11",
    "why": "Nico 2026-12-11: Gwen and Hecarim stack on minions before a trade. Abilities marked stacks_from_minions start each fight with 50% of their stacks (Gwen's Snippy, Hecarim's Rampage)."
+  },
+  {
+   "id": "life-lull-10",
+   "set": [
+    "life_lull=10"
+   ],
+   "since": "2026-12-14",
+   "why": "Nico 2026-12-14: many gaps come from the sim scoring one fight, not the several fights in a life. Archive timelines (1,306 games, research/life-shape/): about 2 kill fights per life, 23 s median from one fight's last kill to the next's first (about 11 s after the next fight's ~12 s lead-up). After about fight_mean s of combat, the kill that leaves no enemy standing starts a lull: cooldowns, regen, mana and stacks carry through. Lull mean 10 s."
+  },
+  {
+   "id": "life-lull-20",
+   "set": [
+    "life_lull=20"
+   ],
+   "since": "2026-12-14",
+   "why": "The same with a 20 s mean lull."
+  },
+  {
+   "id": "life-lull-10-three-enemies",
+   "set": [
+    "life_lull=10",
+    "team_size=3"
+   ],
+   "since": "2026-12-14",
+   "why": "Lull 10 s with three enemies at a time (three-enemies keeps improving on its own)."
   }
  ]
 }

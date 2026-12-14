@@ -143,6 +143,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "Optimalizace na poškození: Optimalizovat hledá build s nejvyšším poškozením za sekundu.",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "Optimalizace na {mode}: Simulovat to ukazuje na souboj a Optimalizovat hledá build s nejvyšší hodnotou na souboj.",
  "Other strong builds (click to load into the build slots)": "Další silné buildy (kliknutím je načteš do slotů buildu)",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "Mimo 5v5: po zhruba fight_mean sekundách boje ukončí boj zabití, po kterém nezůstane žádný nepřítel, a další nepřítel přijde v průměru po tolika sekundách (přebíjení, regenerace a stacky se přenášejí jako mezi skutečnými boji); 0: hned",
  "PBE": "PBE",
  "PBE (test server)": "PBE (testovací server)",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "Patch PBE: simulace teď používají hodnoty testovacího serveru. Záznam výše se změní, až spustíš simulaci.",

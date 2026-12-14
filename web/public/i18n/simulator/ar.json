@@ -143,6 +143,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "التحسين من أجل الضرر: يبحث «حسِّن» عن البنية ذات أكبر ضرر في الثانية.",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "التحسين من أجل {mode}: يعرضه «حاكِ» لكل معركة، ويبحث «حسِّن» عن البنية ذات الأعلى لكل معركة.",
  "Other strong builds (click to load into the build slots)": "بنيات قوية أخرى (انقر لتحميلها في خانات البنية)",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "خارج 5 ضد 5: بعد نحو fight_mean ثانية من القتال، القتل الذي لا يترك عدوًا واقفًا ينهي القتال ويدخل العدو التالي بعد هذا العدد من الثواني في المتوسط (تستمر فترات التهدئة والتجدد والتكديسات، كما بين المعارك الحقيقية)؛ 0: فورًا",
  "PBE": "PBE",
  "PBE (test server)": "PBE (خادم الاختبار)",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "تحديث PBE: تستخدم المحاكاة الآن أرقام خادم الاختبار. تتغير الإعادة أعلاه عند المحاكاة.",

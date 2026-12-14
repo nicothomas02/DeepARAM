@@ -770,6 +770,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"minion_attack_gap", "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach"},
         {"stacks_from_cs", "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate"},
         {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
+        {"life_lull", "outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away"},
         {"poke_mean", "outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off"},
         {"prefight_stacks", "share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0"},
         {"aim_most", "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy"},
@@ -781,7 +782,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
 static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
            k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
-           k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean" ||
+           k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean" || k == "life_lull" ||
            k == "aim_most" || k == "prefight_stacks";
 }
 
@@ -874,6 +875,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.team5PokeRange = std::clamp(m["team5_poke_range"].asNumber(lib.rules.team5PokeRange), 300.0, 2500.0);
     lib.rules.team5PokeHp = std::clamp(m["team5_poke_hp"].asNumber(lib.rules.team5PokeHp), 0.0, 1.0);
     lib.rules.soloPokeMean = std::clamp(m["poke_mean"].asNumber(lib.rules.soloPokeMean), 0.0, 60.0);
+    lib.rules.lifeLull = std::clamp(m["life_lull"].asNumber(lib.rules.lifeLull), 0.0, 120.0);
     lib.rules.aimMost = m["aim_most"].asNumber(lib.rules.aimMost) > 0 ? 1.0 : 0.0;
     lib.rules.prefightStacks = std::clamp(m["prefight_stacks"].asNumber(lib.rules.prefightStacks), 0.0, 1.0);
     lib.rules.team5Pace = std::clamp(m["team5_pace"].asNumber(lib.rules.team5Pace), 0.1, 1.0);
@@ -946,6 +948,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     setRule("stacks_from_cs", lib.rules.stacksFromCs);
     if (auto it = settings.find("minion_attack_gap"); it != settings.end()) lib.rules.minionAttackGap = std::clamp(it->second, 0.0, 5000.0);
     if (auto it = settings.find("poke_mean"); it != settings.end()) lib.rules.soloPokeMean = std::clamp(it->second, 0.0, 60.0);
+    if (auto it = settings.find("life_lull"); it != settings.end()) lib.rules.lifeLull = std::clamp(it->second, 0.0, 120.0);
     if (auto it = settings.find("aim_most"); it != settings.end()) lib.rules.aimMost = it->second > 0 ? 1.0 : 0.0;
     if (auto it = settings.find("prefight_stacks"); it != settings.end()) lib.rules.prefightStacks = std::clamp(it->second, 0.0, 1.0);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
@@ -2839,6 +2842,8 @@ private:
     double kitCcChance_ = -1;                // the chance each enemy ability's crowd control lands (-1: as cast)
     Rng respawnRng_{1, 4};
     Rng pokeRng_{1, 7};
+    Rng lullRng_{1, 10};  // lulls between fights (Rules::lifeLull), apart from the other draws
+    double lullFightEnd_ = 0;  // the current fight may end (with a lull) on a kill from this time on
     mutable double pokeUntil_ = -1;  // outside the 5v5: the poke phase with the enemy in front lasts until then (-1: none)
     bool soloPokeOn() const { return !tf_ && rules_.soloPokeMean > 0 && rules_.realistic >= 0.5 && !sc_.fixedTarget; }
     void startPoke(double now) {
@@ -2930,6 +2935,12 @@ private:
         abilityRng_ = Rng(targetSeed_, 3);
         respawnRng_ = Rng(targetSeed_, 4);
         pokeRng_ = Rng(targetSeed_, 7);
+        lullRng_ = Rng(targetSeed_, 10);
+        if (!tf_ && rules_.lifeLull > 0) {
+            double u = lullRng_.uniform();
+            while (u <= 1e-12) u = lullRng_.uniform();
+            lullFightEnd_ = engageAt_ - sc_.fightMean * detmath::log(u);
+        }
         pokeUntil_ = -1;
         if (soloPokeOn()) startPoke(engageAt_);  // the first enemy: the fight opens with pokes
         surgeRng_ = Rng(targetSeed_, 5);
@@ -4600,6 +4611,20 @@ private:
         target->alive = false;
         target->nails = 0;
         target->respawnAt = tf_ ? 1e18 : t_ + sc_.retargetDelay;  // 5v5: the fallen stay down this fight
+        if (!tf_ && rules_.lifeLull > 0 && rules_.realistic >= 0.5 && !sc_.fixedTarget) {
+            // The fight is over when no enemy stands: the next one comes after a lull (Rules::lifeLull).
+            // A fight runs about fight_mean seconds of combat; a kill after that, with no enemy left standing, ends it.
+            bool others = false;
+            for (const auto& o : enemies_) others = others || (&o != target && o.alive);
+            if (!others && t_ >= lullFightEnd_) {
+                double u = lullRng_.uniform();
+                while (u <= 1e-12) u = lullRng_.uniform();
+                target->respawnAt -= rules_.lifeLull * detmath::log(u);
+                u = lullRng_.uniform();
+                while (u <= 1e-12) u = lullRng_.uniform();
+                lullFightEnd_ = target->respawnAt - sc_.fightMean * detmath::log(u);
+            }
+        }
         // How many takedowns this kill counts as (Rules::takedownPerKill; 1 without it, and for an assist).
         // 5v5: one, the assists are real.
         int takedowns = 1;
