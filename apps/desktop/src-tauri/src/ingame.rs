@@ -92,6 +92,8 @@ pub struct State {
     tab_saved: (f64, u32),
     /// Augments named by a tooltip on a Tab scoreboard cell this game, for the enemies' augments (tabaugs.rs).
     pub tab: crate::tabaugs::Board,
+    /// Owner recording of the HUD after a click while dead (save_panel): when the last was saved (app clock), how many.
+    panel_saved: (f64, u32),
     /// The game time of the last tick (game seconds), for tooltips read between ticks (watch_tips).
     game_time: f64,
     names: Option<Vec<(i64, String)>>,
@@ -347,6 +349,47 @@ fn save_tab(app: &AppHandle, gt: u64) {
         return;
     }
     let line = serde_json::json!({"t": ms, "tab": names, "rects": rects, "window": [gw, gh], "at": gt});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
+/// Owner recording, to learn whether and where the game shows a clicked champion's stats (Nico 2026-12-14: read enemy
+/// stats by clicking them on the death timer): after a left click on League while dead, the HUD's bottom middle (the
+/// stat panel, portrait and items) and the top middle (the selected unit's frame) as two PNGs, and a line in
+/// offers.jsonl. At most every 3 s and 12 times a game. Nothing is read from them in game yet.
+fn save_panel(app: &AppHandle) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let (now, gt) = {
+        let state = app.state::<Shared>();
+        let mut s = state.lock().unwrap();
+        let now = clock(&s);
+        if now - s.panel_saved.0 < 3.0 || s.panel_saved.1 >= 12 {
+            return;
+        }
+        s.panel_saved = (now, s.panel_saved.1 + 1);
+        (now, s.game_time)
+    };
+    let Some((_, _, gw, gh)) = augscan::game_window() else { return };
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let rects = [(gw / 4, gh * 4 / 5, gw / 2, gh / 5), (gw * 7 / 20, 0, gw * 3 / 10, gh / 8)];
+    let names: Vec<Option<String>> = rects
+        .iter()
+        .zip(["hud", "target"])
+        .map(|(r, part)| {
+            let name = format!("{ms}-click-{part}.png");
+            augscan::save_window_part(&dir.join(&name), *r).then_some(name)
+        })
+        .collect();
+    if names.iter().all(Option::is_none) {
+        return;
+    }
+    let line = serde_json::json!({"t": ms, "click_dead": names, "rects": rects, "window": [gw, gh], "at": gt.max(0.0).round(), "now": now});
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
         let _ = crate::append_line(&mut f, &line.to_string());
     }
@@ -1194,10 +1237,10 @@ fn watch_clicks(app: AppHandle) {
     thread::spawn(move || {
         let mut button = augtrack::Button::default();
         loop {
-            let watching = {
+            let (watching, dead) = {
                 let s = app.state::<Shared>();
                 let s = s.lock().unwrap();
-                s.in_game && (s.track.window || !s.track.offer.is_empty())
+                (s.in_game && (s.track.window || !s.track.offer.is_empty()), s.in_game && s.dead)
             };
             let Some((down, since, sx, sy)) = augscan::mouse() else {
                 // No mouse on this OS yet: stop. On Windows a failed read is passing (the lock screen, a UAC prompt or
@@ -1214,6 +1257,11 @@ fn watch_clicks(app: AppHandle) {
             // Every sample goes through the button, so a press made while no screen could be up is used up here and
             // never counts once one can.
             let clicked = button.sample(down, since);
+            // a left click on League while dead (on an enemy, the HUD shows that champion): its pictures, to learn
+            // the stat panel from (owner recording, save_panel)
+            if clicked && dead && !watching && augscan::league_in_front() {
+                save_panel(&app);
+            }
             if !watching {
                 thread::sleep(Duration::from_millis(250));
                 continue;
