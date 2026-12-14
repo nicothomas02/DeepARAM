@@ -6,7 +6,6 @@ import { browserSupportsWebAuthn, startAuthentication, startRegistration } from 
 import { ACCOUNT_EVENT, forgetAccount, syncAccount } from "@/lib/account-sync";
 import { useBotCheck } from "@/lib/bot-check-client";
 import championNames from "@/data/champion-names.json";
-import banner from "@/data/profile-banner.json";
 import { LocalDate, useNames, useT } from "./I18n";
 
 // The account page (/account): sign in or create an account, then manage it. Settings
@@ -29,6 +28,8 @@ type Account = {
   /** Sign in with Google or Apple: the ones switched on (lib/oauth.ts), and the ones this account uses. */
   providers: Provider[];
   logins: { provider: Provider; name: string; email: string | null }[];
+  /** The owner's picture and banner, from his most played champion and skin (lib/profile-art.ts); null for others. */
+  art?: { icon: string | null; banner: { path: string; name: string } | null } | null;
 };
 
 type Provider = "google" | "apple" | "discord" | "twitch" | "microsoft" | "steam" | "facebook" | "x" | "github";
@@ -329,6 +330,9 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
     await refresh();
   };
   const name = greetName(account);
+  // The owner's picture follows his most played champion and his banner the skin he plays most (lib/profile-art.ts).
+  const icon = (account.owner && account.art?.icon) || account.icon;
+  const banner = account.owner ? (account.art?.banner ?? null) : null;
   const showSignIns = account.providers.length > 0 || account.logins.length > 0;
   // The page is your stats (Nico 2026-12-10: "primarily focused on this instead of things like riot account and
   // settings"): the Riot account, profile, sign-in, security and deleting the account sit behind the Profile settings
@@ -358,15 +362,16 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
 
   return (
     <div className="acct-page">
-      {/* The owner's splash (src/data/profile-banner.json, Nico 2026-11-30: T1 Yunara) behind the welcome. */}
+      {/* The owner's splash behind the welcome: the skin he plays most (lib/profile-art.ts, Nico 2026-12-14). */}
       <section
-        className={`card acct-welcome${account.owner && BANNER ? " acct-banner" : ""}`}
+        className={`card acct-welcome${banner ? " acct-banner" : ""}`}
         data-accent="gold"
-        style={account.owner && BANNER ? ({ "--banner": `url("${BANNER}")` } as React.CSSProperties) : undefined}
+        style={banner ? ({ "--banner": `url("${banner.path}")` } as React.CSSProperties) : undefined}
+        title={banner?.name}
       >
-        {account.icon ? (
+        {icon ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/icons/champions/${account.icon}.webp`} alt="" width={72} height={72} />
+          <img src={`/icons/champions/${icon}.webp`} alt="" width={72} height={72} />
         ) : (
           <span className="acct-avatar" aria-hidden="true">
             {(name ?? "?").slice(0, 1).toUpperCase()}
@@ -448,12 +453,6 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
   );
 }
 
-// The owner's splash art (src/data/profile-banner.json), self-hosted in public/assets/profile/.
-const BANNER = (() => {
-  const b = banner as { champion: string | null; skin: number };
-  return b.champion && b.skin ? `/assets/profile/${b.champion}_${b.skin}.webp` : null;
-})();
-
 const CHAMPIONS = Object.entries(championNames as Record<string, string>);
 
 /** Display name and a champion icon for the account. */
@@ -488,27 +487,31 @@ function ProfileCard({ account, refresh }: { account: Account; refresh: () => Pr
           <input type="text" name="nickname" autoComplete="nickname" maxLength={24} value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         <p className="acct-hint">{t("Your name and icon show on your account page.")}</p>
-        <details className="acct-icons">
-          <summary>
-            {icon ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={`/icons/champions/${icon}.webp`} alt="" width={32} height={32} />
-            ) : null}
-            {t("Choose an icon")}
-          </summary>
-          <input type="search" placeholder={t("Search champions")} aria-label={t("Search champions")} value={search} onChange={(e) => setSearch(e.target.value)} />
-          <div className="acct-icon-grid" role="radiogroup" aria-label={t("Icon")}>
-            <button type="button" role="radio" aria-checked={!icon} className={!icon ? "picked" : ""} onClick={() => setIcon(null)}>
-              {t("None")}
-            </button>
-            {shown.map(([id, n]) => (
-              <button key={id} type="button" role="radio" aria-checked={icon === id} aria-label={n} title={n} className={icon === id ? "picked" : ""} onClick={() => setIcon(id)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/icons/champions/${id}.webp`} alt="" width={40} height={40} loading="lazy" />
+        {account.owner && account.art?.icon ? (
+          <p className="acct-hint">{t("Your icon follows your most played champion, and your banner the skin you play most.")}</p>
+        ) : (
+          <details className="acct-icons">
+            <summary>
+              {icon ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`/icons/champions/${icon}.webp`} alt="" width={32} height={32} />
+              ) : null}
+              {t("Choose an icon")}
+            </summary>
+            <input type="search" placeholder={t("Search champions")} aria-label={t("Search champions")} value={search} onChange={(e) => setSearch(e.target.value)} />
+            <div className="acct-icon-grid" role="radiogroup" aria-label={t("Icon")}>
+              <button type="button" role="radio" aria-checked={!icon} className={!icon ? "picked" : ""} onClick={() => setIcon(null)}>
+                {t("None")}
               </button>
-            ))}
-          </div>
-        </details>
+              {shown.map(([id, n]) => (
+                <button key={id} type="button" role="radio" aria-checked={icon === id} aria-label={n} title={n} className={icon === id ? "picked" : ""} onClick={() => setIcon(id)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/icons/champions/${id}.webp`} alt="" width={40} height={40} loading="lazy" />
+                </button>
+              ))}
+            </div>
+          </details>
+        )}
         <button type="submit" className="btn">
           {t("Save")}
         </button>
