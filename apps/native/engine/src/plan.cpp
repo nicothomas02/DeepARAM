@@ -1677,12 +1677,15 @@ void PlanRun::converters() {
       if (any) applied("tankConverter");
     }
     std::optional<double> id;
+    Ids passing;
     for (const Val& iv : each(cv.get("items"))) {
       const double i = iv.num();
-      if (recipe(i).truthy() && fitsType(i) && kit_fit(i) && !tankSkip(i) && early(i) && pays(i) && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) {
-        id = i;
-        break;
-      }
+      if (recipe(i).truthy() && fitsType(i) && kit_fit(i) && !tankSkip(i) && early(i) && pays(i) && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) passing.push_back(i);
+    }
+    // augmentItemLead: the list's first passing item gives way to another passing one with a clear real lead
+    if (!passing.empty()) {
+      id = lead_pick(gchamp, passing[0], passing);
+      if (*id != passing[0]) applied("augmentItemLead");
     }
     {
       bool any = false;
@@ -3902,6 +3905,17 @@ Val plan(const Val& input) {
   for (size_t i = 0; i < p.path.size(); ++i) p.why.push_back(p.why_of(p.path[i], i));
   p.tips_part();
   return p.result();
+}
+
+double lead_pick(const std::string& champ, double first, const Ids& options) {
+  if (!rule("augmentItemLead")) return first;
+  double best = first, top = -std::numeric_limits<double>::infinity();
+  for (const double i : options) {
+    if (i == first || !clear_lead(champ, i, first)) continue;
+    const double sc = item_score(champ, i)->first;
+    if (sc > top) { top = sc; best = i; }
+  }
+  return best;
 }
 
 }  // namespace deeparam::eng

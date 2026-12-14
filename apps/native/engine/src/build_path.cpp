@@ -460,14 +460,22 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
       return fits_pair(x);
     };
     for (size_t n = 0; n < all.size(); ++n) {
-      const Val& x = all[n];
-      if (!cond(x)) continue;
+      if (!cond(all[n])) continue;
       size_t first = all.size();
       for (size_t m = 0; m < all.size(); ++m) {
         const Val& y = all[m];
-        if (js::strict_eq(y.get("augment"), x.get("augment")) && cond(y)) { first = m; break; }
+        if (js::strict_eq(y.get("augment"), all[n].get("augment")) && cond(y)) { first = m; break; }
       }
       if (first != n) continue;
+      // augmentItemLead: the augment's most-built item gives way to one of its other items with a clear real lead
+      Val x = all[n];
+      if (champ.truthy()) {
+        Ids mates;
+        js::Arr src = AUGMENT_ITEMS().items();
+        for (const Val& y : src) if (js::strict_eq(y.get("augment"), x.get("augment")) && cond(y)) mates.push_back(y.get("item").num());
+        const double pick = lead_pick(js::to_string(champ.get("id")), x.get("item").num(), mates);
+        for (const Val& y : src) if (js::strict_eq(y.get("augment"), x.get("augment")) && cond(y) && y.get("item").num() == pick) { x = y; break; }
+      }
       const double item = x.get("item").num();
       extra.push_back(Val::obj({{"name", recipes.get(item).get(0)},
                                 {"icon", prefix + js::num_str(220000 + item) + ".png"},
