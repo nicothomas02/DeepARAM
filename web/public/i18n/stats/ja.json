@@ -507,5 +507,11 @@
  "Clutch kills": "土壇場のキル",
  "Share of your kills in won games that came in the last 2 minutes": "勝った試合で最後の2分間に取ったキルの割合",
  "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScoreの傾向: {set}（{n}試合）では、それ以前の{m}試合よりこのチャンピオンを上手くプレイしています。勝率の変化ではありません。",
- "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScoreの傾向: {set}（{n}試合）では、それ以前の{m}試合よりこのチャンピオンのプレイが落ちています。勝率の変化ではありません。"
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScoreの傾向: {set}（{n}試合）では、それ以前の{m}試合よりこのチャンピオンのプレイが落ちています。勝率の変化ではありません。",
+ "Replays": "リプレイ",
+ "Looking for the DeepARAM app on this computer…": "このパソコンでDeepARAMアプリを探しています…",
+ "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "リプレイはPCのDeepARAMアプリに保存されています。アプリでこのタブを開くか、アプリの起動中にそのPCのブラウザで開いてください。",
+ "Look again": "もう一度探す",
+ "Open in its own window →": "別ウィンドウで開く →",
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "非公開フィードから読み込んだリプレイレポートです。スクリーンショットとアプリの記録はPCに残ります。見るにはそのPCのDeepARAMアプリでこのタブを開いてください。"
 }

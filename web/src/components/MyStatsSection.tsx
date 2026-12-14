@@ -9,8 +9,10 @@ import { useT } from "./I18n";
 // with the page: signed-out visitors don't download them.
 const AppStats = dynamic(() => import("./AppStats"), { ssr: false });
 const AdviceScorecard = dynamic(() => import("./AdviceScorecard"), { ssr: false });
-import { SignedInOnly } from "./AccountPanel";
+const OwnerReplays = dynamic(() => import("./OwnerReplays"), { ssr: false });
+import { SignedInOnly, useViewer } from "./AccountPanel";
 import Embed from "./Embed";
+import SubTabs from "./SubTabs";
 
 // My Stats on the account page (/account#my-stats), under the account cards. Signed in, it shows the stats
 // dashboard; signed out, a line pointing at the sign-in card above. The games themselves stay on the
@@ -140,6 +142,23 @@ function ConnectCard({ pair, onDone }: { pair: string; onDone: () => void }) {
 /** Inside the DeepARAM desktop app (its page script marks <html data-app>), which keeps this player's games. */
 const inDesktopApp = () => ["windows", "linux"].includes(document.documentElement.dataset.app ?? "");
 
+/** For the owner, My Stats and his app's replays as two tabs (Nico 2026-12-13: "include app replays in profile as
+ *  tab"), on the website and in the app alike; everyone else sees My Stats alone, with no tab row. The Replays tab
+ *  mounts only when opened (OwnerReplays), so nothing asks for this computer's app until then. */
+function OwnerTabs({ children }: { children: React.ReactNode }) {
+  const { owner } = useViewer();
+  if (!owner) return children;
+  return (
+    <SubTabs
+      ns="stats"
+      tabs={[
+        { id: "stats", label: "My Stats", content: children },
+        { id: "replays", label: "Replays", content: <OwnerReplays />, lazy: true },
+      ]}
+    />
+  );
+}
+
 export default function MyStatsSection() {
   const t = useT("stats");
   const [inside, setInside] = useState<boolean | null>(null);
@@ -172,10 +191,12 @@ export default function MyStatsSection() {
       <section id="my-stats" className="my-stats my-stats-app">
         <h2 className="sr-only">{t("My Stats")}</h2>
         {pair && inside && <ConnectCard pair={pair} onDone={clearPair} />}
-        <Embed src="/embed/dashboard/index.html" title={t("My Stats")} minHeight={900} ownTitle />
-        <SignedInOnly owner>
-          <AdviceScorecard />
-        </SignedInOnly>
+        <OwnerTabs>
+          <Embed src="/embed/dashboard/index.html" title={t("My Stats")} minHeight={900} ownTitle />
+          <SignedInOnly owner>
+            <AdviceScorecard />
+          </SignedInOnly>
+        </OwnerTabs>
       </section>
     );
   // On the website: the games the app saved to this account, and where the full stats are (Nico, 2026-11-24: "App has
@@ -188,7 +209,7 @@ export default function MyStatsSection() {
       {pair && !inside ? (
         <p className="lede">{t("Sign in above to connect Mayhem Stats. You'll be asked to confirm right after.")}</p>
       ) : (
-        <>
+        <OwnerTabs>
           {/* The games the app saved to this account, summed up (Nico 2026-11-30: the account page shows the app's info). */}
           {inside && (
             // AppStats reads ?champ= (one champion's own games).
@@ -204,7 +225,7 @@ export default function MyStatsSection() {
             {t("Your Mayhem games, win rate and matches are in the DeepARAM desktop app now.")}{" "}
             <Link href="/download">{t("Get the app →")}</Link>
           </p>
-        </>
+        </OwnerTabs>
       )}
     </section>
   );

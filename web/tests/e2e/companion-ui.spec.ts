@@ -339,6 +339,39 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("Weapon of Destiny: its options show while on offer, and once taken its Weapon pick leads the Next list", async ({ page, baseURL, request }) => {
+    // Nico's Ekko game 2026-12-13, "Wod not indicating item options in app": with the augment taken, Nashor's Tooth's
+    // real lead over Stormsurge (without the augment) put it first on the Next list and the path, so nothing said to
+    // finish Stormsurge first, and while the card was on screen the options didn't show at all.
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void; showOffer: (i: number[]) => void; autoTaken: (i: number) => void };
+    const overlay = await (await request.get("/data/overlay.json")).json();
+    const champs = (overlay.champions as { id: string; destinySim?: unknown }[]).filter((c) => c.destinySim).map((c) => c.id);
+    expect(champs.length, "champions with Weapon of Destiny options").toBeGreaterThan(10);
+    const rows = (sel: string) => page.locator(`#items .rank:has(.rankh:text-is("${sel}")) .rk`).evaluateAll((ls) => ls.map((l) => ({ name: l.querySelector(".nm .nmt, .nm")?.firstChild?.textContent?.trim() ?? "", tag: l.querySelector(".tg")?.textContent ?? "" })));
+    const bad: string[] = [];
+    // one window, champion after champion (a new champion starts a new game: nothing taken, no offer)
+    for (const champ of champs) {
+      const g = { champ, level: 1, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [], items: [], dead: false, gold: 1400 };
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 3 });
+      await page.evaluate(() => (window as unknown as W).showOffer([3081, 1315, 1308]));
+      await settle(page);
+      if (!(await rows("If you take Weapon of Destiny")).length) bad.push(`${champ}: no options while Weapon of Destiny is on offer`);
+      await page.evaluate(() => (window as unknown as W).autoTaken(3081));
+      await page.evaluate(() => (window as unknown as W).showOffer([]));
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 20 });
+      await settle(page);
+      const weapon = (await rows("Weapon of Destiny, best first"))[0]?.name;
+      const next = await rows("Next item, best first");
+      if (!weapon) { bad.push(`${champ}: no options with Weapon of Destiny taken`); continue; }
+      // the engine plans the Weapon pick as the first Legendary (destinyFirst): the list leads with it
+      const planned = next.find((r) => r.tag === "Planned");
+      if (planned?.name === weapon && next[0]?.name !== weapon) bad.push(`${champ}: Next leads with ${next[0]?.name}, not the Weapon pick ${weapon}`);
+    }
+    expect(bad).toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   // Site sweep 2026-12-06: names split into one element per word ("Infinity" of "Infinity Edge"), two names on their
   // own lines ("Double Tap" over "Tap Dancer") and a name that repeats on purpose ("Take'em Down Down Down") were
   // flagged. Real junk and a real doubled label still are.

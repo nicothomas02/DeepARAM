@@ -25,6 +25,7 @@ mod replay;
 mod review;
 mod sharing;
 mod stats;
+mod tabaugs;
 mod tooltip;
 mod updater;
 
@@ -46,6 +47,9 @@ const SITE: &str = "https://deeparam.com";
 const STATUS_URL: &str = "https://deeparam.com/data/app-status.json";
 const POLL_EVERY: Duration = Duration::from_secs(30 * 60);
 pub(crate) const HIDDEN_ARG: &str = "--hidden";
+/// Started again by its own update between games (updater.rs) with its window showing: it comes back where it was,
+/// without taking the focus from whatever is in front (the League client).
+pub(crate) const RELAUNCH_ARG: &str = "--relaunched";
 
 // Runs in every page: marks the site as running inside the app, shows a banner while offline,
 // and adds the app's shortcuts: Ctrl+1 to Ctrl+7 for the main sections, Ctrl+Shift+C to copy the
@@ -277,10 +281,20 @@ fn is_site(url: &Url) -> bool {
 }
 
 // The bundled start page is served from tauri.localhost on Windows and tauri://localhost elsewhere.
+// The account page's Replays tab frames the owner's replay from My Stats' local address (stats.rs replay_page); on
+// Linux the web view asks about frames too, so that address stays in the window.
 fn is_internal(url: &Url) -> bool {
     is_site(url)
         || matches!(url.scheme(), "tauri" | "about" | "data" | "blob")
         || url.host_str() == Some("tauri.localhost")
+        || is_local_replay(url)
+}
+
+fn is_local_replay(url: &Url) -> bool {
+    url.scheme() == "http"
+        && url.host_str() == Some("127.0.0.1")
+        && url.port() == Some(stats::PORT)
+        && url.path().starts_with("/replay/")
 }
 
 /// Links the site window's page script asks the app with (full screen); caught and never opened. `.invalid` is
@@ -351,7 +365,7 @@ fn main_window(app: &AppHandle) -> Option<WebviewWindow> {
 
 /// The main window, built again (hidden) if the companion let it go for the game.
 fn main_or_new(app: &AppHandle) -> Option<WebviewWindow> {
-    main_window(app).or_else(|| build_window(app, true).ok())
+    main_window(app).or_else(|| build_window(app, true, true).ok())
 }
 
 /// Whether the companion may close the main window instead of hiding it: only with a tray to keep DeepARAM running.
@@ -481,7 +495,7 @@ fn start_page(store: &Store) -> WebviewUrl {
     WebviewUrl::App(url.into())
 }
 
-fn build_window(app: &AppHandle, hidden: bool) -> tauri::Result<WebviewWindow> {
+fn build_window(app: &AppHandle, hidden: bool, focus: bool) -> tauri::Result<WebviewWindow> {
     let nav = app.clone();
     let popup = app.clone();
     let loaded = app.clone();
@@ -491,6 +505,7 @@ fn build_window(app: &AppHandle, hidden: bool) -> tauri::Result<WebviewWindow> {
         .min_inner_size(960.0, 600.0)
         .center()
         .visible(!hidden)
+        .focused(focus)
         .background_color(tauri::window::Color(9, 11, 15, 255))
         .initialization_script(PAGE_SCRIPT.replace("DESKTOP_PLATFORM", PLATFORM))
         .on_navigation(move |url| {
@@ -744,7 +759,8 @@ fn main() {
                 handle.state::<Store>().update(|_| ());
             }
             let hidden = std::env::args().any(|a| a == HIDDEN_ARG);
-            build_window(&handle, hidden)?;
+            let relaunched = std::env::args().any(|a| a == RELAUNCH_ARG);
+            build_window(&handle, hidden, !relaunched)?;
             build_tray(&handle)?;
             // the background screen reader starts with the app, not from a startup shortcut of its own
             procs::start_reader();
@@ -766,7 +782,7 @@ fn main() {
                 handle.state::<Store>().update(|s| s.update_tried = None);
                 notify(&handle, "DeepARAM updated", &format!("You're on version {v}."));
             }
-            if !hidden {
+            if !hidden && !relaunched {
                 sharing::ask_once(&handle);
             }
             thread::spawn(move || loop {
@@ -821,6 +837,15 @@ mod tests {
         assert!(is_site(&url("https://www.deeparam.com/")));
         assert!(!is_site(&url("https://deeparam.com.example.org/")));
         assert!(!is_site(&url("https://example.com/?u=deeparam.com")));
+    }
+
+    #[test]
+    fn only_the_local_replay_stays_in_the_app() {
+        assert!(is_internal(&url("http://127.0.0.1:8787/replay/")));
+        assert!(is_internal(&url("http://127.0.0.1:8787/replay/companion.html?replay")));
+        assert!(!is_internal(&url("http://127.0.0.1:8787/data/mayhem-backup.json")));
+        assert!(!is_internal(&url("http://127.0.0.1:9999/replay/")));
+        assert!(!is_internal(&url("http://localhost.example.com:8787/replay/")));
     }
 
     #[test]
