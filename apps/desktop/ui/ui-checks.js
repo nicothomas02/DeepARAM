@@ -83,7 +83,7 @@
     }
 
     // 4. Text cut off: a label whose words don't fit its box and aren't shown as "…".
-    for (const el of doc.body.querySelectorAll(".badge, .cue, .tag, .chip, button, .name, h1, h2, .slot span")) {
+    for (const el of doc.body.querySelectorAll(".badge, .cue, .tag, .chip, button, .name, h1, h2, .slot span, .slot .nm")) {
       if (!visible(el)) continue;
       const h = /** @type {HTMLElement} */ (el), st = getComputedStyle(h);
       if (st.textOverflow === "ellipsis" || st.overflowX === "visible" && st.overflow === "visible") continue;
