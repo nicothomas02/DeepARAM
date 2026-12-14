@@ -185,6 +185,9 @@
   .slot .nm { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-style: normal; font-size: 10px;
     line-height: 1.2; letter-spacing: -0.01em; text-transform: none; font-weight: 500; color: var(--fg); text-align: center; margin-top: 2px; overflow-wrap: normal; hyphens: auto; }
   .slot.nx .nm { color: var(--gold); }
+  /* a one-word name of 10+ letters (Shadowflame, Stormsurge) filled its column and ran into the next name, reading as
+     one word (2026-12-14 replays); a size smaller keeps a gap without breaking the word */
+  .slot .nm.long { font-size: 9px; letter-spacing: -0.02em; }
   [data-k="Q"] { --skill: #4ea8ff; } [data-k="W"] { --skill: #3ccf8e; } [data-k="E"] { --skill: #b48cff; } [data-k="R"] { --skill: #f2b544; }
   .quick .key[data-k] { background: var(--skill); color: #0b0f14; font-weight: 800; }
   .hero { position: relative; display: flex; align-items: flex-end; gap: 14px; min-height: 132px; padding: 16px 18px; margin: -4px 0 14px;
@@ -1700,7 +1703,7 @@
       const sn = sellN.get(itemId(it.icon ?? "") % 10000);
       const sell = sn ? `<b class="csell${sn === 1 ? " first" : ""}" title="${sn === 1 ? "Past 100% crit: sell this one first" : `Past 100% crit: sell order ${sn}`}">${sn}</b>` : "";
       const mv = movedIds.has(itemId(it.icon ?? "") % 10000) && st !== " own";
-      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}${mv ? " moved" : ""}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${mv ? `<b class="newb">New</b>` : ""}${bar}<span>${lbl}</span><em class="nm">${esc(it.name)}</em></div>`;
+      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}${mv ? " moved" : ""}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${mv ? `<b class="newb">New</b>` : ""}${bar}<span>${lbl}</span><em class="nm${Math.max(...it.name.split(/\s+/).map((w) => w.length)) >= 10 ? " long" : ""}">${esc(it.name)}</em></div>`;
     };
     let bn = 0;
     const plan = shown.map(({ it, sw }) => {
