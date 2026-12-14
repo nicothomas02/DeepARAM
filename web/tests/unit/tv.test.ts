@@ -1,6 +1,7 @@
 // The Apple TV app decodes /data/tv.json (archived on branch archive/apple-watch-tv-2026-11-29, TVData.swift); these checks keep the
 // fields it needs present and in the shape it expects.
 import { describe, expect, it } from "vitest";
+import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { tvData } from "@/lib/tv";
 
 describe("Apple TV data", () => {
@@ -22,7 +23,10 @@ describe("Apple TV data", () => {
 
   it("has an augment tier list for every rarity", () => {
     for (const r of ["prismatic", "gold", "silver"]) expect(d.augments.filter((a) => a.rarity === r).length).toBeGreaterThan(5);
-    for (const a of d.augments) expect(a.tier).toBeTruthy();
+    // Augment tier letters come from the DeepScore, which the public pick rate view leaves out (lib/augment-policy.ts).
+    for (const a of d.augments) expect(Boolean(a.tier)).toBe(SHOW_AUGMENT_SCORES);
+    // and no augment win rate while Riot's policy rules them out
+    for (const a of d.augments) expect(a.winRate === null).toBe(!SHOW_AUGMENT_WIN_RATES);
   });
 
   it("carries the PBE changes when there are any", () => {

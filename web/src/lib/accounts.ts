@@ -1,4 +1,5 @@
 import "server-only";
+import { ownerArt } from "./owner-art";
 import type { NextResponse } from "next/server";
 import { CHALLENGE_COOKIE, OWNER_FLAG, SESSION_COOKIE, SESSION_DAYS, SIGNED_IN_FLAG } from "./account-cookies";
 import { accountsDb, sessionAccount, sha256, type DB, type SessionAccount } from "./account-session";
@@ -179,13 +180,16 @@ export async function accountView(a: SessionAccount) {
   const profile = row.riot_puuid ? await profileByPuuid(row.riot_puuid).catch(() => null) : null;
   const look = await d.prepare("SELECT name, icon FROM account_profile WHERE account = ?").bind(a.id).first<{ name: string | null; icon: string | null }>();
   const logins = await d.prepare("SELECT provider, email FROM logins WHERE account = ? ORDER BY created_at").bind(a.id).all<{ provider: Provider; email: string | null }>();
+  const owner = await syncOwner(a.id);
   return {
     id: row.id,
     email: row.email,
     name: look?.name ?? null,
     icon: look?.icon ?? null,
     hasPassword: Boolean(row.pass),
-    owner: await syncOwner(a.id),
+    owner,
+    // The owner's picture and banner follow his most played champion and skin (lib/profile-art.ts, Nico 2026-12-14).
+    art: owner ? await ownerArt() : null,
     data,
     passkeys: keys.results.map((k) => ({ id: k.id, label: k.label ?? "Passkey", created: k.created_at })),
     riot: row.riot_name ? { name: row.riot_name, platform: row.riot_platform, page: profile ? profilePath(profile.platform, profile.name, profile.tag) : null } : null,

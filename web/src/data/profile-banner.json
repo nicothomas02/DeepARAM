@@ -1,1 +1,21 @@
-{ "champion": "Yunara", "skin": 10 }
+{
+ "skins": {
+  "Ahri": [[27, "Spirit Blossom Ahri", 1]],
+  "Aurora": [[11, "Arcana Aurora", 1]],
+  "Ekko": [[19, "True Damage Ekko", 1]],
+  "Gwen": [[39, "Rain Shepherd Gwen", 1]],
+  "Irelia": [[37, "Mythmaker Irelia", 3]],
+  "Kaisa": [[16, "iG Kai'Sa", 1]],
+  "Leblanc": [[19, "iG LeBlanc", 1]],
+  "Lux": [[7, "Elementalist Lux", 2]],
+  "Morgana": [[81, "Prestige Veiled Lady Morgana", 1]],
+  "Nami": [[51, "Coven Nami", 1]],
+  "Qiyana": [[51, "True Damage Know My Name Qiyana", 3]],
+  "Riven": [[22, "Prestige Valiant Sword Riven", 1]],
+  "Vayne": [[67, "Demoncursed Vayne", 1]],
+  "Xayah": [[38, "Redeemed Star Guardian Xayah", 1]],
+  "Yunara": [[10, "T1 Yunara", 1]],
+  "Yuumi": [[19, "Yuubee", 2]],
+  "Zeri": [[40, "Winter Wonder Zeri", 1]]
+ }
+}

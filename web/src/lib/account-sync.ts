@@ -8,10 +8,35 @@ import { loadSettings, saveSettings, SETTINGS_EVENT, type Settings } from "./set
 
 export const ACCOUNT_EVENT = "deeparam-account";
 const MERGED_KEY = "deeparam-account-merged"; // which account this browser has already merged with
+const ICON_KEY = "deeparam-account-icon"; // the account's champion icon, for the header button
+export const ICON_EVENT = "deeparam-account-icon";
+
+/** The signed-in account's champion icon (the owner's follows his most played champion), or null. */
+export function accountIcon(): string | null {
+  if (!signedIn()) return null;
+  try {
+    return localStorage.getItem(ICON_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Remembers the account's icon so the header shows it straight away on later pages. */
+export function rememberIcon(icon: string | null) {
+  try {
+    if (localStorage.getItem(ICON_KEY) === icon) return;
+    if (icon) localStorage.setItem(ICON_KEY, icon);
+    else localStorage.removeItem(ICON_KEY);
+  } catch {
+    return;
+  }
+  window.dispatchEvent(new Event(ICON_EVENT));
+}
 
 export const signedIn = () => typeof document !== "undefined" && /(?:^|;\s*)deeparam-signed-in=1/.test(document.cookie);
 
 type Saved = { settings: Partial<Settings> };
+type Look = { icon?: string | null; owner?: boolean; art?: { icon: string | null } | null };
 
 let applying = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -44,11 +69,13 @@ function apply(data: Saved) {
 export async function syncAccount(): Promise<void> {
   if (!signedIn()) return;
   const res = await fetch("/api/account", { cache: "no-store" }).catch(() => null);
-  const a = res?.ok ? ((await res.json().catch(() => null)) as ({ signedIn: boolean; id: string; data: Saved } | null)) : null;
+  const a = res?.ok ? ((await res.json().catch(() => null)) as ({ signedIn: boolean; id: string; data: Saved } & Look) | null) : null;
   if (!a?.signedIn) {
+    if (res?.ok) rememberIcon(null);
     window.dispatchEvent(new Event(ACCOUNT_EVENT)); // the session ended; the server cleared the cookies
     return;
   }
+  rememberIcon((a.owner && a.art?.icon) || a.icon || null);
   let merged: string | null = null;
   try {
     merged = localStorage.getItem(MERGED_KEY);
@@ -73,5 +100,6 @@ export function forgetAccount() {
   try {
     localStorage.removeItem(MERGED_KEY);
   } catch {}
+  rememberIcon(null);
   window.dispatchEvent(new Event(ACCOUNT_EVENT));
 }

@@ -128,5 +128,6 @@
  "Share of this champion's games this patch that finished the item.": "Odsetek gier tego bohatera w tym patchu, w których ukończono przedmiot.",
  "Share of this champion's games this patch that finished {item}.": "Odsetek gier tego bohatera w tym patchu, w których ukończono {item}.",
  "No other item cuts shields.": "Żaden inny przedmiot nie osłabia tarcz.",
- "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Tylko bohaterowie AD. Bohaterowie walczący wręcz osłabiają tarcze bardziej (50% wobec 35%); Dobądź Miecza sprawia, że bohater dystansowy liczy się jako walczący wręcz."
+ "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Tylko bohaterowie AD. Bohaterowie walczący wręcz osłabiają tarcze bardziej (50% wobec 35%); Dobądź Miecza sprawia, że bohater dystansowy liczy się jako walczący wręcz.",
+ "Augments are listed by how often players pick them.": "Wzmocnienia są uporządkowane według tego, jak często gracze je wybierają."
 }

@@ -6,7 +6,7 @@ import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
 import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
 import type { Metadata } from "next";
-import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { Breadcrumbs } from "@/components/JsonLd";
 import Link from "@/components/Link";
 import RowLink from "@/components/RowLink";
@@ -37,7 +37,6 @@ import {
   buildOrder,
   buildTabStyles,
   championPage,
-  slotDeepScores,
   scoreRows,
   MIN_PAIR_PICK,
   type ItemRow,
@@ -67,15 +66,11 @@ import {
   Row,
   signed,
   SkillCells,
-  SlotChip,
   tone,
 } from "@/components/champion/Ranked";
 import SlotPicker from "@/components/champion/SlotPicker";
-import { slotAll } from "@/lib/slot-options";
-import type { SlotCounts } from "@/lib/card-score";
-import { readRepoJson } from "@/lib/repo-data";
 import ShowMore from "@/components/champion/ShowMore";
-import { ItemsView, ItemsViewToggle, LazyItems, LazyMates } from "@/components/champion/LazyLists";
+import { ItemsViewToggle, LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
 import SimTag from "@/components/champion/SimTag";
 import { CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
@@ -97,7 +92,7 @@ import {
 import { itemClasses, itemRecipe, itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
-import { augmentScores, byScore, offeredAlone, rankedAugments } from "@/lib/champion-augments";
+import { augmentScores, byPicks, offeredAlone, publicOrder, rankedAugments } from "@/lib/champion-augments";
 import { championPairOdds } from "@/lib/champion-pair-odds";
 import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
 import TipButton, { Mark, type TipPart } from "@/components/TipButton";
@@ -279,9 +274,13 @@ export async function generateMetadata({
     c.winRate !== undefined
       ? ` ${c.tier} tier, ${pct(c.winRate)} win rate on patch ${patchName(c.patch)}.`
       : "";
-  const best = rankedAugments(c.alias).filter((a) => offeredAlone(a.id) && !a.projected).slice(0, 3);
+  // The page's order: by DeepScore, or most picked first in the public pick rate view (lib/augment-policy.ts).
+  const best = [...rankedAugments(c.alias)]
+    .sort(SHOW_AUGMENT_SCORES ? () => 0 : byPicks)
+    .filter((a) => offeredAlone(a.id) && !a.projected)
+    .slice(0, 3);
   const augs = best.length
-    ? ` Best augments: ${best.map((a) => a.name).join(", ")}.`
+    ? ` ${SHOW_AUGMENT_SCORES ? "Best" : "Most picked"} augments: ${best.map((a) => a.name).join(", ")}.`
     : "";
   const meta = pageMeta(
     `/champions/${c.alias}`,
@@ -382,9 +381,6 @@ export default async function ChampionPage({
   if (!c || !p) notFound();
   const all = champList();
   const info = p.itemInfo;
-  // Purchase order per legendary slot (data/estimates/item_slots.json), for the Full build's slot picker.
-  const slotCounts = readRepoJson<{ champions: Record<string, SlotCounts> }>("data/estimates/item_slots.json")?.champions[String((championIds as Record<string, number>)[alias] ?? -1)];
-  const slotRows = new Map(p.items.map((r) => [r.items[0], r] as const));
   // Simulator-made panels stay off while the Simulator is a fun tool only (lib/sim-policy.ts).
   const upgrades = SIMULATOR_IN_STATS ? championUpgrades(c.alias) : null;
   const headliners = championHeadliners(c.alias);
@@ -579,17 +575,19 @@ export default async function ChampionPage({
     </>
     );
   };
-  // Augments rank by their DeepScore on this champion, the same ranking the rest of the site uses (lib/champion-augments.ts).
+  // Augments rank by their DeepScore on this champion, the same ranking the rest of the site uses (lib/champion-augments.ts),
+  // or by pick rate in the public pick rate view (lib/augment-policy.ts SHOW_AUGMENT_SCORES; the owner's table re-ranks).
   const scores = augmentScores(c.alias);
+  const augOrder = publicOrder(scores);
   // The card's crit picker (buildPlan): the crit augments of the champion's pool, best first, and the crit items.
-  const critAugs = critPool([...p.augments].filter((a) => offeredAlone(a.id)).sort(byScore(scores)).map((a) => a.id)).map((id) => ({
+  const critAugs = critPool([...p.augments].filter((a) => offeredAlone(a.id)).sort(augOrder).map((a) => a.id)).map((id) => ({
     id,
     name: AUG_NAMES[id] ?? "",
     rarity: p.augments.find((a) => a.id === id)?.rarity ?? "",
   }));
   const critItems = new Set(Object.entries(damageTypes().items).filter(([, tags]) => tags.includes("crit")).map(([id]) => Number(id)));
   // Each augment's Tier List DeepScore across all champions, for the table's "vs all champions" marker.
-  const everywhere = Object.fromEntries(augmentTiers().map((x) => [x.id, x.deepScore]));
+  const everywhere = SHOW_AUGMENT_SCORES ? Object.fromEntries(augmentTiers().map((x) => [x.id, x.deepScore])) : undefined;
   // Each augment's share of this champion's picks at the 1st to 4th augment pick (estimated).
   const pickStages = championAugmentStages(p.augments);
   const augRows = p.augments
@@ -601,7 +599,8 @@ export default async function ChampionPage({
       // Pooled numbers feed the two scores below and stay off the page.
       pooled: undefined,
       stages: pickStages.get(a.id),
-      deepScore: scores.get(a.id),
+      // The DeepScore itself is the owner's in the pick rate view (AugmentTable fetches it after sign-in).
+      deepScore: SHOW_AUGMENT_SCORES ? scores.get(a.id) : undefined,
       // No games with it yet (a new patch's new augment): its DeepScore is projected, or missing where nothing projects
       // it yet (lib/champion-augments.ts).
       projected: scores.projected?.has(a.id) || scores.unscored?.has(a.id) || undefined,
@@ -612,7 +611,7 @@ export default async function ChampionPage({
       desc: AUG_DESC[String(a.id)],
       changesBuild: changers.has(a.id),
     }))
-    .sort(byScore(scores));
+    .sort(augOrder);
   // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy) that games
   // back (a new augment's projected DeepScore stays in the table). The table below still lists every augment.
   const offeredRows = augRows.filter((a) => offeredAlone(a.id));
@@ -1455,37 +1454,15 @@ export default async function ChampionPage({
               >
                 {/* Old #situational links land here: the Situational items box became notes on these tiles. */}
                 <span id="situational" aria-hidden="true" />
-                {/* By buying slot (Nico 2026-12-11: "compare first items with each other, or 5th"): All is every item by tier,
-                    loaded when the panel comes near the screen (about a quarter of the page's elements,
-                    lib/champion-lists.ts); a slot lists what players buy there, ranked against each other. The card's
-                    Full build had its own picker; this is the one. */}
+                {/* Every item by tier, loaded when the panel comes near the screen (about a quarter of the page's elements,
+                    lib/champion-lists.ts). The By buying slot lists (1 to 6, #1216: each slot's items with their share of
+                    that slot's buys) are off the public page (Nico 2026-12-14): their buy counts came from the owner's
+                    archived lobbies (data/estimates/item_slots.json), and he'd rather his data not appear on the public
+                    site. The picker shows All only; lib/slot-options.ts slotAll still builds them for an owner view. */}
                 <SlotPicker
                   all={<LazyItems alias={alias} help={ITEM_DEEPSCORE_HELP} earlierHelp={EARLIER_HELP} />}
                   allBar={<ItemsViewToggle />}
-                  slots={(() => {
-                    // Each slot in both views of the No augments | Any augments switch (Nico chose 2026-12-12 "All three"):
-                    // the same buyers, scored without or with the players an augment led to the item.
-                    const path = glancePath.map((x) => x.id).filter((i) => itemTier(i) !== "boots");
-                    const anyOf = new Map(slotAll(p.items, slotCounts, path, undefined, slotDeepScores(alias, p.items, true)).map((v) => [v.slot, v]));
-                    return slotAll(p.items, slotCounts, path, undefined, slotDeepScores(alias, p.items)).map((v) => ({ v, a: anyOf.get(v.slot) ?? v }));
-                  })().map(({ v, a }) => {
-                    const one = (l: typeof v.deep) => (
-                      <ol className="cp-slot-opts">
-                        {l.map((o) => {
-                          const r = slotRows.get(o.id) ?? { items: [o.id], winRate: NaN, pickRate: NaN, lift: 0 };
-                          // The DeepScore when bought in this slot (Nico 2026-12-12), marked with the slot.
-                          return <SlotChip key={o.id} r={{ ...r, pickRate: o.share, deepScore: o.deepScore }} info={info} inBuild={o.inPath} slot={v.slot} />;
-                        })}
-                      </ol>
-                    );
-                    const list = (no: typeof v.deep, any: typeof v.deep) => <ItemsView no={one(no)} any={one(any)} />;
-                    return {
-                      slot: v.slot,
-                      deep: list(v.deep, a.deep),
-                      popular: list(v.popular, a.popular),
-                      mark: v.thin ? <Mark kind="estimated" parts={[{ t: "Estimated", ns: "common" }, { t: "Few games: the buying order comes from {n} buys of this slot.", v: { n: v.buys } }]} /> : undefined,
-                    };
-                  })}
+                  slots={[]}
                 />
               </Panel>
             </Fold>

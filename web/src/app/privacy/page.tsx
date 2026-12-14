@@ -61,8 +61,8 @@ export default function Privacy() {
           overall stats can follow how players improve on a champion over time; apps where sharing was turned on before November 28, 2026 don&apos;t
           send this unless you agree again. With that mark, it can also send the augment cards it read on your screen in each game, rerolls
           included, so overall stats can learn how often each augment is offered; players who turned sharing on before this was added are
-          asked once after a game before any are sent. When you turn it on, it also sends the Mayhem games among your last 100 games in
-          the League client, then each new one as it finishes. Your shares are tied together only by a random code the app makes on
+          asked once after a game before any are sent. When you turn it on, it also sends your recent Mayhem games that the League client
+          still lists (up to your last 100 games, usually about 20), then each new one as it finishes. Your shares are tied together only by a random code the app makes on
           your computer, never your Riot account; we keep just a salted hash of it. (Apps from before December 2026 sent
           the League client&apos;s sign-in token instead; when they update, they send it once more so we can move those
           games to the new code, then never again.) Turning sharing off removes the games you sent. While sharing is on, the app also keeps your own

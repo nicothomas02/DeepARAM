@@ -8,3 +8,11 @@ export const SHOW_AUGMENT_WIN_RATES = false;
  * tags hold up against another stats site's much larger sample, against eight in ten at 25% (checked 2026-11-21).
  */
 export const PICK_TAG_SHARE = 0.35;
+
+/**
+ * Augment DeepScores and tier letters on the public site (Nico 2026-12-14, before applying for a Riot product key).
+ * An augment's DeepScore starts from its win rate, and Riot's League policy rules out showing augment win rates, so the
+ * public site lists augments by pick rate and shows no augment DeepScore or tier letter. The signed-in owner gets them
+ * back from /api/owner/points (lib/owner-points.ts). Item DeepScores are not affected. Flip to bring them back for everyone.
+ */
+export const SHOW_AUGMENT_SCORES = false;

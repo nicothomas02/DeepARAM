@@ -4,8 +4,10 @@ import { describe, expect, it } from "vitest";
 import championIds from "@/data/champion-ids.json";
 import { augmentHref, augmentPages, augmentSlug } from "@/lib/augments";
 import { championAliases } from "@/lib/champions";
-import { counts, livePatch, topChampions } from "@/lib/highlights";
+import { counts, livePatch, searchItems, topChampions } from "@/lib/highlights";
+import { rankSearch } from "@/lib/search-rank";
 import { itemPages } from "@/lib/item-pages";
+import { patchName } from "@/lib/patch-name";
 import { recap, recapPatches } from "@/lib/patches";
 import { navItems, navPages } from "@/lib/tabs";
 
@@ -25,6 +27,32 @@ describe("live data", () => {
       expect(t.winRate).toBeLessThan(1);
       expect(t.pickRate).toBeGreaterThanOrEqual(0);
     }
+  });
+});
+
+describe("header search", () => {
+  it("finds champions by the short names Chinese players use", () => {
+    const items = searchItems();
+    expect(rankSearch(items, "阿狸")[0]?.href).toBe("/champions/Ahri");
+    expect(rankSearch(items, "金克丝")[0]?.href).toBe("/champions/Jinx");
+  });
+
+  it("finds champions by the nicknames players use, ahead of item and augment words", () => {
+    const items = searchItems();
+    const want: Record<string, string> = {
+      mf: "MissFortune", tf: "TwistedFate", j4: "JarvanIV", asol: "AurelionSol", gp: "Gangplank", mundo: "DrMundo", kog: "KogMaw",
+      cass: "Cassiopeia", heimer: "Heimerdinger", noc: "Nocturne", fiddle: "Fiddlesticks", yi: "MasterYi", vlad: "Vladimir",
+      morde: "Mordekaiser", kat: "Katarina", lb: "Leblanc", tk: "TahmKench", xin: "XinZhao", blitz: "Blitzcrank", malph: "Malphite",
+      naut: "Nautilus", ez: "Ezreal", lee: "LeeSin", ww: "Warwick", sej: "Sejuani",
+    };
+    for (const [q, alias] of Object.entries(want)) expect([q, rankSearch(items, q)[0]?.href.toLowerCase()]).toEqual([q, `/champions/${alias}`.toLowerCase()]);
+  });
+
+  it("offers a patch's page for its number", () => {
+    const items = searchItems();
+    const latest = recapPatches()[0];
+    for (const q of [patchName(latest), `patch ${patchName(latest)}`, `${patchName(latest)} patch`, latest]) expect(rankSearch(items, q)[0]?.href).toBe(`/patches/${patchName(latest)}`);
+    expect(rankSearch(items, "99.99").some((i) => i.group === "Patches")).toBe(false);
   });
 });
 
