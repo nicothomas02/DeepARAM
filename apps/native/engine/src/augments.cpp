@@ -105,6 +105,34 @@ double picks_left(double taken, const Val& headliner, const Val& x) {
   return regular_left(taken, x) + js::max_of({0, extra - used});
 }
 
+/** roundGates: the regular rounds an augment can be offered in (augment-rounds.json by name), undefined = every round. */
+Val rounds_of(const Val& picks, double id) {
+  if (!rule("roundGates")) return Val();
+  const Val nm = picks.get("augments").get(id).get(0);
+  return data("augment-rounds").get("rounds").get(name_key(nm.nullish() ? std::string() : js::to_string(nm)));
+}
+bool round_in(const Val& rounds, double r) {
+  for (const auto& x : rounds.items()) if (x.num() == r) return true;
+  return false;
+}
+/** roundGate(regular, rounds): screen k of the regular screens left can show it; extra screens while a round is ahead. */
+struct RoundGate {
+  Val rounds;
+  double first;
+  bool at(double k) const { return rounds.nullish() || round_in(rounds, first + k); }
+  bool extra() const {
+    if (rounds.nullish()) return true;
+    for (const auto& x : rounds.items()) if (x.num() >= first - 1) return true;
+    return false;
+  }
+};
+RoundGate round_gate(double regular, const Val& rounds) { return {rounds, AUGMENT_SCREENS - regular + 1}; }
+/** screenRound(taken, x): the regular round of the screen on offer, or null (-1) on an extra screen. */
+double screen_round(double taken, const Val& x) {
+  if (rule("extraRound") && x.get("extraScreen").truthy()) return -1;
+  return js::min_of({AUGMENT_SCREENS, js::max_of({1, taken - (rule("extraRound") ? x.get("extraTaken").num_or(0) : 0) + 1})});
+}
+
 const Val& TIER_ODDS() {
   static const Val t = js::parse(R"({
     "second": {
@@ -141,16 +169,18 @@ double partner_odds(double taken, const std::string& rarity, double pool, const 
   const bool first_next = tier.truthy() && !(rule("extraRound") && opts.get("extraScreen").truthy());
   const double regular_taken = taken - (rule("extraRound") ? opts.get("extraTaken").num_or(0) : 0);
   const Val& T = TIER_ODDS();
+  // roundGates: `rounds` are the regular rounds the partner can be offered in
+  const RoundGate gate = round_gate(regular, opts.get("rounds"));
   for (double k = 0; k < regular; k++) {
     Val t = T.get("later");
     if (k == 0 && first_next) {
       const std::string tk = js::to_string(tier);
       t = js::coalesce(regular_taken == 0 ? T.get("second").get(tk) : T.get("next").get(tk), T.get("later"));
     }
-    screens.push_back({odds(t), 1});
+    screens.push_back({gate.at(k) ? odds(t) : 0, 1});
   }
   const double extra = picks_left(taken, opts.get("headliner"), opts) - regular;
-  if (extra > 0) screens.push_back({odds(T.get("later")), extra});
+  if (extra > 0 && gate.extra()) screens.push_back({odds(T.get("later")), extra});
   // An extra screen that comes only some of the time counts that share of its chance.
   double miss = 1;
   for (const auto& s : screens) miss = miss * (1 - s.w * s.p * shown);
@@ -161,7 +191,17 @@ double partner_odds(double taken, const std::string& rarity, double pool, const 
 double partner_picks(double taken, const std::string& rarity, const Val& opts) {
   double n = picks_left(taken, opts.get("headliner"), opts);
   const std::string hl = rule("headlinerScreens") ? headliner_key(opts.get("headliner")) : "";
-  if (rule("screenTiers") && taken == 0 && !opts.get("extraScreen").truthy() && str_is(opts.get("tier"), "silver") && rarity == "silver")
+  // roundGates: only the screens left that can show the partner, the extra screens only while a round of its is ahead
+  bool second = true;
+  if (!opts.get("rounds").nullish()) {
+    const double regular = regular_left(taken, opts);
+    const RoundGate gate = round_gate(regular, opts.get("rounds"));
+    double reg = 0;
+    for (double k = 0; k < regular; k++) if (gate.at(k)) reg++;
+    second = gate.at(0);
+    n = reg + (gate.extra() ? js::max_of({0, n - regular}) : 0);
+  }
+  if (rule("screenTiers") && taken == 0 && !opts.get("extraScreen").truthy() && str_is(opts.get("tier"), "silver") && rarity == "silver" && second)
     n = js::max_of({0, n - 1});
   if (hl == "commandline" && rarity == "prismatic") n = 0;
   if (hl == "maestro") n = n * (MAESTRO_CARDS / 3);
@@ -506,10 +546,11 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
   auto odds = [&](double other) {
     if (!odds_at.has(other)) {
       const std::string r = tier_of(picks, other);
-      const double flat = partner_picks(n_taken, r, opts);
+      const Val o = js::merge(opts, Val::obj({{"rounds", rounds_of(picks, other)}}));
+      const double flat = partner_picks(n_taken, r, o);
       double v;
       if (opts.get("lucky").truthy()) v = js::min_of({LUCKY_CAP, LUCKY_ODDS * flat});
-      else if (rule("tierOdds")) v = js::min_of({COMBO_CAP, partner_odds(n_taken, r, left.get_or(r, 0) / weight_at(other), opts)});
+      else if (rule("tierOdds")) v = js::min_of({COMBO_CAP, partner_odds(n_taken, r, left.get_or(r, 0) / weight_at(other), o)});
       else v = js::min_of({COMBO_CAP, COMBO_ODDS * flat});
       odds_at.set(other, v);
     }
@@ -842,14 +883,21 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
   auto dead = [&](double id) { return rule("rerollConflicts") && find_row(ranked, id).get("conflict").truthy(); };
   // offerWeights (estimated, Nico chose 2026-11-28): an augment's chance in a draw grows with its pick-rate percentile
   const auto weight_at = offer_weights_for(picks, opts.get("champ"));
-  struct Draw { double x, raw, w; };
+  struct Draw { double id, x, raw, w; };
+  // roundGates: a draw on this screen comes only from the augments its round can offer
+  const double round = screen_round(static_cast<double>(taken.size()), opts);
+  auto in_round = [&](double id) {
+    if (round < 0) return true;
+    const Val rs = rounds_of(picks, id);
+    return rs.nullish() || round_in(rs, round);
+  };
   auto pool_at = [&](const std::string& tier, double up) {
     std::vector<Draw> out;
     for (const auto& a : ranked.items()) {
       const double id = a.get("id").num();
-      if (tier_of(picks, id) == tier && !gone.has(id) && !locked(id, taken, items)) {
+      if (tier_of(picks, id) == tier && !gone.has(id) && !locked(id, taken, items) && in_round(id)) {
         const double s = a.get("score").num();
-        out.push_back({dead(id) ? -INF : s + up, s + up, weight_at(id)});
+        out.push_back({id, dead(id) ? -INF : s + up, s + up, weight_at(id)});
       }
     }
     return out;
@@ -936,7 +984,7 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
       };
       double t = 0;
       for (const auto& d : draw)
-        t = t + d.w * (std::isfinite(d.x) ? partner_odds(static_cast<double>(taken.size()), tier, static_cast<double>(draw.size()) / d.w, odds) * edge(d.x) : 0);
+        t = t + d.w * (std::isfinite(d.x) ? partner_odds(static_cast<double>(taken.size()), tier, static_cast<double>(draw.size()) / d.w, js::merge(odds, Val::obj({{"rounds", rounds_of(picks, d.id)}}))) * edge(d.x) : 0);
       c = t / total;
     }
     burn_memo.set(tier, c);

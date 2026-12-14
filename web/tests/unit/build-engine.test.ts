@@ -881,7 +881,7 @@ describe("build engine", () => {
     const game = (champ: string) => ({ champ, items: [], level: 9, gold: 500, t: 600, dead: false });
     const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
     let checked = 0;
-    for (const row of CONVERTER_BEATS.filter((r) => r.champions)) {
+    for (const row of CONVERTER_BEATS.filter((r) => r.champions && r.source !== "converter_waste")) {
       expect(row.why).toMatch(/Projected\.$/);
       for (const id of row.champions!) {
         const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
@@ -899,6 +899,55 @@ describe("build engine", () => {
       if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
     }
     expect(checked).toBeGreaterThan(0);
+  }, 60_000);
+
+  it("after a converter switch, an item whose scaling the augment zeroes gives way where the simulator clearly favors another (converterBeats, Projected)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-13, Vayne with escAPADe was sent to Nashor's Tooth, whose on-hit ability power ratio the conversion
+    // zeroes; card "Yes, by simulator": e.g. Liandry's Torment takes its place on Vayne's switched path
+    const game = (champ: string) => ({ champ, items: [], level: 11, gold: 0, t: 600, dead: false });
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
+    const rows = CONVERTER_BEATS.filter((r) => r.source === "converter_waste");
+    expect(rows.length).toBeGreaterThan(0);
+    let checked = 0;
+    for (const row of rows) {
+      expect(row.why).toMatch(/scaling the augment zeroes.*Projected\.$/);
+      for (const id of row.champions!) {
+        const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+        if (!c) continue;
+        // Nico 2026-12-13: only items the champion's own players build ("Liandry in Vayne is waste for her kit")
+        expect((c.bought ?? []).some(([b]) => b % 10000 === row.by % 10000), `${c.id} builds ${row.by}`).toBe(true);
+        const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [row.augment] });
+        // a stats update can re-plan the switched path without the item (Cassiopeia's Death's Dance, 12-14 stats)
+        if (!p.switched || (!ids(p).includes(row.replaces) && !ids(p).includes(row.by))) continue;
+        checked++;
+        expect(ids(p), c.id).toContain(row.by);
+        expect(ids(p), c.id).not.toContain(row.replaces);
+        expect(p.why[ids(p).indexOf(row.by)]).toBe(row.why);
+        expect(p.rules).toContain("converterBeats");
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+    // the winner already bought: its first confirmed alternate takes the place (Vayne who owns Lord Dominik's Regards
+    // had Nashor's Tooth back as her 6th item)
+    let alts = 0;
+    for (const row of rows.filter((r) => r.alts?.length)) for (const id of row.champions!) {
+      const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+      if (!c) continue;
+      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { ...game(c.id), items: [row.by] }, taken: [row.augment] });
+      // owning the winner can re-plan the rest; only paths that still hold the beaten item's place count
+      if (!p.switched || (!ids(p).includes(row.replaces) && !ids(p).includes(row.alts![0].by))) continue;
+      alts++;
+      expect((c.bought ?? []).some(([b]) => b % 10000 === row.alts![0].by % 10000)).toBe(true);
+      expect(ids(p), c.id).not.toContain(row.replaces);
+      expect(ids(p), c.id).toContain(row.alts![0].by);
+      expect(p.why[ids(p).indexOf(row.alts![0].by)]).toBe(row.alts![0].why);
+    }
+    expect(alts).toBeGreaterThan(0);
+    const vayne = champs.find((x) => x.id === "Vayne")!;
+    const v = plan({ champ: vayne, kinds: k, picks: p0, fit: null, game: game("Vayne"), taken: [1206] });
+    if (v.switched) expect(ids(v)).not.toContain(3115);
   }, 60_000);
 
   it("an owned item in an earlier later-slot doesn't skip the full path's pick for good (laterPicks: Morgana's Rabadon's)", async () => {

@@ -111,7 +111,7 @@ rows.sort(key=lambda r: (r["augment"], r["replaces"], r["by"]))
 # The simulator tier's per-champion rows (boots_swaps.py) stay.
 prev = json.load(open(f"{root}/web/src/data/converter-beats.json")) if os.path.exists(f"{root}/web/src/data/converter-beats.json") else {"pairs": []}
 out = {"about": __doc__.strip().split("\n\n")[0].replace("\n", " ") + " Built by research/augment-interactions/converter_beats.py;"
-                " rows with `champions` by boots_swaps.py (simulator tier, Projected).",
+                " rows with `champions` by boots_swaps.py and converter_waste.py (simulator tier, Projected).",
        "pairs": rows + [p for p in prev["pairs"] if "champions" in p]}
 with open(f"{root}/web/src/data/converter-beats.json", "w") as f:
     json.dump(out, f, indent=1)

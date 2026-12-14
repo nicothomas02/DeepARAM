@@ -330,6 +330,7 @@ struct PlanRun {
 
   Arr baseList;
   Val picked;
+  std::string followStyle;  // the style key of the build the path follows (swapsInPath's style slot)
   Arr build;
   double coreLen = 0;
 
@@ -1283,6 +1284,15 @@ void PlanRun::pick() {
   }
   baseStyle = js::coalesce(baseStyle, Val(nullptr));
   picked = pick_build(Val(baseList), picks, k, gchamp, taken, owned, rules, forced, baseStyle, champ0.get("bought"));
+  // the style key of the build the path follows (swapsInPath's style slot): the switched style, else the path's own
+  if (picked.get("style").truthy()) {
+    const std::string shown = picked.get("style").str();
+    followStyle = shown;
+    for (const char* st : {"crit", "onhit", "ap", "lethality", "fighter", "tank", "enchanter"})
+      if (style_name(st) == shown) { followStyle = st; break; }
+  } else if (baseStyle.is_str()) {
+    followStyle = baseStyle.str();
+  }
   if (picked.get("style").truthy()) {
     slotRows = Val(nullptr);
     applied(picked.get("niche").truthy()                                                         ? "nicheBuilds"
@@ -2016,19 +2026,31 @@ void PlanRun::converter_beats() {
     long j = -1;
     for (size_t n = 0; n < build.size(); ++n) if (owned_id(iid(build[n])) == was) { j = static_cast<long>(n); break; }
     if (j < 0) continue;
-    bool dup = false;
-    for (size_t n = 0; n < build.size(); ++n) if (static_cast<long>(n) != j && owned_id(iid(build[n])) == by) { dup = true; break; }
-    if (dup) continue;
-    bool clash = false;
-    for (double o : owned.list()) if (o != was && !TIER1_BOOTS.has(o) && rules.clash(o, by)) { clash = true; break; }
-    if (clash) continue;
-    const Val it = named(recipe(by).get(0), prefix_of(build) + js::num_str(220000 + by) + ".png");
+    // the item that beats it is already planned or owned: its confirmed alternates take the place, in order; with none
+    // free, it stays (TS same)
+    auto in_build = [&](double id) {
+      for (size_t n = 0; n < build.size(); ++n) if (static_cast<long>(n) != j && owned_id(iid(build[n])) == id) return true;
+      return false;
+    };
+    auto clashes = [&](double id) {
+      for (double o : owned.list()) if (o != was && !TIER1_BOOTS.has(o) && rules.clash(o, id)) return true;
+      return false;
+    };
+    double pick = by;
+    Val pickWhy = p.has("why") ? p.get("why") : Val();
+    bool havePick = !in_build(by);
+    if (!havePick && p.has("alts")) for (const Val& a : each(p.get("alts"))) {
+      const double ab = a.get("by").num();
+      if (recipe(ab).truthy() && !in_build(ab) && !clashes(ab)) { pick = ab; pickWhy = a.get("why"); havePick = true; break; }
+    }
+    if (!havePick || clashes(pick)) continue;
+    const Val it = named(recipe(pick).get(0), prefix_of(build) + js::num_str(220000 + pick) + ".png");
     build[static_cast<size_t>(j)] = it;
     std::string gives;
     for (const Val& g : each(p.get("givesUp"))) gives += (gives.empty() ? "" : " and ") + g.str();
     std::string cost = gives.empty() ? "" : "gives up " + gives;
     if (p.get("gold").num() > 0) cost += (cost.empty() ? "" : ", ") + std::string("costs ") + js::num_str(p.get("gold").num()) + " gold more";
-    if (p.has("why")) { beatsWhy.set(it, p.get("why").str()); applied("converterBeats"); continue; }
+    if (pickWhy.truthy()) { beatsWhy.set(it, pickWhy.str()); applied("converterBeats"); continue; }
     beatsWhy.set(it, p.get("augmentName").str() + ": " + p.get("now").str() + " instead of " + recipe(was).get(0).str() + "'s " +
                          p.get("was").str() + (cost.empty() ? "" : " (" + cost + ")") + ".");
     applied("converterBeats");
@@ -2916,7 +2938,8 @@ void PlanRun::swaps_in_path() {
       penWhy = "";
     }
     const Val own = BUY_SLOT_OWN().get(gkey).get(owned_id(id));
-    const Val slot = own.is_undef() ? BUY_SLOT().get(owned_id(id)) : own;
+    const Val byStyle = followStyle.empty() ? Val() : BUY_SLOT_STYLE().get(followStyle).get(owned_id(id));
+    const Val slot = !own.is_undef() ? own : !byStyle.is_undef() ? byStyle : BUY_SLOT().get(owned_id(id));
     double at = r;
     if (slot.truthy()) {
       std::vector<double> legs;

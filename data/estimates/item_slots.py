@@ -20,6 +20,7 @@ import glob
 import gzip
 import json
 import os
+import sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -119,6 +120,8 @@ def main():
 
 BUY_SLOT_OUT = os.path.join(ROOT, "web", "src", "data", "item-buy-slot.json")
 BUY_SLOT_MIN = 30
+# buyers of one build style (champions whose players mostly build it) a style's own median needs
+STYLE_SLOT_MIN = 10
 
 
 def median_slot(c):
@@ -137,12 +140,25 @@ def champ_keys():
     return {str(v["id"]): "".join(ch for ch in k.lower() if "a" <= ch <= "z") for k, v in tags.items()}
 
 
+def main_styles():
+    """Riot champion id -> the build style its players mostly build (data/estimates/build_archetypes.json, by items)."""
+    with open(os.path.join(HERE, "build_archetypes.json"), encoding="utf-8") as f:
+        arch = json.load(f)["champions"]
+    return {ch: v[0]["style"] for ch, v in arch.items() if v}
+
+
 def write_buy_slot(slots):
     """The legendary slot buyers usually take each item in (median, 30+ buyers): where the build engine places a swap
     in the path (swapsInPath). The champion's own median where its own players bought the item 30+ times (listed only
     where it differs from all champions'), else all champions'. Leave-one-out on the archive (Nico 2026-12-11: no
     class or all-champion generalizations where the champion's own data is enough): the own median misses a buyer's
     real slot by 0.647 slots on average vs 0.713 for the all-champion median (494 champion-item pairs, 24,802 buys).
+    Between the two, styles: the median among buyers on champions whose players mostly build the same style (crit,
+    tank, AP...: what they build, not their class) where 10+ of them bought it and it differs from all champions'.
+    Counter items are bought late in some builds and early in others (Nico 2026-12-13, Xayah: Kaenic Rookern's
+    all-champion median, slot 3, is its tank buyers'; crit champions' buyers take it 6th, 16 of them). Leave-one-out on
+    the buys that fall back past the champion's own median: 0.939 slots off for all champions' median vs 0.923 for the
+    style's (28,516 buys; counter items 0.902 vs 0.896); the bar (5, 10, 15, 20 or 30 buyers) barely moves it.
     Small enough for the apps' engine bundle."""
     med = {i: median_slot(c) for i, c in slots["all"].items() if sum(c) >= BUY_SLOT_MIN}
     keys = champ_keys()
@@ -151,12 +167,30 @@ def write_buy_slot(slots):
         row = {i: median_slot(c) for i, c in items.items() if sum(c) >= BUY_SLOT_MIN and i in med and median_slot(c) != med[i]}
         if row and ch in keys:
             own[keys[ch]] = row
+    mains = main_styles()
+    by_style = defaultdict(lambda: defaultdict(lambda: [0] * SLOTS))
+    for ch, items in slots["champions"].items():
+        if ch in mains:
+            for i, c in items.items():
+                by_style[mains[ch]][i] = [a + b for a, b in zip(by_style[mains[ch]][i], c)]
+    styles = {}
+    for st, items in sorted(by_style.items()):
+        row = {i: median_slot(c) for i, c in sorted(items.items(), key=lambda kv: int(kv[0]))
+               if sum(c) >= STYLE_SLOT_MIN and i in med and median_slot(c) != med[i]}
+        if row:
+            styles[st] = row
     with open(BUY_SLOT_OUT, "w", encoding="utf-8") as f:
         json.dump({"_about": "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with "
                              f"{BUY_SLOT_MIN}+ buyers (from data/estimates/item_slots.json: " + slots["_about"].split(": counts from ")[-1].split(". Legendary")[0]
-                             + "). champions: a champion's own median where its own players bought the item 30+ times and it differs. Read by "
-                             "the build engine to place a swap in the path (swapsInPath).", "items": med, "champions": own}, f, separators=(",", ":"))
+                             + f"). champions: a champion's own median where its own players bought the item {BUY_SLOT_MIN}+ times and it differs. "
+                             f"styles: the median among buyers on champions whose players mostly build that style (build_archetypes.json) "
+                             f"where {STYLE_SLOT_MIN}+ bought it and it differs. Read by the build engine to place a swap in the path "
+                             "(swapsInPath).", "items": med, "champions": own, "styles": styles}, f, separators=(",", ":"))
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--buy-slot-only"]:  # rewrite item-buy-slot.json from the committed item_slots.json
+        with open(os.path.join(HERE, "item_slots.json"), encoding="utf-8") as f:
+            write_buy_slot(json.load(f))
+    else:
+        main()
