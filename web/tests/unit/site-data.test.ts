@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import championIds from "@/data/champion-ids.json";
 import { augmentHref, augmentPages, augmentSlug } from "@/lib/augments";
 import { championAliases } from "@/lib/champions";
-import { counts, livePatch, topChampions } from "@/lib/highlights";
+import { counts, livePatch, searchItems, topChampions } from "@/lib/highlights";
+import { rankSearch } from "@/lib/search-rank";
 import { itemPages } from "@/lib/item-pages";
 import { recap, recapPatches } from "@/lib/patches";
 import { navItems, navPages } from "@/lib/tabs";
@@ -25,6 +26,14 @@ describe("live data", () => {
       expect(t.winRate).toBeLessThan(1);
       expect(t.pickRate).toBeGreaterThanOrEqual(0);
     }
+  });
+});
+
+describe("header search", () => {
+  it("finds champions by the short names Chinese players use", () => {
+    const items = searchItems();
+    expect(rankSearch(items, "阿狸")[0]?.href).toBe("/champions/Ahri");
+    expect(rankSearch(items, "金克丝")[0]?.href).toBe("/champions/Jinx");
   });
 });
 
