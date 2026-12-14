@@ -48,10 +48,14 @@ jobs:
             data/aramhex/common.py
             data/aramhex/patches
             data/estimates/core_strictness.py
+            data/estimates/enemy_fight_stats.py
             data/estimates/augment_free.json
             research/calibration/real_lead.py
             research/selection-bias/item-situation-offsets-*.json
             simulator/data/items.json
+            simulator/data/mayhem_rules.json
+            simulator/data/item_effects.json
+            simulator/data/augments.json
             web/public/assets/dd/*/data/en_US/item.json
             web/public/assets/dd/*/data/en_US/champion.json
           sparse-checkout-cone-mode: false

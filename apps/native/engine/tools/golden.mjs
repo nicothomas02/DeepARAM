@@ -88,6 +88,8 @@ const K = { $feed: "damage-types" }, P = { $feed: "augment-picks" }, F = { $feed
 const kinds = feeds["damage-types"], picks = feeds["augment-picks"], fit = feeds["team-fit"];
 const fitIds = Object.keys(fit.champions);
 const finished = Object.entries(kinds.recipes).filter(([, r]) => r[1] >= 2000).map(([id]) => Number(id));
+// augments enemies can hold that change their fight stats (enemyFightStats), for the app's Tab-scoreboard reads
+const FIGHT_AUGS = Object.keys(JSON.parse(readFileSync(join(here, "../../../../web/src/data/enemy-fight-stats.json"), "utf8")).augments).map(Number);
 const parts = Object.entries(kinds.recipes).filter(([, r]) => r[1] > 0 && r[1] < 1500).map(([id]) => Number(id));
 const HEADLINERS = [undefined, undefined, undefined, "K/DA", "Command Line", "Maestro", "Debonair", "HEARTSTEEL", "La Ilusion", "Cafe Cuties", "Superfans", "Pentakill"];
 const TIERS = ["silver", "gold", "prismatic"];
@@ -103,7 +105,7 @@ function playGame(champ) {
   let items = [], level = 3, t = 60, gold = 1400;
   const lucky = rnd() < 0.2;
   const game = () => {
-    const g = { t, champ: champ.id, level, dead: rnd() < 0.3, gold, items: [...items], enemies: enemies.map((e) => ({ ...e, items: [...e.items], level: e.level })),
+    const g = { t, champ: champ.id, level, dead: rnd() < 0.3, gold, items: [...items], enemies: enemies.map((e) => ({ ...e, items: [...e.items], level: e.level, ...(e.augments ? { augments: [...e.augments] } : {}) })),
       allies: allies.map((a) => ({ champ: a, level })), skills: [1, 1, 1, 0].map((x, i) => Math.min(i === 3 ? 3 : 5, Math.floor(level / (i === 3 ? 6 : 3)))) };
     if (headliner) g.headliner = headliner;
     if (rnd() < 0.3) g.stats = [Math.round(rnd() * 120) / 100, 1 + Math.round(rnd() * 300) / 100, Math.round(rnd() * 120)];
@@ -157,6 +159,7 @@ function playGame(champ) {
       level = Math.min(18, level + 2 + Math.floor(rnd() * 2));
       gold = Math.floor(rnd() * 3500);
       for (const e of enemies) { e.level = Math.max(1, level + Math.floor(rnd() * 3) - 1); if (e.items.length < 6 && rnd() < 0.6) e.items.push(pick(finished)); }
+      for (const e of enemies) if (rnd() < 0.15) (e.augments ??= []).push(pick(FIGHT_AUGS));
       const ids = (p?.path ?? []).map((it) => E.itemId(it.icon)).filter((id) => !items.includes(id));
       const r = rnd();
       if (r < 0.65 && ids.length && items.length < 6) items.push(ids[0]);

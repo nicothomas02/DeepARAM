@@ -284,6 +284,8 @@ struct EnemyStats {
   std::array<double, 3> got{}, usual{};
 };
 std::optional<EnemyStats> enemy_stats(const Val& enemies, double level = 18);
+/** hasFightStats(): any enemy counts fight stats beyond its printed ones (enemyFightStats). */
+bool has_fight_stats(const Val& enemies, double level = 18);
 /** penSecond(): {id, slot, why} or null. `from` defaults to finished + 1. */
 Val pen_second(const Val& game, const Ids& ids, double finished = 0, const std::function<double(double)>& at = nullptr,
                std::optional<double> from = std::nullopt, double last = 6);

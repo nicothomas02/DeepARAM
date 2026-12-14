@@ -63,6 +63,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/stat-skills.json
   ${ENGINE_WEB_DATA}/breakpoints.json
   ${ENGINE_WEB_DATA}/pen-breakpoints.json
+  ${ENGINE_WEB_DATA}/enemy-fight-stats.json
   ${ENGINE_WEB_DATA}/boots-tradeoff.json
   ${ENGINE_WEB_DATA}/part-ranks.json
   ${ENGINE_WEB_DATA}/elixir-values.json

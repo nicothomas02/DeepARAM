@@ -1696,6 +1696,52 @@ const Val& ORD() {
 /** BP_FINISHED.has(id): a finished item in breakpoints.json (augmentOpens' usual-path check, plan.cpp). */
 bool bp_finished(double id) { return BP_FINISHED().has(id); }
 
+namespace {
+const Val& ENEMY_FIGHT() {
+  static const Val v = data("enemy-fight-stats");
+  return v;
+}
+/** fightStats(e, lvl, own): [hp, armor, mr] beyond printed stats, then the % max health (enemyFightStats). */
+std::array<double, 4> fight_stats(const Val& e, double lvl, const std::array<double, 3>& own) {
+  if (!rule("enemyFightStats")) return {0, 0, 0, 0};
+  js::Arr rows;
+  const Val augs = arr_or_empty(e.get("augments")), held = e.get("items");
+  for (const auto& a : augs.items()) {
+    const Val r = ENEMY_FIGHT().get("augments").get(key(a.num()));
+    if (r.truthy()) rows.push_back(r);
+  }
+  const double l = std::min(std::max(lvl, 1.0), 18.0);
+  auto num = [](const Val& r, const char* k) { return js::coalesce(r.get(k), Val(0)).num(); };
+  auto at = [&](const Val& r, const char* l1, const char* l18) { return num(r, l1) + ((num(r, l18) - num(r, l1)) * (l - 1)) / 17; };
+  double f0 = 0, f1 = 0, f2 = 0, ap = 0, mp = 0, hp = 1;
+  for (const auto& r : rows) f0 = f0 + (num(r, "hp") + at(r, "hpL1", "hpL18"));
+  for (const auto& r : rows) f1 = f1 + (num(r, "armor") + at(r, "armorL1", "armorL18") + num(r, "adaptive") / 2);
+  for (const auto& r : rows) f2 = f2 + (num(r, "mr") + at(r, "mrL1", "mrL18") + num(r, "adaptive") / 2);
+  double up = 0;
+  for (const auto& i : held.items()) {
+    const Val x = ENEMY_FIGHT().get("items").get(key(base(i.num())));
+    up = up + (x.truthy() ? x.get("resistBoost").num() * std::max(0.0, 1 - x.get("after").num() / ENEMY_FIGHT().get("fightSeconds").num()) : 0);
+  }
+  for (const auto& r : rows) hp = hp * (1 + num(r, "hpPct"));
+  for (const auto& r : rows) ap = ap + num(r, "armorPct");
+  for (const auto& r : rows) mp = mp + num(r, "mrPct");
+  return {f0, f1 + (own[1] + f1) * (ap + up), f2 + (own[2] + f2) * (mp + up), hp - 1};
+}
+}  // namespace
+
+/** hasFightStats(enemies, level) */
+bool has_fight_stats(const Val& enemies, double level) {
+  for (const auto& e : enemies.items()) {
+    const auto fx = fight_stats(e, js::coalesce(e.get("level"), Val(level)).num(), {0, 0, 0});
+    if (fx[0] != 0 || fx[1] != 0 || fx[2] != 0 || fx[3] != 0) return true;
+    const Val held = e.get("items");
+    if (rule("enemyFightStats"))
+      for (const auto& i : held.items())
+        if (ENEMY_FIGHT().get("items").get(key(base(i.num()))).truthy()) return true;
+  }
+  return false;
+}
+
 std::optional<EnemyStats> enemy_stats(const Val& enemies, double level) {
   const Val champs = BP().get("champions");
   js::Arr list;
@@ -1716,8 +1762,10 @@ std::optional<EnemyStats> enemy_stats(const Val& enemies, double level) {
     double fin = 0;
     for (const auto& i : e.get("items").items()) if (BP_FINISHED().has(base(i.num()))) fin += 1;
     const double n = std::min(6.0, fin);
+    const auto fx = fight_stats(e, lvl, own);
     for (int j = 0; j < 3; ++j) {
-      s.got[j] += (grow_stat(c.get(j).num(), c.get(j + 3).num(), lvl) + own[j]) / len;
+      const double mine = grow_stat(c.get(j).num(), c.get(j + 3).num(), lvl) + own[j] + fx[j];
+      s.got[j] += (j == 0 ? mine * (1 + fx[3]) : mine) / len;
       s.usual[j] += (grow_stat(avg.get(j).num(), avg.get(j + 3).num(), lvl) + ref.get(n).get(j).num()) / len;
     }
   }

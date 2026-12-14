@@ -3661,6 +3661,7 @@ Val PlanRun::result() {
       for (const Val& r : each(picks.get("champions").get(*ck))) pool.add(r.get(0).num());
     bp = breakpoints(js::coalesce(game.get("enemies"), Val::arr()), game.get("level").num_or(18), magic, known, pool);
     for (const Val& b : each(bp)) if (b.get("passed").truthy()) { applied("breakpoints"); break; }
+    if (bp.size() > 0 && has_fight_stats(js::coalesce(game.get("enemies"), Val::arr()), game.get("level").num_or(18))) applied("enemyFightStats");
   }
   // again after the swaps and sell tips: one of them can take the moved pen item out of the path (archive check 2026-12-01)
   if (used.has("penSecond")) {
