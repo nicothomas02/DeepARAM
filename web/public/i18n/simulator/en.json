@@ -182,6 +182,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "Optimizing for damage: Optimize looks for the build with the most damage per second.",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.",
  "Other strong builds (click to load into the build slots)": "Other strong builds (click to load into the build slots)",
+ "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away": "Outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away",
  "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off",
  "PBE": "PBE",
  "PBE (test server)": "PBE (test server)",
@@ -226,6 +227,7 @@
  "SUPPRESSED": "SUPPRESSED",
  "Searching item and augment builds. This takes a few seconds…": "Searching item and augment builds. This takes a few seconds…",
  "Seconds before a dodging enemy starts moving": "Seconds before a dodging enemy starts moving",
+ "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready": "Seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready",
  "Seconds to reach the next target after a kill": "Seconds to reach the next target after a kill",
  "Settings": "Settings",
  "Share": "Share",
@@ -317,9 +319,9 @@
  "{name} goes down at {t} s": "{name} goes down at {t} s",
  "{n} dummies with {hp} HP, {armor} armor and {mr} magic resist, the average enemy's.": "{n} dummies with {hp} HP, {armor} armor and {mr} magic resist, the average enemy's.",
  "{n} dummies with {hp} HP, {armor} armor and {mr} magic resist.": "{n} dummies with {hp} HP, {armor} armor and {mr} magic resist.",
+ "{n} opponents, one after another": "{n} opponents, one after another",
  "{n} s": "{n} s",
  "{pct}% {what} vs default": "{pct}% {what} vs default",
  "{pct}% {what} vs the Realistic default": "{pct}% {what} vs the Realistic default",
- "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it.",
- "{n} opponents, one after another": "{n} opponents, one after another"
+ "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it."
 }

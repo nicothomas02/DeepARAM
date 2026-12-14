@@ -538,6 +538,9 @@ struct Rules {
     // Seconds a ranged attacker (not a caster) loses per attack to kiting (Nico 2026-12-06: move-command misclicks and
     // wrong targets add up faster at high attack speed), so its attack uptime falls as attack speed rises (0: none).
     double rangedAttackGap = 0;
+    // Seconds lost before a basic ability is cast again once it is back up (Realistic mode, not the dummy): moving into
+    // range, aiming, waiting for a target. A fixed gap per cast makes haste worth less the shorter the cooldown (0 = off).
+    double castGap = 0;
     double focusRamp = 0;     // seconds over which the enemies' damage on you builds up to full
     double deathBlastLife = 0;  // damage dealt on death counts in full only after a life this long
     bool focusFromContact = false;  // the ramp starts when an enemy first has you in reach
@@ -647,6 +650,12 @@ struct Rules {
     // mean soloPokeMean seconds), or once you or it is under team5PokeHp of its Health. Realistic mode only, never
     // against a fight dummy. Model key poke_mean; 0: off.
     double soloPokeMean = 0;
+    // Outside the 5v5, a lull between fights (Nico 2026-12-14: the sim scores one fight, real lives hold several):
+    // after about fight_mean seconds of combat (exponential), the next kill that leaves no enemy standing ends the
+    // fight, and the next enemy steps in after this many seconds on average (exponential) on top of retarget_delay. Cooldowns, health and mana regeneration, and held stacks carry through it, as between
+    // real fights (archive timelines: ~2 kill fights per life, 23 s median from one fight's last kill to the next's
+    // first). Model key life_lull; 0: the next enemy steps in right away.
+    double lifeLull = 0;
     // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
     // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
     double aimMost = 0;
