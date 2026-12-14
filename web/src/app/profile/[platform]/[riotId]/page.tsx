@@ -7,7 +7,8 @@ import { pageMeta } from "@/lib/meta";
 import { profileByRiotId, profilePath } from "@/lib/profiles";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import banner from "@/data/profile-banner.json";
+import { ownerArt } from "@/lib/owner-art";
+import { pickArt } from "@/lib/profile-art";
 
 // A player's public page, published by them from My Stats. Nothing appears here unless they publish.
 export const dynamic = "force-dynamic";
@@ -34,14 +35,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 // The site owner's own profile page carries a splash banner (Nico 2026-11-30: a skin splash on his profile page only,
-// shown to everyone). The skin is set in src/data/profile-banner.json and its art is self-hosted, compressed, in
-// public/assets/profile/; with no skin set it uses the champion's default art. No other page shows skins.
-function bannerArt(d: { champions: { id: number }[] }): string | null {
-  const b = banner as { champion: string | null; skin: number };
-  const champion = b.champion ?? ALIAS[d.champions[0]?.id];
-  if (!champion) return null;
-  const art = b.skin ? `/assets/profile/${champion}_${b.skin}.webp` : `/assets/splash-lite/${champion}_0.webp`;
-  return existsSync(join(process.cwd(), "public", art)) ? art : null;
+// shown to everyone): the skin he plays most, picked from his own games (lib/profile-art.ts, Nico 2026-12-14), its art
+// self-hosted in public/assets/profile/. Without one it uses his top champion's default art. No other page shows skins.
+async function bannerArt(d: { champions: { id: number; n: number }[] }): Promise<string | null> {
+  const picked = (await ownerArt())?.banner;
+  if (picked && existsSync(join(process.cwd(), "public", picked.path))) return picked.path;
+  const fallback = pickArt(d.champions.map((c) => ({ alias: ALIAS[c.id], n: c.n })).filter((c) => c.alias)).banner?.path;
+  const champion = ALIAS[d.champions[0]?.id];
+  const art = fallback ?? (champion ? `/assets/splash-lite/${champion}_0.webp` : null);
+  return art && existsSync(join(process.cwd(), "public", art)) ? art : null;
 }
 
 export default async function ProfilePage(props: Props) {
@@ -49,7 +51,7 @@ export default async function ProfilePage(props: Props) {
   if (!p) notFound();
   const d = p.data;
   const rate = d.wins / d.games;
-  const art = p.owner ? bannerArt(d) : null;
+  const art = p.owner ? await bannerArt(d) : null;
   return (
     <>
       <section className={`intro compact${art ? " profile-banner" : ""}`} style={art ? ({ "--banner": `url("${art}")` } as React.CSSProperties) : undefined}>
