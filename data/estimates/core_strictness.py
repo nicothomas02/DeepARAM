@@ -14,8 +14,15 @@ Run: python3 data/estimates/core_strictness.py
 import collections, glob, json, os
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
-PATCHES = ("16.22", "16.23")
+POOL = 2
 MUST = 0.5
+
+
+def latest_patches():
+    idx = json.load(open(os.path.join(ROOT, "data/aramhex/patches/index.json")))
+    ps = idx.get("patches") or [idx["latest"]]
+    ps = ps[: ps.index(idx["latest"]) + 1] if idx["latest"] in ps else [idx["latest"]]
+    return tuple(ps[-POOL:])
 
 
 def main():
@@ -24,7 +31,8 @@ def main():
     champs = {int(v["key"]): v["id"] for v in json.load(open(sorted(glob.glob(os.path.join(ROOT, "web/public/assets/dd/*/data/en_US/champion.json")))[-1]))["data"].values()}
     tot = collections.defaultdict(lambda: [0, 0])
     held = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
-    for p in PATCHES:
+    patches = latest_patches()
+    for p in patches:
         for c, v in json.load(open(os.path.join(ROOT, f"data/aramhex/patches/{p}/items.json"))).items():
             tot[int(c)][0] += v["all"][0]; tot[int(c)][1] += v["all"][1]
             for i, (g, w) in v["items"].items():
@@ -42,7 +50,7 @@ def main():
         must = [i for s, i, _ in sorted(rows, key=lambda r: -free(r[0], r[1])) if free(s, i) >= MUST]
         sizes[len(must)] += 1
         out[champs[c]] = {"must": must, "hold": {str(i): round(s, 2) for s, i, _ in rows if s >= 0.05}}
-    json.dump({"about": __doc__.split("\n\n")[0], "patches": PATCHES, "champions": out}, open(os.path.join(ROOT, "web/src/data/core-strictness.json"), "w"), separators=(",", ":"))
+    json.dump({"about": __doc__.split("\n\n")[0], "patches": list(patches), "champions": out}, open(os.path.join(ROOT, "web/src/data/core-strictness.json"), "w"), separators=(",", ":"))
     print("must-have items per champion:", sorted(sizes.items()))
 
 

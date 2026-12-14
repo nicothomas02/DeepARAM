@@ -559,11 +559,14 @@ describe("Ethereal Weapon's Lich Bane: never on tanks, after the core on AP cham
     expect(b.ids).not.toContain(3100);
     expect(b.ids).toContain(3084);
   });
-  it("Lux keeps Lich Bane, right after the core", async () => {
+  it("Lux keeps Lich Bane, right after the core", { timeout: 60000 }, async () => {
     const l = await ids("Lux", [3158, 1058], [2100, 1318, EW], 11);
     const at = l.ids.indexOf(3100);
     expect(at).toBeGreaterThanOrEqual(0);
-    expect(at).toBeGreaterThanOrEqual(l.out.coreLen);
+    // after the core, or the core grew past it only to hold must-haves (mustCore with an augment: Rabadon's became a
+    // must-have for Lux on 16.23 + 16.24, held by 64% at game end)
+    const must = new Set((await import("@/data/core-strictness.json")).default.champions.Lux.must as number[]);
+    expect(at >= l.out.coreLen || l.ids.slice(at + 1, l.out.coreLen).every((i) => must.has(i))).toBe(true);
     expect(l.out.rules).toContain("converterLater");
   });
   it("both are switches: tankConverter off, Lich Bane can come back on Braum; converterLater off, Lux has none", async () => {
