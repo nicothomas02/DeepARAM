@@ -2723,6 +2723,7 @@ private:
                             // Heals or shields an ally (Mercy's Strike: "After healing or shielding your ally with").
                             : kind == "ally"    ? (a.ally && (!a.heal.empty() || !a.shield.empty())) || !a.allyHeal.empty() || !a.allyShield.empty()
                             : kind == "buff"    ? g.selfBuff || a.attackReset  // an empowered next attack counts
+                            : kind == "shield"  ? !a.shield.empty() || !a.allyShield.empty()  // Bolstered
                             : kind == "dash"    ? g.move != Move::None
                                                 : false;
             if (!ok) continue;
@@ -5312,16 +5313,17 @@ private:
         // Pentakill's empowered slot also heals and shields for as much more as it amps damage.
         const double slotAmp = get(fx_, slotKey);
         const double slotHsp = slotAmp ? hsp_ * (1 + slotAmp) : hsp_;
+        const double shieldHsp = slotHsp * bolsterMult();  // Bolstered: shields only
         // 5v5: a heal or shield that can go on an ally lands on whoever on your team needs it most within its reach (you
         // too); one that only goes on allies (Soraka W) on the teammate who needs it most.
         const double careRange = std::max({a.geo.range, a.geo.radius, 600.0});
         if (tf_ && a.ally && !a.shield.empty()) {
-            produced(scaled(a.shield) * slotHsp, true);
-            if (!teamCare(scaled(a.shield) * slotHsp, true, a.shieldDuration, careRange, false)) careShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
-            else allyCare(scaled(a.shield) * slotHsp, true);
+            produced(scaled(a.shield) * shieldHsp, true);
+            if (!teamCare(scaled(a.shield) * shieldHsp, true, a.shieldDuration, careRange, false)) careShield(scaled(a.shield) * shieldHsp, a.shieldDuration, a.slot);
+            else allyCare(scaled(a.shield) * shieldHsp, true);
         } else {
-            if (!a.shield.empty()) produced(scaled(a.shield) * slotHsp, true), careShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
-            if (a.ally && !a.shield.empty()) allyCare(scaled(a.shield) * slotHsp, true);
+            if (!a.shield.empty()) produced(scaled(a.shield) * shieldHsp, true), careShield(scaled(a.shield) * shieldHsp, a.shieldDuration, a.slot);
+            if (a.ally && !a.shield.empty()) allyCare(scaled(a.shield) * shieldHsp, true);
         }
         double gritBonus = 0;
         if (a.gritCap > 0) {  // Sett W: spend the stored Grit
@@ -5348,9 +5350,9 @@ private:
             if (!tf_ || teamCare(scaled(a.allyHeal) * slotHsp, false, 0, careRange, true)) allyCare(scaled(a.allyHeal) * slotHsp, false);
         }
         if (!a.allyShield.empty()) {
-            produced(scaled(a.allyShield) * slotHsp, true);
-            if (!tf_ || teamCare(scaled(a.allyShield) * slotHsp, true, a.shieldDuration > 0 ? a.shieldDuration : 2.5, careRange, true))
-                allyCare(scaled(a.allyShield) * slotHsp, true);
+            produced(scaled(a.allyShield) * shieldHsp, true);
+            if (!tf_ || teamCare(scaled(a.allyShield) * shieldHsp, true, a.shieldDuration > 0 ? a.shieldDuration : 2.5, careRange, true))
+                allyCare(scaled(a.allyShield) * shieldHsp, true);
         }
         if (a.allyBuffAttacks > 0 && !a.allyBuffOnhit.empty() && !dead_) {
             // Empowered attacks (Nami E): that many of the allies' next attacks deal the bonus magic damage.
@@ -7037,6 +7039,20 @@ private:
         myHp_ = std::max(1.0, myHp_ * maxHp_ / before);
         growHp_ = 0;
         growUntil_ = -1;
+    }
+
+    // Bolstered on the ability being cast: its shield grows from 0 at full Health to bound_shield_amp at
+    // bound_shield_amp_hp of maximum Health and below (by your own Health, also for a shield on an ally: approx).
+    double bolsterMult() const {
+        for (const auto& bd : bound_) {
+            if (bd.idx != curIdx_ || curIdx_ == static_cast<size_t>(-1)) continue;
+            const double amp = get(*bd.fx, "bound_shield_amp");
+            if (amp <= 0) continue;
+            const double thr = std::clamp(get(*bd.fx, "bound_shield_amp_hp"), 0.0, 0.99);
+            const double frac = maxHp_ > 0 ? myHp_ / maxHp_ : 1.0;
+            return 1.0 + amp * std::clamp((1.0 - frac) / (1.0 - thr), 0.0, 1.0);
+        }
+        return 1.0;
     }
 
     // Is the ability being cast the one this augment is bound to (spell_bind)?
