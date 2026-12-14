@@ -312,7 +312,7 @@ struct PlanRun {
   ItemRules rules0, rules;
   NumMap<std::shared_ptr<NumSet>> partsMemo;
   std::optional<double> stacking;
-  StrSet used;
+  mutable StrSet used;  // applied() from const helpers (buildMagic inside kitFit)
 
   Val alt, champ1, arch, route, champ2, augSkill, champ3, champ4, champ;
   ItemSet owned;
@@ -408,7 +408,7 @@ struct PlanRun {
   PlanRun(const PlanRun&) = delete;
   PlanRun& operator=(const PlanRun&) = delete;
 
-  void applied(const std::string& r) { used.add(r); }
+  void applied(const std::string& r) const { used.add(r); }
   /** k?.recipes[id] */
   Val recipe(double id) const { return k.get("recipes").get(id); }
   /** k?.recipes[id]?.[1] ?? 0 */
@@ -430,6 +430,25 @@ struct PlanRun {
       if (champ_key(a) == gkey) { v = x; break; }
     return js::coalesce(v, Val(0.5)).num() > 0.5;
   }
+  /** buildMagic(list = build): more AP-only than AD-only legendaries in the list, else the champion's share */
+  bool build_magic(const Arr& list) const {
+    const bool cm = champ_magic();
+    if (!k.truthy() || !rule("buildMagic")) return cm;
+    NumSet seen;
+    double ap = 0, ad = 0;
+    for (const Val& it : list) {
+      const double i = owned_id(iid(it));
+      if (seen.has(i)) continue;
+      seen.add(i);
+      if (!(cost(i) >= 2000 && !bootIds.has(i))) continue;
+      if (tag(i, "ap") && !tag(i, "ad")) ap++;
+      if (tag(i, "ad") && !tag(i, "ap")) ad++;
+    }
+    if (ap == ad) return cm;
+    if ((ap > ad) != cm) applied("buildMagic");
+    return ap > ad;
+  }
+  bool build_magic() const { return build_magic(build); }
   bool taken_has(double a) const { return includes(taken, a); }
   bool taken_has(const Val& a) const { return a.is_num() && includes(taken, a.n); }
   bool any_taken(const NumSet& s) const {
@@ -605,7 +624,7 @@ struct PlanRun {
     const std::string& e = p;
     const Val share = champ0.get("typeShare").get(e);
     if (!share.is_undef()) return share.num() >= TYPE_MIN;
-    const bool magic = champ_magic();
+    const bool magic = build_magic();
     return e == (magic ? "ap" : "ad");
   }
   /** convRow(a, i) */
@@ -1572,7 +1591,7 @@ void PlanRun::augment_rush() {
 // Converters (converterItems), lean-in items (leanIn) and augmentOpens.
 void PlanRun::converters() {
   if (!((rule("converterItems") || rule("leanIn")) && k.truthy() && !picked.get("style").truthy())) return;
-  const bool magic = champ_magic();
+  const bool magic = build_magic();
   const bool toAp = any_taken(TO_AP), toAd = any_taken(TO_AD);
   auto fitsType = [&](double id) {
     const std::string p0 = pure(id);
@@ -3396,7 +3415,7 @@ void PlanRun::tips_part() {
       tips.push_back(Val::obj({{"rank", Val(2)}, {"kind", Val("anvil")}, {"item", Val(STAT_BONUS)}, {"text", Val("Build done: buy a Stat Bonus (permanent stat).")}}));
       applied("fullBuildShop");
     } else if (fullSlots && gold >= 500) {
-      const bool magic = champ_magic();
+      const bool magic = build_magic();
       double ntank = 0;
       for (const Val& it : build) {
         const Val t = tags(iid(it));
@@ -3624,7 +3643,7 @@ Val PlanRun::result() {
   for (const Val& it : baseList) if (!is_owned(it)) { baseNext = js::coalesce(it, Val(nullptr)); break; }
   Val bp = Val::arr();
   if (k.truthy()) {
-    const bool magic = champ_magic();
+    const bool magic = build_magic(path);
     NumSet known;
     {
       Arr l;

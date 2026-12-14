@@ -295,6 +295,18 @@ describe("build engine", () => {
     expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Garen", "Darius"]), taken: [] }).swaps.map((s) => itemId(s.item.icon))).not.toContain(3091);
   });
 
+  it("plans around the build's own damage type, not the champion's damage share (buildMagic)", () => {
+    // the fixture's AD crit path on a champion whose share says magic (AP Miss Fortune, crit Sylas): the path decides
+    const k2 = { ...kinds, champions: { ...kinds.champions, ashe: 0.9 } } as Kinds;
+    const p = plan({ champ, kinds: k2, picks, fit, game: game(["Garen", "Darius"]), taken: [] });
+    expect(p.rules).toContain("buildMagic");
+    // the share agrees with the path: nothing to say
+    expect(plan({ champ, kinds, picks, fit, game: game(["Garen", "Darius"]), taken: [] }).rules).not.toContain("buildMagic");
+    // off: the champion's share as before
+    RULES.buildMagic.on = false;
+    try { expect(plan({ champ, kinds: k2, picks, fit, game: game(["Garen", "Darius"]), taken: [] }).rules).not.toContain("buildMagic"); } finally { RULES.buildMagic.on = true; }
+  });
+
   it("swaps in a proven counter for the last open slot vs a magic-heavy team", () => {
     // (the fixture borrows Ashe's name, whose real enemyAnswers would add Wit's End: off here, tested below)
     RULES.enemyAnswers.on = false;

@@ -179,6 +179,7 @@ export const RULES: Record<string, Rule> = {
   simConverterSlot: { source: "assumption", on: true, why: "Nico approved 2026-12-06 (card 'With ADAPt, should Manamune move up to slot 3 as the simulator says?'): 'Follow the simulator (slot 3)'. For ADAPt, a converter item the simulator says the augment re-prices on this champion past the noise bar (converterTiming row with a slot) counts as early even though holders don't finish it earlier (augmentItemsEarly), so it is bought from the simulator's slot (Manamune about slot 3). Real data leaned the other way (holders finish Manamune more but never earlier: early z -1.4); this is his call. No Mana, No Problem too (Nico 2026-12-06, card 'Time No Mana No Problem\'s Archangel\'s by the simulator, like ADAPt?': 'Follow the simulator'): Archangel's Staff moves up on 14 champions (Morgana, Nami, Seraphine, Soraka, Bard, Rakan: 1st; Neeko, Gragas: 2nd; Ahri, Syndra, Fizz, Kayle, LeBlanc: 3rd) and Rod of Ages goes first on 13 where the simulator times it 1st (Lux, Orianna, Brand); a Rod of Ages it times later keeps that slot over firstBuys. Estimated." },
   tankConverter: { source: "assumption", on: true, why: "A converter augment's damage item (converterItems: Ethereal Weapon's Lich Bane, Nashor's Tooth, Blade of the Ruined King) doesn't join a tank build (the champion's most-played style is tank, or its core has no AP or AD item) unless the champion's own builds list it; the same holds for an item a held augment opens (augmentOpens: the archive replay of 2026-12-06 found Ethereal Weapon's Blade of the Ruined King on Alistar and Zac from the pull search). Nico 2026-11-29: 'Heartsteel would make most sense for tank builds. For AP, lich bane'. Replay of the archive on 1.4.51: Ethereal Weapon put Lich Bane in Nautilus's (5 moments) and Braum's (3) paths; their players never list it. Estimated; Nico approved 2026-11-29." },
   converterLater: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) but not earlier (early pull under the early bar) joins the path right after the core instead of in it: only on AP champions (Nico's question was for them; Blade of the Ruined King on AD champions keeps the early test and converterTiming) and only for on-hit converters (Ethereal Weapon, Double Tap; Juiced's Manamune, No Mana, No Problem's Archangel's and Big Shot's Infinity Edge keep the early test, since Nico's call was about Lich Bane), only an item of the champion's own damage type (not one a conversion makes fit, so ADAPt's Manamune stays off mages), with kitFit and tankConverter, and only where the simulator has no converterTiming row (its slot decides there). Lean-in augments (Lich Brain -> Riftmaker) keep the early test (Nico 2026-11-28: no item enters the path unless it improves the build at that point). Ethereal Weapon -> Lich Bane: build z 15.9, early z 2.6 (bar 2.9), so AP champions such as Lux, Hwei and Zilean take it after the core. Nico 2026-11-29: 'For AP, lich bane', then chose 'After the core'." },
+  buildMagic: { source: "data", on: true, why: "The damage type the engine plans around (converter and lean-in items, an augment item's type when the champion has no type shares, the full-build elixir, penetration breakpoints) is the build's own: more AP-only than AD-only legendaries in the planned list, else the champion's damage share. The champion share had put AD items on AP Miss Fortune (share 0.40, AP build 76% of games) and AP Jax (0.43), and AP items on crit Sylas (0.85) (hidden-issue sweep 2026-12-14; Nico: 'Fix all these')." },
   kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment (or, for a crit item that applies on-hit, Runaan's bolts, one whose players build on-hit: Nico 2026-11-29), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
   leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
   ccCounters: { source: "kit rule", on: true, why: "3+ enemies whose champion crowd-controls a lot light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated. Who counts is measured, not Riot's class (Nico 2026-12-11: 'make sure generalizations aren't being made like champ classes'): the champion's median seconds of CC on enemy champions per minute in the owner archive (timeCCingOthers) in the top fifth of champions (2.68+, web/src/data/cc-profile.json); a champion with too few archive games counts by class (Catcher/Vanguard) until it has them. Archive team-games (research/generalizations/class_triggers.py): 3+ such enemies fire in 4.4% of games and those teams deal +5.3 s/min more CC than the rest, against 1.8% and +3.5 for the class count." },
@@ -2918,6 +2919,18 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const followStyle = picked.style ? (Object.keys(STYLE_NAMES).find((st) => STYLE_NAMES[st] === picked.style) ?? picked.style) : baseStyle;
   if (picked.style) { slotRows = null; applied(picked.niche ? "nicheBuilds" : forced && picked.because === forced.because ? "ownedReplan" : RULES.augmentReplan.on ? "augmentReplan" : "measuredReplan"); }
   const build = [...picked.list];
+  // buildMagic: the damage type of the build being planned (more AP-only than AD-only legendaries in the list), else the
+  // champion's damage share (rule text above)
+  const champMagic = !!k && (Object.entries(k.champions).find(([a]) => champKey(a) === champKey(game.champ))?.[1] ?? 0.5) > 0.5;
+  const buildMagic = (list: Named[] = build) => {
+    if (!k || !RULES.buildMagic.on) return champMagic;
+    const tg = (i: number, t: string) => (k.items[String(i)] ?? []).includes(t);
+    const ids = [...new Set(list.map((it) => ownedId(itemId(it.icon))))].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
+    const ap = ids.filter((i) => tg(i, "ap") && !tg(i, "ad")).length, ad = ids.filter((i) => tg(i, "ad") && !tg(i, "ap")).length;
+    if (ap === ad) return champMagic;
+    if ((ap > ad) !== champMagic) applied("buildMagic");
+    return ap > ad;
+  };
   // a style re-plan's list can bring an ultimate item back (sealedUlt): it takes the next listed item instead
   if (sealed) for (let j = build.length - 1; j >= 0; j--) {
     if (!ultGated(build[j])) continue;
@@ -3051,7 +3064,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const e = p;
     const share = champ0?.typeShare?.[e];
     if (share !== undefined) return share >= TYPE_MIN;
-    const magic = (Object.entries(k.champions).find(([a]) => champKey(a) === champKey(game.champ))?.[1] ?? 0.5) > 0.5;
+    const magic = buildMagic();
     return e === (magic ? "ap" : "ad");
   };
   // converterTiming row for this champion: false = the augment doesn't re-price the item here (or it never beats the
@@ -3114,7 +3127,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // item of that kind its holders build most into the core, if it fits the champion's damage type or a taken ADAPt or
   // EscAPADe converts it. Not when the build already switched style for it (Ethereal Weapon's on-hit build).
   if ((RULES.converterItems.on || RULES.leanIn.on) && k && !picked.style) {
-    const magic = (Object.entries(k.champions).find(([a]) => champKey(a) === champKey(game.champ))?.[1] ?? 0.5) > 0.5;
+    const magic = buildMagic();
     const pure = (id: number) => { const t = k.items[String(id)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
     const toAp = taken.some((a) => TO_AP.has(a)), toAd = taken.some((a) => TO_AD.has(a));
     const fitsType = (id: number) => { const p0 = pure(id); return !p0 || (p0 === "ap" ? magic || toAd : !magic || toAp); };
@@ -4187,7 +4200,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       tips.push({ rank: 2, kind: "anvil", item: STAT_BONUS, text: "Build done: buy a Stat Bonus (permanent stat)." });
       applied("fullBuildShop");
     } else if (fullSlots && gold >= 500) {
-      const magic = (Object.entries(k.champions).find(([a]) => champKey(a) === champKey(game.champ))?.[1] ?? 0.5) > 0.5;
+      const magic = buildMagic();
       const tank = build.filter((it) => { const t = k.items[String(itemId(it.icon))] ?? []; return (t.includes("armor") || t.includes("mr")) && !t.includes("ad") && !t.includes("ap"); }).length >= 3;
       const elixir = tank ? 2138 : magic ? 2139 : 2140;
       tips.push({ rank: 2, kind: "elixir", item: elixir, text: `Build done: buy ${k.recipes[elixir]?.[0] ?? "an elixir"} (3 minutes).` });
@@ -4283,7 +4296,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const baseNext = baseList.find((it) => !isOwned(it)) ?? null;
   const bp = (() => {
     if (!k) return [];
-    const magic = (Object.entries(k.champions).find(([a]) => champKey(a) === champKey(game.champ))?.[1] ?? 0.5) > 0.5;
+    const magic = buildMagic(path);
     const known = new Set([...(champ0?.items ?? []), ...(champ0?.rest ?? []), ...(champ0?.full ?? []), ...(champ0?.situational ?? []),
       ...(champ0?.laterSlots ?? []).flatMap((r) => r.items), ...path].map((it) => itemId(it.icon)));
     const ck = picks ? keyIn(picks.champions, game.champ) : undefined;
