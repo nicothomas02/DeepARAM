@@ -9,6 +9,7 @@ import { canonicalPath } from "@/lib/page-slugs";
 // or if a binding is missing, from this instance's memory, which is approximate.
 type Rule = { binding: string; limit: number; message: string };
 const LOG: Rule = { binding: "RL_LOG", limit: 30, message: "Too many reports." };
+const HIT: Rule = { binding: "RL_LOG", limit: 30, message: "Too many." };
 const WRITE: Rule = { binding: "RL_WRITE", limit: 10, message: "Too many submissions." };
 // My Stats sends a player's shared games 50 at a time, so a first share of 1,000 games is 20 requests.
 const SHARE: Rule = { binding: "RL_SHARE", limit: 60, message: "Too many uploads." };
@@ -19,6 +20,8 @@ const WINDOW = 60_000; // all limits are per minute, matching the bindings' peri
 function ruleFor(req: NextRequest): Rule | null {
   const path = req.nextUrl.pathname;
   if (path === "/api/log") return LOG;
+  // Visit counts: one beacon per visit, so 30 a minute is far above any real visitor.
+  if (path === "/api/hit") return HIT;
   if (path === "/api/games") return req.method === "GET" ? null : SHARE;
   // The owner's own games go to their account 100 at a time, the same way.
   if (path === "/api/history") return req.method === "GET" ? null : SHARE;
@@ -80,4 +83,4 @@ export async function middleware(req: NextRequest) {
   );
 }
 
-export const config = { matcher: ["/api/log", "/api/profile", "/api/games", "/api/history", "/api/account", "/api/account/:path*", "/api/contact", "/champions/:alias", "/items/:slug", "/augments/:slug"] };
+export const config = { matcher: ["/api/log", "/api/hit", "/api/profile", "/api/games", "/api/history", "/api/account", "/api/account/:path*", "/api/contact", "/champions/:alias", "/items/:slug", "/augments/:slug"] };
