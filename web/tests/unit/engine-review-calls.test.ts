@@ -20,9 +20,13 @@ let data: Awaited<ReturnType<typeof load>> | null = null;
 const get = async () => (data ??= await load());
 const aug = (p: Picks, name: string) => Number(Object.entries(p.augments).find(([, [n]]) => n === name)![0]);
 const item = (k: Kinds, name: string) => Number(Object.entries(k.recipes).find(([, [n]]) => n === name)![0]);
-async function path(champ: string, augs: string[], items: string[] = [], level = 9) {
+async function path(champ: string, augs: string[], items: string[] = [], level = 9, style?: string) {
   const { champs, picks, k, fit } = await get();
-  const c = champs.find((x) => x.id === champ)!;
+  const found = champs.find((x) => x.id === champ)!;
+  // `style`: plan from that build tab instead of the app's first build (the champion page's Recommended since #1391)
+  const tab = style ? found.builds?.find((b) => b.style === style) : undefined;
+  if (style && !tab) throw new Error(`${champ} has no ${style} tab`);
+  const c = tab ? { ...found, ...tab } : found;
   const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: items.map((n) => item(k, n)), level, t: 600 }, taken: augs.map((a) => aug(picks, a)) });
   return { out, names: out.path.map((x) => x.name) };
 }
@@ -174,7 +178,8 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     const row = E.CONVERTER_TIMING["2010"].ezreal[String(runaan)];
     // pairFdr off too: Double Tap's holders buy Runaan's earlier at early z 2.3, under the false-discovery bar
     E.RULES.simKitShort.on = false; E.RULES.pairFdr.on = false;
-    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(runaan)).toBe(row.slot! - 1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
+    // Ezreal's AD tab: the app's first build is his Recommended AP core since #1391, where buildMagic rightly drops the AD rush
+    try { expect(legs((await path("Ezreal", ["Double Tap"], [], 9, "fighter")).out, k).indexOf(runaan)).toBe(row.slot! - 1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
   }, 120_000);
 
   it("every listed item the table says doesn't pay stays out of the path on every champion", async () => {
