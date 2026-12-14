@@ -282,6 +282,10 @@ def decide():
             break
         print(f"waiting on PR {res['pr']}; checking again in 60 s")
         time.sleep(60)
+    if res["action"] == "wait" and os.environ.get("QUEUE_POLL_S"):
+        # Still waiting after the whole polling window: hand over to a fresh run (cron is unreliable). The CI and
+        # XPS-check give-up times above end the chain.
+        kick()
     output(**res)
 
 
