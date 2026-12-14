@@ -403,8 +403,10 @@ describe("items that transform (best-items sweep 2026-12-07: Tear items were on 
     for (const i of TEAR) expect(p.items.find((r) => r.items[0] % 10000 === i)?.deepScore).toBeTypeOf("number");
   });
 
-  it("lists a Tear item the champion's players build heavily: Kassadin's (85% of games) and Veigar's (45%) Archangel's", () => {
-    for (const a of ["Kassadin", "Veigar"]) expect(listed(championPage(a)!).has(3003)).toBe(true);
+  // The 2026-12-13 stats push left Veigar's Archangel's at 2.8% of his games (was 45%), so only Kassadin's case remains;
+  // Veigar is still checked by the own-item bar test below.
+  it("lists a Tear item the champion's players build heavily: Kassadin's Archangel's", () => {
+    expect(listed(championPage("Kassadin")!).has(3003)).toBe(true);
   });
 
   it("never lists one under the own-item bar (1,000 games and 0.5% of the champion's games)", () => {
