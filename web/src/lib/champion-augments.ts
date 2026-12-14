@@ -1,5 +1,6 @@
 import "server-only";
 import championIds from "@/data/champion-ids.json";
+import { SHOW_AUGMENT_SCORES } from "./augment-policy";
 import { augmentPrior, priorLeadErrors, priorLeads, projectedLead, scoreRows, type AugmentPrior, type LeadRow } from "./card-score";
 import { FIT, grade, gradeAgainst } from "./deepscore";
 import { championPage } from "./champion-page";
@@ -167,6 +168,12 @@ export const byScore = (scores: Scores) => (x: Row, y: Row) =>
   (scores.real ? 0 : (GRADE[y.grade ?? ""] ?? 0) - (GRADE[x.grade ?? ""] ?? 0)) ||
   (scores.get(y.id) ?? -1) - (scores.get(x.id) ?? -1) ||
   y.pickRate - x.pickRate;
+
+/** Most picked first: the public site's augment order while augment DeepScores stay owner-only (lib/augment-policy.ts). */
+export const byPicks = (x: Row, y: Row) => y.pickRate - x.pickRate;
+
+/** The order the public site lists a champion's augments in: by DeepScore, or by pick rate in the pick rate view. */
+export const publicOrder = (scores: Scores) => (SHOW_AUGMENT_SCORES ? byScore(scores) : byPicks);
 
 /** Augments the game offers on one Mayhem map only (wiki augment text: "This augment is only available on the
  *  Butcher's Bridge map"). Mayhem rotates Howling Abyss, Butcher's Bridge and Koeshin's Crossing (wiki, ARAM: Mayhem),
