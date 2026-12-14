@@ -72,7 +72,10 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
   const list = given.map((r) => {
     const p = (r as { pooled?: Pooled }).pooled;
     const a = (r as { augmentFree?: ItemRow["augmentFree"] }).augmentFree;
-    const row = p ? { ...r, winRate: p.winRate, games: p.games } : r;
+    const p0 = p ? { ...r, winRate: p.winRate, games: p.games } : r;
+    // situationOffset (lib/champion-page.ts): an item bought into harder games scores on its win rate plus that offset
+    const sit = (r as { situation?: number }).situation;
+    const row = sit ? { ...p0, winRate: p0.winRate + sit / 100 } : p0;
     if (!a || !a.share) return row;
     const g = (row as { games?: number }).games;
     return { ...row, winRate: row.winRate - a.points / 100, ...(g ? { games: g * (1 - a.share) } : {}) };

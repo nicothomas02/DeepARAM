@@ -64,6 +64,17 @@ const RABADONS = 3089;
 /** data/estimates/augment_free.json: champion id -> start | hold -> item -> [augment-driven share, win-rate points]. */
 type AugmentFree = Record<string, Record<"start" | "hold", Record<string, [number, number]>>>;
 let augmentFreeCache: AugmentFree | null | undefined;
+/** situationOffset (hidden-issue sweep 2026-12-14, Nico "Fix all these", default "apply the anti-heal selection offset
+ *  to DeepScore"): anti-heal is bought into harder games (enemy healers and shields), so its win rate reads lower than
+ *  the item is worth. An item that applies Wounds (its shop text) takes the selection-bias scan's clear offset
+ *  (research/selection-bias/item-situation-offsets-clear.json: shift z >= 3, or >= 2 with both archive halves
+ *  agreeing), in win-rate points, on its win rate before its DeepScore, as the engine's real lead already does
+ *  (research/calibration/real_lead.py): Morellonomicon +2.0, Mortal Reminder +2.1, Thornmail +1.9. Shown win rates
+ *  stay the real ones. The same file's other items (Randuin's +3.6, Blade of the Ruined King +1.4, Rabadon's -0.9)
+ *  are left for Nico's call: they move far more scores. */
+const SITUATION = (readRepoJson<{ offsets: Record<string, { offset: number }> }>("research/selection-bias/item-situation-offsets-clear.json")?.offsets ?? {}) as Record<string, { offset: number }>;
+export const situationOffset = (item: number): number =>
+  /\bWounds\b/.test(itemDescription(item % 10000) ?? "") ? (SITUATION[String(item % 10000)]?.offset ?? 0) : 0;
 const augmentFreeOf = (id: number) =>
   (augmentFreeCache === undefined
     ? (augmentFreeCache = readRepoJson<{ champions: AugmentFree }>("data/estimates/augment_free.json")?.champions ?? null)
@@ -666,6 +677,7 @@ export function championPage(alias: string): ChampionPage | null {
       .filter((r) => r.items.every((i) => all.has(i) && !rewards.has(i)))
       .map((r) => ({
         ...pushOf(r.items, kind),
+        ...(kind === "hold" && r.items.length === 1 && situationOffset(r.items[0]) ? { situation: situationOffset(r.items[0]) } : {}),
         items: r.items,
         ...rated(r.win_rate, r.pick_rate),
         ...(r.games ? { games: r.games } : {}),
