@@ -79,8 +79,10 @@ describe("item drivers", () => {
     expect(pool).not.toContain(2133);
     expect(pool).not.toContain(1379); // Upgrade Sword of the Blossoming Dawn
     expect(live).not.toContain("upgrade_sword_of_blossoming_dawn");
+    // her Sword of the Blossoming Dawn row was a rare winner until the 2026-12-13 stats push (lift now just under
+    // CORR_MIN_LIFT); either way her live pool holds none of its drivers
     const row = p.items.find((r) => r.items[0] % 10000 === 4011)!;
-    expect(rareWinner(row)).toBe(true);
+    expect(row.pickRate).toBeLessThanOrEqual(CORR_MAX_PICK);
     expect(itemDrivers(row.items[0], pool)).toEqual([]);
     expect(itemDrivers(row.items[0], [2133])).toEqual([{ augment: 2133, rel: expect.any(Number) }]);
   });
