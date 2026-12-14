@@ -1717,15 +1717,21 @@ std::array<double, 4> fight_stats(const Val& e, double lvl, const std::array<dou
   for (const auto& r : rows) f0 = f0 + (num(r, "hp") + at(r, "hpL1", "hpL18"));
   for (const auto& r : rows) f1 = f1 + (num(r, "armor") + at(r, "armorL1", "armorL18") + num(r, "adaptive") / 2);
   for (const auto& r : rows) f2 = f2 + (num(r, "mr") + at(r, "mrL1", "mrL18") + num(r, "adaptive") / 2);
-  double up = 0;
+  // items that raise resists in a fight, for the share of an average fight they're up (Jak'Sho, Force of Nature)
+  js::Arr xs;
   for (const auto& i : held.items()) {
     const Val x = ENEMY_FIGHT().get("items").get(key(base(i.num())));
-    up = up + (x.truthy() ? x.get("resistBoost").num() * std::max(0.0, 1 - x.get("after").num() / ENEMY_FIGHT().get("fightSeconds").num()) : 0);
+    if (x.truthy()) xs.push_back(x);
   }
+  auto up_of = [&](const Val& x) { return std::max(0.0, 1 - x.get("after").num() / ENEMY_FIGHT().get("fightSeconds").num()); };
+  double up = 0, im = 0;
+  for (const auto& x : xs) up = up + num(x, "resistBoost") * up_of(x);
+  for (const auto& x : xs) im = im + num(x, "mr") * up_of(x);
+  const double mr = f2 + im;
   for (const auto& r : rows) hp = hp * (1 + num(r, "hpPct"));
   for (const auto& r : rows) ap = ap + num(r, "armorPct");
   for (const auto& r : rows) mp = mp + num(r, "mrPct");
-  return {f0, f1 + (own[1] + f1) * (ap + up), f2 + (own[2] + f2) * (mp + up), hp - 1};
+  return {f0, f1 + (own[1] + f1) * (ap + up), mr + (own[2] + mr) * (mp + up), hp - 1};
 }
 }  // namespace
 

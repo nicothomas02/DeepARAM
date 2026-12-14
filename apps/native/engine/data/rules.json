@@ -467,7 +467,7 @@
  "enemyFightStats": {
   "source": "game data",
   "on": true,
-  "why": "Enemy armor, magic resist and health for breakpoints and penSecond count what the enemy has in a fight, not only champion and printed item stats (hidden-issue sweep 2026-12-14; Nico: 'Fix all these', enemy augments from the app's Tab-scoreboard reads during death timers): items that raise bonus resists in combat (Jak'Sho +30% after 5 s, for the share of an 18 s average fight it is up) and the enemy's augments: flat and level-scaled stats, % bonus armor or magic resist (Fortified, Mystic Guard), % max health (Goliath, Tank Engine, Glass Cannon) and adaptive resists split evenly (data/estimates/enemy_fight_stats.py from the simulator's item and augment data). The usual team it is compared with stays items only, so augmented enemies read tankier, as they are."
+  "why": "Enemy armor, magic resist and health for breakpoints and penSecond count what the enemy has in a fight, not only champion and printed item stats (hidden-issue sweep 2026-12-14; Nico: 'Fix all these', enemy augments from the app's Tab-scoreboard reads during death timers): items that raise resists in combat (Jak'Sho +30% bonus resists after 5 s, Force of Nature +70 magic resist after 8 stacks, for the share of an 18 s average fight they are up) and the enemy's augments: flat and level-scaled stats, % bonus armor or magic resist (Fortified, Mystic Guard), % max health (Goliath, Tank Engine, Glass Cannon) and adaptive resists split evenly (data/estimates/enemy_fight_stats.py from the simulator's item and augment data). The usual team it is compared with stays items only, so augmented enemies read tankier, as they are."
  },
  "kitFit": {
   "source": "data",

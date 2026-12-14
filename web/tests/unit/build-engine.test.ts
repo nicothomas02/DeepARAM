@@ -314,6 +314,9 @@ describe("build engine", () => {
     // Jak'Sho raises bonus armor and MR for the share of a fight it is up; the usual team stays items only
     expect(jak.got[1]).toBeGreaterThan(enemyStats([{ champ: "Garen", items: [], level: 18 }])!.got[1]);
     expect(jak.usual).toEqual(plain.usual);
+    // Force of Nature: +70 magic resist once its 8 stacks are up, for the rest of an average fight
+    const fon = enemyStats([{ champ: "Garen", items: [4401], level: 18 }])!, bare = enemyStats([{ champ: "Garen", items: [], level: 18 }])!;
+    expect(fon.got[2]).toBeGreaterThan(bare.got[2] + 55 + 30);
     // Fortified: +20 armor and 25% bonus armor; MR unchanged
     expect(forted.got[1]).toBeGreaterThan(plain.got[1] + 20);
     expect(forted.got[2]).toBeCloseTo(plain.got[2], 6);
