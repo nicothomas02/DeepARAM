@@ -35,7 +35,7 @@ def previous():
 
 def stamp(path, key="patch"):
     try:
-        d = json.load(open(os.path.join(ROOT, path)))
+        d = json.load(open(os.path.join(ROOT, fmt(path))))
     except (OSError, ValueError):
         return None
     v = d.get(key)
@@ -76,11 +76,14 @@ TABLES = {
                          ["web/src/data/destiny-stat-sim.json", f"{WOD}/stat_sim_T10_N4.json", f"{WOD}/stat_sim_items.txt"],
                          f"python3 {WOD}/stat_sim.py 10 4 && python3 {WOD}/stat_sim_items.py stat_sim_T10_N4.json"
                          f" --site web/src/data/destiny-stat-sim.json > {WOD}/stat_sim_items.txt"),
-    "item_purpose": ("actions", "web/src/data/item-purpose.json", "patch",
-                     ["web/src/data/item-purpose.json", "research/item-purpose/fit-{latest}.json"],
+    # Only the candidate fit: the site's role weights (web/src/data/item-purpose.json) are the shared calibration that
+    # the locked simulator build verdicts score with, so promoting a refit (--site) re-pins them and needs Nico's OK
+    # (16.24's flipped 18 of them).
+    "item_purpose": ("actions", "research/item-purpose/fit-{latest}.json", "patch",
+                     ["research/item-purpose/fit-{latest}.json"],
                      "python3 research/item-purpose/fit_purpose.py --trials 1000"
                      " --weights research/item-purpose/fit-{previous}.json"
-                     " --out research/item-purpose/fit-{latest}.json --site web/src/data/item-purpose.json"),
+                     " --out research/item-purpose/fit-{latest}.json"),
     # Only the Grievous Wounds item is per patch; the reach scores come from the archive (research/antiheal/README.md).
     "build_who": ("actions", "web/src/data/build-who.json", "patch", ["web/src/data/build-who.json"],
                   "python3 research/antiheal/refresh_item.py"),
