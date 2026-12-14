@@ -154,6 +154,27 @@ describe("Weapon of Destiny by champion", () => {
     }
     expect(rows.filter((r) => r.shifts.length).every((r) => destinyForOverlay(r.champion).destinySim)).toBe(true);
   });
+
+  // Nico 2026-12-14 ("Weapon of Destiny options didn't show"): a champion with no simulator options gets its players'
+  // own Weapons for the apps' list, the pick first (the item the engine makes the Weapon), the Tier List's scores.
+  it("lists players' own Weapons for the apps where the simulator has no options", () => {
+    const rows = destinyByChampion();
+    let listed = 0;
+    for (const r of rows) {
+      const o = destinyForOverlay(r.champion);
+      if (o.destinySim) {
+        expect(o.destinyOptions, r.champion).toBeUndefined();
+        continue;
+      }
+      if (!o.destinyOptions) continue;
+      listed++;
+      expect(o.destinyOptions.length, r.champion).toBeGreaterThan(1);
+      expect(o.destinyOptions[0].item.name, r.champion).toBe(o.destiny?.name);
+      const lead = r.options.filter((x) => x.lead);
+      expect(o.destinyOptions.map((x) => [x.item.name, x.score]), r.champion).toEqual(lead.map((x) => [x.item.name, x.score]));
+    }
+    expect(listed).toBeGreaterThan(50);
+  });
 });
 
 // "{live}+" pooling for the AramHex tabs (lib/aramhex-real.ts poolTables, the same as data/aramhex/common.py pool).

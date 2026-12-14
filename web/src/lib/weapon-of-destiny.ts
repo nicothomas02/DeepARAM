@@ -321,21 +321,34 @@ export function destinyByChampion(): DestinyChampionRow[] {
 /** The overlay feed's Weapon of Destiny data for one champion: its pick vs usual enemies (`destiny`, the players' best)
  *  and the options the build engine weighs against the game's enemy team (`destinySim`, engine destinyFor; the
  *  default first, which the engine keeps unless another option scores strictly higher). */
-export function destinyForOverlay(alias: string): { destiny: Named | null; destinyReal?: number; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>> }[] } } {
+export function destinyForOverlay(alias: string): { destiny: Named | null; destinyReal?: number; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>> }[] }; destinyOptions?: { item: Named; score: number; games: number; patch?: string }[] } {
   const named = (i: ItemRef) => ({ name: i.name, icon: i.icon || null });
   const { options: opts } = hybridOptions(alias);
   const r = realPicks().get(alias);
   // The pick is the holders' own: the best DeepScore among their Weapons with MIN_GAMES real games (engine destinySwitch)
   const real = r && r.games >= MIN_GAMES && itemRef(r.id) ? { destinyReal: r.id } : {};
+  // No simulator options to weigh against this enemy team (124 of 172 champions, Zeri and Kai'Sa among them): the
+  // apps list the players' own Weapons instead, the pick first, then by DeepScore, as the Tier List's By champion view
+  // does (Nico 2026-12-14: "Weapon of Destiny options didn't show"; the app showed the pick alone). Display only: the
+  // engine's pick stays `destiny`.
+  const list = realOptions(alias).filter((o) => o.lead);
+  const realList = list.length > 1 ? { destinyOptions: list.map((o) => ({ item: named(o.item), score: o.score, games: o.games, ...(o.patch && { patch: o.patch }) })) } : {};
   if (!opts.length) {
     const item = r ? itemRef(r.id) : null;
-    return { destiny: item ? named(item) : null, ...real };
+    return { destiny: item ? named(item) : null, ...real, ...realList };
   }
   return {
     destiny: named(opts[0].item),
     ...(r && opts[0].id === r.id ? real : {}),
-    ...(opts.length > 1 && { destinySim: { magic: usualMagic(), options: opts.map((o) => ({ item: named(o.item), gain: o.gain, shift: o.shift })) } }),
+    ...(opts.length > 1 ? { destinySim: { magic: usualMagic(), options: opts.map((o) => ({ item: named(o.item), gain: o.gain, shift: o.shift })) } } : realList),
   };
+}
+
+let optionsCache: Map<string, DestinyOption[]> | null = null;
+/** Each champion's real Weapon options (destinyByChampion's, the real pick first), worked out once for every champion. */
+function realOptions(alias: string): DestinyOption[] {
+  optionsCache ??= new Map(destinyByChampion().map((r) => [r.champion, r.options]));
+  return optionsCache.get(alias) ?? [];
 }
 
 let magicCache: number | null = null;
