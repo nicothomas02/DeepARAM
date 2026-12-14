@@ -365,8 +365,9 @@ def test_fallen_enemy_is_replaced_by_a_new_random_champion(run_sim, tmp_path):
 
 
 def test_same_enemy_comes_back_when_asked(run_sim, tmp_path):
-    assert len(_traced(run_sim, tmp_path, ["--set", "random_respawn=0"])["fight"]["team"]) == 1
-    fight = _traced(run_sim, tmp_path, ["--team", "Ashe"])["fight"]
+    # One enemy at a time (team_size=1), so the same one stepping back in is the whole team.
+    assert len(_traced(run_sim, tmp_path, ["--set", "random_respawn=0,team_size=1"])["fight"]["team"]) == 1
+    fight = _traced(run_sim, tmp_path, ["--team", "Ashe", "--set", "team_size=1"])["fight"]
     assert fight["kills"] >= 1 and fight["team"] == ["Ashe"]
 
 

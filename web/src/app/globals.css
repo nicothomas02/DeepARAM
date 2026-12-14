@@ -2501,6 +2501,19 @@ html[data-device="mobile"] .theme-toggle button {
   border-color: var(--accent);
 }
 
+/* Signed in with a champion icon: the icon fills the round button inside the accent ring. */
+.account-btn.has-icon {
+  border-width: 2px;
+}
+
+.account-btn.has-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12); /* trims the icon's dark frame */
+}
+
 @media (max-width: 640px) {
   .site-header-inner {
     gap: 0.4rem;
@@ -8255,3 +8268,34 @@ b.adv-close { color: var(--muted); }
     outline-offset: -2px !important;
   }
 }
+
+/* Owner page: visits, app and sharing (components/SiteFunnel.tsx). */
+.funnel-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0.5rem; }
+.funnel-step {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raised);
+}
+.funnel-step:hover { border-color: var(--accent); }
+.funnel-step > .muted, .funnel-impact > .muted { font-size: 0.75rem; color: var(--muted); }
+.funnel-step b { font-family: var(--display); font-size: 1.35rem; }
+.funnel-step small { color: var(--muted); font-size: 0.75rem; }
+.funnel-releases { display: grid; gap: 0.35rem; }
+.funnel-release { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0.45rem 0.7rem; }
+.funnel-release:hover { border-color: var(--accent); }
+.funnel-release summary { font-weight: 400; }
+.funnel-release .muted { color: var(--muted); }
+.funnel-flag { color: var(--bad); font-weight: 700; }
+.funnel-impacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.6rem; margin-top: 0.5rem; }
+.funnel-impact { display: grid; gap: 0.2rem; min-width: 0; }
+.funnel-impact.drop small { color: var(--bad); }
+.funnel-bars { width: 100%; max-width: 168px; height: auto; }
+.funnel-bars rect.before { fill: rgb(var(--muted-rgb) / 0.55); }
+.funnel-bars rect.after { fill: var(--accent); }
+.funnel-impact.drop .funnel-bars rect.after { fill: var(--bad); }
+.funnel-bars rect:hover { opacity: 0.7; }
+.funnel-bars .mark { stroke: var(--fg); stroke-width: 1; stroke-dasharray: 2 2; }
+.funnel-titles { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.45; }

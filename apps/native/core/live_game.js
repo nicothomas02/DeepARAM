@@ -68,7 +68,8 @@ function liveGame(data, t, offer, headliner) {
     allies: players.filter((p) => p.team === team && p !== row)
       .map((p) => ({ champ: alias(p), items: itemsOf(p), level: lvl(p) })),
     gold: typeof ap.currentGold === "number" ? ap.currentGold : 0,
-    stats: ["critChance", "attackSpeed", "abilityHaste"].map((k) => ap.championStats?.[k] ?? 0),
+    // lethality and flat magic pen too: the engine's augmentPen counts what augments add (Tooth Fairy)
+    stats: ["critChance", "attackSpeed", "abilityHaste", "physicalLethality", "magicPenetrationFlat"].map((k) => ap.championStats?.[k] ?? 0),
     skills: steadySkills(data, ["Q", "W", "E", "R"].map((k) => ap.abilities?.[k]?.abilityLevel ?? 0), champAlias(row.rawChampionName) !== alias(row)),
     offer: offer ?? [],
     headliner: headliner ?? null,

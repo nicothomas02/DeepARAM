@@ -303,7 +303,16 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
     const start = r.items.flatMap((i) => named(i) ?? []);
     return start.length === r.items.length ? [{ start, cost: r.cost }] : [];
   });
-  const first = builds[0] ?? { ...pieces(p.core[0], p.cardStart, p.situational, p.rush, p.augmentSwaps), augments: augsOf() };
+  // One default build with the site (Nico 2026-12-14, card "Yes, one build (test first)"): the apps start from the
+  // champion page's Recommended path (a core that beats the card core by 2+ SE with and without augment-led buyers, or
+  // the balanced card core with its swaps), in its style's tab when the champion has one. It was core[0] / the first tab,
+  // so the site led Irelia with Ravenous Hydra while the app led Blade of the Ruined King.
+  const rec = p.recommended;
+  const recAt = rec ? builds.findIndex((b) => b.style === rec.style) : -1;
+  if (rec && recAt >= 0) builds[recAt] = { ...builds[recAt], ...pieces(rec.core, rec.start, rec.situational, rec.rush, rec.augmentSwaps) };
+  const first = (recAt >= 0 ? builds[recAt] : undefined)
+    ?? (rec ? { ...pieces(rec.core, rec.start, rec.situational, rec.rush, rec.augmentSwaps), augments: augsOf() } : undefined)
+    ?? builds[0] ?? { ...pieces(p.core[0], p.cardStart, p.situational, p.rush, p.augmentSwaps), augments: augsOf() };
   const { start, items, rest, full, later, laterSlots, situational, rush, augments } = first;
   return [
     {
@@ -312,7 +321,7 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
       tier: t?.tier ?? null,
       winRate: t?.winRate ?? null,
       deepScore: t?.deepScore ?? null,
-      skills: builds[0]?.skills ?? CHAMPION_SKILLS[id] ?? p.skills[0]?.max ?? [],
+      skills: (first as { skills?: string[] }).skills ?? builds[0]?.skills ?? CHAMPION_SKILLS[id] ?? p.skills[0]?.max ?? [],
       ...(ranks ? { ranks } : {}),
       spells: spells?.spells.map((s) => ({ name: s.name, icon: s.icon ?? null })) ?? [],
       spellWhy,

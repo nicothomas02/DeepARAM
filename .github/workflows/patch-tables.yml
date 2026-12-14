@@ -1,0 +1,121 @@
+name: Patch tables
+
+# Rebuilds the simulator-made and archive-made site tables for a new patch (tools/patch-tables/tables.py): augment
+# builds, champion upgrades, augment items and right items, projected augments, the Infinite Ashe route, Weapon of
+# Destiny simulated picks, item purposes, the anti-heal item, and (on the XPS, from the full owner archive) niche
+# builds. Before this, nothing refreshed them after a patch: on 12-14 they were still on 16.21 or 16.23.
+# Runs after Patch day or Simulator patch data succeeds, and by hand. Only tables whose patch stamp isn't AramHex's
+# latest are rebuilt (or the ones named). Each rebuilt table is pushed to main, like the other data workflows; the
+# Data push tests workflow then runs the tests on the push.
+on:
+  workflow_run:
+    workflows: ["Patch day", "Simulator patch data"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tables: { description: "Tables to rebuild, comma-separated (default: every stale one)", required: false, default: "" }
+      push: { description: "Push the rebuilt tables to main", type: boolean, default: true }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patch-tables
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      patch: ${{ steps.p.outputs.patch }}
+      actions: ${{ steps.p.outputs.actions }}
+      xps: ${{ steps.p.outputs.xps }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - id: p
+        run: python3 tools/patch-tables/tables.py plan "${{ inputs.tables }}"
+
+  sim:
+    needs: plan
+    if: needs.plan.outputs.actions != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        table: ${{ fromJSON(needs.plan.outputs.actions) }}
+    runs-on: ubuntu-24.04   # the Simulator's fight snapshots are pinned on Ubuntu 24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Build the native simulator
+        run: |
+          python3 -m pip install -q numpy
+          make -C simulator mayhem_sim -j"$(nproc)"
+      - name: Rebuild ${{ matrix.table }}
+        run: python3 tools/patch-tables/tables.py run "${{ matrix.table }}" "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: table-${{ matrix.table }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 14
+
+  xps:
+    needs: plan
+    if: needs.plan.outputs.xps != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - name: Rebuild on the XPS (DeepARAM-PC patch-tables.yml)
+        env:
+          PC_GATE_TOKEN: ${{ secrets.PC_GATE_TOKEN }}
+        run: python3 tools/patch-tables/tables.py xps '${{ needs.plan.outputs.xps }}' "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: table-xps
+          path: ${{ runner.temp }}/out/
+          retention-days: 14
+
+  push:
+    needs: [plan, sim, xps]
+    # whatever finished is pushed, even when one table failed
+    if: always() && needs.plan.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.push)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/download-artifact@v8
+        with: { pattern: table-*, merge-multiple: true, path: "${{ runner.temp }}/out" }
+        continue-on-error: true
+      - id: a
+        run: python3 tools/patch-tables/tables.py apply "$RUNNER_TEMP/out"
+      - name: Push to main
+        if: steps.a.outputs.tables != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ${{ steps.a.outputs.files }}
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Patch tables for ${{ needs.plan.outputs.patch }}: ${{ steps.a.outputs.tables }}"
+          for i in 1 2 3 4; do
+            git push && break
+            [ "$i" = 4 ] && exit 1
+            sleep $((i * 15))
+            git pull --rebase origin main
+          done
+          # a push with the workflow token starts no workflows: run the tests on it here
+          gh workflow run data-push-tests.yml --repo "$GITHUB_REPOSITORY" --ref main

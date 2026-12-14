@@ -198,8 +198,10 @@ describe("build engine", () => {
     try {
       const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
       const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
-      // (the fixture borrows Ashe's name, whose real enemyAnswers would add Wit's End vs magic: off here)
+      // (the fixture borrows Ashe's name, whose real enemyAnswers would add Wit's End vs magic and whose real MR pick
+      // would answer the magic-heavy team (dataCounters): off here)
       RULES.enemyAnswers.on = false;
+      RULES.dataCounters.on = false;
       const swaps = (allies: { champ: string; items: number[]; antiHealSoon?: number }[] = []) =>
         plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"], { allies }), taken: [] });
       // Nico 2026-12-06: Sylas W and Illaoi heal a lot with no healing augment or item
@@ -207,6 +209,12 @@ describe("build engine", () => {
       expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind])).toEqual([[3165, "kit"]]);
       expect(p.rules).toContain("kitHealers");
       expect(healerCount(game(["Sylas", "Illaoi", "Ziggs"]).enemies)).toBe(2);
+      // healAugments: Ahri heals 429 a minute (cut 708); with Vampirism (x2.19) she heals a lot, with Still Here (x1.48)
+      // alone not yet
+      expect(healerCount([{ champ: "Ahri", items: [], augments: [1346] }])).toBe(1);
+      expect(healerCount([{ champ: "Ahri", items: [], augments: [3131] }])).toBe(0);
+      expect(healerCount([{ champ: "Ahri", items: [], augments: [3131, 1346] }])).toBe(1);
+      expect(healerCount([{ champ: "Ahri", items: [] }])).toBe(0);
       // an ally's Thornmail wounds only attackers, so it doesn't cover the team; Mortal Reminder does
       expect(swaps([{ champ: "Rammus", items: [3075] }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
       expect(swaps([{ champ: "Jinx", items: [3033] }]).swaps).toEqual([]);
@@ -215,7 +223,7 @@ describe("build engine", () => {
       expect(swaps([{ champ: "Lillia", items: [], antiHealSoon: 0.3 }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
       // one healer isn't enough
       expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
-    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; RULES.clearLeadBar.on = true; }
+    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; RULES.clearLeadBar.on = true; RULES.dataCounters.on = true; }
   });
 
   it("a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)", () => {
@@ -223,12 +231,14 @@ describe("build engine", () => {
     const k2 = { ...kinds, items: { ...kinds.items, "3140": ["mr"], "3302": ["armor"] } };
     const c = { ...champ, situational: [item(3140, { when: "Vs heavy crowd control" }), item(3302, { when: "Vs auto attacks" })] };
     const swaps = (taken: number[]) => plan({ champ: c, kinds: k2, picks, fit: f, game: game(["Leona", "Nautilus", "Blitzcrank", "Jinx", "Ashe"]), taken }).swaps.map((s) => itemId(s.item.icon));
-    // the ordering itself: the clear-lead bar would hold the kit answer Quicksilver Sash back (tested on its own, clearLeadBar)
+    // the ordering itself: the clear-lead bar would hold the kit answer Quicksilver Sash back (tested on its own,
+    // clearLeadBar), and Ashe's real armor pick would replace the fixture's (dataCounters)
     RULES.clearLeadBar.on = false;
+    RULES.dataCounters.on = false;
     try {
       expect(swaps([])).toEqual([3140, 3302]);
       expect(swaps([3265])).toEqual([3302, 3140]); // Fortified: armor first
-    } finally { RULES.clearLeadBar.on = true; }
+    } finally { RULES.clearLeadBar.on = true; RULES.dataCounters.on = true; }
   });
 
   it("on death, buys the Stat Bonus and elixirs the simulator values most over the time left, per champion (fullBuildShop)", () => {
@@ -348,8 +358,8 @@ describe("build engine", () => {
     RULES.enemyAnswers.on = false;
     const full = [3006, 3031, 3046, 6333, 3036, 3094];
     // Mercurial Scimitar (AD + MR) is buyable: Ashe's real games score it above Spirit Visage (4.6 +- 0.31 vs 4.4 +- 0.37,
-    // item-real-lead.json), not clearly (clearLead), so the card's Spirit Visage stays the answer and, of neither damage
-    // type, doesn't replace a damage item
+    // item-real-lead.json), so it is her MR answer (dataCounters: the best real score of her build's damage type, no
+    // clear lead needed) and takes a damage item's place
     const k2 = { ...kinds, items: { ...kinds.items, 3139: ["ad", "mr"] }, recipes: { ...kinds.recipes, 3139: ["#3139", 3000, []] } } as Kinds;
     const at = (gold: number, foes: string[], kk: Kinds = k2) => plan({ champ, kinds: kk, picks, fit, game: { ...game(foes), items: full, gold, dead: true, level: 18 }, taken: [] });
     const ashe = (realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number]>> });
@@ -363,8 +373,8 @@ describe("build engine", () => {
       poor = at(0, ["Lux", "Brand", "Annie"]); rich = at(3000, ["Lux", "Brand", "Annie"]); quiet = at(3000, ["Garen", "Darius", "Jax"]);
       neutral = at(3000, ["Lux", "Brand", "Annie"], kinds);
     } finally { RULES.enemyAnswers.on = true; row["3139"] = saved; }
-    expect(close.next).toEqual([]);
-    expect(close.rules).not.toContain("fullBuildSwap");
+    expect(ids(close.next)).toEqual([3139]);
+    expect(close.rules).toContain("fullBuildSwap");
     // the best-scoring MR answer of the build's own damage type takes Death's Dance's place and is Next, not the card's
     // Spirit Visage (neither type: an AD crit build keeps its damage); the path never changes with gold
     expect(ids(poor.next)).toEqual([3139]);
@@ -441,8 +451,17 @@ describe("build engine", () => {
   });
 
   it("replaces the item a counter can't be owned with, not the last slot", () => {
-    const p = plan({ champ, kinds, picks, fit, game: game(["Jinx", "Ashe", "Garen"]), taken: [] });
+    // the card's armor answer (dataCounters off: the target choice itself)
+    RULES.dataCounters.on = false;
+    let p: ReturnType<typeof plan>;
+    try { p = plan({ champ, kinds, picks, fit, game: game(["Jinx", "Ashe", "Garen"]), taken: [] }); } finally { RULES.dataCounters.on = true; }
     expect(p.swaps.map((s) => [itemId(s.item.icon), itemId(s.replaces?.icon)])).toEqual([[3302, 3036]]);
+    // dataCounters: Ashe's own players' best armor legendary of her AD build is Death's Dance, already in her path, so
+    // the card's Terminus is only an option
+    const d = plan({ champ, kinds, picks, fit, game: game(["Jinx", "Ashe", "Garen"]), taken: [] });
+    expect(d.swaps).toEqual([]);
+    expect(ids(d.path)).toContain(6333);
+    expect(d.pointers.map((x) => itemId(x.item.icon))).toEqual([3302]);
   });
 
   it("an augment item replaces its role substitute", () => {
@@ -1443,6 +1462,45 @@ describe("build engine", () => {
     expect(seen.earlier).toBeGreaterThan(0);
     expect(seen.mr).toBeGreaterThan(0);
     expect(seen.armor).toBeGreaterThan(0);
+  }, 60_000);
+
+  it("flat pen your augments add counts against the enemy's resist before a pen item moves earlier (augmentPen)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    expect(k.flatPen?.["6697"]).toEqual([18, 0]); // Hubris: 18 lethality from its own stat lines
+    const tanks = ["Galio", "Malphite", "Ornn", "Sion", "Braum"].map((c) => ({ champ: c, items: [2504, 3065, 3075, 3143], level: 9 }));
+    let earlier = 0, after = 0, named = 0;
+    for (const c of champs) {
+      const at = (stats?: number[]) => plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [], enemies: tanks, level: 9, ...(stats ? { stats } : {}) }, taken: [] });
+      const was = at();
+      if (!was.rules.includes("penSecond") || was.why.every((w) => !/beats your planned item/.test(w))) continue;
+      earlier++;
+      // Tooth Fairy-sized flat pen with no item giving it: the tanks' resist left is too low to move it earlier
+      const now = at([0, 1, 0, 300, 300]);
+      if (now.why.some((w) => /beats your planned item/.test(w))) after++;
+      if (now.rules.includes("augmentPen")) named++;
+      // an app that sends three stats changes nothing
+      expect(at([0, 1, 0]).path.map((x) => x.icon)).toEqual(was.path.map((x) => x.icon));
+    }
+    expect(earlier).toBeGreaterThan(0);
+    expect(after).toBe(0);
+    expect(named).toBe(earlier);
+  }, 60_000);
+
+  it("an item an augment you hold rushes keeps Next over a held part's item that only answers the game (rushBeatsParts)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "Irelia")!;
+    // Irelia 2026-12-13: Steel Your Heart taken, Vampiric Scepter + Dagger held, a tanky team lights BotRK (vs high health)
+    const enemies = [["Leona", [3084, 3070, 3111, 1028]], ["Urgot", [3084, 3083, 1001, 1036]], ["TwistedFate", [6655, 1001, 3100]], ["Yasuo", [1038, 3006, 6673, 1018]], ["Seraphine", [3118, 3147]]]
+      .map(([champ, items]) => ({ champ: champ as string, items: items as number[], level: 8 }));
+    const at = () => plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: "Irelia", items: [3074, 1053, 1042, 1001], enemies, level: 8 }, taken: [2140, 1152] });
+    const p = at();
+    expect(p.rules).toContain("augmentRush");
+    expect(p.rules).toContain("rushBeatsParts");
+    expect(p.next.map((x) => ownedId(itemId(x.icon)))).toEqual([3084, 3153]);
+    RULES.rushBeatsParts.on = false;
+    try { expect(ownedId(itemId(at().next[0].icon))).toBe(3153); } finally { RULES.rushBeatsParts.on = true; }
   }, 60_000);
 
   it("penetration items (Void Staff...) wait until two legendaries are finished, on every champion (lateBuys: Shaco)", async () => {

@@ -147,3 +147,69 @@ export async function sharedTotals(patch: string | null) {
     .first<{ n: number; p: number | null }>();
   return { all: row?.n ?? 0, patch: row?.p ?? 0 };
 }
+
+/** One player's line in a shared game, measured the way the desktop app measures the player's own trends
+ *  (src-tauri/src/sharing.rs own_line): shares of their team, so long and short games compare. */
+export type CompareLine = { champ: number; dmg: number; taken: number; kp: number; d10: number };
+
+export function compareLines(game: SharedGame): CompareLine[] {
+  const mins = game.duration / 60;
+  if (mins < 1) return [];
+  const teams = new Map<number, SharedPlayer[]>();
+  for (const p of game.players) teams.set(p.team, [...(teams.get(p.team) ?? []), p]);
+  return game.players.flatMap((p) => {
+    const mates = teams.get(p.team) ?? [];
+    const sum = (f: (x: SharedPlayer) => number) => mates.reduce((a, x) => a + f(x), 0);
+    const dmg = sum((x) => x.dmg), taken = sum((x) => x.taken), kills = sum((x) => x.k);
+    if (!p.champ || !dmg || !taken) return [];
+    return [{ champ: p.champ, dmg: p.dmg / dmg, taken: p.taken / taken, kp: kills ? Math.min(1, (p.k + p.a) / kills) : 0, d10: p.d / (mins / 10) }];
+  });
+}
+
+/** Fewest players on a champion before its typical line is shown. */
+export const COMPARE_MIN = 15;
+const quart = (xs: number[]): [number, number, number] => {
+  const v = [...xs].sort((a, b) => a - b);
+  const at = (q: number) => {
+    const i = (v.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i);
+    return Math.round((v[lo] + (v[hi] - v[lo]) * (i - lo)) * 1000) / 1000;
+  };
+  return [at(0.25), at(0.5), at(0.75)];
+};
+export type CompareRow = { n: number; dmg: [number, number, number]; taken: [number, number, number]; kp: [number, number, number]; d10: [number, number, number] };
+
+/** Typical lines per champion (quartiles) across every player in the shared games, for sharers' "How you compare"
+ *  in the desktop app's review (Nico 2026-12-14, "make sharing worth turning on"). Champions with fewer than
+ *  COMPARE_MIN players report only their count, so the app can say how far off they are. No single game or player
+ *  is ever returned. Games any sharer in meta 'private_sharers' sent are left out (site rule: nothing from the
+ *  owner's own games on public surfaces). */
+export function compareTable(lines: CompareLine[]): Record<number, CompareRow | { n: number }> {
+  const by = new Map<number, CompareLine[]>();
+  for (const l of lines) by.set(l.champ, [...(by.get(l.champ) ?? []), l]);
+  const out: Record<number, CompareRow | { n: number }> = {};
+  for (const [champ, ls] of by) {
+    out[champ] = ls.length < COMPARE_MIN ? { n: ls.length } : {
+      n: ls.length, dmg: quart(ls.map((l) => l.dmg)), taken: quart(ls.map((l) => l.taken)), kp: quart(ls.map((l) => l.kp)), d10: quart(ls.map((l) => l.d10)),
+    };
+  }
+  return out;
+}
+
+export async function sharedCompare() {
+  const g = db();
+  const hidden = ((await g.prepare("SELECT v FROM meta WHERE k = 'private_sharers'").bind().first<{ v: string }>())?.v ?? "")
+    .split(",").map((s) => s.trim()).filter(Boolean);
+  const holes = hidden.map(() => "?").join(",");
+  const sql = hidden.length
+    ? `SELECT data FROM games WHERE game_key NOT IN (SELECT game_key FROM sharers WHERE sharer IN (${holes}))`
+    : "SELECT data FROM games";
+  const rows = (await g.prepare(sql).bind(...hidden).all<{ data: string }>()).results ?? [];
+  const lines = rows.flatMap((r) => {
+    try {
+      return compareLines(JSON.parse(r.data) as SharedGame);
+    } catch {
+      return [];
+    }
+  });
+  return { games: rows.length, min: COMPARE_MIN, champs: compareTable(lines) };
+}
