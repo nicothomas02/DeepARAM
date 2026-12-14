@@ -1,5 +1,5 @@
 window.ASHE_DATA = {
- "patch": "16.23.8413489",
+ "patch": "16.24.8469498",
  "channel": "latest",
  "champion": {
   "name": "Ashe",
@@ -76,7 +76,7 @@ window.ASHE_DATA = {
     "BuffDuration": 15.0
    },
    "calcs": {},
-   "text": "Casting your ultimate ability resets the of all your basic abilities and grants you 300 basic ability haste for 15 seconds (20 second cooldown). Additionally, gain 30 ultimate haste."
+   "text": "Casting your ultimate ability resets the cooldowns of all your basic abilities and grants you 300 basic ability haste for 15 seconds (20 second cooldown). Additionally, gain 30 ultimate haste."
   },
   {
    "key": "UltimateRecursion",
@@ -100,7 +100,7 @@ window.ASHE_DATA = {
     "Cooldown": 75.0
    },
    "calcs": {},
-   "text": "Casting your ultimate ability resets its once its effect or has (75 second cooldown, reset upon death)."
+   "text": "Casting your ultimate ability resets its cooldown once its effect starts or has elapsed (75 second cooldown, reset upon death)."
   },
   {
    "key": "ARAM_MysticPunch",
