@@ -33,7 +33,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 SIM = os.path.join(REPO, "simulator", "mayhem_sim")
 OUT = os.path.join(HERE, "kit_relations.json")
-PATCHES = ["16.22", "16.23"]
+from common import aramhex_patches  # noqa: E402
+PATCHES = aramhex_patches(2)
 CAND = 0.005
 THIN = 0.01
 TRIALS = 1000

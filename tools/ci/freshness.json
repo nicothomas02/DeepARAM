@@ -15,5 +15,23 @@
     {"file": "patch-day.yml", "name": "Patch day", "latest_must_pass": true, "grace_hours": 12},
     {"file": "app-live-check.yml", "name": "App check (app screens and buttons on the live site)", "branch": "main", "max_hours": 30, "latest_must_pass": true, "grace_hours": 6}
   ],
-  "checks": ["live_patch", "app_data"]
+  "checks": ["live_patch", "app_data", "engine_data"],
+  "engine_data": {
+    "_doc": "check_engine_data (hidden-issue sweep 2026-12-14). rebuild: engine tables built only from committed data, rebuilt and compared on every run (script, the function returning the table, extra import paths). scripts: where a patch-labelled file comes from, for the issue text. accept: files allowed to name an older patch, with the reason.",
+    "dirs": ["web/src/data", "data/estimates"],
+    "rebuild": {
+      "item-real-lead.json": {"script": "research/calibration/real_lead.py", "fn": "build", "path": ["data/aramhex"]},
+      "core-strictness.json": {"script": "data/estimates/core_strictness.py", "fn": "build"},
+      "enemy-fight-stats.json": {"script": "data/estimates/enemy_fight_stats.py", "fn": "build"}
+    },
+    "scripts": {
+      "build-who.json": "research/antiheal/export_site.py (from research/antiheal/rankings.json)",
+      "destiny-stat-sim.json": "research/deep-review/weapon-of-destiny/stat_sim_items.py --site",
+      "item-purpose.json": "research/item-purpose/fit_purpose.py",
+      "item-sim.json": "web/scripts/build_item_sim.py"
+    },
+    "accept": {
+      "kit_relations.json": "research only: nothing on the site, the engine or the apps reads it"
+    }
+  }
 }

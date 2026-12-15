@@ -14,6 +14,17 @@ GRADES = ["S", "A", "B", "C"]
 RARITIES = ["Silver", "Gold", "Prismatic"]
 
 
+def aramhex_patches(n):
+    """AramHex's latest `n` patches, oldest first (data/aramhex/patches/index.json), so a table never stays on a
+    hard-coded pair after a new patch lands (hidden-issue sweep 2026-12-14: core strictness, niche builds and rare
+    spells all still read 16.22 + 16.23 while the site showed 16.24)."""
+    with open(os.path.join(REPO, "data", "aramhex", "patches", "index.json")) as f:
+        idx = json.load(f)
+    ps = idx.get("patches") or [idx["latest"]]
+    ps = ps[: ps.index(idx["latest"]) + 1] if idx["latest"] in ps else [idx["latest"]]
+    return ps[-n:]
+
+
 def load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)

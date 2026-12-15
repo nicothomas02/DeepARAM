@@ -50,13 +50,16 @@ ITEM_LIST = os.path.join(HERE, "..", "..", "web", "public", "assets", "cd", "lat
 
 
 def transforms():
-    """{transformed item id: the item it transforms from}, from the game's specialRecipe field."""
-    try:
-        with open(ITEM_LIST) as f:
-            return {str(it["id"]): str(it["specialRecipe"]) for it in json.load(f)
-                    if it.get("specialRecipe") and it["specialRecipe"] != it["id"]}
-    except (OSError, ValueError, KeyError):
-        return {}
+    """{transformed item id: the item it transforms from}, from the game's specialRecipe field. Raises when the game's
+    item list is missing or names none: an empty map silently dropped every Seraph's, Muramana, Fimbulwinter and Diadem
+    of Songs buyer from the item tables (the 16.24 Archangel's bug, #1367), so a failed run keeping the last copy is the
+    safer outcome."""
+    with open(ITEM_LIST) as f:
+        out = {str(it["id"]): str(it["specialRecipe"]) for it in json.load(f)
+               if it.get("specialRecipe") and it["specialRecipe"] != it["id"]}
+    if not out:
+        raise SystemExit(f"fetch.py: no transformed items in {ITEM_LIST}; not writing item tables without them")
+    return out
 
 
 def with_transformed(clean, raw, recipe):
@@ -69,8 +72,13 @@ def with_transformed(clean, raw, recipe):
     that champion's own base-item ratio (clean / raw games of the base item; the whole-table ratio when the base has
     fewer than 300 raw games). A player can't hold both (one item becomes the other). Rows are [games, wins]."""
     if not raw or not recipe:
+        # Say so: without the raw table the transformed items' buyers vanish from their base items (Kassadin's
+        # Archangel's read 3% instead of 85% on 16.24 seq 27).
+        print(f"::warning::AramHex item table has no {'raw rows' if not raw else 'transform list'}: "
+              "Seraph's, Muramana, Fimbulwinter and Diadem of Songs buyers are left out of their base items", file=sys.stderr)
         return clean
     out = {}
+    added = 0
     for h, rows in clean.items():
         rows = dict(rows)
         rraw = raw.get(h) or {}
@@ -87,7 +95,11 @@ def with_transformed(clean, raw, recipe):
                 continue
             g, w = rows.get(base, [0, 0])
             rows[base] = [g + round(int(r["games"]) * k), w + round(int(r["wins"]) * k)]
+            added += 1
         out[h] = rows
+    if not added:
+        print("::warning::AramHex item table: no transformed item (Seraph's, Muramana, Fimbulwinter, Diadem of Songs) "
+              "found in the raw rows; their buyers are left out of their base items", file=sys.stderr)
     return out
 
 

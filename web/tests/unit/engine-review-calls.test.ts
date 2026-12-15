@@ -20,9 +20,13 @@ let data: Awaited<ReturnType<typeof load>> | null = null;
 const get = async () => (data ??= await load());
 const aug = (p: Picks, name: string) => Number(Object.entries(p.augments).find(([, [n]]) => n === name)![0]);
 const item = (k: Kinds, name: string) => Number(Object.entries(k.recipes).find(([, [n]]) => n === name)![0]);
-async function path(champ: string, augs: string[], items: string[] = [], level = 9) {
+async function path(champ: string, augs: string[], items: string[] = [], level = 9, style?: string) {
   const { champs, picks, k, fit } = await get();
-  const c = champs.find((x) => x.id === champ)!;
+  const found = champs.find((x) => x.id === champ)!;
+  // `style`: plan from that build tab instead of the app's first build (the champion page's Recommended since #1391)
+  const tab = style ? found.builds?.find((b) => b.style === style) : undefined;
+  if (style && !tab) throw new Error(`${champ} has no ${style} tab`);
+  const c = tab ? { ...found, ...tab } : found;
   const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: items.map((n) => item(k, n)), level, t: 600 }, taken: augs.map((a) => aug(picks, a)) });
   return { out, names: out.path.map((x) => x.name) };
 }
@@ -174,7 +178,8 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     const row = E.CONVERTER_TIMING["2010"].ezreal[String(runaan)];
     // pairFdr off too: Double Tap's holders buy Runaan's earlier at early z 2.3, under the false-discovery bar
     E.RULES.simKitShort.on = false; E.RULES.pairFdr.on = false;
-    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(runaan)).toBe(row.slot! - 1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
+    // Ezreal's AD tab: the app's first build is his Recommended AP core since #1391, where buildMagic rightly drops the AD rush
+    try { expect(legs((await path("Ezreal", ["Double Tap"], [], 9, "fighter")).out, k).indexOf(runaan)).toBe(row.slot! - 1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
   }, 120_000);
 
   it("every listed item the table says doesn't pay stays out of the path on every champion", async () => {
@@ -565,11 +570,14 @@ describe("Ethereal Weapon's Lich Bane: never on tanks, after the core on AP cham
     expect(b.ids).not.toContain(3100);
     expect(b.ids).toContain(3084);
   });
-  it("Lux keeps Lich Bane, right after the core", async () => {
+  it("Lux keeps Lich Bane, right after the core", { timeout: 60000 }, async () => {
     const l = await ids("Lux", [3158, 1058], [2100, 1318, EW], 11);
     const at = l.ids.indexOf(3100);
     expect(at).toBeGreaterThanOrEqual(0);
-    expect(at).toBeGreaterThanOrEqual(l.out.coreLen);
+    // after the core, or the core grew past it only to hold must-haves (mustCore with an augment: Rabadon's became a
+    // must-have for Lux on 16.23 + 16.24, held by 64% at game end)
+    const must = new Set((await import("@/data/core-strictness.json")).default.champions.Lux.must as number[]);
+    expect(at >= l.out.coreLen || l.ids.slice(at + 1, l.out.coreLen).every((i) => must.has(i))).toBe(true);
     expect(l.out.rules).toContain("converterLater");
   });
   it("both are switches: tankConverter off, Lich Bane can come back on Braum; converterLater off, Lux has none", async () => {

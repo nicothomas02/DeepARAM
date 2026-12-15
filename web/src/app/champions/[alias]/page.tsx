@@ -26,7 +26,7 @@ import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
 import { notFound } from "next/navigation";
-import { championAliases, championSummary, champList, projectedStyleScores, styleDeepScores, tierListBuildScores, type RadarAxis } from "@/lib/champions";
+import { championAliases, championSummary, champList, buildTabScores, projectedStyleScores, tierListBuildScores, type RadarAxis } from "@/lib/champions";
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
@@ -829,9 +829,9 @@ export default async function ChampionPage({
   // Ahri's 34 beside 63). The champion's own build reads its Tier List score (its build row's, where the Tier List splits
   // the champion); another style is scored like a Tier List build row (lib/champions.ts).
   const listed = tierListBuildScores(c.alias);
-  const scored = styleDeepScores(c.alias, p.builds.map((b) => ({ style: b.style, share: b.share, winRate: b.winRate })));
   const champScore = (style?: string | null) => (style ? listed[style] : undefined) ?? c.deepScore;
-  const tabScore = (b: (typeof p.builds)[number]) => (b.main ? champScore(b.style) : listed[b.style] ?? scored[b.style]) ?? b.deepScore;
+  // one function with the apps' builds[].deepScore (lib/champions.ts buildTabScores)
+  const tabScore = buildTabScores(c.alias, p.builds);
   const mainScore = champScore(rec?.style ?? p.builds.find((b) => b.main)?.style ?? p.popularStyle);
   const popularOf = (x: ItemRow) => (rec && p.popular && x === p.core[0] ? p.popular : x);
   const multi = p.builds.length > 1;
@@ -875,7 +875,9 @@ export default async function ChampionPage({
         // enchanter build, 2.9% of his games: 63 vs Tank 38).
         const few = b.niche && (tabScore(b) ?? 0) > (mainScore ?? 0);
         const marks: TabSpec["marks"] = [
-          ...(home ? [{ kind: "recommended", parts: [{ t: "Recommended: the best build by DeepScore." }] }] : []),
+          // what Recommended is (hidden-issue sweep 2026-12-14: it read "best by DeepScore" beside another tab scoring higher):
+          // its items win the most, item for item; a tab's score rates its players' games as a whole
+          ...(home ? [{ kind: "recommended", parts: [{ t: "Recommended: its items win the most, compared item by item. Tab scores rate each build's games as a whole." }] }] : []),
           // No gem marker (Nico 2026-12-11: "remove gem icon and use color on play percentage instead"): the play
           // share's colour says how few play it, and the estimated marker's tip says niche or played in words.
           ...(b.niche
@@ -967,7 +969,7 @@ export default async function ChampionPage({
   // The single build gets a name and its marks once projected tabs sit beside it.
   if (funTabs.length && specs.length === 1 && !specs[0].style) {
     const style = soleStyle;
-    specs[0] = { ...specs[0], label: style ? (ARCH_LABEL[style] ?? style) : "Recommended", style, score: champScore(style), marks: [{ kind: "recommended", parts: [{ t: "Recommended: the best build by DeepScore." }] }] };
+    specs[0] = { ...specs[0], label: style ? (ARCH_LABEL[style] ?? style) : "Recommended", style, score: champScore(style), marks: [{ kind: "recommended", parts: [{ t: "Recommended: its items win the most, compared item by item. Tab scores rate each build's games as a whole." }] }] };
   }
   const funPanel = (f: FunStyle) => {
     const own = { ...info, ...Object.fromEntries(f.items.flatMap((x) => (x.icon && !info[x.id] ? [[x.id, { name: x.name, icon: x.icon }]] : []))) };

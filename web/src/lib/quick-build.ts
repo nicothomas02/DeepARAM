@@ -9,10 +9,10 @@ import itemBuySlot from "@/data/item-buy-slot.json";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, type SkillSplit } from "./augment-skills";
 import { augmentScores, byScore as augmentOrder, offeredAlone } from "@/lib/champion-augments";
 import type { AugmentSwap } from "@/lib/augment-swaps";
-import { buildOrder, championPage, RECOMMENDED_MIN_PICK, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
+import { buildOrder, championPage, recommendedFloor, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
 import { fewPlayersSpell, LATER_ITEMS, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { FIT } from "@/lib/deepscore";
-import { champList } from "@/lib/champions";
+import { buildTabScores, champList } from "@/lib/champions";
 import { fillSpells } from "@/lib/fill";
 import { liveTiers } from "@/lib/highlights";
 import { SITUATIONS } from "@/lib/situations";
@@ -273,10 +273,12 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
     !!lead && b !== lead && lead.games > 0 && b.games > 0 && Math.abs(lead.winRate - b.winRate) <= 1.96 * Math.sqrt(se(lead) + se(b));
   // Played styles (a page tab for every real playstyle, Nico 2026-12-05) stay on the page: the apps get the usual and niche
   // ones, and a played style that took the default (styleContender, Nico 2026-12-11).
+  // the score each build's page tab shows (lib/champions.ts buildTabScores), so the apps pick styles by what the site shows
+  const tabScore = buildTabScores(id, p.builds);
   const builds = p.builds.filter((b) => !b.played || b.contends).map((b) => ({
     style: b.style,
     share: Math.round(b.share * 1000) / 1000,
-    deepScore: b.deepScore,
+    deepScore: tabScore(b) ?? b.deepScore,
     nearBest: near(b),
     // Skill orders per build style where enough players took it (lib/skill-orders.ts), else the champion's; Nico's
     // per-champion order wins over both (lib/augment-skills.ts CHAMPION_SKILLS).
@@ -339,7 +341,7 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
       critShare: p.critShare,
       bought: p.bought,
       itemScores: Object.fromEntries(p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [[r.items[0], Math.round(r.deepScore)]] : []))),
-      rareItems: p.items.flatMap((r) => (r.items.length === 1 && r.pickRate < RECOMMENDED_MIN_PICK ? [r.items[0]] : [])),
+      rareItems: p.items.flatMap((r) => (r.items.length === 1 && r.pickRate < recommendedFloor(id, r.items[0]) ? [r.items[0]] : [])),
       coreScores: p.core.flatMap((r): [number[], number][] => (r.items.length === 3 && typeof r.deepScore === "number" ? [[r.items.map((i) => i % 10000), Math.round(r.deepScore)]] : [])),
       lateItems: lateItems(id, p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [r.items[0]] : []))),
       lateSlots: lateSlots(id, p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [r.items[0]] : []))),

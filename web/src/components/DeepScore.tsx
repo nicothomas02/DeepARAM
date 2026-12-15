@@ -38,7 +38,10 @@ export default function DeepScore({
   const label = t("DeepScore {n}, tier {t}", { n: value, t: tier });
   const what = effects?.length ? whatItDoesText(t, effects) : "";
   const pts = typeof edge === "number" ? t("About {pts} win-rate pts from this list's average.", { pts: `${edge > 0 ? "+" : edge < 0 ? "−" : "±"}${Math.abs(edge).toFixed(1)}` }) : "";
-  const tip = help ? [t(help), pts, what].filter(Boolean).join("\n\n") : "";
+  // DeepScore is clamped to 0-100 (lib/deepscore.ts gradeAgainst): a 0 or 100 can sit further out than it reads, so its
+  // hover says so (hidden-issue sweep 2026-12-14: Sett's Knight's Vow 100, Chempunk Chainsword 0 on 8 champions)
+  const capped = value >= 100 ? t("Off the top of the scale: more than 3 spreads above this list's average.") : value <= 0 ? t("Off the bottom of the scale: more than 3 spreads below this list's average.") : "";
+  const tip = help ? [t(help), pts, capped, what].filter(Boolean).join("\n\n") : "";
   const body = (
     <>
       {low ? tier : value}
