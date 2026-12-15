@@ -30,11 +30,13 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, os.path.join(ROOT, "research", "breakpoints"))
 import upgrade_timing as ut  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "data", "estimates"))
+from common import aramhex_patches  # noqa: E402
 
 FULL = os.path.join(ROOT, "research", "build-verdicts", "build_verdicts_full.json")
 OUT = os.path.join(ROOT, "tests", "simulator", "build_verdicts.json")
 # the live patch only: an augment a champion lost (Sett's Tickle Monster after 16.22) is no longer its build (Nico 2026-12-05)
-PATCHES = ["16.23"]
+PATCHES = aramhex_patches(1)  # the latest AramHex patch (was a hard-coded 16.23; hidden-issue sweep 2026-12-14)
 CONVERTERS = [1205, 1206, 3058, 2018, 3059, 3018, 1048, 1029, 2010, 2016, 3063]
 STYLE_ROLE = {"enchanter": "support", "tank": "tank"}
 FLOOR = 0.10
@@ -44,7 +46,7 @@ KEEP = ("damage_per_fight", "time_alive", "damage_taken", "damage_mitigated", "h
 SEARCH_SEEDS = [101, 102]
 OWN_MIN = 300
 dd = json.load(open(sorted(glob.glob(os.path.join(ROOT, "web/public/assets/dd/*/data/en_US/item.json")))[-1]))["data"]
-own_items = json.load(open(os.path.join(ROOT, "data/aramhex/patches/16.23/items.json")))
+own_items = json.load(open(os.path.join(ROOT, "data/aramhex/patches", PATCHES[-1], "items.json")))
 LIMITS = [{i % 10000 for i in g["items"]} for g in json.load(open(os.path.join(ROOT, "web/src/data/item-limits.json"))) if g.get("max") == 1]
 arch = json.load(open(os.path.join(ROOT, "data/estimates/build_archetypes.json")))["champions"]
 niche = json.load(open(os.path.join(ROOT, "data/estimates/niche_builds.json")))["champions"]
