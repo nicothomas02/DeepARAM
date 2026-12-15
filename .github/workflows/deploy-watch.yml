@@ -10,7 +10,8 @@ name: Deploy watch
 # site's bot protection challenges GitHub's runners on deeparam.com (403, cf-mitigated). The checks now go to the
 # Worker's workers.dev address, which serves the same production version without the zone's bot protection.
 #
-# Workers Builds already deploys one commit at a time; deploys here are watched in order (cancel-in-progress false:
+# Deploys come from the Deploy workflow (job "Deploy to Cloudflare"; Cloudflare's Workers Builds failed instantly from
+# 2026-12-14, so its check is ignored). Deploys here are watched in order (cancel-in-progress false:
 # a newer push waits for the running watch, and GitHub keeps only the newest waiting one).
 on:
   push:
@@ -50,12 +51,12 @@ jobs:
           for i in $(seq 1 60); do
             # a failed GitHub API call (2026-11-30: "unexpected end of JSON input") is retried, not taken for a broken deploy
             if ! run=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/check-runs" \
-              --jq '[.check_runs[] | select(.name | startswith("Workers Builds"))][0] | "\(.status) \(.conclusion) \(.details_url)"'); then
+              --jq '[.check_runs[] | select(.name == "Deploy to Cloudflare")][0] | "\(.status) \(.conclusion) \(.details_url)"'); then
               echo "GitHub API call failed; trying again in 30 s."; sleep 30; continue
             fi
             set -- $run
             if [ "${1:-null}" = null ] && [ "$i" -ge 20 ]; then
-              echo "::notice::No deploy check showed up for ${GITHUB_SHA::7} (Workers Builds skips commits a newer one replaced); skipping."
+              echo "::notice::No deploy check showed up for ${GITHUB_SHA::7} (a newer push cancelled this deploy); skipping."
               echo "SKIP=1" >> "$GITHUB_ENV"; exit 0
             fi
             if [ "${1:-}" = completed ]; then
