@@ -733,7 +733,7 @@ describe("build engine", () => {
     }
     // a champion the simulator doesn't list keeps its path
     expect(run("Darius", [1996]).rules).not.toContain("upgradeTiming");
-  }, 60_000);
+  }, 120_000); // ~60 s on a busy CI runner (2026-12-15)
   it("a later slot with nothing left to give passes its place to the next slot (laterPicks keeps six items)", () => {
     // slot 5's only options: one already in the path, one in its limit group (Zilean with Back To Basics, 2026-11-28 replay)
     const c: OverlayChamp = { id: "Ashe", items: [item(3006), item(3031), item(3046)], full: [item(3036)],

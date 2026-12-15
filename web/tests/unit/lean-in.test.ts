@@ -29,5 +29,5 @@ describe("lean-in builds and augment items", () => {
     // enchanter build holds them)
     expect(path("Diana", [1037])).not.toContain(3504);
     expect(path("Annie", [1037])).toContain(6617);
-  }, 60_000);
+  }, 120_000); // ~50-62 s on a busy CI runner (2026-12-15)
 });

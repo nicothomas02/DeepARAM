@@ -431,6 +431,8 @@ struct Effect {
     std::vector<std::string> groups;
     std::string needsItem;  // augments that only work with an item (Upgrade Infinity Edge): its key
     std::string bind;      // augments on one of your abilities: which kind it picks (any, aoe, missile, cc, buff)
+    // The ability the game's offer card names for it, by champion id (offer screenshots; model key card_slots).
+    std::map<std::string, char> cardSlots;
     // Not a regular augment (data/headliners.json): a headliner's piece (pentakill, heartsteel) or a stat
     // shard (anvil). Never offered in augment slots or searched; added with --extra-augs.
     std::string headliner;
@@ -659,6 +661,10 @@ struct Rules {
     // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
     // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
     double aimMost = 0;
+    // 1: an augment on one of your abilities (spell_bind) goes on the ability its offer card names for this champion,
+    // where a card was seen (augments.json card_slots, read from offer screenshots: the game picks per augment, e.g.
+    // Zeri's Crimson Cobalt on W but Terror on R); 0, or no card seen: the strongest ability of that kind. Model key card_slots.
+    double cardSlots = 0;
     // Stacks an ability can build on minions before a trade (Nico 2026-12-11: Gwen's Snippy, Hecarim's Rampage): the
     // share of their maximum held when the fight starts, on abilities marked stacks_from_minions. Model key
     // prefight_stacks; 0: every fight starts at 0 stacks.
