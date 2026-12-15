@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Reluările tale sunt păstrate de aplicația DeepARAM de pe PC-ul tău. Deschide această filă acolo sau într-un browser pe acel PC cât timp aplicația rulează.",
  "Look again": "Caută din nou",
  "Open in its own window →": "Deschide într-o fereastră separată →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Raportul tău de reluări, din fluxul tău privat. Capturile de ecran și înregistrările aplicației rămân pe PC-ul tău: deschide această filă în aplicația DeepARAM de acolo ca să le vezi."
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Raportul tău de reluări, din fluxul tău privat. Capturile de ecran și înregistrările aplicației rămân pe PC-ul tău: deschide această filă în aplicația DeepARAM de acolo ca să le vezi.",
+ "Picked": "Ales",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "Cât de des ai ales acest campion când puteai: era una dintre extragerile tale sau pe bancă. Campionii oferiți des de bancă pot aduna meciuri fără să fie favoriți. Doar meciurile a căror selecție de campioni a fost înregistrată de aplicație.",
+ "See more ({n} left)": "Vezi mai mult (încă {n})"
 }

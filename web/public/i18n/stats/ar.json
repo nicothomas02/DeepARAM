@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "يحتفظ تطبيق DeepARAM على حاسوبك بإعاداتك. افتح هذا التبويب هناك، أو في متصفح على ذلك الحاسوب أثناء تشغيل التطبيق.",
  "Look again": "ابحث مجددًا",
  "Open in its own window →": "افتحها في نافذة مستقلة ←",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "تقرير إعاداتك، من موجزك الخاص. لقطات الشاشة وتسجيلات التطبيق تبقى على حاسوبك: افتح هذا التبويب في تطبيق DeepARAM هناك لرؤيتها."
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "تقرير إعاداتك، من موجزك الخاص. لقطات الشاشة وتسجيلات التطبيق تبقى على حاسوبك: افتح هذا التبويب في تطبيق DeepARAM هناك لرؤيتها.",
+ "Picked": "الاختيار",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "كم مرة اخترت هذا البطل عندما كان متاحًا لك: كان أحد خياراتك العشوائية أو على مقعد الانتظار. الأبطال الذين يعرضهم المقعد كثيرًا قد تتراكم لهم مباريات دون أن يكونوا مفضلين. فقط المباريات التي سجّل التطبيق اختيار أبطالها.",
+ "See more ({n} left)": "عرض المزيد ({n} متبقية)"
 }

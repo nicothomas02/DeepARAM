@@ -26,6 +26,8 @@ export type HistoryGame = {
   /** [seconds, x, y, killer participantId, victim participantId] for every champion kill (from the game's timeline). */
   killMap?: number[][];
   participants: ({ puuid?: string; participantId?: number } & Partial<Me>)[];
+  /** The champions the player could have played in champion select (their rolls and the bench), from the app's log. */
+  choice?: number[];
 };
 type Mine = { g: HistoryGame; p: Me };
 
@@ -121,7 +123,16 @@ export function summary(games: HistoryGame[], me: string, alias: (id: number) =>
     champs.set(x.p.championId, c);
   }
   const rate = all.w / all.n;
-  const rows = [...champs].map(([id, c]) => ({ id, alias: alias(id) ?? "", ...c, kda: kda(c) }));
+  // How often each champion was picked when it was there to pick (Nico 2026-12-15): game counts favour champions the
+  // bench offers often; only games whose champion select the app recorded count.
+  const had = new Map<number, number>();
+  const took = new Map<number, number>();
+  for (const { g, p } of list) {
+    if (!g.choice?.includes(p.championId)) continue;
+    for (const c of new Set(g.choice)) had.set(c, (had.get(c) ?? 0) + 1);
+    took.set(p.championId, (took.get(p.championId) ?? 0) + 1);
+  }
+  const rows = [...champs].map(([id, c]) => ({ id, alias: alias(id) ?? "", ...c, kda: kda(c), had: had.get(id) ?? 0, took: took.get(id) ?? 0 }));
   const scores = blendedScores(rows, rate);
   return {
     games: all.n,
@@ -256,6 +267,26 @@ export function championStats(games: HistoryGame[], me: string, championId: numb
       items: items(x),
     })),
   };
+}
+
+/** Every game, newest first, as a match history row: champion, result, K/D/A, damage, play score, augments and items. */
+export function gameList(games: HistoryGame[], me: string, known: (item: number) => boolean) {
+  return mine(games, me)
+    .sort(newestFirst)
+    .map((x) => ({
+      id: x.g.gameId ?? x.g.gameCreation,
+      championId: x.p.championId,
+      played: x.g.gameCreation,
+      duration: x.g.gameDuration,
+      win: x.p.stats.win,
+      kills: x.p.stats.kills,
+      deaths: x.p.stats.deaths,
+      assists: x.p.stats.assists,
+      damage: x.p.stats.totalDamageDealtToChampions,
+      play: playScore(x.p.championId, x.p.stats, x.g.gameDuration),
+      augments: AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((id) => id > 0),
+      items: ITEM_SLOTS.map((i) => x.p.stats[`item${i}`] ?? 0).filter((id) => id > 0 && known(id)),
+    }));
 }
 
 // ---------- players you played with ----------

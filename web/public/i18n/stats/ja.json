@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "リプレイはPCのDeepARAMアプリに保存されています。アプリでこのタブを開くか、アプリの起動中にそのPCのブラウザで開いてください。",
  "Look again": "もう一度探す",
  "Open in its own window →": "別ウィンドウで開く →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "非公開フィードから読み込んだリプレイレポートです。スクリーンショットとアプリの記録はPCに残ります。見るにはそのPCのDeepARAMアプリでこのタブを開いてください。"
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "非公開フィードから読み込んだリプレイレポートです。スクリーンショットとアプリの記録はPCに残ります。見るにはそのPCのDeepARAMアプリでこのタブを開いてください。",
+ "Picked": "ピック率",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "選べたときにこのチャンピオンを選んだ割合：自分の抽選かベンチにあった場合。ベンチによく出るチャンピオンは、お気に入りでなくても試合数が増えがちです。アプリがチャンピオン選択を記録した試合のみ。",
+ "See more ({n} left)": "もっと見る（残り{n}）"
 }

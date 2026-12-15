@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "A visszajátszásaidat a DeepARAM alkalmazás tárolja a PC-den. Nyisd meg ezt a lapot ott, vagy egy böngészőben azon a PC-n, amíg az alkalmazás fut.",
  "Look again": "Keresés újra",
  "Open in its own window →": "Megnyitás külön ablakban →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "A visszajátszás-jelentésed a privát forrásodból. A képernyőképek és az alkalmazás felvételei a PC-den maradnak: nyisd meg ezt a lapot ott a DeepARAM alkalmazásban, hogy lásd őket."
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "A visszajátszás-jelentésed a privát forrásodból. A képernyőképek és az alkalmazás felvételei a PC-den maradnak: nyisd meg ezt a lapot ott a DeepARAM alkalmazásban, hogy lásd őket.",
+ "Picked": "Választva",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "Milyen gyakran választottad ezt a bajnokot, amikor lehetett: az egyik sorsolásod volt vagy a padon ült. A pad által gyakran kínált bajnokok kedvencnek lenni nélkül is gyűjthetnek meccseket. Csak azok a meccsek, amelyek bajnokválasztását az app rögzítette.",
+ "See more ({n} left)": "Továbbiak ({n} maradt)"
 }

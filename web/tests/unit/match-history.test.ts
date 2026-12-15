@@ -42,6 +42,12 @@ describe("cleanHistoryGame", () => {
     [null],
   ])("refuses a game that isn't one of the player's", (g) => expect(cleanHistoryGame(g)).toBeNull());
 
+  it("keeps the champion select choices only when they hold the champion played", () => {
+    expect(cleanHistoryGame({ ...game, choice: [103, 22, 22, "x", 9] })!.choice).toEqual([103, 22, 9]);
+    expect(cleanHistoryGame({ ...game, choice: [22, 9] })!.choice).toBeUndefined();
+    expect(cleanHistoryGame(game)!.choice).toBeUndefined();
+  });
+
   it("strips markup from names", () => {
     const g = cleanHistoryGame({ ...game, participants: [{ ...game.participants[0], riotIdGameName: "<img src=x>Nico" }] })!;
     expect((g.participants[0] as Record<string, unknown>).riotIdGameName).toBe("img src=xNico");
