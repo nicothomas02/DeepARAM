@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "รีเพลย์ของคุณเก็บอยู่ในแอป DeepARAM บนพีซีของคุณ เปิดแท็บนี้ในแอป หรือในเบราว์เซอร์บนพีซีเครื่องนั้นขณะที่แอปทำงานอยู่",
  "Look again": "ค้นหาอีกครั้ง",
  "Open in its own window →": "เปิดในหน้าต่างแยก →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "รายงานรีเพลย์ของคุณจากฟีดส่วนตัว ภาพหน้าจอและการบันทึกของแอปจะอยู่บนพีซีของคุณ เปิดแท็บนี้ในแอป DeepARAM บนเครื่องนั้นเพื่อดู"
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "รายงานรีเพลย์ของคุณจากฟีดส่วนตัว ภาพหน้าจอและการบันทึกของแอปจะอยู่บนพีซีของคุณ เปิดแท็บนี้ในแอป DeepARAM บนเครื่องนั้นเพื่อดู",
+ "Picked": "อัตราเลือก",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "คุณเลือกแชมเปี้ยนนี้บ่อยแค่ไหนเมื่อเลือกได้: เป็นหนึ่งในตัวที่สุ่มได้หรืออยู่บนม้านั่ง แชมเปี้ยนที่ม้านั่งเสนอบ่อยอาจมีจำนวนเกมมากโดยไม่ใช่ตัวโปรด เฉพาะเกมที่แอปบันทึกการเลือกแชมเปี้ยนไว้",
+ "See more ({n} left)": "ดูเพิ่มเติม (เหลือ {n})"
 }

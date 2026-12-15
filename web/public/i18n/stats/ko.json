@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "리플레이는 PC의 DeepARAM 앱에 저장돼요. 앱에서 이 탭을 열거나, 앱이 실행 중일 때 그 PC의 브라우저에서 여세요.",
  "Look again": "다시 찾기",
  "Open in its own window →": "별도 창에서 열기 →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "비공개 피드에서 불러온 리플레이 보고서예요. 스크린샷과 앱 기록은 PC에 남아 있어요. 보려면 그 PC의 DeepARAM 앱에서 이 탭을 여세요."
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "비공개 피드에서 불러온 리플레이 보고서예요. 스크린샷과 앱 기록은 PC에 남아 있어요. 보려면 그 PC의 DeepARAM 앱에서 이 탭을 여세요.",
+ "Picked": "선택률",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "고를 수 있었을 때 이 챔피언을 고른 비율: 내 무작위 챔피언이었거나 대기석에 있었을 때. 대기석에 자주 나오는 챔피언은 선호하지 않아도 판수가 쌓일 수 있습니다. 앱이 챔피언 선택을 기록한 게임만.",
+ "See more ({n} left)": "더 보기 ({n}개 남음)"
 }

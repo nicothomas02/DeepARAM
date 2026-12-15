@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Tvoje záznamy uchovává aplikace DeepARAM na tvém PC. Otevři tuto kartu tam, nebo v prohlížeči na tom PC, když aplikace běží.",
  "Look again": "Hledat znovu",
  "Open in its own window →": "Otevřít ve vlastním okně →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Tvůj přehled záznamů z tvého soukromého zdroje. Snímky obrazovky a záznamy aplikace zůstávají na tvém PC: otevři tuto kartu v aplikaci DeepARAM tam, abys je viděl."
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Tvůj přehled záznamů z tvého soukromého zdroje. Snímky obrazovky a záznamy aplikace zůstávají na tvém PC: otevři tuto kartu v aplikaci DeepARAM tam, abys je viděl.",
+ "Picked": "Vybráno",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "Jak často jsi tohoto šampiona vybral, když jsi mohl: byl jedním z tvých losů nebo na lavičce. Šampioni, které lavička nabízí často, mohou nasbírat hry, aniž by byli oblíbení. Jen hry, jejichž výběr šampionů aplikace zaznamenala.",
+ "See more ({n} left)": "Zobrazit víc (zbývá {n})"
 }
