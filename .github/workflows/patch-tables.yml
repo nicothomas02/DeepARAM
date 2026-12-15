@@ -89,7 +89,7 @@ jobs:
     # whatever finished is pushed, even when one table failed
     if: always() && needs.plan.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.push)
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 60
     permissions:
       contents: write
       actions: write
@@ -101,8 +101,40 @@ jobs:
         continue-on-error: true
       - id: a
         run: python3 tools/patch-tables/tables.py apply "$RUNNER_TEMP/out"
-      - name: Push to main
+      # Guard: new tables move data-driven tests (16.24: two web tests, 18 locked sim verdicts). Main only gets them
+      # when the web unit tests and the data and verdict tests pass; otherwise they go to a branch for a thread to fix.
+      - uses: actions/setup-node@v7
         if: steps.a.outputs.tables != ''
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v7
+        if: steps.a.outputs.tables != ''
+        with: { python-version: "3.12" }
+      - name: Test the new tables
+        id: t
+        if: steps.a.outputs.tables != ''
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pip install -q pytest numpy xxhash
+          make -C simulator mayhem_sim -j"$(nproc)"
+          python3 -m pytest -q tests/data tests/simulator/test_sim_build_verdicts.py 2>&1 | tail -40
+          cd web && npm ci --no-audit --no-fund && npm test 2>&1 | tail -60
+      - name: Push to a branch instead (tests failed)
+        if: steps.a.outputs.tables != '' && steps.t.outcome != 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "patch-tables/${{ needs.plan.outputs.patch }}-${{ github.run_id }}"
+          git add ${{ steps.a.outputs.files }}
+          git commit -m "Patch tables for ${{ needs.plan.outputs.patch }}: ${{ steps.a.outputs.tables }} (tests failed)"
+          git push -u origin HEAD
+          echo "::error::Tests failed on the new tables: pushed to branch patch-tables/${{ needs.plan.outputs.patch }}-${{ github.run_id }}, not main"
+          exit 1
+      - name: Push to main
+        if: steps.a.outputs.tables != '' && steps.t.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

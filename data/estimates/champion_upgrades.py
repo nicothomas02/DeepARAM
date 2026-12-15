@@ -298,11 +298,28 @@ def pentakill_boost(pk, beta):
 
 # ---------------------------------------------------------------- Weapon of Destiny
 
+def first_items(build, legendary):
+    """{item id: (share of the champion's core builds whose first Legendary item it is, their win rate minus the
+    champion's average over those builds)}. Shares come from weapon_of_destiny.first_legendary; the lift is this
+    table's own real-data term (the Weapon of Destiny tier list dropped it in #451)."""
+    shares = wod.first_legendary(build, legendary)
+    if not shares:
+        return {}
+    picks, wins = {}, {}
+    for e in build.get("items", {}).get("core", []):
+        first = next((i for i in e["items"] if i in legendary), None)
+        if first:
+            picks[first] = picks.get(first, 0) + e["pick_rate"]
+            wins[first] = wins.get(first, 0) + e["pick_rate"] * e["win_rate"]
+    base = sum(wins.values()) / sum(picks.values())
+    return {i: (s, wins[i] / picks[i] - base if picks.get(i) else 0.0) for i, s in shares.items()}
+
+
 def destiny(e, ctx, beta):
     champ, role, cid = e["id"], e["role"], str(e["champion_id"])
     items = legal(e["build"]["items"])
     legendary_keys = ctx["legendary"]
-    firsts = wod.first_legendary(ctx["builds"].get(cid, {}), ctx["shop_legendary"])
+    firsts = first_items(ctx["builds"].get(cid, {}), ctx["shop_legendary"])
     cands = {ctx["id_to_key"][g] for g, (share, _) in firsts.items() if share >= FIRST_SHARE and g in ctx["id_to_key"]}
     cands |= {i for i in items if i in legendary_keys}
     cands = {c for c in cands if c in ctx["wod_keys"]}
