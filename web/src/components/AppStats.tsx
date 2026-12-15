@@ -6,7 +6,7 @@ import Link from "@/components/Link";
 import { useRouter, useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { allies, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, byPatch, lobbyChamps, playstyle, PLAYSTYLE_AXES, champsFaced, championStats, currentStreak, scoreTrends, type ScoreTrend, CURVE_LABELS, deathFacts, funFacts, gameDetail, inSet, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, byPatch, lobbyChamps, playstyle, PLAYSTYLE_AXES, champsFaced, championStats, currentStreak, scoreTrends, type ScoreTrend, CURVE_LABELS, deathFacts, funFacts, gameDetail, gameList, inSet, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 import { patchName } from "@/lib/patch-name";
 import { setOf } from "@/lib/sets";
 import type { TagInfo } from "@/lib/tag-info";
@@ -51,6 +51,7 @@ export const MY_CHAMP_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is y
 const TIER_LABEL: Record<string, string> = { legendary: "Legendary", boots: "Boots", epic: "Epic", basic: "Basic", starter: "Starter" };
 /** A play-score gap (log-odds) as a win-chance difference from 50%, as a fraction for "pts" columns. */
 const playPts = (logOdds: number) => 1 / (1 + Math.exp(-logOdds)) - 0.5;
+const PICKED_HELP = "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.";
 const PLAY_HELP = "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.";
 
 type Names = {
@@ -184,7 +185,8 @@ function Overview({ h, all }: { h: History; all: History }) {
   const trends = useMemo(() => scoreTrends(all.games, all.puuid), [all]);
   const [wall, setWall] = useState(false);
   if (!s) return null;
-  const recentWins = s.recent.filter((g) => g.win).length;
+  const recentWins = s.recent.slice(0, RECENT).filter((g) => g.win).length;
+  const recentN = Math.min(RECENT, s.recent.length);
   const streak = currentStreak(h.games, h.puuid);
   const columns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion", hrefKey: "open", trendKey: "trend", trendTipKey: "trendTip" },
@@ -192,6 +194,7 @@ function Overview({ h, all }: { h: History; all: History }) {
     { key: "play", label: t("Play"), format: "pts", hint: t(PLAY_HELP), phone: "hide" },
     { key: "games", label: t("Games"), format: "int" },
     { key: "winRate", label: t("Win rate"), format: "pct" },
+    { key: "picked", label: t("Picked"), format: "pct", hint: t(PICKED_HELP), phone: "hide" },
     { key: "kda", label: "KDA", format: "num2" },
     { key: "damage", label: t("Damage"), format: "int", phone: "hide" },
     { key: "lastPlayed", label: t("Last played"), format: "text", sortKey: "lastTs", phone: "hide" },
@@ -206,6 +209,7 @@ function Overview({ h, all }: { h: History; all: History }) {
       play: c.pn ? playPts(c.play / c.pn - s.playMean) : null,
       games: c.n,
       winRate: c.w / c.n,
+      picked: c.had ? c.took / c.had : null,
       kda: c.kda,
       damage: Math.round(c.dmg / c.n),
       lastPlayed: ago(c.last, lang),
@@ -219,12 +223,12 @@ function Overview({ h, all }: { h: History; all: History }) {
       </p>
       <Recap h={h} />
       <h3 className="app-stats-head">
-        {t("Recent form")} <small className="muted">{`${recentWins}–${s.recent.length - recentWins}`}</small>
+        {t("Recent form")} <small className="muted">{`${recentWins}–${recentN - recentWins}`}</small>
         {streak && streak.n > 1 && (
           <small className={streak.win ? "wr-high" : "wr-low"}>{` · ${t("Current streak")}: ${streak.win ? t("{n} wins", { n: streak.n }) : t("{n} losses", { n: streak.n })}`}</small>
         )}
       </h3>
-      <Form games={s.recent} label={t("Recent games")} />
+      <Matches h={h} playMean={s.playMean} />
       <h3 className="app-stats-head">{t("Champions")}</h3>
       <div className="seg app-stats-scope" role="group" aria-label={t("Champions")}>
         <button type="button" aria-pressed={!wall} onClick={() => setWall(false)}>
@@ -272,6 +276,82 @@ function Overview({ h, all }: { h: History; all: History }) {
           <Makeup h={h} />
         </Fold>
       </div>
+    </div>
+  );
+}
+
+/** Games the match history shows before "See more". */
+const RECENT = 10;
+
+/** Match history (Nico 2026-12-15, "summary of last 10 games ... with see more to view all"): one row per game, newest
+ *  first, each opening the game in full (?game=). Its heading carries the last ten's record and the current streak. */
+function Matches({ h, playMean }: { h: History; playMean: number }) {
+  const t = useT("stats");
+  const names = useNames();
+  const lang = useLang();
+  const href = useHref();
+  const [dict, setDict] = useState<Names | null>(null);
+  const [all, setAll] = useState(false);
+  useEffect(() => {
+    let live = true;
+    loadNames().then((d) => live && setDict(d));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const list = useMemo(() => gameList(h.games, h.puuid, (item) => !!dict?.items[item]?.icon), [h, dict]);
+  const shown = all ? list : list.slice(0, RECENT);
+  const champ = (id: number) => names("champions", ALIAS[id] ?? "", NAMES[ALIAS[id]] ?? "");
+  const augName = (a: number) => names("augments", String(a), dict?.augments[a] ?? t("Augment {id}", { id: a }));
+  const itemName = (i: number) => names("items", i, dict?.items[i]?.name ?? String(i));
+  return (
+    <div className="app-stats-matches">
+      {shown.map((g) => {
+        const result = t(g.win ? "Win" : "Loss");
+        const play = g.play === null ? null : playPts(g.play - playMean) * 100;
+        return (
+          <Link key={g.id} href={href(`game=${g.id}`)} scroll={false} className={`app-stats-match ${g.win ? "win" : "loss"}`}>
+            {ALIAS[g.championId] ? <img className="app-stats-match-champ" src={`/icons/champions/${ALIAS[g.championId]}.webp`} alt="" width={40} height={40} loading="lazy" /> : <span className="app-stats-match-champ" />}
+            <span className="app-stats-match-what">
+              <b>{champ(g.championId)}</b>
+              <small>
+                <span className={g.win ? "wr-high" : "wr-low"}>{result}</span> · {mmss(g.duration)} · {ago(g.played, lang)}
+              </small>
+            </span>
+            <span className="app-stats-match-kda">
+              <b>{`${g.kills} / ${g.deaths} / ${g.assists}`}</b>
+              <small>
+                {`${((g.kills + g.assists) / Math.max(1, g.deaths)).toFixed(1)} KDA`}
+                {play !== null && (
+                  <>
+                    {" · "}
+                    <span className={play > 3 ? "wr-high" : play < -3 ? "wr-low" : ""} title={t(PLAY_HELP)}>
+                      {t("Play")} {ptsText(play)}
+                    </span>
+                  </>
+                )}
+              </small>
+            </span>
+            <span className="app-stats-match-icons" aria-label={t("Augments")}>
+              {g.augments.map((a) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={a} className="aug" src={`/icons/augments/${a}.webp`} alt={augName(a)} title={augName(a)} width={22} height={22} loading="lazy" />
+              ))}
+            </span>
+            <span className="app-stats-match-icons" aria-label={t("Items")}>
+              {g.items.map((i, k) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={k} src={dict?.items[i]?.icon ?? ""} alt={itemName(i)} title={itemName(i)} width={22} height={22} loading="lazy" />
+              ))}
+            </span>
+          </Link>
+        );
+      })}
+      {list.length > shown.length && (
+        <button type="button" className="show-more" onClick={() => setAll(true)}>
+          {t("See more ({n} left)", { n: (list.length - shown.length).toLocaleString() })}
+        </button>
+      )}
     </div>
   );
 }

@@ -105,6 +105,8 @@ std::map<std::string, Effect> loadEffects(const json::Value& obj, const char* de
         e.needsItem = v["requires_item"].asString();
         for (const auto& g : v["groups"].arr) e.groups.push_back(g.asString());
         e.bind = v["spell_bind"].asString();
+        for (const auto& [cid, s] : v["card_slots"].obj)
+            if (const std::string sl = s.asString(); !sl.empty()) e.cardSlots[cid] = sl[0];
         e.headliner = v["headliner"].asString();
         for (const auto& it : v["lifts_limit"].arr) e.liftsItems.push_back(it.asString());
         e.transformsInto = v["transforms_into"].asString();
@@ -772,6 +774,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
         {"life_lull", "outside the 5v5: after about fight_mean seconds of combat, the kill that leaves no enemy standing ends the fight and the next enemy steps in after this many seconds on average (cooldowns, regeneration and stacks carry through, as between real fights); 0: right away"},
         {"poke_mean", "outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off"},
+        {"card_slots", "1: augments on one of your abilities go on the ability their offer card names for the champion, where a card was seen; 0: on the strongest fitting ability"},
         {"prefight_stacks", "share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0"},
         {"cast_gap", "seconds lost before a basic ability is cast again once it is back up (Realistic mode): moving into range, aiming, waiting for a target; 0: recast the moment it is ready"},
         {"aim_most", "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy"},
@@ -784,7 +787,7 @@ static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
            k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
            k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean" || k == "life_lull" ||
-           k == "aim_most" || k == "prefight_stacks" || k == "cast_gap";
+           k == "aim_most" || k == "prefight_stacks" || k == "cast_gap" || k == "card_slots";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -879,6 +882,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.soloPokeMean = std::clamp(m["poke_mean"].asNumber(lib.rules.soloPokeMean), 0.0, 60.0);
     lib.rules.lifeLull = std::clamp(m["life_lull"].asNumber(lib.rules.lifeLull), 0.0, 120.0);
     lib.rules.aimMost = m["aim_most"].asNumber(lib.rules.aimMost) > 0 ? 1.0 : 0.0;
+    lib.rules.cardSlots = m["card_slots"].asNumber(lib.rules.cardSlots) > 0 ? 1.0 : 0.0;
     lib.rules.prefightStacks = std::clamp(m["prefight_stacks"].asNumber(lib.rules.prefightStacks), 0.0, 1.0);
     lib.rules.team5Pace = std::clamp(m["team5_pace"].asNumber(lib.rules.team5Pace), 0.1, 1.0);
     lib.rules.team5ToAce = static_cast<int>(std::clamp(m["team5_to_ace"].asNumber(0.0), 0.0, 3.0));
@@ -952,6 +956,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     if (auto it = settings.find("poke_mean"); it != settings.end()) lib.rules.soloPokeMean = std::clamp(it->second, 0.0, 60.0);
     if (auto it = settings.find("life_lull"); it != settings.end()) lib.rules.lifeLull = std::clamp(it->second, 0.0, 120.0);
     if (auto it = settings.find("aim_most"); it != settings.end()) lib.rules.aimMost = it->second > 0 ? 1.0 : 0.0;
+    if (auto it = settings.find("card_slots"); it != settings.end()) lib.rules.cardSlots = it->second > 0 ? 1.0 : 0.0;
     if (auto it = settings.find("prefight_stacks"); it != settings.end()) lib.rules.prefightStacks = std::clamp(it->second, 0.0, 1.0);
     if (auto it = settings.find("cast_gap"); it != settings.end()) lib.rules.castGap = std::clamp(it->second, 0.0, 5.0);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
@@ -1773,7 +1778,7 @@ private:
                    std::map<char, double> slotReady; };  // stack_per_spell: each ability's own lockout
     std::vector<Stack> stacks_;
     // Augments on one of your abilities (spell_bind): which ability it picked.
-    struct Bound { const Bag* fx = nullptr; size_t idx = static_cast<size_t>(-1); std::string kind; };
+    struct Bound { const Bag* fx = nullptr; size_t idx = static_cast<size_t>(-1); std::string kind; char cardSlot = 0; };
     std::vector<Bound> bound_;
     double attackRange_ = 125;
     bool ranged_ = false, noUlt_ = false, ultOnlyHaste_ = false, hasDash_ = false, hasImmobilize_ = false;
@@ -2329,7 +2334,10 @@ private:
             }
             for (const char* p : {"stack_", "stack2_"})
                 if (get(f, std::string(p) + "max") > 0) stacks_.push_back({&f, p});
-            if (!e->bind.empty()) bound_.push_back({&f, static_cast<size_t>(-1), e->bind});
+            if (!e->bind.empty()) {
+                const auto cs = e->cardSlots.find(std::to_string(ch_.championId));
+                bound_.push_back({&f, static_cast<size_t>(-1), e->bind, cs == e->cardSlots.end() ? '\0' : cs->second});
+            }
         }
         // Stacks an item gains with time (Rod of Ages' Timeless: stats every timed_every seconds, up to timed_max): those
         // gained between the game minute it is usually finished (timed_from_minute, real games) and the minute a typical
@@ -2692,7 +2700,8 @@ private:
             if (a.slot == 'R' && (!rUp_ || noUlt_)) readyAt_[i] = 1e18;
         }
         for (auto& bd : bound_) {
-            bd.idx = bindAbility(bd.kind);
+            bd.idx = rules_.cardSlots > 0 && bd.cardSlot ? cardAbility(bd.cardSlot) : static_cast<size_t>(-1);
+            if (bd.idx == static_cast<size_t>(-1)) bd.idx = bindAbility(bd.kind);
             if (bd.kind == "terrain" && bd.idx < ch_.abilities.size() && ch_.abilities[bd.idx].terrainOnly) readyAt_[bd.idx] = 0;
         }
         if (rules_.comboOrder > 0.5 && !ch_.combo.empty())
@@ -2703,6 +2712,22 @@ private:
         std::sort(byDamage.rbegin(), byDamage.rend());
         for (const auto& [d, i] : byDamage) order_.push_back(i);
         setupKitSwaps();
+    }
+
+    // The ability in the slot an augment's offer card names (model key card_slots): the strongest damaging one there
+    // (a slot can hold forms or recasts), else any usable one. None: fall back to bindAbility.
+    size_t cardAbility(char slot) const {
+        size_t best = static_cast<size_t>(-1);
+        double bestV = -1;
+        for (size_t i = 0; i < ch_.abilities.size(); ++i) {
+            const Ability& a = ch_.abilities[i];
+            if (a.slot != slot || a.aura || a.onhitEvery > 0 || a.placeholder || a.nailOnly) continue;
+            double raw = 0;
+            for (const auto& h : a.hits) raw += h.weight * scaled(h.scaling) * (h.target == HitTarget::Flat ? 1 : 3000);
+            const double v = 1.0 + raw / std::max(1.0, a.cooldown);
+            if (v > bestV) { bestV = v; best = i; }
+        }
+        return best;
     }
 
     // The ability an augment on "one of your abilities" goes on: the strongest basic ability of the

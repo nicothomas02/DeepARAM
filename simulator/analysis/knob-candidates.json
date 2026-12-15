@@ -100,6 +100,14 @@
    ],
    "since": "2026-12-14",
    "why": "Nico 2026-12-14: many gaps come from the sim scoring one fight, not the several fights in a life. Archive timelines (1,306 games, research/life-shape/): about 2 kill fights per life, 23 s median from one fight's last kill to the next's first (about 11 s after the next fight's ~12 s lead-up). After about fight_mean s of combat, the kill that leaves no enemy standing starts a lull: cooldowns, regen, mana and stacks carry through. Lull mean 10 s. 12-14 trial: mixed (direction +0.73 [+0.11,+1.36] / +0.75 [+0.10,+1.41], error -0.002 / +0.001); 20 s noise; with three enemies no better than three enemies alone (+1.31/+1.19 vs +1.65/+1.25). Family misses (Faithful, haste, sustain, one-ability, on-hit AD items) unchanged. Kept one more week: once three enemies is the default it tests the lull on top of it."
+  },
+  {
+   "id": "card-slots",
+   "set": [
+    "card_slots=1"
+   ],
+   "since": "2026-12-15",
+   "why": "Nico 2026-12-14: replace guessed bindings with what the game shows. Augments on one ability go on the ability their offer card names (108 cards read from Nico's offer screenshots, simulator/tools/augment_card_slots.json); the sim's own pick matched 42 of 61. Local seed 7: held-out identical (direction 68.4 -> 68.3, error 1.437 both); only 9 card pairs are graded so far, their miss 2.47 -> 2.42."
   }
  ]
 }

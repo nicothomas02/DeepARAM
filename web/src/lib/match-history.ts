@@ -25,7 +25,17 @@ const MATE_STATS = ["kills", "deaths", "assists", "totalDamageDealtToChampions"]
 const n = (v: unknown, max = 1e9) => (Number.isFinite(Number(v)) ? Math.max(0, Math.min(max, Math.round(Number(v)))) : 0);
 const name = (v: unknown) => (typeof v === "string" ? v.replace(/[<>\p{C}]/gu, "").slice(0, 40) : undefined);
 
-export type HistoryGame = { gameId: number; gameCreation: number; gameDuration: number; queueId: number; gameVersion: string; participants: unknown[]; killMap?: number[][] };
+export type HistoryGame = {
+  gameId: number;
+  gameCreation: number;
+  gameDuration: number;
+  queueId: number;
+  gameVersion: string;
+  participants: unknown[];
+  killMap?: number[][];
+  /** The champions the player could have played in champion select (their rolls and the bench), from the app's log. */
+  choice?: number[];
+};
 
 /** A game as My Stats sends it, reduced to what the dashboard reads; null if it doesn't look like one of the player's games. */
 export function cleanHistoryGame(raw: unknown): HistoryGame | null {
@@ -61,7 +71,19 @@ export function cleanHistoryGame(raw: unknown): HistoryGame | null {
   const killMap = Array.isArray(g.killMap)
     ? g.killMap.slice(0, 400).filter(Array.isArray).map((k) => (k as unknown[]).slice(0, 5).map((v) => n(v, 1e6)))
     : undefined;
-  return { gameId, gameCreation: n(g.gameCreation, 1e14), gameDuration: n(g.gameDuration, 1e7), queueId: n(g.queueId, 1e5), gameVersion: version, participants: cleaned, killMap };
+  // Kept only when it holds the champion played (the app's champion select log for this game, not another's).
+  const played = cleaned.find((p) => "puuid" in p)?.championId;
+  const choice = Array.isArray(g.choice) ? [...new Set(g.choice.slice(0, 80).map((c) => n(c, 1e5)).filter((c) => c > 0))] : [];
+  return {
+    gameId,
+    gameCreation: n(g.gameCreation, 1e14),
+    gameDuration: n(g.gameDuration, 1e7),
+    queueId: n(g.queueId, 1e5),
+    gameVersion: version,
+    participants: cleaned,
+    killMap,
+    ...(played && choice.includes(played) ? { choice } : {}),
+  };
 }
 
 async function table() {
