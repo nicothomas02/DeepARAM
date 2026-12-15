@@ -1193,6 +1193,38 @@ export function championPage(alias: string): ChampionPage | null {
   // (AP Sylas 53.7%, DeepScore 62) against the others' style averages (crit Sylas 52.7%, 51), so the comparison
   // favoured whichever style held the card. Same scoring: crit Sylas 55 vs AP 32; the default tab changes on 9 of 35
   // champions with two or more styles; card paths on the held-out archive fair test +0.6 +- 0.4 pts.
+  // A style's share of the champion's games, from its players' legendary buys (each buy split across the item's
+  // styles). The feed lists only a champion's top few 3-item cores, so the archetype's share (among those) put AP
+  // Ezreal at 93% where 41% of his typed buys are AP, and AP Ashe at 92% (champion study 2026-11-28). Niche builds
+  // keep their own share of games. Estimated: a buy share stands for a share of players.
+  // The split itself, each style's share of the champion's styled legendary buys (adds up to 1): the page's build tabs
+  // read it by the style each displays (lib/tab-shares.ts).
+  const styleSplit = (() => {
+    const n: Record<string, number> = {};
+    let t = 0;
+    for (const r of single) {
+      if (r.tier !== "legendary") continue;
+      const st = buildStyles(itemRoles(r.items[0]));
+      if (!st.length) continue;
+      t += r.pickRate;
+      for (const x of st) n[x] = (n[x] ?? 0) + r.pickRate / st.length;
+    }
+    return { n, t };
+  })();
+  const buyShare = (() => {
+    const { n, t } = styleSplit;
+    // A style with no build of its own counts toward the champion's build of the same kind (crit and lethality
+    // Ezreal buy toward his AD build), the biggest one when there are two.
+    const kindOf = (x: string) => (x === "ap" || x === "enchanter" ? "ap" : x === "tank" ? "tank" : "ad");
+    const shown = archetypes.filter((a) => !a.niche).map((a) => a.style);
+    const out: Record<string, number> = Object.fromEntries(shown.map((x) => [x, n[x] ?? 0]));
+    for (const [x, v] of Object.entries(n)) {
+      if (shown.includes(x)) continue;
+      const to = shown.filter((y) => kindOf(y) === kindOf(x)).sort((a, b) => (n[b] ?? 0) - (n[a] ?? 0))[0];
+      if (to) out[to] += v;
+    }
+    return (a: Archetype) => (a.niche || !t || !out[a.style] ? a.share : Math.round((out[a.style] / t) * 1000) / 1000);
+  })();
   // styleContender (Nico 2026-12-11, STYLE_CONTEND_SHARE): a niche or played style with 5%+ of the champion's games
   // whose core items, each 2%+ of games (RECOMMENDED_MIN_PICK), win clearly more than the card path's item at the same
   // legendary buy slot (the champion's own players' median slot, else all players', else its place in the core; item
@@ -1237,7 +1269,8 @@ export function championPage(alias: string): ChampionPage | null {
     return archetypes
       // any other style, not only niche ones (hidden-issue sweep 2026-12-14: Shaco's AP build, 45% of his games, never
       // contended with his lethality card, though its tab scored 66 to 41; Nico: "Fix all these")
-      .filter((a) => !a.variant && a.share >= STYLE_CONTEND_SHARE && a.style !== mainArch?.style)
+      // the share the tab shows (buyShare), not the archetype feed's share among its top cores
+      .filter((a) => !a.variant && buyShare(a) >= STYLE_CONTEND_SHARE && a.style !== mainArch?.style)
       .map((a) => ({ style: a.style, lead: lead(a) }))
       .filter((x): x is { style: string; lead: number } => x.lead !== null)
       .sort((x, y) => y.lead - x.lead)[0]?.style ?? null;
@@ -1253,38 +1286,6 @@ export function championPage(alias: string): ChampionPage | null {
         const rank = (st: string) => { const a = archetypes.find((b) => b.style === st); return st === contender ? -1 : a?.played ? 2 : a?.niche ? 1 : 0; };
         return rank(x.style) - rank(y.style) || (y.deepScore ?? 0) - (x.deepScore ?? 0);
       });
-  })();
-  // A style's share of the champion's games, from its players' legendary buys (each buy split across the item's
-  // styles). The feed lists only a champion's top few 3-item cores, so the archetype's share (among those) put AP
-  // Ezreal at 93% where 41% of his typed buys are AP, and AP Ashe at 92% (champion study 2026-11-28). Niche builds
-  // keep their own share of games. Estimated: a buy share stands for a share of players.
-  // The split itself, each style's share of the champion's styled legendary buys (adds up to 1): the page's build tabs
-  // read it by the style each displays (lib/tab-shares.ts).
-  const styleSplit = (() => {
-    const n: Record<string, number> = {};
-    let t = 0;
-    for (const r of single) {
-      if (r.tier !== "legendary") continue;
-      const st = buildStyles(itemRoles(r.items[0]));
-      if (!st.length) continue;
-      t += r.pickRate;
-      for (const x of st) n[x] = (n[x] ?? 0) + r.pickRate / st.length;
-    }
-    return { n, t };
-  })();
-  const buyShare = (() => {
-    const { n, t } = styleSplit;
-    // A style with no build of its own counts toward the champion's build of the same kind (crit and lethality
-    // Ezreal buy toward his AD build), the biggest one when there are two.
-    const kindOf = (x: string) => (x === "ap" || x === "enchanter" ? "ap" : x === "tank" ? "tank" : "ad");
-    const shown = archetypes.filter((a) => !a.niche).map((a) => a.style);
-    const out: Record<string, number> = Object.fromEntries(shown.map((x) => [x, n[x] ?? 0]));
-    for (const [x, v] of Object.entries(n)) {
-      if (shown.includes(x)) continue;
-      const to = shown.filter((y) => kindOf(y) === kindOf(x)).sort((a, b) => (n[b] ?? 0) - (n[a] ?? 0))[0];
-      if (to) out[to] += v;
-    }
-    return (a: Archetype) => (a.niche || !t || !out[a.style] ? a.share : Math.round((out[a.style] / t) * 1000) / 1000);
   })();
   const builds: BuildOption[] = !mainArch
     ? []
