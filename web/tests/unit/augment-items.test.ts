@@ -35,9 +35,10 @@ describe("Augment items", () => {
     expect(apex.items.map((i) => i.name)).not.toContain("Warmog's Armor");
     // Nico 2026-12-06: "see if the ones between fights can be ranked": Zhonya's and Heartsteel now rank, marked
     // Projected (back for more fights, from real fight gaps); only cooldowns the simulator doesn't model stay unranked.
+    // Since the 16.24 table the simulator sees Heartsteel's haste inside one fight too, so it ranks unmarked.
     const projected = apex.items.filter((i) => i.projected).map((i) => i.name);
     expect(projected).toContain("Zhonya's Hourglass");
-    expect(projected).toContain("Heartsteel");
+    expect(apex.items.map((i) => i.name)).toContain("Heartsteel");
     expect(apex.unranked.map((i) => i.name)).not.toContain("Zhonya's Hourglass");
   });
 

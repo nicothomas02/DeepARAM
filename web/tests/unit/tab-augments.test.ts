@@ -6,13 +6,15 @@ import { nicheNeeds, offType, projectedNeeds } from "@/lib/tab-augments";
 // Nico 2026-12-07: "Maybe add an '!' in front of build tabs that rely on specific augment(s) like ap qiyana needing
 // overloaded/escapade". The page marks a tab from data alone (lib/tab-augments.ts), the same rule for every champion.
 describe("build tabs that rely on augments", () => {
-  it("AP Qiyana relies on escAPADe or Overloaded (her AP players' trigger augments, converter first)", () => {
+  it("AP Qiyana relies on escAPADe and her AP players' other trigger augments (converter first)", () => {
     const b = championPage("Qiyana")!.builds.find((x) => x.style === "ap" && x.niche)!;
     expect(offType("Qiyana", "ap")).toBe(true);
     const n = nicheNeeds("Qiyana", "ap", "ap", b.triggers ?? [])!;
     expect(n.all).toBe(false);
     expect(n.augments[0].id).toBe(1206); // escAPADe
-    expect(n.augments.map((a) => a.id)).toContain(2123); // Overloaded
+    // The rest are whatever her AP players switch on (niche_builds.json, z >= 4), so they move with the archive:
+    // Overloaded sat exactly at z 4.0 in the 2026-12-12 refresh and fell under it on 2026-12-14.
+    expect(n.augments.map((a) => a.id)).toEqual(expect.arrayContaining((b.triggers ?? []).filter((t) => t !== 1206)));
   });
 
   it("a style in the champion's own damage type that does fine alone has no marker", () => {
