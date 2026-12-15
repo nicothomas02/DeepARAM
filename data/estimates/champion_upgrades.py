@@ -65,6 +65,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 import common as cm
@@ -353,7 +354,16 @@ def destiny(e, ctx, beta):
     return {"takedowns": takedowns, "best": rows[0]["item"] if rows else None, "options": rows}
 
 
+_SCALED_LOCK = threading.Lock()
+
+
 def ensure_scaled(n, ctx):
+    # destiny() runs in threads and champions share takedown counts: one writer per folder at a time.
+    with _SCALED_LOCK:
+        _ensure_scaled(n, ctx)
+
+
+def _ensure_scaled(n, ctx):
     d = os.path.join(GAME, f"x{n}")
     if os.path.exists(os.path.join(d, "augments.json")):
         return
