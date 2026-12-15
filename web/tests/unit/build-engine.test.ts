@@ -119,6 +119,8 @@ const champ: OverlayChamp = {
     item(3003, { when: "Vs healing" }),
   ],
   destiny: item(3036),
+  // every item with a real row on Ashe counts as on her list (dataCounters picks only listed items)
+  itemScores: Object.fromEntries(Object.keys((realLeadData as unknown as { champions: Record<string, Record<string, unknown>>; keys: Record<string, string> }).champions[(realLeadData as unknown as { keys: Record<string, string> }).keys.ashe]).map((i) => [i, 50])),
 };
 const picks: Picks = {
   augments: Object.fromEntries(Array.from({ length: 12 }, (_, n) => [String(100 + n), [`Aug ${n}`, "gold"]])),
@@ -442,6 +444,22 @@ describe("build engine", () => {
     expect(d.swaps).toEqual([]);
     expect(ids(d.path)).toContain(6333);
     expect(d.pointers.map((x) => itemId(x.item.icon))).toEqual([3302]);
+  });
+
+  it("data-picked counters come from the champion's own item list, and an owned typed answer keeps the pick (dataCounters)", () => {
+    const foes = game(["Jinx", "Ashe", "Garen"]).enemies;
+    const pick = (c: OverlayChamp, owned: number[]) =>
+      situational(c, kinds, fit, foes, [], new Set(owned)).filter((x) => x.proven && x.why).map((x) => itemId(x.icon));
+    // Death's Dance: Ashe's best real armor legendary of her AD build
+    expect(pick(champ, [])).toContain(6333);
+    // an item missing from her list (under 2% of her games, however good its few games look) is never the pick: Nico's
+    // Irelia game 2026-12-15, Knight's Vow (+2.7 +- 2.0, never on her list) replaced Wit's End
+    const unlisted = { ...champ, itemScores: Object.fromEntries(Object.entries(champ.itemScores!).filter(([i]) => i !== "6333")) };
+    expect(pick(unlisted, [])).not.toContain(6333);
+    // owning it doesn't hand "Vs auto attacks" to an item of neither type (Terminus): the answer is held
+    expect(pick(champ, [6333])).toEqual([]);
+    const p = plan({ champ, kinds, picks, fit, game: { ...game(["Jinx", "Ashe", "Garen"]), items: [6333] }, taken: [] });
+    expect(p.swaps.map((x) => itemId(x.item.icon))).not.toContain(3302);
   });
 
   it("an augment item replaces its role substitute", () => {

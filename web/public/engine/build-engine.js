@@ -39471,7 +39471,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const dataPick = {};
     if (RULES.dataCounters.on && champ) {
       const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ.id)] ?? ""] ?? {};
-      const rare = new Set(champ.rareItems ?? []);
+      const rare = new Set((champ.rareItems ?? []).map(base2));
+      const listed = new Set(Object.keys(champ.itemScores ?? {}).map((i) => base2(Number(i))));
       const cardTags = [...champ.items ?? [], ...champ.rest ?? [], ...champ.full ?? []].map((it) => pureOf(itemId(it.icon)));
       const nAp = cardTags.filter((x) => x === "ap").length, nAd = cardTags.filter((x) => x === "ad").length;
       const type = champ.builds?.[0]?.style === "enchanter" ? "" : nAp > nAd ? "ap" : nAd > nAp ? "ad" : "";
@@ -39479,11 +39480,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const shieldsLit = !!t["Vs shields"] || RULES.headlinerItems.on && headlinerKey(headliner) === "lailusion";
       for (const [when, fits] of stats) {
         if (when === "Vs shields" ? !shieldsLit : !t[when]) continue;
-        const cands = Object.entries(row).map(([i, v]) => [Number(i), v[0]]).filter(([i]) => legendary(i) && fits(i) && !skip.has(i) && !rare.has(i) && !!k.recipes[i]);
-        const typed = cands.filter(([i]) => pureOf(i) === type);
-        const pool = (typed.length ? typed : cands.filter(([i]) => pureOf(i) === "")).sort((x, y) => y[1] - x[1] || x[0] - y[0]);
+        const scored = Object.entries(row).map(([i, v]) => [Number(i), v[0]]).filter(([i]) => legendary(i) && fits(i) && listed.has(base2(i)) && !rare.has(base2(i)) && !!k.recipes[i]).sort((x, y) => y[1] - x[1] || x[0] - y[0]);
+        const typed = scored.filter(([i]) => pureOf(i) === type);
+        const pool = typed.length ? typed : scored.filter(([i]) => pureOf(i) === "");
         if (!pool.length) continue;
-        const id = pool[0][0];
+        const open = pool.filter(([i]) => !skip.has(i));
+        if (!open.length) {
+          dataPick[when] = pool[0][0];
+          continue;
+        }
+        const id = open[0][0];
         dataPick[when] = id;
         if (![...own, ...extra].some((it) => !Array.isArray(it.augments) && itemId(it.icon) === id))
           extra.push({ name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png`, when });

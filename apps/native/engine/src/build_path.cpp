@@ -547,8 +547,11 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     static const Val lead = data("item-real-lead");
     const Val& cid = lead.get("keys").get(champ_key(js::to_string(js::coalesce(champ.get("id"), Val("")))));
     const Val row = cid.is_str() ? lead.get("champions").get(cid.str()) : Val();
-    NumSet rare;
-    for (const auto& r : arr_or_empty(champ.get("rareItems")).items()) rare.add(r.num());
+    // bought in 2%+ of its games: on the champion's own item list (itemScores) and not under 2% (rareItems), by base id
+    NumSet rare, listed;
+    for (const auto& r : arr_or_empty(champ.get("rareItems")).items()) rare.add(base(r.num()));
+    if (champ.get("itemScores").is_obj())
+      for (const auto& key : champ.get("itemScores").keys()) listed.add(base(std::stod(key)));
     int n_ap = 0, n_ad = 0;
     for (const auto& it : cat({c_items, c_rest, c_full})) {
       const std::string pt = pure_of(item_id(it.get("icon")));
@@ -565,15 +568,19 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
       for (const auto& key : row.keys()) {
         const double i = std::stod(key);
         const bool fits = kind == 0 ? has_str(tags_of(k, i), "mr") : kind == 1 ? has_str(tags_of(k, i), "armor") : kind == 2 ? HP_ITEMS.has(i) : ANTI_SHIELD.has(i);
-        if (!legendary(i) || !fits || skip.has(i) || rare.has(i) || !recipes.get(i).truthy()) continue;
+        if (!legendary(i) || !fits || !listed.has(base(i)) || rare.has(base(i)) || !recipes.get(i).truthy()) continue;
         cands.emplace_back(i, row.get(key).get(0).num());
       }
+      // neutral items only when no item of the build's type has data; with every typed answer owned, the best owned one
+      // is the pick (TS: Nico's Irelia game 2026-12-15)
       std::vector<std::pair<double, double>> pool;
       for (const auto& c : cands) if (pure_of(c.first) == type) pool.push_back(c);
       if (pool.empty()) for (const auto& c : cands) if (pure_of(c.first).empty()) pool.push_back(c);
       if (pool.empty()) continue;
       std::stable_sort(pool.begin(), pool.end(), [](const auto& x, const auto& y) { return x.second != y.second ? x.second > y.second : x.first < y.first; });
-      const double id = pool[0].first;
+      double id = -1;
+      for (const auto& c : pool) if (!skip.has(c.first)) { id = c.first; break; }
+      if (id < 0) { pick_of[when] = pool[0].first; continue; }
       pick_of[when] = id;
       bool listed = false;
       for (const auto& it : own_extra()) if (!it.get("augments").is_arr() && item_id(it.get("icon")) == id) { listed = true; break; }
