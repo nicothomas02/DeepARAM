@@ -550,6 +550,19 @@ def main():
         if k in doc["augments"]:
             raise SystemExit(f"augment key {k} is used twice")
         doc["augments"][k] = a
+    # The ability each ability augment's offer card names, per champion (tools/augment_card_slots.json, from offer
+    # screenshots; the simulator uses it with model key card_slots).
+    with open(os.path.join(HERE, "augment_card_slots.json")) as f:
+        card_slots = json.load(f)["slots"]
+    for a in doc["augments"].values():
+        cs = card_slots.get(str(a.get("id")))
+        if cs:
+            a["card_slots"] = cs
+            for k in ("confidence", "note"):
+                if k in a:
+                    a[k] = a.pop(k)
+        elif "card_slots" in a:
+            del a["card_slots"]
     modeled = sum(1 for a in doc["augments"].values() if a.get("stats") or a.get("effects"))
     print(f"{len(doc['augments'])} augments, {modeled} with an effect in the simulator")
 
