@@ -1798,10 +1798,12 @@
       const r = k?.recipes?.[id];
       if (!k || !r || !(r[2] ?? []).length || !E.buyNow) return "";
       const g = /** @type {CompGame} */ (game), gold = g.gold ?? 0;
-      const have = (r[2] ?? []).filter((c) => owned.has(c)).reduce((t, c) => t + (k.recipes[c]?.[1] ?? 0), 0);
-      const now = E.buyNow(k, id, owned, gold, g.champ);
+      // the parts' value you hold, repeats counted once each (two Long Swords for Caulfield's Warhammer: partsOwned), and
+      // the inventory itself for the engine, so a second copy of a part you hold still shows (Nico's Riven game 2026-12-15)
+      const have = Math.round(partsOwned(id) * r[1]), held = g.items.map((i) => i % 10000);
+      const now = E.buyNow(k, id, owned, gold, g.champ, undefined, held);
       if (now?.whole) return `<span class="parts" title="${esc(`Your ${Math.round(gold)} gold buys ${now.name} now`)}">${ico("up")}<span>Buy it now</span></span>`;
-      const b = now ?? E.buyNow(k, id, owned, r[1] - have - 1, g.champ);
+      const b = now ?? E.buyNow(k, id, owned, r[1] - have - 1, g.champ, undefined, held);
       if (!b || b.whole) return "";
       const ps = [b, ...(b.also ? [b.also] : [])];
       const pic = (/** @type {number} */ i) => exactIcon(i) ? `<img class="ip" src="${exactIcon(i)}" alt="" data-drop>` : "";

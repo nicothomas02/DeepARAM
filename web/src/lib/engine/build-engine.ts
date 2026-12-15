@@ -2223,35 +2223,50 @@ const PART_RANKS = (partRanksData as unknown as { champions: Record<string, Reco
 
 /** What your gold buys now toward the next item: the item itself, else the best part you can afford and, with the gold
  *  left, a second (partPick); before partPick, the priciest affordable part. antiHeal: anti-heal parts go first. */
-export function buyNow(k: Kinds, nextId: number, owned: Set<number>, gold: number, champ?: string, antiHeal?: boolean): { id: number; name: string; whole: boolean; cost?: number; also?: { id: number; name: string; cost: number } } | null {
+export function buyNow(k: Kinds, nextId: number, owned: Set<number>, gold: number, champ?: string, antiHeal?: boolean, held?: number[]): { id: number; name: string; whole: boolean; cost?: number; also?: { id: number; name: string; cost: number } } | null {
   const r = k.recipes[nextId];
   if (!r) return null;
-  const have = r[2].filter((c) => owned.has(c)).reduce((sum, c) => sum + (k.recipes[c]?.[1] ?? 0), 0);
-  if (gold >= r[1] - have) return { id: nextId, name: r[0], whole: true };
-  if (!RULES.partPick.on) {
-    const parts = r[2].filter((c) => !owned.has(c) && (k.recipes[c]?.[1] ?? 1e9) <= gold).sort((x, y) => k.recipes[y][1] - k.recipes[x][1]);
-    return parts.length ? { id: parts[0], name: k.recipes[parts[0]][0], whole: false, cost: k.recipes[parts[0]][1] } : null;
-  }
-  const tree = (id: number, acc: number[] = []): number[] => {
-    for (const c of k.recipes[id]?.[2] ?? []) if (!acc.includes(c)) { acc.push(c); tree(c, acc); }
-    return acc;
+  // The recipe as the shop sees it: each part once per time the recipe names it (Caulfield's Warhammer is two Long
+  // Swords and a Hammer), each held item used once (Nico's Riven game 2026-12-15: one Long Sword held marked both as
+  // owned, so the second never showed). `held` is the inventory with repeats; without it, `owned` (one of each).
+  type Part = { id: number; up: Part | null; held: boolean; kids: Part[] };
+  const pool = held ? held.map(ownedId) : [...owned];
+  const take = (id: number) => { const j = pool.indexOf(id); if (j < 0) return false; pool.splice(j, 1); return true; };
+  // a held item counts at the highest level it fits: the direct parts first, then inside the ones still missing
+  const grow = (id: number, up: Part | null): Part[] => {
+    const kids = (k.recipes[id]?.[2] ?? []).map((c): Part => ({ id: c, up, held: false, kids: [] }));
+    for (const x of kids) x.held = take(x.id);
+    for (const x of kids) if (!x.held) x.kids = grow(x.id, x);
+    return kids;
   };
-  const all = tree(nextId);
-  const inside = new Set(all.filter((c) => owned.has(c)).flatMap((c) => tree(c)));
+  const top = grow(nextId, null);
+  const all: Part[] = [];
+  const walk = (xs: Part[]) => { for (const x of xs) { all.push(x); walk(x.kids); } };
+  walk(top);
+  const cost = (id: number) => k.recipes[id]?.[1] ?? 0;
+  // the shop takes every held part of the tree off the price
+  const heldIn = (xs: Part[]): number => xs.reduce((sum, x) => sum + (x.held ? cost(x.id) : heldIn(x.kids)), 0);
+  if (gold >= r[1] - heldIn(top)) return { id: nextId, name: r[0], whole: true };
+  if (!RULES.partPick.on) {
+    const parts = top.filter((x) => !x.held && (k.recipes[x.id]?.[1] ?? 1e9) <= gold).sort((x, y) => cost(y.id) - cost(x.id));
+    return parts.length ? { id: parts[0].id, name: k.recipes[parts[0].id][0], whole: false, cost: cost(parts[0].id) } : null;
+  }
   // its price less the parts of it you already hold
-  const price = (c: number) => (k.recipes[c]?.[1] ?? 1e9) - tree(c).filter((x) => owned.has(x) && !inside.has(x)).reduce((sum, x) => sum + (k.recipes[x]?.[1] ?? 0), 0);
+  const price = (x: Part) => (k.recipes[x.id]?.[1] ?? 1e9) - heldIn(x.kids);
+  const under = (x: Part, a: Part) => { for (let u = x.up; u; u = u.up) if (u === a) return true; return false; };
   const rank = PART_RANKS[keyIn(PART_RANKS, champ ?? "") ?? ""]?.[String(nextId)] ?? [];
   const at = (c: number) => (rank.includes(c) ? rank.indexOf(c) : rank.length);
   const heal = (c: number) => (antiHeal && ANTI_HEAL.has(c) ? 0 : 1);
   const open = all
-    .filter((c) => !owned.has(c) && !inside.has(c) && (k.recipes[c]?.[1] ?? 0) > 0 && price(c) <= gold)
-    .sort((x, y) => heal(x) - heal(y) || at(x) - at(y) || k.recipes[y][1] - k.recipes[x][1]);
+    .filter((x) => !x.held && cost(x.id) > 0 && price(x) <= gold)
+    .sort((x, y) => heal(x.id) - heal(y.id) || at(x.id) - at(y.id) || cost(y.id) - cost(x.id));
   if (!open.length) return null;
   const first = open[0];
   const left = gold - price(first);
-  const second = open.find((c) => c !== first && !tree(first).includes(c) && !tree(c).includes(first) && price(c) <= left);
-  const out: { id: number; name: string; whole: boolean; cost?: number; also?: { id: number; name: string; cost: number } } = { id: first, name: k.recipes[first][0], whole: false, cost: price(first) };
-  if (second !== undefined) out.also = { id: second, name: k.recipes[second][0], cost: price(second) };
+  // a second part beside it: another place in the recipe (the same item again counts: the second Long Sword)
+  const second = open.find((x) => x !== first && !under(x, first) && !under(first, x) && price(x) <= left);
+  const out: { id: number; name: string; whole: boolean; cost?: number; also?: { id: number; name: string; cost: number } } = { id: first.id, name: k.recipes[first.id][0], whole: false, cost: price(first) };
+  if (second !== undefined) out.also = { id: second.id, name: k.recipes[second.id][0], cost: price(second) };
   return out;
 }
 
@@ -4259,7 +4274,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       gold -= tearCost;
       applied("tearEarly");
     }
-    const buy = buyNow(k, itemId(next[0].icon), owned, gold, game.champ, buyAnti);
+    const buy = buyNow(k, itemId(next[0].icon), owned, gold, game.champ, buyAnti, game.items ?? []);
     if (buy) {
       if (!buy.whole && RULES.partPick.on) applied("partPick");
       tips.push(buyTipOf(buy));
@@ -4331,7 +4346,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const mid = !done;
     const paid = pick.reduce((sum, id) => sum + (id === STAT_BONUS ? 750 : 500), 0);
     if (mid && buyTip && !fullSwap && paid > gold - spent) {
-      const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti);
+      const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti, game.items ?? []);
       tips.splice(tips.indexOf(buyTip), 1, ...(b ? [buyTipOf(b)] : []));
     }
     for (const id of pick)

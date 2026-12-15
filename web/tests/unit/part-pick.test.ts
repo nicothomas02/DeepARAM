@@ -42,4 +42,35 @@ describe("partPick: parts to buy toward the next item", () => {
     expect(b?.id).toBe(3113);
     expect(b?.cost).toBe(500);
   });
+
+  // Nico's Riven game 2026-12-15: "next item components were incomplete", parts that repeat in a recipe (Caulfield's
+  // Warhammer is Long Sword + Glowing Mote + Long Sword)
+  it("counts a part the recipe names twice once per copy you hold", async () => {
+    const k = (await feed(kindsGET)) as Kinds;
+    expect(k.recipes[3133][2].filter((c) => c === 1036)).toHaveLength(2);
+    // nothing held, 700 gold: both Long Swords, side by side
+    const two = buyNow(k, 3133, new Set(), 700, undefined, false, []);
+    expect([two?.id, two?.also?.id]).toEqual([1036, 1036]);
+    // one Long Sword held: the second one still shows (one of each held hid it)
+    const one = buyNow(k, 3133, new Set([1036]), 400, undefined, false, [1036]);
+    expect(one?.id).toBe(1036);
+    // both held: what's left is the Glowing Mote, and the shop takes both swords off the price
+    const both = buyNow(k, 3133, new Set([1036]), 300, undefined, false, [1036, 1036]);
+    expect(both?.id).toBe(2022);
+    expect(buyNow(k, 3133, new Set([1036]), k.recipes[3133][1] - 700, undefined, false, [1036, 1036])?.whole).toBe(true);
+  });
+
+  it("takes parts held inside a missing part off the price", async () => {
+    const k = (await feed(kindsGET)) as Kinds;
+    // Eclipse: Caulfield's Warhammer + Pickaxe + Long Sword. Holding two Long Swords: one fills Eclipse's own Long Sword,
+    // the other goes into the Caulfield's, so the Warhammer costs one sword less
+    const b = buyNow(k, 6692, new Set([1036]), 2000, undefined, false, [1036, 1036]);
+    const cauld = k.recipes[3133][1] - k.recipes[1036][1];
+    expect(b?.whole).toBe(false);
+    expect([b?.id, b?.also?.id]).toContain(3133);
+    const c = b?.id === 3133 ? b.cost : b?.also?.cost;
+    expect(c).toBe(cauld);
+    const full = k.recipes[6692][1] - 2 * k.recipes[1036][1];
+    expect(buyNow(k, 6692, new Set([1036]), full, undefined, false, [1036, 1036])?.whole).toBe(true);
+  });
 });

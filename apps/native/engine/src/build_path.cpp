@@ -1524,37 +1524,59 @@ const NumSet& BP_ANTI_HEAL() {
   return s;
 }
 
-Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, const std::string& champ, bool anti_heal) {
+Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, const std::string& champ, bool anti_heal, const Ids* held) {
   const Val recipes = k.get("recipes");
   const Val r = recipes.get(next_id);
   if (!r.truthy()) return Val(nullptr);
-  double have = 0;
-  for (const auto& c : r.get(2).items())
-    if (owned.has(c.num())) have = have + js::coalesce(recipes.get(c.num()).get(1), Val(0)).num();
-  if (gold >= r.get(1).num() - have) return Val::obj({{"id", next_id}, {"name", r.get(0)}, {"whole", true}});
+  // TS buyNow: the recipe as the shop sees it, each part once per time the recipe names it, each held item used once
+  // (held: the inventory with repeats; without it, owned, one of each)
+  struct Part { double id; int up; bool held; std::vector<int> kids; };
+  std::vector<Part> parts;
+  Ids pool;
+  if (held) for (double i : *held) pool.push_back(owned_id(i));
+  else pool = owned.list();
+  auto take = [&](double id) {
+    auto it = std::find(pool.begin(), pool.end(), id);
+    if (it == pool.end()) return false;
+    pool.erase(it);
+    return true;
+  };
+  std::function<std::vector<int>(double, int)> grow = [&](double id, int up) {
+    std::vector<int> kids;
+    for (const auto& c : js::coalesce(recipes.get(id).get(2), Val::arr()).items()) {
+      parts.push_back(Part{c.num(), up, false, {}});
+      kids.push_back(static_cast<int>(parts.size()) - 1);
+    }
+    for (int x : kids) parts[x].held = take(parts[x].id);
+    for (int x : kids)
+      if (!parts[x].held) { std::vector<int> g = grow(parts[x].id, x); parts[x].kids = g; }
+    return kids;
+  };
+  const std::vector<int> top = grow(next_id, -1);
+  std::vector<int> all;
+  std::function<void(const std::vector<int>&)> walk = [&](const std::vector<int>& xs) {
+    for (int x : xs) { all.push_back(x); walk(parts[x].kids); }
+  };
+  walk(top);
+  auto cost = [&](double id) { return js::coalesce(recipes.get(id).get(1), Val(0)).num(); };
+  std::function<double(const std::vector<int>&)> held_in = [&](const std::vector<int>& xs) {
+    double sum = 0;
+    for (int x : xs) sum = sum + (parts[x].held ? cost(parts[x].id) : held_in(parts[x].kids));
+    return sum;
+  };
+  if (gold >= r.get(1).num() - held_in(top)) return Val::obj({{"id", next_id}, {"name", r.get(0)}, {"whole", true}});
   if (!rule("partPick")) {
-    js::Arr parts;
-    for (const auto& c : r.get(2).items())
-      if (!owned.has(c.num()) && js::coalesce(recipes.get(c.num()).get(1), Val(1e9)).num() <= gold) parts.push_back(c);
-    js::sort_by(parts, [&](const Val& x, const Val& y) { return recipes.get(y.num()).get(1).num() - recipes.get(x.num()).get(1).num(); });
-    if (parts.empty()) return Val(nullptr);
-    return Val::obj({{"id", parts[0]}, {"name", recipes.get(parts[0].num()).get(0)}, {"whole", false}, {"cost", recipes.get(parts[0].num()).get(1)}});
+    std::vector<int> direct;
+    for (int x : top)
+      if (!parts[x].held && js::coalesce(recipes.get(parts[x].id).get(1), Val(1e9)).num() <= gold) direct.push_back(x);
+    std::stable_sort(direct.begin(), direct.end(), [&](int x, int y) { return cost(parts[y].id) - cost(parts[x].id) < 0; });
+    if (direct.empty()) return Val(nullptr);
+    const double id = parts[direct[0]].id;
+    return Val::obj({{"id", id}, {"name", recipes.get(id).get(0)}, {"whole", false}, {"cost", cost(id)}});
   }
-  std::function<void(double, Ids&)> grow = [&](double id, Ids& acc) {
-    for (const auto& c : js::coalesce(recipes.get(id).get(2), Val::arr()).items())
-      if (std::find(acc.begin(), acc.end(), c.num()) == acc.end()) { acc.push_back(c.num()); grow(c.num(), acc); }
-  };
-  auto tree = [&](double id) { Ids acc; grow(id, acc); return acc; };
-  auto in = [](const Ids& xs, double x) { return std::find(xs.begin(), xs.end(), x) != xs.end(); };
-  const Ids all = tree(next_id);
-  NumSet inside;
-  for (double c : all) if (owned.has(c)) for (double x : tree(c)) inside.add(x);
   // its price less the parts of it you already hold
-  auto price = [&](double c) {
-    double held = 0;
-    for (double x : tree(c)) if (owned.has(x) && !inside.has(x)) held = held + js::coalesce(recipes.get(x).get(1), Val(0)).num();
-    return js::coalesce(recipes.get(c).get(1), Val(1e9)).num() - held;
-  };
+  auto price = [&](int x) { return js::coalesce(recipes.get(parts[x].id).get(1), Val(1e9)).num() - held_in(parts[x].kids); };
+  auto under = [&](int x, int a) { for (int u = parts[x].up; u >= 0; u = parts[u].up) if (u == a) return true; return false; };
   static const Val ranks = data("part-ranks").get("champions");
   const Val rank = js::coalesce(ranks.get(key_in_or(ranks, champ)).get(js::num_str(next_id)), Val::arr());
   auto at = [&](double c) {
@@ -1563,24 +1585,25 @@ Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, con
     return static_cast<double>(rank.items().size());
   };
   auto heal = [&](double c) { return anti_heal && BP_ANTI_HEAL().has(c) ? 0.0 : 1.0; };
-  Ids open;
-  for (double c : all)
-    if (!owned.has(c) && !inside.has(c) && js::coalesce(recipes.get(c).get(1), Val(0)).num() > 0 && price(c) <= gold) open.push_back(c);
-  js::sort_by(open, [&](double x, double y) {
-    const double h = heal(x) - heal(y);
-    if (h != 0) return h;
-    const double a = at(x) - at(y);
-    if (a != 0) return a;
-    return recipes.get(y).get(1).num() - recipes.get(x).get(1).num();
+  std::vector<int> open;
+  for (int x : all)
+    if (!parts[x].held && cost(parts[x].id) > 0 && price(x) <= gold) open.push_back(x);
+  std::stable_sort(open.begin(), open.end(), [&](int x, int y) {
+    const double h = heal(parts[x].id) - heal(parts[y].id);
+    if (h != 0) return h < 0;
+    const double a = at(parts[x].id) - at(parts[y].id);
+    if (a != 0) return a < 0;
+    return cost(parts[y].id) - cost(parts[x].id) < 0;
   });
   if (open.empty()) return Val(nullptr);
-  const double first = open[0];
+  const int first = open[0];
   const double left = gold - price(first);
-  const Ids firstTree = tree(first);
-  Val out = Val::obj({{"id", first}, {"name", recipes.get(first).get(0)}, {"whole", false}, {"cost", price(first)}});
-  for (double c : open) {
-    if (c != first && !in(firstTree, c) && !in(tree(c), first) && price(c) <= left) {
-      out.set("also", Val::obj({{"id", c}, {"name", recipes.get(c).get(0)}, {"cost", price(c)}}));
+  const double fid = parts[first].id;
+  Val out = Val::obj({{"id", fid}, {"name", recipes.get(fid).get(0)}, {"whole", false}, {"cost", price(first)}});
+  for (int x : open) {
+    if (x != first && !under(x, first) && !under(first, x) && price(x) <= left) {
+      const double id = parts[x].id;
+      out.set("also", Val::obj({{"id", id}, {"name", recipes.get(id).get(0)}, {"cost", price(x)}}));
       break;
     }
   }
