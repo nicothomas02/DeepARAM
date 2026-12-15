@@ -33,11 +33,13 @@ describe("Augment items", () => {
     const apex = augmentItemList(1002)!;
     for (const i of [...apex.items, ...apex.unranked]) expect(withCd.has(i.id % 10000), i.name).toBe(true);
     expect(apex.items.map((i) => i.name)).not.toContain("Warmog's Armor");
-    // Nico 2026-12-06: "see if the ones between fights can be ranked": Zhonya's and Heartsteel now rank, marked
-    // Projected (back for more fights, from real fight gaps); only cooldowns the simulator doesn't model stay unranked.
+    // Nico 2026-12-06: "see if the ones between fights can be ranked": Zhonya's and Heartsteel now rank; Zhonya's is
+    // marked Projected (back for more fights, from real fight gaps). Since the 16.24 tables Heartsteel's stacks are
+    // scored inside the fight, so it ranks either way; only cooldowns the simulator doesn't model stay unranked.
     const projected = apex.items.filter((i) => i.projected).map((i) => i.name);
     expect(projected).toContain("Zhonya's Hourglass");
-    expect(projected).toContain("Heartsteel");
+    expect(apex.items.map((i) => i.name)).toContain("Heartsteel");
+    expect(apex.unranked.map((i) => i.name)).not.toContain("Heartsteel");
     expect(apex.unranked.map((i) => i.name)).not.toContain("Zhonya's Hourglass");
   });
 
