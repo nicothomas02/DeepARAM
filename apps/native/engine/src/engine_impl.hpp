@@ -290,6 +290,8 @@ struct EnemyStats {
   std::array<double, 3> got{}, usual{};
 };
 std::optional<EnemyStats> enemy_stats(const Val& enemies, double level = 18);
+/** hasFightStats(): any enemy counts fight stats beyond its printed ones (enemyFightStats). */
+bool has_fight_stats(const Val& enemies, double level = 18);
 /** penSecond(): {id, slot, why} or null. `from` defaults to finished + 1. */
 /** PEN_STAT[id]: 1 armor, 2 magic resist, 0 not a pen item. */
 int pen_stat(double id);

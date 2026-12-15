@@ -302,7 +302,15 @@ def pairs(trials, extra):
                                             "games": j[6], "champ_games": j[9], "without": b, "with": f}
 
     with ThreadPoolExecutor(os.cpu_count()) as ex:
-        rows = [r for r in ex.map(run, jobs) if r]
+        done = list(ex.map(run, jobs))
+    rows = [r for r in done if r]
+    # A simulator run that fails (an unknown item or augment key, a crash) drops its pair from the fit. Say how many and
+    # which champions, so a whole champion falling out never reads as "no change" (knob trials, 2026-12-14).
+    failed = [j for j, r in zip(jobs, done) if not r]
+    if failed:
+        champs = sorted({j[0] for j in failed})
+        print(f"::warning::calibration: {len(failed)} of {len(jobs)} simulator pairs failed and were left out "
+              f"({len(champs)} champions: {', '.join(champs[:12])}{' ...' if len(champs) > 12 else ''})", file=sys.stderr)
     return patch, rows
 
 

@@ -24,7 +24,8 @@ import math
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PATCHES = ["16.21", "16.22", "16.23"]
+from common import aramhex_patches  # noqa: E402
+PATCHES = aramhex_patches(3)
 FLASH, GHOST, HEAL, BARRIER, IGNITE, MARK = 4, 6, 7, 21, 14, 32
 
 # Kit templates (web/src/components/champion/FewPlayers.tsx holds the same English text; translations in
@@ -176,7 +177,7 @@ def main():
     }
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rare_spell_reasons.json")
     with open(path, "w") as f:
-        json.dump({"meta": meta, "champions": out}, f, indent=1)
+        json.dump({"patches": PATCHES, "meta": meta, "champions": out}, f, indent=1)
         f.write("\n")
     for a, r in out.items():
         print(f"{a:12} {r['verdict']:6} {r['edge']:+.1f}±{r['se']} {r['template']}")

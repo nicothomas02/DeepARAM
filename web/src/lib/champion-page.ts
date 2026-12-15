@@ -40,6 +40,7 @@ import {
   transformsInto,
 } from "./items";
 import { repoHas, repoPath, readRepoJson } from "./repo-data";
+import { aramhexHistory } from "./aramhex-real";
 import { matesOf, type Mate } from "./duos";
 import { MIN_PAIR_PICK } from "./duo-pick";
 import { officialStyleLabels } from "./build-tags";
@@ -63,6 +64,17 @@ const RABADONS = 3089;
 /** data/estimates/augment_free.json: champion id -> start | hold -> item -> [augment-driven share, win-rate points]. */
 type AugmentFree = Record<string, Record<"start" | "hold", Record<string, [number, number]>>>;
 let augmentFreeCache: AugmentFree | null | undefined;
+/** situationOffset (hidden-issue sweep 2026-12-14, Nico "Fix all these", default "apply the anti-heal selection offset
+ *  to DeepScore"): anti-heal is bought into harder games (enemy healers and shields), so its win rate reads lower than
+ *  the item is worth. An item that applies Wounds (its shop text) takes the selection-bias scan's clear offset
+ *  (research/selection-bias/item-situation-offsets-clear.json: shift z >= 3, or >= 2 with both archive halves
+ *  agreeing), in win-rate points, on its win rate before its DeepScore, as the engine's real lead already does
+ *  (research/calibration/real_lead.py): Morellonomicon +2.0, Mortal Reminder +2.1, Thornmail +1.9. Shown win rates
+ *  stay the real ones. Since 2026-12-14 (card default "Yes, all measured items", one general rule rather than an
+ *  anti-heal exception) every item in that file takes its offset: also Randuin's +3.6 (bought into crit teams), Blade of
+ *  the Ruined King +1.4 (into tanks) and Rabadon's -0.9 (bought when ahead). */
+const SITUATION = (readRepoJson<{ offsets: Record<string, { offset: number }> }>("research/selection-bias/item-situation-offsets-clear.json")?.offsets ?? {}) as Record<string, { offset: number }>;
+export const situationOffset = (item: number): number => SITUATION[String(item % 10000)]?.offset ?? 0;
 const augmentFreeOf = (id: number) =>
   (augmentFreeCache === undefined
     ? (augmentFreeCache = readRepoJson<{ champions: AugmentFree }>("data/estimates/augment_free.json")?.champions ?? null)
@@ -591,6 +603,27 @@ export function tabDeepCore(alias: string, b: Pick<BuildOption, "style" | "core"
 /** Share of the champion's players an item needs to fill a later slot of the Recommended card path (Nico 2026-12-04:
  *  2% for now, may change). */
 export const RECOMMENDED_MIN_PICK = 0.02;
+/** pickFloorBuffer: an item that met RECOMMENDED_MIN_PICK on the previous AramHex patch keeps its place down to 90% of it
+ *  (1.8%); one that didn't needs 110% (2.2%) to come in; no earlier patch: the plain floor. So a share wobbling around
+ *  2% between patches doesn't flip a build (hidden-issue sweep 2026-12-14: Varus Yun Tal 2.12%, Riven Voltaic 2.09%,
+ *  Tahm Kench Void Staff 1.94% on the edge; Nico: "Fix all these"). Same floor on the card, style contenders and the
+ *  apps' rare-item list. */
+export const PICK_FLOOR_BUFFER = 0.1;
+type HexItems = Record<string, { all: [number, number]; items: Record<string, [number, number]> }>;
+let prevHex: HexItems | null | undefined;
+/** The champion's held share of an item on the AramHex patch before the newest own one (undefined: no such patch). */
+export function previousShare(champ: number | string, item: number): number | undefined {
+  if (prevHex === undefined) prevHex = aramhexHistory<HexItems>("items", 1)[1]?.table ?? null;
+  const t = prevHex?.[String(typeof champ === "number" ? champ : IDS[champ])];
+  if (!t?.all?.[0]) return undefined;
+  const g = t.items[String(item)]?.[0] ?? t.items[String(item % 10000)]?.[0] ?? 0;
+  return g / t.all[0];
+}
+/** The pick floor an item must meet on this champion (RECOMMENDED_MIN_PICK with pickFloorBuffer). */
+export function recommendedFloor(champ: number | string, item: number, floor = RECOMMENDED_MIN_PICK): number {
+  const prev = previousShare(champ, item);
+  return prev === undefined ? floor : prev >= floor ? floor * (1 - PICK_FLOOR_BUFFER) : floor * (1 + PICK_FLOOR_BUFFER);
+}
 /** A card swap's replacement (card-slot-swaps.json) may be a 1-2% item: the swap file lets one in only when its real lead
  *  is 3+ standard errors and 2+ pts on augment-free games (Nico 2026-12-11: "If win rate is significantly higher for some
  *  low pr items around 1-2%, can they be used?"; owner archive +3.6 +- 8.7 pts vs the card item, research/card-slots). */
@@ -644,6 +677,7 @@ export function championPage(alias: string): ChampionPage | null {
       .filter((r) => r.items.every((i) => all.has(i) && !rewards.has(i)))
       .map((r) => ({
         ...pushOf(r.items, kind),
+        ...(kind === "hold" && r.items.length === 1 && situationOffset(r.items[0]) ? { situation: situationOffset(r.items[0]) } : {}),
         items: r.items,
         ...rated(r.win_rate, r.pick_rate),
         ...(r.games ? { games: r.games } : {}),
@@ -920,7 +954,7 @@ export function championPage(alias: string): ChampionPage | null {
     // 5th and 6th items from, so they clear the own-item bar (OWN_ITEM_SHARE): Death's Dance, 0.2% of Kassadin's
     // games, came 6th after his Manamune core.
     const floor = Math.max(minPick, row.items.some(unseen) ? OWN_ITEM_SHARE : 0);
-    const picked = (id: number) => !floor || (single.find((r) => r.items[0] === id)?.pickRate ?? 0) >= floor;
+    const picked = (i: number) => !floor || (single.find((r) => r.items[0] === i)?.pickRate ?? 0) >= (floor === RECOMMENDED_MIN_PICK ? recommendedFloor(id, i) : floor);
     const fits = (id: number) => critOk(id) && picked(id);
     const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
     const poolWhole = afterCore(row, single, full, false, true).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
@@ -960,17 +994,33 @@ export function championPage(alias: string): ChampionPage | null {
     return { ...row, later: [...shown, ...whole], ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };
   };
   // Share of the champion's typed legendary buys that are AP and AD (also gates augment -> item tips, pairFits).
-  const typeShare = (() => {
+  // The type, style and crit shares gate items at TYPE_MIN (3%). gateBuffer: a share within PICK_FLOOR_BUFFER of the gate
+  // keeps the side it was on the previous AramHex patch (pickFloorBuffer's idea), so a share wobbling around 3% doesn't flip
+  // the gate between patches (hidden-issue sweep 2026-12-14: Irelia crit 2.7%, Fiora 2.9%, Camille 3.1%).
+  const pickNow = (r: ItemRow) => r.pickRate;
+  const pickBefore = (r: ItemRow) => previousShare(id, r.items[0]) ?? NaN;
+  const gate = (now: number, before: number) => {
+    if (!Number.isFinite(before) || Math.abs(now - TYPE_MIN) > TYPE_MIN * PICK_FLOOR_BUFFER) return now;
+    if (before >= TYPE_MIN && now < TYPE_MIN) return TYPE_MIN;
+    if (before < TYPE_MIN && now >= TYPE_MIN) return Math.round((TYPE_MIN - 0.001) * 1000) / 1000;
+    return now;
+  };
+  const typeShareOf = (pick: (r: ItemRow) => number) => {
     const AD = ["ad", "crit", "lethality", "onhit", "ability_ad"], AP = ["ap", "ap_onhit"];
     const n = { ap: 0, ad: 0 };
     for (const r of single) {
       if (r.tier !== "legendary") continue;
       const ro = itemRoles(r.items[0]);
       const ap = ro.some((x) => AP.includes(x)), ad = ro.some((x) => AD.includes(x));
-      if (ap !== ad) n[ap ? "ap" : "ad"] += r.pickRate;
+      if (ap !== ad) n[ap ? "ap" : "ad"] += pick(r) || 0;
     }
     const t = n.ap + n.ad;
     return t ? { ap: Math.round((n.ap / t) * 1000) / 1000, ad: Math.round((n.ad / t) * 1000) / 1000 } : { ap: 0, ad: 0 };
+  };
+  const typeShare = (() => {
+    const now = typeShareOf(pickNow), before = typeShareOf(pickBefore);
+    const had = single.some((r) => r.tier === "legendary" && Number.isFinite(pickBefore(r)));
+    return had ? { ap: gate(now.ap, before.ap), ad: gate(now.ad, before.ad) } : now;
   })();
   // Augment-triggered swaps for a core (lib/augment-swaps.ts augmentSwaps): rule-based tips, labelled as such.
   const legendaryPool = single.filter((r) => r.tier === "legendary");
@@ -1171,7 +1221,7 @@ export function championPage(alias: string): ChampionPage | null {
       for (const [k, i0] of (a.core ?? []).entries()) {
         const i = bought(i0);
         const s = freeOf(i);
-        if (!s || s.pick < RECOMMENDED_MIN_PICK) return null;
+        if (!s || s.pick < recommendedFloor(id, i)) return null;
         const slot = slots[k];
         const j = path[Math.min(path.length, slot) - 1];
         const t = boughtForm(j) === boughtForm(i) ? null : freeOf(j);
@@ -1185,7 +1235,9 @@ export function championPage(alias: string): ChampionPage | null {
       return m >= 0.01 && m >= 2 * se ? m : null;
     };
     return archetypes
-      .filter((a) => a.niche && !a.variant && a.share >= STYLE_CONTEND_SHARE && a.style !== mainArch?.style)
+      // any other style, not only niche ones (hidden-issue sweep 2026-12-14: Shaco's AP build, 45% of his games, never
+      // contended with his lethality card, though its tab scored 66 to 41; Nico: "Fix all these")
+      .filter((a) => !a.variant && a.share >= STYLE_CONTEND_SHARE && a.style !== mainArch?.style)
       .map((a) => ({ style: a.style, lead: lead(a) }))
       .filter((x): x is { style: string; lead: number } => x.lead !== null)
       .sort((x, y) => y.lead - x.lead)[0]?.style ?? null;
@@ -1242,7 +1294,7 @@ export function championPage(alias: string): ChampionPage | null {
           const augs = a.niche ? [...(a.triggers ?? [])] : Object.values(a.augments ?? {}).flat();
           const nicheOf = a.niche
             ? { niche: true, triggers: a.triggers ?? [], ...(a.style === contender ? { contends: true } : {}), ...(a.played ? { played: true } : {}), ...(a.variant ? { base: a.base, variant: a.variant, reason: a.reason, sim: a.sim } : {}) }
-            : {};
+            : a.style === contender ? { contends: true } : {};
           if (a === mainArch)
             return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
               core: core[0], itemStyle: pathStyle(tabPath(core[0]), labelRoles, a.style), start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
@@ -1325,25 +1377,35 @@ export function championPage(alias: string): ChampionPage | null {
     // Per style (Nico 2026-11-28 replay: one Infinity Edge switched Karthus and Shyvana to crit, Scopier Weapons gave
     // Twisted Fate lethality; their damage type passed, the style itself is 0.2-2% of their buys).
     styleShare: (() => {
-      const n: Record<string, number> = { crit: 0, onhit: 0, lethality: 0, ap: 0, fighter: 0 };
-      let t = 0;
-      for (const r of single) {
-        if (r.tier !== "legendary") continue;
-        const st = itemStyles(itemRoles(r.items[0]));
-        if (!st.length) continue;
-        t += r.pickRate;
-        for (const x of st) n[x] += r.pickRate;
-      }
-      return Object.fromEntries(Object.entries(n).map(([x, v]) => [x, t ? Math.round((v / t) * 1000) / 1000 : 0]));
+      const of = (pick: (r: ItemRow) => number) => {
+        const n: Record<string, number> = { crit: 0, onhit: 0, lethality: 0, ap: 0, fighter: 0 };
+        let t = 0;
+        for (const r of single) {
+          if (r.tier !== "legendary") continue;
+          const st = itemStyles(itemRoles(r.items[0]));
+          if (!st.length) continue;
+          const p0 = pick(r) || 0;
+          t += p0;
+          for (const x of st) n[x] += p0;
+        }
+        return t ? Object.fromEntries(Object.entries(n).map(([x, v]) => [x, Math.round((v / t) * 1000) / 1000])) : null;
+      };
+      const now = of(pickNow) ?? { crit: 0, onhit: 0, lethality: 0, ap: 0, fighter: 0 }, before = of(pickBefore);
+      return before ? Object.fromEntries(Object.entries(now).map(([x, v]) => [x, gate(v, before[x])])) : now;
     })(),
     critShare: (() => {
-      let c = 0, t = 0;
-      for (const r of single) {
-        if (r.tier !== "legendary") continue;
-        t += r.pickRate;
-        if (itemRoles(r.items[0]).includes("crit")) c += r.pickRate;
-      }
-      return t ? Math.round((c / t) * 1000) / 1000 : 0;
+      const of = (pick: (r: ItemRow) => number) => {
+        let c = 0, t = 0;
+        for (const r of single) {
+          if (r.tier !== "legendary") continue;
+          const p0 = pick(r) || 0;
+          t += p0;
+          if (itemRoles(r.items[0]).includes("crit")) c += p0;
+        }
+        return t ? Math.round((c / t) * 1000) / 1000 : NaN;
+      };
+      const now = of(pickNow);
+      return Number.isFinite(now) ? gate(now, of(pickBefore)) : 0;
     })(),
     // The champion's own finished legendaries with OWN_ITEM_MIN+ games and OWN_ITEM_SHARE+ of its games, most bought first: a build switch (an augment
     // or an owned item of another type) re-plans from these only, never from other champions' builds (Nico 2026-11-29:
