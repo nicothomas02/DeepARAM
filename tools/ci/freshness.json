@@ -31,7 +31,8 @@
       "item-sim.json": "web/scripts/build_item_sim.py"
     },
     "accept": {
-      "kit_relations.json": "research only: nothing on the site, the engine or the apps reads it"
+      "kit_relations.json": "research only: nothing on the site, the engine or the apps reads it",
+      "item-purpose.json": "kept on the 16.23 weights on purpose (#1394): the 16.24 refit (research/item-purpose/fit-16.24.json) fits worse held-out, and moving to it re-pins 18 locked build verdicts, which needs Nico"
     }
   }
 }
