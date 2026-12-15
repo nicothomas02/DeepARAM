@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildOrder, buildTabStyles, championPage, OWN_ITEM_SHARE, RECOMMENDED_MIN_PICK, scoreRows, STYLE_CONTEND_SHARE } from "@/lib/champion-page";
+import { buildOrder, buildTabStyles, championPage, OWN_ITEM_SHARE, PICK_FLOOR_BUFFER, previousShare, RECOMMENDED_MIN_PICK, recommendedFloor, scoreRows, STYLE_CONTEND_SHARE, situationOffset } from "@/lib/champion-page";
 import cardSlotSwaps from "@/data/card-slot-swaps.json";
 import championIds from "@/data/champion-ids.json";
 import { champList } from "@/lib/champions";
@@ -372,7 +372,7 @@ describe("recommended card path (Nico 2026-12-04: popular but not good gives way
     for (const a of ["Jinx", "Caitlyn", "Ahri", "Tristana"]) {
       const rec = championPage(a)?.recommended;
       const swapped = new Set(Object.values(swaps[String((championIds as Record<string, number>)[a])] ?? {}));
-      for (const r of rec?.core.full ?? []) expect(r.pickRate, `${a} ${r.items[0]}`).toBeGreaterThanOrEqual(swapped.has(r.items[0] % 10000) ? OWN_ITEM_SHARE : RECOMMENDED_MIN_PICK);
+      for (const r of rec?.core.full ?? []) expect(r.pickRate, `${a} ${r.items[0]}`).toBeGreaterThanOrEqual(swapped.has(r.items[0] % 10000) ? OWN_ITEM_SHARE : recommendedFloor(a, r.items[0]));
     }
   });
 });
@@ -455,7 +455,7 @@ describe("a well-played style whose items clearly win more takes the default (st
       expect(c[0].share, alias).toBeGreaterThanOrEqual(STYLE_CONTEND_SHARE);
       for (const i of c[0].core.items) {
         const r = p.items.find((x) => x.items.length === 1 && x.items[0] === i);
-        expect(r?.pickRate ?? 0, `${alias} ${i}`).toBeGreaterThanOrEqual(RECOMMENDED_MIN_PICK);
+        expect(r?.pickRate ?? 0, `${alias} ${i}`).toBeGreaterThanOrEqual(recommendedFloor(alias, i));
       }
     }
     expect(n).toBeGreaterThan(0);
@@ -486,5 +486,30 @@ describe("augment-driven cores", () => {
     const [share, points] = free[String(championIds.Qiyana)].hold["6657"];
     expect(share).toBeGreaterThan(0.5);
     expect(points).toBeGreaterThan(3);
+  });
+});
+
+// pickFloorBuffer (hidden-issue sweep 2026-12-14): the 2% floor keeps the side an item was on last patch within 10% of it.
+describe("situation offsets", () => {
+  it("gives every measured item its selection offset and nothing to the rest", () => {
+    const clear = readRepoJson<{ offsets: Record<string, { offset: number }> }>("research/selection-bias/item-situation-offsets-clear.json")!.offsets;
+    expect(Object.keys(clear).length).toBeGreaterThan(0);
+    for (const [id, o] of Object.entries(clear)) expect(situationOffset(Number(id))).toBe(o.offset);
+    // owned forms map to the base item; an unmeasured item gets none
+    expect(situationOffset(223165)).toBe(clear["3165"].offset);
+    expect(situationOffset(3031)).toBe(0);
+  });
+});
+
+describe("pick floor buffer", () => {
+  it("lets last patch's 2%+ items stay down to 1.8% and asks new ones for 2.2%", () => {
+    // Tahm Kench's Heartsteel: held by most of his players every patch
+    expect(previousShare("TahmKench", 3084)).toBeGreaterThan(RECOMMENDED_MIN_PICK);
+    expect(recommendedFloor("TahmKench", 3084)).toBeCloseTo(RECOMMENDED_MIN_PICK * (1 - PICK_FLOOR_BUFFER), 6);
+    // an item his players never held
+    expect(recommendedFloor("TahmKench", 3040)).toBeCloseTo(RECOMMENDED_MIN_PICK * (1 + PICK_FLOOR_BUFFER), 6);
+    // a champion id works as well as its alias; an unknown champion keeps the plain floor
+    expect(recommendedFloor(223, 3084)).toBe(recommendedFloor("TahmKench", 3084));
+    expect(recommendedFloor("NotAChampion", 3084)).toBe(RECOMMENDED_MIN_PICK);
   });
 });

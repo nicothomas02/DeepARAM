@@ -85,7 +85,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 import buySlot from "@/data/item-buy-slot.json";
 
@@ -304,6 +304,40 @@ describe("build engine", () => {
     expect(p.rules).toContain("enemyAnswers");
     // not without the enemy team it answers
     expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Garen", "Darius"]), taken: [] }).swaps.map((s) => itemId(s.item.icon))).not.toContain(3091);
+  });
+
+  it("plans around the build's own damage type, not the champion's damage share (buildMagic)", () => {
+    // the fixture's AD crit path on a champion whose share says magic (AP Miss Fortune, crit Sylas): the path decides
+    const k2 = { ...kinds, champions: { ...kinds.champions, ashe: 0.9 } } as Kinds;
+    const p = plan({ champ, kinds: k2, picks, fit, game: game(["Garen", "Darius"]), taken: [] });
+    expect(p.rules).toContain("buildMagic");
+    // the share agrees with the path: nothing to say
+    expect(plan({ champ, kinds, picks, fit, game: game(["Garen", "Darius"]), taken: [] }).rules).not.toContain("buildMagic");
+    // off: the champion's share as before
+    RULES.buildMagic.on = false;
+    try { expect(plan({ champ, kinds: k2, picks, fit, game: game(["Garen", "Darius"]), taken: [] }).rules).not.toContain("buildMagic"); } finally { RULES.buildMagic.on = true; }
+  });
+
+  it("counts enemy fight stats: Jak'Sho's combat resists and the enemy's augments (enemyFightStats)", () => {
+    const plain = enemyStats([{ champ: "Garen", items: [3065], level: 18 }])!;
+    const jak = enemyStats([{ champ: "Garen", items: [6665], level: 18 }])!;
+    const forted = enemyStats([{ champ: "Garen", items: [3065], level: 18, augments: [3265] }])!;
+    // Jak'Sho raises bonus armor and MR for the share of a fight it is up; the usual team stays items only
+    expect(jak.got[1]).toBeGreaterThan(enemyStats([{ champ: "Garen", items: [], level: 18 }])!.got[1]);
+    expect(jak.usual).toEqual(plain.usual);
+    // Force of Nature: +70 magic resist once its 8 stacks are up, for the rest of an average fight
+    const fon = enemyStats([{ champ: "Garen", items: [4401], level: 18 }])!, bare = enemyStats([{ champ: "Garen", items: [], level: 18 }])!;
+    expect(fon.got[2]).toBeGreaterThan(bare.got[2] + 55 + 30);
+    // Fortified: +20 armor and 25% bonus armor; MR unchanged
+    expect(forted.got[1]).toBeGreaterThan(plain.got[1] + 20);
+    expect(forted.got[2]).toBeCloseTo(plain.got[2], 6);
+    expect(hasFightStats([{ champ: "Garen", items: [], level: 18, augments: [3265] }])).toBe(true);
+    expect(hasFightStats([{ champ: "Garen", items: [3065], level: 18 }])).toBe(false);
+    RULES.enemyFightStats.on = false;
+    try {
+      expect(enemyStats([{ champ: "Garen", items: [3065], level: 18, augments: [3265] }])!.got).toEqual(plain.got);
+      expect(hasFightStats([{ champ: "Garen", items: [6665], level: 18, augments: [3265] }])).toBe(false);
+    } finally { RULES.enemyFightStats.on = true; }
   });
 
   it("swaps in a proven counter for the last open slot vs a magic-heavy team", () => {
