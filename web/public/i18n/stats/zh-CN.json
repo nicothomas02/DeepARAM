@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "你的回放保存在你电脑上的 DeepARAM 应用里。请在应用中打开此标签页，或在应用运行时用那台电脑上的浏览器打开。",
  "Look again": "再找一次",
  "Open in its own window →": "在单独窗口中打开 →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "来自你私有源的回放报告。截图和应用录制仍保存在你的电脑上：请在那台电脑的 DeepARAM 应用中打开此标签页查看。"
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "来自你私有源的回放报告。截图和应用录制仍保存在你的电脑上：请在那台电脑的 DeepARAM 应用中打开此标签页查看。",
+ "Picked": "选用率",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "能选时你选这个英雄的比例：它是你的随机英雄之一或在替补席上。替补席常出现的英雄即使不是最爱也会积累场次。仅统计应用记录了选英雄阶段的对局。",
+ "See more ({n} left)": "查看更多（还有 {n} 场）"
 }

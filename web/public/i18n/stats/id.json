@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Replay kamu disimpan oleh aplikasi DeepARAM di PC kamu. Buka tab ini di sana, atau di browser pada PC itu selagi aplikasinya berjalan.",
  "Look again": "Cari lagi",
  "Open in its own window →": "Buka di jendela sendiri →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Laporan replay kamu, dari feed pribadimu. Tangkapan layar dan rekaman aplikasi tetap di PC kamu: buka tab ini di aplikasi DeepARAM di sana untuk melihatnya."
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Laporan replay kamu, dari feed pribadimu. Tangkapan layar dan rekaman aplikasi tetap di PC kamu: buka tab ini di aplikasi DeepARAM di sana untuk melihatnya.",
+ "Picked": "Dipilih",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "Seberapa sering kamu memilih champion ini saat bisa: ia salah satu undianmu atau ada di bangku. Champion yang sering ditawarkan bangku bisa mengumpulkan game tanpa jadi favorit. Hanya game yang pemilihan champion-nya direkam aplikasi.",
+ "See more ({n} left)": "Lihat lainnya ({n} lagi)"
 }

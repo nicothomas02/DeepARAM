@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Tekrarların PC'ndeki DeepARAM uygulamasında tutuluyor. Bu sekmeyi orada ya da uygulama çalışırken o PC'deki bir tarayıcıda aç.",
  "Look again": "Tekrar ara",
  "Open in its own window →": "Ayrı pencerede aç →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Özel akışından gelen tekrar raporun. Ekran görüntüleri ve uygulama kayıtları PC'nde kalır: görmek için bu sekmeyi oradaki DeepARAM uygulamasında aç."
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Özel akışından gelen tekrar raporun. Ekran görüntüleri ve uygulama kayıtları PC'nde kalır: görmek için bu sekmeyi oradaki DeepARAM uygulamasında aç.",
+ "Picked": "Seçilme",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "Seçebildiğinde bu şampiyonu ne sıklıkla seçtiğin: zarlarından biriydi ya da yedek kulübesindeydi. Kulübenin sık sunduğu şampiyonlar favori olmadan maç biriktirebilir. Yalnızca şampiyon seçimini uygulamanın kaydettiği maçlar.",
+ "See more ({n} left)": "Daha fazla gör ({n} kaldı)"
 }

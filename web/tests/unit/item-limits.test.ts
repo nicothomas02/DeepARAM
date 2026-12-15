@@ -46,5 +46,5 @@ describe("item limits", () => {
         }
       }
     expect(bad).toEqual([]);
-  }, 120_000); // walks every champion's build cards: ~21 s locally and ~25-36 s on CI since the 16.24 data (2026-12-15)
+  }, 120_000); // walks every champion's build cards: ~2.5 s locally, 28-36 s on a busy CI runner (2026-12-15)
 });

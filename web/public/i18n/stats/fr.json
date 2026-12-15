@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Tes replays sont gardés par l'app DeepARAM sur ton PC. Ouvre cet onglet là-bas, ou dans un navigateur sur ce PC pendant que l'app tourne.",
  "Look again": "Chercher à nouveau",
  "Open in its own window →": "Ouvrir dans sa propre fenêtre →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Ton rapport de replays, depuis ton flux privé. Les captures d'écran et les enregistrements de l'app restent sur ton PC : ouvre cet onglet dans l'app DeepARAM là-bas pour les voir."
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Ton rapport de replays, depuis ton flux privé. Les captures d'écran et les enregistrements de l'app restent sur ton PC : ouvre cet onglet dans l'app DeepARAM là-bas pour les voir.",
+ "Picked": "Choisi",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "À quelle fréquence tu as choisi ce champion quand tu le pouvais : il faisait partie de tes tirages ou était sur le banc. Les champions que le banc propose souvent accumulent des parties sans être des favoris. Seulement les parties dont l'appli a enregistré la sélection des champions.",
+ "See more ({n} left)": "Voir plus ({n} restantes)"
 }

@@ -809,6 +809,52 @@ mod owner_site {
         Some(out)
     }
 
+    /// A game's champion select log from the companion (screens.jsonl): offers/<gameId>/, or offers/ itself for the
+    /// game that just ended (it's filed at the next champion select, archive.rs). Only the files that exist.
+    fn choice_logs(base: &Path, id: u64) -> Vec<PathBuf> {
+        let offers = base.join("offers");
+        let mut out = vec![offers.join(id.to_string()).join("screens.jsonl")];
+        let last = fs::read_to_string(offers.join("last-game.txt")).ok().and_then(|t| t.trim().parse::<u64>().ok());
+        if last == Some(id) {
+            out.push(offers.join("screens.jsonl"));
+        }
+        out.retain(|p| p.is_file());
+        out
+    }
+
+    /// The champions the player could have played in a game's last champion select: every champion they held (rolls,
+    /// rerolls, bench swaps) and every bench champion they saw. None when the log's last champion select doesn't end on
+    /// the champion played (another game's log, or a select that wasn't read to the end).
+    pub(super) fn choice_of(log: &str, played: u64) -> Option<Vec<u64>> {
+        let mut had: BTreeSet<u64> = BTreeSet::new();
+        let mut last = None;
+        for line in log.lines() {
+            let Ok(r) = serde_json::from_str::<Value>(line) else { continue };
+            let Some(arg) = r["js"]
+                .as_str()
+                .and_then(|js| js.strip_prefix("window.showPick("))
+                .and_then(|a| a.trim_end().trim_end_matches(';').strip_suffix(')'))
+            else {
+                continue;
+            };
+            let Ok(d) = serde_json::from_str::<Value>(arg) else { continue };
+            let ids = |k: &str| d[k].as_array().map(|a| a.iter().filter_map(Value::as_u64).collect::<Vec<_>>()).unwrap_or_default();
+            let (mine, bench) = (d["mine"].as_u64(), ids("bench"));
+            if mine.is_none() && bench.is_empty() && ids("allies").is_empty() {
+                // a new champion select (a dodge, or the next game): start over
+                had.clear();
+                last = None;
+                continue;
+            }
+            if let Some(m) = mine {
+                had.insert(m);
+                last = Some(m);
+            }
+            had.extend(bench);
+        }
+        (last == Some(played)).then(|| had.into_iter().collect())
+    }
+
     /// Saving on or off and the games already sent; the first time, the old helper's (it saved every game to 11-27, so
     /// those aren't sent again).
     fn settings(stats: &Stats) -> Value {
@@ -836,11 +882,39 @@ mod owner_site {
         let me = owner(&archive)?;
         let mut done: BTreeSet<String> =
             st["saved"].as_array().into_iter().flatten().filter_map(|v| v.as_str().map(String::from)).collect();
-        let todo: Vec<&Value> =
-            games_of(&archive)?.iter().filter(|g| !done.contains(&g["gameId"].to_string())).collect();
+        // games sent once their champion select log was there (the Picked column, Nico 2026-12-15): a game saved
+        // before its log was filed, or before this existed, is sent again once with it
+        let mut chose: BTreeSet<String> =
+            st["choice"].as_array().into_iter().flatten().filter_map(|v| v.as_str().map(String::from)).collect();
+        let base = stats.path.parent().map(Path::to_path_buf).unwrap_or_default();
+        let logged = |g: &Value| !choice_logs(&base, g["gameId"].as_u64().unwrap_or(0)).is_empty();
+        let todo: Vec<&Value> = games_of(&archive)?
+            .iter()
+            .filter(|g| {
+                let id = g["gameId"].to_string();
+                !done.contains(&id) || (!chose.contains(&id) && logged(g))
+            })
+            .collect();
         let mut total = None;
         for batch in todo.chunks(BATCH) {
-            let clean: Vec<Value> = batch.iter().filter_map(|g| private_game(g, &me)).collect();
+            let clean: Vec<Value> = batch
+                .iter()
+                .filter_map(|g| {
+                    let mut c = private_game(g, &me)?;
+                    let played = c["participants"]
+                        .as_array()?
+                        .iter()
+                        .find(|p| p["puuid"] == "me")
+                        .and_then(|p| p["championId"].as_u64())?;
+                    let had = choice_logs(&base, g["gameId"].as_u64().unwrap_or(0))
+                        .iter()
+                        .find_map(|p| choice_of(&fs::read_to_string(p).ok()?, played));
+                    if let Some(had) = had {
+                        c["choice"] = json!(had);
+                    }
+                    Some(c)
+                })
+                .collect();
             match site_post(lcu, "/api/history", json!({ "action": "save", "games": clean })) {
                 Ok(r) => total = Some(r["saved"].clone()),
                 Err(e) => {
@@ -849,7 +923,9 @@ mod owner_site {
                 }
             }
             done.extend(batch.iter().map(|g| g["gameId"].to_string()));
+            chose.extend(batch.iter().filter(|g| logged(g)).map(|g| g["gameId"].to_string()));
             st["saved"] = json!(done);
+            st["choice"] = json!(chose);
             let _ = fs::write(settings_path(stats), st.to_string());
         }
         total.or_else(|| site_post(lcu, "/api/history", json!({ "action": "status" })).ok().map(|r| r["saved"].clone()))
@@ -933,6 +1009,27 @@ mod tests {
             g["killMap"] = json!([[61, 1, 2, 1, 6]]);
         }
         g
+    }
+
+    #[cfg(feature = "owner")]
+    #[test]
+    fn choice_reads_the_last_champion_select_only() {
+        let pick = |allies: &str, mine: &str, bench: &str| {
+            json!({ "js": format!("window.showPick({{\"allies\":[{allies}],\"bench\":[{bench}],\"mine\":{mine},\"rerolls\":0}})"), "kind": "full" })
+                .to_string()
+        };
+        let log = [
+            pick("1", "2", "3"), // a dodged select
+            pick("", "null", ""),
+            pick("", "null", "34,99"),
+            pick("103,9,96,16", "61", "34,99,147"),
+            pick("103,9,96,16", "22", "34,99,147,61"), // rerolled: 61 to the bench
+            "{\"js\":\"window.showGame({})\"}".to_string(),
+        ]
+        .join("\n");
+        assert_eq!(owner_site::choice_of(&log, 22), Some(vec![22, 34, 61, 99, 147]));
+        // another champion played: not this game's select
+        assert_eq!(owner_site::choice_of(&log, 2), None);
     }
 
     #[test]

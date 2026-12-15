@@ -513,5 +513,8 @@
  "Your replays are kept by the DeepARAM app on your PC. Open this tab there, or in a browser on that PC while the app is running.": "Các bản phát lại được ứng dụng DeepARAM trên PC của bạn lưu giữ. Hãy mở tab này trong ứng dụng, hoặc trong trình duyệt trên PC đó khi ứng dụng đang chạy.",
  "Look again": "Tìm lại",
  "Open in its own window →": "Mở trong cửa sổ riêng →",
- "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Báo cáo phát lại của bạn, từ nguồn riêng tư. Ảnh chụp màn hình và bản ghi của ứng dụng vẫn ở trên PC của bạn: hãy mở tab này trong ứng dụng DeepARAM ở đó để xem."
+ "Your replay report, from your private feed. Screenshots and app recordings stay on your PC: open this tab in the DeepARAM app there to see them.": "Báo cáo phát lại của bạn, từ nguồn riêng tư. Ảnh chụp màn hình và bản ghi của ứng dụng vẫn ở trên PC của bạn: hãy mở tab này trong ứng dụng DeepARAM ở đó để xem.",
+ "Picked": "Tỉ lệ chọn",
+ "How often you picked this champion when you could have: it was one of your rolls or on the bench. Champions the bench offers often can pile up games without being favourites. Only games whose champion select the app recorded.": "Bạn chọn tướng này thường xuyên thế nào khi có thể: nó là một lượt quay của bạn hoặc nằm trên ghế dự bị. Tướng mà ghế dự bị hay đưa ra có thể dồn nhiều trận dù không phải tướng ưa thích. Chỉ các trận mà ứng dụng đã ghi lại phần chọn tướng.",
+ "See more ({n} left)": "Xem thêm (còn {n})"
 }
