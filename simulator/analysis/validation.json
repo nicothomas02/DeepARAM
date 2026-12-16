@@ -163,7 +163,7 @@
    },
    "raw_bias": -0.303,
    "raw_bias_se": 0.095,
-   "resid_sd": 0.226
+   "resid_sd": 0.227
   },
   {
    "role": "tank",
@@ -305,20 +305,20 @@
    "sim_dps": 445
   },
   {
+   "champion": "Ivern",
+   "role": "support",
+   "residual": -0.29,
+   "factor": 0.75,
+   "real_share": 7.8,
+   "sim_dps": 220
+  },
+  {
    "champion": "Blitzcrank",
    "role": "tank",
    "residual": -0.29,
    "factor": 0.75,
    "real_share": 13.2,
    "sim_dps": 507
-  },
-  {
-   "champion": "Ivern",
-   "role": "support",
-   "residual": -0.29,
-   "factor": 0.75,
-   "real_share": 7.8,
-   "sim_dps": 219
   },
   {
    "champion": "Janna",
@@ -521,7 +521,7 @@
   "Zyra": 0.97
  },
  "patch": "16.24",
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "trials": 300,
  "bootstrap": 2000,
  "history": [

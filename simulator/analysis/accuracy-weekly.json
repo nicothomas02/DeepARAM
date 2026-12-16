@@ -230,11 +230,114 @@
      }
     }
    }
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b",
+   "patch": "16.24",
+   "n": 173,
+   "spearman": 0.642,
+   "ci95": [
+    0.527,
+    0.735
+   ],
+   "role_adjusted": 0.691,
+   "mae_points": 1.67,
+   "r2_log": 0.752,
+   "calibration_slope": 0.984,
+   "taken": 0.868,
+   "win_gap": {
+    "direction_agreement": 0.684,
+    "direction_ci95": [
+     0.675,
+     0.692
+    ],
+    "clear_pairs": 12779,
+    "rank_agreement": 0.425,
+    "calibration_slope": 0.86,
+    "error_points": 1.437,
+    "site_score_direction_agreement": 0.658,
+    "augment": {
+     "direction_agreement": 0.685,
+     "direction_ci95": [
+      0.674,
+      0.696
+     ],
+     "clear_pairs": 6594,
+     "calibration_slope": 0.882
+    },
+    "reachable": {
+     "patch": "16.24",
+     "against": [
+      "16.19",
+      "16.20",
+      "16.21",
+      "16.22",
+      "16.23"
+     ],
+     "item": {
+      "direction_agreement": 0.991,
+      "clear_pairs": 6712
+     },
+     "augment": {
+      "direction_agreement": 0.976,
+      "clear_pairs": 6720
+     },
+     "direction_agreement": 0.983,
+     "clear_pairs": 13432
+    },
+    "games_worth": {
+     "item": {
+      "games": 136,
+      "ci95": [
+       82,
+       205
+      ],
+      "explained": 0.154,
+      "slope": 0.82,
+      "pairs": 1678,
+      "champions": 173
+     },
+     "augment": {
+      "games": 94,
+      "ci95": [
+       59,
+       143
+      ],
+      "explained": 0.182,
+      "slope": 0.882,
+      "pairs": 1730,
+      "champions": 173
+     },
+     "core": {
+      "games": 10,
+      "ci95": [
+       0,
+       156
+      ],
+      "explained": 0.005,
+      "slope": 0.117,
+      "pairs": 1022,
+      "champions": 172
+     },
+     "all": {
+      "games": 113,
+      "ci95": [
+       75,
+       160
+      ],
+      "explained": 0.148,
+      "slope": 0.787,
+      "pairs": 4430,
+      "champions": 173
+     }
+    }
+   }
   }
  ],
  "note": "Weekly accuracy of the simulator against real games (tools/validation.py weekly): each point scores that week's simulator with that week's real builds and damage shares (101.qq.com), so a move can come from a simulator change or from new real data. spearman: rank agreement of simulated damage per second with real damage share (1 = same order); role_adjusted: the same after a role term, scored leave-one-out; mae_points: that fit's average error in points of team damage share; taken: rank agreement of damage taken with real share of damage taken; win_gap: the shared calibration (tools/calibration.py) graded on champions it was not fitted on: direction_agreement on pairs of a champion's options whose real win-rate gap is clear, error_points its average miss in win-rate points, site_score_direction_agreement the current site score on the same pairs.",
  "disagreements": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "rows": [
    {
     "champion": "Morgana",
@@ -242,13 +345,13 @@
     "damage_factor": 1.27,
     "share_off": true,
     "clear_pairs": 84,
-    "wrong_calls": 32,
+    "wrong_calls": 29,
     "calls_off": false,
     "worst": {
      "kind": "item",
      "key": "zhonyas",
      "real_points": -3.86,
-     "predicted_points": -0.33,
+     "predicted_points": -0.32,
      "real_se": 0.09
     }
    },
@@ -312,23 +415,7 @@
      "kind": "augment",
      "key": "armored_impact",
      "real_points": 4.68,
-     "predicted_points": 0.39,
-     "real_se": 0.1
-    }
-   },
-   {
-    "champion": "Pyke",
-    "games": 623148,
-    "damage_factor": 1.21,
-    "share_off": false,
-    "clear_pairs": 81,
-    "wrong_calls": 42,
-    "calls_off": true,
-    "worst": {
-     "kind": "item",
-     "key": "collector",
-     "real_points": -2.75,
-     "predicted_points": 0.4,
+     "predicted_points": 0.31,
      "real_se": 0.1
     }
    },
@@ -360,7 +447,7 @@
      "kind": "augment",
      "key": "archmage",
      "real_points": 5.48,
-     "predicted_points": -0.47,
+     "predicted_points": -0.49,
      "real_se": 0.12
     }
    },
@@ -392,7 +479,7 @@
      "kind": "item",
      "key": "flowing_water",
      "real_points": 5.07,
-     "predicted_points": 0.73,
+     "predicted_points": 0.71,
      "real_se": 0.18
     }
    },
@@ -402,13 +489,13 @@
     "damage_factor": 0.8,
     "share_off": true,
     "clear_pairs": 70,
-    "wrong_calls": 32,
+    "wrong_calls": 30,
     "calls_off": false,
     "worst": {
      "kind": "augment",
      "key": "enchanting_butterflies",
      "real_points": 5.31,
-     "predicted_points": -0.07,
+     "predicted_points": -0.03,
      "real_se": 0.13
     }
    },
@@ -450,13 +537,13 @@
     "damage_factor": 0.79,
     "share_off": true,
     "clear_pairs": 71,
-    "wrong_calls": 32,
+    "wrong_calls": 30,
     "calls_off": false,
     "worst": {
      "kind": "item",
      "key": "flowing_water",
      "real_points": 4.98,
-     "predicted_points": -0.46,
+     "predicted_points": -0.49,
      "real_se": 0.21
     }
    },
@@ -481,14 +568,14 @@
     "games": 223522,
     "damage_factor": 0.69,
     "share_off": true,
-    "clear_pairs": 55,
-    "wrong_calls": 27,
+    "clear_pairs": 51,
+    "wrong_calls": 19,
     "calls_off": false,
     "worst": {
      "kind": "item",
      "key": "moonstone",
      "real_points": 0.69,
-     "predicted_points": -1.08,
+     "predicted_points": -1.09,
      "real_se": 0.12
     }
    },
@@ -520,7 +607,7 @@
      "kind": "item",
      "key": "dawncore",
      "real_points": 4.52,
-     "predicted_points": -0.27,
+     "predicted_points": -0.25,
      "real_se": 0.21
     }
    }
@@ -535,51 +622,51 @@
     "real_points": 2.58,
     "predicted_points": 0.48,
     "holder_games": 6300398,
-    "score": 13.3
+    "score": 13.31
    },
    {
     "kind": "augment",
     "key": "armored_impact",
     "champions": 29,
     "same_way": 22,
-    "miss_points": 2.4,
+    "miss_points": 2.41,
     "real_points": 2.46,
     "predicted_points": 0.06,
     "holder_games": 2701868,
-    "score": 12.93
+    "score": 12.97
    },
    {
     "kind": "augment",
     "key": "back_to_basics",
     "champions": 12,
     "same_way": 12,
-    "miss_points": 3.52,
+    "miss_points": 3.5,
     "real_points": 3.83,
-    "predicted_points": 0.34,
+    "predicted_points": 0.36,
     "holder_games": 1758533,
-    "score": 12.18
+    "score": 12.12
    },
    {
     "kind": "item",
     "key": "flowing_water",
     "champions": 8,
     "same_way": 8,
-    "miss_points": 4.09,
+    "miss_points": 4.11,
     "real_points": 4.18,
-    "predicted_points": 0.09,
+    "predicted_points": 0.07,
     "holder_games": 804616,
-    "score": 11.58
+    "score": 11.62
    },
    {
     "kind": "augment",
-    "key": "weapon_of_destiny",
-    "champions": 46,
+    "key": "bees",
+    "champions": 52,
     "same_way": 38,
-    "miss_points": 1.71,
-    "real_points": 2.0,
-    "predicted_points": 0.31,
-    "holder_games": 4368320,
-    "score": 11.57
+    "miss_points": 1.6,
+    "real_points": 1.5,
+    "predicted_points": -0.08,
+    "holder_games": 5741518,
+    "score": 11.56
    }
   ],
   "builds": {
@@ -592,9 +679,9 @@
     },
     "core": {
      "champions": 172,
-     "same_pick": 28,
+     "same_pick": 27,
      "clear_misses": 64,
-     "mean_cost_points": 1.45
+     "mean_cost_points": 1.46
     }
    },
    "rows": [
@@ -618,7 +705,7 @@
      "data_pick": "rod_of_ages",
      "cost_points": 6.61,
      "se": 0.18,
-     "sim_margin_points": 1.72,
+     "sim_margin_points": 1.76,
      "sim_pick_real": -1.28,
      "data_pick_real": 5.33
     },
@@ -669,13 +756,13 @@
    "slope": true
   },
   "latest": {
-   "direction_agreement": 0.684,
+   "direction_agreement": 0.685,
    "direction_ci95": [
-    0.673,
-    0.695
+    0.674,
+    0.696
    ],
-   "clear_pairs": 6599,
-   "calibration_slope": 0.881
+   "clear_pairs": 6594,
+   "calibration_slope": 0.882
   },
   "rule": {
    "calls_low_ci": 0.6,

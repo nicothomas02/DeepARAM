@@ -1,7 +1,7 @@
 {
  "version": 2,
  "patch": "16.24",
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "trials": 400,
  "set": [],
  "results": [
@@ -26,16 +26,16 @@
  "roles": {
   "assassin": {
    "beta": {
-    "damage": 2.4768,
-    "alive": 5.8807,
-    "taken": -2.5391,
-    "mitigated": 1.939,
-    "healing": 1.2225,
-    "shielding": 1.6899,
-    "heal_shield_out": 1.8623,
-    "cc": 0.9608,
-    "ally_gain": -0.5813,
-    "move_speed": 1.5195
+    "damage": 2.4785,
+    "alive": 5.8802,
+    "taken": -2.5392,
+    "mitigated": 1.9391,
+    "healing": 1.2224,
+    "shielding": 1.6895,
+    "heal_shield_out": 1.8622,
+    "cc": 0.9606,
+    "ally_gain": -0.5817,
+    "move_speed": 1.517
    },
    "ridge": 30.0,
    "pairs": 333,
@@ -67,27 +67,27 @@
   },
   "fighter": {
    "beta": {
-    "damage": 7.8143,
-    "alive": -0.7768,
-    "taken": -0.1526,
-    "mitigated": -1.014,
-    "healing": 0.6968,
-    "shielding": 1.7783,
-    "heal_shield_out": 1.7306,
-    "cc": -0.4651,
-    "ally_gain": -1.588,
-    "move_speed": 1.5195
+    "damage": 7.8135,
+    "alive": -0.7556,
+    "taken": -0.1731,
+    "mitigated": -1.0108,
+    "healing": 0.7009,
+    "shielding": 1.8001,
+    "heal_shield_out": 1.7255,
+    "cc": -0.47,
+    "ally_gain": -1.589,
+    "move_speed": 1.517
    },
    "ridge": 30.0,
    "pairs": 990,
    "champions": 50,
    "held_out": {
-    "rank_agreement": 0.487,
-    "clear_pairs": 3812,
-    "direction_agreement": 0.711,
+    "rank_agreement": 0.486,
+    "clear_pairs": 3811,
+    "direction_agreement": 0.71,
     "direction_ci95": [
      0.696,
-     0.725
+     0.724
     ],
     "calibration_slope": 0.94,
     "error_points": 1.56,
@@ -95,39 +95,39 @@
    },
    "site_score_held_out": {
     "rank_agreement": 0.51,
-    "clear_pairs": 3809,
+    "clear_pairs": 3808,
     "direction_agreement": 0.718,
     "direction_ci95": [
      0.704,
-     0.732
+     0.733
     ],
-    "calibration_slope": 10.368,
+    "calibration_slope": 10.37,
     "error_points": 1.791,
     "error_points_zero": 1.838
    }
   },
   "mage": {
    "beta": {
-    "damage": 3.8253,
-    "alive": 1.3292,
-    "taken": 1.2493,
-    "mitigated": -0.8511,
-    "healing": 0.2521,
-    "shielding": 0.3836,
-    "heal_shield_out": 1.4364,
-    "cc": -0.4259,
-    "ally_gain": 0.766,
-    "move_speed": 1.5195
+    "damage": 3.8197,
+    "alive": 1.3233,
+    "taken": 1.2484,
+    "mitigated": -0.8514,
+    "healing": 0.2539,
+    "shielding": 0.3821,
+    "heal_shield_out": 1.4405,
+    "cc": -0.426,
+    "ally_gain": 0.7652,
+    "move_speed": 1.517
    },
    "ridge": 30.0,
    "pairs": 695,
    "champions": 35,
    "held_out": {
-    "rank_agreement": 0.411,
+    "rank_agreement": 0.412,
     "clear_pairs": 2569,
     "direction_agreement": 0.671,
     "direction_ci95": [
-     0.652,
+     0.653,
      0.689
     ],
     "calibration_slope": 0.696,
@@ -149,16 +149,16 @@
   },
   "marksman": {
    "beta": {
-    "damage": 7.9673,
-    "alive": -15.9746,
-    "taken": 13.0945,
-    "mitigated": 4.7666,
-    "healing": -0.026,
-    "shielding": 0.3247,
-    "heal_shield_out": -0.2253,
-    "cc": 1.8412,
-    "ally_gain": 0.7944,
-    "move_speed": 1.5195
+    "damage": 7.9672,
+    "alive": -15.9742,
+    "taken": 13.0978,
+    "mitigated": 4.7663,
+    "healing": -0.0266,
+    "shielding": 0.3253,
+    "heal_shield_out": -0.2254,
+    "cc": 1.8414,
+    "ally_gain": 0.7941,
+    "move_speed": 1.517
    },
    "ridge": 30.0,
    "pairs": 558,
@@ -190,57 +190,57 @@
   },
   "support": {
    "beta": {
-    "damage": 1.9035,
-    "alive": -4.8748,
-    "taken": -0.0378,
-    "mitigated": -1.1108,
-    "healing": 0.2323,
-    "shielding": -0.3476,
-    "heal_shield_out": 2.9996,
-    "cc": -0.4758,
-    "ally_gain": 2.2127,
-    "move_speed": 1.5195
+    "damage": 1.8826,
+    "alive": -4.8552,
+    "taken": -0.2376,
+    "mitigated": -1.0517,
+    "healing": 0.2329,
+    "shielding": -0.3863,
+    "heal_shield_out": 3.3061,
+    "cc": -0.5994,
+    "ally_gain": 2.2151,
+    "move_speed": 1.517
    },
    "ridge": 30.0,
    "pairs": 352,
    "champions": 18,
    "held_out": {
-    "rank_agreement": 0.24,
-    "clear_pairs": 1256,
-    "direction_agreement": 0.607,
+    "rank_agreement": 0.264,
+    "clear_pairs": 1252,
+    "direction_agreement": 0.621,
     "direction_ci95": [
-     0.579,
-     0.633
+     0.593,
+     0.647
     ],
-    "calibration_slope": 0.625,
-    "error_points": 1.756,
+    "calibration_slope": 0.672,
+    "error_points": 1.749,
     "error_points_zero": 1.785
    },
    "site_score_held_out": {
-    "rank_agreement": 0.042,
-    "clear_pairs": 1256,
-    "direction_agreement": 0.51,
+    "rank_agreement": 0.051,
+    "clear_pairs": 1252,
+    "direction_agreement": 0.515,
     "direction_ci95": [
-     0.483,
-     0.538
+     0.487,
+     0.543
     ],
-    "calibration_slope": 3.791,
-    "error_points": 1.782,
+    "calibration_slope": 4.253,
+    "error_points": 1.781,
     "error_points_zero": 1.785
    }
   },
   "tank": {
    "beta": {
-    "damage": 4.9344,
-    "alive": -1.9157,
-    "taken": 3.8472,
+    "damage": 4.9346,
+    "alive": -1.9158,
+    "taken": 3.8471,
     "mitigated": -2.2372,
     "healing": -0.1117,
-    "shielding": 0.2961,
-    "heal_shield_out": -0.1122,
-    "cc": 1.3951,
-    "ally_gain": 0.4074,
-    "move_speed": 1.5195
+    "shielding": 0.296,
+    "heal_shield_out": -0.112,
+    "cc": 1.3954,
+    "ally_gain": 0.407,
+    "move_speed": 1.517
    },
    "ridge": 30.0,
    "pairs": 480,
@@ -273,51 +273,51 @@
  },
  "held_out": {
   "calibration": {
-   "rank_agreement": 0.422,
-   "clear_pairs": 12784,
-   "direction_agreement": 0.682,
+   "rank_agreement": 0.425,
+   "clear_pairs": 12779,
+   "direction_agreement": 0.684,
    "direction_ci95": [
-    0.674,
-    0.69
+    0.675,
+    0.692
    ],
-   "calibration_slope": 0.859,
-   "error_points": 1.438,
+   "calibration_slope": 0.86,
+   "error_points": 1.437,
    "error_points_zero": 1.605
   },
   "site_score": {
-   "rank_agreement": 0.369,
-   "clear_pairs": 12779,
-   "direction_agreement": 0.657,
+   "rank_agreement": 0.37,
+   "clear_pairs": 12774,
+   "direction_agreement": 0.658,
    "direction_ci95": [
-    0.649,
+    0.65,
     0.666
    ],
-   "calibration_slope": 8.955,
+   "calibration_slope": 8.979,
    "error_points": 1.578,
    "error_points_zero": 1.605
   },
   "core": {
    "calibration": {
-    "rank_agreement": 0.044,
+    "rank_agreement": 0.034,
     "clear_pairs": 706,
-    "direction_agreement": 0.524,
+    "direction_agreement": 0.521,
     "direction_ci95": [
-     0.487,
-     0.561
+     0.484,
+     0.558
     ],
-    "calibration_slope": 0.12,
-    "error_points": 1.036,
+    "calibration_slope": 0.117,
+    "error_points": 1.038,
     "error_points_zero": 0.978
    },
    "site_score": {
-    "rank_agreement": 0.062,
+    "rank_agreement": 0.057,
     "clear_pairs": 706,
-    "direction_agreement": 0.578,
+    "direction_agreement": 0.576,
     "direction_ci95": [
-     0.541,
-     0.614
+     0.54,
+     0.612
     ],
-    "calibration_slope": 2.036,
+    "calibration_slope": 2.034,
     "error_points": 0.975,
     "error_points_zero": 0.978
    },
@@ -326,14 +326,14 @@
   },
   "item": {
    "calibration": {
-    "rank_agreement": 0.421,
+    "rank_agreement": 0.424,
     "clear_pairs": 6185,
-    "direction_agreement": 0.68,
+    "direction_agreement": 0.682,
     "direction_ci95": [
-     0.669,
-     0.692
+     0.67,
+     0.693
     ],
-    "calibration_slope": 0.817,
+    "calibration_slope": 0.82,
     "error_points": 1.249,
     "error_points_zero": 1.368
    },
@@ -345,46 +345,46 @@
      0.677,
      0.7
     ],
-    "calibration_slope": 9.179,
+    "calibration_slope": 9.172,
     "error_points": 1.341,
     "error_points_zero": 1.368
    }
   },
   "augment": {
    "calibration": {
-    "rank_agreement": 0.423,
-    "clear_pairs": 6599,
-    "direction_agreement": 0.684,
+    "rank_agreement": 0.426,
+    "clear_pairs": 6594,
+    "direction_agreement": 0.685,
     "direction_ci95": [
-     0.673,
-     0.695
+     0.674,
+     0.696
     ],
-    "calibration_slope": 0.881,
-    "error_points": 1.62,
+    "calibration_slope": 0.882,
+    "error_points": 1.619,
     "error_points_zero": 1.835
    },
    "site_score": {
-    "rank_agreement": 0.303,
-    "clear_pairs": 6597,
-    "direction_agreement": 0.628,
+    "rank_agreement": 0.305,
+    "clear_pairs": 6592,
+    "direction_agreement": 0.629,
     "direction_ci95": [
-     0.617,
-     0.64
+     0.618,
+     0.641
     ],
-    "calibration_slope": 8.834,
+    "calibration_slope": 8.875,
     "error_points": 1.808,
     "error_points_zero": 1.835
    }
   },
   "games_worth": {
    "item": {
-    "games": 134,
+    "games": 136,
     "ci95": [
-     80,
-     203
+     82,
+     205
     ],
-    "explained": 0.152,
-    "slope": 0.817,
+    "explained": 0.154,
+    "slope": 0.82,
     "pairs": 1678,
     "champions": 173
    },
@@ -394,8 +394,8 @@
      59,
      143
     ],
-    "explained": 0.181,
-    "slope": 0.881,
+    "explained": 0.182,
+    "slope": 0.882,
     "pairs": 1730,
     "champions": 173
    },
@@ -403,48 +403,48 @@
     "games": 10,
     "ci95": [
      0,
-     160
+     156
     ],
     "explained": 0.005,
-    "slope": 0.12,
+    "slope": 0.117,
     "pairs": 1022,
     "champions": 172
    },
    "all": {
-    "games": 112,
+    "games": 113,
     "ci95": [
      75,
-     159
+     160
     ],
-    "explained": 0.147,
-    "slope": 0.786,
+    "explained": 0.148,
+    "slope": 0.787,
     "pairs": 4430,
     "champions": 173
    }
   },
   "multiplier_across_kinds": {
    "with": {
-    "rank_agreement": 0.457,
-    "clear_pairs": 12784,
-    "direction_agreement": 0.698,
+    "rank_agreement": 0.459,
+    "clear_pairs": 12779,
+    "direction_agreement": 0.699,
     "direction_ci95": [
-     0.69,
-     0.706
+     0.691,
+     0.707
     ],
-    "calibration_slope": 0.965,
+    "calibration_slope": 0.962,
     "error_points": 1.403,
     "error_points_zero": 1.605
    },
    "without": {
-    "rank_agreement": 0.457,
-    "clear_pairs": 12784,
-    "direction_agreement": 0.698,
+    "rank_agreement": 0.459,
+    "clear_pairs": 12779,
+    "direction_agreement": 0.699,
     "direction_ci95": [
-     0.69,
-     0.706
+     0.691,
+     0.707
     ],
     "calibration_slope": 1.044,
-    "error_points": 1.389,
+    "error_points": 1.388,
     "error_points_zero": 1.605
    }
   }
@@ -1028,15 +1028,15 @@
    "move_speed": 202.47
   },
   "Ivern": {
-   "damage": 2631.0,
-   "alive": 13.2668,
-   "taken": 3111.0,
-   "mitigated": 3373.0,
-   "healing": 39.1579,
-   "shielding": 1450.2632,
-   "heal_shield_out": 3661.5789,
-   "cc": 13.84,
-   "ally_gain": 563.5789,
+   "damage": 2621.4737,
+   "alive": 13.2005,
+   "taken": 3111.3684,
+   "mitigated": 3282.4737,
+   "healing": 39.0526,
+   "shielding": 1387.6316,
+   "heal_shield_out": 3403.2632,
+   "cc": 13.7742,
+   "ally_gain": 561.4737,
    "move_speed": 92.6
   },
   "Janna": {
@@ -2553,18 +2553,6 @@
    "ally_gain": 0.0,
    "move_speed": 66.47
   },
-  "marksman": {
-   "damage": 8522.1,
-   "alive": 11.7721,
-   "taken": 3510.8947,
-   "mitigated": 1471.5789,
-   "healing": 693.9474,
-   "shielding": 0.0,
-   "heal_shield_out": 0.0,
-   "cc": 1.4574,
-   "ally_gain": 0.0,
-   "move_speed": 62.6211
-  },
   "assassin": {
    "damage": 7868.5263,
    "alive": 10.9185,
@@ -2577,18 +2565,6 @@
    "ally_gain": 0.0,
    "move_speed": 66.46
   },
-  "support": {
-   "damage": 3289.8132,
-   "alive": 12.2809,
-   "taken": 3099.6,
-   "mitigated": 2093.925,
-   "healing": 156.2105,
-   "shielding": 200.875,
-   "heal_shield_out": 1198.425,
-   "cc": 5.9562,
-   "ally_gain": 57.3684,
-   "move_speed": 92.3789
-  },
   "fighter": {
    "damage": 8812.675,
    "alive": 13.4705,
@@ -2600,43 +2576,67 @@
    "cc": 3.3048,
    "ally_gain": 0.0,
    "move_speed": 88.6159
+  },
+  "marksman": {
+   "damage": 8522.1,
+   "alive": 11.7721,
+   "taken": 3510.8947,
+   "mitigated": 1471.5789,
+   "healing": 693.9474,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 1.4574,
+   "ally_gain": 0.0,
+   "move_speed": 62.6211
+  },
+  "support": {
+   "damage": 3289.8132,
+   "alive": 12.2809,
+   "taken": 3099.7842,
+   "mitigated": 2093.925,
+   "healing": 156.2105,
+   "shielding": 200.875,
+   "heal_shield_out": 1198.425,
+   "cc": 5.9562,
+   "ally_gain": 57.3684,
+   "move_speed": 92.3789
   }
  },
  "scale_floor": 0.25,
  "clip_errors": {
-  "0.25": 1.4638,
-  "0.5": 1.4421,
-  "1.0": 1.4377,
-  "None": 1.4685
+  "0.25": 1.4632,
+  "0.5": 1.4411,
+  "1.0": 1.4369,
+  "None": 1.4703
  },
  "held_out_by_champion": {
   "Aatrox": [
-   23.5656,
+   23.5661,
    28.8648,
    20
   ],
   "Ahri": [
-   16.3699,
+   16.3744,
    19.7677,
    20
   ],
   "Akali": [
-   15.7898,
+   15.7903,
    15.4582,
    20
   ],
   "Akshan": [
-   18.182,
+   18.1804,
    24.1675,
    20
   ],
   "Alistar": [
-   20.5157,
+   20.5156,
    27.5329,
    20
   ],
   "Ambessa": [
-   38.3729,
+   38.3866,
    45.4827,
    20
   ],
@@ -2646,117 +2646,117 @@
    20
   ],
   "Anivia": [
-   20.8891,
+   20.8889,
    21.6413,
    20
   ],
   "Annie": [
-   22.3666,
+   22.3673,
    25.4798,
    20
   ],
   "Aphelios": [
-   24.9165,
+   24.9164,
    22.347,
    19
   ],
   "Ashe": [
-   42.1606,
+   42.1605,
    45.3215,
    20
   ],
   "AurelionSol": [
-   16.4591,
+   16.4636,
    20.1576,
    20
   ],
   "Aurora": [
-   17.5573,
+   17.5571,
    20.3772,
    19
   ],
   "Azir": [
-   23.1231,
+   23.1171,
    26.4869,
    20
   ],
   "Bard": [
-   32.7328,
+   31.7346,
    37.4819,
    20
   ],
   "Belveth": [
-   35.0791,
+   35.0827,
    41.0613,
    20
   ],
   "Blitzcrank": [
-   22.1631,
+   22.1612,
    16.4,
    20
   ],
   "Brand": [
-   23.906,
+   23.9059,
    25.8793,
    20
   ],
   "Braum": [
-   15.6629,
+   15.6625,
    19.7959,
    20
   ],
   "Briar": [
-   24.0579,
+   24.0448,
    35.3583,
    20
   ],
   "Caitlyn": [
-   18.228,
+   18.2253,
    33.5803,
    20
   ],
   "Camille": [
-   25.9887,
+   25.9883,
    38.0571,
    20
   ],
   "Cassiopeia": [
-   13.9011,
+   13.9021,
    15.8873,
    20
   ],
   "Chogath": [
-   20.9276,
+   20.9275,
    30.2736,
    20
   ],
   "Corki": [
-   23.9975,
+   23.9973,
    33.1789,
    18
   ],
   "Darius": [
-   28.304,
+   28.2975,
    34.9762,
    20
   ],
   "Diana": [
-   51.374,
+   51.3459,
    44.5093,
    20
   ],
   "DrMundo": [
-   36.8036,
+   36.8018,
    43.0905,
    20
   ],
   "Draven": [
-   36.9059,
+   36.9066,
    37.2836,
    19
   ],
   "Ekko": [
-   41.2187,
+   41.2188,
    32.6548,
    19
   ],
@@ -2766,27 +2766,27 @@
    20
   ],
   "Evelynn": [
-   29.3503,
+   29.3486,
    31.7774,
    20
   ],
   "Ezreal": [
-   27.7715,
+   27.7718,
    38.7539,
    18
   ],
   "Fiddlesticks": [
-   15.2293,
+   15.2225,
    14.2414,
    20
   ],
   "Fiora": [
-   41.4544,
+   41.462,
    54.3985,
    20
   ],
   "Fizz": [
-   28.6517,
+   28.6566,
    27.2544,
    20
   ],
@@ -2796,102 +2796,102 @@
    20
   ],
   "Gangplank": [
-   52.6019,
+   52.594,
    54.0464,
    20
   ],
   "Garen": [
-   28.1635,
+   28.1743,
    26.8996,
    18
   ],
   "Gnar": [
-   34.1148,
+   34.1145,
    33.6876,
    19
   ],
   "Gragas": [
-   24.9877,
+   25.0017,
    19.2977,
    20
   ],
   "Graves": [
-   28.08,
+   28.0812,
    38.8597,
    19
   ],
   "Gwen": [
-   27.7014,
+   27.7067,
    39.9303,
    20
   ],
   "Hecarim": [
-   51.2604,
+   51.2598,
    63.2807,
    20
   ],
   "Heimerdinger": [
-   16.4081,
+   16.413,
    19.4599,
    20
   ],
   "Hwei": [
-   20.4915,
+   20.5065,
    23.8208,
    19
   ],
   "Illaoi": [
-   20.2434,
+   20.2431,
    29.5334,
    20
   ],
   "Irelia": [
-   29.8891,
+   29.892,
    45.2033,
    20
   ],
   "Ivern": [
-   59.6358,
+   59.2804,
    61.6826,
    19
   ],
   "Janna": [
-   49.3403,
+   48.8369,
    48.3992,
    20
   ],
   "JarvanIV": [
-   38.2014,
+   38.2086,
    34.7838,
    20
   ],
   "Jax": [
-   24.0668,
+   24.0767,
    33.5538,
    19
   ],
   "Jayce": [
-   27.9044,
+   27.8968,
    25.9602,
    19
   ],
   "Jhin": [
-   24.1438,
+   24.1415,
    20.7101,
    19
   ],
   "Jinx": [
-   18.1163,
+   18.1171,
    24.7842,
    19
   ],
   "KSante": [
-   24.229,
+   24.2294,
    24.1127,
    20
   ],
   "Kaisa": [
-   56.8795,
+   56.8846,
    52.9961,
    20
   ],
@@ -2901,167 +2901,167 @@
    20
   ],
   "Karma": [
-   67.846,
+   68.0921,
    58.4684,
    20
   ],
   "Karthus": [
-   21.4198,
+   21.4188,
    22.1326,
    19
   ],
   "Kassadin": [
-   64.1948,
+   64.1893,
    36.4272,
    20
   ],
   "Katarina": [
-   42.5122,
+   42.5121,
    47.4241,
    20
   ],
   "Kayle": [
-   32.645,
+   32.6446,
    27.8936,
    20
   ],
   "Kayn": [
-   28.7229,
+   28.7266,
    34.3762,
    20
   ],
   "Kennen": [
-   12.3483,
+   12.3482,
    15.442,
    20
   ],
   "Khazix": [
-   27.9158,
+   27.914,
    36.6521,
    19
   ],
   "Kindred": [
-   21.4115,
+   21.4122,
    28.783,
    19
   ],
   "Kled": [
-   31.4136,
+   31.4122,
    44.4872,
    20
   ],
   "KogMaw": [
-   17.535,
+   17.5349,
    16.6862,
    20
   ],
   "Leblanc": [
-   19.1837,
+   19.1832,
    21.4166,
    19
   ],
   "LeeSin": [
-   27.8041,
+   27.8279,
    34.3886,
    19
   ],
   "Leona": [
-   18.8585,
+   18.8583,
    19.8141,
    20
   ],
   "Lillia": [
-   27.8401,
+   27.8414,
    35.2079,
    20
   ],
   "Lissandra": [
-   17.04,
+   17.0326,
    15.5385,
    20
   ],
   "Locke": [
-   22.9737,
+   22.9736,
    27.363,
    19
   ],
   "Lucian": [
-   47.8973,
+   47.8957,
    53.1901,
    19
   ],
   "Lulu": [
-   29.5966,
+   28.3852,
    26.6013,
    19
   ],
   "Lux": [
-   17.3276,
+   17.3028,
    21.654,
    20
   ],
   "Malphite": [
-   35.5854,
+   35.5833,
    35.1554,
    20
   ],
   "Malzahar": [
-   17.5936,
+   17.5937,
    20.0964,
    20
   ],
   "Maokai": [
-   17.2282,
+   17.2305,
    21.2028,
    20
   ],
   "MasterYi": [
-   33.7316,
+   33.724,
    40.0404,
    20
   ],
   "Mel": [
-   20.9846,
+   20.9841,
    25.5371,
    20
   ],
   "Milio": [
-   50.7813,
+   50.7322,
    48.9839,
    19
   ],
   "MissFortune": [
-   26.7501,
+   26.7503,
    30.2583,
    20
   ],
   "MonkeyKing": [
-   17.3382,
+   17.3343,
    19.7279,
    19
   ],
   "Mordekaiser": [
-   25.5301,
+   25.531,
    19.0838,
    20
   ],
   "Morgana": [
-   25.6413,
+   25.6019,
    26.5304,
    20
   ],
   "Naafiri": [
-   33.4779,
+   33.477,
    35.3037,
    20
   ],
   "Nami": [
-   29.3673,
+   29.3735,
    28.8589,
    19
   ],
   "Nasus": [
-   35.1087,
+   35.1049,
    40.9029,
    20
   ],
@@ -3071,7 +3071,7 @@
    20
   ],
   "Neeko": [
-   18.6122,
+   18.6094,
    19.095,
    20
   ],
@@ -3081,62 +3081,62 @@
    20
   ],
   "Nilah": [
-   29.3912,
+   29.3979,
    34.5752,
    19
   ],
   "Nocturne": [
-   33.1292,
+   33.109,
    41.2385,
    20
   ],
   "Nunu": [
-   34.5931,
+   34.5926,
    28.2245,
    20
   ],
   "Olaf": [
-   22.28,
+   22.2327,
    28.6183,
    20
   ],
   "Orianna": [
-   18.5189,
+   18.5218,
    23.8912,
    20
   ],
   "Ornn": [
-   35.9438,
+   35.9437,
    35.5033,
    20
   ],
   "Pantheon": [
-   26.0489,
+   26.0437,
    29.514,
    20
   ],
   "Poppy": [
-   26.9997,
+   26.9996,
    26.7808,
    20
   ],
   "Pyke": [
-   28.2983,
+   27.7632,
    27.7216,
    20
   ],
   "Qiyana": [
-   51.6901,
+   51.69,
    58.2247,
    19
   ],
   "Quinn": [
-   14.17,
+   14.1676,
    25.7375,
    19
   ],
   "Rakan": [
-   23.2623,
+   23.6665,
    19.259,
    20
   ],
@@ -3146,7 +3146,7 @@
    20
   ],
   "RekSai": [
-   33.2976,
+   33.2972,
    42.9998,
    20
   ],
@@ -3156,37 +3156,37 @@
    20
   ],
   "Renata": [
-   25.9097,
+   25.9542,
    26.4146,
    20
   ],
   "Renekton": [
-   25.0079,
+   24.9934,
    27.2204,
    20
   ],
   "Rengar": [
-   36.0936,
+   36.0944,
    43.9005,
    20
   ],
   "Riven": [
-   36.3104,
+   36.299,
    44.6449,
    20
   ],
   "Rumble": [
-   24.7749,
+   24.7658,
    25.2415,
    19
   ],
   "Ryze": [
-   37.8808,
+   37.8868,
    44.5131,
    19
   ],
   "Samira": [
-   42.7434,
+   42.7474,
    54.0462,
    19
   ],
@@ -3196,47 +3196,47 @@
    20
   ],
   "Senna": [
-   39.3052,
+   38.726,
    43.0199,
    20
   ],
   "Seraphine": [
-   20.1807,
+   20.2204,
    21.3077,
    20
   ],
   "Sett": [
-   37.5697,
+   37.327,
    53.672,
    20
   ],
   "Shaco": [
-   67.9475,
+   67.9473,
    66.207,
    20
   ],
   "Shen": [
-   22.7874,
+   22.7875,
    28.7954,
    20
   ],
   "Shyvana": [
-   37.4535,
+   37.4939,
    32.9625,
    20
   ],
   "Singed": [
-   28.0984,
+   28.0991,
    29.1509,
    20
   ],
   "Sion": [
-   27.0483,
+   27.0484,
    30.8175,
    20
   ],
   "Sivir": [
-   13.6548,
+   13.6534,
    18.6893,
    19
   ],
@@ -3246,17 +3246,17 @@
    20
   ],
   "Smolder": [
-   24.0731,
+   24.0791,
    32.3296,
    19
   ],
   "Sona": [
-   43.1231,
+   43.0857,
    44.9376,
    19
   ],
   "Soraka": [
-   34.1168,
+   34.0733,
    37.5744,
    19
   ],
@@ -3266,182 +3266,182 @@
    20
   ],
   "Sylas": [
-   30.6015,
+   30.6048,
    33.1286,
    20
   ],
   "Syndra": [
-   15.1214,
+   15.1265,
    19.075,
    20
   ],
   "TahmKench": [
-   58.2275,
+   58.2246,
    61.8412,
    20
   ],
   "Taliyah": [
-   19.5347,
+   19.5375,
    24.4624,
    20
   ],
   "Talon": [
-   31.1472,
+   31.141,
    37.0309,
    19
   ],
   "Taric": [
-   26.2616,
+   26.2398,
    30.0345,
    20
   ],
   "Teemo": [
-   33.3513,
+   33.3514,
    33.693,
    20
   ],
   "Thresh": [
-   19.8895,
+   21.4465,
    20.7309,
    20
   ],
   "Tristana": [
-   15.9122,
+   15.9126,
    26.5962,
    19
   ],
   "Trundle": [
-   34.6791,
+   34.6454,
    32.7117,
    20
   ],
   "Tryndamere": [
-   33.3941,
+   33.377,
    37.8666,
    20
   ],
   "TwistedFate": [
-   40.9198,
+   40.9188,
    41.3519,
    20
   ],
   "Twitch": [
-   23.6641,
+   23.6658,
    34.5167,
    19
   ],
   "Udyr": [
-   17.912,
+   17.9177,
    18.6869,
    20
   ],
   "Urgot": [
-   30.4234,
+   30.4265,
    33.1269,
    20
   ],
   "Varus": [
-   28.3826,
+   28.3815,
    28.412,
    19
   ],
   "Vayne": [
-   23.6246,
+   23.6303,
    25.0074,
    19
   ],
   "Veigar": [
-   22.8509,
+   22.851,
    23.2575,
    20
   ],
   "Velkoz": [
-   15.6073,
+   15.6133,
    19.1415,
    20
   ],
   "Vex": [
-   25.823,
+   25.8208,
    26.2175,
    20
   ],
   "Vi": [
-   29.6554,
+   29.6637,
    35.613,
    20
   ],
   "Viego": [
-   28.5927,
+   28.6383,
    33.5851,
    19
   ],
   "Viktor": [
-   14.9072,
+   14.9013,
    16.5311,
    20
   ],
   "Vladimir": [
-   27.086,
+   27.0806,
    32.1428,
    20
   ],
   "Volibear": [
-   34.9726,
+   34.9175,
    45.5569,
    20
   ],
   "Warwick": [
-   20.9288,
+   20.9268,
    24.918,
    20
   ],
   "Xayah": [
-   18.1373,
+   18.1372,
    21.7939,
    19
   ],
   "Xerath": [
-   17.7531,
+   17.7533,
    16.8534,
    20
   ],
   "XinZhao": [
-   37.551,
+   37.549,
    40.6512,
    20
   ],
   "Yasuo": [
-   38.4565,
+   38.4241,
    52.468,
    20
   ],
   "Yone": [
-   38.7326,
+   38.6956,
    49.1919,
    20
   ],
   "Yorick": [
-   16.9077,
+   16.9188,
    26.4917,
    20
   ],
   "Yunara": [
-   12.602,
+   12.6021,
    20.1992,
    19
   ],
   "Yuumi": [
-   43.5314,
+   43.2299,
    44.064,
    19
   ],
   "Zaahen": [
-   22.0681,
+   22.0708,
    31.3255,
    20
   ],
   "Zac": [
-   24.7492,
+   24.7489,
    27.2829,
    20
   ],
@@ -3451,27 +3451,27 @@
    19
   ],
   "Zeri": [
-   25.6291,
+   25.6311,
    31.38,
    19
   ],
   "Ziggs": [
-   20.7292,
+   20.7289,
    22.1227,
    20
   ],
   "Zilean": [
-   37.0762,
+   37.2996,
    34.8782,
    19
   ],
   "Zoe": [
-   19.6543,
+   19.6466,
    18.5795,
    19
   ],
   "Zyra": [
-   15.7661,
+   15.7691,
    18.6056,
    20
   ]
@@ -3753,7 +3753,7 @@
     "kind": "augment",
     "key": "tickle_monster",
     "real_points": -10.37,
-    "predicted_points": -3.03,
+    "predicted_points": -3.02,
     "real_se": 0.2
    }
   },
@@ -3781,7 +3781,7 @@
     "kind": "augment",
     "key": "the_boom_and_the_bass",
     "real_points": 5.41,
-    "predicted_points": 2.78,
+    "predicted_points": 2.77,
     "real_se": 0.17
    }
   },
@@ -3837,7 +3837,7 @@
     "kind": "augment",
     "key": "back_to_basics",
     "real_points": 7.44,
-    "predicted_points": 1.13,
+    "predicted_points": 1.12,
     "real_se": 0.12
    }
   },
@@ -3907,7 +3907,7 @@
     "kind": "augment",
     "key": "mystic_punch",
     "real_points": 4.17,
-    "predicted_points": -0.5,
+    "predicted_points": -0.51,
     "real_se": 0.11
    }
   },
@@ -3958,7 +3958,7 @@
    "role": "fighter",
    "options": 19,
    "clear_pairs": 68,
-   "wrong_calls": 16,
+   "wrong_calls": 17,
    "worst": {
     "kind": "augment",
     "key": "takeem_down_down_down",
@@ -4019,7 +4019,7 @@
     "kind": "item",
     "key": "endless_hunger",
     "real_points": 2.43,
-    "predicted_points": -1.0,
+    "predicted_points": -1.01,
     "real_se": 0.1
    }
   },
@@ -4075,7 +4075,7 @@
     "kind": "augment",
     "key": "bonk",
     "real_points": 4.11,
-    "predicted_points": -0.53,
+    "predicted_points": -0.52,
     "real_se": 0.14
    }
   },
@@ -4089,7 +4089,7 @@
     "kind": "augment",
     "key": "scopier_weapons",
     "real_points": -4.61,
-    "predicted_points": -0.16,
+    "predicted_points": -0.15,
     "real_se": 0.45
    }
   },
@@ -4117,7 +4117,7 @@
     "kind": "item",
     "key": "heartsteel",
     "real_points": -3.61,
-    "predicted_points": -0.98,
+    "predicted_points": -0.97,
     "real_se": 0.26
    }
   },
@@ -4173,7 +4173,7 @@
     "kind": "item",
     "key": "endless_hunger",
     "real_points": 3.13,
-    "predicted_points": 0.43,
+    "predicted_points": 0.44,
     "real_se": 0.11
    }
   },
@@ -4195,8 +4195,8 @@
    "games": 1058804,
    "role": "fighter",
    "options": 20,
-   "clear_pairs": 84,
-   "wrong_calls": 20,
+   "clear_pairs": 83,
+   "wrong_calls": 19,
    "worst": {
     "kind": "item",
     "key": "hubris",
@@ -4215,7 +4215,7 @@
     "kind": "augment",
     "key": "mystic_punch",
     "real_points": -1.01,
-    "predicted_points": 8.86,
+    "predicted_points": 8.88,
     "real_se": 0.24
    }
   },
@@ -4299,7 +4299,7 @@
     "kind": "augment",
     "key": "still_here",
     "real_points": 2.37,
-    "predicted_points": -0.83,
+    "predicted_points": -0.84,
     "real_se": 0.15
    }
   },
@@ -4308,12 +4308,12 @@
    "role": "fighter",
    "options": 20,
    "clear_pairs": 82,
-   "wrong_calls": 12,
+   "wrong_calls": 13,
    "worst": {
     "kind": "augment",
     "key": "mystic_punch",
     "real_points": 10.2,
-    "predicted_points": 2.21,
+    "predicted_points": 2.22,
     "real_se": 0.14
    }
   },
@@ -4383,7 +4383,7 @@
     "kind": "augment",
     "key": "mystic_punch",
     "real_points": 6.59,
-    "predicted_points": 1.67,
+    "predicted_points": 1.68,
     "real_se": 0.1
    }
   },
@@ -4397,7 +4397,7 @@
     "kind": "item",
     "key": "warmogs",
     "real_points": 1.87,
-    "predicted_points": 0.1,
+    "predicted_points": 0.09,
     "real_se": 0.36
    }
   },
@@ -4635,7 +4635,7 @@
     "kind": "augment",
     "key": "bees",
     "real_points": 3.38,
-    "predicted_points": 0.16,
+    "predicted_points": 0.17,
     "real_se": 0.14
    }
   },
@@ -4705,7 +4705,7 @@
     "kind": "augment",
     "key": "crimson_cobalt",
     "real_points": -7.61,
-    "predicted_points": -0.25,
+    "predicted_points": -0.24,
     "real_se": 0.13
    }
   },
@@ -4826,7 +4826,7 @@
    "role": "mage",
    "options": 20,
    "clear_pairs": 72,
-   "wrong_calls": 21,
+   "wrong_calls": 20,
    "worst": {
     "kind": "item",
     "key": "blackfire",
@@ -4971,7 +4971,7 @@
     "kind": "augment",
     "key": "draw_your_sword",
     "real_points": 9.52,
-    "predicted_points": 5.45,
+    "predicted_points": 5.44,
     "real_se": 0.1
    }
   },
@@ -5153,7 +5153,7 @@
     "kind": "augment",
     "key": "big_shot",
     "real_points": -3.29,
-    "predicted_points": -1.27,
+    "predicted_points": -1.26,
     "real_se": 0.25
    }
   },
@@ -5167,7 +5167,7 @@
     "kind": "augment",
     "key": "draw_your_sword",
     "real_points": 14.74,
-    "predicted_points": 4.95,
+    "predicted_points": 4.94,
     "real_se": 0.14
    }
   },
@@ -5307,7 +5307,7 @@
     "kind": "augment",
     "key": "the_boom_and_the_bass",
     "real_points": 6.72,
-    "predicted_points": 0.0,
+    "predicted_points": -0.0,
     "real_se": 0.27
    }
   },
@@ -5316,12 +5316,12 @@
    "role": "support",
    "options": 20,
    "clear_pairs": 74,
-   "wrong_calls": 18,
+   "wrong_calls": 16,
    "worst": {
     "kind": "item",
     "key": "rapid_firecannon",
     "real_points": -3.76,
-    "predicted_points": -0.46,
+    "predicted_points": -0.54,
     "real_se": 0.28
    }
   },
@@ -5335,7 +5335,7 @@
     "kind": "item",
     "key": "dawncore",
     "real_points": 4.52,
-    "predicted_points": -0.27,
+    "predicted_points": -0.25,
     "real_se": 0.21
    }
   },
@@ -5344,12 +5344,12 @@
    "role": "support",
    "options": 20,
    "clear_pairs": 71,
-   "wrong_calls": 32,
+   "wrong_calls": 30,
    "worst": {
     "kind": "item",
     "key": "flowing_water",
     "real_points": 4.98,
-    "predicted_points": -0.46,
+    "predicted_points": -0.49,
     "real_se": 0.21
    }
   },
@@ -5357,13 +5357,13 @@
    "games": 223522,
    "role": "support",
    "options": 19,
-   "clear_pairs": 55,
-   "wrong_calls": 27,
+   "clear_pairs": 51,
+   "wrong_calls": 19,
    "worst": {
     "kind": "item",
     "key": "moonstone",
     "real_points": 0.69,
-    "predicted_points": -1.08,
+    "predicted_points": -1.09,
     "real_se": 0.12
    }
   },
@@ -5372,12 +5372,12 @@
    "role": "support",
    "options": 19,
    "clear_pairs": 70,
-   "wrong_calls": 30,
+   "wrong_calls": 29,
    "worst": {
     "kind": "item",
     "key": "flowing_water",
     "real_points": 5.17,
-    "predicted_points": 0.02,
+    "predicted_points": 0.0,
     "real_se": 0.21
    }
   },
@@ -5386,12 +5386,12 @@
    "role": "support",
    "options": 20,
    "clear_pairs": 84,
-   "wrong_calls": 32,
+   "wrong_calls": 29,
    "worst": {
     "kind": "item",
     "key": "zhonyas",
     "real_points": -3.86,
-    "predicted_points": -0.33,
+    "predicted_points": -0.32,
     "real_se": 0.09
    }
   },
@@ -5414,7 +5414,7 @@
    "role": "support",
    "options": 20,
    "clear_pairs": 81,
-   "wrong_calls": 42,
+   "wrong_calls": 39,
    "worst": {
     "kind": "item",
     "key": "collector",
@@ -5433,7 +5433,7 @@
     "kind": "item",
     "key": "heartsteel",
     "real_points": -1.02,
-    "predicted_points": 1.19,
+    "predicted_points": 1.2,
     "real_se": 0.18
    }
   },
@@ -5447,7 +5447,7 @@
     "kind": "item",
     "key": "imperial_mandate",
     "real_points": -0.64,
-    "predicted_points": 1.38,
+    "predicted_points": 1.36,
     "real_se": 0.11
    }
   },
@@ -5456,12 +5456,12 @@
    "role": "support",
    "options": 20,
    "clear_pairs": 85,
-   "wrong_calls": 19,
+   "wrong_calls": 21,
    "worst": {
     "kind": "item",
     "key": "blossoming_dawn",
     "real_points": 8.15,
-    "predicted_points": 0.5,
+    "predicted_points": 0.97,
     "real_se": 0.12
    }
   },
@@ -5489,7 +5489,7 @@
     "kind": "item",
     "key": "flowing_water",
     "real_points": 3.74,
-    "predicted_points": -0.19,
+    "predicted_points": -0.21,
     "real_se": 0.09
    }
   },
@@ -5503,7 +5503,7 @@
     "kind": "item",
     "key": "flowing_water",
     "real_points": 5.07,
-    "predicted_points": 0.73,
+    "predicted_points": 0.71,
     "real_se": 0.18
    }
   },
@@ -5517,7 +5517,7 @@
     "kind": "augment",
     "key": "armored_impact",
     "real_points": 4.62,
-    "predicted_points": -0.03,
+    "predicted_points": -0.13,
     "real_se": 0.29
    }
   },
@@ -5531,7 +5531,7 @@
     "kind": "augment",
     "key": "armored_impact",
     "real_points": 4.68,
-    "predicted_points": 0.39,
+    "predicted_points": 0.31,
     "real_se": 0.1
    }
   },
@@ -5540,12 +5540,12 @@
    "role": "support",
    "options": 19,
    "clear_pairs": 70,
-   "wrong_calls": 32,
+   "wrong_calls": 30,
    "worst": {
     "kind": "augment",
     "key": "enchanting_butterflies",
     "real_points": 5.31,
-    "predicted_points": -0.07,
+    "predicted_points": -0.03,
     "real_se": 0.13
    }
   },
@@ -5559,7 +5559,7 @@
     "kind": "augment",
     "key": "archmage",
     "real_points": 5.48,
-    "predicted_points": -0.47,
+    "predicted_points": -0.49,
     "real_se": 0.12
    }
   },
@@ -5910,51 +5910,40 @@
    "real_points": 2.58,
    "predicted_points": 0.48,
    "holder_games": 6300398,
-   "score": 13.3
+   "score": 13.31
   },
   {
    "kind": "augment",
    "key": "armored_impact",
    "champions": 29,
    "same_way": 22,
-   "miss_points": 2.4,
+   "miss_points": 2.41,
    "real_points": 2.46,
    "predicted_points": 0.06,
    "holder_games": 2701868,
-   "score": 12.93
+   "score": 12.97
   },
   {
    "kind": "augment",
    "key": "back_to_basics",
    "champions": 12,
    "same_way": 12,
-   "miss_points": 3.52,
+   "miss_points": 3.5,
    "real_points": 3.83,
-   "predicted_points": 0.34,
+   "predicted_points": 0.36,
    "holder_games": 1758533,
-   "score": 12.18
+   "score": 12.12
   },
   {
    "kind": "item",
    "key": "flowing_water",
    "champions": 8,
    "same_way": 8,
-   "miss_points": 4.09,
+   "miss_points": 4.11,
    "real_points": 4.18,
-   "predicted_points": 0.09,
+   "predicted_points": 0.07,
    "holder_games": 804616,
-   "score": 11.58
-  },
-  {
-   "kind": "augment",
-   "key": "weapon_of_destiny",
-   "champions": 46,
-   "same_way": 38,
-   "miss_points": 1.71,
-   "real_points": 2.0,
-   "predicted_points": 0.31,
-   "holder_games": 4368320,
-   "score": 11.57
+   "score": 11.62
   },
   {
    "kind": "augment",
@@ -5965,6 +5954,17 @@
    "real_points": 1.5,
    "predicted_points": -0.08,
    "holder_games": 5741518,
+   "score": 11.56
+  },
+  {
+   "kind": "augment",
+   "key": "weapon_of_destiny",
+   "champions": 46,
+   "same_way": 38,
+   "miss_points": 1.7,
+   "real_points": 2.0,
+   "predicted_points": 0.31,
+   "holder_games": 4368320,
    "score": 11.56
   },
   {
@@ -5990,17 +5990,6 @@
    "score": 10.23
   },
   {
-   "kind": "item",
-   "key": "dawncore",
-   "champions": 9,
-   "same_way": 9,
-   "miss_points": 3.18,
-   "real_points": 3.01,
-   "predicted_points": -0.18,
-   "holder_games": 1366114,
-   "score": 9.54
-  },
-  {
    "kind": "augment",
    "key": "jeweled_gauntlet",
    "champions": 59,
@@ -6012,15 +6001,26 @@
    "score": 9.5
   },
   {
+   "kind": "item",
+   "key": "dawncore",
+   "champions": 9,
+   "same_way": 9,
+   "miss_points": 3.15,
+   "real_points": 3.01,
+   "predicted_points": -0.15,
+   "holder_games": 1366114,
+   "score": 9.45
+  },
+  {
    "kind": "augment",
    "key": "steel_your_heart",
    "champions": 36,
    "same_way": 32,
    "miss_points": 1.57,
    "real_points": 1.39,
-   "predicted_points": -0.17,
+   "predicted_points": -0.18,
    "holder_games": 2996165,
-   "score": 9.42
+   "score": 9.44
   },
   {
    "kind": "augment",
@@ -6031,7 +6031,7 @@
    "real_points": -2.62,
    "predicted_points": -0.29,
    "holder_games": 1977732,
-   "score": 9.41
+   "score": 9.4
   },
   {
    "kind": "augment",
@@ -6049,22 +6049,22 @@
    "key": "spirit_bomb",
    "champions": 9,
    "same_way": 9,
-   "miss_points": 3.1,
+   "miss_points": 3.08,
    "real_points": 2.53,
-   "predicted_points": -0.57,
+   "predicted_points": -0.54,
    "holder_games": 472927,
-   "score": 9.31
+   "score": 9.24
   },
   {
    "kind": "item",
    "key": "morellonomicon",
    "champions": 23,
    "same_way": 23,
-   "miss_points": -1.9,
+   "miss_points": -1.89,
    "real_points": -2.37,
    "predicted_points": -0.48,
    "holder_games": 2412392,
-   "score": 9.1
+   "score": 9.08
   },
   {
    "kind": "augment",
@@ -6073,7 +6073,7 @@
    "same_way": 4,
    "miss_points": -4.47,
    "real_points": -5.29,
-   "predicted_points": -0.82,
+   "predicted_points": -0.81,
    "holder_games": 346329,
    "score": 8.95
   },
@@ -6115,11 +6115,11 @@
    "key": "steadfaster_presence",
    "champions": 32,
    "same_way": 30,
-   "miss_points": -1.45,
+   "miss_points": -1.44,
    "real_points": -2.36,
    "predicted_points": -0.91,
    "holder_games": 2448657,
-   "score": 8.18
+   "score": 8.16
   },
   {
    "kind": "augment",
@@ -6141,7 +6141,7 @@
    "real_points": 0.97,
    "predicted_points": -0.18,
    "holder_games": 9960855,
-   "score": 7.83
+   "score": 7.85
   },
   {
    "kind": "augment",
@@ -6163,7 +6163,7 @@
    "real_points": -1.09,
    "predicted_points": -0.11,
    "holder_games": 7020354,
-   "score": 7.76
+   "score": 7.79
   },
   {
    "kind": "item",
@@ -6172,9 +6172,9 @@
    "same_way": 52,
    "miss_points": -0.9,
    "real_points": -0.69,
-   "predicted_points": 0.22,
+   "predicted_points": 0.21,
    "holder_games": 16869306,
-   "score": 7.47
+   "score": 7.45
   },
   {
    "kind": "item",
@@ -6196,7 +6196,7 @@
    "real_points": -3.13,
    "predicted_points": -0.85,
    "holder_games": 953680,
-   "score": 7.18
+   "score": 7.17
   },
   {
    "kind": "augment",
@@ -6225,33 +6225,22 @@
    "key": "enchanting_butterflies",
    "champions": 12,
    "same_way": 11,
-   "miss_points": 2.01,
+   "miss_points": 2.0,
    "real_points": 1.9,
-   "predicted_points": -0.1,
+   "predicted_points": -0.09,
    "holder_games": 1036980,
-   "score": 6.98
+   "score": 6.94
   },
   {
    "kind": "item",
    "key": "moonstone",
    "champions": 10,
    "same_way": 10,
-   "miss_points": 2.19,
+   "miss_points": 2.17,
    "real_points": 1.83,
-   "predicted_points": -0.36,
+   "predicted_points": -0.34,
    "holder_games": 2294729,
-   "score": 6.91
-  },
-  {
-   "kind": "item",
-   "key": "botrk",
-   "champions": 39,
-   "same_way": 34,
-   "miss_points": -1.05,
-   "real_points": 0.09,
-   "predicted_points": 1.13,
-   "holder_games": 10175009,
-   "score": 6.55
+   "score": 6.87
   },
   {
    "kind": "augment",
@@ -6263,6 +6252,17 @@
    "predicted_points": -1.0,
    "holder_games": 718741,
    "score": 6.54
+  },
+  {
+   "kind": "item",
+   "key": "botrk",
+   "champions": 39,
+   "same_way": 34,
+   "miss_points": -1.04,
+   "real_points": 0.09,
+   "predicted_points": 1.12,
+   "holder_games": 10175009,
+   "score": 6.5
   },
   {
    "kind": "augment",
@@ -6280,7 +6280,7 @@
    "key": "stay_resolute",
    "champions": 8,
    "same_way": 8,
-   "miss_points": 2.3,
+   "miss_points": 2.29,
    "real_points": 1.29,
    "predicted_points": -1.01,
    "holder_games": 569332,
@@ -6291,44 +6291,33 @@
    "key": "sonata",
    "champions": 8,
    "same_way": 8,
-   "miss_points": 2.26,
+   "miss_points": 2.24,
    "real_points": 1.78,
-   "predicted_points": -0.49,
+   "predicted_points": -0.47,
    "holder_games": 384418,
-   "score": 6.4
+   "score": 6.33
   },
   {
    "kind": "augment",
    "key": "empowered_by_the_faithful",
    "champions": 5,
    "same_way": 5,
-   "miss_points": -2.73,
+   "miss_points": -2.72,
    "real_points": -3.28,
    "predicted_points": -0.56,
    "holder_games": 227331,
-   "score": 6.1
+   "score": 6.09
   },
   {
    "kind": "item",
    "key": "rapid_firecannon",
    "champions": 11,
    "same_way": 9,
-   "miss_points": -1.83,
+   "miss_points": -1.81,
    "real_points": -2.62,
-   "predicted_points": -0.82,
+   "predicted_points": -0.83,
    "holder_games": 1728107,
-   "score": 6.05
-  },
-  {
-   "kind": "item",
-   "key": "blossoming_dawn",
-   "champions": 4,
-   "same_way": 3,
-   "miss_points": 2.98,
-   "real_points": 4.0,
-   "predicted_points": 1.12,
-   "holder_games": 224826,
-   "score": 5.96
+   "score": 6.01
   },
   {
    "kind": "augment",
@@ -6340,6 +6329,17 @@
    "predicted_points": -0.24,
    "holder_games": 1456343,
    "score": 5.96
+  },
+  {
+   "kind": "augment",
+   "key": "crimson_cobalt",
+   "champions": 7,
+   "same_way": 6,
+   "miss_points": -2.24,
+   "real_points": -3.15,
+   "predicted_points": -0.93,
+   "holder_games": 542159,
+   "score": 5.93
   }
  ],
  "build_gaps": {
@@ -6352,9 +6352,9 @@
    },
    "core": {
     "champions": 172,
-    "same_pick": 28,
+    "same_pick": 27,
     "clear_misses": 64,
-    "mean_cost_points": 1.45
+    "mean_cost_points": 1.46
    }
   },
   "rows": [
@@ -6378,7 +6378,7 @@
     "data_pick": "rod_of_ages",
     "cost_points": 6.61,
     "se": 0.18,
-    "sim_margin_points": 1.72,
+    "sim_margin_points": 1.76,
     "sim_pick_real": -1.28,
     "data_pick_real": 5.33
    },
@@ -6438,7 +6438,7 @@
     "data_pick": "blackfire",
     "cost_points": 2.94,
     "se": 0.09,
-    "sim_margin_points": 0.14,
+    "sim_margin_points": 0.19,
     "sim_pick_real": 0.21,
     "data_pick_real": 3.15
    },
@@ -6450,7 +6450,7 @@
     "data_pick": "rite_of_ruin",
     "cost_points": 2.71,
     "se": 0.1,
-    "sim_margin_points": 0.38,
+    "sim_margin_points": 0.36,
     "sim_pick_real": 3.18,
     "data_pick_real": 5.89
    },
@@ -6474,7 +6474,7 @@
     "data_pick": "flowing_water",
     "cost_points": 6.68,
     "se": 0.26,
-    "sim_margin_points": 1.04,
+    "sim_margin_points": 1.06,
     "sim_pick_real": -1.69,
     "data_pick_real": 4.98
    },
@@ -6498,7 +6498,7 @@
     "data_pick": "flowing_water",
     "cost_points": 3.79,
     "se": 0.17,
-    "sim_margin_points": 1.36,
+    "sim_margin_points": 1.44,
     "sim_pick_real": -0.04,
     "data_pick_real": 3.74
    },
@@ -6510,7 +6510,7 @@
     "data_pick": "flowing_water",
     "cost_points": 8.45,
     "se": 0.38,
-    "sim_margin_points": 1.19,
+    "sim_margin_points": 1.21,
     "sim_pick_real": -3.46,
     "data_pick_real": 4.99
    },
@@ -6570,7 +6570,7 @@
     "data_pick": "flowing_water",
     "cost_points": 4.25,
     "se": 0.22,
-    "sim_margin_points": 1.68,
+    "sim_margin_points": 1.69,
     "sim_pick_real": -1.38,
     "data_pick_real": 2.87
    },
@@ -6630,7 +6630,7 @@
     "data_pick": "flowing_water",
     "cost_points": 2.74,
     "se": 0.16,
-    "sim_margin_points": 1.14,
+    "sim_margin_points": 1.15,
     "sim_pick_real": 1.34,
     "data_pick_real": 4.07
    },
@@ -6666,7 +6666,7 @@
     "data_pick": "flowing_water",
     "cost_points": 3.54,
     "se": 0.22,
-    "sim_margin_points": 1.53,
+    "sim_margin_points": 1.54,
     "sim_pick_real": 1.52,
     "data_pick_real": 5.07
    },
@@ -6702,7 +6702,7 @@
     "data_pick": "manamune",
     "cost_points": 3.73,
     "se": 0.25,
-    "sim_margin_points": 1.21,
+    "sim_margin_points": 1.2,
     "sim_pick_real": -1.41,
     "data_pick_real": 2.32
    },
@@ -6726,7 +6726,7 @@
     "data_pick": "blackfire",
     "cost_points": 1.75,
     "se": 0.12,
-    "sim_margin_points": 1.08,
+    "sim_margin_points": 1.07,
     "sim_pick_real": 0.38,
     "data_pick_real": 2.12
    },
@@ -6738,7 +6738,7 @@
     "data_pick": "blackfire",
     "cost_points": 2.45,
     "se": 0.17,
-    "sim_margin_points": 0.21,
+    "sim_margin_points": 0.22,
     "sim_pick_real": 1.08,
     "data_pick_real": 3.53
    },
@@ -6798,7 +6798,7 @@
     "data_pick": "endless_hunger",
     "cost_points": 2.86,
     "se": 0.23,
-    "sim_margin_points": 1.84,
+    "sim_margin_points": 1.87,
     "sim_pick_real": -0.87,
     "data_pick_real": 1.99
    },
@@ -6842,59 +6842,59 @@
  },
  "champion_multiplier_used": false,
  "champion_multiplier_fitted": {
-  "Aatrox": 0.799,
-  "Ahri": 1.435,
+  "Aatrox": 0.8,
+  "Ahri": 1.436,
   "Akali": 0.751,
   "Akshan": 1.203,
   "Alistar": 1.055,
   "Ambessa": 1.378,
   "Amumu": 1.019,
   "Anivia": 0.37,
-  "Annie": 0.901,
+  "Annie": 0.902,
   "Aphelios": 0.627,
   "Ashe": 1.601,
-  "AurelionSol": 1.177,
-  "Aurora": 1.12,
-  "Azir": 1.461,
-  "Bard": 1.779,
-  "Belveth": 1.648,
+  "AurelionSol": 1.178,
+  "Aurora": 1.121,
+  "Azir": 1.462,
+  "Bard": 1.691,
+  "Belveth": 1.649,
   "Blitzcrank": 0.378,
-  "Brand": 1.097,
+  "Brand": 1.098,
   "Braum": 1.062,
-  "Briar": 0.891,
+  "Briar": 0.892,
   "Caitlyn": 0.92,
-  "Camille": 1.377,
+  "Camille": 1.378,
   "Cassiopeia": 0.832,
   "Chogath": 1.391,
   "Corki": 1.321,
   "Darius": 0.808,
-  "Diana": 0.622,
-  "DrMundo": 1.269,
+  "Diana": 0.623,
+  "DrMundo": 1.27,
   "Draven": 1.07,
   "Ekko": 0.385,
   "Elise": 0.767,
   "Evelynn": 1.09,
-  "Ezreal": 1.184,
+  "Ezreal": 1.185,
   "Fiddlesticks": 0.677,
   "Fiora": 1.553,
   "Fizz": 0.527,
   "Galio": 1.206,
-  "Gangplank": 1.099,
+  "Gangplank": 1.101,
   "Garen": 0.707,
-  "Gnar": 0.957,
+  "Gnar": 0.958,
   "Gragas": 0.783,
   "Graves": 1.265,
-  "Gwen": 1.341,
-  "Hecarim": 1.506,
-  "Heimerdinger": 1.199,
-  "Hwei": 1.159,
-  "Illaoi": 0.926,
-  "Irelia": 1.256,
-  "Ivern": 1.695,
-  "Janna": 0.703,
+  "Gwen": 1.34,
+  "Hecarim": 1.507,
+  "Heimerdinger": 1.2,
+  "Hwei": 1.158,
+  "Illaoi": 0.927,
+  "Irelia": 1.257,
+  "Ivern": 1.806,
+  "Janna": 1.021,
   "JarvanIV": 0.798,
   "Jax": 1.319,
-  "Jayce": 0.724,
+  "Jayce": 0.725,
   "Jhin": 0.392,
   "Jinx": 0.98,
   "KSante": 0.607,
@@ -6903,118 +6903,118 @@
   "Karma": -0.25,
   "Karthus": 0.129,
   "Kassadin": 0.692,
-  "Katarina": 1.244,
+  "Katarina": 1.245,
   "Kayle": 0.535,
   "Kayn": 1.162,
-  "Kennen": 1.146,
+  "Kennen": 1.147,
   "Khazix": 1.077,
   "Kindred": 0.981,
-  "Kled": 1.215,
+  "Kled": 1.213,
   "KogMaw": 0.635,
   "Leblanc": 0.806,
-  "LeeSin": 1.238,
+  "LeeSin": 1.237,
   "Leona": 0.96,
-  "Lillia": 1.413,
+  "Lillia": 1.412,
   "Lissandra": 0.609,
   "Locke": 1.261,
-  "Lucian": 1.689,
-  "Lulu": 0.534,
+  "Lucian": 1.69,
+  "Lulu": 0.615,
   "Lux": 1.482,
   "Malphite": 0.082,
   "Malzahar": 1.135,
   "Maokai": 1.087,
-  "MasterYi": 0.989,
-  "Mel": 1.794,
-  "Milio": 1.161,
+  "MasterYi": 0.99,
+  "Mel": 1.796,
+  "Milio": 1.166,
   "MissFortune": 0.975,
-  "Mordekaiser": 0.515,
-  "Morgana": 2.014,
+  "Mordekaiser": 0.514,
+  "Morgana": 1.846,
   "Naafiri": 1.355,
-  "Nami": 0.885,
-  "Nasus": 1.653,
+  "Nami": 0.882,
+  "Nasus": 1.654,
   "Nautilus": 0.85,
-  "Neeko": 1.249,
-  "Nidalee": 1.343,
-  "Nilah": 0.987,
+  "Neeko": 1.251,
+  "Nidalee": 1.344,
+  "Nilah": 0.986,
   "Nocturne": 1.242,
   "Nunu": 0.364,
   "Olaf": 0.909,
-  "Orianna": 1.841,
+  "Orianna": 1.842,
   "Ornn": 0.857,
   "Pantheon": 0.753,
   "Poppy": 1.428,
-  "Pyke": 1.415,
+  "Pyke": 1.309,
   "Qiyana": 1.584,
   "Quinn": 1.177,
-  "Rakan": 0.543,
+  "Rakan": 0.51,
   "Rammus": 0.764,
-  "RekSai": 1.324,
+  "RekSai": 1.325,
   "Rell": 0.901,
-  "Renata": 0.802,
+  "Renata": 0.795,
   "Renekton": 0.657,
   "Rengar": 1.188,
-  "Riven": 1.101,
+  "Riven": 1.1,
   "Rumble": 0.66,
-  "Ryze": 1.429,
+  "Ryze": 1.428,
   "Samira": 1.838,
   "Sejuani": 1.248,
   "Senna": 2.25,
-  "Seraphine": 1.163,
-  "Sett": 1.607,
+  "Seraphine": 1.114,
+  "Sett": 1.594,
   "Shaco": 1.439,
   "Shen": 1.284,
-  "Shyvana": 0.458,
-  "Singed": 0.801,
+  "Shyvana": 0.457,
+  "Singed": 0.8,
   "Sion": 1.107,
   "Sivir": 0.919,
   "Skarner": 1.294,
   "Smolder": 0.959,
-  "Sona": 1.142,
-  "Soraka": 1.467,
+  "Sona": 1.122,
+  "Soraka": 1.446,
   "Swain": 1.319,
   "Sylas": 1.499,
-  "Syndra": 1.364,
-  "TahmKench": 1.515,
-  "Taliyah": 1.106,
-  "Talon": 1.008,
-  "Taric": 2.011,
+  "Syndra": 1.365,
+  "TahmKench": 1.516,
+  "Taliyah": 1.107,
+  "Talon": 1.009,
+  "Taric": 1.821,
   "Teemo": 0.48,
-  "Thresh": 0.668,
+  "Thresh": 0.624,
   "Tristana": 1.113,
-  "Trundle": 0.62,
-  "Tryndamere": 1.247,
-  "TwistedFate": 1.492,
+  "Trundle": 0.621,
+  "Tryndamere": 1.248,
+  "TwistedFate": 1.494,
   "Twitch": 1.256,
-  "Udyr": 0.961,
+  "Udyr": 0.96,
   "Urgot": 0.927,
   "Varus": 0.751,
   "Vayne": 0.873,
-  "Veigar": 0.903,
-  "Velkoz": 1.51,
+  "Veigar": 0.904,
+  "Velkoz": 1.511,
   "Vex": 0.328,
-  "Vi": 1.284,
-  "Viego": 1.27,
-  "Viktor": 0.993,
+  "Vi": 1.285,
+  "Viego": 1.264,
+  "Viktor": 0.994,
   "Vladimir": 0.786,
-  "Volibear": 1.443,
+  "Volibear": 1.442,
   "Warwick": 0.95,
   "MonkeyKing": 0.771,
   "Xayah": 0.973,
-  "Xerath": 1.341,
+  "Xerath": 1.343,
   "XinZhao": 0.802,
   "Yasuo": 1.453,
   "Yone": 1.688,
   "Yorick": 1.176,
   "Yunara": 0.974,
-  "Yuumi": 0.718,
+  "Yuumi": 0.769,
   "Zaahen": 1.125,
   "Zac": 1.144,
   "Zed": 1.206,
   "Zeri": 1.158,
-  "Ziggs": 1.559,
+  "Ziggs": 1.561,
   "Zilean": -0.226,
   "Zoe": 0.464,
-  "Zyra": 1.122
+  "Zyra": 1.123
  },
  "note": "Real gap in win-rate points of an option over the champion's other options = multiplier x sum(beta x change), change = the simulator result's change as a share of the champion's scale for it, capped at +-clip (none when clip is null). Correlated, not causal. held_out grades the fit on champions it was not fitted on; site_score is the current item-purpose weights on the same pairs; multiplier_across_kinds tests the per-champion multipliers on the other kind of option, and they are used (champion_multiplier) only when they lower its error; otherwise champion_multiplier is empty (1 for everyone) and the fitted ones are kept in champion_multiplier_fitted for reference."
 }
