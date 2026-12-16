@@ -3386,7 +3386,7 @@ void PlanRun::tips_part() {
       gold -= tearCost;
       applied("tearEarly");
     }
-    const Val buy = buy_now(k, iid(next[0]), owned, gold, gchamp, buy_anti);
+    const Val buy = buy_now(k, iid(next[0]), owned, gold, gchamp, buy_anti, &gitems);
     if (buy.truthy()) {
       if (!buy.get("whole").truthy() && rule("partPick")) applied("partPick");
       tips.push_back(buy_tip_of(buy));
@@ -3457,7 +3457,7 @@ void PlanRun::tips_part() {
     double paid = 0;
     for (double id : pick) paid += id == STAT_BONUS ? 750 : 500;
     if (mid && buyTip.truthy() && !fullSwap && paid > gold - spent) {
-      const Val b = buy_now(k, n0, owned, gold - paid, gchamp, buy_anti);
+      const Val b = buy_now(k, n0, owned, gold - paid, gchamp, buy_anti, &gitems);
       for (std::size_t i = 0; i < tips.size(); i++)
         if (tips[i].get("kind").is_str() && tips[i].get("kind").str() == "buy") {
           if (b.truthy()) tips[i] = buy_tip_of(b);

@@ -38543,7 +38543,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.131";
+  var ENGINE_VERSION = "1.4.132";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -40003,35 +40003,53 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     return best;
   }
   var PART_RANKS = part_ranks_default.champions;
-  function buyNow(k, nextId, owned, gold, champ, antiHeal) {
+  function buyNow(k, nextId, owned, gold, champ, antiHeal, held) {
     const r = k.recipes[nextId];
     if (!r) return null;
-    const have = r[2].filter((c) => owned.has(c)).reduce((sum, c) => sum + (k.recipes[c]?.[1] ?? 0), 0);
-    if (gold >= r[1] - have) return { id: nextId, name: r[0], whole: true };
-    if (!RULES.partPick.on) {
-      const parts = r[2].filter((c) => !owned.has(c) && (k.recipes[c]?.[1] ?? 1e9) <= gold).sort((x, y) => k.recipes[y][1] - k.recipes[x][1]);
-      return parts.length ? { id: parts[0], name: k.recipes[parts[0]][0], whole: false, cost: k.recipes[parts[0]][1] } : null;
-    }
-    const tree = (id, acc = []) => {
-      for (const c of k.recipes[id]?.[2] ?? []) if (!acc.includes(c)) {
-        acc.push(c);
-        tree(c, acc);
-      }
-      return acc;
+    const pool = held ? held.map(ownedId) : [...owned];
+    const take = (id) => {
+      const j = pool.indexOf(id);
+      if (j < 0) return false;
+      pool.splice(j, 1);
+      return true;
     };
-    const all = tree(nextId);
-    const inside = new Set(all.filter((c) => owned.has(c)).flatMap((c) => tree(c)));
-    const price = (c) => (k.recipes[c]?.[1] ?? 1e9) - tree(c).filter((x) => owned.has(x) && !inside.has(x)).reduce((sum, x) => sum + (k.recipes[x]?.[1] ?? 0), 0);
+    const grow = (id, up) => {
+      const kids = (k.recipes[id]?.[2] ?? []).map((c) => ({ id: c, up, held: false, kids: [] }));
+      for (const x of kids) x.held = take(x.id);
+      for (const x of kids) if (!x.held) x.kids = grow(x.id, x);
+      return kids;
+    };
+    const top = grow(nextId, null);
+    const all = [];
+    const walk = (xs) => {
+      for (const x of xs) {
+        all.push(x);
+        walk(x.kids);
+      }
+    };
+    walk(top);
+    const cost = (id) => k.recipes[id]?.[1] ?? 0;
+    const heldIn = (xs) => xs.reduce((sum, x) => sum + (x.held ? cost(x.id) : heldIn(x.kids)), 0);
+    if (gold >= r[1] - heldIn(top)) return { id: nextId, name: r[0], whole: true };
+    if (!RULES.partPick.on) {
+      const parts = top.filter((x) => !x.held && (k.recipes[x.id]?.[1] ?? 1e9) <= gold).sort((x, y) => cost(y.id) - cost(x.id));
+      return parts.length ? { id: parts[0].id, name: k.recipes[parts[0].id][0], whole: false, cost: cost(parts[0].id) } : null;
+    }
+    const price = (x) => (k.recipes[x.id]?.[1] ?? 1e9) - heldIn(x.kids);
+    const under = (x, a) => {
+      for (let u = x.up; u; u = u.up) if (u === a) return true;
+      return false;
+    };
     const rank = PART_RANKS[keyIn(PART_RANKS, champ ?? "") ?? ""]?.[String(nextId)] ?? [];
     const at = (c) => rank.includes(c) ? rank.indexOf(c) : rank.length;
     const heal = (c) => antiHeal && ANTI_HEAL.has(c) ? 0 : 1;
-    const open = all.filter((c) => !owned.has(c) && !inside.has(c) && (k.recipes[c]?.[1] ?? 0) > 0 && price(c) <= gold).sort((x, y) => heal(x) - heal(y) || at(x) - at(y) || k.recipes[y][1] - k.recipes[x][1]);
+    const open = all.filter((x) => !x.held && cost(x.id) > 0 && price(x) <= gold).sort((x, y) => heal(x.id) - heal(y.id) || at(x.id) - at(y.id) || cost(y.id) - cost(x.id));
     if (!open.length) return null;
     const first = open[0];
     const left = gold - price(first);
-    const second = open.find((c) => c !== first && !tree(first).includes(c) && !tree(c).includes(first) && price(c) <= left);
-    const out = { id: first, name: k.recipes[first][0], whole: false, cost: price(first) };
-    if (second !== void 0) out.also = { id: second, name: k.recipes[second][0], cost: price(second) };
+    const second = open.find((x) => x !== first && !under(x, first) && !under(first, x) && price(x) <= left);
+    const out = { id: first.id, name: k.recipes[first.id][0], whole: false, cost: price(first) };
+    if (second !== void 0) out.also = { id: second.id, name: k.recipes[second.id][0], cost: price(second) };
     return out;
   }
   function skillUp(order, pts, level, taken, champ, eCap = 5, split, ranks) {
@@ -41654,7 +41672,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         gold -= tearCost;
         applied("tearEarly");
       }
-      const buy = buyNow(k, itemId(next[0].icon), owned, gold, game.champ, buyAnti);
+      const buy = buyNow(k, itemId(next[0].icon), owned, gold, game.champ, buyAnti, game.items ?? []);
       if (buy) {
         if (!buy.whole && RULES.partPick.on) applied("partPick");
         tips.push(buyTipOf(buy));
@@ -41710,7 +41728,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const mid = !done;
       const paid = pick.reduce((sum, id) => sum + (id === STAT_BONUS ? 750 : 500), 0);
       if (mid && buyTip && !fullSwap && paid > gold - spent) {
-        const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti);
+        const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti, game.items ?? []);
         tips.splice(tips.indexOf(buyTip), 1, ...b ? [buyTipOf(b)] : []);
       }
       for (const id of pick)
