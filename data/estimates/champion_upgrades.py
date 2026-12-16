@@ -155,18 +155,20 @@ def gain(base, new, role):
 SIM_ITEMS = load_json(os.path.join(SIM, "data", "items.json"))["items"]
 KITS = {c["id"].lower(): c for c in load_json(os.path.join(SIM, "data", "champions.json"))["champions"]}  # FiddleSticks
 TEAM = {k: v for k, v in load_json(os.path.join(cm.HERE, "pentakill_team.json")).items() if not k.startswith("_")}
-GROUPS = {k: v["group"] for k, v in load_json(os.path.join(SIM, "data", "items.json"))["items"].items() if v.get("group")}
+# An item's unique groups: items.json lists them under "groups" (the single "group" key is gone, which left every
+# build unfiltered and made the simulator refuse clashing ones, e.g. Trinity Force with Dusk and Dawn).
+GROUPS = {k: set(v.get("groups") or ([v["group"]] if v.get("group") else []))
+          for k, v in load_json(os.path.join(SIM, "data", "items.json"))["items"].items()}
 
 
 def legal(items):
     """Drop an item that shares a group (Last Whisper, Hydra...) with an earlier one; the game forbids both."""
     seen, out = set(), []
     for i in items:
-        g = GROUPS.get(i)
-        if g and g in seen:
+        g = GROUPS.get(i, set())
+        if g & seen:
             continue
-        if g:
-            seen.add(g)
+        seen |= g
         out.append(i)
     return out
 

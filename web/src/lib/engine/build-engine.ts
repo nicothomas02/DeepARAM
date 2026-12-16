@@ -302,6 +302,8 @@ export type OverlayChamp = {
   bought?: [number, number][];
   /** Legendaries under 2% of the champion's games (quick-build rareItems): dataCounters never picks one. */
   rareItems?: number[];
+  /** The champion's own single-item rows' DeepScores, by item id (quick-build itemScores): dataCounters picks only listed items. */
+  itemScores?: Record<string, number>;
   /** Share of all the champion's legendary buys that are crit items (site lib/champion-page.ts critShare). */
   critShare?: number;
   /** Share of the champion's styled legendary buys per build style (site lib/champion-page.ts styleShare). */
@@ -1521,7 +1523,12 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
   const dataPick: Record<string, number> = {};
   if (RULES.dataCounters.on && champ) {
     const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ.id)] ?? ""] ?? {};
-    const rare = new Set(champ.rareItems ?? []);
+    // bought in 2%+ of its games: on the champion's own item list (itemScores) and not under 2% (rareItems), both by base
+    // id (the list carries Mayhem forms such as 123430). An item missing from the list is rarer still (Nico's Irelia
+    // game 2026-12-15: Knight's Vow, never on her list, led "Vs auto attacks" on a +2.7 +- 2.0 real lead and replaced
+    // Wit's End once Death's Dance was owned)
+    const rare = new Set((champ.rareItems ?? []).map(base));
+    const listed = new Set(Object.keys(champ.itemScores ?? {}).map((i) => base(Number(i))));
     const cardTags = [...(champ.items ?? []), ...(champ.rest ?? []), ...(champ.full ?? [])].map((it) => pureOf(itemId(it.icon)));
     const nAp = cardTags.filter((x) => x === "ap").length, nAd = cardTags.filter((x) => x === "ad").length;
     const type = champ.builds?.[0]?.style === "enchanter" ? "" : nAp > nAd ? "ap" : nAd > nAp ? "ad" : "";
@@ -1532,12 +1539,18 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     const shieldsLit = !!t["Vs shields"] || (RULES.headlinerItems.on && headlinerKey(headliner) === "lailusion");
     for (const [when, fits] of stats) {
       if (when === "Vs shields" ? !shieldsLit : !t[when]) continue;
-      const cands = Object.entries(row).map(([i, v]) => [Number(i), v[0]] as [number, number])
-        .filter(([i]) => legendary(i) && fits(i) && !skip.has(i) && !rare.has(i) && !!k.recipes[i]);
-      const typed = cands.filter(([i]) => pureOf(i) === type);
-      const pool = (typed.length ? typed : cands.filter(([i]) => pureOf(i) === "")).sort((x, y) => y[1] - x[1] || x[0] - y[0]);
+      const scored = Object.entries(row).map(([i, v]) => [Number(i), v[0]] as [number, number])
+        .filter(([i]) => legendary(i) && fits(i) && listed.has(base(i)) && !rare.has(base(i)) && !!k.recipes[i])
+        .sort((x, y) => y[1] - x[1] || x[0] - y[0]);
+      // neutral items only when no item of the build's type has data: owning the typed answer (Death's Dance on Irelia)
+      // doesn't hand the situation to tank items; with every typed answer owned, the best owned one is the pick, so no
+      // other legendary of that stat swaps in (Nico's Irelia game 2026-12-15)
+      const typed = scored.filter(([i]) => pureOf(i) === type);
+      const pool = typed.length ? typed : scored.filter(([i]) => pureOf(i) === "");
       if (!pool.length) continue;
-      const id = pool[0][0];
+      const open = pool.filter(([i]) => !skip.has(i));
+      if (!open.length) { dataPick[when] = pool[0][0]; continue; }
+      const id = open[0][0];
       dataPick[when] = id;
       if (![...own, ...extra].some((it) => !Array.isArray(it.augments) && itemId(it.icon) === id))
         extra.push({ name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png`, when });

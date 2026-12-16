@@ -5323,6 +5323,863 @@
      "verdict": "improves"
     }
    ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "poke-6",
+   "set": [
+    "poke_mean=6"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.3,
+      "diff": -0.05,
+      "ci95": [
+       -0.65,
+       0.58
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4369,
+      "diff": -0.0001,
+      "ci95": [
+       -0.0089,
+       0.0089
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 114
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.97,
+      "diff": 0.52,
+      "ci95": [
+       -0.11,
+       1.15
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.4355,
+      "diff": 0.0068,
+      "ci95": [
+       -0.0025,
+       0.0163
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 113
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "three-enemies",
+   "set": [
+    "team_size=3"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "no effect",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "verdict": "no effect"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "verdict": "no effect"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "poke-6-three-enemies",
+   "set": [
+    "poke_mean=6",
+    "team_size=3"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.3,
+      "diff": -0.05,
+      "ci95": [
+       -0.65,
+       0.58
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4369,
+      "diff": -0.0001,
+      "ci95": [
+       -0.0089,
+       0.0089
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 114
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.97,
+      "diff": 0.52,
+      "ci95": [
+       -0.11,
+       1.15
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.4355,
+      "diff": 0.0068,
+      "ci95": [
+       -0.0025,
+       0.0163
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 113
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "poke-15",
+   "set": [
+    "poke_mean=15"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.14,
+      "diff": -0.21,
+      "ci95": [
+       -0.88,
+       0.46
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4376,
+      "diff": 0.0006,
+      "ci95": [
+       -0.0092,
+       0.0108
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 116
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.8,
+      "diff": 0.35,
+      "ci95": [
+       -0.25,
+       0.95
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.4347,
+      "diff": 0.006,
+      "ci95": [
+       -0.002,
+       0.0144
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 115
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "aim-most",
+   "set": [
+    "aim_most=1"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.27,
+      "diff": -0.07,
+      "ci95": [
+       -0.67,
+       0.5
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4397,
+      "diff": 0.0027,
+      "ci95": [
+       -0.0038,
+       0.0098
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 111
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.66,
+      "diff": 0.21,
+      "ci95": [
+       -0.29,
+       0.73
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.433,
+      "diff": 0.0042,
+      "ci95": [
+       -0.0014,
+       0.0101
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 118
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "aim-most-three-enemies",
+   "set": [
+    "aim_most=1",
+    "team_size=3"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.27,
+      "diff": -0.07,
+      "ci95": [
+       -0.67,
+       0.5
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4397,
+      "diff": 0.0027,
+      "ci95": [
+       -0.0038,
+       0.0098
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 111
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.66,
+      "diff": 0.21,
+      "ci95": [
+       -0.29,
+       0.73
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.433,
+      "diff": 0.0042,
+      "ci95": [
+       -0.0014,
+       0.0101
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 118
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "three-enemies-half-damage",
+   "set": [
+    "team_size=3",
+    "enemy_damage_scale=0.5"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.58,
+      "diff": 0.23,
+      "ci95": [
+       -0.37,
+       0.81
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4281,
+      "diff": -0.0088,
+      "ci95": [
+       -0.0199,
+       0.0022
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 120
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.71,
+      "diff": 0.26,
+      "ci95": [
+       -0.4,
+       0.9
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.432,
+      "diff": 0.0033,
+      "ci95": [
+       -0.0077,
+       0.0141
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 123
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "three-enemies-third-damage",
+   "set": [
+    "team_size=3",
+    "enemy_damage_scale=0.35"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.52,
+      "diff": 0.18,
+      "ci95": [
+       -0.54,
+       0.87
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4306,
+      "diff": -0.0063,
+      "ci95": [
+       -0.0205,
+       0.0072
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 122
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.2,
+      "diff": -0.25,
+      "ci95": [
+       -0.94,
+       0.47
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.44,
+      "diff": 0.0113,
+      "ci95": [
+       -0.0008,
+       0.0236
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 116
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "prefight-stacks-full",
+   "set": [
+    "prefight_stacks=1"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.34,
+      "diff": -0.01,
+      "ci95": [
+       -0.09,
+       0.08
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4364,
+      "diff": -0.0006,
+      "ci95": [
+       -0.0018,
+       0.0002
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 113
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.46,
+      "diff": 0.02,
+      "ci95": [
+       -0.05,
+       0.08
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.4283,
+      "diff": -0.0004,
+      "ci95": [
+       -0.001,
+       0.0001
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 118
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "prefight-stacks-half",
+   "set": [
+    "prefight_stacks=0.5"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.43,
+      "diff": 0.08,
+      "ci95": [
+       -0.01,
+       0.18
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4366,
+      "diff": -0.0004,
+      "ci95": [
+       -0.0016,
+       0.0004
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 113
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.42,
+      "diff": -0.03,
+      "ci95": [
+       -0.1,
+       0.04
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.4293,
+      "diff": 0.0006,
+      "ci95": [
+       -0.0001,
+       0.0014
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 117
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "cast-gap-1",
+   "set": [
+    "cast_gap=1"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "mixed",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.16,
+      "diff": -0.19,
+      "ci95": [
+       -0.77,
+       0.41
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4471,
+      "diff": 0.0101,
+      "ci95": [
+       0.0011,
+       0.0191
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 105
+     },
+     "verdict": "worse"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.45,
+      "diff": 0.0,
+      "ci95": [
+       -0.72,
+       0.72
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.4314,
+      "diff": 0.0027,
+      "ci95": [
+       -0.0103,
+       0.015
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 115
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "life-lull-10",
+   "set": [
+    "life_lull=10"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.09,
+      "diff": -0.25,
+      "ci95": [
+       -0.65,
+       0.14
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.4374,
+      "diff": 0.0004,
+      "ci95": [
+       -0.0037,
+       0.0045
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 111
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.15,
+      "diff": -0.29,
+      "ci95": [
+       -0.7,
+       0.1
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.4278,
+      "diff": -0.0009,
+      "ci95": [
+       -0.0061,
+       0.004
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 119
+     },
+     "verdict": "noise"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "commit": "7184d81b9",
+   "candidate": "card-slots",
+   "set": [
+    "card_slots=1"
+   ],
+   "seeds": [
+    7,
+    19
+   ],
+   "verdict": "noise",
+   "results": [
+    {
+     "seed": 7,
+     "champions": 173,
+     "direction": {
+      "base": 68.35,
+      "cand": 68.3,
+      "diff": -0.04,
+      "ci95": [
+       -0.1,
+       -0.0
+      ]
+     },
+     "error": {
+      "base": 1.437,
+      "cand": 1.437,
+      "diff": 0.0001,
+      "ci95": [
+       -0.0002,
+       0.0003
+      ]
+     },
+     "games_worth": {
+      "base": 113,
+      "cand": 113
+     },
+     "verdict": "noise"
+    },
+    {
+     "seed": 19,
+     "champions": 173,
+     "direction": {
+      "base": 68.45,
+      "cand": 68.42,
+      "diff": -0.02,
+      "ci95": [
+       -0.1,
+       0.04
+      ]
+     },
+     "error": {
+      "base": 1.4287,
+      "cand": 1.4288,
+      "diff": 0.0,
+      "ci95": [
+       -0.0004,
+       0.0005
+      ]
+     },
+     "games_worth": {
+      "base": 118,
+      "cand": 118
+     },
+     "verdict": "noise"
+    }
+   ]
   }
  ]
 }
