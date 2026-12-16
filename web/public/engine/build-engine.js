@@ -38543,7 +38543,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.130";
+  var ENGINE_VERSION = "1.4.131";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -39477,7 +39477,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const dataPick = {};
     if (RULES.dataCounters.on && champ) {
       const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ.id)] ?? ""] ?? {};
-      const rare = new Set(champ.rareItems ?? []);
+      const rare = new Set((champ.rareItems ?? []).map(base2));
+      const listed = new Set(Object.keys(champ.itemScores ?? {}).map((i) => base2(Number(i))));
       const cardTags = [...champ.items ?? [], ...champ.rest ?? [], ...champ.full ?? []].map((it) => pureOf(itemId(it.icon)));
       const nAp = cardTags.filter((x) => x === "ap").length, nAd = cardTags.filter((x) => x === "ad").length;
       const type = champ.builds?.[0]?.style === "enchanter" ? "" : nAp > nAd ? "ap" : nAd > nAp ? "ad" : "";
@@ -39485,11 +39486,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const shieldsLit = !!t["Vs shields"] || RULES.headlinerItems.on && headlinerKey(headliner) === "lailusion";
       for (const [when, fits] of stats) {
         if (when === "Vs shields" ? !shieldsLit : !t[when]) continue;
-        const cands = Object.entries(row).map(([i, v]) => [Number(i), v[0]]).filter(([i]) => legendary(i) && fits(i) && !skip.has(i) && !rare.has(i) && !!k.recipes[i]);
-        const typed = cands.filter(([i]) => pureOf(i) === type);
-        const pool = (typed.length ? typed : cands.filter(([i]) => pureOf(i) === "")).sort((x, y) => y[1] - x[1] || x[0] - y[0]);
+        const scored = Object.entries(row).map(([i, v]) => [Number(i), v[0]]).filter(([i]) => legendary(i) && fits(i) && listed.has(base2(i)) && !rare.has(base2(i)) && !!k.recipes[i]).sort((x, y) => y[1] - x[1] || x[0] - y[0]);
+        const typed = scored.filter(([i]) => pureOf(i) === type);
+        const pool = typed.length ? typed : scored.filter(([i]) => pureOf(i) === "");
         if (!pool.length) continue;
-        const id = pool[0][0];
+        const open = pool.filter(([i]) => !skip.has(i));
+        if (!open.length) {
+          dataPick[when] = pool[0][0];
+          continue;
+        }
+        const id = open[0][0];
         dataPick[when] = id;
         if (![...own, ...extra].some((it) => !Array.isArray(it.augments) && itemId(it.icon) === id))
           extra.push({ name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png`, when });
@@ -41902,7 +41908,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "8b3a98147120";
+  var hash = "bbbf5c1c8b4c";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;
