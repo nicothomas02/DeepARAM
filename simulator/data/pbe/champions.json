@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-14T15:40:54+00:00",
+  "built_at": "2026-12-17T14:10:33+00:00",
   "game_version": "17.1",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-12-11",
@@ -34406,9 +34406,9 @@
     "hp_regen": 1.2,
     "hp_regen_per_level": 0.18,
     "armor": 27.0,
-    "armor_per_level": 4.2,
+    "armor_per_level": 4.5,
     "mr": 32.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 58.0,
     "ad_per_level": 2.0,
     "attack_speed": 0.697,

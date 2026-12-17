@@ -1,14 +1,14 @@
 {
  "builds": {
-  "pbe": "17.1.8474928",
+  "pbe": "17.1.8488180",
   "live": "16.24.8469498"
  },
- "dataAsOf": "2026-12-14",
+ "dataAsOf": "2026-12-17",
  "counts": {
-  "buff": 32,
+  "buff": 37,
   "mixed": 6,
-  "nerf": 1,
-  "unclear": 1
+  "nerf": 2,
+  "new": 2
  },
  "entries": [
   {
@@ -193,6 +193,21 @@
     },
     {
      "text": "Attack Damage per level 4 → 4.1",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "champion",
+   "name": "Nilah",
+   "lines": [
+    {
+     "text": "Armor per level 4.2 → 4.5",
+     "tag": "buff"
+    },
+    {
+     "text": "Magic Resist per level 2.05 → 2.15",
      "tag": "buff"
     }
    ],
@@ -385,9 +400,17 @@
     {
      "text": "Passive reworked: Light attacks deal bonus physical damage and stack Armor Penetration; Dark attacks deal bonus magic damage and stack Magic Penetration. It no longer grants Armor and Magic Resist",
      "tag": "unclear"
+    },
+    {
+     "text": "Attack Damage 30 → 40",
+     "tag": "buff"
+    },
+    {
+     "text": "Maximum Armor and Magic Penetration 24% → 30%",
+     "tag": "buff"
     }
    ],
-   "tag": "unclear"
+   "tag": "buff"
   },
   {
    "kind": "item",
@@ -438,6 +461,10 @@
     {
      "text": "No longer slows after 3 attacks",
      "tag": "nerf"
+    },
+    {
+     "text": "On-hit damage 8% → 9% of current Health (melee), 5% → 5.5% (ranged)",
+     "tag": "buff"
     }
    ],
    "tag": "mixed"
@@ -458,7 +485,7 @@
    "name": "Horizon Focus",
    "lines": [
     {
-     "text": "Ability Power 75 → 95",
+     "text": "Ability Power 90 → 100",
      "tag": "buff"
     },
     {
@@ -467,10 +494,6 @@
     },
     {
      "text": "Reveal range around the target 1400 → 1000",
-     "tag": "nerf"
-    },
-    {
-     "text": "Reveal duration around the target 3s → 2s",
      "tag": "nerf"
     }
    ],
@@ -481,15 +504,41 @@
    "name": "Serpent's Fang",
    "lines": [
     {
+     "text": "Passive reworked: deals more damage to shields and heals you for the extra",
+     "tag": "unclear"
+    },
+    {
      "text": "Attack Damage 55 → 60",
      "tag": "buff"
     },
     {
-     "text": "Passive reworked: deals more damage to shields and heals you for the extra",
-     "tag": "unclear"
+     "text": "Lethality 19 → 20",
+     "tag": "buff"
     }
    ],
    "tag": "buff"
+  },
+  {
+   "kind": "item",
+   "name": "Lifebloom Crown",
+   "lines": [
+    {
+     "text": "New in the Mayhem shop: 80 Ability Power, 20 Ability Haste, 10% Omnivamp",
+     "tag": "new"
+    }
+   ],
+   "tag": "new"
+  },
+  {
+   "kind": "item",
+   "name": "Fatetaker",
+   "lines": [
+    {
+     "text": "New in the Mayhem shop: 50 Armor, 40% Attack Speed; every third hit slows by 30%",
+     "tag": "new"
+    }
+   ],
+   "tag": "new"
   },
   {
    "kind": "augment",
@@ -594,6 +643,66 @@
     }
    ],
    "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Big Shot",
+   "tier": "prismatic",
+   "icon": "/assets/augments/pbe/bigshot_large.png",
+   "lines": [
+    {
+     "text": "Bonus Attack Damage: 40 → 55",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Ok Boomerang",
+   "tier": "gold",
+   "icon": "/assets/augments/pbe/okboomerang_large.png",
+   "lines": [
+    {
+     "text": "Bonus Attack Damage ratio: 30% → 35%",
+     "tag": "buff"
+    },
+    {
+     "text": "Ability Power ratio: 20% → 25%",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "RISE",
+   "tier": "prismatic",
+   "icon": "/assets/augments/pbe/zerohour_large.png",
+   "lines": [
+    {
+     "text": "Time to recast: 5s → 8s",
+     "tag": "buff"
+    }
+   ],
+   "tag": "buff"
+  },
+  {
+   "kind": "augment",
+   "name": "Weapon of Destiny",
+   "tier": "gold",
+   "icon": "/assets/augments/pbe/protagonistssignatureweapon_large.png",
+   "lines": [
+    {
+     "text": "Life Steal per upgrade: 25% → 15%",
+     "tag": "nerf"
+    },
+    {
+     "text": "Omnivamp per upgrade: 25% → 10%",
+     "tag": "nerf"
+    }
+   ],
+   "tag": "nerf"
   }
  ]
 }
