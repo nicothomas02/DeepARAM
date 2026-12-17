@@ -112,6 +112,7 @@ jobs:
       - uses: actions/setup-python@v7
         if: steps.a.outputs.tables != ''
         with: { python-version: "3.12" }
+      # Two vitest workers: with four, a loaded runner timed out a worker call ("onTaskUpdate") with every test passing.
       - name: Test the new tables
         id: t
         if: steps.a.outputs.tables != ''
@@ -121,7 +122,7 @@ jobs:
           pip install -q pytest numpy xxhash
           make -C simulator mayhem_sim -j"$(nproc)"
           python3 -m pytest -q tests/data tests/simulator/test_sim_build_verdicts.py 2>&1 | tail -40
-          cd web && npm ci --no-audit --no-fund && npm test 2>&1 | tail -60
+          cd web && npm ci --no-audit --no-fund && npm test -- --maxWorkers=2 2>&1 | tail -60
       - name: Push to a branch instead (tests failed)
         if: steps.a.outputs.tables != '' && steps.t.outcome != 'success'
         run: |
