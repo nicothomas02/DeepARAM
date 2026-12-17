@@ -1440,6 +1440,8 @@ function Makeup({ h }: { h: History }) {
  * champions by casts per minute. Only games saved with cast counts. */
 function Casts({ c, games }: { c: NonNullable<ReturnType<typeof castBoard>>; games: number }) {
   const t = useT("stats");
+  // both orders (Nico 2026-12-17): most played first, like every profile table, or the leaderboard by casts per minute
+  const [order, setOrder] = useState<"games" | "perMin">("games");
   const hm = (secs: number) => t("{h} h {m} min", { h: Math.floor(secs / 3600), m: Math.floor((secs % 3600) / 60) });
   const tiles: [string, string, string, string?][] = [
     ["✨", t("Ability casts"), c.total.toLocaleString(), t("{n} per minute", { n: c.perMin.toFixed(1) })],
@@ -1480,7 +1482,19 @@ function Casts({ c, games }: { c: NonNullable<ReturnType<typeof castBoard>>; gam
           </div>
         ))}
       </div>
-      {rows.length > 0 && <DataTable columns={columns} rows={rows} initialSort={{ key: "perMin", desc: true }} pageSize={10} searchKey="champion" searchLabel={t("Find a champion")} />}
+      {rows.length > 0 && (
+        <>
+          <div className="seg app-stats-scope" role="group" aria-label={t("Ability casts")}>
+            <button type="button" aria-pressed={order === "games"} onClick={() => setOrder("games")}>
+              {t("Games")}
+            </button>
+            <button type="button" aria-pressed={order === "perMin"} onClick={() => setOrder("perMin")}>
+              {t("Casts per minute")}
+            </button>
+          </div>
+          <DataTable key={order} columns={columns} rows={rows} initialSort={{ key: order, desc: true }} pageSize={10} searchKey="champion" searchLabel={t("Find a champion")} />
+        </>
+      )}
     </>
   );
 }
