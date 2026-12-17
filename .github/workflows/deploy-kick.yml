@@ -9,6 +9,8 @@ name: Deploy kick
 #   - the live build (the Worker's /api/version) isn't main's newest commit, and
 #   - no Deploy run exists for that commit yet (one running, queued, finished or failed: a failed or rolled-back deploy
 #     is left for a person, never retried in a loop), and no Deploy run is queued or running at all.
+# A kicked deploy gets the same watch as a pushed one: once its Deploy run succeeds, this dispatches Deploy watch with
+# rollback on (deploy-watch.yml's own push trigger never fires for these commits either).
 # It checks nothing out and runs no repository code. Public repo, so these runs are free.
 on:
   workflow_run:
@@ -32,7 +34,7 @@ permissions:
 jobs:
   kick:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -57,3 +59,19 @@ jobs:
           fi
           gh workflow run deploy.yml --ref main
           echo "Dispatched Deploy for ${head:0:12}."
+          # wait for that run, then watch it like a pushed deploy (checks key pages, rolls back if they break)
+          for i in $(seq 1 80); do
+            sleep 30
+            run=$(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?head_sha=$head&event=workflow_dispatch&per_page=1" \
+              --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"' || echo "")
+            set -- $run
+            [ "${1:-}" = completed ] || continue
+            if [ "${2:-}" = success ]; then
+              gh workflow run deploy-watch.yml --ref main -f rollback=true
+              echo "Deploy succeeded; dispatched Deploy watch with rollback."
+            else
+              echo "::warning::The kicked Deploy of ${head:0:12} ended ${2:-unknown}; nothing went live, so there is nothing to watch."
+            fi
+            exit 0
+          done
+          echo "::warning::The kicked Deploy of ${head:0:12} was still running after 40 minutes; Deploy watch not started."
