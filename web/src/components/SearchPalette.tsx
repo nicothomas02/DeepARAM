@@ -44,6 +44,7 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
   const [query, setQuery] = useState("");
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const t = useT();
   const names = useNames();
   // Each entry's name in the page's language (pages through the shared dictionary); English still matches.
@@ -71,6 +72,7 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
   const go = (i: number) => {
     const it = shown[i];
     if (!it) return;
+    opener.current = null;
     setOpen(false);
     router.push(it.href);
   };
@@ -102,6 +104,19 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
     };
   }, [show]);
 
+  // Closing without picking a result gives the focus back to what had it (the search button, or the page for Ctrl K),
+  // so keyboard and screen reader users keep their place instead of starting again from the top of the page.
+  // (its own effect: the one below reruns when the search data finishes loading, by then with the box focused)
+  useEffect(() => {
+    if (!open) {
+      const el = opener.current;
+      opener.current = null;
+      if (el?.isConnected) el.focus({ preventScroll: true });
+      return;
+    }
+    const was = document.activeElement;
+    opener.current = was instanceof HTMLElement && was !== document.body ? was : null;
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     input.current?.focus();
@@ -111,7 +126,10 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
   // Closes on Escape wherever the focus is (a tap on a phone takes it out of the box), on Back or Forward, and on any
   // route change: the palette sits in the layout, so it stayed open over the next page (Nico 2026-12-11, phones).
   const path = usePathname();
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    opener.current = null;
+    setOpen(false);
+  }, [path]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
