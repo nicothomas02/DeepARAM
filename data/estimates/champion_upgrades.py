@@ -26,7 +26,10 @@ carries. Not in full: survival is where the sim is least sure (a revive or a lif
              counted as crowd control seconds, and the champion's own heals and shields in the training-dummy
              stages. Healing and shielding added there count 1.8 times (KEEP_ALIVE: the time it keeps someone
              fighting, as the simulator counts the champion's own). Role weights decide the blend, so an
-             enchanter picks its heal or shield, a carry its damage. Win rate boost = BETA x
+             enchanter picks its heal or shield, a carry its damage. Supports instead use the shared calibration
+             (web/src/data/item-purpose.json, scored like the build verdicts) with the ally heals and shields above
+             added to their heals and shields given out: real games say that is what a support's power follows
+             (CALIBRATED_ROLES). Win rate boost = BETA x
              (start gain + LEVEL18_SHARE x level 18 gain): the start pick counts all game, the level 18 one
              for the part of a fight-heavy game played at 18 (about a third).
   destiny    Weapon of Destiny makes the first Legendary item the Weapon: each takedown adds 200 gold of its
@@ -105,6 +108,10 @@ def load_json(path):
     return cm.load(path)
 
 
+SUMMARY_KEYS = ("mean_dps", "healing", "shielding", "cc_seconds", "cc_hard_seconds", "time_alive",
+                "damage_per_fight", "damage_taken", "damage_mitigated", "heal_shield_out")
+
+
 def sim(champ, items, augs, settings, trials=TRIALS, wod=None, takedowns=0, seed=None):
     """Summary of one build; cached on disk by its inputs (and the simulator binary). seed: another run of the same
     fights (augment_synergy.py's rechecks); None is SEED."""
@@ -116,7 +123,9 @@ def sim(champ, items, augs, settings, trials=TRIALS, wod=None, takedowns=0, seed
     h = hashlib.sha1(key.encode()).hexdigest()
     path = os.path.join(CACHE, "runs", h[:2], h + ".json")
     if os.path.exists(path):
-        return load_json(path)
+        cached = load_json(path)
+        if all(k in cached for k in SUMMARY_KEYS):  # runs cached before the calibrated keys play again
+            return cached
     cmd = [SIM_BIN, "--champ", champ, "--items", ",".join(items), "--set", settings, "--json",
            "--trials", str(trials), "--threads", "1", "--seed", str(seed)]
     all_augs = augs + extra
@@ -128,7 +137,7 @@ def sim(champ, items, augs, settings, trials=TRIALS, wod=None, takedowns=0, seed
     if r.returncode:
         raise RuntimeError(f"{champ} {items} {all_augs}: {r.stderr.strip()[:300]}")
     s = json.loads(r.stdout)["builds"][0]["summary"]
-    out = {k: s.get(k, 0) for k in ("mean_dps", "healing", "shielding", "cc_seconds", "cc_hard_seconds", "time_alive")}
+    out = {k: s.get(k, 0) for k in SUMMARY_KEYS}
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         json.dump(out, f)
@@ -243,6 +252,54 @@ def team_extra(champ, role, slot, items, stage, cc_ref):
     return out + wc * cc_ref * team.get("util", 0) * (rate_up - rate)
 
 
+# Supports' Empowers are judged on the shared calibration instead of team_gain: web/src/data/item-purpose.json's role
+# weights, scored as the build verdicts score builds (research/build-verdicts/build_verdicts.py score: the
+# role-weighted relative change of each simulated result). Real games say a support's power follows the heals and
+# shields it gives out, not its damage or crowd control (item-purpose fit, 16.23 and 16.24: damage alone -0.36/-0.09,
+# crowd control alone -0.01/0.03, heals and shields out 0.08/0.33). Checked on real Empower win rates (AramHex HEAVY,
+# POWER, THRASH; 16.22-16.24, options with 1,500+ games): the calibrated pick is the real best start for 13 of 18
+# supports, team_gain's for 9 (Lulu, Milio and Yuumi E, Thresh and Bard W were missed: team_gain counted the slows and
+# damage their other abilities add, and their ally heals and shields at hand-set weights). Not for tanks: there the
+# calibration picks the real best 9 of 24 times, team_gain 14; damage roles are even (Nico 2026-12-17).
+CALIBRATED_ROLES = {"support"}
+PURPOSE = load_json(os.path.join(cm.REPO, "web", "src", "data", "item-purpose.json"))["roles"]
+PURPOSE_KEYS = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
+                "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds"}
+
+
+def ally_rate(champ, slot, items, stage, empowered):
+    """Healing and shielding per second that `slot` gives allies and the simulator doesn't play (pentakill_team.json),
+    with its Empower's 10% more and 20 ability haste when `empowered`."""
+    kit = KITS[champ.lower()]
+    ab = next((a for a in kit["abilities"] if a["slot"] == slot), None) or {}
+    team = TEAM.get(champ, {}).get(slot, {})
+    cooldown = ab.get("cooldown") or team.get("cooldown")
+    if not cooldown or not team.get("allies"):
+        return 0.0
+    stats = build_stats(champ, items, STAGE_LEVEL[stage])
+    mode = kit.get("mayhem", {})
+    per_cast = team["allies"] * sum(amount(team[k], stats) * mode.get(m, 1.0)
+                                    for k, m in (("heal", "healing"), ("shield", "shielding")) if team.get(k))
+    haste = HASTE if empowered and not ab.get("no_haste") else 0
+    return per_cast * (1 + AMP if empowered else 1) * (100 + stats["ah"] + haste) / (100 * cooldown)
+
+
+def with_allies(s, champ, items, stage, empowered):
+    """A sim summary with the ally heals and shields it can't see added to its heals and shields given out."""
+    out = dict(s)
+    out["heal_shield_out"] = s["heal_shield_out"] + s["time_alive"] * sum(
+        ally_rate(champ, x, items, stage, x in empowered) for x in "QWER")
+    return out
+
+
+def calibrated_gain(base, new, role):
+    """log(1 + the role-weighted relative change of each result), item-purpose.json's weights."""
+    w = PURPOSE.get(role, {}).get("weights") or {"damage": 1.0}
+    use = [(PURPOSE_KEYS[m], x) for m, x in w.items() if x and base[PURPOSE_KEYS[m]] > 0]
+    rel = sum(x * (new[k] / base[k] - 1) for k, x in use) / max(sum(abs(x) for _, x in use), 1e-9)
+    return math.log(max(1 + rel, 1e-6))
+
+
 def team_value(s, role, ref):
     """value() for a team fight: crowd control counted by strength (a slow by its amount) and each second of it worth
     `ref`."""
@@ -270,17 +327,21 @@ def pentakill_bases(e):
 def pentakill(e, cc_ref):
     champ, role = e["id"], e["role"]
     items, augs = legal(e["build"]["items"]), e["build"]["augments"]
+
+    def gain_of(base, new, s, it, stage, held):
+        if role in CALIBRATED_ROLES:
+            return calibrated_gain(with_allies(base, champ, it, stage, held), with_allies(new, champ, it, stage, held | {s}), role)
+        return team_gain(base, new, role, cc_ref[stage], team_extra(champ, role, s, it, stage, cc_ref[stage]))
+
     stage_gain = {}
     for stage, (n_items, n_augs, settings) in STAGES.items():
         it, au = items[:n_items], augs[:n_augs]
         base = sim(champ, it, au, settings)
-        stage_gain[stage] = {s: team_gain(base, sim(champ, it, au + [EMPOWER[s]], settings), role, cc_ref[stage],
-                                          team_extra(champ, role, s, it, stage, cc_ref[stage])) for s in "QWE"}
+        stage_gain[stage] = {s: gain_of(base, sim(champ, it, au + [EMPOWER[s]], settings), s, it, stage, set()) for s in "QWE"}
     start_score = {s: statistics.mean(stage_gain[st][s] for st in STAGES) for s in "QWE"}
     first = max("QWE", key=lambda s: start_score[s])
     with_first = sim(champ, items, augs + [EMPOWER[first]], LATE)
-    late = {s: team_gain(with_first, sim(champ, items, augs + [EMPOWER[first], EMPOWER[s]], LATE), role, cc_ref["late"],
-                         team_extra(champ, role, s, items, "late", cc_ref["late"]))
+    late = {s: gain_of(with_first, sim(champ, items, augs + [EMPOWER[first], EMPOWER[s]], LATE), s, items, "late", {first})
             for s in "QWER" if s != first}
     second = max(late, key=lambda s: late[s])
     pct = lambda g: round(100 * (math.exp(g) - 1), 2)
@@ -596,7 +657,8 @@ def main():
         "method": {"trials": TRIALS, "seed": SEED, "role_weights": ROLE_WEIGHTS, "pick_prior": PICK_PRIOR,
                    "beta": round(beta, 5), "beta_corr": round(corr, 3), "beta_pairs": n,
                    "takedown_share": TAKEDOWN_SHARE, "level18_share": LEVEL18_SHARE, "first_share": FIRST_SHARE,
-                   "effective": EFFECTIVE, "keep_alive": KEEP_ALIVE},
+                   "effective": EFFECTIVE, "keep_alive": KEEP_ALIVE,
+                   "pentakill_calibrated_roles": sorted(CALIBRATED_ROLES)},
         "champions": champions,
     }
     path = OUT if not args.only else OUT.replace(".json", ".partial.json")
