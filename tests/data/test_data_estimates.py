@@ -109,11 +109,11 @@ def test_pentakill_picks_by_role():
     by_name = {c["key"]: c["pentakill"] for c in d.values()}
     assert by_name["Soraka"]["start"] == "W"
     assert by_name["Sona"]["start"] == "W"
-    # Lulu moved to Q on the 16.24 table (Q 8.05 vs E 7.13 with Help, Pix!'s ally shield counted): her pick follows
-    # the scores, not her class (Nico 2026-12-11, no class generalizations). Her E still counts the ally shield.
-    lulu_e = by_name["Lulu"]["start_options"]["E"]["score"]
-    assert lulu_e > 0 and lulu_e >= 0.8 * max(o["score"] for o in by_name["Lulu"]["start_options"].values())
-    assert by_name["Janna"]["start"] == "E"
+    # Supports are scored on the shared calibration (champion_upgrades.CALIBRATED_ROLES), which picks the real games'
+    # best start for 13 of 18 supports: Lulu, Milio and Yuumi Empower E (real 16.22-16.24: Lulu E 51.5% vs Q 41.8%;
+    # Nico 2026-12-17 "E is better for enchanter due to its shielding and haste").
+    for name in ("Lulu", "Milio", "Yuumi", "Janna"):
+        assert by_name[name]["start"] == "E", name
     # Every ally effect in the team table names a real ability of a champion the simulator knows.
     kits = {c["id"].lower() for c in load_json("simulator/data/champions.json")["champions"]}
     team = {k: v for k, v in load_json("data/estimates/pentakill_team.json").items() if not k.startswith("_")}
