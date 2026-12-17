@@ -1,0 +1,59 @@
+name: Deploy kick
+
+# Starts the Deploy workflow when main has moved but nothing deployed it. GitHub starts no workflows for pushes made
+# with the built-in token, so since Deploy moved to Actions (2026-12-15) every data push (Mayhem stats, spells and game
+# counts, patch day...) and every Engine queue merge landed on main without reaching the live site: from 12-15 09:23
+# UTC the site sat on 5fac6f82 while #1398, #1404 and two days of data waited (found 2026-12-17). A dispatch made with
+# the built-in token does start a run, so this checks after each of those workflows finishes (and every 15 minutes as a
+# backup) and dispatches Deploy only when:
+#   - the live build (the Worker's /api/version) isn't main's newest commit, and
+#   - no Deploy run exists for that commit yet (one running, queued, finished or failed: a failed or rolled-back deploy
+#     is left for a person, never retried in a loop), and no Deploy run is queued or running at all.
+# It checks nothing out and runs no repository code. Public repo, so these runs are free.
+on:
+  workflow_run:
+    workflows: ["Mayhem stats", "Estimated spells and game counts", "Engine queue", "Patch day", "Patch tables",
+                "Simulator patch data", "Breakpoints", "Augment breakpoints", "Augment build sweep", "Augment pairs",
+                "Augment synergy (full pool)", "Fun builds", "Simulator accuracy", "Simulator replays",
+                "Wide opens recheck", "PBE build preview", "Dependabot auto-merge"]
+    types: [completed]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-kick
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  kick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      # workers.dev serves the same production version without the zone's bot protection (see deploy-watch.yml)
+      VERSION_URL: https://deeparam.nico-ac-thomas.workers.dev/api/version
+    steps:
+      - name: Deploy main if it isn't live
+        run: |
+          set -eu
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          live=$(curl -fsS --max-time 20 "$VERSION_URL" | jq -r '.build // ""' || echo "")
+          echo "main ${head:0:12}, live ${live:-unknown}"
+          if [ -n "$live" ] && [ "${head:0:${#live}}" = "$live" ]; then echo "Live is main's newest commit."; exit 0; fi
+          busy=$(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?per_page=20" \
+            --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$busy" != "0" ]; then echo "A Deploy run is already queued or running."; exit 0; fi
+          done_for_head=$(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?head_sha=$head&per_page=5" \
+            --jq '.total_count')
+          if [ "$done_for_head" != "0" ]; then
+            echo "::warning::Deploy already ran for ${head:0:12} but live is ${live:-unknown} (failed or rolled back); not retrying."
+            exit 0
+          fi
+          gh workflow run deploy.yml --ref main
+          echo "Dispatched Deploy for ${head:0:12}."
