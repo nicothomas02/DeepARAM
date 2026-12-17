@@ -15,5 +15,9 @@
  "Mayhem only, P: 20% Ability Power ratio → 40% Ability Power ratio": "buff",
  "Now grants 10% Omnivamp": "buff",
  "No longer slows after 3 attacks": "nerf",
- "Now deals more damage to revealed enemies": "buff"
+ "Now deals more damage to revealed enemies": "buff",
+ "New in the Mayhem shop: 80 Ability Power, 20 Ability Haste, 10% Omnivamp": "new",
+ "item:Lifebloom Crown": "new",
+ "New in the Mayhem shop: 50 Armor, 40% Attack Speed; every third hit slows by 30%": "new",
+ "item:Fatetaker": "new"
 }
