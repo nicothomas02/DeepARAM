@@ -57,14 +57,17 @@ jobs:
             echo "::warning::Deploy already ran for ${head:0:12} but live is ${live:-unknown} (failed or rolled back); not retrying."
             exit 0
           fi
+          since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           gh workflow run deploy.yml --ref main
-          echo "Dispatched Deploy for ${head:0:12}."
+          echo "Dispatched Deploy (main was ${head:0:12})."
           # wait for that run, then watch it like a pushed deploy (checks key pages, rolls back if they break)
           for i in $(seq 1 80); do
             sleep 30
-            run=$(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?head_sha=$head&event=workflow_dispatch&per_page=1" \
-              --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"' || echo "")
+            # the run this dispatch made, whatever commit it took (main may have moved since $head was read)
+            run=$(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?event=workflow_dispatch&per_page=10" \
+              --jq "[.workflow_runs[] | select(.created_at >= \"$since\")] | sort_by(.created_at) | .[0] // empty | \"\\(.status) \\(.conclusion) \\(.head_sha)\"" || echo "")
             set -- $run
+            [ -n "${3:-}" ] && head=$3
             [ "${1:-}" = completed ] || continue
             if [ "${2:-}" = success ]; then
               gh workflow run deploy-watch.yml --ref main -f rollback=true
