@@ -18,8 +18,12 @@ gain = how much bigger one level-18 volley gets with the item in the utility ite
 (flat 550, path AP and bonus health from simulator/data/items.json, heal and shield power from HSP below). Formula,
 not simulator fights (the simulator's level-18 five-enemy fights end in about 4 s, so volleys rarely fire there).
 Entries carry projected (the card says "Projected:") and nico (final_check.py keeps them: Nico's call).
-    cd web && npx vite-node --config vitest.config.ts ../research/breakpoints/plan_paths.ts /tmp/paths.json
-    python3 research/breakpoints/hsp_opens.py /tmp/paths.json [--write]
+Paths change with every data push, so a champion whose path holds none of the three today still gets an entry for the
+last one its item lists hold (lists.json from plan_paths.ts): the engine applies an opening only where its vs item is on
+the path (2026-12-17: Yuumi's 6th item went back to Shurelya's with no Yuumi entry, written 12-12 when her path held
+none). Item counts come from the live patch (data/aramhex/patches/index.json "latest"; this read 16.23 until 12-17).
+    cd web && npx vite-node --config vitest.config.ts ../research/breakpoints/plan_paths.ts /tmp/paths.json /tmp/lists.json
+    python3 research/breakpoints/hsp_opens.py /tmp/paths.json /tmp/lists.json [--write]
 Estimated (formula).
 """
 import json, os, re, sys
@@ -37,7 +41,8 @@ key = lambda n: re.sub("[^a-z]", "", n.lower())
 base = lambda i: i % 100000 % 10000 if i >= 100000 else i
 pools = json.load(open(os.path.join(ROOT, "simulator/data/augment_pools.json")))["pools"]
 ids = json.load(open(os.path.join(ROOT, "web/src/data/champion-ids.json")))
-games = json.load(open(os.path.join(ROOT, "data/aramhex/patches/16.23/items.json")))
+LIVE = json.load(open(os.path.join(ROOT, "data/aramhex/patches/index.json")))["latest"]
+games = json.load(open(os.path.join(ROOT, f"data/aramhex/patches/{LIVE}/items.json")))
 items = json.load(open(os.path.join(ROOT, "simulator/data/items.json")))["items"]
 stats = {base(v["id"]): v.get("stats") or {} for v in (items.values() if isinstance(items, dict) else items)}
 
@@ -50,29 +55,43 @@ def volley(path):
 
 def main():
     paths = json.load(open(sys.argv[1]))
-    out = {}
+    args = [a for a in sys.argv[2:] if not a.startswith("--")]
+    lists = json.load(open(args[0])) if args else {}
+    out, seen = {}, 0
     for champ, path in sorted(paths.items()):
         cid = ids.get(champ)
         if cid is None or AUG not in pools.get(str(cid), []):
             continue
+        seen += 1
         path = [base(i) for i in path]
         utility = [j for j, i in enumerate(path) if i in NO_HSP]
-        if not utility:
-            continue
-        at = utility[-1]
+        if utility:
+            at, vs, slotted = utility[-1], path[utility[-1]], path
+        else:
+            # none on today's path: the last one the lists hold, scored in the path's last place
+            listed = [base(i) for i in lists.get(champ, []) if base(i) in NO_HSP]
+            if not listed:
+                continue
+            at, vs = len(path) - 1, listed[-1]
+            slotted = path[:at] + [vs]
         built = (games.get(str(cid)) or {}).get("items", {})
         cands = sorted((i for i in HSP if i not in path and i not in HELD and str(i) in built), key=lambda i: -built[str(i)][0])
         if not cands:
             continue
-        before = volley(path)
-        after = volley(path[:at] + [cands[0]] + path[at + 1:])
-        out[key(champ)] = {"slot": at + 1, "item": cands[0], "vs": path[at], "gain": round(100 * (after - before) / before, 1),
+        before = volley(slotted)
+        after = volley(slotted[:at] + [cands[0]] + slotted[at + 1:])
+        out[key(champ)] = {"slot": at + 1, "item": cands[0], "vs": vs, "gain": round(100 * (after - before) / before, 1),
                            "alts": cands[1:], "projected": True, "nico": True}
+    # the pools switched from augment ids to names once; a format change must not quietly write no entries
+    if not seen:
+        sys.exit("no champion's pool holds " + AUG)
     print(json.dumps(out, indent=1))
     if "--write" in sys.argv:
         f = os.path.join(ROOT, "web/src/data/augment-opens.json")
         data = json.load(open(f))
-        data["augments"][str(AUG_ID)] = out
+        # an older entry this run doesn't rewrite stays (inert while its vs item is off the path, back in force if a
+        # data push brings it back: Nami's Imperial Mandate)
+        data["augments"][str(AUG_ID)] = {**data["augments"].get(str(AUG_ID), {}), **out}
         json.dump(data, open(f, "w"), indent=0, sort_keys=True)
 
 

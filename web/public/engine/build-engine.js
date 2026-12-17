@@ -28250,15 +28250,38 @@ var DeepEngine = (() => {
         },
         renata: {
           alts: [
+            3504,
             6621,
             6616,
             3222
           ],
-          gain: 16.8,
-          item: 3504,
+          gain: 16.9,
+          item: 2526,
           nico: true,
           projected: true,
-          slot: 5,
+          slot: 4,
+          vs: 2065
+        },
+        senna: {
+          alts: [
+            6621,
+            6616,
+            3222
+          ],
+          gain: 13.2,
+          item: 2526,
+          nico: true,
+          projected: true,
+          slot: 6,
+          vs: 6620
+        },
+        yuumi: {
+          alts: [],
+          gain: 13.1,
+          item: 3222,
+          nico: true,
+          projected: true,
+          slot: 6,
           vs: 2065
         }
       }
