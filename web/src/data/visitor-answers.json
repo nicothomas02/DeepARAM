@@ -1,5 +1,16 @@
 [
   {
+    "id": "afcc5096-518f-48f9-846e-3bb28c23ef03",
+    "date": "2026-12-15",
+    "lang": "ko",
+    "question": "증강별 승률은 왜 사라졌나요?",
+    "answer": "아쉽게도 증강별 승률은 이제 보여 드리지 않아요. 게임 개발사 정책상 증강 승률은 표시할 수 없어서, 증강 목록은 많이 고른 순서로 정리했습니다. 챔피언 승률, 아이템 점수, 챔피언별 추천 증강과 빌드는 그대로 볼 수 있어요.",
+    "en": {
+      "question": "Why did per-augment win rates disappear?",
+      "answer": "Sorry, per-augment win rates are no longer shown. The game developer's policy doesn't allow augment win rates, so augment lists are now ordered by how often they're picked. Champion win rates, item scores and each champion's recommended augments and builds are still there."
+    }
+  },
+  {
     "id": "25442e37-1ac1-48b5-8220-152e9199e503",
     "date": "2026-11-07",
     "lang": "en",
