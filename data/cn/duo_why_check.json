@@ -188,45 +188,45 @@
   },
   "16.24": {
    "unlabelled": {
-    "pairs": 6013,
+    "pairs": 6017,
     "mean": 0.28
    },
    "rules": {
     "Knock-ups set up Yasuo's ultimate.": {
      "pairs": 34,
-     "mean": 0.25,
+     "mean": 0.26,
      "positive": 0.529,
-     "z_vs_unlabelled": -0.17
+     "z_vs_unlabelled": -0.12
     },
     "Heals and shields keep the carry fighting.": {
-     "pairs": 350,
+     "pairs": 348,
      "mean": 0.68,
-     "positive": 0.734,
-     "z_vs_unlabelled": 6.32
+     "positive": 0.727,
+     "z_vs_unlabelled": 6.3
     },
     "Hooks and traps catch targets for burst.": {
-     "pairs": 235,
-     "mean": 0.18,
-     "positive": 0.651,
-     "z_vs_unlabelled": -1.61
+     "pairs": 236,
+     "mean": 0.19,
+     "positive": 0.653,
+     "z_vs_unlabelled": -1.36
     },
     "Engage locks enemies down for burst damage.": {
-     "pairs": 272,
+     "pairs": 269,
      "mean": 0.6,
-     "positive": 0.801,
-     "z_vs_unlabelled": 7.48
+     "positive": 0.814,
+     "z_vs_unlabelled": 7.47
     },
     "A frontline peels for the carry.": {
      "pairs": 293,
      "mean": 1.25,
      "positive": 0.956,
-     "z_vs_unlabelled": 20.45
+     "z_vs_unlabelled": 20.44
     },
     "Crowd control groups enemies for area damage.": {
-     "pairs": 49,
-     "mean": 0.17,
-     "positive": 0.551,
-     "z_vs_unlabelled": -0.6
+     "pairs": 50,
+     "mean": 0.2,
+     "positive": 0.56,
+     "z_vs_unlabelled": -0.45
     }
    }
   }
