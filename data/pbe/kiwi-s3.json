@@ -2,7 +2,7 @@
   "meta": {
     "mode": "ARAM: Mayhem",
     "label": "Patch 27.1",
-    "dataAsOf": "2026-12-14",
+    "dataAsOf": "2026-12-17",
     "caveat": "PBE content can change before release.",
     "augmentPool": {
       "live": 244,
@@ -16,10 +16,11 @@
     "notes": [
       "Live is patch 26.24. This page lists what patch 27.1 changes.",
       "Update 2026-12-11: patch 26.24 is live, so its changes left this page. The first patch 27.1 test build starts the new season: it changes no Mayhem augments or Headliners, reworks several items, and gives many fighters more Health, Attack Damage, Armor or Magic Resist as they level. Four new items (Lifebloom Crown, Gravescourge, Fatetaker and Hextech Revolver) are in the test build, but the Mayhem shop doesn't list them yet.",
-      "Update 2026-12-14 (patch 27.1): a new test build shortens the cooldown of eight augments that replace a Summoner Spell: Get Jinxed, Growth Spurt, Blade Waltz and Clown College 80 or 76.5 → 45 seconds, Brass Blast 50 → 45, Surge Field 102 → 60, Totentanz 120 → 70 and Empyrean Promise 34 → 20 seconds. Champion and item changes are as before."
+      "Update 2026-12-14 (patch 27.1): a new test build shortens the cooldown of eight augments that replace a Summoner Spell: Get Jinxed, Growth Spurt, Blade Waltz and Clown College 80 or 76.5 → 45 seconds, Brass Blast 50 → 45, Surge Field 102 → 60, Totentanz 120 → 70 and Empyrean Promise 34 → 20 seconds. Champion and item changes are as before.",
+      "Update 2026-12-17 (patch 27.1): a new test build buffs Big Shot, Ok Boomerang and RISE and trims Weapon of Destiny's Life Steal and Omnivamp upgrades. Every champion in Mayhem now gains 1 Armor and 1 Magic Resist per level. Lifebloom Crown and Fatetaker join the Mayhem shop; Terminus, Serpent's Fang, Horizon Focus and Blade of the Ruined King change, and Nilah gets more Armor and Magic Resist per level."
     ],
     "builds": {
-      "pbe": "17.1.8474928",
+      "pbe": "17.1.8488180",
       "live": "16.24.8469498"
     }
   },
@@ -143,6 +144,68 @@
         ],
         "tier": "prismatic",
         "icon": "/assets/augments/pbe/empyreampromise_large.png"
+      },
+      {
+        "name": "Big Shot",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Bonus Attack Damage",
+            "live": "40",
+            "pbe": "55"
+          }
+        ],
+        "tier": "prismatic",
+        "icon": "/assets/augments/pbe/bigshot_large.png"
+      },
+      {
+        "name": "Ok Boomerang",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Bonus Attack Damage ratio",
+            "live": "30%",
+            "pbe": "35%"
+          },
+          {
+            "stat": "Ability Power ratio",
+            "live": "20%",
+            "pbe": "25%"
+          }
+        ],
+        "tier": "gold",
+        "icon": "/assets/augments/pbe/okboomerang_large.png"
+      },
+      {
+        "name": "RISE",
+        "direction": "buff",
+        "changes": [
+          {
+            "stat": "Time to recast",
+            "live": "5s",
+            "pbe": "8s"
+          }
+        ],
+        "tier": "prismatic",
+        "icon": "/assets/augments/pbe/zerohour_large.png"
+      },
+      {
+        "name": "Weapon of Destiny",
+        "direction": "nerf",
+        "changes": [
+          {
+            "stat": "Life Steal per upgrade",
+            "live": "25%",
+            "pbe": "15%"
+          },
+          {
+            "stat": "Omnivamp per upgrade",
+            "live": "25%",
+            "pbe": "10%"
+          }
+        ],
+        "tier": "gold",
+        "icon": "/assets/augments/pbe/protagonistssignatureweapon_large.png"
       }
     ]
   },
@@ -259,6 +322,13 @@
         ]
       },
       {
+        "champion": "Nilah",
+        "changes": [
+          "Armor per level 4.2 → 4.5",
+          "Magic Resist per level 2.05 → 2.15"
+        ]
+      },
+      {
         "champion": "Riven",
         "changes": [
           "Armor per level 4.4 → 4.7",
@@ -343,7 +413,9 @@
       {
         "item": "Terminus",
         "changes": [
-          "Passive reworked: Light attacks deal bonus physical damage and stack Armor Penetration; Dark attacks deal bonus magic damage and stack Magic Penetration. It no longer grants Armor and Magic Resist"
+          "Passive reworked: Light attacks deal bonus physical damage and stack Armor Penetration; Dark attacks deal bonus magic damage and stack Magic Penetration. It no longer grants Armor and Magic Resist",
+          "Attack Damage 30 → 40",
+          "Maximum Armor and Magic Penetration 24% → 30%"
         ]
       },
       {
@@ -366,7 +438,8 @@
         "item": "Blade of The Ruined King",
         "changes": [
           "Life Steal 10% → 12%",
-          "No longer slows after 3 attacks"
+          "No longer slows after 3 attacks",
+          "On-hit damage 8% → 9% of current Health (melee), 5% → 5.5% (ranged)"
         ]
       },
       {
@@ -378,20 +451,34 @@
       {
         "item": "Horizon Focus",
         "changes": [
-          "Ability Power 75 → 95",
+          "Ability Power 90 → 100",
           "Now deals more damage to revealed enemies",
-          "Reveal range around the target 1400 → 1000",
-          "Reveal duration around the target 3s → 2s"
+          "Reveal range around the target 1400 → 1000"
         ]
       },
       {
         "item": "Serpent's Fang",
         "changes": [
+          "Passive reworked: deals more damage to shields and heals you for the extra",
           "Attack Damage 55 → 60",
-          "Passive reworked: deals more damage to shields and heals you for the extra"
+          "Lethality 19 → 20"
+        ]
+      },
+      {
+        "item": "Lifebloom Crown",
+        "changes": [
+          "New in the Mayhem shop: 80 Ability Power, 20 Ability Haste, 10% Omnivamp"
+        ]
+      },
+      {
+        "item": "Fatetaker",
+        "changes": [
+          "New in the Mayhem shop: 50 Armor, 40% Attack Speed; every third hit slows by 30%"
         ]
       }
     ]
   },
-  "modeChanges": []
+  "modeChanges": [
+    "Every champion gains 1 Armor and 1 Magic Resist per level in Mayhem."
+  ]
 }
