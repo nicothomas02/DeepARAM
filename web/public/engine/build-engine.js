@@ -28250,15 +28250,38 @@ var DeepEngine = (() => {
         },
         renata: {
           alts: [
+            3504,
             6621,
             6616,
             3222
           ],
-          gain: 16.8,
-          item: 3504,
+          gain: 16.9,
+          item: 2526,
           nico: true,
           projected: true,
-          slot: 5,
+          slot: 4,
+          vs: 2065
+        },
+        senna: {
+          alts: [
+            6621,
+            6616,
+            3222
+          ],
+          gain: 13.2,
+          item: 2526,
+          nico: true,
+          projected: true,
+          slot: 6,
+          vs: 6620
+        },
+        yuumi: {
+          alts: [],
+          gain: 13.1,
+          item: 3222,
+          nico: true,
+          projected: true,
+          slot: 6,
           vs: 2065
         }
       }
@@ -38543,7 +38566,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.132";
+  var ENGINE_VERSION = "1.4.133";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -41926,7 +41949,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "1a72f5758938";
+  var hash = "4c76fa3471a8";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

@@ -45,13 +45,20 @@ jobs:
           sha=$(git rev-parse HEAD)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "Testing main at $sha: $(git log -1 --format='%an: %s')"
+      # The cache holds that run's outcome: a commit tested red stays red here (2026-12-17: 59cf951 failed once, then
+      # every later trigger found the cache and went green, so main looked fine while a test failed)
       - name: Skip a commit tested before
         id: done
         uses: actions/cache/restore@v6
         with:
           path: .data-push-tested
           key: data-push-tested-${{ steps.head.outputs.sha }}
-          lookup-only: true
+      - name: Earlier result for this commit
+        if: steps.done.outputs.cache-hit == 'true'
+        run: |
+          r=$(cat .data-push-tested 2>/dev/null || echo unknown)
+          echo "main at ${{ steps.head.outputs.sha }} was tested before: $r"
+          if [ "$r" != "success" ]; then echo "::error::Unit tests failed on this commit in an earlier run (see the open 'Unit tests red after a data push' issue)"; exit 1; fi
       - uses: actions/setup-node@v7
         if: steps.done.outputs.cache-hit != 'true'
         with:
