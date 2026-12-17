@@ -4,6 +4,7 @@ import augmentNames from "@/data/augment-names.json";
 import championIds from "@/data/champion-ids.json";
 import { augmentPages } from "@/lib/augments";
 import { championTagData } from "@/lib/champion-tags";
+import { spell } from "@/lib/fill";
 import { builtItems, item, itemTier } from "@/lib/items";
 import type { TagInfo } from "@/lib/tag-info";
 
@@ -28,5 +29,11 @@ export function GET() {
   }
   // Each augment's page address, for links from a saved game.
   const augmentSlugs = Object.fromEntries(augmentPages().map((a) => [a.id, a.slug]));
-  return Response.json({ augments: augmentNames, augmentSlugs, items, classes, classInfo });
+  // Summoner spells Mayhem offers (My Stats' spell picks, Nico 2026-12-17).
+  const spells: Record<number, { name: string; icon: string }> = {};
+  for (const id of [1, 3, 4, 6, 7, 13, 14, 21, 32]) {
+    const sp = spell(id);
+    if (sp) spells[id] = { name: sp.name, icon: sp.icon };
+  }
+  return Response.json({ augments: augmentNames, augmentSlugs, items, classes, classInfo, spells });
 }

@@ -301,6 +301,96 @@ pub(crate) fn history_ids(lcu: &crate::sharing::Lcu, count: usize) -> Option<Vec
     None
 }
 
+/// The owner's ability casts, skillshots, pings and time dead per game (My Stats' cast leaderboards, Nico
+/// 2026-12-17): the client's own match history leaves them out, Riot's match-history service keeps them. Pages back
+/// from the newest Mayhem game until it passes `oldest` or the history ends. Returns the rows found by game id and the
+/// oldest and newest game ids the pages reached (every game between them was asked about; oldest 0 when the whole
+/// history was read), or None when it can't be asked.
+pub(crate) fn owner_casts(
+    lcu: &crate::sharing::Lcu,
+    oldest: u64,
+) -> Option<(std::collections::BTreeMap<u64, Value>, u64, u64)> {
+    let puuid = lcu.get("/lol-summoner/v1/current-summoner").ok()?["puuid"].as_str()?.to_string();
+    let sgp = FullTimelines::new(lcu);
+    let token = sgp.token.clone()?;
+    let tags = "tag=q_2400&tag=q_2450&tagsQueryType=OR";
+    for host in sgp.hosts.iter() {
+        let mut found = std::collections::BTreeMap::new();
+        let mut reached = u64::MAX;
+        let mut newest = 0;
+        let mut start = 0;
+        let mut ok = true;
+        // at most 3,000 games back (15 pages)
+        while start < 3000 {
+            // a short first page: after a game only the newest one or two are missing
+            let count = if start == 0 { 20 } else { SGP_PAGE };
+            let url = format!(
+                "{host}/match-history-query/v1/products/lol/player/{puuid}/SUMMARY?startIndex={start}&count={count}&{tags}"
+            );
+            let Ok(mut res) = sgp.agent.get(&url).header("Authorization", &format!("Bearer {token}")).call() else {
+                ok = false;
+                break;
+            };
+            let text = res.body_mut().with_config().limit(256 * 1024 * 1024).read_to_string();
+            let Ok(body) = text
+                .map_err(|e| e.to_string())
+                .and_then(|t| serde_json::from_str::<Value>(&t).map_err(|e| e.to_string()))
+            else {
+                ok = false;
+                break;
+            };
+            let games = body["games"].as_array().cloned().unwrap_or_default();
+            for g in &games {
+                let info = &g["json"];
+                let Some(id) = info["gameId"].as_u64() else { continue };
+                reached = reached.min(id);
+                newest = newest.max(id);
+                if let Some(row) = cast_row(info, &puuid) {
+                    found.insert(id, row);
+                }
+            }
+            start += games.len();
+            if games.len() < count || reached <= oldest {
+                if games.len() < count {
+                    reached = 0; // the whole history was read
+                }
+                break;
+            }
+        }
+        if ok {
+            return Some((found, reached, newest));
+        }
+    }
+    None
+}
+
+/// The cast and ping counts of `puuid`'s row in one game of the match-history service (Riot's match format).
+fn cast_row(info: &Value, puuid: &str) -> Option<Value> {
+    let p = info["participants"].as_array()?.iter().find(|p| p["puuid"].as_str() == Some(puuid))?;
+    let n = |k: &str| p[k].as_u64();
+    let casts = [n("spell1Casts")?, n("spell2Casts")?, n("spell3Casts")?, n("spell4Casts")?];
+    let pings: u64 = p.as_object()?.iter().filter(|(k, _)| k.ends_with("Pings")).filter_map(|(_, v)| v.as_u64()).sum();
+    let ch = &p["challenges"];
+    let mut row = json!({
+        "spell1Casts": casts[0],
+        "spell2Casts": casts[1],
+        "spell3Casts": casts[2],
+        "spell4Casts": casts[3],
+        "summoner1Casts": n("summoner1Casts").unwrap_or(0),
+        "summoner2Casts": n("summoner2Casts").unwrap_or(0),
+        "totalPings": pings,
+    });
+    if let Some(t) = n("totalTimeSpentDead") {
+        row["totalTimeSpentDead"] = json!(t);
+    }
+    for k in ["skillshotsHit", "skillshotsDodged"] {
+        if let Some(v) = ch[k].as_f64() {
+            row[k] = json!(v.round() as u64);
+        }
+    }
+    Some(row)
+}
+
 /// Game ids from the service's list ("NA1_5616465966" -> 5616465966).
 fn match_ids(body: &Value) -> Vec<u64> {
     body.as_array().into_iter().flatten().filter_map(|v| v.as_str()?.rsplit('_').next()?.parse().ok()).collect()
@@ -640,6 +730,25 @@ fn write(path: &Path, bytes: &[u8]) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cast_rows_keep_the_owners_casts_pings_and_skillshots() {
+        let info = json!({"gameId": 7, "participants": [
+            {"puuid": "x", "spell1Casts": 1, "spell2Casts": 1, "spell3Casts": 1, "spell4Casts": 1},
+            {"puuid": "me", "spell1Casts": 120, "spell2Casts": 40, "spell3Casts": 55, "spell4Casts": 9,
+             "summoner1Casts": 6, "summoner2Casts": 4, "allInPings": 2, "onMyWayPings": 3, "basicPings": 1,
+             "totalTimeSpentDead": 95, "challenges": {"skillshotsHit": 41.0, "skillshotsDodged": 12}}
+        ]});
+        assert_eq!(
+            cast_row(&info, "me"),
+            Some(json!({"spell1Casts": 120, "spell2Casts": 40, "spell3Casts": 55, "spell4Casts": 9,
+                "summoner1Casts": 6, "summoner2Casts": 4, "totalPings": 6, "totalTimeSpentDead": 95,
+                "skillshotsHit": 41, "skillshotsDodged": 12}))
+        );
+        assert_eq!(cast_row(&info, "nobody"), None);
+        // a game without cast counts gives no row
+        assert_eq!(cast_row(&json!({"participants": [{"puuid": "me"}]}), "me"), None);
+    }
 
     #[test]
     fn kills_and_curves_match_the_old_importer() {

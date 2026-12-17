@@ -14,6 +14,16 @@ const SCHEMA = [
 ];
 
 export const ME = "me";
+// Year-in-review stats (Nico 2026-12-17): kept only when sent, so games saved before them stay "unknown", not 0.
+const EXTRA_STATS = [
+  "doubleKills", "tripleKills", "largestMultiKill", "physicalDamageDealtToChampions", "magicDamageDealtToChampions",
+  "trueDamageDealtToChampions", "damageSelfMitigated", "timeCCingOthers", "goldEarned", "longestTimeSpentLiving",
+  "largestCriticalStrike", "turretKills", "damageDealtToTurrets",
+  // ability casts, skillshots, pings and time dead (cast leaderboards, Nico 2026-12-17)
+  "spell1Casts", "spell2Casts", "spell3Casts", "spell4Casts", "summoner1Casts", "summoner2Casts", "skillshotsHit",
+  "skillshotsDodged", "totalPings", "totalTimeSpentDead",
+] as const;
+
 const STATS = [
   "kills", "deaths", "assists", "totalDamageDealtToChampions", "totalDamageTaken", "totalHeal", "largestKillingSpree",
   "pentaKills", "quadraKills", "playerAugment1", "playerAugment2", "playerAugment3", "playerAugment4", "playerAugment5",
@@ -53,7 +63,11 @@ export function cleanHistoryGame(raw: unknown): HistoryGame | null {
     const s = (p.stats ?? {}) as Record<string, unknown>;
     const stats: Record<string, number | boolean> = { win: s.win === true };
     for (const k of STATS) stats[k] = n(s[k]);
-    return { ...base, puuid: ME, championName: name(p.championName), riotIdGameName: name(p.riotIdGameName), riotIdTagline: name(p.riotIdTagline), stats };
+    for (const k of EXTRA_STATS) if (s[k] !== undefined && s[k] !== null) stats[k] = n(s[k]);
+    // surrenders are flags; older saves don't carry them (left out rather than read as "no")
+    for (const k of ["gameEndedInSurrender", "gameEndedInEarlySurrender"] as const) if (typeof s[k] === "boolean") stats[k] = s[k] === true;
+    const spells = Array.isArray(p.spells) ? p.spells.slice(0, 2).map((v) => n(v, 1e4)).filter((v) => v > 0) : [];
+    return { ...base, puuid: ME, championName: name(p.championName), riotIdGameName: name(p.riotIdGameName), riotIdTagline: name(p.riotIdTagline), stats, ...(spells.length ? { spells } : {}) };
   });
   if (mine !== 1) return null;
   // Teammates keep their Riot ID and a few stats (My Stats' Teammates card); the other team only champions.

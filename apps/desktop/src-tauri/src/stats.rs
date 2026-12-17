@@ -701,7 +701,25 @@ mod owner_site {
     const SITE: &str = "https://deeparam.com";
     /// Games per save (importer HISTORY_BATCH; the site takes at most 100 a request).
     const BATCH: usize = 50;
-    const HISTORY_STATS: [&str; 22] = [
+    /// Bumped when HISTORY_STATS grows: every saved game is sent again once with the new fields.
+    const FIELDS: u64 = 2;
+    const HISTORY_STATS: [&str; 37] = [
+        // the year-in-review stats (Nico 2026-12-17): multi-kills, damage by type, gold, time alive, surrenders
+        "doubleKills",
+        "tripleKills",
+        "largestMultiKill",
+        "physicalDamageDealtToChampions",
+        "magicDamageDealtToChampions",
+        "trueDamageDealtToChampions",
+        "damageSelfMitigated",
+        "timeCCingOthers",
+        "goldEarned",
+        "longestTimeSpentLiving",
+        "largestCriticalStrike",
+        "turretKills",
+        "damageDealtToTurrets",
+        "gameEndedInSurrender",
+        "gameEndedInEarlySurrender",
         "win",
         "kills",
         "deaths",
@@ -791,6 +809,7 @@ mod owner_site {
                     row["riotIdGameName"] = pl["gameName"].clone();
                     row["riotIdTagline"] = pl["tagLine"].clone();
                     row["stats"] = stats;
+                    row["spells"] = json!([p["spell1Id"], p["spell2Id"]]);
                 } else if p["teamId"] == mine["teamId"] && pl["gameName"].is_string() {
                     row["riotIdGameName"] = pl["gameName"].clone();
                     row["riotIdTagline"] = pl["tagLine"].clone();
@@ -888,11 +907,22 @@ mod owner_site {
             st["choice"].as_array().into_iter().flatten().filter_map(|v| v.as_str().map(String::from)).collect();
         let base = stats.path.parent().map(Path::to_path_buf).unwrap_or_default();
         let logged = |g: &Value| !choice_logs(&base, g["gameId"].as_u64().unwrap_or(0)).is_empty();
+        // saved with fewer stats than this build sends: all of them once more
+        let refresh = st["fields"].as_u64().unwrap_or(1) < FIELDS;
+        let ids: Vec<u64> = games_of(&archive)?.iter().filter_map(|g| g["gameId"].as_u64()).collect();
+        let casts = game_casts(&base, lcu, &ids);
+        // games sent before their casts were known are sent again once with them
+        let mut cast_sent: BTreeSet<String> =
+            st["casts"].as_array().into_iter().flatten().filter_map(|v| v.as_str().map(String::from)).collect();
+        let has_casts = |id: &str| casts["rows"][id].is_object();
         let todo: Vec<&Value> = games_of(&archive)?
             .iter()
             .filter(|g| {
                 let id = g["gameId"].to_string();
-                !done.contains(&id) || (!chose.contains(&id) && logged(g))
+                refresh
+                    || !done.contains(&id)
+                    || (!chose.contains(&id) && logged(g))
+                    || (has_casts(&id) && !cast_sent.contains(&id))
             })
             .collect();
         let mut total = None;
@@ -912,6 +942,13 @@ mod owner_site {
                     if let Some(had) = had {
                         c["choice"] = json!(had);
                     }
+                    if let Some(extra) = casts["rows"][g["gameId"].to_string()].as_object() {
+                        if let Some(p) = c["participants"].as_array_mut()?.iter_mut().find(|p| p["puuid"] == "me") {
+                            for (k, v) in extra {
+                                p["stats"][k] = v.clone();
+                            }
+                        }
+                    }
                     Some(c)
                 })
                 .collect();
@@ -924,11 +961,40 @@ mod owner_site {
             }
             done.extend(batch.iter().map(|g| g["gameId"].to_string()));
             chose.extend(batch.iter().filter(|g| logged(g)).map(|g| g["gameId"].to_string()));
+            cast_sent.extend(batch.iter().map(|g| g["gameId"].to_string()).filter(|id| has_casts(id)));
             st["saved"] = json!(done);
             st["choice"] = json!(chose);
+            st["casts"] = json!(cast_sent);
             let _ = fs::write(settings_path(stats), st.to_string());
         }
+        st["fields"] = json!(FIELDS);
+        let _ = fs::write(settings_path(stats), st.to_string());
         total.or_else(|| site_post(lcu, "/api/history", json!({ "action": "status" })).ok().map(|r| r["saved"].clone()))
+    }
+
+    /// The owner's ability casts, skillshots and pings per game (game-casts.json: "rows" by game id, "checked" = the
+    /// ids already asked about, found or not), asking the match-history service only about games not asked about yet.
+    /// A game newer than the service's newest is asked about again next time (it can lag a game's end).
+    fn game_casts(base: &Path, lcu: &Lcu, ids: &[u64]) -> Value {
+        let path = base.join("game-casts.json");
+        let mut cache: Value =
+            fs::read_to_string(&path).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!({}));
+        let checked: BTreeSet<u64> =
+            cache["checked"].as_array().into_iter().flatten().filter_map(Value::as_u64).collect();
+        let need: Vec<u64> = ids.iter().copied().filter(|id| !checked.contains(id)).collect();
+        let Some(&oldest) = need.iter().min() else { return cache };
+        let Some((found, reached, newest)) = crate::archive::owner_casts(lcu, oldest) else { return cache };
+        if !cache["rows"].is_object() {
+            cache["rows"] = json!({});
+        }
+        for (id, row) in found {
+            cache["rows"][id.to_string()] = row;
+        }
+        let mut checked = checked;
+        checked.extend(need.into_iter().filter(|id| *id >= reached && *id <= newest));
+        cache["checked"] = json!(checked);
+        let _ = fs::write(&path, cache.to_string());
+        cache
     }
 
     /// My Stats' public page / connect card (/api/profile) and "save games to my account" card (/api/history).
