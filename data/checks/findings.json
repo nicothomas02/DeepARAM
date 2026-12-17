@@ -1,9 +1,9 @@
 {
  "patch": "16.24",
- "built": "2026-12-16",
+ "built": "2026-12-17",
  "checks": {
   "loops": 3,
-  "gap": 48,
+  "gap": 47,
   "sim": 19,
   "wasted": 0,
   "kitchen": 29
@@ -1256,29 +1256,6 @@
    "items": [],
    "theory": "At least 93% of champions get Surge Field, Twin Fire, Bread And Butter, With Haste and Bread And Jam, but Yone has never been seen taking them, even though Yone is picked often.",
    "test": "Play Yone and watch your augment choices. If they never show up, Riot has left them out for Yone. If that doesn't look like it's on purpose, it's worth reporting.",
-   "status": "to_test"
-  },
-  {
-   "id": "gap-Yunara",
-   "kind": "gap",
-   "title": "Yunara never gets Recursion and 8 more",
-   "champions": [
-    "Yunara"
-   ],
-   "augments": [
-    1068,
-    1349,
-    1004,
-    1415,
-    1103,
-    1098,
-    2087,
-    2005,
-    1996
-   ],
-   "items": [],
-   "theory": "At least 91% of champions get Recursion, Ultimate Awakening, Back To Basics, Twin Fire, Bread And Butter, With Haste, Archmage, Triggered Inferno and Upgrade Sheen, but Yunara has never been seen taking them, even though Yunara is picked often.",
-   "test": "Play Yunara and watch your augment choices. If they never show up, Riot has left them out for Yunara. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   }
  ],
