@@ -16,8 +16,35 @@ export type MyStats = {
   largestKillingSpree?: number;
   pentaKills?: number;
   quadraKills?: number;
+  /** Year-in-review stats (Nico 2026-12-17): only on games the app saved after they were added. */
+  doubleKills?: number;
+  tripleKills?: number;
+  largestMultiKill?: number;
+  physicalDamageDealtToChampions?: number;
+  magicDamageDealtToChampions?: number;
+  trueDamageDealtToChampions?: number;
+  damageSelfMitigated?: number;
+  timeCCingOthers?: number;
+  goldEarned?: number;
+  longestTimeSpentLiving?: number;
+  largestCriticalStrike?: number;
+  turretKills?: number;
+  damageDealtToTurrets?: number;
+  gameEndedInSurrender?: boolean;
+  gameEndedInEarlySurrender?: boolean;
+  /** Ability (Q, W, E, R) and summoner spell casts, skillshots, pings, time dead: games saved after 2026-12-17. */
+  spell1Casts?: number;
+  spell2Casts?: number;
+  spell3Casts?: number;
+  spell4Casts?: number;
+  summoner1Casts?: number;
+  summoner2Casts?: number;
+  skillshotsHit?: number;
+  skillshotsDodged?: number;
+  totalPings?: number;
+  totalTimeSpentDead?: number;
 } & Partial<Record<`playerAugment${1 | 2 | 3 | 4 | 5 | 6}` | `item${0 | 1 | 2 | 3 | 4 | 5 | 6}`, number>>;
-export type Me = { championId: number; teamId?: number; stats: MyStats };
+export type Me = { championId: number; teamId?: number; stats: MyStats; spells?: number[] };
 export type HistoryGame = {
   gameId?: number;
   gameCreation: number;
@@ -287,6 +314,120 @@ export function gameList(games: HistoryGame[], me: string, known: (item: number)
       augments: AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((id) => id > 0),
       items: ITEM_SLOTS.map((i) => x.p.stats[`item${i}`] ?? 0).filter((id) => id > 0 && known(id)),
     }));
+}
+
+/** Lifetime totals, the year-in-review way (Nico 2026-12-17: "personal stats inspired from sites like yearin.lol"):
+ *  sums over every game, and over the games carrying each newer stat for those (`known` counts them). Damage by type,
+ *  surrenders and summoner spells come as shares of the games that carry them. */
+export function lifetime(games: HistoryGame[], me: string) {
+  const list = mine(games, me);
+  if (!list.length) return null;
+  const sum = (f: (s: MyStats) => number | undefined) => list.reduce((a, x) => a + (f(x.p.stats) ?? 0), 0);
+  const known = list.filter((x) => x.p.stats.goldEarned !== undefined);
+  const ksum = (f: (s: MyStats) => number | undefined) => known.reduce((a, x) => a + (f(x.p.stats) ?? 0), 0);
+  const phys = ksum((s) => s.physicalDamageDealtToChampions);
+  const magic = ksum((s) => s.magicDamageDealtToChampions);
+  const tru = ksum((s) => s.trueDamageDealtToChampions);
+  const typed = phys + magic + tru;
+  const surr = list.filter((x) => x.p.stats.gameEndedInSurrender !== undefined);
+  const ended = (win: boolean, early = false) =>
+    surr.filter((x) => x.p.stats.win === win && (early ? x.p.stats.gameEndedInEarlySurrender : x.p.stats.gameEndedInSurrender)).length;
+  const withSpells = list.filter((x) => x.p.spells?.length);
+  const spellGames = new Map<number, { n: number; w: number }>();
+  for (const x of withSpells)
+    for (const id of new Set(x.p.spells)) {
+      const c = spellGames.get(id) ?? { n: 0, w: 0 };
+      c.n++;
+      if (x.p.stats.win) c.w++;
+      spellGames.set(id, c);
+    }
+  return {
+    games: list.length,
+    secs: list.reduce((a, x) => a + x.g.gameDuration, 0),
+    kills: sum((s) => s.kills),
+    deaths: sum((s) => s.deaths),
+    assists: sum((s) => s.assists),
+    damage: sum((s) => s.totalDamageDealtToChampions),
+    taken: sum((s) => s.totalDamageTaken),
+    healing: sum((s) => s.totalHeal),
+    quadras: sum((s) => s.quadraKills),
+    pentas: sum((s) => s.pentaKills),
+    /** Games carrying the newer stats below. */
+    known: known.length,
+    /** Double, triple, quadra and penta kills over the games that record all four. */
+    multi: [ksum((s) => s.doubleKills), ksum((s) => s.tripleKills), ksum((s) => s.quadraKills), ksum((s) => s.pentaKills)],
+    gold: ksum((s) => s.goldEarned),
+    mitigated: ksum((s) => s.damageSelfMitigated),
+    cc: ksum((s) => s.timeCCingOthers),
+    turrets: ksum((s) => s.turretKills),
+    /** Share of damage to champions that was physical, magic and true. */
+    mix: typed > 0 ? { physical: phys / typed, magic: magic / typed, true: tru / typed } : null,
+    /** Games that ended in a surrender: the enemy gave up (your wins) or your team did (your losses). */
+    surrenders: surr.length ? { games: surr.length, theyGaveUp: ended(true), youGaveUp: ended(false), early: ended(true, true) + ended(false, true) } : null,
+    /** Summoner spells by games taken, most taken first, with the games that carry them. */
+    spells: withSpells.length ? { games: withSpells.length, list: [...spellGames].map(([id, c]) => ({ id, ...c })).sort((a, b) => b.n - a.n) } : null,
+  };
+}
+
+/** Q + W + E + R casts in a game, or undefined when the game doesn't record them. */
+export function casts(s: MyStats): number | undefined {
+  if (s.spell1Casts === undefined) return undefined;
+  return (s.spell1Casts ?? 0) + (s.spell2Casts ?? 0) + (s.spell3Casts ?? 0) + (s.spell4Casts ?? 0);
+}
+
+export type CastRow = {
+  championId: number;
+  games: number;
+  /** Q + W + E + R casts per minute played. */
+  perMin: number;
+  /** Q, W, E, R casts per game. */
+  keys: [number, number, number, number];
+  /** Most Q + W + E + R casts in one game. */
+  best: number;
+  skillshotsHit: number;
+  dodged: number;
+};
+
+/** Ability cast leaderboards (Nico 2026-12-17): lifetime casts by key, skillshots, pings, time dead, and the champions
+ * you cast most with per minute (`minGames` games or more), over the games that record casts. */
+export function castBoard(games: HistoryGame[], me: string, minGames = 5) {
+  const list = mine(games, me).filter((x) => casts(x.p.stats) !== undefined);
+  if (!list.length) return null;
+  const sum = (f: (s: MyStats) => number | undefined) => list.reduce((a, x) => a + (f(x.p.stats) ?? 0), 0);
+  const secs = list.reduce((a, x) => a + x.g.gameDuration, 0);
+  const keys: [number, number, number, number] = [sum((s) => s.spell1Casts), sum((s) => s.spell2Casts), sum((s) => s.spell3Casts), sum((s) => s.spell4Casts)];
+  const by = new Map<number, Mine[]>();
+  for (const x of list) by.set(x.p.championId, [...(by.get(x.p.championId) ?? []), x]);
+  const champions: CastRow[] = [];
+  for (const [championId, xs] of by) {
+    if (xs.length < minGames) continue;
+    const s = (f: (s: MyStats) => number | undefined) => xs.reduce((a, x) => a + (f(x.p.stats) ?? 0), 0);
+    const mins = xs.reduce((a, x) => a + x.g.gameDuration, 0) / 60;
+    const k: [number, number, number, number] = [s((v) => v.spell1Casts), s((v) => v.spell2Casts), s((v) => v.spell3Casts), s((v) => v.spell4Casts)];
+    champions.push({
+      championId,
+      games: xs.length,
+      perMin: mins > 0 ? (k[0] + k[1] + k[2] + k[3]) / mins : 0,
+      keys: k.map((v) => v / xs.length) as CastRow["keys"],
+      best: Math.max(...xs.map((x) => casts(x.p.stats) ?? 0)),
+      skillshotsHit: s((v) => v.skillshotsHit) / xs.length,
+      dodged: s((v) => v.skillshotsDodged) / xs.length,
+    });
+  }
+  champions.sort((a, b) => b.perMin - a.perMin);
+  return {
+    games: list.length,
+    secs,
+    keys,
+    total: keys[0] + keys[1] + keys[2] + keys[3],
+    perMin: secs > 0 ? (keys[0] + keys[1] + keys[2] + keys[3]) / (secs / 60) : 0,
+    summoners: sum((s) => s.summoner1Casts) + sum((s) => s.summoner2Casts),
+    skillshotsHit: sum((s) => s.skillshotsHit),
+    dodged: sum((s) => s.skillshotsDodged),
+    pings: sum((s) => s.totalPings),
+    dead: sum((s) => s.totalTimeSpentDead),
+    champions,
+  };
 }
 
 // ---------- players you played with ----------
@@ -635,6 +776,14 @@ export function records(games: HistoryGame[], me: string): Rec[] {
     ["Longest killing spree", (x) => x.p.stats.largestKillingSpree ?? 0, "int"],
     ["Best KDA", (x) => (x.p.stats.kills + x.p.stats.assists) / Math.max(1, x.p.stats.deaths), "num2"],
     ["Most damage per minute", (x) => (x.g.gameDuration > 0 ? x.p.stats.totalDamageDealtToChampions / (x.g.gameDuration / 60) : 0), "int"],
+    ["Longest time alive", (x) => x.p.stats.longestTimeSpentLiving ?? 0, "time"],
+    ["Most gold", (x) => x.p.stats.goldEarned ?? 0, "int"],
+    ["Most damage mitigated", (x) => x.p.stats.damageSelfMitigated ?? 0, "int"],
+    ["Biggest critical strike", (x) => x.p.stats.largestCriticalStrike ?? 0, "int"],
+    ["Most ability casts", (x) => casts(x.p.stats) ?? 0, "int"],
+    ["Most skillshots hit", (x) => x.p.stats.skillshotsHit ?? 0, "int"],
+    ["Most skillshots dodged", (x) => x.p.stats.skillshotsDodged ?? 0, "int"],
+    ["Most pings", (x) => x.p.stats.totalPings ?? 0, "int"],
     ["Longest game", (x) => x.g.gameDuration, "time"],
     ["Fastest win", (x) => (x.p.stats.win && x.g.gameDuration > 0 ? -x.g.gameDuration : -Infinity), "time"],
   ];

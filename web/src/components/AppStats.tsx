@@ -6,7 +6,7 @@ import Link from "@/components/Link";
 import { useRouter, useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { allies, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, byPatch, lobbyChamps, playstyle, PLAYSTYLE_AXES, champsFaced, championStats, currentStreak, scoreTrends, type ScoreTrend, CURVE_LABELS, deathFacts, funFacts, gameDetail, gameList, inSet, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, byPatch, lobbyChamps, playstyle, PLAYSTYLE_AXES, champsFaced, championStats, currentStreak, scoreTrends, type ScoreTrend, CURVE_LABELS, deathFacts, funFacts, gameDetail, gameList, inSet, lifetime, castBoard, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 import { patchName } from "@/lib/patch-name";
 import { setOf } from "@/lib/sets";
 import type { TagInfo } from "@/lib/tag-info";
@@ -60,6 +60,7 @@ type Names = {
   items: Record<string, { name: string; icon: string | null; tier?: string }>;
   classes?: Record<string, string>;
   classInfo?: TagInfo;
+  spells?: Record<string, { name: string; icon: string }>;
 };
 type History = { puuid: string; games: HistoryGame[] };
 
@@ -1435,6 +1436,69 @@ function Makeup({ h }: { h: History }) {
 }
 
 /** Hall of fame, fun facts and badges (Nico 2026-12-10: "fun stats ... as many ideas as you can think of"). */
+/** Ability cast leaderboards (Nico 2026-12-17): lifetime casts by key, skillshots, pings, time dead, then your
+ * champions by casts per minute. Only games saved with cast counts. */
+function Casts({ c, games }: { c: NonNullable<ReturnType<typeof castBoard>>; games: number }) {
+  const t = useT("stats");
+  // both orders (Nico 2026-12-17): most played first, like every profile table, or the leaderboard by casts per minute
+  const [order, setOrder] = useState<"games" | "perMin">("games");
+  const hm = (secs: number) => t("{h} h {m} min", { h: Math.floor(secs / 3600), m: Math.floor((secs % 3600) / 60) });
+  const tiles: [string, string, string, string?][] = [
+    ["✨", t("Ability casts"), c.total.toLocaleString(), t("{n} per minute", { n: c.perMin.toFixed(1) })],
+    ["⌨️", "Q / W / E / R", c.keys.map((v) => v.toLocaleString()).join(" / "), t("Casts of each ability")],
+    ["⚡", t("Summoner spells"), c.summoners.toLocaleString()],
+    ["🎯", t("Skillshots hit"), c.skillshotsHit.toLocaleString(), t("{n} dodged", { n: c.dodged.toLocaleString() })],
+    ["📣", t("Pings"), c.pings.toLocaleString()],
+    ["⏱️", t("Time dead"), hm(c.dead)],
+  ];
+  const columns: Column[] = [
+    { key: "champion", label: t("Champion"), format: "champion" },
+    { key: "games", label: t("Games"), format: "int" },
+    { key: "perMin", label: t("Casts per minute"), format: "num", hint: t("Q, W, E and R casts per minute played") },
+    { key: "q", label: "Q", format: "int", hint: t("Casts per game"), phone: "hide" },
+    { key: "w", label: "W", format: "int", hint: t("Casts per game"), phone: "hide" },
+    { key: "e", label: "E", format: "int", hint: t("Casts per game"), phone: "hide" },
+    { key: "r", label: "R", format: "int", hint: t("Casts per game"), phone: "hide" },
+    { key: "best", label: t("Most in a game"), format: "int" },
+    { key: "hit", label: t("Skillshots hit"), format: "num", hint: t("Per game"), phone: "hide" },
+  ];
+  const rows: Row[] = c.champions
+    .filter((r) => ALIAS[r.championId])
+    .map((r) => ({ champion: ALIAS[r.championId], games: r.games, perMin: r.perMin, q: r.keys[0], w: r.keys[1], e: r.keys[2], r: r.keys[3], best: r.best, hit: r.skillshotsHit }));
+  return (
+    <>
+      <h3 className="app-stats-head">
+        {t("Ability casts")}
+        {c.games < games && <small className="muted">{` · ${t("from {n} games", { n: c.games.toLocaleString() })}`}</small>}
+      </h3>
+      <div className="app-stats-grid">
+        {tiles.map(([icon, label, value, note]) => (
+          <div key={label} className="app-stats-hl" title={note} data-tip={note}>
+            <span className="muted">
+              <span aria-hidden="true">{icon}</span> {label}
+            </span>
+            <b>{value}</b>
+            {note && <small className="muted">{note}</small>}
+          </div>
+        ))}
+      </div>
+      {rows.length > 0 && (
+        <>
+          <div className="seg app-stats-scope" role="group" aria-label={t("Ability casts")}>
+            <button type="button" aria-pressed={order === "games"} onClick={() => setOrder("games")}>
+              {t("Games")}
+            </button>
+            <button type="button" aria-pressed={order === "perMin"} onClick={() => setOrder("perMin")}>
+              {t("Casts per minute")}
+            </button>
+          </div>
+          <DataTable key={order} columns={columns} rows={rows} initialSort={{ key: order, desc: true }} pageSize={10} searchKey="champion" searchLabel={t("Find a champion")} />
+        </>
+      )}
+    </>
+  );
+}
+
 function Fun({ h }: { h: History }) {
   const href = useHref();
   const t = useT("stats");
@@ -1443,6 +1507,16 @@ function Fun({ h }: { h: History }) {
   const recs = useMemo(() => records(h.games, h.puuid), [h]);
   const f = useMemo(() => funFacts(h.games, h.puuid), [h]);
   const b = useMemo(() => badges(h.games, h.puuid), [h]);
+  const life = useMemo(() => lifetime(h.games, h.puuid), [h]);
+  const cast = useMemo(() => castBoard(h.games, h.puuid), [h]);
+  const [dict, setDict] = useState<Names | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadNames().then((d) => live && setDict(d));
+    return () => {
+      live = false;
+    };
+  }, []);
   if (!f) return null;
   const champ = (id: number) => names("champions", ALIAS[id] ?? "", NAMES[ALIAS[id]] ?? "");
   const date = (ms: number) => new Date(ms).toLocaleDateString(lang === "en" ? "en-US" : lang, { month: "short", day: "numeric", year: "numeric" });
@@ -1465,9 +1539,67 @@ function Fun({ h }: { h: History }) {
   if (f.tilt && f.tilt.afterLoss.n >= 5 && f.tilt.afterWin.n >= 5) facts.push({ icon: "🧊", label: t("After a loss"), value: pct(f.tilt.afterLoss.rate), note: t("{wr} after a win", { wr: pct(f.tilt.afterWin.rate) }), hint: t("Your win rate in the next game of a session after a loss, against after a win"), good: f.tilt.afterLoss.rate >= f.tilt.afterWin.rate });
   if (f.fastestTriple) facts.push({ icon: "⚡", label: t("Fastest triple"), value: t("{s} s", { s: f.fastestTriple.secs < 1 ? "<1" : Math.round(f.fastestTriple.secs) }), note: ALIAS[f.fastestTriple.championId] ? champ(f.fastestTriple.championId) : undefined, hint: t("Shortest time you took to get three kills in a game") });
   if (f.clutch && f.clutch.kills > 0) facts.push({ icon: "⏳", label: t("Clutch kills"), value: pct(f.clutch.rate), note: t("{n} kills", { n: f.clutch.kills }), hint: t("Share of your kills in won games that came in the last 2 minutes") });
+  // Year-in-review additions (Nico 2026-12-17): damage by type, surrenders, summoner spells.
+  if (life?.mix) {
+    const parts = [
+      ["physical", t("physical"), life.mix.physical],
+      ["magic", t("magic"), life.mix.magic],
+      ["true", t("true"), life.mix.true],
+    ] as const;
+    const [top, ...rest] = [...parts].sort((a, b) => b[2] - a[2]);
+    facts.push({ icon: "💥", label: t("Damage mix"), value: `${pct(top[2])} ${top[1]}`, note: rest.map((r) => `${pct(r[2])} ${r[1]}`).join(" · "), hint: t("Your damage to champions by type, over the games that record it") });
+  }
+  if (life?.surrenders && life.surrenders.games >= 5) {
+    const sv = life.surrenders;
+    facts.push({ icon: "🏳️", label: t("Ended by surrender"), value: pct((sv.theyGaveUp + sv.youGaveUp) / sv.games), note: t("{a} times they gave up · {b} times your team did", { a: sv.theyGaveUp, b: sv.youGaveUp }), hint: t("Games that ended in a surrender vote, over the games that record it") });
+  }
+  if (life?.spells && life.spells.games >= 5) {
+    const sp = life.spells;
+    const nm = (id: number) => dict?.spells?.[id]?.name ?? t("Spell {id}", { id });
+    const [first, ...more] = sp.list;
+    facts.push({ icon: "✨", label: t("Favourite spell"), value: `${nm(first.id)} ${pct(first.n / sp.games)}`, note: more.slice(0, 2).map((x) => `${nm(x.id)} ${pct(x.n / sp.games)}`).join(" · "), hint: t("Summoner spells by share of games taken, over the games that record them") });
+  }
+  const totals: [string, string, string, string?][] = life
+    ? ([
+        ["⚔️", t("Kills"), life.kills.toLocaleString()],
+        ["💀", t("Deaths"), life.deaths.toLocaleString()],
+        ["🤝", t("Assists"), life.assists.toLocaleString()],
+        ["🔥", t("Damage to champions"), life.damage.toLocaleString()],
+        ["🛡️", t("Damage taken"), life.taken.toLocaleString()],
+        ["💚", t("Healing"), life.healing.toLocaleString()],
+        ...(life.known
+          ? ([
+              ["💰", t("Gold earned"), life.gold.toLocaleString()],
+              ["🧱", t("Damage mitigated"), life.mitigated.toLocaleString()],
+              ["🌀", t("Crowd control"), t("{h} h {m} min", { h: Math.floor(life.cc / 3600), m: Math.floor((life.cc % 3600) / 60) }), t("Time you held enemies in crowd control")],
+              ["🗼", t("Turrets destroyed"), life.turrets.toLocaleString()],
+              ["🎯", t("Multi-kills"), life.multi.map((v) => v.toLocaleString()).join(" / "), t("Double / triple / quadra / penta kills")],
+            ] as [string, string, string, string?][])
+          : []),
+      ] as [string, string, string, string?][])
+    : [];
   const done = b.filter((x) => x.done).length;
   return (
     <>
+      {totals.length > 0 && life && (
+        <>
+          <h3 className="app-stats-head">
+            {t("Totals")}
+            {life.known > 0 && life.known < life.games && <small className="muted">{` · ${t("gold, mitigation, crowd control, turrets and multi-kills from {n} games", { n: life.known.toLocaleString() })}`}</small>}
+          </h3>
+          <div className="app-stats-grid">
+            {totals.map(([icon, label, value, hint]) => (
+              <div key={label} className="app-stats-hl" title={hint} data-tip={hint}>
+                <span className="muted">
+                  <span aria-hidden="true">{icon}</span> {label}
+                </span>
+                <b>{value}</b>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+      {cast && <Casts c={cast} games={life?.games ?? cast.games} />}
       {recs.length > 0 && (
         <>
           <h3 className="app-stats-head">{t("Hall of fame")}</h3>
