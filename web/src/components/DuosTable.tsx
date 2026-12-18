@@ -86,7 +86,7 @@ export default function DuosTable({
   const tq = useT("quests");
   const names = useNames();
   useEffect(() => {
-    const v = getParam("dview");
+    const v = getParam("dview")?.toLowerCase();
     setMode(v === "arch" || v === "all" ? v : "best");
   }, []);
   useEffect(() => {

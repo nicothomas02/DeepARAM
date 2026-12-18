@@ -492,7 +492,7 @@ export default function DataTable({
     if (urlTab === undefined) return;
     const p = new URLSearchParams(location.search);
     // Duos sit inside the Champions tab (?cview=duos), which is also the page's first tab.
-    const tab = urlParam !== "tab" ? (p.get(urlParam) ?? "") : p.get("cview") === "duos" ? "duos" : p.get("tab") === "champions" ? "" : (p.get("tab") ?? "");
+    const tab = urlParam !== "tab" ? (p.get(urlParam) ?? "") : p.get("cview")?.toLowerCase() === "duos" ? "duos" : p.get("tab") === "champions" ? "" : (p.get("tab") ?? "");
     if (tab !== urlTab) return;
     const q = p.get("q");
     if (q) setQuery(q);
