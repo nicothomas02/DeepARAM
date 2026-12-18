@@ -166,9 +166,10 @@
   },
   "16.24": {
    "days": 8,
-   "per_day": 3971116,
-   "matches": 31768925,
-   "estimated": false
+   "per_day": 4804164,
+   "matches": 38433308,
+   "estimated": false,
+   "source": "aramhex"
   }
  }
 }

@@ -4,7 +4,7 @@
   "server": "Tencent",
   "champion_stat_date": "20261217",
   "augment_stat_date": "20261217",
-  "fetched_at": "2026-12-17T19:08:20+00:00",
+  "fetched_at": "2026-12-18T09:52:04+00:00",
   "aramhex": {
    "patch": "16.24",
    "fields": [
@@ -18,10 +18,10 @@
  "augments": [
   {
    "augment_id": 1001,
-   "pick_rate": 0.1774,
+   "pick_rate": 0.1771,
    "pick_rank": 82,
    "pick_rank_change": 0,
-   "win_rate": 0.4981,
+   "win_rate": 0.4983,
    "win_rank": 101,
    "win_rank_change": -5,
    "best_champions": [
@@ -35,15 +35,15 @@
    "name_cn": "泰坦的坚决",
    "key": "ARAM_ImTheJuggernaut",
    "tier": "Prismatic",
-   "games": 2778678
+   "games": 6808042
   },
   {
    "augment_id": 1002,
-   "pick_rate": 0.1052,
-   "pick_rank": 130,
+   "pick_rate": 0.1056,
+   "pick_rank": 131,
    "pick_rank_change": 0,
-   "win_rate": 0.4732,
-   "win_rank": 202,
+   "win_rate": 0.4734,
+   "win_rank": 201,
    "win_rank_change": 1,
    "best_champions": [
     36,
@@ -56,20 +56,20 @@
    "name_cn": "尖端发明家",
    "key": "ARAM_ApexInventor",
    "tier": "Gold",
-   "games": 1648276,
+   "games": 4059433,
    "pooled": {
-    "win_rate": 0.4732,
-    "games": 1663215,
-    "patches": 3
+    "win_rate": 0.4734,
+    "games": 4069392,
+    "patches": 2
    }
   },
   {
    "augment_id": 1004,
-   "pick_rate": 0.3181,
+   "pick_rate": 0.3204,
    "pick_rank": 29,
    "pick_rank_change": -1,
-   "win_rate": 0.5447,
-   "win_rank": 5,
+   "win_rate": 0.5443,
+   "win_rank": 6,
    "win_rank_change": 0,
    "best_champions": [
     13,
@@ -82,20 +82,20 @@
    "name_cn": "回归基本功",
    "key": "ARAM_BacktoBasics",
    "tier": "Prismatic",
-   "games": 4982475,
+   "games": 12315254,
    "pooled": {
-    "win_rate": 0.5447,
-    "games": 4992393,
+    "win_rate": 0.5443,
+    "games": 12325172,
     "patches": 2
    }
   },
   {
    "augment_id": 1005,
-   "pick_rate": 0.0265,
-   "pick_rank": 216,
+   "pick_rate": 0.0266,
+   "pick_rank": 215,
    "pick_rank_change": 0,
-   "win_rate": 0.5447,
-   "win_rank": 6,
+   "win_rate": 0.5458,
+   "win_rank": 4,
    "win_rank_change": -5,
    "best_champions": [
     37,
@@ -108,20 +108,20 @@
    "name_cn": "喂呜喂呜",
    "key": "ARAM_WeeWooWeeWoo",
    "tier": "Gold",
-   "games": 415848,
+   "games": 1023076,
    "pooled": {
-    "win_rate": 0.5448,
-    "games": 425708,
+    "win_rate": 0.5458,
+    "games": 1032936,
     "patches": 2
    }
   },
   {
    "augment_id": 1006,
-   "pick_rate": 0.104,
+   "pick_rate": 0.105,
    "pick_rank": 133,
    "pick_rank_change": -1,
-   "win_rate": 0.49,
-   "win_rank": 137,
+   "win_rate": 0.4891,
+   "win_rank": 141,
    "win_rank_change": -1,
    "best_champions": [
     86,
@@ -134,20 +134,20 @@
    "name_cn": "利刃华尔兹",
    "key": "ARAM_BladeWaltz",
    "tier": "Prismatic",
-   "games": 1628535,
+   "games": 4035604,
    "pooled": {
-    "win_rate": 0.49,
-    "games": 1638516,
+    "win_rate": 0.4891,
+    "games": 4045584,
     "patches": 2
    }
   },
   {
    "augment_id": 1007,
-   "pick_rate": 0.4811,
+   "pick_rate": 0.4831,
    "pick_rank": 11,
    "pick_rank_change": 0,
-   "win_rate": 0.5127,
-   "win_rank": 53,
+   "win_rate": 0.5124,
+   "win_rank": 54,
    "win_rank_change": 0,
    "best_champions": [
     51,
@@ -160,20 +160,20 @@
    "name_cn": "大力",
    "key": "ARAM_BluntForce",
    "tier": "Silver",
-   "games": 7536596,
+   "games": 18568053,
    "pooled": {
-    "win_rate": 0.5127,
-    "games": 7551582,
+    "win_rate": 0.5124,
+    "games": 18583039,
     "patches": 3
    }
   },
   {
    "augment_id": 1011,
-   "pick_rate": 0.1164,
+   "pick_rate": 0.116,
    "pick_rank": 123,
    "pick_rank_change": -1,
-   "win_rate": 0.4743,
-   "win_rank": 199,
+   "win_rate": 0.4741,
+   "win_rank": 200,
    "win_rank_change": -4,
    "best_champions": [
     55,
@@ -186,19 +186,19 @@
    "name_cn": "你摸不到",
    "key": "ARAM_CantTouchThis",
    "tier": "Prismatic",
-   "games": 1823056,
+   "games": 4457530,
    "pooled": {
-    "win_rate": 0.4743,
-    "games": 1838001,
-    "patches": 3
+    "win_rate": 0.4741,
+    "games": 4467490,
+    "patches": 2
    }
   },
   {
    "augment_id": 1013,
-   "pick_rate": 0.2048,
-   "pick_rank": 68,
+   "pick_rate": 0.2062,
+   "pick_rank": 65,
    "pick_rank_change": 0,
-   "win_rate": 0.5021,
+   "win_rate": 0.5022,
    "win_rank": 87,
    "win_rank_change": -2,
    "best_champions": [
@@ -212,20 +212,20 @@
    "name_cn": "星界躯体",
    "key": "ARAM_CelestialBody",
    "tier": "Gold",
-   "games": 3208251,
+   "games": 7923514,
    "pooled": {
-    "win_rate": 0.5021,
-    "games": 3223241,
+    "win_rate": 0.5022,
+    "games": 7938504,
     "patches": 3
    }
   },
   {
    "augment_id": 1015,
-   "pick_rate": 0.0881,
-   "pick_rank": 146,
+   "pick_rate": 0.0892,
+   "pick_rank": 143,
    "pick_rank_change": 0,
-   "win_rate": 0.5239,
-   "win_rank": 22,
+   "win_rate": 0.5237,
+   "win_rank": 23,
    "win_rank_change": 3,
    "best_champions": [
     36,
@@ -238,20 +238,20 @@
    "name_cn": "死亡之环",
    "key": "ARAM_CircleofDeath",
    "tier": "Prismatic",
-   "games": 1379545,
+   "games": 3426967,
    "pooled": {
-    "win_rate": 0.5239,
-    "games": 1389507,
+    "win_rate": 0.5237,
+    "games": 3436929,
     "patches": 2
    }
   },
   {
    "augment_id": 1018,
-   "pick_rate": 0.0858,
+   "pick_rate": 0.0862,
    "pick_rank": 148,
    "pick_rank_change": -1,
-   "win_rate": 0.4956,
-   "win_rank": 112,
+   "win_rate": 0.4951,
+   "win_rank": 114,
    "win_rank_change": 7,
    "best_champions": [
     89,
@@ -264,17 +264,17 @@
    "name_cn": "巨像的勇气",
    "key": "ARAM_CourageoftheColossus",
    "tier": "Prismatic",
-   "games": 1343453,
+   "games": 3313029,
    "pooled": {
-    "win_rate": 0.4956,
-    "games": 1353435,
+    "win_rate": 0.4951,
+    "games": 3323011,
     "patches": 2
    }
   },
   {
    "augment_id": 1019,
-   "pick_rate": 0.1512,
-   "pick_rank": 97,
+   "pick_rate": 0.152,
+   "pick_rank": 96,
    "pick_rank_change": 0,
    "win_rate": 0.4829,
    "win_rank": 171,
@@ -290,15 +290,15 @@
    "name_cn": "全凭身法",
    "key": "ARAM_Dashing",
    "tier": "Prismatic",
-   "games": 2368900
+   "games": 5842077
   },
   {
    "augment_id": 1020,
-   "pick_rate": 0.1182,
+   "pick_rate": 0.1186,
    "pick_rank": 120,
    "pick_rank_change": 0,
    "win_rate": 0.5009,
-   "win_rank": 90,
+   "win_rank": 89,
    "win_rank_change": -8,
    "best_champions": [
     36,
@@ -311,10 +311,10 @@
    "name_cn": "黎明使者的坚决",
    "key": "ARAM_DawnbringersResolve",
    "tier": "Gold",
-   "games": 1851432,
+   "games": 4558391,
    "pooled": {
     "win_rate": 0.5009,
-    "games": 1861419,
+    "games": 4568378,
     "patches": 2
    }
   },
@@ -323,7 +323,7 @@
    "pick_rate": 0.2373,
    "pick_rank": 57,
    "pick_rank_change": 1,
-   "win_rate": 0.5029,
+   "win_rate": 0.5027,
    "win_rank": 84,
    "win_rank_change": -2,
    "best_champions": [
@@ -337,20 +337,20 @@
    "name_cn": "灵巧",
    "key": "ARAM_Deft",
    "tier": "Silver",
-   "games": 3717011,
+   "games": 9118499,
    "pooled": {
-    "win_rate": 0.5029,
-    "games": 3732003,
+    "win_rate": 0.5027,
+    "games": 9133491,
     "patches": 3
    }
   },
   {
    "augment_id": 1025,
-   "pick_rate": 0.1709,
+   "pick_rate": 0.1723,
    "pick_rank": 83,
    "pick_rank_change": 0,
-   "win_rate": 0.478,
-   "win_rank": 186,
+   "win_rate": 0.4782,
+   "win_rank": 187,
    "win_rank_change": -2,
    "best_champions": [
     30,
@@ -363,10 +363,10 @@
    "name_cn": "俯冲轰炸",
    "key": "ARAM_DiveBomber",
    "tier": "Silver",
-   "games": 2676568,
+   "games": 6621716,
    "pooled": {
-    "win_rate": 0.478,
-    "games": 2686541,
+    "win_rate": 0.4782,
+    "games": 6631689,
     "patches": 2
    }
   },
@@ -375,7 +375,7 @@
    "pick_rate": 0.0522,
    "pick_rank": 186,
    "pick_rank_change": -1,
-   "win_rate": 0.5121,
+   "win_rate": 0.5117,
    "win_rank": 55,
    "win_rank_change": 0,
    "best_champions": [
@@ -389,19 +389,19 @@
    "name_cn": "唯快不破",
    "key": "ARAM_DontBlink",
    "tier": "Silver",
-   "games": 818334,
+   "games": 2005538,
    "pooled": {
-    "win_rate": 0.5121,
-    "games": 833289,
+    "win_rate": 0.5117,
+    "games": 2020493,
     "patches": 3
    }
   },
   {
    "augment_id": 1027,
-   "pick_rate": 0.0256,
-   "pick_rank": 218,
+   "pick_rate": 0.0255,
+   "pick_rank": 217,
    "pick_rank_change": 0,
-   "win_rate": 0.499,
+   "win_rate": 0.4985,
    "win_rank": 99,
    "win_rank_change": 5,
    "best_champions": [
@@ -415,20 +415,20 @@
    "name_cn": "大地苏醒",
    "key": "ARAM_Earthwake",
    "tier": "Prismatic",
-   "games": 401457,
+   "games": 980611,
    "pooled": {
-    "win_rate": 0.499,
-    "games": 416386,
+    "win_rate": 0.4985,
+    "games": 995540,
     "patches": 3
    }
   },
   {
    "augment_id": 1028,
-   "pick_rate": 0.156,
+   "pick_rate": 0.1553,
    "pick_rank": 93,
    "pick_rank_change": 0,
-   "win_rate": 0.5069,
-   "win_rank": 70,
+   "win_rate": 0.5072,
+   "win_rank": 68,
    "win_rank_change": -2,
    "best_champions": [
     63,
@@ -441,19 +441,19 @@
    "name_cn": "侵蚀",
    "key": "ARAM_Erosion",
    "tier": "Silver",
-   "games": 2443073,
+   "games": 5970552,
    "pooled": {
-    "win_rate": 0.5069,
-    "games": 2453061,
+    "win_rate": 0.5072,
+    "games": 5980540,
     "patches": 2
    }
   },
   {
    "augment_id": 1029,
-   "pick_rate": 0.4917,
+   "pick_rate": 0.4922,
    "pick_rank": 10,
    "pick_rank_change": 0,
-   "win_rate": 0.5084,
+   "win_rate": 0.5083,
    "win_rank": 64,
    "win_rank_change": 0,
    "best_champions": [
@@ -467,19 +467,14 @@
    "name_cn": "虚幻武器",
    "key": "ARAM_EtherealWeapon",
    "tier": "Gold",
-   "games": 7702749,
-   "pooled": {
-    "win_rate": 0.5084,
-    "games": 7717740,
-    "patches": 3
-   }
+   "games": 18916420
   },
   {
    "augment_id": 1030,
-   "pick_rate": 0.4929,
+   "pick_rate": 0.4954,
    "pick_rank": 9,
    "pick_rank_change": 0,
-   "win_rate": 0.5088,
+   "win_rate": 0.5085,
    "win_rank": 63,
    "win_rank_change": -1,
    "best_champions": [
@@ -493,20 +488,15 @@
    "name_cn": "尤里卡",
    "key": "ARAM_Eureka",
    "tier": "Prismatic",
-   "games": 7720851,
-   "pooled": {
-    "win_rate": 0.5088,
-    "games": 7730844,
-    "patches": 2
-   }
+   "games": 19040715
   },
   {
    "augment_id": 1034,
-   "pick_rate": 0.0601,
+   "pick_rate": 0.0602,
    "pick_rank": 176,
    "pick_rank_change": 0,
-   "win_rate": 0.4935,
-   "win_rank": 124,
+   "win_rate": 0.4934,
+   "win_rank": 126,
    "win_rank_change": -7,
    "best_champions": [
     145,
@@ -519,16 +509,16 @@
    "name_cn": "防护面纱",
    "key": "VeilOfWarding",
    "tier": "Silver",
-   "games": 941531,
+   "games": 2313490,
    "pooled": {
-    "win_rate": 0.4935,
-    "games": 956498,
+    "win_rate": 0.4934,
+    "games": 2328457,
     "patches": 3
    }
   },
   {
    "augment_id": 1036,
-   "pick_rate": 0.1022,
+   "pick_rate": 0.102,
    "pick_rank": 136,
    "pick_rank_change": 1,
    "win_rate": 0.4762,
@@ -545,19 +535,19 @@
    "name_cn": "火上浇油",
    "key": "ARAM_Firebrand",
    "tier": "Gold",
-   "games": 1600945,
+   "games": 3920573,
    "pooled": {
-    "win_rate": 0.4762,
-    "games": 1615889,
-    "patches": 3
+    "win_rate": 0.4761,
+    "games": 3930534,
+    "patches": 2
    }
   },
   {
    "augment_id": 1037,
-   "pick_rate": 0.0421,
-   "pick_rank": 200,
+   "pick_rate": 0.0426,
+   "pick_rank": 199,
    "pick_rank_change": 0,
-   "win_rate": 0.5215,
+   "win_rate": 0.5221,
    "win_rank": 30,
    "win_rank_change": -4,
    "best_champions": [
@@ -571,20 +561,20 @@
    "name_cn": "急救用具",
    "key": "ARAM_FirstAidKit",
    "tier": "Silver",
-   "games": 659003,
+   "games": 1637389,
    "pooled": {
-    "win_rate": 0.5215,
-    "games": 668948,
+    "win_rate": 0.5221,
+    "games": 1647334,
     "patches": 2
    }
   },
   {
    "augment_id": 1038,
-   "pick_rate": 0.3147,
+   "pick_rate": 0.3132,
    "pick_rank": 31,
    "pick_rank_change": 0,
-   "win_rate": 0.5068,
-   "win_rank": 71,
+   "win_rate": 0.5067,
+   "win_rank": 70,
    "win_rank_change": 1,
    "best_champions": [
     126,
@@ -597,15 +587,15 @@
    "name_cn": "有始有终",
    "key": "ARAM_FromBeginningToEnd",
    "tier": "Gold",
-   "games": 4929197
+   "games": 12038021
   },
   {
    "augment_id": 1041,
-   "pick_rate": 0.38,
-   "pick_rank": 21,
+   "pick_rate": 0.3836,
+   "pick_rank": 20,
    "pick_rank_change": 0,
-   "win_rate": 0.5205,
-   "win_rank": 32,
+   "win_rate": 0.5201,
+   "win_rank": 33,
    "win_rank_change": 0,
    "best_champions": [
     223,
@@ -618,14 +608,14 @@
    "name_cn": "歌利亚巨人",
    "key": "ARAM_Goliath",
    "tier": "Prismatic",
-   "games": 5952422
+   "games": 14744298
   },
   {
    "augment_id": 1044,
-   "pick_rate": 0.1619,
+   "pick_rate": 0.1612,
    "pick_rank": 89,
    "pick_rank_change": 0,
-   "win_rate": 0.4876,
+   "win_rate": 0.4873,
    "win_rank": 148,
    "win_rank_change": -4,
    "best_champions": [
@@ -639,20 +629,20 @@
    "name_cn": "冰寒",
    "key": "ARAM_IceCold",
    "tier": "Silver",
-   "games": 2535901,
+   "games": 6193793,
    "pooled": {
-    "win_rate": 0.4876,
-    "games": 2545886,
+    "win_rate": 0.4873,
+    "games": 6203778,
     "patches": 2
    }
   },
   {
    "augment_id": 1045,
-   "pick_rate": 0.2039,
-   "pick_rank": 69,
+   "pick_rate": 0.2047,
+   "pick_rank": 67,
    "pick_rank_change": -1,
    "win_rate": 0.5158,
-   "win_rank": 43,
+   "win_rank": 44,
    "win_rank_change": 2,
    "best_champions": [
     63,
@@ -665,19 +655,19 @@
    "name_cn": "炼狱导管",
    "key": "ARAM_InfernalConduit",
    "tier": "Prismatic",
-   "games": 3193391,
+   "games": 7866828,
    "pooled": {
     "win_rate": 0.5158,
-    "games": 3208367,
+    "games": 7881804,
     "patches": 3
    }
   },
   {
    "augment_id": 1046,
-   "pick_rate": 0.1077,
+   "pick_rate": 0.1073,
    "pick_rank": 129,
    "pick_rank_change": 0,
-   "win_rate": 0.4797,
+   "win_rate": 0.4798,
    "win_rank": 180,
    "win_rank_change": 0,
    "best_champions": [
@@ -691,20 +681,20 @@
    "name_cn": "炼狱龙魂",
    "key": "ARAM_InfernalSoul",
    "tier": "Silver",
-   "games": 1687746,
+   "games": 4124195,
    "pooled": {
     "win_rate": 0.4798,
-    "games": 1697718,
+    "games": 4134167,
     "patches": 2
    }
   },
   {
    "augment_id": 1047,
-   "pick_rate": 0.135,
-   "pick_rank": 109,
+   "pick_rate": 0.134,
+   "pick_rank": 110,
    "pick_rank_change": 2,
-   "win_rate": 0.481,
-   "win_rank": 177,
+   "win_rate": 0.4813,
+   "win_rank": 176,
    "win_rank_change": 0,
    "best_champions": [
     202,
@@ -717,20 +707,20 @@
    "name_cn": "关键暴击",
    "key": "ARAM_ItsCritical",
    "tier": "Gold",
-   "games": 2114863,
+   "games": 5149308,
    "pooled": {
-    "win_rate": 0.481,
-    "games": 2124840,
+    "win_rate": 0.4813,
+    "games": 5159285,
     "patches": 2
    }
   },
   {
    "augment_id": 1048,
-   "pick_rate": 0.7006,
+   "pick_rate": 0.7033,
    "pick_rank": 4,
    "pick_rank_change": 0,
-   "win_rate": 0.4896,
-   "win_rank": 141,
+   "win_rate": 0.4895,
+   "win_rank": 139,
    "win_rank_change": 0,
    "best_champions": [
     236,
@@ -743,20 +733,20 @@
    "name_cn": "珠光护手",
    "key": "ARAM_JeweledGauntlet",
    "tier": "Prismatic",
-   "games": 10974211,
+   "games": 27028342,
    "pooled": {
-    "win_rate": 0.4896,
-    "games": 10984204,
+    "win_rate": 0.4895,
+    "games": 27038335,
     "patches": 2
    }
   },
   {
    "augment_id": 1051,
-   "pick_rate": 0.0521,
+   "pick_rate": 0.0519,
    "pick_rank": 187,
    "pick_rank_change": 2,
-   "win_rate": 0.4833,
-   "win_rank": 169,
+   "win_rate": 0.4828,
+   "win_rank": 172,
    "win_rank_change": -3,
    "best_champions": [
     67,
@@ -769,19 +759,19 @@
    "name_cn": "点亮他们！",
    "key": "ARAM_LightemUp",
    "tier": "Silver",
-   "games": 816479,
+   "games": 1994977,
    "pooled": {
-    "win_rate": 0.4833,
-    "games": 826439,
+    "win_rate": 0.4828,
+    "games": 2004937,
     "patches": 2
    }
   },
   {
    "augment_id": 1053,
-   "pick_rate": 0.3791,
-   "pick_rank": 22,
+   "pick_rate": 0.3819,
+   "pick_rank": 21,
    "pick_rank_change": 0,
-   "win_rate": 0.5303,
+   "win_rate": 0.5298,
    "win_rank": 16,
    "win_rank_change": 0,
    "best_champions": [
@@ -795,19 +785,19 @@
    "name_cn": "科学狂人",
    "key": "ARAM_MadScientist",
    "tier": "Prismatic",
-   "games": 5938466,
+   "games": 14676776,
    "pooled": {
-    "win_rate": 0.5303,
-    "games": 5948425,
+    "win_rate": 0.5298,
+    "games": 14686735,
     "patches": 2
    }
   },
   {
    "augment_id": 1054,
-   "pick_rate": 0.1046,
+   "pick_rate": 0.1052,
    "pick_rank": 132,
    "pick_rank_change": 0,
-   "win_rate": 0.4952,
+   "win_rate": 0.4947,
    "win_rank": 115,
    "win_rank_change": 1,
    "best_champions": [
@@ -821,14 +811,14 @@
    "name_cn": "物法皆修",
    "key": "ARAM_MasterofDuality",
    "tier": "Prismatic",
-   "games": 1638369
+   "games": 4041365
   },
   {
    "augment_id": 1056,
-   "pick_rate": 0.1279,
-   "pick_rank": 114,
+   "pick_rate": 0.1281,
+   "pick_rank": 113,
    "pick_rank_change": 0,
-   "win_rate": 0.5191,
+   "win_rate": 0.5193,
    "win_rank": 35,
    "win_rank_change": -5,
    "best_champions": [
@@ -842,15 +832,15 @@
    "name_cn": "由心及物",
    "key": "ARAM_MindtoMatter",
    "tier": "Silver",
-   "games": 2003624
+   "games": 4923849
   },
   {
    "augment_id": 1057,
-   "pick_rate": 0.024,
-   "pick_rank": 221,
+   "pick_rate": 0.0239,
+   "pick_rank": 220,
    "pick_rank_change": 0,
-   "win_rate": 0.4827,
-   "win_rank": 172,
+   "win_rate": 0.482,
+   "win_rank": 174,
    "win_rank_change": 3,
    "best_champions": [
     223,
@@ -863,20 +853,20 @@
    "name_cn": "山脉龙魂",
    "key": "ARAM_MountainSoul",
    "tier": "Silver",
-   "games": 376281,
+   "games": 918508,
    "pooled": {
-    "win_rate": 0.4826,
-    "games": 391188,
+    "win_rate": 0.482,
+    "games": 933415,
     "patches": 3
    }
   },
   {
    "augment_id": 1058,
-   "pick_rate": 0.3161,
+   "pick_rate": 0.3172,
    "pick_rank": 30,
    "pick_rank_change": 1,
    "win_rate": 0.5229,
-   "win_rank": 26,
+   "win_rank": 25,
    "win_rank_change": 1,
    "best_champions": [
     157,
@@ -889,20 +879,20 @@
    "name_cn": "秘术冲拳",
    "key": "ARAM_MysticPunch",
    "tier": "Prismatic",
-   "games": 4951628,
+   "games": 12192766,
    "pooled": {
     "win_rate": 0.5229,
-    "games": 4961602,
+    "games": 12202740,
     "patches": 2
    }
   },
   {
    "augment_id": 1060,
-   "pick_rate": 0.1174,
-   "pick_rank": 121,
+   "pick_rate": 0.1166,
+   "pick_rank": 122,
    "pick_rank_change": 0,
-   "win_rate": 0.507,
-   "win_rank": 68,
+   "win_rate": 0.5075,
+   "win_rank": 66,
    "win_rank_change": 0,
    "best_champions": [
     25,
@@ -915,20 +905,20 @@
    "name_cn": "海洋龙魂",
    "key": "ARAM_OceanSoul",
    "tier": "Silver",
-   "games": 1838378,
+   "games": 4481618,
    "pooled": {
-    "win_rate": 0.507,
-    "games": 1853360,
-    "patches": 3
+    "win_rate": 0.5075,
+    "games": 4491603,
+    "patches": 2
    }
   },
   {
    "augment_id": 1061,
-   "pick_rate": 0.0241,
-   "pick_rank": 220,
+   "pick_rate": 0.0239,
+   "pick_rank": 221,
    "pick_rank_change": -1,
-   "win_rate": 0.4933,
-   "win_rank": 126,
+   "win_rate": 0.4938,
+   "win_rank": 121,
    "win_rank_change": 5,
    "best_champions": [
     22,
@@ -941,20 +931,20 @@
    "name_cn": "回力OK镖",
    "key": "ARAM_OkBoomerang",
    "tier": "Gold",
-   "games": 378222,
+   "games": 918505,
    "pooled": {
-    "win_rate": 0.4933,
-    "games": 393144,
+    "win_rate": 0.4938,
+    "games": 933427,
     "patches": 3
    }
   },
   {
    "augment_id": 1062,
-   "pick_rate": 0.0803,
+   "pick_rate": 0.08,
    "pick_rank": 155,
    "pick_rank_change": 1,
-   "win_rate": 0.5123,
-   "win_rank": 54,
+   "win_rate": 0.5125,
+   "win_rank": 53,
    "win_rank_change": 0,
    "best_champions": [
     223,
@@ -967,16 +957,16 @@
    "name_cn": "全能龙魂",
    "key": "ARAM_OmniSoul",
    "tier": "Prismatic",
-   "games": 1258641,
+   "games": 3075692,
    "pooled": {
-    "win_rate": 0.5123,
-    "games": 1268616,
+    "win_rate": 0.5125,
+    "games": 3085667,
     "patches": 2
    }
   },
   {
    "augment_id": 1063,
-   "pick_rate": 0.0761,
+   "pick_rate": 0.0757,
    "pick_rank": 162,
    "pick_rank_change": 0,
    "win_rate": 0.5226,
@@ -993,20 +983,20 @@
    "name_cn": "狂徒豪气",
    "key": "ARAM_OutlawsGrit",
    "tier": "Gold",
-   "games": 1192003,
+   "games": 2908241,
    "pooled": {
     "win_rate": 0.5226,
-    "games": 1206951,
+    "games": 2923189,
     "patches": 3
    }
   },
   {
    "augment_id": 1067,
-   "pick_rate": 0.0259,
-   "pick_rank": 217,
+   "pick_rate": 0.026,
+   "pick_rank": 216,
    "pick_rank_change": 0,
-   "win_rate": 0.4892,
-   "win_rank": 142,
+   "win_rate": 0.489,
+   "win_rank": 143,
    "win_rank_change": -5,
    "best_champions": [
     16,
@@ -1019,19 +1009,19 @@
    "name_cn": "活力焕发",
    "key": "ARAM_RabbleRousing",
    "tier": "Gold",
-   "games": 406160,
+   "games": 1001138,
    "pooled": {
-    "win_rate": 0.4892,
-    "games": 416099,
+    "win_rate": 0.489,
+    "games": 1011077,
     "patches": 2
    }
   },
   {
    "augment_id": 1068,
-   "pick_rate": 0.7302,
+   "pick_rate": 0.7297,
    "pick_rank": 3,
    "pick_rank_change": 0,
-   "win_rate": 0.4898,
+   "win_rate": 0.4899,
    "win_rank": 138,
    "win_rank_change": 3,
    "best_champions": [
@@ -1045,15 +1035,15 @@
    "name_cn": "循环往复",
    "key": "ARAM_Recursion",
    "tier": "Gold",
-   "games": 11438924
+   "games": 28044800
   },
   {
    "augment_id": 1071,
-   "pick_rate": 0.3099,
-   "pick_rank": 32,
+   "pick_rate": 0.3077,
+   "pick_rank": 34,
    "pick_rank_change": 0,
-   "win_rate": 0.4932,
-   "win_rank": 127,
+   "win_rate": 0.4929,
+   "win_rank": 128,
    "win_rank_change": -1,
    "best_champions": [
     51,
@@ -1066,19 +1056,19 @@
    "name_cn": "更万用的瞄准镜",
    "key": "ARAM_ScopierWeapons",
    "tier": "Gold",
-   "games": 4853779,
+   "games": 11827418,
    "pooled": {
-    "win_rate": 0.4932,
-    "games": 4868770,
+    "win_rate": 0.4929,
+    "games": 11842409,
     "patches": 3
    }
   },
   {
    "augment_id": 1072,
-   "pick_rate": 0.0308,
-   "pick_rank": 214,
+   "pick_rate": 0.0306,
+   "pick_rank": 213,
    "pick_rank_change": 0,
-   "win_rate": 0.4869,
+   "win_rate": 0.4871,
    "win_rank": 150,
    "win_rank_change": 2,
    "best_champions": [
@@ -1092,20 +1082,20 @@
    "name_cn": "炽烈黎明",
    "key": "ARAM_SearingDawn",
    "tier": "Gold",
-   "games": 483024,
+   "games": 1174871,
    "pooled": {
-    "win_rate": 0.4869,
-    "games": 492970,
+    "win_rate": 0.4871,
+    "games": 1184817,
     "patches": 2
    }
   },
   {
    "augment_id": 1073,
    "pick_rate": 0.1925,
-   "pick_rank": 73,
+   "pick_rank": 72,
    "pick_rank_change": 0,
-   "win_rate": 0.5238,
-   "win_rank": 23,
+   "win_rate": 0.5235,
+   "win_rank": 24,
    "win_rank_change": 1,
    "best_champions": [
     35,
@@ -1118,19 +1108,19 @@
    "name_cn": "暗影疾奔",
    "key": "ARAM_ShadowRunner",
    "tier": "Silver",
-   "games": 3015441,
+   "games": 7399327,
    "pooled": {
-    "win_rate": 0.5238,
-    "games": 3030397,
-    "patches": 3
+    "win_rate": 0.5235,
+    "games": 7409298,
+    "patches": 2
    }
   },
   {
    "augment_id": 1074,
-   "pick_rate": 0.0892,
+   "pick_rate": 0.089,
    "pick_rank": 144,
    "pick_rank_change": 1,
-   "win_rate": 0.4559,
+   "win_rate": 0.4562,
    "win_rank": 228,
    "win_rank_change": -2,
    "best_champions": [
@@ -1144,20 +1134,20 @@
    "name_cn": "缩小射线",
    "key": "ARAM_ShrinkRay",
    "tier": "Gold",
-   "games": 1396952,
+   "games": 3420222,
    "pooled": {
-    "win_rate": 0.4559,
-    "games": 1411813,
+    "win_rate": 0.4562,
+    "games": 3435083,
     "patches": 3
    }
   },
   {
    "augment_id": 1076,
-   "pick_rate": 0.0342,
-   "pick_rank": 209,
+   "pick_rate": 0.0347,
+   "pick_rank": 208,
    "pick_rank_change": 0,
-   "win_rate": 0.5155,
-   "win_rank": 44,
+   "win_rate": 0.5157,
+   "win_rank": 45,
    "win_rank_change": 9,
    "best_champions": [
     37,
@@ -1170,19 +1160,19 @@
    "name_cn": "天音爆",
    "key": "ARAM_SonicBoom",
    "tier": "Silver",
-   "games": 536498,
+   "games": 1333326,
    "pooled": {
-    "win_rate": 0.5155,
-    "games": 546444,
+    "win_rate": 0.5157,
+    "games": 1343272,
     "patches": 2
    }
   },
   {
    "augment_id": 1077,
-   "pick_rate": 0.3506,
-   "pick_rank": 27,
+   "pick_rate": 0.3486,
+   "pick_rank": 28,
    "pick_rank_change": 0,
-   "win_rate": 0.5081,
+   "win_rate": 0.5079,
    "win_rank": 65,
    "win_rank_change": 1,
    "best_champions": [
@@ -1196,20 +1186,20 @@
    "name_cn": "灵魂虹吸",
    "key": "ARAM_SoulSiphon",
    "tier": "Gold",
-   "games": 5492256,
+   "games": 13397604,
    "pooled": {
-    "win_rate": 0.5081,
-    "games": 5502249,
+    "win_rate": 0.5079,
+    "games": 13407597,
     "patches": 2
    }
   },
   {
    "augment_id": 1079,
-   "pick_rate": 0.1161,
-   "pick_rank": 124,
+   "pick_rate": 0.115,
+   "pick_rank": 125,
    "pick_rank_change": 0,
-   "win_rate": 0.4942,
-   "win_rank": 119,
+   "win_rate": 0.4941,
+   "win_rank": 118,
    "win_rank_change": -7,
    "best_champions": [
     157,
@@ -1222,15 +1212,15 @@
    "name_cn": "战争交响乐",
    "key": "ARAM_SymphonyofWar",
    "tier": "Prismatic",
-   "games": 1818607
+   "games": 4421276
   },
   {
    "augment_id": 1080,
-   "pick_rate": 0.1514,
-   "pick_rank": 96,
+   "pick_rate": 0.1511,
+   "pick_rank": 97,
    "pick_rank_change": -1,
-   "win_rate": 0.5185,
-   "win_rank": 37,
+   "win_rate": 0.5182,
+   "win_rank": 39,
    "win_rank_change": -1,
    "best_champions": [
     777,
@@ -1243,20 +1233,20 @@
    "name_cn": "会心防御",
    "key": "ARAM_TankItOrLeaveIt",
    "tier": "Silver",
-   "games": 2371285,
+   "games": 5807678,
    "pooled": {
-    "win_rate": 0.5185,
-    "games": 2386253,
+    "win_rate": 0.5182,
+    "games": 5822646,
     "patches": 3
    }
   },
   {
    "augment_id": 1081,
-   "pick_rate": 0.1012,
+   "pick_rate": 0.1011,
    "pick_rank": 137,
    "pick_rank_change": 0,
-   "win_rate": 0.4912,
-   "win_rank": 134,
+   "win_rate": 0.4911,
+   "win_rank": 135,
    "win_rank_change": -3,
    "best_champions": [
     222,
@@ -1269,17 +1259,17 @@
    "name_cn": "踢踏舞",
    "key": "ARAM_TapDancer",
    "tier": "Prismatic",
-   "games": 1585042,
+   "games": 3886791,
    "pooled": {
-    "win_rate": 0.4912,
-    "games": 1600018,
+    "win_rate": 0.4911,
+    "games": 3901767,
     "patches": 3
    }
   },
   {
    "augment_id": 1084,
-   "pick_rate": 0.2645,
-   "pick_rank": 46,
+   "pick_rate": 0.2624,
+   "pick_rank": 48,
    "pick_rank_change": 0,
    "win_rate": 0.4678,
    "win_rank": 210,
@@ -1295,20 +1285,20 @@
    "name_cn": "穿针引线",
    "key": "ARAM_ThreadtheNeedle",
    "tier": "Gold",
-   "games": 4143238,
+   "games": 10086536,
    "pooled": {
     "win_rate": 0.4678,
-    "games": 4158170,
+    "games": 10101468,
     "patches": 3
    }
   },
   {
    "augment_id": 1087,
-   "pick_rate": 0.1156,
-   "pick_rank": 125,
+   "pick_rate": 0.115,
+   "pick_rank": 126,
    "pick_rank_change": 0,
-   "win_rate": 0.4835,
-   "win_rank": 168,
+   "win_rate": 0.4839,
+   "win_rank": 165,
    "win_rank_change": -1,
    "best_champions": [
     67,
@@ -1321,19 +1311,14 @@
    "name_cn": "台风",
    "key": "ARAM_Typhoon",
    "tier": "Silver",
-   "games": 1810880,
-   "pooled": {
-    "win_rate": 0.4835,
-    "games": 1825846,
-    "patches": 3
-   }
+   "games": 4420426
   },
   {
    "augment_id": 1088,
-   "pick_rate": 0.1986,
+   "pick_rate": 0.198,
    "pick_rank": 71,
    "pick_rank_change": 0,
-   "win_rate": 0.4611,
+   "win_rate": 0.4612,
    "win_rank": 221,
    "win_rank_change": -1,
    "best_champions": [
@@ -1347,20 +1332,20 @@
    "name_cn": "终极刷新",
    "key": "ARAM_UltimateRevolution",
    "tier": "Prismatic",
-   "games": 3111262,
+   "games": 7611096,
    "pooled": {
-    "win_rate": 0.4611,
-    "games": 3121195,
+    "win_rate": 0.4612,
+    "games": 7621029,
     "patches": 2
    }
   },
   {
    "augment_id": 1092,
-   "pick_rate": 0.2933,
-   "pick_rank": 37,
+   "pick_rate": 0.2914,
+   "pick_rank": 39,
    "pick_rank_change": 0,
-   "win_rate": 0.4968,
-   "win_rank": 108,
+   "win_rate": 0.4969,
+   "win_rank": 107,
    "win_rank_change": -1,
    "best_champions": [
     236,
@@ -1373,19 +1358,19 @@
    "name_cn": "易损",
    "key": "ARAM_Vulnerability",
    "tier": "Gold",
-   "games": 4594933,
+   "games": 11197951,
    "pooled": {
-    "win_rate": 0.4968,
-    "games": 4609926,
+    "win_rate": 0.4969,
+    "games": 11212944,
     "patches": 3
    }
   },
   {
    "augment_id": 1095,
-   "pick_rate": 0.0198,
+   "pick_rate": 0.02,
    "pick_rank": 226,
    "pick_rank_change": -1,
-   "win_rate": 0.5822,
+   "win_rate": 0.5826,
    "win_rank": 1,
    "win_rank_change": -4,
    "best_champions": [
@@ -1399,20 +1384,20 @@
    "name_cn": "风语者的祝福",
    "key": "ARAM_WindspeakersBlessing",
    "tier": "Prismatic",
-   "games": 310135,
+   "games": 767940,
    "pooled": {
-    "win_rate": 0.5822,
-    "games": 319781,
+    "win_rate": 0.5826,
+    "games": 777586,
     "patches": 2
    }
   },
   {
    "augment_id": 1097,
-   "pick_rate": 0.2417,
+   "pick_rate": 0.2411,
    "pick_rank": 56,
    "pick_rank_change": 0,
    "win_rate": 0.4891,
-   "win_rank": 143,
+   "win_rank": 142,
    "win_rank_change": -1,
    "best_champions": [
     30,
@@ -1425,19 +1410,19 @@
    "name_cn": "巫师式思考",
    "key": "ARAM_WitchfulThinking",
    "tier": "Silver",
-   "games": 3786617,
+   "games": 9267787,
    "pooled": {
     "win_rate": 0.4891,
-    "games": 3801602,
+    "games": 9282772,
     "patches": 3
    }
   },
   {
    "augment_id": 1098,
-   "pick_rate": 0.1658,
+   "pick_rate": 0.1651,
    "pick_rank": 87,
    "pick_rank_change": 0,
-   "win_rate": 0.5011,
+   "win_rate": 0.501,
    "win_rank": 88,
    "win_rank_change": -6,
    "best_champions": [
@@ -1451,20 +1436,20 @@
    "name_cn": "急急小子",
    "key": "ARAM_WithHaste",
    "tier": "Gold",
-   "games": 2596450,
+   "games": 6346299,
    "pooled": {
-    "win_rate": 0.5011,
-    "games": 2606441,
+    "win_rate": 0.501,
+    "games": 6356290,
     "patches": 2
    }
   },
   {
    "augment_id": 1103,
-   "pick_rate": 0.292,
-   "pick_rank": 38,
+   "pick_rate": 0.2928,
+   "pick_rank": 37,
    "pick_rank_change": 0,
-   "win_rate": 0.4784,
-   "win_rank": 185,
+   "win_rate": 0.4785,
+   "win_rank": 184,
    "win_rank_change": 0,
    "best_champions": [
     11,
@@ -1477,15 +1462,15 @@
    "name_cn": "面包和黄油",
    "key": "ARAM_BreadAndButter",
    "tier": "Gold",
-   "games": 4574507
+   "games": 11254979
   },
   {
    "augment_id": 1104,
-   "pick_rate": 0.0573,
+   "pick_rate": 0.0567,
    "pick_rank": 180,
    "pick_rank_change": -1,
-   "win_rate": 0.4944,
-   "win_rank": 117,
+   "win_rate": 0.4945,
+   "win_rank": 116,
    "win_rank_change": 2,
    "best_champions": [
     74,
@@ -1498,20 +1483,20 @@
    "name_cn": "仆从大师",
    "key": "ARAM_Minionmancer",
    "tier": "Gold",
-   "games": 896944,
+   "games": 2178659,
    "pooled": {
-    "win_rate": 0.4944,
-    "games": 911910,
+    "win_rate": 0.4945,
+    "games": 2193625,
     "patches": 3
    }
   },
   {
    "augment_id": 1105,
-   "pick_rate": 0.2172,
+   "pick_rate": 0.2173,
    "pick_rank": 60,
    "pick_rank_change": 0,
-   "win_rate": 0.5204,
-   "win_rank": 33,
+   "win_rate": 0.5201,
+   "win_rank": 34,
    "win_rank_change": 4,
    "best_champions": [
     4,
@@ -1524,19 +1509,19 @@
    "name_cn": "家园卫士",
    "key": "ARAM_Homeguard",
    "tier": "Silver",
-   "games": 3403102,
+   "games": 8349778,
    "pooled": {
-    "win_rate": 0.5204,
-    "games": 3413078,
+    "win_rate": 0.5201,
+    "games": 8359754,
     "patches": 2
    }
   },
   {
    "augment_id": 1112,
    "pick_rate": 0.1413,
-   "pick_rank": 103,
+   "pick_rank": 101,
    "pick_rank_change": 0,
-   "win_rate": 0.4671,
+   "win_rate": 0.4672,
    "win_rank": 211,
    "win_rank_change": -6,
    "best_champions": [
@@ -1550,19 +1535,19 @@
    "name_cn": "终极不可阻挡",
    "key": "ARAM_UltimateUnstoppable",
    "tier": "Silver",
-   "games": 2213566,
+   "games": 5431523,
    "pooled": {
-    "win_rate": 0.4671,
-    "games": 2223511,
+    "win_rate": 0.4672,
+    "games": 5441468,
     "patches": 2
    }
   },
   {
    "augment_id": 1113,
-   "pick_rate": 0.2559,
+   "pick_rate": 0.2549,
    "pick_rank": 51,
    "pick_rank_change": 0,
-   "win_rate": 0.4836,
+   "win_rate": 0.4838,
    "win_rank": 167,
    "win_rank_change": -3,
    "best_champions": [
@@ -1576,20 +1561,20 @@
    "name_cn": "老练狙神",
    "key": "ARAM_SkilledSniper",
    "tier": "Gold",
-   "games": 4008956,
+   "games": 9796152,
    "pooled": {
-    "win_rate": 0.4836,
-    "games": 4018940,
+    "win_rate": 0.4838,
+    "games": 9806136,
     "patches": 2
    }
   },
   {
    "augment_id": 1115,
-   "pick_rate": 0.189,
-   "pick_rank": 75,
+   "pick_rate": 0.1882,
+   "pick_rank": 76,
    "pick_rank_change": 0,
-   "win_rate": 0.492,
-   "win_rank": 132,
+   "win_rate": 0.4922,
+   "win_rank": 131,
    "win_rank_change": -7,
    "best_champions": [
     202,
@@ -1602,20 +1587,20 @@
    "name_cn": "最万用的瞄准镜",
    "key": "ARAM_ScopiestWeapons",
    "tier": "Prismatic",
-   "games": 2961373,
+   "games": 7231546,
    "pooled": {
-    "win_rate": 0.492,
-    "games": 2976359,
+    "win_rate": 0.4922,
+    "games": 7246532,
     "patches": 3
    }
   },
   {
    "augment_id": 1116,
-   "pick_rate": 0.1336,
+   "pick_rate": 0.1327,
    "pick_rank": 111,
    "pick_rank_change": -1,
-   "win_rate": 0.4867,
-   "win_rank": 151,
+   "win_rate": 0.4866,
+   "win_rank": 153,
    "win_rank_change": -3,
    "best_champions": [
     875,
@@ -1628,20 +1613,20 @@
    "name_cn": "闪现向前",
    "key": "ARAM_Flashy",
    "tier": "Gold",
-   "games": 2092414,
+   "games": 5100441,
    "pooled": {
-    "win_rate": 0.4867,
-    "games": 2102396,
+    "win_rate": 0.4866,
+    "games": 5110423,
     "patches": 2
    }
   },
   {
    "augment_id": 1118,
-   "pick_rate": 0.0314,
-   "pick_rank": 212,
+   "pick_rate": 0.0315,
+   "pick_rank": 211,
    "pick_rank_change": 0,
-   "win_rate": 0.5029,
-   "win_rank": 85,
+   "win_rate": 0.5026,
+   "win_rank": 86,
    "win_rank_change": -1,
    "best_champions": [
     235,
@@ -1654,20 +1639,20 @@
    "name_cn": "会心治疗",
    "key": "ARAM_CriticalHealing",
    "tier": "Gold",
-   "games": 491859,
+   "games": 1211343,
    "pooled": {
-    "win_rate": 0.5029,
-    "games": 501810,
+    "win_rate": 0.5026,
+    "games": 1221294,
     "patches": 2
    }
   },
   {
    "augment_id": 1129,
-   "pick_rate": 0.1928,
-   "pick_rank": 72,
+   "pick_rate": 0.1911,
+   "pick_rank": 73,
    "pick_rank_change": 0,
-   "win_rate": 0.4973,
-   "win_rank": 106,
+   "win_rate": 0.4968,
+   "win_rank": 108,
    "win_rank_change": 2,
    "best_champions": [
     10,
@@ -1680,19 +1665,14 @@
    "name_cn": "神射法师",
    "key": "ARAM_Marksmage",
    "tier": "Gold",
-   "games": 3020723,
-   "pooled": {
-    "win_rate": 0.4973,
-    "games": 3035713,
-    "patches": 3
-   }
+   "games": 7342993
   },
   {
    "augment_id": 1133,
-   "pick_rate": 0.2447,
+   "pick_rate": 0.2424,
    "pick_rank": 55,
    "pick_rank_change": 0,
-   "win_rate": 0.4882,
+   "win_rate": 0.4885,
    "win_rank": 144,
    "win_rank_change": -1,
    "best_champions": [
@@ -1706,19 +1686,19 @@
    "name_cn": "魔法飞弹",
    "key": "ARAM_MagicMissile",
    "tier": "Gold",
-   "games": 3832663,
+   "games": 9314610,
    "pooled": {
-    "win_rate": 0.4882,
-    "games": 3842652,
+    "win_rate": 0.4885,
+    "games": 9324599,
     "patches": 2
    }
   },
   {
    "augment_id": 1134,
-   "pick_rate": 0.152,
+   "pick_rate": 0.1532,
    "pick_rank": 95,
    "pick_rank_change": -1,
-   "win_rate": 0.5808,
+   "win_rate": 0.5798,
    "win_rank": 2,
    "win_rank_change": 0,
    "best_champions": [
@@ -1732,20 +1712,15 @@
    "name_cn": "亮出你的剑",
    "key": "ARAM_DrawYourSword",
    "tier": "Prismatic",
-   "games": 2380299,
-   "pooled": {
-    "win_rate": 0.5808,
-    "games": 2390025,
-    "patches": 2
-   }
+   "games": 5887833
   },
   {
    "augment_id": 1136,
-   "pick_rate": 0.1036,
+   "pick_rate": 0.104,
    "pick_rank": 134,
    "pick_rank_change": 0,
-   "win_rate": 0.5044,
-   "win_rank": 78,
+   "win_rate": 0.5042,
+   "win_rank": 79,
    "win_rank_change": 7,
    "best_champions": [
     25,
@@ -1758,20 +1733,20 @@
    "name_cn": "扇巴掌",
    "key": "ARAM_SlapAround",
    "tier": "Silver",
-   "games": 1623407,
+   "games": 3996430,
    "pooled": {
-    "win_rate": 0.5044,
-    "games": 1633392,
+    "win_rate": 0.5042,
+    "games": 4006415,
     "patches": 2
    }
   },
   {
    "augment_id": 1138,
-   "pick_rate": 0.3094,
-   "pick_rank": 33,
+   "pick_rate": 0.3093,
+   "pick_rank": 32,
    "pick_rank_change": 0,
    "win_rate": 0.5032,
-   "win_rank": 82,
+   "win_rank": 83,
    "win_rank_change": -2,
    "best_champions": [
     104,
@@ -1784,17 +1759,17 @@
    "name_cn": "渴血",
    "key": "ARAM_Goredrink",
    "tier": "Silver",
-   "games": 4846803,
+   "games": 11885581,
    "pooled": {
     "win_rate": 0.5032,
-    "games": 4861796,
+    "games": 11900574,
     "patches": 3
    }
   },
   {
    "augment_id": 1141,
-   "pick_rate": 0.0336,
-   "pick_rank": 210,
+   "pick_rate": 0.0338,
+   "pick_rank": 209,
    "pick_rank_change": 0,
    "win_rate": 0.507,
    "win_rank": 69,
@@ -1810,19 +1785,19 @@
    "name_cn": "全心为你",
    "key": "ARAM_AllForYou",
    "tier": "Gold",
-   "games": 525775,
+   "games": 1300258,
    "pooled": {
     "win_rate": 0.507,
-    "games": 535729,
+    "games": 1310212,
     "patches": 2
    }
   },
   {
    "augment_id": 1149,
-   "pick_rate": 0.0414,
-   "pick_rank": 202,
+   "pick_rate": 0.0411,
+   "pick_rank": 201,
    "pick_rank_change": 0,
-   "win_rate": 0.4818,
+   "win_rate": 0.4819,
    "win_rank": 175,
    "win_rank_change": 1,
    "best_champions": [
@@ -1836,20 +1811,20 @@
    "name_cn": "不动如山",
    "key": "ARAM_Impassable",
    "tier": "Gold",
-   "games": 648077,
+   "games": 1578258,
    "pooled": {
-    "win_rate": 0.4818,
-    "games": 663014,
+    "win_rate": 0.4819,
+    "games": 1593195,
     "patches": 3
    }
   },
   {
    "augment_id": 1150,
-   "pick_rate": 0.1671,
+   "pick_rate": 0.1666,
    "pick_rank": 86,
    "pick_rank_change": 0,
-   "win_rate": 0.4704,
-   "win_rank": 206,
+   "win_rate": 0.4709,
+   "win_rank": 205,
    "win_rank_change": -3,
    "best_champions": [
     145,
@@ -1862,19 +1837,19 @@
    "name_cn": "面包和果酱",
    "key": "ARAM_BreadAndJam",
    "tier": "Gold",
-   "games": 2617829,
+   "games": 6402068,
    "pooled": {
-    "win_rate": 0.4704,
-    "games": 2632768,
+    "win_rate": 0.4709,
+    "games": 6417007,
     "patches": 3
    }
   },
   {
    "augment_id": 1151,
-   "pick_rate": 0.2049,
-   "pick_rank": 67,
+   "pick_rate": 0.2039,
+   "pick_rank": 69,
    "pick_rank_change": 1,
-   "win_rate": 0.4797,
+   "win_rate": 0.4794,
    "win_rank": 181,
    "win_rank_change": -3,
    "best_champions": [
@@ -1888,17 +1863,17 @@
    "name_cn": "面包和奶酪",
    "key": "ARAM_BreadAndCheese",
    "tier": "Gold",
-   "games": 3209629,
+   "games": 7835750,
    "pooled": {
-    "win_rate": 0.4797,
-    "games": 3224594,
+    "win_rate": 0.4794,
+    "games": 7850715,
     "patches": 3
    }
   },
   {
    "augment_id": 1152,
-   "pick_rate": 0.2897,
-   "pick_rank": 39,
+   "pick_rate": 0.2922,
+   "pick_rank": 38,
    "pick_rank_change": 0,
    "win_rate": 0.5227,
    "win_rank": 27,
@@ -1914,20 +1889,20 @@
    "name_cn": "钢化你心",
    "key": "ARAM_Quest_SteelYourHeart",
    "tier": "Gold",
-   "games": 4538105,
+   "games": 11230660,
    "pooled": {
     "win_rate": 0.5227,
-    "games": 4548081,
+    "games": 11240636,
     "patches": 2
    }
   },
   {
    "augment_id": 1154,
-   "pick_rate": 0.1358,
-   "pick_rank": 108,
+   "pick_rate": 0.135,
+   "pick_rank": 109,
    "pick_rank_change": 0,
-   "win_rate": 0.5009,
-   "win_rank": 91,
+   "win_rate": 0.5005,
+   "win_rank": 95,
    "win_rank_change": -4,
    "best_champions": [
     145,
@@ -1940,20 +1915,20 @@
    "name_cn": "海牛阿福的勇士",
    "key": "ARAM_Quest_UrfsChampion",
    "tier": "Prismatic",
-   "games": 2127810,
+   "games": 5188359,
    "pooled": {
-    "win_rate": 0.5009,
-    "games": 2137800,
+    "win_rate": 0.5005,
+    "games": 5198349,
     "patches": 2
    }
   },
   {
    "augment_id": 1156,
-   "pick_rate": 0.1863,
+   "pick_rate": 0.1864,
    "pick_rank": 77,
    "pick_rank_change": 0,
-   "win_rate": 0.5109,
-   "win_rank": 59,
+   "win_rate": 0.5107,
+   "win_rank": 61,
    "win_rank_change": -2,
    "best_champions": [
     145,
@@ -1966,19 +1941,19 @@
    "name_cn": "沃格勒特的巫师帽",
    "key": "ARAM_Quest_WoogletsWitchcap",
    "tier": "Prismatic",
-   "games": 2918583,
+   "games": 7164664,
    "pooled": {
-    "win_rate": 0.5109,
-    "games": 2933566,
+    "win_rate": 0.5107,
+    "games": 7179647,
     "patches": 3
    }
   },
   {
    "augment_id": 1170,
-   "pick_rate": 0.1635,
+   "pick_rate": 0.1627,
    "pick_rank": 88,
    "pick_rank_change": 0,
-   "win_rate": 0.4802,
+   "win_rate": 0.4801,
    "win_rank": 179,
    "win_rank_change": -3,
    "best_champions": [
@@ -1992,20 +1967,20 @@
    "name_cn": "万用瞄准镜",
    "key": "ARAM_ScopedWeapons",
    "tier": "Silver",
-   "games": 2561305,
+   "games": 6252885,
    "pooled": {
-    "win_rate": 0.4802,
-    "games": 2576271,
-    "patches": 3
+    "win_rate": 0.4801,
+    "games": 6262860,
+    "patches": 2
    }
   },
   {
    "augment_id": 1180,
-   "pick_rate": 0.0889,
-   "pick_rank": 145,
+   "pick_rate": 0.0884,
+   "pick_rank": 146,
    "pick_rank_change": 2,
-   "win_rate": 0.5058,
-   "win_rank": 74,
+   "win_rate": 0.5056,
+   "win_rank": 75,
    "win_rank_change": -4,
    "best_champions": [
     45,
@@ -2018,20 +1993,20 @@
    "name_cn": "超强大脑",
    "key": "ARAM_BigBrain",
    "tier": "Gold",
-   "games": 1392861,
+   "games": 3399356,
    "pooled": {
-    "win_rate": 0.5058,
-    "games": 1402844,
+    "win_rate": 0.5056,
+    "games": 3409339,
     "patches": 2
    }
   },
   {
    "augment_id": 1181,
-   "pick_rate": 0.2235,
+   "pick_rate": 0.2253,
    "pick_rank": 59,
    "pick_rank_change": -1,
-   "win_rate": 0.5182,
-   "win_rank": 39,
+   "win_rate": 0.5183,
+   "win_rank": 37,
    "win_rank_change": 0,
    "best_champions": [
     223,
@@ -2044,19 +2019,19 @@
    "name_cn": "重量级打击手",
    "key": "ARAM_HeavyHitter",
    "tier": "Silver",
-   "games": 3500858,
+   "games": 8657946,
    "pooled": {
-    "win_rate": 0.5182,
-    "games": 3515829,
+    "win_rate": 0.5183,
+    "games": 8672917,
     "patches": 3
    }
   },
   {
    "augment_id": 1187,
-   "pick_rate": 0.0032,
+   "pick_rate": 0.0031,
    "pick_rank": 234,
    "pick_rank_change": 0,
-   "win_rate": 0.4726,
+   "win_rate": 0.4732,
    "win_rank": 203,
    "win_rank_change": -5,
    "best_champions": [
@@ -2070,19 +2045,19 @@
    "name_cn": "闪光弹",
    "key": "ARAM_Flashbang",
    "tier": "Silver",
-   "games": 49895,
+   "games": 120886,
    "pooled": {
-    "win_rate": 0.4733,
-    "games": 64330,
-    "patches": 3
+    "win_rate": 0.4732,
+    "games": 130428,
+    "patches": 2
    }
   },
   {
    "augment_id": 1194,
-   "pick_rate": 0.1114,
+   "pick_rate": 0.1116,
    "pick_rank": 128,
    "pick_rank_change": 1,
-   "win_rate": 0.4685,
+   "win_rate": 0.4688,
    "win_rank": 208,
    "win_rank_change": 0,
    "best_champions": [
@@ -2096,14 +2071,14 @@
    "name_cn": "精怪魔法",
    "key": "ARAM_FeyMagic",
    "tier": "Prismatic",
-   "games": 1745442
+   "games": 4289339
   },
   {
    "augment_id": 1195,
-   "pick_rate": 0.2795,
+   "pick_rate": 0.279,
    "pick_rank": 40,
    "pick_rank_change": 0,
-   "win_rate": 0.5163,
+   "win_rate": 0.5161,
    "win_rank": 42,
    "win_rank_change": -2,
    "best_champions": [
@@ -2117,20 +2092,20 @@
    "name_cn": "巨人杀手",
    "key": "ARAM_GiantSlayer",
    "tier": "Prismatic",
-   "games": 4378984,
+   "games": 10722380,
    "pooled": {
-    "win_rate": 0.5163,
-    "games": 4388968,
+    "win_rate": 0.5161,
+    "games": 10732364,
     "patches": 2
    }
   },
   {
    "augment_id": 1204,
-   "pick_rate": 0.0482,
+   "pick_rate": 0.0483,
    "pick_rank": 193,
    "pick_rank_change": 0,
-   "win_rate": 0.5381,
-   "win_rank": 13,
+   "win_rate": 0.5386,
+   "win_rank": 12,
    "win_rank_change": -5,
    "best_champions": [
     136,
@@ -2143,17 +2118,17 @@
    "name_cn": "叠角龙",
    "key": "ARAM_StackosaurusRex",
    "tier": "Silver",
-   "games": 755372,
+   "games": 1856098,
    "pooled": {
-    "win_rate": 0.5381,
-    "games": 765285,
+    "win_rate": 0.5386,
+    "games": 1866011,
     "patches": 2
    }
   },
   {
    "augment_id": 1205,
-   "pick_rate": 0.3504,
-   "pick_rank": 28,
+   "pick_rate": 0.3513,
+   "pick_rank": 27,
    "pick_rank_change": 0,
    "win_rate": 0.4917,
    "win_rank": 133,
@@ -2169,19 +2144,19 @@
    "name_cn": "物理转魔法",
    "key": "ARAM_ADAPt",
    "tier": "Silver",
-   "games": 5488176,
+   "games": 13501572,
    "pooled": {
     "win_rate": 0.4917,
-    "games": 5503167,
+    "games": 13516563,
     "patches": 3
    }
   },
   {
    "augment_id": 1206,
-   "pick_rate": 0.1845,
+   "pick_rate": 0.1852,
    "pick_rank": 78,
    "pick_rank_change": 0,
-   "win_rate": 0.5115,
+   "win_rate": 0.511,
    "win_rank": 57,
    "win_rank_change": -1,
    "best_champions": [
@@ -2195,19 +2170,14 @@
    "name_cn": "魔法转物理",
    "key": "ARAM_escAPADe",
    "tier": "Silver",
-   "games": 2889761,
-   "pooled": {
-    "win_rate": 0.5115,
-    "games": 2904742,
-    "patches": 3
-   }
+   "games": 7119747
   },
   {
    "augment_id": 1211,
-   "pick_rate": 0.2014,
+   "pick_rate": 0.2,
    "pick_rank": 70,
    "pick_rank_change": 0,
-   "win_rate": 0.4647,
+   "win_rate": 0.4648,
    "win_rank": 217,
    "win_rank_change": -1,
    "best_champions": [
@@ -2221,20 +2191,20 @@
    "name_cn": "杀戮时间到了",
    "key": "ARAM_ItsKillingTime",
    "tier": "Gold",
-   "games": 3154454,
+   "games": 7688247,
    "pooled": {
-    "win_rate": 0.4647,
-    "games": 3164398,
+    "win_rate": 0.4648,
+    "games": 7698191,
     "patches": 2
    }
   },
   {
    "augment_id": 1214,
-   "pick_rate": 0.1338,
-   "pick_rank": 110,
+   "pick_rate": 0.1352,
+   "pick_rank": 108,
    "pick_rank_change": -2,
-   "win_rate": 0.5105,
-   "win_rank": 61,
+   "win_rate": 0.511,
+   "win_rank": 58,
    "win_rank_change": 1,
    "best_champions": [
     119,
@@ -2247,20 +2217,20 @@
    "name_cn": "旋转至胜",
    "key": "ARAM_SpinToWin",
    "tier": "Silver",
-   "games": 2095797,
+   "games": 5194989,
    "pooled": {
-    "win_rate": 0.5105,
-    "games": 2110776,
+    "win_rate": 0.511,
+    "games": 5209968,
     "patches": 3
    }
   },
   {
    "augment_id": 1225,
-   "pick_rate": 0.2478,
+   "pick_rate": 0.2486,
    "pick_rank": 53,
    "pick_rank_change": 0,
-   "win_rate": 0.5183,
-   "win_rank": 38,
+   "win_rate": 0.5182,
+   "win_rank": 40,
    "win_rank_change": 1,
    "best_champions": [
     67,
@@ -2273,15 +2243,15 @@
    "name_cn": "双刀流",
    "key": "ARAM_DualWield",
    "tier": "Prismatic",
-   "games": 3882431
+   "games": 9552925
   },
   {
    "augment_id": 12317,
-   "pick_rate": 0.1894,
-   "pick_rank": 74,
+   "pick_rate": 0.1893,
+   "pick_rank": 75,
    "pick_rank_change": 0,
-   "win_rate": 0.4561,
-   "win_rank": 227,
+   "win_rate": 0.4566,
+   "win_rank": 226,
    "win_rank_change": -5,
    "best_champions": [
     22,
@@ -2294,14 +2264,14 @@
    "name_cn": "潘朵拉的盒子",
    "key": "ARAM_PandorasBox",
    "tier": "Prismatic",
-   "games": 2966121
+   "games": 7273891
   },
   {
    "augment_id": 1237,
-   "pick_rate": 0.4152,
+   "pick_rate": 0.4151,
    "pick_rank": 15,
    "pick_rank_change": -1,
-   "win_rate": 0.4905,
+   "win_rate": 0.4906,
    "win_rank": 136,
    "win_rank_change": -1,
    "best_champions": [
@@ -2315,20 +2285,20 @@
    "name_cn": "质变：黄金阶",
    "key": "ARAM_TransmuteGold",
    "tier": "Silver",
-   "games": 6503582,
+   "games": 15953809,
    "pooled": {
-    "win_rate": 0.4905,
-    "games": 6518572,
+    "win_rate": 0.4906,
+    "games": 15968799,
     "patches": 3
    }
   },
   {
    "augment_id": 1238,
-   "pick_rate": 0.8527,
+   "pick_rate": 0.8506,
    "pick_rank": 1,
    "pick_rank_change": 0,
-   "win_rate": 0.4981,
-   "win_rank": 102,
+   "win_rate": 0.4985,
+   "win_rank": 100,
    "win_rank_change": 0,
    "best_champions": [
     22,
@@ -2341,15 +2311,15 @@
    "name_cn": "质变：棱彩阶",
    "key": "ARAM_TransmutePrismatic",
    "tier": "Gold",
-   "games": 13357491
+   "games": 32691190
   },
   {
    "augment_id": 1243,
-   "pick_rate": 0.2991,
-   "pick_rank": 34,
+   "pick_rate": 0.299,
+   "pick_rank": 35,
    "pick_rank_change": 0,
-   "win_rate": 0.4953,
-   "win_rank": 114,
+   "win_rate": 0.4954,
+   "win_rank": 113,
    "win_rank_change": -5,
    "best_champions": [
     22,
@@ -2362,17 +2332,17 @@
    "name_cn": "质变：混沌",
    "key": "ARAM_TransmuteChaos",
    "tier": "Prismatic",
-   "games": 4685220,
+   "games": 11491455,
    "pooled": {
-    "win_rate": 0.4953,
-    "games": 4695215,
+    "win_rate": 0.4954,
+    "games": 11501450,
     "patches": 2
    }
   },
   {
    "augment_id": 1301,
-   "pick_rate": 0.0789,
-   "pick_rank": 158,
+   "pick_rate": 0.0787,
+   "pick_rank": 159,
    "pick_rank_change": 0,
    "win_rate": 0.4744,
    "win_rank": 198,
@@ -2388,20 +2358,15 @@
    "name_cn": "神圣干预",
    "key": "ARAM_DivineIntervention",
    "tier": "Gold",
-   "games": 1235764,
-   "pooled": {
-    "win_rate": 0.4744,
-    "games": 1245716,
-    "patches": 2
-   }
+   "games": 3023845
   },
   {
    "augment_id": 1305,
-   "pick_rate": 0.1826,
+   "pick_rate": 0.1819,
    "pick_rank": 79,
    "pick_rank_change": -1,
-   "win_rate": 0.5031,
-   "win_rank": 83,
+   "win_rate": 0.5034,
+   "win_rank": 82,
    "win_rank_change": -2,
    "best_champions": [
     202,
@@ -2414,20 +2379,20 @@
    "name_cn": "练腿日",
    "key": "ARAM_LegDay",
    "tier": "Silver",
-   "games": 2860134,
+   "games": 6992771,
    "pooled": {
-    "win_rate": 0.5031,
-    "games": 2870126,
+    "win_rate": 0.5034,
+    "games": 7002762,
     "patches": 2
    }
   },
   {
    "augment_id": 1308,
-   "pick_rate": 0.0664,
+   "pick_rate": 0.0658,
    "pick_rank": 169,
    "pick_rank_change": 0,
    "win_rate": 0.4936,
-   "win_rank": 123,
+   "win_rank": 124,
    "win_rank_change": -6,
    "best_champions": [
     103,
@@ -2440,20 +2405,20 @@
    "name_cn": "火狐",
    "key": "ARAM_Firefox",
    "tier": "Silver",
-   "games": 1040224,
+   "games": 2530321,
    "pooled": {
     "win_rate": 0.4936,
-    "games": 1050941,
+    "games": 2541038,
     "patches": 3
    }
   },
   {
    "augment_id": 1310,
-   "pick_rate": 0.2726,
-   "pick_rank": 43,
+   "pick_rate": 0.2747,
+   "pick_rank": 42,
    "pick_rank_change": 0,
-   "win_rate": 0.512,
-   "win_rank": 56,
+   "win_rate": 0.511,
+   "win_rank": 59,
    "win_rank_change": -4,
    "best_champions": [
     35,
@@ -2466,20 +2431,15 @@
    "name_cn": "小丑学院",
    "key": "ARAM_ClownCollege",
    "tier": "Prismatic",
-   "games": 4270610,
-   "pooled": {
-    "win_rate": 0.512,
-    "games": 4280599,
-    "patches": 2
-   }
+   "games": 10559380
   },
   {
    "augment_id": 1311,
-   "pick_rate": 0.1003,
+   "pick_rate": 0.1005,
    "pick_rank": 139,
    "pick_rank_change": -1,
-   "win_rate": 0.5053,
-   "win_rank": 76,
+   "win_rate": 0.5059,
+   "win_rank": 73,
    "win_rank_change": -5,
    "best_champions": [
     13,
@@ -2492,15 +2452,15 @@
    "name_cn": "溢流",
    "key": "ARAM_Overflow",
    "tier": "Gold",
-   "games": 1571007
+   "games": 3861765
   },
   {
    "augment_id": 1314,
-   "pick_rate": 0.0222,
+   "pick_rate": 0.0223,
    "pick_rank": 223,
    "pick_rank_change": 0,
-   "win_rate": 0.4979,
-   "win_rank": 103,
+   "win_rate": 0.4974,
+   "win_rank": 104,
    "win_rank_change": 8,
    "best_champions": [
     157,
@@ -2513,20 +2473,20 @@
    "name_cn": "强力护盾",
    "key": "MightyShield",
    "tier": "Silver",
-   "games": 347959,
+   "games": 855637,
    "pooled": {
-    "win_rate": 0.4978,
-    "games": 362875,
+    "win_rate": 0.4974,
+    "games": 870553,
     "patches": 3
    }
   },
   {
    "augment_id": 1315,
-   "pick_rate": 0.0893,
-   "pick_rank": 143,
+   "pick_rate": 0.089,
+   "pick_rank": 145,
    "pick_rank_change": -1,
-   "win_rate": 0.5248,
-   "win_rank": 18,
+   "win_rate": 0.5252,
+   "win_rank": 17,
    "win_rank_change": -1,
    "best_champions": [
     157,
@@ -2539,20 +2499,20 @@
    "name_cn": "快中求稳",
    "key": "SwiftAndSafe",
    "tier": "Silver",
-   "games": 1398602,
+   "games": 3420573,
    "pooled": {
-    "win_rate": 0.5248,
-    "games": 1413544,
+    "win_rate": 0.5252,
+    "games": 3435515,
     "patches": 3
    }
   },
   {
    "augment_id": 1318,
-   "pick_rate": 0.1577,
+   "pick_rate": 0.1574,
    "pick_rank": 92,
    "pick_rank_change": 0,
-   "win_rate": 0.494,
-   "win_rank": 121,
+   "win_rate": 0.4938,
+   "win_rank": 122,
    "win_rank_change": -1,
    "best_champions": [
     25,
@@ -2565,19 +2525,19 @@
    "name_cn": "升级：中娅",
    "key": "ARAM_Upgrade_ZH",
    "tier": "Silver",
-   "games": 2470006,
+   "games": 6050815,
    "pooled": {
-    "win_rate": 0.494,
-    "games": 2484992,
+    "win_rate": 0.4938,
+    "games": 6065801,
     "patches": 3
    }
   },
   {
    "augment_id": 1319,
-   "pick_rate": 0.105,
-   "pick_rank": 131,
+   "pick_rate": 0.1066,
+   "pick_rank": 130,
    "pick_rank_change": -1,
-   "win_rate": 0.5213,
+   "win_rate": 0.5212,
    "win_rank": 31,
    "win_rank_change": 1,
    "best_champions": [
@@ -2591,20 +2551,20 @@
    "name_cn": "升级：献祭",
    "key": "ARAM_Upgrade_Immolate",
    "tier": "Silver",
-   "games": 1644136,
+   "games": 4096306,
    "pooled": {
-    "win_rate": 0.5213,
-    "games": 1659090,
+    "win_rate": 0.5212,
+    "games": 4111260,
     "patches": 3
    }
   },
   {
    "augment_id": 1320,
-   "pick_rate": 0.2604,
+   "pick_rate": 0.2607,
    "pick_rank": 49,
    "pick_rank_change": 0,
-   "win_rate": 0.4786,
-   "win_rank": 184,
+   "win_rate": 0.4787,
+   "win_rank": 183,
    "win_rank_change": -1,
    "best_champions": [
     51,
@@ -2617,19 +2577,19 @@
    "name_cn": "升级：收集者",
    "key": "ARAM_Upgrade_Collector",
    "tier": "Silver",
-   "games": 4079585,
+   "games": 10018963,
    "pooled": {
-    "win_rate": 0.4786,
-    "games": 4094551,
+    "win_rate": 0.4787,
+    "games": 10033929,
     "patches": 3
    }
   },
   {
    "augment_id": 1322,
-   "pick_rate": 0.1545,
+   "pick_rate": 0.154,
    "pick_rank": 94,
    "pick_rank_change": 0,
-   "win_rate": 0.488,
+   "win_rate": 0.4878,
    "win_rank": 145,
    "win_rank_change": -3,
    "best_champions": [
@@ -2643,20 +2603,20 @@
    "name_cn": "罪恶快感",
    "key": "ARAM_GetExcited",
    "tier": "Gold",
-   "games": 2420164,
+   "games": 5916895,
    "pooled": {
-    "win_rate": 0.488,
-    "games": 2435144,
+    "win_rate": 0.4878,
+    "games": 5931875,
     "patches": 3
    }
   },
   {
    "augment_id": 1323,
    "pick_rate": 0.083,
-   "pick_rank": 152,
+   "pick_rank": 154,
    "pick_rank_change": 0,
    "win_rate": 0.4912,
-   "win_rank": 135,
+   "win_rank": 134,
    "win_rank_change": -4,
    "best_champions": [
     12,
@@ -2669,20 +2629,20 @@
    "name_cn": "残忍",
    "key": "ARAM_Cruelty",
    "tier": "Prismatic",
-   "games": 1300474,
+   "games": 3190512,
    "pooled": {
     "win_rate": 0.4912,
-    "games": 1310454,
+    "games": 3200492,
     "patches": 2
    }
   },
   {
    "augment_id": 1324,
-   "pick_rate": 0.031,
-   "pick_rank": 213,
+   "pick_rate": 0.0317,
+   "pick_rank": 210,
    "pick_rank_change": 0,
-   "win_rate": 0.5177,
-   "win_rank": 40,
+   "win_rate": 0.5183,
+   "win_rank": 38,
    "win_rank_change": 7,
    "best_champions": [
     37,
@@ -2695,19 +2655,19 @@
    "name_cn": "蛋白粉奶昔",
    "key": "ARAM_ProteinShake",
    "tier": "Prismatic",
-   "games": 486138,
+   "games": 1217702,
    "pooled": {
-    "win_rate": 0.5177,
-    "games": 496076,
+    "win_rate": 0.5183,
+    "games": 1227640,
     "patches": 2
    }
   },
   {
    "augment_id": 1325,
-   "pick_rate": 0.0408,
+   "pick_rate": 0.0407,
    "pick_rank": 203,
    "pick_rank_change": 0,
-   "win_rate": 0.4406,
+   "win_rate": 0.4404,
    "win_rank": 233,
    "win_rank_change": -1,
    "best_champions": [
@@ -2721,19 +2681,19 @@
    "name_cn": "玻璃大炮",
    "key": "GlassCannon",
    "tier": "Prismatic",
-   "games": 639357,
+   "games": 1564004,
    "pooled": {
-    "win_rate": 0.4406,
-    "games": 654110,
+    "win_rate": 0.4405,
+    "games": 1578757,
     "patches": 3
    }
   },
   {
    "augment_id": 1326,
-   "pick_rate": 0.1441,
+   "pick_rate": 0.1434,
    "pick_rank": 99,
    "pick_rank_change": 0,
-   "win_rate": 0.467,
+   "win_rate": 0.4669,
    "win_rank": 212,
    "win_rank_change": 1,
    "best_champions": [
@@ -2747,20 +2707,20 @@
    "name_cn": "夜狩",
    "key": "Nightstalking",
    "tier": "Gold",
-   "games": 2256779,
+   "games": 5511619,
    "pooled": {
-    "win_rate": 0.467,
-    "games": 2266727,
+    "win_rate": 0.4669,
+    "games": 5521567,
     "patches": 2
    }
   },
   {
    "augment_id": 1328,
-   "pick_rate": 0.211,
+   "pick_rate": 0.2096,
    "pick_rank": 63,
    "pick_rank_change": 0,
-   "win_rate": 0.4849,
-   "win_rank": 159,
+   "win_rate": 0.4847,
+   "win_rank": 160,
    "win_rank_change": -4,
    "best_champions": [
     51,
@@ -2773,20 +2733,20 @@
    "name_cn": "暴击律动",
    "key": "CriticalRhythm",
    "tier": "Gold",
-   "games": 3305525,
+   "games": 8056585,
    "pooled": {
-    "win_rate": 0.4849,
-    "games": 3315509,
+    "win_rate": 0.4847,
+    "games": 8066569,
     "patches": 2
    }
   },
   {
    "augment_id": 1329,
-   "pick_rate": 0.2595,
+   "pick_rate": 0.2589,
    "pick_rank": 50,
    "pick_rank_change": 0,
-   "win_rate": 0.4898,
-   "win_rank": 139,
+   "win_rate": 0.4893,
+   "win_rank": 140,
    "win_rank_change": -3,
    "best_champions": [
     223,
@@ -2799,15 +2759,20 @@
    "name_cn": "史上最大雪球",
    "key": "BiggestSnowballEver",
    "tier": "Prismatic",
-   "games": 4064768
+   "games": 9948548,
+   "pooled": {
+    "win_rate": 0.4893,
+    "games": 9958537,
+    "patches": 2
+   }
   },
   {
    "augment_id": 1331,
-   "pick_rate": 0.0135,
+   "pick_rate": 0.0136,
    "pick_rank": 232,
    "pick_rank_change": 0,
-   "win_rate": 0.5133,
-   "win_rank": 52,
+   "win_rate": 0.5148,
+   "win_rank": 46,
    "win_rank_change": 2,
    "best_champions": [
     37,
@@ -2820,20 +2785,20 @@
    "name_cn": "至高天诺言",
    "key": "EmpyreanPromise",
    "tier": "Prismatic",
-   "games": 211971,
+   "games": 524290,
    "pooled": {
-    "win_rate": 0.5133,
-    "games": 221853,
+    "win_rate": 0.5147,
+    "games": 534172,
     "patches": 2
    }
   },
   {
    "augment_id": 1332,
-   "pick_rate": 0.0782,
+   "pick_rate": 0.0776,
    "pick_rank": 160,
    "pick_rank_change": 0,
-   "win_rate": 0.4876,
-   "win_rank": 149,
+   "win_rate": 0.4874,
+   "win_rank": 147,
    "win_rank_change": 1,
    "best_champions": [
     8,
@@ -2846,20 +2811,20 @@
    "name_cn": "不祥契约",
    "key": "OminousPact",
    "tier": "Prismatic",
-   "games": 1225096,
+   "games": 2983526,
    "pooled": {
-    "win_rate": 0.4876,
-    "games": 1235071,
+    "win_rate": 0.4874,
+    "games": 2993501,
     "patches": 2
    }
   },
   {
    "augment_id": 1333,
-   "pick_rate": 0.2794,
+   "pick_rate": 0.2789,
    "pick_rank": 41,
    "pick_rank_change": 0,
-   "win_rate": 0.5231,
-   "win_rank": 25,
+   "win_rate": 0.5228,
+   "win_rank": 26,
    "win_rank_change": 0,
    "best_champions": [
     223,
@@ -2872,20 +2837,20 @@
    "name_cn": "逃跑计划",
    "key": "EscapePlan",
    "tier": "Silver",
-   "games": 4376467,
+   "games": 10717950,
    "pooled": {
-    "win_rate": 0.5231,
-    "games": 4386440,
+    "win_rate": 0.5228,
+    "games": 10727923,
     "patches": 2
    }
   },
   {
    "augment_id": 1335,
-   "pick_rate": 0.0635,
+   "pick_rate": 0.0631,
    "pick_rank": 173,
    "pick_rank_change": 0,
-   "win_rate": 0.499,
-   "win_rank": 100,
+   "win_rate": 0.4983,
+   "win_rank": 102,
    "win_rank_change": -1,
    "best_champions": [
     21,
@@ -2898,20 +2863,20 @@
    "name_cn": "夺金",
    "key": "Goldrend",
    "tier": "Prismatic",
-   "games": 995444,
+   "games": 2426375,
    "pooled": {
-    "win_rate": 0.499,
-    "games": 1010415,
-    "patches": 3
+    "win_rate": 0.4983,
+    "games": 2436352,
+    "patches": 2
    }
   },
   {
    "augment_id": 1336,
-   "pick_rate": 0.3802,
-   "pick_rank": 20,
+   "pick_rate": 0.3785,
+   "pick_rank": 23,
    "pick_rank_change": 0,
-   "win_rate": 0.4878,
-   "win_rank": 147,
+   "win_rate": 0.4873,
+   "win_rank": 149,
    "win_rank_change": 0,
    "best_champions": [
     202,
@@ -2924,17 +2889,12 @@
    "name_cn": "升级：无尽之刃",
    "key": "ARAM_Upgrade_IE",
    "tier": "Gold",
-   "games": 5956033,
-   "pooled": {
-    "win_rate": 0.4878,
-    "games": 5966024,
-    "patches": 2
-   }
+   "games": 14546826
   },
   {
    "augment_id": 1337,
    "pick_rate": 0.0382,
-   "pick_rank": 207,
+   "pick_rank": 206,
    "pick_rank_change": 0,
    "win_rate": 0.3296,
    "win_rank": 235,
@@ -2953,11 +2913,11 @@
   },
   {
    "augment_id": 1344,
-   "pick_rate": 0.2059,
-   "pick_rank": 65,
+   "pick_rate": 0.2047,
+   "pick_rank": 68,
    "pick_rank_change": 2,
-   "win_rate": 0.501,
-   "win_rank": 89,
+   "win_rate": 0.5007,
+   "win_rank": 92,
    "win_rank_change": -1,
    "best_champions": [
     55,
@@ -2970,20 +2930,20 @@
    "name_cn": "最终形态",
    "key": "FinalForm",
    "tier": "Prismatic",
-   "games": 3225827,
+   "games": 7868201,
    "pooled": {
-    "win_rate": 0.501,
-    "games": 3235820,
+    "win_rate": 0.5007,
+    "games": 7878194,
     "patches": 2
    }
   },
   {
    "augment_id": 1347,
-   "pick_rate": 0.0198,
+   "pick_rate": 0.0197,
    "pick_rank": 227,
    "pick_rank_change": 0,
-   "win_rate": 0.4712,
-   "win_rank": 205,
+   "win_rate": 0.4707,
+   "win_rank": 206,
    "win_rank_change": -3,
    "best_champions": [
     22,
@@ -2996,10 +2956,10 @@
    "name_cn": "吵闹鬼",
    "key": "Poltergeist",
    "tier": "Silver",
-   "games": 310239,
+   "games": 757365,
    "pooled": {
-    "win_rate": 0.4712,
-    "games": 325094,
+    "win_rate": 0.4707,
+    "games": 772220,
     "patches": 3
    }
   },
@@ -3008,7 +2968,7 @@
    "pick_rate": 0.003,
    "pick_rank": 235,
    "pick_rank_change": 0,
-   "win_rate": 0.4655,
+   "win_rate": 0.4661,
    "win_rank": 213,
    "win_rank_change": 0,
    "best_champions": [
@@ -3022,19 +2982,19 @@
    "name_cn": "闪闪现现",
    "key": "Flash2",
    "tier": "Silver",
-   "games": 47512,
+   "games": 115069,
    "pooled": {
-    "win_rate": 0.4665,
-    "games": 61892,
-    "patches": 3
+    "win_rate": 0.4662,
+    "games": 124571,
+    "patches": 2
    }
   },
   {
    "augment_id": 1349,
-   "pick_rate": 0.2138,
-   "pick_rank": 61,
+   "pick_rate": 0.2127,
+   "pick_rank": 62,
    "pick_rank_change": 0,
-   "win_rate": 0.4808,
+   "win_rate": 0.4805,
    "win_rank": 178,
    "win_rank_change": 0,
    "best_champions": [
@@ -3048,19 +3008,19 @@
    "name_cn": "终极唤醒",
    "key": "UltimateAwakening",
    "tier": "Prismatic",
-   "games": 3349256,
+   "games": 8176674,
    "pooled": {
-    "win_rate": 0.4808,
-    "games": 3359233,
+    "win_rate": 0.4805,
+    "games": 8186651,
     "patches": 2
    }
   },
   {
    "augment_id": 1353,
-   "pick_rate": 0.4287,
+   "pick_rate": 0.4339,
    "pick_rank": 14,
    "pick_rank_change": 0,
-   "win_rate": 0.5225,
+   "win_rate": 0.5224,
    "win_rank": 29,
    "win_rank_change": 0,
    "best_champions": [
@@ -3074,15 +3034,15 @@
    "name_cn": "坦克引擎",
    "key": "ARAM_TankEngine",
    "tier": "Gold",
-   "games": 6714894
+   "games": 16676425
   },
   {
    "augment_id": 1358,
-   "pick_rate": 0.0875,
+   "pick_rate": 0.0864,
    "pick_rank": 147,
    "pick_rank_change": 0,
-   "win_rate": 0.4655,
-   "win_rank": 214,
+   "win_rate": 0.4652,
+   "win_rank": 215,
    "win_rank_change": -1,
    "best_champions": [
     142,
@@ -3095,19 +3055,14 @@
    "name_cn": "弹球",
    "key": "PinballSnowball",
    "tier": "Gold",
-   "games": 1371212,
-   "pooled": {
-    "win_rate": 0.4655,
-    "games": 1381152,
-    "patches": 2
-   }
+   "games": 3320135
   },
   {
    "augment_id": 1361,
-   "pick_rate": 0.0824,
-   "pick_rank": 153,
+   "pick_rate": 0.0836,
+   "pick_rank": 152,
    "pick_rank_change": 0,
-   "win_rate": 0.5446,
+   "win_rate": 0.5438,
    "win_rank": 7,
    "win_rank_change": 0,
    "best_champions": [
@@ -3121,16 +3076,16 @@
    "name_cn": "艾卡西亚的陷落",
    "key": "ARAM_Quest_VoidImmolation",
    "tier": "Prismatic",
-   "games": 1290414,
+   "games": 3214789,
    "pooled": {
-    "win_rate": 0.5446,
-    "games": 1300319,
+    "win_rate": 0.5438,
+    "games": 3224694,
     "patches": 2
    }
   },
   {
    "augment_id": 1373,
-   "pick_rate": 0.6607,
+   "pick_rate": 0.6619,
    "pick_rank": 5,
    "pick_rank_change": 0,
    "win_rate": 0.5041,
@@ -3147,15 +3102,15 @@
    "name_cn": "缩小引擎",
    "key": "ShrinkEngine",
    "tier": "Gold",
-   "games": 10349213
+   "games": 25440482
   },
   {
    "augment_id": 1375,
-   "pick_rate": 0.0791,
+   "pick_rate": 0.0795,
    "pick_rank": 157,
    "pick_rank_change": 1,
-   "win_rate": 0.5244,
-   "win_rank": 20,
+   "win_rate": 0.524,
+   "win_rank": 21,
    "win_rank_change": -1,
    "best_champions": [
     412,
@@ -3168,20 +3123,20 @@
    "name_cn": "吞噬灵魂",
    "key": "SoulEater",
    "tier": "Gold",
-   "games": 1238471,
+   "games": 3057342,
    "pooled": {
-    "win_rate": 0.5244,
-    "games": 1253410,
+    "win_rate": 0.524,
+    "games": 3072281,
     "patches": 3
    }
   },
   {
    "augment_id": 1379,
-   "pick_rate": 0.0119,
+   "pick_rate": 0.0122,
    "pick_rank": 233,
    "pick_rank_change": 0,
-   "win_rate": 0.4959,
-   "win_rank": 111,
+   "win_rate": 0.4968,
+   "win_rank": 109,
    "win_rank_change": -9,
    "best_champions": [
     235,
@@ -3194,20 +3149,20 @@
    "name_cn": "升级：花晓之剑",
    "key": "Upgrade_SwordOfBlossom",
    "tier": "Prismatic",
-   "games": 186288,
+   "games": 470395,
    "pooled": {
-    "win_rate": 0.4959,
-    "games": 196159,
+    "win_rate": 0.4968,
+    "games": 480267,
     "patches": 2
    }
   },
   {
    "augment_id": 1384,
-   "pick_rate": 0.2529,
+   "pick_rate": 0.2513,
    "pick_rank": 52,
    "pick_rank_change": 0,
-   "win_rate": 0.5028,
-   "win_rank": 86,
+   "win_rate": 0.5027,
+   "win_rank": 85,
    "win_rank_change": -1,
    "best_champions": [
     119,
@@ -3220,19 +3175,19 @@
    "name_cn": "捐赠",
    "key": "Donation",
    "tier": "Gold",
-   "games": 3962040,
+   "games": 9659003,
    "pooled": {
-    "win_rate": 0.5028,
-    "games": 3972034,
+    "win_rate": 0.5027,
+    "games": 9668997,
     "patches": 2
    }
   },
   {
    "augment_id": 1386,
-   "pick_rate": 0.0169,
+   "pick_rate": 0.0168,
    "pick_rank": 230,
    "pick_rank_change": 0,
-   "win_rate": 0.4496,
+   "win_rate": 0.4503,
    "win_rank": 231,
    "win_rank_change": -2,
    "best_champions": [
@@ -3246,16 +3201,16 @@
    "name_cn": "转得我眩晕了",
    "key": "YouSpinMeRightRound",
    "tier": "Silver",
-   "games": 264543,
+   "games": 647021,
    "pooled": {
-    "win_rate": 0.4497,
-    "games": 279291,
+    "win_rate": 0.4503,
+    "games": 661769,
     "patches": 3
    }
   },
   {
    "augment_id": 1388,
-   "pick_rate": 0.3943,
+   "pick_rate": 0.3961,
    "pick_rank": 18,
    "pick_rank_change": 0,
    "win_rate": 0.5134,
@@ -3272,19 +3227,14 @@
    "name_cn": "无限循环往复",
    "key": "InfiniteRecursion",
    "tier": "Prismatic",
-   "games": 6176154,
-   "pooled": {
-    "win_rate": 0.5134,
-    "games": 6186142,
-    "patches": 2
-   }
+   "games": 15225116
   },
   {
    "augment_id": 1389,
-   "pick_rate": 0.045,
+   "pick_rate": 0.0448,
    "pick_rank": 196,
    "pick_rank_change": -1,
-   "win_rate": 0.5394,
+   "win_rate": 0.5393,
    "win_rank": 11,
    "win_rank_change": 2,
    "best_champions": [
@@ -3298,20 +3248,20 @@
    "name_cn": "男爵之手",
    "key": "HandOfBaron",
    "tier": "Prismatic",
-   "games": 704824,
+   "games": 1722008,
    "pooled": {
-    "win_rate": 0.5394,
-    "games": 719684,
+    "win_rate": 0.5393,
+    "games": 1736868,
     "patches": 3
    }
   },
   {
    "augment_id": 1390,
-   "pick_rate": 0.2951,
+   "pick_rate": 0.2936,
    "pick_rank": 36,
    "pick_rank_change": 1,
-   "win_rate": 0.5068,
-   "win_rank": 72,
+   "win_rate": 0.5066,
+   "win_rank": 71,
    "win_rank_change": 1,
    "best_champions": [
     136,
@@ -3324,20 +3274,20 @@
    "name_cn": "超凡邪恶",
    "key": "ARAM_PhenomenalEvil",
    "tier": "Gold",
-   "games": 4622632,
+   "games": 11284467,
    "pooled": {
-    "win_rate": 0.5068,
-    "games": 4637623,
+    "win_rate": 0.5066,
+    "games": 11299458,
     "patches": 3
    }
   },
   {
    "augment_id": 1392,
-   "pick_rate": 0.0663,
+   "pick_rate": 0.0657,
    "pick_rank": 170,
    "pick_rank_change": -1,
-   "win_rate": 0.4607,
-   "win_rank": 222,
+   "win_rate": 0.4608,
+   "win_rank": 223,
    "win_rank_change": -1,
    "best_champions": [
     223,
@@ -3350,20 +3300,20 @@
    "name_cn": "神圣雪球",
    "key": "GoldenSnowball",
    "tier": "Prismatic",
-   "games": 1037969,
+   "games": 2524583,
    "pooled": {
-    "win_rate": 0.4607,
-    "games": 1047883,
+    "win_rate": 0.4608,
+    "games": 2534497,
     "patches": 2
    }
   },
   {
    "augment_id": 1401,
-   "pick_rate": 0.1242,
+   "pick_rate": 0.1249,
    "pick_rank": 115,
    "pick_rank_change": 1,
-   "win_rate": 0.4997,
-   "win_rank": 98,
+   "win_rate": 0.5,
+   "win_rank": 97,
    "win_rank_change": -5,
    "best_champions": [
     36,
@@ -3376,20 +3326,20 @@
    "name_cn": "生机迸发",
    "key": "GrowthSpurt",
    "tier": "Gold",
-   "games": 1945976,
+   "games": 4802136,
    "pooled": {
-    "win_rate": 0.4997,
-    "games": 1960961,
+    "win_rate": 0.5,
+    "games": 4817121,
     "patches": 3
    }
   },
   {
    "augment_id": 1402,
-   "pick_rate": 0.0661,
+   "pick_rate": 0.0656,
    "pick_rank": 171,
    "pick_rank_change": 1,
-   "win_rate": 0.4944,
-   "win_rank": 118,
+   "win_rate": 0.4932,
+   "win_rank": 127,
    "win_rank_change": 9,
    "best_champions": [
     22,
@@ -3402,20 +3352,20 @@
    "name_cn": "属性叠属性叠属性！",
    "key": "ARAM_StatsOnStatsOnStats",
    "tier": "Prismatic",
-   "games": 1035744,
+   "games": 2521237,
    "pooled": {
-    "win_rate": 0.4944,
-    "games": 1045721,
+    "win_rate": 0.4932,
+    "games": 2531214,
     "patches": 2
    }
   },
   {
    "augment_id": 1403,
-   "pick_rate": 0.1429,
+   "pick_rate": 0.1416,
    "pick_rank": 100,
    "pick_rank_change": 0,
-   "win_rate": 0.5007,
-   "win_rank": 93,
+   "win_rate": 0.5003,
+   "win_rank": 96,
    "win_rank_change": 5,
    "best_champions": [
     22,
@@ -3428,20 +3378,20 @@
    "name_cn": "属性叠属性！",
    "key": "ARAM_StatsOnStats",
    "tier": "Gold",
-   "games": 2239088,
+   "games": 5443401,
    "pooled": {
-    "win_rate": 0.5007,
-    "games": 2254075,
-    "patches": 3
+    "win_rate": 0.5003,
+    "games": 5453391,
+    "patches": 2
    }
   },
   {
    "augment_id": 1404,
-   "pick_rate": 0.0597,
+   "pick_rate": 0.0595,
    "pick_rank": 177,
    "pick_rank_change": 0,
-   "win_rate": 0.486,
-   "win_rank": 156,
+   "win_rate": 0.4858,
+   "win_rank": 158,
    "win_rank_change": 3,
    "best_champions": [
     22,
@@ -3454,19 +3404,19 @@
    "name_cn": "属性！",
    "key": "ARAM_Stats",
    "tier": "Silver",
-   "games": 935505,
+   "games": 2288420,
    "pooled": {
-    "win_rate": 0.486,
-    "games": 950464,
-    "patches": 3
+    "win_rate": 0.4858,
+    "games": 2298388,
+    "patches": 2
    }
   },
   {
    "augment_id": 1413,
-   "pick_rate": 0.0491,
+   "pick_rate": 0.0486,
    "pick_rank": 192,
    "pick_rank_change": 1,
-   "win_rate": 0.4752,
+   "win_rate": 0.4749,
    "win_rank": 195,
    "win_rank_change": -2,
    "best_champions": [
@@ -3480,20 +3430,20 @@
    "name_cn": "和我一起困在这里",
    "key": "ARAM_StuckInHereWithMe",
    "tier": "Prismatic",
-   "games": 768651,
+   "games": 1867644,
    "pooled": {
-    "win_rate": 0.4752,
-    "games": 778598,
+    "win_rate": 0.4749,
+    "games": 1877591,
     "patches": 2
    }
   },
   {
    "augment_id": 1415,
-   "pick_rate": 0.2746,
-   "pick_rank": 42,
+   "pick_rate": 0.2735,
+   "pick_rank": 43,
    "pick_rank_change": 0,
    "win_rate": 0.4928,
-   "win_rank": 128,
+   "win_rank": 129,
    "win_rank_change": 0,
    "best_champions": [
     21,
@@ -3506,20 +3456,20 @@
    "name_cn": "双生火焰",
    "key": "Twinfire",
    "tier": "Silver",
-   "games": 4300768,
+   "games": 10510001,
    "pooled": {
     "win_rate": 0.4928,
-    "games": 4315758,
+    "games": 10524991,
     "patches": 3
    }
   },
   {
    "augment_id": 1416,
-   "pick_rate": 0.1232,
+   "pick_rate": 0.1227,
    "pick_rank": 116,
    "pick_rank_change": 0,
-   "win_rate": 0.4841,
-   "win_rank": 164,
+   "win_rate": 0.4839,
+   "win_rank": 166,
    "win_rank_change": 0,
    "best_champions": [
     145,
@@ -3532,19 +3482,19 @@
    "name_cn": "海克斯科技龙魂",
    "key": "HextechSoul",
    "tier": "Silver",
-   "games": 1929900,
+   "games": 4716655,
    "pooled": {
-    "win_rate": 0.4841,
-    "games": 1939879,
+    "win_rate": 0.4839,
+    "games": 4726634,
     "patches": 2
    }
   },
   {
    "augment_id": 1420,
-   "pick_rate": 0.0382,
-   "pick_rank": 208,
+   "pick_rate": 0.0384,
+   "pick_rank": 205,
    "pick_rank_change": 0,
-   "win_rate": 0.5419,
+   "win_rate": 0.542,
    "win_rank": 9,
    "win_rank_change": 1,
    "best_champions": [
@@ -3558,20 +3508,20 @@
    "name_cn": "咏叹奏鸣",
    "key": "Sonata",
    "tier": "Gold",
-   "games": 598304,
+   "games": 1474846,
    "pooled": {
-    "win_rate": 0.5419,
-    "games": 608196,
+    "win_rate": 0.542,
+    "games": 1484738,
     "patches": 2
    }
   },
   {
    "augment_id": 1421,
-   "pick_rate": 0.0219,
+   "pick_rate": 0.0215,
    "pick_rank": 224,
    "pick_rank_change": 0,
-   "win_rate": 0.4796,
-   "win_rank": 182,
+   "win_rate": 0.4783,
+   "win_rank": 186,
    "win_rank_change": 0,
    "best_champions": [
     223,
@@ -3584,19 +3534,19 @@
    "name_cn": "舞会女王",
    "key": "PromQueen",
    "tier": "Prismatic",
-   "games": 342468,
+   "games": 826431,
    "pooled": {
-    "win_rate": 0.4797,
-    "games": 357364,
-    "patches": 3
+    "win_rate": 0.4783,
+    "games": 836349,
+    "patches": 2
    }
   },
   {
    "augment_id": 1996,
-   "pick_rate": 0.1212,
+   "pick_rate": 0.1199,
    "pick_rank": 117,
    "pick_rank_change": 0,
-   "win_rate": 0.4879,
+   "win_rate": 0.4877,
    "win_rank": 146,
    "win_rank_change": -8,
    "best_champions": [
@@ -3610,20 +3560,20 @@
    "name_cn": "升级：耀光",
    "key": "ARAM_Upgrade_Sheen",
    "tier": "Gold",
-   "games": 1898459,
+   "games": 4608422,
    "pooled": {
-    "win_rate": 0.4879,
-    "games": 1908442,
+    "win_rate": 0.4877,
+    "games": 4618405,
     "patches": 2
    }
   },
   {
    "augment_id": 2004,
-   "pick_rate": 0.0293,
-   "pick_rank": 215,
+   "pick_rate": 0.0297,
+   "pick_rank": 214,
    "pick_rank_change": 0,
-   "win_rate": 0.4924,
-   "win_rank": 130,
+   "win_rate": 0.4938,
+   "win_rank": 123,
    "win_rank_change": -4,
    "best_champions": [
     37,
@@ -3636,19 +3586,19 @@
    "name_cn": "信念者的强化",
    "key": "ARAM_EmpoweredByTheFaithful",
    "tier": "Prismatic",
-   "games": 459463,
+   "games": 1141721,
    "pooled": {
-    "win_rate": 0.4924,
-    "games": 469410,
+    "win_rate": 0.4938,
+    "games": 1151668,
     "patches": 2
    }
   },
   {
    "augment_id": 2005,
-   "pick_rate": 0.139,
-   "pick_rank": 105,
+   "pick_rate": 0.1389,
+   "pick_rank": 104,
    "pick_rank_change": 0,
-   "win_rate": 0.4751,
+   "win_rate": 0.4749,
    "win_rank": 196,
    "win_rank_change": 0,
    "best_champions": [
@@ -3662,20 +3612,15 @@
    "name_cn": "扳机炼狱",
    "key": "ARAM_InfernoTriggered",
    "tier": "Prismatic",
-   "games": 2177340,
-   "pooled": {
-    "win_rate": 0.4751,
-    "games": 2187302,
-    "patches": 2
-   }
+   "games": 5337286
   },
   {
    "augment_id": 2009,
    "pick_rate": 0.2627,
-   "pick_rank": 48,
+   "pick_rank": 47,
    "pick_rank_change": 0,
    "win_rate": 0.5058,
-   "win_rank": 75,
+   "win_rank": 74,
    "win_rank_change": -3,
    "best_champions": [
     145,
@@ -3688,20 +3633,20 @@
    "name_cn": "狂热者",
    "key": "ARAM_Zealot",
    "tier": "Silver",
-   "games": 4114487,
+   "games": 10094906,
    "pooled": {
     "win_rate": 0.5058,
-    "games": 4124480,
+    "games": 10104899,
     "patches": 2
    }
   },
   {
    "augment_id": 2010,
-   "pick_rate": 0.1317,
+   "pick_rate": 0.131,
    "pick_rank": 112,
    "pick_rank_change": 1,
-   "win_rate": 0.4777,
-   "win_rank": 188,
+   "win_rate": 0.4784,
+   "win_rank": 185,
    "win_rank_change": -2,
    "best_champions": [
     67,
@@ -3714,20 +3659,15 @@
    "name_cn": "双发快射",
    "key": "ARAM_DoubleTap",
    "tier": "Prismatic",
-   "games": 2063011,
-   "pooled": {
-    "win_rate": 0.4777,
-    "games": 2077966,
-    "patches": 3
-   }
+   "games": 5034487
   },
   {
    "augment_id": 2016,
-   "pick_rate": 0.0991,
+   "pick_rate": 0.0988,
    "pick_rank": 141,
    "pick_rank_change": 0,
-   "win_rate": 0.4815,
-   "win_rank": 176,
+   "win_rate": 0.4812,
+   "win_rank": 177,
    "win_rank_change": 0,
    "best_champions": [
     81,
@@ -3740,20 +3680,20 @@
    "name_cn": "注魔",
    "key": "ARAM_Juiced",
    "tier": "Silver",
-   "games": 1552221,
+   "games": 3799001,
    "pooled": {
-    "win_rate": 0.4815,
-    "games": 1567184,
-    "patches": 3
+    "win_rate": 0.4812,
+    "games": 3808974,
+    "patches": 2
    }
   },
   {
    "augment_id": 2018,
-   "pick_rate": 0.3764,
-   "pick_rank": 23,
+   "pick_rate": 0.3801,
+   "pick_rank": 22,
    "pick_rank_change": 0,
-   "win_rate": 0.4867,
-   "win_rank": 152,
+   "win_rate": 0.4871,
+   "win_rank": 151,
    "win_rank_change": -3,
    "best_champions": [
     17,
@@ -3766,20 +3706,20 @@
    "name_cn": "纯粹主义者 - 术师",
    "key": "ARAM_Purist_Caster",
    "tier": "Silver",
-   "games": 5896399,
+   "games": 14608391,
    "pooled": {
-    "win_rate": 0.4867,
-    "games": 5911384,
-    "patches": 3
+    "win_rate": 0.4871,
+    "games": 14618381,
+    "patches": 2
    }
   },
   {
    "augment_id": 2026,
-   "pick_rate": 0.0647,
+   "pick_rate": 0.0646,
    "pick_rank": 172,
    "pick_rank_change": 1,
-   "win_rate": 0.4898,
-   "win_rank": 140,
+   "win_rate": 0.4901,
+   "win_rank": 137,
    "win_rank_change": -4,
    "best_champions": [
     122,
@@ -3792,19 +3732,19 @@
    "name_cn": "杀意翻涌",
    "key": "KillSecured",
    "tier": "Silver",
-   "games": 1012899,
+   "games": 2482544,
    "pooled": {
-    "win_rate": 0.4898,
-    "games": 1022872,
+    "win_rate": 0.4901,
+    "games": 2492517,
     "patches": 2
    }
   },
   {
    "augment_id": 2032,
-   "pick_rate": 0.0415,
-   "pick_rank": 201,
+   "pick_rate": 0.0413,
+   "pick_rank": 200,
    "pick_rank_change": 0,
-   "win_rate": 0.4759,
+   "win_rate": 0.4758,
    "win_rank": 193,
    "win_rank_change": 3,
    "best_champions": [
@@ -3818,20 +3758,20 @@
    "name_cn": "鲨鱼诱饵",
    "key": "FishBait",
    "tier": "Gold",
-   "games": 650088,
+   "games": 1587010,
    "pooled": {
-    "win_rate": 0.4759,
-    "games": 660032,
+    "win_rate": 0.4758,
+    "games": 1596954,
     "patches": 2
    }
   },
   {
    "augment_id": 2043,
-   "pick_rate": 0.0518,
-   "pick_rank": 188,
+   "pick_rate": 0.0512,
+   "pick_rank": 189,
    "pick_rank_change": 0,
    "win_rate": 0.4734,
-   "win_rank": 201,
+   "win_rank": 202,
    "win_rank_change": 1,
    "best_champions": [
     36,
@@ -3844,19 +3784,19 @@
    "name_cn": "自然即是治愈",
    "key": "NatureIsHealing",
    "tier": "Gold",
-   "games": 811295,
+   "games": 1965970,
    "pooled": {
     "win_rate": 0.4734,
-    "games": 821243,
+    "games": 1975918,
     "patches": 2
    }
   },
   {
    "augment_id": 2054,
-   "pick_rate": 0.0523,
+   "pick_rate": 0.0526,
    "pick_rank": 185,
    "pick_rank_change": 0,
-   "win_rate": 0.4974,
+   "win_rate": 0.4973,
    "win_rank": 105,
    "win_rank_change": 6,
    "best_champions": [
@@ -3870,14 +3810,14 @@
    "name_cn": "三重射击",
    "key": "SpellVolley",
    "tier": "Prismatic",
-   "games": 819454
+   "games": 2022844
   },
   {
    "augment_id": 2055,
-   "pick_rate": 0.0565,
+   "pick_rate": 0.0563,
    "pick_rank": 181,
    "pick_rank_change": 0,
-   "win_rate": 0.4572,
+   "win_rate": 0.4569,
    "win_rank": 225,
    "win_rank_change": -1,
    "best_champions": [
@@ -3891,20 +3831,20 @@
    "name_cn": "多重射击",
    "key": "ARAM_Multishot",
    "tier": "Prismatic",
-   "games": 885354,
+   "games": 2164685,
    "pooled": {
-    "win_rate": 0.4572,
-    "games": 900210,
+    "win_rate": 0.4569,
+    "games": 2179541,
     "patches": 3
    }
   },
   {
    "augment_id": 2062,
-   "pick_rate": 0.0729,
+   "pick_rate": 0.0732,
    "pick_rank": 164,
    "pick_rank_change": 0,
-   "win_rate": 0.5155,
-   "win_rank": 45,
+   "win_rate": 0.5161,
+   "win_rank": 43,
    "win_rank_change": 0,
    "best_champions": [
     4,
@@ -3917,14 +3857,14 @@
    "name_cn": "回响施放",
    "key": "EchoCast",
    "tier": "Prismatic",
-   "games": 1142395
+   "games": 2814377
   },
   {
    "augment_id": 2064,
-   "pick_rate": 0.0665,
+   "pick_rate": 0.0662,
    "pick_rank": 168,
    "pick_rank_change": 0,
-   "win_rate": 0.4628,
+   "win_rate": 0.4626,
    "win_rank": 218,
    "win_rank_change": -1,
    "best_champions": [
@@ -3938,10 +3878,10 @@
    "name_cn": "快步",
    "key": "ARAM_Quickstep",
    "tier": "Gold",
-   "games": 1041834,
+   "games": 2543301,
    "pooled": {
-    "win_rate": 0.4628,
-    "games": 1051755,
+    "win_rate": 0.4626,
+    "games": 2553222,
     "patches": 2
    }
   },
@@ -3950,7 +3890,7 @@
    "pick_rate": 0.0177,
    "pick_rank": 228,
    "pick_rank_change": 0,
-   "win_rate": 0.4651,
+   "win_rate": 0.465,
    "win_rank": 216,
    "win_rank_change": -3,
    "best_champions": [
@@ -3964,19 +3904,19 @@
    "name_cn": "惊惧",
    "key": "ARAM_Terror",
    "tier": "Gold",
-   "games": 277154,
+   "games": 678510,
    "pooled": {
     "win_rate": 0.465,
-    "games": 287024,
+    "games": 688380,
     "patches": 2
    }
   },
   {
    "augment_id": 2072,
-   "pick_rate": 0.0794,
-   "pick_rank": 156,
+   "pick_rate": 0.0793,
+   "pick_rank": 158,
    "pick_rank_change": 0,
-   "win_rate": 0.5036,
+   "win_rate": 0.5035,
    "win_rank": 81,
    "win_rank_change": 3,
    "best_champions": [
@@ -3990,15 +3930,15 @@
    "name_cn": "咒语裂变",
    "key": "Missile_Split",
    "tier": "Prismatic",
-   "games": 1243050
+   "games": 3046781
   },
   {
    "augment_id": 2073,
-   "pick_rate": 0.1191,
-   "pick_rank": 119,
+   "pick_rate": 0.1193,
+   "pick_rank": 118,
    "pick_rank_change": 0,
-   "win_rate": 0.4925,
-   "win_rank": 129,
+   "win_rate": 0.4926,
+   "win_rank": 130,
    "win_rank_change": -4,
    "best_champions": [
     901,
@@ -4011,15 +3951,15 @@
    "name_cn": "虹吸",
    "key": "ARAM_SustainingStrike",
    "tier": "Silver",
-   "games": 1865678
+   "games": 4584446
   },
   {
    "augment_id": 2076,
-   "pick_rate": 0.0605,
+   "pick_rate": 0.0604,
    "pick_rank": 175,
    "pick_rank_change": -1,
-   "win_rate": 0.5136,
-   "win_rank": 50,
+   "win_rate": 0.5133,
+   "win_rank": 52,
    "win_rank_change": -11,
    "best_champions": [
     120,
@@ -4032,20 +3972,20 @@
    "name_cn": "保持坚定",
    "key": "TitansPulse",
    "tier": "Silver",
-   "games": 947353,
+   "games": 2321268,
    "pooled": {
-    "win_rate": 0.5136,
-    "games": 962309,
-    "patches": 3
+    "win_rate": 0.5133,
+    "games": 2331235,
+    "patches": 2
    }
   },
   {
    "augment_id": 2077,
-   "pick_rate": 0.189,
-   "pick_rank": 76,
+   "pick_rate": 0.191,
+   "pick_rank": 74,
    "pick_rank_change": 0,
-   "win_rate": 0.4963,
-   "win_rank": 109,
+   "win_rate": 0.4964,
+   "win_rank": 111,
    "win_rank_change": 0,
    "best_champions": [
     48,
@@ -4058,20 +3998,20 @@
    "name_cn": "贪欲束缚",
    "key": "DarkWind",
    "tier": "Gold",
-   "games": 2960271,
+   "games": 7339323,
    "pooled": {
-    "win_rate": 0.4963,
-    "games": 2975260,
+    "win_rate": 0.4964,
+    "games": 7354312,
     "patches": 3
    }
   },
   {
    "augment_id": 2078,
-   "pick_rate": 0.0518,
-   "pick_rank": 189,
+   "pick_rate": 0.0511,
+   "pick_rank": 190,
    "pick_rank_change": 0,
-   "win_rate": 0.4623,
-   "win_rank": 219,
+   "win_rate": 0.4619,
+   "win_rank": 220,
    "win_rank_change": 1,
    "best_champions": [
     79,
@@ -4084,15 +4024,15 @@
    "name_cn": "连锁反应",
    "key": "ChainReaction",
    "tier": "Gold",
-   "games": 810652
+   "games": 1965044
   },
   {
    "augment_id": 2083,
-   "pick_rate": 0.521,
+   "pick_rate": 0.5214,
    "pick_rank": 8,
    "pick_rank_change": 0,
-   "win_rate": 0.5075,
-   "win_rank": 66,
+   "win_rate": 0.5074,
+   "win_rank": 67,
    "win_rank_change": 1,
    "best_champions": [
     30,
@@ -4105,16 +4045,16 @@
    "name_cn": "牙仙子",
    "key": "BurstingTeeth",
    "tier": "Gold",
-   "games": 8161492,
+   "games": 20038413,
    "pooled": {
-    "win_rate": 0.5075,
-    "games": 8171487,
+    "win_rate": 0.5074,
+    "games": 20048408,
     "patches": 2
    }
   },
   {
    "augment_id": 2087,
-   "pick_rate": 0.4065,
+   "pick_rate": 0.4087,
    "pick_rank": 16,
    "pick_rank_change": 0,
    "win_rate": 0.4764,
@@ -4131,14 +4071,14 @@
    "name_cn": "大法师",
    "key": "ARAM_Archmage",
    "tier": "Prismatic",
-   "games": 6368110
+   "games": 15707356
   },
   {
    "augment_id": 2088,
-   "pick_rate": 0.0708,
+   "pick_rate": 0.0705,
    "pick_rank": 165,
    "pick_rank_change": -1,
-   "win_rate": 0.4714,
+   "win_rate": 0.4711,
    "win_rank": 204,
    "win_rank_change": -2,
    "best_champions": [
@@ -4152,10 +4092,10 @@
    "name_cn": "下雪天",
    "key": "ARAM_Snowday",
    "tier": "Silver",
-   "games": 1108757,
+   "games": 2710349,
    "pooled": {
-    "win_rate": 0.4714,
-    "games": 1118703,
+    "win_rate": 0.4711,
+    "games": 2720295,
     "patches": 2
    }
   },
@@ -4164,8 +4104,8 @@
    "pick_rate": 0.1817,
    "pick_rank": 80,
    "pick_rank_change": 3,
-   "win_rate": 0.479,
-   "win_rank": 183,
+   "win_rate": 0.4791,
+   "win_rank": 182,
    "win_rank_change": 1,
    "best_champions": [
     122,
@@ -4178,20 +4118,20 @@
    "name_cn": "无尽大杀四方",
    "key": "EndlessDecimation",
    "tier": "Gold",
-   "games": 2846419,
+   "games": 6984462,
    "pooled": {
-    "win_rate": 0.479,
-    "games": 2856394,
+    "win_rate": 0.4791,
+    "games": 6994437,
     "patches": 2
    }
   },
   {
    "augment_id": 2096,
-   "pick_rate": 0.1286,
-   "pick_rank": 113,
+   "pick_rate": 0.128,
+   "pick_rank": 114,
    "pick_rank_change": 0,
-   "win_rate": 0.4863,
-   "win_rank": 154,
+   "win_rate": 0.4859,
+   "win_rank": 157,
    "win_rank_change": -6,
    "best_champions": [
     18,
@@ -4204,20 +4144,20 @@
    "name_cn": "小小的额外帮助",
    "key": "LittleExtraHelp",
    "tier": "Gold",
-   "games": 2014837,
+   "games": 4920927,
    "pooled": {
-    "win_rate": 0.4863,
-    "games": 2029812,
-    "patches": 3
+    "win_rate": 0.4859,
+    "games": 4930909,
+    "patches": 2
    }
   },
   {
    "augment_id": 2098,
-   "pick_rate": 0.0588,
+   "pick_rate": 0.0582,
    "pick_rank": 178,
    "pick_rank_change": 0,
-   "win_rate": 0.5008,
-   "win_rank": 92,
+   "win_rate": 0.4999,
+   "win_rank": 98,
    "win_rank_change": 0,
    "best_champions": [
     157,
@@ -4230,20 +4170,20 @@
    "name_cn": "吃过路兵",
    "key": "ARAM_EndlessHunt",
    "tier": "Prismatic",
-   "games": 921806,
+   "games": 2237018,
    "pooled": {
-    "win_rate": 0.5008,
-    "games": 931782,
+    "win_rate": 0.4999,
+    "games": 2246994,
     "patches": 2
    }
   },
   {
    "augment_id": 2099,
-   "pick_rate": 0.115,
-   "pick_rank": 126,
+   "pick_rate": 0.1138,
+   "pick_rank": 127,
    "pick_rank_change": 0,
-   "win_rate": 0.4748,
-   "win_rank": 197,
+   "win_rate": 0.4756,
+   "win_rank": 194,
    "win_rank_change": 0,
    "best_champions": [
     238,
@@ -4256,20 +4196,20 @@
    "name_cn": "飞升仪式",
    "key": "ARAM_DivineDomain",
    "tier": "Prismatic",
-   "games": 1802030,
+   "games": 4372946,
    "pooled": {
-    "win_rate": 0.4748,
-    "games": 1811994,
+    "win_rate": 0.4756,
+    "games": 4382910,
     "patches": 2
    }
   },
   {
    "augment_id": 2100,
-   "pick_rate": 0.2327,
+   "pick_rate": 0.2323,
    "pick_rank": 58,
    "pick_rank_change": 0,
-   "win_rate": 0.4743,
-   "win_rank": 200,
+   "win_rate": 0.4747,
+   "win_rank": 197,
    "win_rank_change": -6,
    "best_champions": [
     11,
@@ -4282,19 +4222,19 @@
    "name_cn": "急速之追求",
    "key": "ARAM_SpecializedRecursion",
    "tier": "Gold",
-   "games": 3644588,
+   "games": 8926769,
    "pooled": {
-    "win_rate": 0.4743,
-    "games": 3659542,
+    "win_rate": 0.4747,
+    "games": 8941723,
     "patches": 3
    }
   },
   {
    "augment_id": 2102,
-   "pick_rate": 0.1169,
-   "pick_rank": 122,
+   "pick_rate": 0.1181,
+   "pick_rank": 121,
    "pick_rank_change": 0,
-   "win_rate": 0.5052,
+   "win_rate": 0.5051,
    "win_rank": 77,
    "win_rank_change": -6,
    "best_champions": [
@@ -4308,20 +4248,20 @@
    "name_cn": "高压锅",
    "key": "PressureCooker",
    "tier": "Gold",
-   "games": 1831476,
+   "games": 4538134,
    "pooled": {
-    "win_rate": 0.5052,
-    "games": 1841462,
+    "win_rate": 0.5051,
+    "games": 4548120,
     "patches": 2
    }
   },
   {
    "augment_id": 2103,
-   "pick_rate": 0.1415,
+   "pick_rate": 0.1411,
    "pick_rank": 102,
    "pick_rank_change": 1,
-   "win_rate": 0.5003,
-   "win_rank": 97,
+   "win_rate": 0.5006,
+   "win_rank": 93,
    "win_rank_change": -2,
    "best_champions": [
     21,
@@ -4334,20 +4274,20 @@
    "name_cn": "狙神飞星",
    "key": "ARAM_BangBang",
    "tier": "Gold",
-   "games": 2216997,
+   "games": 5421743,
    "pooled": {
-    "win_rate": 0.5003,
-    "games": 2226987,
+    "win_rate": 0.5006,
+    "games": 5431733,
     "patches": 2
    }
   },
   {
    "augment_id": 2104,
-   "pick_rate": 0.0398,
-   "pick_rank": 205,
+   "pick_rate": 0.0405,
+   "pick_rank": 204,
    "pick_rank_change": 0,
-   "win_rate": 0.546,
-   "win_rank": 4,
+   "win_rate": 0.5456,
+   "win_rank": 5,
    "win_rank_change": -1,
    "best_champions": [
     37,
@@ -4360,20 +4300,20 @@
    "name_cn": "灵魄炸弹",
    "key": "ARAM_SpiritBomb",
    "tier": "Prismatic",
-   "games": 624200,
+   "games": 1558436,
    "pooled": {
-    "win_rate": 0.5459,
-    "games": 634085,
+    "win_rate": 0.5456,
+    "games": 1568321,
     "patches": 2
    }
   },
   {
    "augment_id": 2107,
-   "pick_rate": 0.046,
-   "pick_rank": 194,
+   "pick_rate": 0.0455,
+   "pick_rank": 195,
    "pick_rank_change": 0,
-   "win_rate": 0.4975,
-   "win_rank": 104,
+   "win_rate": 0.4978,
+   "win_rank": 103,
    "win_rank_change": -5,
    "best_champions": [
     157,
@@ -4386,20 +4326,20 @@
    "name_cn": "濒死悟道",
    "key": "ARAM_Hellbent",
    "tier": "Prismatic",
-   "games": 720797,
+   "games": 1749345,
    "pooled": {
-    "win_rate": 0.4975,
-    "games": 730765,
+    "win_rate": 0.4978,
+    "games": 1759314,
     "patches": 2
    }
   },
   {
    "augment_id": 2111,
-   "pick_rate": 0.0832,
-   "pick_rank": 151,
+   "pick_rate": 0.0836,
+   "pick_rank": 153,
    "pick_rank_change": 0,
-   "win_rate": 0.5071,
-   "win_rank": 67,
+   "win_rate": 0.5066,
+   "win_rank": 72,
    "win_rank_change": -4,
    "best_champions": [
     67,
@@ -4412,20 +4352,20 @@
    "name_cn": "邦！",
    "key": "Bonk",
    "tier": "Gold",
-   "games": 1303711,
+   "games": 3211119,
    "pooled": {
-    "win_rate": 0.5071,
-    "games": 1313692,
+    "win_rate": 0.5066,
+    "games": 3221100,
     "patches": 2
    }
   },
   {
    "augment_id": 2115,
-   "pick_rate": 0.0385,
-   "pick_rank": 206,
+   "pick_rate": 0.0381,
+   "pick_rank": 207,
    "pick_rank_change": 0,
-   "win_rate": 0.4831,
-   "win_rank": 170,
+   "win_rate": 0.4833,
+   "win_rank": 169,
    "win_rank_change": 3,
    "best_champions": [
     223,
@@ -4438,19 +4378,19 @@
    "name_cn": "软弹啪叽抓",
    "key": "SquishySlappyGrab",
    "tier": "Prismatic",
-   "games": 603409,
+   "games": 1465079,
    "pooled": {
-    "win_rate": 0.4831,
-    "games": 613360,
+    "win_rate": 0.4833,
+    "games": 1475030,
     "patches": 2
    }
   },
   {
    "augment_id": 2116,
-   "pick_rate": 0.2134,
-   "pick_rank": 62,
+   "pick_rate": 0.2138,
+   "pick_rank": 61,
    "pick_rank_change": 0,
-   "win_rate": 0.468,
+   "win_rate": 0.4679,
    "win_rank": 209,
    "win_rank_change": 2,
    "best_champions": [
@@ -4464,20 +4404,20 @@
    "name_cn": "威能之追求",
    "key": "SpecializedEmpowerment",
    "tier": "Gold",
-   "games": 3342063,
+   "games": 8215140,
    "pooled": {
-    "win_rate": 0.468,
-    "games": 3352014,
+    "win_rate": 0.4679,
+    "games": 8225091,
     "patches": 2
    }
   },
   {
    "augment_id": 2119,
-   "pick_rate": 0.0254,
-   "pick_rank": 219,
+   "pick_rate": 0.0253,
+   "pick_rank": 218,
    "pick_rank_change": 0,
-   "win_rate": 0.5007,
-   "win_rank": 94,
+   "win_rate": 0.5009,
+   "win_rank": 90,
    "win_rank_change": -6,
    "best_champions": [
     30,
@@ -4490,19 +4430,19 @@
    "name_cn": "过量延伸者",
    "key": "Overextender",
    "tier": "Gold",
-   "games": 397554,
+   "games": 972143,
    "pooled": {
-    "win_rate": 0.5006,
-    "games": 407497,
+    "win_rate": 0.5009,
+    "games": 982086,
     "patches": 2
    }
   },
   {
    "augment_id": 2123,
-   "pick_rate": 0.1389,
+   "pick_rate": 0.1383,
    "pick_rank": 106,
    "pick_rank_change": 0,
-   "win_rate": 0.4769,
+   "win_rate": 0.4772,
    "win_rank": 190,
    "win_rank_change": 0,
    "best_champions": [
@@ -4516,15 +4456,15 @@
    "name_cn": "超负荷",
    "key": "Overloaded",
    "tier": "Prismatic",
-   "games": 2176160
+   "games": 5314747
   },
   {
    "augment_id": 2125,
-   "pick_rate": 0.0534,
+   "pick_rate": 0.0533,
    "pick_rank": 184,
    "pick_rank_change": 1,
-   "win_rate": 0.484,
-   "win_rank": 165,
+   "win_rate": 0.4834,
+   "win_rank": 168,
    "win_rank_change": -2,
    "best_champions": [
     875,
@@ -4537,20 +4477,20 @@
    "name_cn": "前进时间到",
    "key": "ItsGoTime",
    "tier": "Silver",
-   "games": 836819,
+   "games": 2048511,
    "pooled": {
-    "win_rate": 0.484,
-    "games": 846781,
+    "win_rate": 0.4834,
+    "games": 2058473,
     "patches": 2
    }
   },
   {
    "augment_id": 2127,
-   "pick_rate": 0.2685,
+   "pick_rate": 0.2686,
    "pick_rank": 44,
    "pick_rank_change": 0,
    "win_rate": 0.5006,
-   "win_rank": 96,
+   "win_rank": 94,
    "win_rank_change": -1,
    "best_champions": [
     63,
@@ -4563,20 +4503,20 @@
    "name_cn": "大师铸就",
    "key": "ForgedByTheMaster",
    "tier": "Silver",
-   "games": 4206120,
+   "games": 10323732,
    "pooled": {
     "win_rate": 0.5006,
-    "games": 4216115,
+    "games": 10333727,
     "patches": 2
    }
   },
   {
    "augment_id": 2129,
-   "pick_rate": 0.0408,
-   "pick_rank": 204,
+   "pick_rate": 0.0411,
+   "pick_rank": 202,
    "pick_rank_change": 0,
-   "win_rate": 0.5061,
-   "win_rank": 73,
+   "win_rate": 0.5056,
+   "win_rank": 76,
    "win_rank_change": -7,
    "best_champions": [
     48,
@@ -4589,20 +4529,20 @@
    "name_cn": "地形专家",
    "key": "Terraind",
    "tier": "Gold",
-   "games": 638645,
+   "games": 1578695,
    "pooled": {
-    "win_rate": 0.5061,
-    "games": 653595,
+    "win_rate": 0.5056,
+    "games": 1593645,
     "patches": 3
    }
   },
   {
    "augment_id": 2131,
-   "pick_rate": 0.0457,
-   "pick_rank": 195,
+   "pick_rate": 0.0456,
+   "pick_rank": 194,
    "pick_rank_change": 0,
-   "win_rate": 0.5042,
-   "win_rank": 79,
+   "win_rate": 0.5046,
+   "win_rank": 78,
    "win_rank_change": 1,
    "best_champions": [
     136,
@@ -4615,15 +4555,15 @@
    "name_cn": "别停止引导",
    "key": "DontChangeTheChannel",
    "tier": "Silver",
-   "games": 715195
+   "games": 1750961
   },
   {
    "augment_id": 2132,
-   "pick_rate": 0.4405,
+   "pick_rate": 0.4388,
    "pick_rank": 13,
    "pick_rank_change": 0,
-   "win_rate": 0.5112,
-   "win_rank": 58,
+   "win_rate": 0.5108,
+   "win_rank": 60,
    "win_rank_change": 0,
    "best_champions": [
     13,
@@ -4636,15 +4576,20 @@
    "name_cn": "术士果汁盒",
    "key": "WarlockJuicebox",
    "tier": "Gold",
-   "games": 6900482
+   "games": 16864510,
+   "pooled": {
+    "win_rate": 0.5108,
+    "games": 16879499,
+    "patches": 3
+   }
   },
   {
    "augment_id": 2133,
-   "pick_rate": 0.0228,
+   "pick_rate": 0.0231,
    "pick_rank": 222,
    "pick_rank_change": 2,
-   "win_rate": 0.5107,
-   "win_rank": 60,
+   "win_rate": 0.5111,
+   "win_rank": 56,
    "win_rank_change": 7,
    "best_champions": [
     37,
@@ -4657,19 +4602,14 @@
    "name_cn": "仁慈打击",
    "key": "MercysStrike",
    "tier": "Gold",
-   "games": 356422,
-   "pooled": {
-    "win_rate": 0.5106,
-    "games": 366353,
-    "patches": 2
-   }
+   "games": 888290
   },
   {
    "augment_id": 2134,
-   "pick_rate": 0.0431,
-   "pick_rank": 199,
+   "pick_rate": 0.0249,
+   "pick_rank": 219,
    "pick_rank_change": 0,
-   "win_rate": 0.4435,
+   "win_rate": 0.4437,
    "win_rank": 232,
    "win_rank_change": 197,
    "best_champions": [
@@ -4678,14 +4618,14 @@
    "name_cn": "电涌力场",
    "key": "SurgeField",
    "tier": "Prismatic",
-   "games": 674646
+   "games": 955797
   },
   {
    "augment_id": 2135,
-   "pick_rate": 0.0437,
+   "pick_rate": 0.0434,
    "pick_rank": 198,
    "pick_rank_change": 1,
-   "win_rate": 0.4534,
+   "win_rate": 0.4536,
    "win_rank": 230,
    "win_rank_change": -1,
    "best_champions": [
@@ -4699,19 +4639,19 @@
    "name_cn": "针插垫",
    "key": "Overkill",
    "tier": "Prismatic",
-   "games": 683874,
+   "games": 1667531,
    "pooled": {
-    "win_rate": 0.4534,
-    "games": 698710,
+    "win_rate": 0.4536,
+    "games": 1682367,
     "patches": 3
    }
   },
   {
    "augment_id": 2136,
-   "pick_rate": 0.0543,
+   "pick_rate": 0.0544,
    "pick_rank": 183,
    "pick_rank_change": 0,
-   "win_rate": 0.4772,
+   "win_rate": 0.4775,
    "win_rank": 189,
    "win_rank_change": -5,
    "best_champions": [
@@ -4725,20 +4665,20 @@
    "name_cn": "可靠武器",
    "key": "TrustyWeapon",
    "tier": "Silver",
-   "games": 850647,
+   "games": 2092051,
    "pooled": {
-    "win_rate": 0.4771,
-    "games": 865579,
-    "patches": 3
+    "win_rate": 0.4775,
+    "games": 2102002,
+    "patches": 2
    }
   },
   {
    "augment_id": 2138,
    "pick_rate": 0.0315,
-   "pick_rank": 211,
+   "pick_rank": 212,
    "pick_rank_change": 0,
-   "win_rate": 0.4754,
-   "win_rank": 194,
+   "win_rate": 0.4743,
+   "win_rank": 199,
    "win_rank_change": -3,
    "best_champions": [
     120,
@@ -4751,20 +4691,20 @@
    "name_cn": "自适应防护",
    "key": "WardingWeapon",
    "tier": "Silver",
-   "games": 493872,
+   "games": 1209480,
    "pooled": {
-    "win_rate": 0.4754,
-    "games": 508775,
+    "win_rate": 0.4743,
+    "games": 1224382,
     "patches": 3
    }
   },
   {
    "augment_id": 2139,
-   "pick_rate": 0.0584,
+   "pick_rate": 0.0578,
    "pick_rank": 179,
    "pick_rank_change": 0,
-   "win_rate": 0.4866,
-   "win_rank": 153,
+   "win_rate": 0.4867,
+   "win_rank": 152,
    "win_rank_change": -3,
    "best_champions": [
     36,
@@ -4777,19 +4717,14 @@
    "name_cn": "豪猪",
    "key": "PinCushion",
    "tier": "Gold",
-   "games": 914603,
-   "pooled": {
-    "win_rate": 0.4866,
-    "games": 929563,
-    "patches": 3
-   }
+   "games": 2221120
   },
   {
    "augment_id": 2140,
-   "pick_rate": 0.0694,
+   "pick_rate": 0.0687,
    "pick_rank": 166,
    "pick_rank_change": -1,
-   "win_rate": 0.4863,
+   "win_rate": 0.4862,
    "win_rank": 155,
    "win_rank_change": 0,
    "best_champions": [
@@ -4803,20 +4738,15 @@
    "name_cn": "升级：贪欲九头蛇",
    "key": "Upgrade_Ravenous",
    "tier": "Gold",
-   "games": 1087144,
-   "pooled": {
-    "win_rate": 0.4863,
-    "games": 1097118,
-    "patches": 2
-   }
+   "games": 2641238
   },
   {
    "augment_id": 2141,
-   "pick_rate": 0.1585,
+   "pick_rate": 0.158,
    "pick_rank": 91,
    "pick_rank_change": 1,
-   "win_rate": 0.5147,
-   "win_rank": 48,
+   "win_rate": 0.5141,
+   "win_rank": 49,
    "win_rank_change": -1,
    "best_champions": [
     64,
@@ -4829,14 +4759,14 @@
    "name_cn": "终极九头蛇",
    "key": "Quest_UltraHydra",
    "tier": "Prismatic",
-   "games": 2482439
+   "games": 6074097
   },
   {
    "augment_id": 2143,
-   "pick_rate": 0.0495,
+   "pick_rate": 0.0487,
    "pick_rank": 191,
    "pick_rank_change": 0,
-   "win_rate": 0.4589,
+   "win_rate": 0.4592,
    "win_rank": 224,
    "win_rank_change": -1,
    "best_champions": [
@@ -4850,15 +4780,15 @@
    "name_cn": "升级：焚天",
    "key": "Upgrade_SunderedSky",
    "tier": "Gold",
-   "games": 775185
+   "games": 1872426
   },
   {
    "augment_id": 2144,
-   "pick_rate": 0.0517,
-   "pick_rank": 190,
+   "pick_rate": 0.0516,
+   "pick_rank": 188,
    "pick_rank_change": -1,
-   "win_rate": 0.4857,
-   "win_rank": 157,
+   "win_rate": 0.4865,
+   "win_rank": 154,
    "win_rank_change": 0,
    "best_champions": [
     875,
@@ -4871,20 +4801,20 @@
    "name_cn": "加固护盾",
    "key": "DoubleDefense",
    "tier": "Silver",
-   "games": 809225,
+   "games": 1981696,
    "pooled": {
-    "win_rate": 0.4857,
-    "games": 819188,
+    "win_rate": 0.4865,
+    "games": 1991659,
     "patches": 2
    }
   },
   {
    "augment_id": 2157,
-   "pick_rate": 0.2095,
+   "pick_rate": 0.2092,
    "pick_rank": 64,
    "pick_rank_change": 0,
-   "win_rate": 0.5007,
-   "win_rank": 95,
+   "win_rate": 0.5008,
+   "win_rank": 91,
    "win_rank_change": -1,
    "best_champions": [
     777,
@@ -4897,20 +4827,20 @@
    "name_cn": "升级：死亡之舞",
    "key": "Upgrade_DeathDance",
    "tier": "Silver",
-   "games": 3281461,
+   "games": 8039128,
    "pooled": {
-    "win_rate": 0.5007,
-    "games": 3291454,
+    "win_rate": 0.5008,
+    "games": 8049121,
     "patches": 2
    }
   },
   {
    "augment_id": 3004,
-   "pick_rate": 0.1804,
+   "pick_rate": 0.1803,
    "pick_rank": 81,
    "pick_rank_change": -1,
-   "win_rate": 0.4849,
-   "win_rank": 160,
+   "win_rate": 0.4848,
+   "win_rank": 159,
    "win_rank_change": 0,
    "best_champions": [
     875,
@@ -4923,10 +4853,10 @@
    "name_cn": "罪恶快感！",
    "key": "GetJinxed",
    "tier": "Gold",
-   "games": 2825671,
+   "games": 6927624,
    "pooled": {
-    "win_rate": 0.4849,
-    "games": 2835653,
+    "win_rate": 0.4848,
+    "games": 6937606,
     "patches": 2
    }
   },
@@ -4935,8 +4865,8 @@
    "pick_rate": 0.0679,
    "pick_rank": 167,
    "pick_rank_change": 1,
-   "win_rate": 0.4855,
-   "win_rank": 158,
+   "win_rate": 0.4861,
+   "win_rank": 156,
    "win_rank_change": -5,
    "best_champions": [
     67,
@@ -4949,12 +4879,12 @@
    "name_cn": "伤不过三",
    "key": "ThirdTimesTheHarm",
    "tier": "Prismatic",
-   "games": 1064057
+   "games": 2610449
   },
   {
    "augment_id": 3018,
-   "pick_rate": 0.2639,
-   "pick_rank": 47,
+   "pick_rate": 0.2655,
+   "pick_rank": 45,
    "pick_rank_change": -1,
    "win_rate": 0.4847,
    "win_rank": 161,
@@ -4970,15 +4900,15 @@
    "name_cn": "大腕",
    "key": "BigShot",
    "tier": "Prismatic",
-   "games": 4134196
+   "games": 10205598
   },
   {
    "augment_id": 3025,
-   "pick_rate": 0.0173,
+   "pick_rate": 0.0175,
    "pick_rank": 229,
    "pick_rank_change": 0,
-   "win_rate": 0.5234,
-   "win_rank": 24,
+   "win_rate": 0.5239,
+   "win_rank": 22,
    "win_rank_change": 3,
    "best_champions": [
     37,
@@ -4991,20 +4921,20 @@
    "name_cn": "音之屏障",
    "key": "Sound_Barrier",
    "tier": "Silver",
-   "games": 271343,
+   "games": 670773,
    "pooled": {
-    "win_rate": 0.5234,
-    "games": 281235,
+    "win_rate": 0.5239,
+    "games": 680665,
     "patches": 2
    }
   },
   {
    "augment_id": 3036,
-   "pick_rate": 0.0858,
-   "pick_rank": 149,
+   "pick_rate": 0.0847,
+   "pick_rank": 150,
    "pick_rank_change": -1,
-   "win_rate": 0.494,
-   "win_rank": 122,
+   "win_rate": 0.4939,
+   "win_rank": 120,
    "win_rank_change": 7,
    "best_champions": [
     13,
@@ -5017,14 +4947,14 @@
    "name_cn": "翻倍时间",
    "key": "DoubleTime",
    "tier": "Gold",
-   "games": 1343646
+   "games": 3257011
   },
   {
    "augment_id": 3039,
-   "pick_rate": 0.1466,
+   "pick_rate": 0.1482,
    "pick_rank": 98,
    "pick_rank_change": 0,
-   "win_rate": 0.5189,
+   "win_rate": 0.5184,
    "win_rank": 36,
    "win_rank_change": -3,
    "best_champions": [
@@ -5038,19 +4968,14 @@
    "name_cn": "拯救",
    "key": "Salvation",
    "tier": "Gold",
-   "games": 2296471,
-   "pooled": {
-    "win_rate": 0.5189,
-    "games": 2306445,
-    "patches": 2
-   }
+   "games": 5697660
   },
   {
    "augment_id": 3048,
-   "pick_rate": 0.1149,
-   "pick_rank": 127,
+   "pick_rate": 0.1156,
+   "pick_rank": 124,
    "pick_rank_change": 0,
-   "win_rate": 0.5435,
+   "win_rate": 0.5437,
    "win_rank": 8,
    "win_rank_change": 0,
    "best_champions": [
@@ -5064,14 +4989,14 @@
    "name_cn": "弹跳蜜蜂",
    "key": "BouncingBees",
    "tier": "Prismatic",
-   "games": 1799594
+   "games": 4444350
   },
   {
    "augment_id": 3049,
-   "pick_rate": 0.2056,
+   "pick_rate": 0.205,
    "pick_rank": 66,
    "pick_rank_change": 0,
-   "win_rate": 0.5328,
+   "win_rate": 0.5327,
    "win_rank": 14,
    "win_rank_change": -1,
    "best_champions": [
@@ -5085,14 +5010,14 @@
    "name_cn": "装甲冲击",
    "key": "ArmoredImpact",
    "tier": "Gold",
-   "games": 3220674
+   "games": 7878767
   },
   {
    "augment_id": 3051,
-   "pick_rate": 0.0923,
+   "pick_rate": 0.0921,
    "pick_rank": 142,
    "pick_rank_change": 0,
-   "win_rate": 0.5413,
+   "win_rate": 0.5415,
    "win_rank": 10,
    "win_rank_change": -2,
    "best_champions": [
@@ -5106,14 +5031,14 @@
    "name_cn": "蓝色屏障",
    "key": "BlueBarrier",
    "tier": "Silver",
-   "games": 1445869
+   "games": 3540283
   },
   {
    "augment_id": 3052,
-   "pick_rate": 0.0623,
+   "pick_rate": 0.0616,
    "pick_rank": 174,
    "pick_rank_change": 1,
-   "win_rate": 0.4547,
+   "win_rate": 0.455,
    "win_rank": 229,
    "win_rank_change": -1,
    "best_champions": [
@@ -5127,10 +5052,10 @@
    "name_cn": "远射天资",
    "key": "HandsOffTheTalent",
    "tier": "Silver",
-   "games": 976504,
+   "games": 2365777,
    "pooled": {
-    "win_rate": 0.4547,
-    "games": 978704,
+    "win_rate": 0.455,
+    "games": 2367977,
     "patches": 3
    }
   },
@@ -5139,8 +5064,8 @@
    "pick_rate": 0.0207,
    "pick_rank": 225,
    "pick_rank_change": 0,
-   "win_rate": 0.4846,
-   "win_rank": 162,
+   "win_rate": 0.4842,
+   "win_rank": 163,
    "win_rank_change": 7,
    "best_champions": [
     36,
@@ -5153,20 +5078,20 @@
    "name_cn": "热舞怪兽",
    "key": "MoshMonster",
    "tier": "Prismatic",
-   "games": 323491,
+   "games": 795301,
    "pooled": {
-    "win_rate": 0.4847,
-    "games": 338393,
-    "patches": 3
+    "win_rate": 0.4842,
+    "games": 805224,
+    "patches": 2
    }
   },
   {
    "augment_id": 3055,
-   "pick_rate": 0.4029,
+   "pick_rate": 0.4014,
    "pick_rank": 17,
    "pick_rank_change": 1,
    "win_rate": 0.4655,
-   "win_rank": 215,
+   "win_rank": 214,
    "win_rank_change": -4,
    "best_champions": [
     17,
@@ -5179,20 +5104,20 @@
    "name_cn": "终极循环往复",
    "key": "UltimateRecursion",
    "tier": "Silver",
-   "games": 6310522,
+   "games": 15425457,
    "pooled": {
     "win_rate": 0.4655,
-    "games": 6320472,
+    "games": 15435407,
     "patches": 2
    }
   },
   {
    "augment_id": 3058,
-   "pick_rate": 0.0841,
-   "pick_rank": 150,
+   "pick_rate": 0.0853,
+   "pick_rank": 149,
    "pick_rank_change": 0,
-   "win_rate": 0.4607,
-   "win_rank": 223,
+   "win_rate": 0.4612,
+   "win_rank": 222,
    "win_rank_change": -1,
    "best_champions": [
     67,
@@ -5205,15 +5130,15 @@
    "name_cn": "嗡嗡怪兽",
    "key": "TickleMonster",
    "tier": "Gold",
-   "games": 1317936
+   "games": 3277288
   },
   {
    "augment_id": 3059,
-   "pick_rate": 0.1417,
-   "pick_rank": 101,
+   "pick_rate": 0.1406,
+   "pick_rank": 103,
    "pick_rank_change": 0,
-   "win_rate": 0.4947,
-   "win_rank": 116,
+   "win_rate": 0.4943,
+   "win_rank": 117,
    "win_rank_change": -1,
    "best_champions": [
     30,
@@ -5226,20 +5151,20 @@
    "name_cn": "没法力，没问题",
    "key": "NoManaNoProblem",
    "tier": "Silver",
-   "games": 2220270,
+   "games": 5403123,
    "pooled": {
-    "win_rate": 0.4947,
-    "games": 2230259,
+    "win_rate": 0.4943,
+    "games": 5413112,
     "patches": 2
    }
   },
   {
    "augment_id": 3060,
-   "pick_rate": 0.2952,
-   "pick_rank": 35,
+   "pick_rate": 0.3081,
+   "pick_rank": 33,
    "pick_rank_change": 0,
-   "win_rate": 0.4827,
-   "win_rank": 173,
+   "win_rate": 0.4832,
+   "win_rank": 170,
    "win_rank_change": -3,
    "best_champions": [
     126,
@@ -5252,11 +5177,11 @@
    "name_cn": "单曲红人",
    "key": "OneHitWonder",
    "tier": "Gold",
-   "games": 4624528
+   "games": 11842894
   },
   {
    "augment_id": 3063,
-   "pick_rate": 0.0757,
+   "pick_rate": 0.0745,
    "pick_rank": 163,
    "pick_rank_change": 0,
    "win_rate": 0.4696,
@@ -5273,20 +5198,20 @@
    "name_cn": "溺水之赠礼",
    "key": "GiftoftheDrowned",
    "tier": "Silver",
-   "games": 1185110,
+   "games": 2864760,
    "pooled": {
     "win_rate": 0.4696,
-    "games": 1200032,
+    "games": 2879682,
     "patches": 3
    }
   },
   {
    "augment_id": 3071,
-   "pick_rate": 0.0804,
-   "pick_rank": 154,
+   "pick_rate": 0.0837,
+   "pick_rank": 151,
    "pick_rank_change": -3,
-   "win_rate": 0.4564,
-   "win_rank": 226,
+   "win_rate": 0.4565,
+   "win_rank": 227,
    "win_rank_change": -1,
    "best_champions": [
     22,
@@ -5299,14 +5224,14 @@
    "name_cn": "黄铜爆音",
    "key": "BrassBlast",
    "tier": "Gold",
-   "games": 1259692
+   "games": 3217919
   },
   {
    "augment_id": 3075,
-   "pick_rate": 0.1009,
+   "pick_rate": 0.101,
    "pick_rank": 138,
    "pick_rank_change": 1,
-   "win_rate": 0.4962,
+   "win_rate": 0.4967,
    "win_rank": 110,
    "win_rank_change": 7,
    "best_champions": [
@@ -5320,20 +5245,20 @@
    "name_cn": "反冲",
    "key": "Recoil",
    "tier": "Gold",
-   "games": 1580903,
+   "games": 3881080,
    "pooled": {
-    "win_rate": 0.4962,
-    "games": 1590887,
+    "win_rate": 0.4967,
+    "games": 3891064,
     "patches": 2
    }
   },
   {
    "augment_id": 3078,
-   "pick_rate": 0.6078,
+   "pick_rate": 0.6102,
    "pick_rank": 7,
    "pick_rank_change": 0,
-   "win_rate": 0.5389,
-   "win_rank": 12,
+   "win_rate": 0.5386,
+   "win_rank": 13,
    "win_rank_change": 0,
    "best_champions": [
     157,
@@ -5346,20 +5271,15 @@
    "name_cn": "鼓声暴起 低音轰鸣",
    "key": "TheBoomAndTheBass",
    "tier": "Gold",
-   "games": 9520418,
-   "pooled": {
-    "win_rate": 0.5389,
-    "games": 9530354,
-    "patches": 2
-   }
+   "games": 23451933
   },
   {
    "augment_id": 3079,
-   "pick_rate": 0.0442,
+   "pick_rate": 0.0437,
    "pick_rank": 197,
    "pick_rank_change": 0,
-   "win_rate": 0.4842,
-   "win_rank": 163,
+   "win_rate": 0.4846,
+   "win_rank": 162,
    "win_rank_change": -4,
    "best_champions": [
     777,
@@ -5372,20 +5292,20 @@
    "name_cn": "死之舞",
    "key": "Totentanz",
    "tier": "Prismatic",
-   "games": 693050,
+   "games": 1678740,
    "pooled": {
-    "win_rate": 0.4842,
-    "games": 703009,
+    "win_rate": 0.4846,
+    "games": 1688699,
     "patches": 2
    }
   },
   {
    "augment_id": 3081,
-   "pick_rate": 0.7394,
+   "pick_rate": 0.7414,
    "pick_rank": 2,
    "pick_rank_change": 0,
    "win_rate": 0.5243,
-   "win_rank": 21,
+   "win_rank": 20,
    "win_rank_change": 0,
    "best_champions": [
     136,
@@ -5398,15 +5318,15 @@
    "name_cn": "命运之武器",
    "key": "WeaponOfDestiny",
    "tier": "Gold",
-   "games": 11582296
+   "games": 28494274
   },
   {
    "augment_id": 3085,
-   "pick_rate": 0.1192,
-   "pick_rank": 118,
+   "pick_rate": 0.1193,
+   "pick_rank": 119,
    "pick_rank_change": 0,
-   "win_rate": 0.5153,
-   "win_rank": 46,
+   "win_rate": 0.5147,
+   "win_rank": 47,
    "win_rank_change": -3,
    "best_champions": [
     67,
@@ -5419,19 +5339,19 @@
    "name_cn": "灵魂乐流",
    "key": "FlowOfSpirit",
    "tier": "Silver",
-   "games": 1867885,
+   "games": 4585555,
    "pooled": {
-    "win_rate": 0.5153,
-    "games": 1882856,
+    "win_rate": 0.5147,
+    "games": 4600526,
     "patches": 3
    }
   },
   {
    "augment_id": 3086,
-   "pick_rate": 0.6597,
+   "pick_rate": 0.6572,
    "pick_rank": 6,
    "pick_rank_change": 0,
-   "win_rate": 0.5169,
+   "win_rate": 0.5166,
    "win_rank": 41,
    "win_rank_change": 0,
    "best_champions": [
@@ -5445,15 +5365,15 @@
    "name_cn": "小蜜蜂！！！",
    "key": "BEES",
    "tier": "Gold",
-   "games": 10334423
+   "games": 25258761
   },
   {
    "augment_id": 3088,
-   "pick_rate": 0.2453,
+   "pick_rate": 0.243,
    "pick_rank": 54,
    "pick_rank_change": 0,
    "win_rate": 0.478,
-   "win_rank": 187,
+   "win_rank": 188,
    "win_rank_change": 1,
    "best_champions": [
     13,
@@ -5466,19 +5386,14 @@
    "name_cn": "深红钴蓝闪光",
    "key": "CrimsonCobalt",
    "tier": "Gold",
-   "games": 3842050,
-   "pooled": {
-    "win_rate": 0.478,
-    "games": 3857012,
-    "patches": 3
-   }
+   "games": 9340140
   },
   {
    "augment_id": 3094,
-   "pick_rate": 0.1698,
-   "pick_rank": 85,
+   "pick_rate": 0.1715,
+   "pick_rank": 84,
    "pick_rank_change": 0,
-   "win_rate": 0.5105,
+   "win_rate": 0.5106,
    "win_rank": 62,
    "win_rank_change": 5,
    "best_champions": [
@@ -5492,20 +5407,15 @@
    "name_cn": "巫妖大脑",
    "key": "LichBrain",
    "tier": "Silver",
-   "games": 2660369,
-   "pooled": {
-    "win_rate": 0.5105,
-    "games": 2670357,
-    "patches": 2
-   }
+   "games": 6590351
   },
   {
    "augment_id": 3116,
-   "pick_rate": 0.389,
+   "pick_rate": 0.39,
    "pick_rank": 19,
    "pick_rank_change": 0,
-   "win_rate": 0.5199,
-   "win_rank": 34,
+   "win_rate": 0.5204,
+   "win_rank": 32,
    "win_rank_change": 1,
    "best_champions": [
     157,
@@ -5518,15 +5428,15 @@
    "name_cn": "将他们放倒倒倒",
    "key": "TakeemDownDownDown",
    "tier": "Gold",
-   "games": 6093929
+   "games": 14990549
   },
   {
    "augment_id": 3118,
-   "pick_rate": 0.3601,
+   "pick_rate": 0.357,
    "pick_rank": 26,
    "pick_rank_change": 0,
-   "win_rate": 0.4623,
-   "win_rank": 220,
+   "win_rate": 0.4622,
+   "win_rank": 219,
    "win_rank_change": 1,
    "best_champions": [
     30,
@@ -5539,20 +5449,15 @@
    "name_cn": "奥术公理",
    "key": "ArcaneAxiom",
    "tier": "Gold",
-   "games": 5641496,
-   "pooled": {
-    "win_rate": 0.4623,
-    "games": 5651438,
-    "patches": 2
-   }
+   "games": 13721404
   },
   {
    "augment_id": 3121,
-   "pick_rate": 0.0559,
+   "pick_rate": 0.0553,
    "pick_rank": 182,
    "pick_rank_change": 0,
-   "win_rate": 0.515,
-   "win_rank": 47,
+   "win_rate": 0.5147,
+   "win_rank": 48,
    "win_rank_change": 1,
    "best_champions": [
     223,
@@ -5565,20 +5470,20 @@
    "name_cn": "水果化",
    "key": "Fruitify",
    "tier": "Silver",
-   "games": 875307,
+   "games": 2126798,
    "pooled": {
-    "win_rate": 0.515,
-    "games": 890262,
+    "win_rate": 0.5147,
+    "games": 2141753,
     "patches": 3
    }
   },
   {
    "augment_id": 3123,
-   "pick_rate": 0.365,
+   "pick_rate": 0.3666,
    "pick_rank": 24,
    "pick_rank_change": 0,
-   "win_rate": 0.497,
-   "win_rank": 107,
+   "win_rate": 0.4972,
+   "win_rank": 106,
    "win_rank_change": 0,
    "best_champions": [
     236,
@@ -5591,20 +5496,20 @@
    "name_cn": "珠光手镯",
    "key": "JeweledBracelet",
    "tier": "Gold",
-   "games": 5717386,
+   "games": 14090457,
    "pooled": {
-    "win_rate": 0.497,
-    "games": 5732380,
-    "patches": 3
+    "win_rate": 0.4972,
+    "games": 14100453,
+    "patches": 2
    }
   },
   {
    "augment_id": 3129,
-   "pick_rate": 0.1702,
-   "pick_rank": 84,
+   "pick_rate": 0.1696,
+   "pick_rank": 85,
    "pick_rank_change": 1,
-   "win_rate": 0.514,
-   "win_rank": 49,
+   "win_rate": 0.5138,
+   "win_rank": 50,
    "win_rank_change": -4,
    "best_champions": [
     36,
@@ -5617,19 +5522,14 @@
    "name_cn": "吸元秘术",
    "key": "SapMagic",
    "tier": "Gold",
-   "games": 2665598,
-   "pooled": {
-    "win_rate": 0.514,
-    "games": 2675581,
-    "patches": 2
-   }
+   "games": 6519488
   },
   {
    "augment_id": 3131,
-   "pick_rate": 0.4647,
+   "pick_rate": 0.466,
    "pick_rank": 12,
    "pick_rank_change": 0,
-   "win_rate": 0.5248,
+   "win_rate": 0.5247,
    "win_rank": 19,
    "win_rank_change": 0,
    "best_champions": [
@@ -5643,20 +5543,20 @@
    "name_cn": "屹立不倒",
    "key": "StillHere",
    "tier": "Gold",
-   "games": 7279867,
+   "games": 17909337,
    "pooled": {
-    "win_rate": 0.5248,
-    "games": 7289839,
+    "win_rate": 0.5247,
+    "games": 17919309,
     "patches": 2
    }
   },
   {
    "augment_id": 3132,
-   "pick_rate": 0.1598,
+   "pick_rate": 0.1608,
    "pick_rank": 90,
    "pick_rank_change": -1,
-   "win_rate": 0.4956,
-   "win_rank": 113,
+   "win_rate": 0.4955,
+   "win_rank": 112,
    "win_rank_change": 2,
    "best_champions": [
     30,
@@ -5669,20 +5569,15 @@
    "name_cn": "王冠之重",
    "key": "HeavyIsTheCrown",
    "tier": "Gold",
-   "games": 2503844,
-   "pooled": {
-    "win_rate": 0.4956,
-    "games": 2518832,
-    "patches": 3
-   }
+   "games": 6178527
   },
   {
    "augment_id": 3134,
-   "pick_rate": 0.1393,
-   "pick_rank": 104,
+   "pick_rate": 0.1386,
+   "pick_rank": 105,
    "pick_rank_change": 0,
-   "win_rate": 0.4942,
-   "win_rank": 120,
+   "win_rate": 0.494,
+   "win_rank": 119,
    "win_rank_change": -1,
    "best_champions": [
     5,
@@ -5695,20 +5590,20 @@
    "name_cn": "孤勇者",
    "key": "LonelyWarrior",
    "tier": "Silver",
-   "games": 2182065,
+   "games": 5328059,
    "pooled": {
-    "win_rate": 0.4943,
-    "games": 2192054,
+    "win_rate": 0.494,
+    "games": 5338048,
     "patches": 2
    }
   },
   {
    "augment_id": 3149,
-   "pick_rate": 0.0153,
+   "pick_rate": 0.0154,
    "pick_rank": 231,
    "pick_rank_change": 0,
-   "win_rate": 0.5255,
-   "win_rank": 17,
+   "win_rate": 0.5249,
+   "win_rank": 18,
    "win_rank_change": 1,
    "best_champions": [
     350,
@@ -5721,20 +5616,20 @@
    "name_cn": "一起抱抱",
    "key": "GroupHug",
    "tier": "Prismatic",
-   "games": 240157,
+   "games": 593376,
    "pooled": {
-    "win_rate": 0.5254,
-    "games": 250042,
+    "win_rate": 0.5249,
+    "games": 603261,
     "patches": 2
    }
   },
   {
    "augment_id": 3150,
-   "pick_rate": 0.3634,
+   "pick_rate": 0.363,
    "pick_rank": 25,
    "pick_rank_change": 0,
-   "win_rate": 0.4922,
-   "win_rank": 131,
+   "win_rate": 0.4919,
+   "win_rank": 132,
    "win_rank_change": -1,
    "best_champions": [
     30,
@@ -5747,11 +5642,11 @@
    "name_cn": "升级：风暴狂涌",
    "key": "Upgrade_Stormsurge",
    "tier": "Gold",
-   "games": 5692782
+   "games": 13953025
   },
   {
    "augment_id": 3159,
-   "pick_rate": 0.0992,
+   "pick_rate": 0.0994,
    "pick_rank": 140,
    "pick_rank_change": 1,
    "win_rate": 0.4357,
@@ -5768,19 +5663,19 @@
    "name_cn": "登峰造极境",
    "key": "RISE",
    "tier": "Prismatic",
-   "games": 1553385,
+   "games": 3820834,
    "pooled": {
     "win_rate": 0.4357,
-    "games": 1568109,
+    "games": 3835558,
     "patches": 3
    }
   },
   {
    "augment_id": 3163,
-   "pick_rate": 0.0783,
-   "pick_rank": 159,
+   "pick_rate": 0.0798,
+   "pick_rank": 156,
    "pick_rank_change": -2,
-   "win_rate": 0.5496,
+   "win_rate": 0.5502,
    "win_rank": 3,
    "win_rank_change": 1,
    "best_champions": [
@@ -5794,19 +5689,14 @@
    "name_cn": "迷人蝴蝶",
    "key": "EnchantingButterflies",
    "tier": "Gold",
-   "games": 1226578,
-   "pooled": {
-    "win_rate": 0.5496,
-    "games": 1236464,
-    "patches": 2
-   }
+   "games": 3066811
   },
   {
    "augment_id": 3262,
-   "pick_rate": 0.0766,
+   "pick_rate": 0.0759,
    "pick_rank": 161,
    "pick_rank_change": 0,
-   "win_rate": 0.5319,
+   "win_rate": 0.5318,
    "win_rank": 15,
    "win_rank_change": -3,
    "best_champions": [
@@ -5820,20 +5710,20 @@
    "name_cn": "史莱姆时间",
    "key": "ARAM_SlimeTime",
    "tier": "Silver",
-   "games": 1199493,
+   "games": 2916017,
    "pooled": {
     "win_rate": 0.5318,
-    "games": 1209435,
+    "games": 2925959,
     "patches": 2
    }
   },
   {
    "augment_id": 3263,
-   "pick_rate": 0.267,
-   "pick_rank": 45,
+   "pick_rate": 0.2639,
+   "pick_rank": 46,
    "pick_rank_change": 0,
-   "win_rate": 0.4824,
-   "win_rank": 174,
+   "win_rate": 0.4821,
+   "win_rank": 173,
    "win_rank_change": -4,
    "best_champions": [
     36,
@@ -5846,20 +5736,15 @@
    "name_cn": "超坚定风采",
    "key": "SteadfastPresence",
    "tier": "Gold",
-   "games": 4182219,
-   "pooled": {
-    "win_rate": 0.4824,
-    "games": 4192203,
-    "patches": 2
-   }
+   "games": 10141696
   },
   {
    "augment_id": 3264,
-   "pick_rate": 0.1034,
+   "pick_rate": 0.1026,
    "pick_rank": 135,
    "pick_rank_change": -2,
-   "win_rate": 0.484,
-   "win_rank": 166,
+   "win_rate": 0.4842,
+   "win_rank": 164,
    "win_rank_change": -5,
    "best_champions": [
     223,
@@ -5872,11 +5757,11 @@
    "name_cn": "秘术卫士",
    "key": "MysticGuard",
    "tier": "Silver",
-   "games": 1619210
+   "games": 3944035
   },
   {
    "augment_id": 3265,
-   "pick_rate": 0.1387,
+   "pick_rate": 0.1383,
    "pick_rank": 107,
    "pick_rank_change": 0,
    "win_rate": 0.4935,
@@ -5893,12 +5778,7 @@
    "name_cn": "坚不可破",
    "key": "Fortified",
    "tier": "Silver",
-   "games": 2172494,
-   "pooled": {
-    "win_rate": 0.4935,
-    "games": 2182483,
-    "patches": 2
-   }
+   "games": 5313799
   }
  ],
  "no_data": [
