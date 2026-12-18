@@ -45,7 +45,8 @@ jobs:
           }
           run_all() {
             rm -f problems.txt
-            check "$WORKER/" 50000 'Best augments'
+            # The home list became "Most picked augments" on 12-14 (#1375); the old 'Best augments' kept this red to 12-18
+            check "$WORKER/" 50000 'Most picked augments'
             check "$WORKER/tier-list" 200000 'href="/champions/[A-Za-z]+"' 30
             check "$WORKER/champions/Ahri" 200000 'src="/assets/dd/[^"]*/img/item/' 10
             # The simulator's iframe is added in the browser now (the server page no longer names
