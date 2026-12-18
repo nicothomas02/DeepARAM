@@ -2,7 +2,7 @@
   "meta": {
     "mode": "ARAM: Mayhem",
     "label": "Patch 27.1",
-    "dataAsOf": "2026-12-17",
+    "dataAsOf": "2026-12-18",
     "caveat": "PBE content can change before release.",
     "augmentPool": {
       "live": 244,
@@ -20,7 +20,7 @@
       "Update 2026-12-17 (patch 27.1): a new test build buffs Big Shot, Ok Boomerang and RISE and trims Weapon of Destiny's Life Steal and Omnivamp upgrades. Every champion in Mayhem now gains 1 Armor and 1 Magic Resist per level. Lifebloom Crown and Fatetaker join the Mayhem shop; Terminus, Serpent's Fang, Horizon Focus and Blade of the Ruined King change, and Nilah gets more Armor and Magic Resist per level."
     ],
     "builds": {
-      "pbe": "17.1.8488180",
+      "pbe": "17.1.8489333",
       "live": "16.24.8469498"
     }
   },
