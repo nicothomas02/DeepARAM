@@ -638,17 +638,25 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   });
   it("Armored Impact's own lean-in item (Jak'Sho) doesn't keep its confirmed pair out (swapOwnAugment)", { timeout: 60000 }, async () => {
     const { champs, picks, k, fit } = await get();
-    // Braum since the 2026-12-12 archive refresh (Leona's own card now builds Thornmail with these four either way)
-    const c = champs.find((x) => x.id === "Braum")!;
-    const game = { champ: "Braum", items: [3084, 3083, 2502, 3047], level: 12, t: 600 };
-    const run = () => E.plan({ champ: c, kinds: k, picks, fit, game, taken: [ARMORED, 1404, 1375] }).path.map((x) => E.itemId(x.icon));
-    expect(run()).toContain(THORNMAIL);
+    // Which tank's card shows it moves with the stats: Leona until the 2026-12-12 archive refresh, then Braum until the
+    // 2026-12-18 stats (his card now builds Thornmail with these four either way). So check a few tanks: the rule never
+    // takes Thornmail away, and on at least one of them it is what brings it in (in place of Jak'Sho).
+    const tanks = ["Braum", "Alistar", "Nautilus", "Rell", "Chogath", "Malphite"];
+    const run = (champ: string) => {
+      const c = champs.find((x) => x.id === champ)!;
+      const game = { champ, items: [3084, 3083, 2502, 3047], level: 12, t: 600 };
+      return E.plan({ champ: c, kinds: k, picks, fit, game, taken: [ARMORED, 1404, 1375] }).path.map((x) => E.itemId(x.icon));
+    };
+    const on = tanks.map((c) => run(c).includes(THORNMAIL));
     E.RULES.swapOwnAugment.on = false;
+    let off: boolean[];
     try {
-      expect(run()).not.toContain(THORNMAIL);
+      off = tanks.map((c) => run(c).includes(THORNMAIL));
     } finally {
       E.RULES.swapOwnAugment.on = true;
     }
+    tanks.forEach((c, i) => { if (off[i]) expect(on[i], c).toBe(true); });
+    expect(tanks.filter((_, i) => on[i] && !off[i]).length).toBeGreaterThan(0);
   });
   it("...but the augment's confirmed pair still isn't swapped out for its estimated pull (Taric keeps Thornmail)", { timeout: 60000 }, async () => {
     const { champs, picks, k, fit } = await get();
