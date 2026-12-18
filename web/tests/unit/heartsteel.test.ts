@@ -1,10 +1,32 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { heartsteel } from "@/lib/heartsteel";
+import { quickBuilds } from "@/lib/quick-build";
+import { augmentPicks } from "@/lib/augment-picks";
+
+// heartsteel() builds the augment-picks and quick-build feeds synchronously (about 45 s together on CI), long enough
+// to cross vitest's fixed 60 s RPC limit ("Timeout calling onTaskUpdate", PR #1419 2026-12-18) with every test green.
+// Keep each feed's first result and build them one at a time, handing the worker its event loop back in between.
+vi.mock("@/lib/quick-build", async (orig) => {
+  const m = await orig<typeof import("@/lib/quick-build")>();
+  let v: ReturnType<typeof m.quickBuilds> | null = null;
+  return { ...m, quickBuilds: () => (v ??= m.quickBuilds()) };
+});
+vi.mock("@/lib/augment-picks", async (orig) => {
+  const m = await orig<typeof import("@/lib/augment-picks")>();
+  let v: ReturnType<typeof m.augmentPicks> | null = null;
+  return { ...m, augmentPicks: () => (v ??= m.augmentPicks()) };
+});
+const tick = () => new Promise((r) => setImmediate(r));
 
 // HEARTSTEEL tab (lib/heartsteel.ts): one best sticker per champion from the shared engine's estimate, and all six
 // stickers summarised.
 describe("heartsteel", () => {
-  it("ranks every sticker and gives each champion a best one", () => {
+  it("ranks every sticker and gives each champion a best one", async () => {
+    await tick();
+    augmentPicks();
+    await tick();
+    quickBuilds();
+    await tick();
     const { champions, stickers } = heartsteel();
     expect(stickers).toHaveLength(6);
     expect(champions.length).toBeGreaterThan(150);
