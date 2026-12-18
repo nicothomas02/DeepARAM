@@ -25,12 +25,14 @@ export default function ChampionsPanel({
   const [view, setView] = useState<View>("solo");
   const [opened, setOpened] = useState<Set<View>>(new Set());
   useEffect(() => {
-    if (duos && getParam("tab") === "duos") {
+    // Letter case is ignored, like ?tab= (#1247): a typed or shared ?cview=DUOS opened single champions (walkthrough 2026-12-18).
+    const cview = getParam("cview")?.toLowerCase();
+    if (duos && getParam("tab")?.toLowerCase() === "duos") {
       setParams({ tab: null, cview: "duos" });
       setView("duos");
-    } else if (duos && getParam("cview") === "duos") setView("duos");
-    else if (teams && getParam("cview") === "teams") setView("teams");
-    else if (team && getParam("cview") === "team") setView("team");
+    } else if (duos && cview === "duos") setView("duos");
+    else if (teams && cview === "teams") setView("teams");
+    else if (team && cview === "team") setView("team");
   }, [duos, teams, team]);
   useEffect(() => {
     if (view !== "solo")
