@@ -717,7 +717,6 @@ export default function AugmentTable({
                       e.stopPropagation();
                     }}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element -- a 20px local item icon */}
                     <img src={destiny.item.icon} alt="" width={20} height={20} loading="lazy" />
                   </span>
                   );
