@@ -47,13 +47,16 @@ async function load() {
   return { champs, k, picks, fit };
 }
 
-function playGames({ champs, k, picks, fit }: Awaited<ReturnType<typeof load>>, flags: Flags) {
+async function playGames({ champs, k, picks, fit }: Awaited<ReturnType<typeof load>>, flags: Flags) {
   const flag = (kind: string, s: string) => { const l = flags.get(kind) ?? []; l.push(s); flags.set(kind, l); };
   const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
   const ids = (list?: { icon: string | null }[]) => (list ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0 && k.recipes[i]);
   const moments: Moment[] = [];
   let g = 0;
-  champs.forEach((c, ci) => {
+  // every champion plays its games synchronously for about a second; all of them in one block ran past vitest's 60 s
+  // RPC limit ("Timeout calling onTaskUpdate", CI 2026-12-19), so hand the worker its event loop back between champions
+  for (const [ci, c] of champs.entries()) {
+    await new Promise((r) => setImmediate(r));
     for (let n = 0; n < GAMES; n++) {
       g++;
       const r = rng(ci * 1009 + n * 7919 + 17);
@@ -133,7 +136,7 @@ function playGames({ champs, k, picks, fit }: Awaited<ReturnType<typeof load>>, 
       }
       void prev;
     }
-  });
+  }
   return moments;
 }
 
@@ -141,7 +144,7 @@ let cache: Promise<{ moments: Moment[]; flags: Flags; k: Kinds; picks: Picks; fi
 const games = () => (cache ??= (async () => {
   const d = await load();
   const flags: Flags = new Map();
-  return { moments: playGames(d, flags), flags, k: d.k, picks: d.picks, fit: d.fit };
+  return { moments: await playGames(d, flags), flags, k: d.k, picks: d.picks, fit: d.fit };
 })());
 
 describe("synthetic full games (logic only)", () => {
