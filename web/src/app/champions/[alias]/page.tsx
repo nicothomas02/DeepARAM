@@ -57,7 +57,6 @@ import {
   Cell,
   Head,
   ItemIcon,
-  ItemName,
   Keys,
   Panel,
   pct,
@@ -89,7 +88,7 @@ import {
   fillSpells,
   type SpellRow,
 } from "@/lib/fill";
-import { itemClasses, itemRecipe, itemTier, rewardItems } from "@/lib/items";
+import { itemRecipe, itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byPicks, offeredAlone, publicOrder, rankedAugments } from "@/lib/champion-augments";
@@ -733,17 +732,6 @@ export default async function ChampionPage({
       </Row>
       );
     });
-  const singleRows = (rows: typeof p.core, close = false) => {
-    const c0 = close && closeCall(rows);
-    return rows.map((r, i) => (
-      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "cp-single aug-item" : "cp-single"} cells={<ScoredCells r={r} />}>
-        <ItemIcon id={r.items[0]} info={info} />
-        <ItemName id={r.items[0]} info={info} />
-        {augTag(r)}
-        {i === 0 && c0 && <CloseCall />}
-      </Row>
-    ));
-  };
   // Chips beside each augment's name (Nico 2026-12-11): only the listed augments' context reaches the page.
   const augCtxAll = augmentContext(c.alias);
   const augCtx = augCtxAll ? Object.fromEntries(augRows.flatMap((a) => (augCtxAll[a.id] ? [[a.id, augCtxAll[a.id]]] : []))) : undefined;

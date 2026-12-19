@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { MAP_ONLY, offeredAlone, rankedAugments } from "@/lib/champion-augments";
@@ -10,6 +10,9 @@ import { whatToBuildData } from "@/lib/what-to-build";
 // Flashbang "cannot be rolled unless you have the Flashy augment" (wiki): best-picks lists never name it, since most
 // players are never offered it (champion review 2026-11-28: it was Karthus' third silver pick). The full table keeps it.
 describe("best augment picks are augments the game offers on their own", () => {
+  // These tests are synchronous and together run ~70 s on CI; without a macrotask turn between them vitest's worker
+  // can't answer its 60 s "onTaskUpdate" RPC (red main 2026-12-18, d9b599b1). Let the worker breathe between tests.
+  afterEach(() => new Promise<void>((r) => setImmediate(r)));
   it("knows Flashbang needs Flashy", () => {
     expect(offeredAlone(1187)).toBe(false);
     expect(offeredAlone(1116)).toBe(true);
