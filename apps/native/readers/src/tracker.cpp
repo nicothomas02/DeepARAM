@@ -239,6 +239,7 @@ void Tracker::read(double now, const std::optional<Read>& rr, std::optional<std:
 void Tracker::accept(double now, Ids ids) {
   misses_ = 0;
   gone_at_.reset();
+  blank_at_.reset();
   seen_at_ = now;
   if (last_xs_.size() == ids.size()) layout_ = last_xs_;
   Ids closed_cards;
@@ -324,6 +325,8 @@ void Tracker::accept(double now, Ids ids) {
     offer = ids;
     last_click_ = carry_click(std::move(last_click_), card_clicks_, old, ids);
     card_clicks_.clear();
+    seen_pick_.reset();
+    conflict_.reset();
     // the carried pick is this screen's last card click, so a play click after the screen goes doesn't replace it
     // (Ahri 2026-12-08, round 3)
     if (last_click_) card_clicks_.push_back({ids, last_click_->i, false});
@@ -359,6 +362,7 @@ void Tracker::accept(double now, Ids ids) {
 void Tracker::gone(double now, std::optional<std::pair<double, double>> cursor) {
   // The cursor resting on the cards can cover the titles (Irelia 2026-11-27)
   bool hover = cursor && card_at(cursor->first, cursor->second).has_value();
+  if (!blank_at_) blank_at_ = now;
   if (hover)
     hover_since_ = hover_since_.value_or(now);
   else
@@ -396,6 +400,7 @@ void Tracker::gone(double now, std::optional<std::pair<double, double>> cursor) 
     offer.clear();
     misses_ = 0;
     gone_at_.reset();
+    blank_at_.reset();
     for (auto& r : reached_) r.second = NEVER;
   }
 }
@@ -426,6 +431,11 @@ std::optional<size_t> Tracker::mark_clicked(const Ids& off) {
   Click lc = *last_click_;
   last_click_.reset();
   if (lc.cards != off || now_ - lc.at > 60.0) return std::nullopt;
+  // two pick clicks on this screen disagree: no mark until a second read agrees (Riven 2026-12-18, round 1)
+  if (conflict_ && *conflict_ == off) {
+    conflict_.reset();
+    return std::nullopt;
+  }
   // the same card clicked low and again with no new read between: better unmarked than wrong
   std::vector<const CardClick*> same;
   for (const auto& c : card_clicks_)
@@ -571,6 +581,14 @@ void Tracker::click(double now, double x, double y_rel) {
                                     [&](const CardClick& c) { return c.cards != cards; }),
                      card_clicks_.end());
   card_clicks_.push_back({cards, *i, low});
+  if (!low && is_pick_zone(y_rel)) {
+    if (!blank_at_ && !late) {
+      seen_pick_ = std::make_pair(cards, *i);
+      conflict_.reset();
+    } else if (seen_pick_ && seen_pick_->first == cards && seen_pick_->second != *i) {
+      conflict_ = cards;
+    }
+  }
   last_click_ = Click{cards, *i, now};
   if (late && !low) {
     if (closed_) closed_->unmarked = false;

@@ -213,7 +213,7 @@
     return out;
   }
 
-  /** @typedef {{ name: string, labels: string[], score: string }} PlayerCard */
+  /** @typedef {{ name: string, labels: string[], calls: string[], score: string }} PlayerCard */
   /** @typedef {{ screen: string, cards: PlayerCard[], line: string, decision: { take: string | null, reroll: string[] } | null, next: string | null, nextSlots: number, owned: number, confused: string[], said: string[] }} PlayerRead */
 
   // A pretend player: only what's visible, the way a player glancing at the second screen reads it.
@@ -231,17 +231,20 @@
     const cards = offer ? [...offer.querySelectorAll(".card")].filter(visible).map((c) => ({
       name: text(c.querySelector(".name")),
       labels: [...c.querySelectorAll(".badge, .cue")].filter(visible).map(text).filter(Boolean),
+      // the card's call is its badge (Take / Reroll); its cues are tags that can hold augment names ("Take'em Down Down
+      // Down" on a synergy tag read as Take: Riven 2026-12-13, "Blade Waltz says both Take and Reroll")
+      calls: [...c.querySelectorAll(".badge")].filter(visible).map(text).filter(Boolean),
       score: text(c.querySelector(".num")),
     })) : [];
     const line = offer ? [...offer.querySelectorAll(":scope > .cue")].filter(visible).map(text).join(" | ") : "";
     /** @type {{ take: string | null, reroll: string[] } | null} */
     let decision = null;
     if (cards.length) {
-      const says = (/** @type {PlayerCard} */ c, /** @type {RegExp} */ re) => c.labels.some((l) => re.test(l));
-      const takes = cards.filter((c) => says(c, /\bTake\b/i)), rerolls = cards.filter((c) => says(c, /\bReroll\b/i));
+      const says = (/** @type {PlayerCard} */ c, /** @type {RegExp} */ re) => c.calls.some((l) => re.test(l));
+      const takes = cards.filter((c) => says(c, /\bTake\b(?!')/i)), rerolls = cards.filter((c) => says(c, /\bReroll\b/i));
       for (const c of cards) {
         if (!c.name) confused.push("An offered card has no name");
-        if (says(c, /\bTake\b/i) && says(c, /\bReroll\b/i)) confused.push(`"${c.name}" says both Take and Reroll`);
+        if (says(c, /\bTake\b(?!')/i) && says(c, /\bReroll\b/i)) confused.push(`"${c.name}" says both Take and Reroll`);
       }
       const names = cards.map((c) => c.name).filter(Boolean);
       if (new Set(names).size < names.length) confused.push(`The same card shows twice: ${names.join(", ")}`);
@@ -255,7 +258,8 @@
       const lineTake = lineTake0 && BEST.test(lineTake0) ? null : lineTake0;
       const lineRerolls = /reroll the (\d+) marked cards/i.exec(line)?.[1] ?? (/reroll the marked card/i.test(line) ? "1" : null);
       const either = /\bEither\b/.test(line);
-      if (takes.length > 1 && !either) confused.push(`${takes.length} cards say Take (${takes.map((c) => c.name).join(", ")}) and nothing says which one`);
+      // exactly one card may say Take (Nico 2026-12-19), a near tie included: its "Either" line names the tie-break card
+      if (takes.length > 1) confused.push(`${takes.length} cards say Take (${takes.map((c) => c.name).join(", ")}): only one may${either ? "" : ", and nothing says which one"}`);
       if (takes.length === 0 && !lineTake && !BEST.test(line) && cards.length >= 2 && !isPublic(doc)) confused.push("No card says Take and no line says what to take");
       if (lineTake && takes.length && !takes.some((c) => lineTake.toLowerCase().startsWith(c.name.toLowerCase()) || c.name.toLowerCase() === lineTake.toLowerCase()))
         confused.push(`The line says "take ${lineTake}" but the card marked Take is ${takes.map((c) => `"${c.name}"`).join(" and ")}`);
@@ -268,7 +272,7 @@
       // shown before the number: "≈58").
       const even = (/** @type {PlayerCard} */ c) => c.score.trim().startsWith("≈");
       const num = (/** @type {PlayerCard} */ c) => parseFloat(c.score.replace(/^\s*≈\s*/, ""));
-      for (const t of takes) for (const c of cards) if (c !== t && !says(c, /\bTake\b/i) && !(even(t) && even(c)) && num(c) > num(t))
+      for (const t of takes) for (const c of cards) if (c !== t && !says(c, /\bTake\b(?!')/i) && !(even(t) && even(c)) && num(c) > num(t))
         confused.push(`"${t.name}" says Take on ${t.score} but "${c.name}" shows the higher ${c.score}`);
       const take = takes.length === 1 ? takes[0].name : bestOnScreen ?? lineTake ?? (takes.length ? takes[0].name : null);
       decision = { take, reroll: rerolls.map((c) => c.name) };

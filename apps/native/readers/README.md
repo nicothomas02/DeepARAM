@@ -15,7 +15,7 @@ What the overlay reads off League's window, and how it never gets in the way. Pl
 - Never touches League's process: no injection, hooks, memory reads or input. Windows Graphics Capture copies the window as Windows composed it; the mouse and Tab key are only asked about (GetAsyncKeyState).
 - No yellow border: WGC is used only when borderless capture is granted (Windows 11); otherwise PrintWindow.
 - Captures only while a screen may be up **and** it can't cost a fight: dead, the start platform (first 90 s), a screen read up now, or the 15 s after a respawn with a round owed. Otherwise no capture session, no frame pool, no polling.
-- Self-check: over 2% of the PC's CPU in a minute, or a frame read over 50 ms, and the readers go logging-only for the rest of that game (logged as `quiet`).
+- Self-check: over 2% of the PC's CPU in a minute, or a third frame read over 50 ms within 5 minutes, and the readers go logging-only (logged as `quiet`): for the rest of the game after CPU, for 120 s after slow reads (at most 2 retries a game, logged as `resume`; Nico 2026-12-19). The end line says why rounds could go unseen: `quiet_s`, `quiet_n`, `resumed`, `row_missing_s`.
 - Frames stay in memory; the logs hold ids, positions and recognized text only.
 
 ## Never gives up

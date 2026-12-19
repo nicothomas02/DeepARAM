@@ -239,6 +239,8 @@ struct ShadowGame {
   nlohmann::json offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
   nlohmann::json flag_kinds = nlohmann::json::object();
   nlohmann::json quiet = nullptr;  // the readers' self-check line when it sent them to logging only ({t, quiet: why})
+  // why the readers could miss a screen (Nico 2026-12-19): each quiet, resume and no_player_row line, at most 20
+  nlohmann::json notes = nlohmann::json::array();
   // owner build: the game's stat sheets (as stats.jsonl), so the after-game check gets them with the game's upload
   nlohmann::json sheets = nlohmann::json::array();
   int flags = 0, ticks = 0, plans = 0;
@@ -249,6 +251,7 @@ struct ShadowGame {
     offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
     flag_kinds = nlohmann::json::object();
     quiet = nullptr;
+    notes = nlohmann::json::array();
     sheets = nlohmann::json::array();
     flags = ticks = plans = 0;
     first_plan_s = -1, peak_cpu = peak_mb = 0;
@@ -276,7 +279,8 @@ void write_flag(const std::string& line) {
 // if none), engine_impl (native|js at the end), native_version, served_version, offers / closed (each reader Offer and
 // Closed line as logged: t, offer|closed, reroll, level, gt, pick, picked), readers (their end line: picked, rounds,
 // reads, failed, errors; null if they never ended), flags, flag_kinds ({"kind:what": n}), peak_cpu_pct, peak_mem_mb
-// (once-a-minute samples).
+// (once-a-minute samples), began_ms (wall ms when this summary's clock started: the readers' "t" in offers / closed /
+// notes is seconds after it), readers_notes (quiet, resume and no_player_row lines: why a screen could go unseen).
 void write_shadow_summary(bool played, const char* impl, const std::string& native_ver, const std::string& served_ver) {
   nlohmann::json j;
   {
@@ -287,6 +291,11 @@ void write_shadow_summary(bool played, const char* impl, const std::string& nati
                    std::chrono::system_clock::now().time_since_epoch()).count()},
          {"played", played},
          {"game_s", std::chrono::duration<double>(std::chrono::steady_clock::now() - g.began).count()},
+         {"began_ms", std::chrono::duration_cast<std::chrono::milliseconds>(
+                          std::chrono::system_clock::now().time_since_epoch() -
+                          std::chrono::duration_cast<std::chrono::system_clock::duration>(
+                              std::chrono::steady_clock::now() - g.began))
+                          .count()},
          {"ticks", g.ticks},
          {"plans", g.plans},
          {"first_plan_s", g.first_plan_s < 0 ? nlohmann::json(nullptr) : nlohmann::json(g.first_plan_s)},
@@ -297,6 +306,7 @@ void write_shadow_summary(bool played, const char* impl, const std::string& nati
          {"closed", g.closed},
          {"readers", g.readers_end},
          {"readers_quiet", g.quiet},
+         {"readers_notes", g.notes},
          {"flags", g.flags},
          {"flag_kinds", g.flag_kinds},
          {"sheets", g.sheets},
@@ -541,6 +551,13 @@ void worker_body() {
               auto j = nlohmann::json::parse(e.line, nullptr, false);
               std::lock_guard<std::mutex> lk(g_shadow_game.mu);
               if (j.is_object() && g_shadow_game.quiet.is_null()) g_shadow_game.quiet = j;
+            }
+            if (e.kind == readers::ReaderEvent::Kind::Health &&
+                (e.line.find("\"quiet\":\"") != std::string::npos || e.line.find("\"resume\"") != std::string::npos ||
+                 e.line.find("\"no_player_row\"") != std::string::npos)) {
+              auto j = nlohmann::json::parse(e.line, nullptr, false);
+              std::lock_guard<std::mutex> lk(g_shadow_game.mu);
+              if (j.is_object() && g_shadow_game.notes.size() < 20) g_shadow_game.notes.push_back(j);
             }
             // capture setup at reader start (borderless access asked outside a game): one app.jsonl line
             if (e.kind == readers::ReaderEvent::Kind::Capture && e.line.find("\"prepare\"") != std::string::npos)
