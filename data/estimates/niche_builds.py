@@ -75,12 +75,25 @@ def limit_groups():
     return [({base(int(i)) for i in g["items"]}, g["max"]) for g in cm.load(path)] if os.path.exists(path) else []
 
 
+# Tear items in their stacking form: the game only blocks a second one while the first still stacks, so a finished
+# build can hold two different ones (web/src/lib/item-limits.ts TEARS, Nico 2026-11-27).
+TEARS = {3003, 3004, 3119, 2526}
+
+
+def clashes(a, b, groups):
+    """Two different items that can't be owned together (web/src/lib/item-limits.ts clashes; every group holds 1)."""
+    a, b = base(a), base(b)
+    if a == b or (a in TEARS and b in TEARS):
+        return False
+    return any(a in items and b in items for items, _ in groups)
+
+
 def within_limits(order, groups):
-    """order without the items that would break an item limit given the ones before them (crit Hecarim's Lord
-    Dominik's Regards and Mortal Reminder, 2026-12-19: a player can't hold both, so a build can't list both)."""
+    """order without the items that clash with one before them (crit Hecarim's Lord Dominik's Regards and Mortal
+    Reminder, 2026-12-19: a player can't hold both, so a build can't list both)."""
     kept = []
     for i in order:
-        if all(sum(base(k) in items for k in kept) < most for items, most in groups if base(i) in items):
+        if not any(clashes(i, k, groups) for k in kept):
             kept.append(i)
     return kept
 
