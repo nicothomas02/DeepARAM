@@ -1,10 +1,10 @@
 window.COOK_DATA = {
  "meta": {
-  "cn_augment_date": "20261212",
-  "cn_champion_date": "20261212",
+  "cn_augment_date": "20261218",
+  "cn_champion_date": "20261218",
   "champion_count": 173,
-  "augment_count": 235,
-  "generated": "2026-12-13",
+  "augment_count": 234,
+  "generated": "2026-12-19",
   "item_icons": {
    "1001": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1001_class_t1_bootsofspeed.png",
    "1004": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1004_class_t1_faeriecharm.png",
@@ -1029,16 +1029,16 @@ window.COOK_DATA = {
      "text": "Your healing and Health Regen deal 70% of the value magic damage to the nearest enemy champion.",
      "core": true,
      "icon": "icons/augments/circle-of-death.png",
-     "win_rate": 0.5235,
-     "pick_rate": 0.089,
-     "win_rank": 24,
+     "win_rate": 0.5237,
+     "pick_rate": 0.0892,
+     "win_rank": 23,
      "best_champions": [
       "DrMundo",
       "Swain",
       "Vladimir",
       "Trundle",
-      "Yuumi",
-      "Soraka"
+      "Soraka",
+      "Yuumi"
      ],
      "champion_is_best": false
     },
@@ -1049,16 +1049,16 @@ window.COOK_DATA = {
      "text": "Convert Bonus Attack Damage to Ability Power. Gain 15% Ability Power.",
      "core": true,
      "icon": "icons/augments/adapt.png",
-     "win_rate": 0.4916,
-     "pick_rate": 0.3515,
-     "win_rank": 132,
+     "win_rate": 0.4917,
+     "pick_rate": 0.3513,
+     "win_rank": 133,
      "best_champions": [
       "Karthus",
       "TwistedFate",
       "Kaisa",
       "Vladimir",
       "Teemo",
-      "Fizz"
+      "TahmKench"
      ],
      "champion_is_best": false
     },
@@ -1069,16 +1069,16 @@ window.COOK_DATA = {
      "text": "Gain Ability Power, 50% Movement Speed, and 20% Omnivamp based on missing Health. Spell casts cost 5% of your current Health. Max benefit at 30% Health.",
      "core": true,
      "icon": "icons/augments/ominous-pact.png",
-     "win_rate": 0.4883,
-     "pick_rate": 0.0787,
-     "win_rank": 146,
+     "win_rate": 0.4874,
+     "pick_rate": 0.0776,
+     "win_rank": 147,
      "best_champions": [
       "Vladimir",
       "Gwen",
       "Ryze",
-      "Lillia",
+      "Singed",
       "XinZhao",
-      "Singed"
+      "Kaisa"
      ],
      "champion_is_best": false
     }
@@ -1119,32 +1119,32 @@ window.COOK_DATA = {
     3111
    ],
    "champion_icon": "icons/champions/23.png",
-   "champion_win_rate": 0.5091,
-   "champion_pick_rate": 0.0713,
-   "champion_win_rank": 48,
-   "core_win_rate": 0.5011,
+   "champion_win_rate": 0.5093,
+   "champion_pick_rate": 0.0725,
+   "champion_win_rank": 50,
+   "core_win_rate": 0.5009,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1731,
+   "core_pick_rate": 0.1727,
    "sim": {
-    "dps": 172,
-    "survival": 0.062,
-    "best_dps": 790,
-    "best_survival": 0.027,
-    "pct_of_best": 0.217,
+    "dps": 289,
+    "survival": 0.009,
+    "best_dps": 1506,
+    "best_survival": 0.006,
+    "pct_of_best": 0.192,
     "best_items": [
      "Berserker's Greaves",
      "The Collector",
-     "Eclipse",
      "Essence Reaver",
      "Profane Hydra",
-     "Serylda's Grudge"
+     "Serylda's Grudge",
+     "Umbral Glaive"
     ],
     "best_augments": [
-     "Dashing",
+     "Surge Field",
      "Earthwake",
-     "Weapon of Destiny",
-     "The Boom and the Bass"
+     "Heavy Is The Crown",
+     "Ultimate Awakening"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1163,13 +1163,13 @@ window.COOK_DATA = {
      "text": "Your Attacks grant you 10 Movement Speed. Gain Attack Speed. The buff stacks and refreshes infinitely but lasts 5 seconds.",
      "core": true,
      "icon": "icons/augments/tap-dancer.png",
-     "win_rate": 0.4908,
-     "pick_rate": 0.1007,
+     "win_rate": 0.4911,
+     "pick_rate": 0.1011,
      "win_rank": 135,
      "best_champions": [
       "Jinx",
-      "Vayne",
       "Jhin",
+      "Vayne",
       "Caitlyn",
       "Senna",
       "Ashe"
@@ -1183,9 +1183,9 @@ window.COOK_DATA = {
      "text": "Gain 1% bonus damage per 10 Movement Speed more you have than the target.",
      "core": true,
      "icon": "icons/augments/don-t-blink.png",
-     "win_rate": 0.5129,
+     "win_rate": 0.5117,
      "pick_rate": 0.0522,
-     "win_rank": 52,
+     "win_rank": 55,
      "best_champions": [
       "Lillia",
       "Jhin",
@@ -1203,14 +1203,14 @@ window.COOK_DATA = {
      "text": "Shielding an ally grants Move Speed and Ghost decaying over 1.5 seconds. Cooldown per target: 1.5 seconds.",
      "core": true,
      "icon": "icons/augments/sound-barrier.png",
-     "win_rate": 0.5249,
-     "pick_rate": 0.0171,
-     "win_rank": 19,
+     "win_rate": 0.5239,
+     "pick_rate": 0.0175,
+     "win_rank": 22,
      "best_champions": [
       "Sona",
       "Yuumi",
-      "Seraphine",
       "Karma",
+      "Seraphine",
       "Janna",
       "Milio"
      ],
@@ -1223,8 +1223,8 @@ window.COOK_DATA = {
      "text": "Gain 100% Movement Speed and 15% Attack Speed for 4 seconds on takedown.",
      "core": false,
      "icon": "icons/augments/get-excited.png",
-     "win_rate": 0.4884,
-     "pick_rate": 0.1541,
+     "win_rate": 0.4878,
+     "pick_rate": 0.154,
      "win_rank": 145,
      "best_champions": [
       "Jinx",
@@ -1232,7 +1232,7 @@ window.COOK_DATA = {
       "MasterYi",
       "Vayne",
       "Caitlyn",
-      "Twitch"
+      "Yasuo"
      ],
      "champion_is_best": false
     }
@@ -1274,32 +1274,32 @@ window.COOK_DATA = {
     3009
    ],
    "champion_icon": "icons/champions/40.png",
-   "champion_win_rate": 0.5267,
-   "champion_pick_rate": 0.0239,
-   "champion_win_rank": 22,
-   "core_win_rate": 0.5095,
+   "champion_win_rate": 0.5395,
+   "champion_pick_rate": 0.0227,
+   "champion_win_rank": 14,
+   "core_win_rate": 0.5089,
    "tier": "Pure troll",
    "core_usual": 1,
-   "core_pick_rate": 0.0567,
+   "core_pick_rate": 0.0569,
    "sim": {
-    "dps": 108,
-    "survival": 0.072,
-    "best_dps": 635,
-    "best_survival": 0.05,
-    "pct_of_best": 0.17,
+    "dps": 166,
+    "survival": 0.008,
+    "best_dps": 1244,
+    "best_survival": 0.007,
+    "pct_of_best": 0.133,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Lich Bane",
      "Shadowflame",
+     "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
-     "Back To Basics",
-     "Glass Cannon",
-     "Forged By The Master",
-     "From Downtown"
+     "Ultimate Awakening",
+     "Tripleshot",
+     "From Downtown",
+     "Surge Field"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1318,9 +1318,9 @@ window.COOK_DATA = {
      "text": "After using a Dash, Blink, or Teleport Ability or exiting Stealth, gain 300 Movement Speed for 2 seconds.",
      "core": true,
      "icon": "icons/augments/shadow-runner.png",
-     "win_rate": 0.5236,
-     "pick_rate": 0.1916,
-     "win_rank": 22,
+     "win_rate": 0.5235,
+     "pick_rate": 0.1925,
+     "win_rank": 24,
      "best_champions": [
       "Shaco",
       "Vayne",
@@ -1338,16 +1338,16 @@ window.COOK_DATA = {
      "text": "Entering Brush regenerates a large amount of Health.",
      "core": true,
      "icon": "icons/augments/nature-is-healing.png",
-     "win_rate": 0.4718,
+     "win_rate": 0.4734,
      "pick_rate": 0.0512,
-     "win_rank": 203,
+     "win_rank": 202,
      "best_champions": [
       "DrMundo",
       "TahmKench",
       "Chogath",
       "Singed",
       "Maokai",
-      "Blitzcrank"
+      "Soraka"
      ],
      "champion_is_best": false
     },
@@ -1358,16 +1358,16 @@ window.COOK_DATA = {
      "text": "After healing or shielding your ally with the chosen ability, your next basic attack gains attack range, attack speed and deals bonus max Health magic damage.",
      "core": true,
      "icon": "icons/augments/mercy-s-strike.png",
-     "win_rate": 0.5116,
-     "pick_rate": 0.0223,
-     "win_rank": 57,
+     "win_rate": 0.5111,
+     "pick_rate": 0.0231,
+     "win_rank": 56,
      "best_champions": [
       "Sona",
       "Senna",
-      "Nami",
       "Soraka",
-      "Janna",
-      "Renata"
+      "Nami",
+      "Karma",
+      "Janna"
      ],
      "champion_is_best": false
     },
@@ -1378,9 +1378,9 @@ window.COOK_DATA = {
      "text": "Gain Attack Range and Attack Speed during Your chosen ability duration.",
      "core": true,
      "icon": "icons/augments/lil-extra-help.png",
-     "win_rate": 0.4863,
-     "pick_rate": 0.1263,
-     "win_rank": 155,
+     "win_rate": 0.4859,
+     "pick_rate": 0.128,
+     "win_rank": 157,
      "best_champions": [
       "Tristana",
       "Twitch",
@@ -1429,32 +1429,32 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/427.png",
-   "champion_win_rate": 0.5193,
-   "champion_pick_rate": 0.011,
-   "champion_win_rank": 33,
-   "core_win_rate": 0.4983,
+   "champion_win_rate": 0.5225,
+   "champion_pick_rate": 0.0117,
+   "champion_win_rank": 32,
+   "core_win_rate": 0.4985,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0978,
+   "core_pick_rate": 0.0987,
    "sim": {
-    "dps": 201,
-    "survival": 0.07,
-    "best_dps": 654,
-    "best_survival": 0.083,
-    "pct_of_best": 0.308,
+    "dps": 344,
+    "survival": 0.009,
+    "best_dps": 1492,
+    "best_survival": 0.007,
+    "pct_of_best": 0.23,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
-     "Cryptbloom",
      "Liandry's Torment",
-     "Lich Bane",
-     "Shadowflame"
+     "Rabadon's Deathcap",
+     "Shadowflame",
+     "Void Staff"
     ],
     "best_augments": [
-     "Glass Cannon",
+     "Ultimate Awakening",
      "Surge Field",
-     "Giant Slayer",
-     "Forged By The Master"
+     "Glass Cannon",
+     "Giant Slayer"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1473,16 +1473,16 @@ window.COOK_DATA = {
      "text": "After casting an Ability, your next Attack is faster, deals bonus magic damage, and grants you decaying Move Speed.",
      "core": true,
      "icon": "icons/augments/the-boom-and-the-bass.png",
-     "win_rate": 0.5391,
-     "pick_rate": 0.6058,
-     "win_rank": 12,
+     "win_rate": 0.5386,
+     "pick_rate": 0.6102,
+     "win_rank": 13,
      "best_champions": [
       "Yasuo",
       "Yone",
       "Hecarim",
+      "Jhin",
       "Fiora",
-      "Ezreal",
-      "Jhin"
+      "Ezreal"
      ],
      "champion_is_best": false
     },
@@ -1493,16 +1493,16 @@ window.COOK_DATA = {
      "text": "Your Spellblade effects deal additional damage and heal you for a percent of the target's health. Additionally, gain 250 Gold.",
      "core": true,
      "icon": "icons/augments/upgrade-sheen.png",
-     "win_rate": 0.4869,
-     "pick_rate": 0.1215,
-     "win_rank": 150,
+     "win_rate": 0.4877,
+     "pick_rate": 0.1199,
+     "win_rank": 146,
      "best_champions": [
       "Ezreal",
       "Smolder",
       "XinZhao",
-      "Fizz",
       "Ekko",
-      "Gangplank"
+      "Fizz",
+      "Corki"
      ],
      "champion_is_best": false
     },
@@ -1513,8 +1513,8 @@ window.COOK_DATA = {
      "text": "On-Hit reduce the cooldown of your abilities by 1.25 seconds.",
      "core": true,
      "icon": "icons/augments/mystic-punch.png",
-     "win_rate": 0.5232,
-     "pick_rate": 0.3175,
+     "win_rate": 0.5229,
+     "pick_rate": 0.3172,
      "win_rank": 25,
      "best_champions": [
       "Yasuo",
@@ -1533,13 +1533,13 @@ window.COOK_DATA = {
      "text": "Your Attacks also Burn enemies, dealing 0.4% max Health magic damage per second over 5 seconds. This Burn stacks infinitely.",
      "core": true,
      "icon": "icons/augments/firebrand.png",
-     "win_rate": 0.4754,
+     "win_rate": 0.4762,
      "pick_rate": 0.102,
-     "win_rank": 194,
+     "win_rank": 192,
      "best_champions": [
+      "Katarina",
       "Teemo",
       "Ashe",
-      "Katarina",
       "Kayle",
       "Twitch",
       "Vayne"
@@ -1583,32 +1583,32 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/44.png",
-   "champion_win_rate": 0.519,
-   "champion_pick_rate": 0.0132,
-   "champion_win_rank": 34,
-   "core_win_rate": 0.5061,
+   "champion_win_rate": 0.5176,
+   "champion_pick_rate": 0.0142,
+   "champion_win_rank": 36,
+   "core_win_rate": 0.5063,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.2867,
+   "core_pick_rate": 0.2873,
    "sim": {
-    "dps": 168,
-    "survival": 0.028,
-    "best_dps": 521,
-    "best_survival": 0.017,
-    "pct_of_best": 0.323,
+    "dps": 446,
+    "survival": 0.007,
+    "best_dps": 1089,
+    "best_survival": 0.006,
+    "pct_of_best": 0.409,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
+     "Lich Bane",
      "Shadowflame",
-     "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
-     "Slime Time",
+     "The Boom and the Bass",
+     "Scopiest Weapons",
      "Forged By The Master",
-     "Surge Field",
-     "FireFox"
+     "Surge Field"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1627,16 +1627,16 @@ window.COOK_DATA = {
      "text": "On Immobilizing or Grounding a champion, summon a comet that lands after a delay, dealing magic damage to nearby enemies.",
      "core": true,
      "icon": "icons/augments/cruelty.png",
-     "win_rate": 0.4915,
-     "pick_rate": 0.0832,
-     "win_rank": 133,
+     "win_rate": 0.4912,
+     "pick_rate": 0.083,
+     "win_rank": 134,
      "best_champions": [
       "Alistar",
-      "Maokai",
+      "Galio",
       "Nautilus",
       "Rell",
-      "Thresh",
-      "Leona"
+      "Leona",
+      "Thresh"
      ],
      "champion_is_best": false
     },
@@ -1647,9 +1647,9 @@ window.COOK_DATA = {
      "text": "Each time you Immobilize or Ground an enemy, gain a stack granting 10 Adaptive Force. Lose 50% stacks on death.",
      "core": true,
      "icon": "icons/augments/slap-around.png",
-     "win_rate": 0.5049,
-     "pick_rate": 0.1041,
-     "win_rank": 78,
+     "win_rate": 0.5042,
+     "pick_rate": 0.104,
+     "win_rank": 79,
      "best_champions": [
       "Morgana",
       "Maokai",
@@ -1667,16 +1667,16 @@ window.COOK_DATA = {
      "text": "Gain the Aftershock and Glacial Augment Keystone Runes. Aftershock: After Immobilizing an enemy champion, gain defenses and later deal a burst of magic damage around you. Glacial Augment: Immobilizing an enemy champion will spawn 3 glacial rays that Slow nearby enemies and reduce their damage to your allies.",
      "core": true,
      "icon": "icons/augments/impassable.png",
-     "win_rate": 0.4807,
-     "pick_rate": 0.041,
-     "win_rank": 177,
+     "win_rate": 0.4819,
+     "pick_rate": 0.0411,
+     "win_rank": 175,
      "best_champions": [
       "Thresh",
       "Nautilus",
       "Alistar",
+      "Galio",
       "Chogath",
-      "Leona",
-      "Maokai"
+      "Leona"
      ],
      "champion_is_best": false
     },
@@ -1687,16 +1687,16 @@ window.COOK_DATA = {
      "text": "Gain Shield after Immobilizing or Grounding an enemy champion.",
      "core": true,
      "icon": "icons/augments/courage-of-the-colossus.png",
-     "win_rate": 0.495,
-     "pick_rate": 0.0858,
-     "win_rank": 113,
+     "win_rate": 0.4951,
+     "pick_rate": 0.0862,
+     "win_rank": 114,
      "best_champions": [
       "Leona",
       "Thresh",
       "Nautilus",
-      "Maokai",
       "Alistar",
-      "Galio"
+      "Galio",
+      "Maokai"
      ],
      "champion_is_best": false
     }
@@ -1737,19 +1737,19 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/201.png",
-   "champion_win_rate": 0.4808,
-   "champion_pick_rate": 0.0177,
-   "champion_win_rank": 115,
-   "core_win_rate": 0.493,
+   "champion_win_rate": 0.4827,
+   "champion_pick_rate": 0.0168,
+   "champion_win_rank": 106,
+   "core_win_rate": 0.4931,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0785,
+   "core_pick_rate": 0.0786,
    "sim": {
-    "dps": 112,
-    "survival": 0.02,
-    "best_dps": 723,
-    "best_survival": 0.025,
-    "pct_of_best": 0.155,
+    "dps": 241,
+    "survival": 0.007,
+    "best_dps": 1342,
+    "best_survival": 0.006,
+    "pct_of_best": 0.179,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
@@ -1759,9 +1759,9 @@ window.COOK_DATA = {
      "Void Staff"
     ],
     "best_augments": [
-     "Third Times the Harm",
-     "Dashing",
+     "Surge Field",
      "The Boom and the Bass",
+     "Third Times the Harm",
      "Forged By The Master"
     ],
     "items_not_modeled": [],
@@ -1781,9 +1781,9 @@ window.COOK_DATA = {
      "text": "Using another Ability resets the cooldown of the chosen ability.",
      "core": true,
      "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4785,
-     "pick_rate": 0.1388,
-     "win_rank": 186,
+     "win_rate": 0.4772,
+     "pick_rate": 0.1383,
+     "win_rank": 190,
      "best_champions": [
       "Ryze",
       "Qiyana",
@@ -1801,16 +1801,16 @@ window.COOK_DATA = {
      "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
      "core": true,
      "icon": "icons/augments/earthwake.png",
-     "win_rate": 0.499,
-     "pick_rate": 0.0252,
+     "win_rate": 0.4985,
+     "pick_rate": 0.0255,
      "win_rank": 99,
      "best_champions": [
       "Yasuo",
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fizz",
-      "Fiora"
+      "Fiora",
+      "Fizz"
      ],
      "champion_is_best": false
     },
@@ -1821,16 +1821,16 @@ window.COOK_DATA = {
      "text": "On Immobilizing or Grounding a champion, summon a comet that lands after a delay, dealing magic damage to nearby enemies.",
      "core": true,
      "icon": "icons/augments/cruelty.png",
-     "win_rate": 0.4915,
-     "pick_rate": 0.0832,
-     "win_rank": 133,
+     "win_rate": 0.4912,
+     "pick_rate": 0.083,
+     "win_rank": 134,
      "best_champions": [
       "Alistar",
-      "Maokai",
+      "Galio",
       "Nautilus",
       "Rell",
-      "Thresh",
-      "Leona"
+      "Leona",
+      "Thresh"
      ],
      "champion_is_best": false
     },
@@ -1841,9 +1841,9 @@ window.COOK_DATA = {
      "text": "If a target Knocked Back by the chosen ability hits another champion, they are Knocked Up and dealt damage. When colliding with terrain, the Knock Up duration is extended and they are dealt bonus damage.",
      "core": true,
      "icon": "icons/augments/chain-reaction.png",
-     "win_rate": 0.4638,
-     "pick_rate": 0.0521,
-     "win_rank": 218,
+     "win_rate": 0.4619,
+     "pick_rate": 0.0511,
+     "win_rank": 220,
      "best_champions": [
       "Gragas",
       "LeeSin",
@@ -1892,32 +1892,32 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/133.png",
-   "champion_win_rate": 0.4649,
-   "champion_pick_rate": 0.0242,
+   "champion_win_rate": 0.4643,
+   "champion_pick_rate": 0.0259,
    "champion_win_rank": 150,
-   "core_win_rate": 0.4832,
+   "core_win_rate": 0.4822,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0748,
+   "core_pick_rate": 0.0745,
    "sim": {
-    "dps": 122,
-    "survival": 0.038,
-    "best_dps": 997,
-    "best_survival": 0.131,
-    "pct_of_best": 0.122,
+    "dps": 262,
+    "survival": 0.008,
+    "best_dps": 2389,
+    "best_survival": 0.015,
+    "pct_of_best": 0.11,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "Hexoptics C44",
      "Infinity Edge",
      "Lord Dominik's Regards",
+     "Runaan's Hurricane",
      "Yun Tal Wildarrows"
     ],
     "best_augments": [
      "Dual Wield",
-     "Scopiest Weapons",
      "Heavy Is The Crown",
-     "Glass Cannon"
+     "Glass Cannon",
+     "Scopiest Weapons"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1936,15 +1936,15 @@ window.COOK_DATA = {
      "text": "Your Flash has 3 charges. After 120 seconds, regain all charges.",
      "core": true,
      "icon": "icons/augments/flashy.png",
-     "win_rate": 0.4869,
-     "pick_rate": 0.1324,
-     "win_rank": 149,
+     "win_rate": 0.4866,
+     "pick_rate": 0.1327,
+     "win_rank": 153,
      "best_champions": [
       "Sett",
       "LeeSin",
       "Darius",
-      "Lucian",
       "Shaco",
+      "Lucian",
       "Pyke"
      ],
      "champion_is_best": false
@@ -1956,16 +1956,16 @@ window.COOK_DATA = {
      "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
      "core": true,
      "icon": "icons/augments/earthwake.png",
-     "win_rate": 0.499,
-     "pick_rate": 0.0252,
+     "win_rate": 0.4985,
+     "pick_rate": 0.0255,
      "win_rank": 99,
      "best_champions": [
       "Yasuo",
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fizz",
-      "Fiora"
+      "Fiora",
+      "Fizz"
      ],
      "champion_is_best": false
     },
@@ -1976,9 +1976,9 @@ window.COOK_DATA = {
      "text": "Makes you untargetable while you dash at and deal damage to enemies 8 times (deals 50% On-Hit damage).",
      "core": true,
      "icon": "icons/augments/blade-waltz.png",
-     "win_rate": 0.4896,
-     "pick_rate": 0.1035,
-     "win_rank": 139,
+     "win_rate": 0.4891,
+     "pick_rate": 0.105,
+     "win_rank": 141,
      "best_champions": [
       "Garen",
       "Fiora",
@@ -1996,16 +1996,16 @@ window.COOK_DATA = {
      "text": "Your Spellblade effects deal additional damage and heal you for a percent of the target's health. Additionally, gain 250 Gold.",
      "core": true,
      "icon": "icons/augments/upgrade-sheen.png",
-     "win_rate": 0.4869,
-     "pick_rate": 0.1215,
-     "win_rank": 150,
+     "win_rate": 0.4877,
+     "pick_rate": 0.1199,
+     "win_rank": 146,
      "best_champions": [
       "Ezreal",
       "Smolder",
       "XinZhao",
-      "Fizz",
       "Ekko",
-      "Gangplank"
+      "Fizz",
+      "Corki"
      ],
      "champion_is_best": false
     }
@@ -2046,19 +2046,19 @@ window.COOK_DATA = {
     3146
    ],
    "champion_icon": "icons/champions/142.png",
-   "champion_win_rate": 0.481,
-   "champion_pick_rate": 0.0227,
-   "champion_win_rank": 112,
-   "core_win_rate": 0.4906,
+   "champion_win_rate": 0.4786,
+   "champion_pick_rate": 0.0228,
+   "champion_win_rank": 119,
+   "core_win_rate": 0.4905,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0956,
+   "core_pick_rate": 0.0958,
    "sim": {
-    "dps": 192,
-    "survival": 0.149,
-    "best_dps": 848,
-    "best_survival": 0.052,
-    "pct_of_best": 0.226,
+    "dps": 340,
+    "survival": 0.015,
+    "best_dps": 2322,
+    "best_survival": 0.006,
+    "pct_of_best": 0.147,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
@@ -2068,10 +2068,10 @@ window.COOK_DATA = {
      "Void Staff"
     ],
     "best_augments": [
-     "Forged By The Master",
-     "From Downtown",
+     "Surge Field",
      "Glass Cannon",
-     "Surge Field"
+     "From Downtown",
+     "Forged By The Master"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2090,9 +2090,9 @@ window.COOK_DATA = {
      "text": "Using another Ability resets the cooldown of the chosen ability.",
      "core": true,
      "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4785,
-     "pick_rate": 0.1388,
-     "win_rank": 186,
+     "win_rate": 0.4772,
+     "pick_rate": 0.1383,
+     "win_rank": 190,
      "best_champions": [
       "Ryze",
       "Qiyana",
@@ -2110,16 +2110,16 @@ window.COOK_DATA = {
      "text": "Gain Ability Power, 50% Movement Speed, and 20% Omnivamp based on missing Health. Spell casts cost 5% of your current Health. Max benefit at 30% Health.",
      "core": true,
      "icon": "icons/augments/ominous-pact.png",
-     "win_rate": 0.4883,
-     "pick_rate": 0.0787,
-     "win_rank": 146,
+     "win_rate": 0.4874,
+     "pick_rate": 0.0776,
+     "win_rank": 147,
      "best_champions": [
       "Vladimir",
       "Gwen",
       "Ryze",
-      "Lillia",
+      "Singed",
       "XinZhao",
-      "Singed"
+      "Kaisa"
      ],
      "champion_is_best": false
     },
@@ -2130,14 +2130,14 @@ window.COOK_DATA = {
      "text": "Convert Ability Power to Bonus Attack Damage. Gain 15% Attack Damage.",
      "core": true,
      "icon": "icons/augments/escapade.png",
-     "win_rate": 0.5119,
-     "pick_rate": 0.1853,
-     "win_rank": 56,
+     "win_rate": 0.511,
+     "pick_rate": 0.1852,
+     "win_rank": 57,
      "best_champions": [
-      "Graves",
       "Jhin",
-      "Caitlyn",
+      "Graves",
       "Jayce",
+      "Caitlyn",
       "Lucian",
       "Yasuo"
      ],
@@ -2150,9 +2150,9 @@ window.COOK_DATA = {
      "text": "Snipe an enemy with a non-Ultimate Ability refunds 80% Cooldown (65% for periodic Abilities). Snipe - Damage enemies over 600 distance away",
      "core": true,
      "icon": "icons/augments/skilled-sniper.png",
-     "win_rate": 0.4835,
-     "pick_rate": 0.2572,
-     "win_rank": 169,
+     "win_rate": 0.4838,
+     "pick_rate": 0.2549,
+     "win_rank": 167,
      "best_champions": [
       "MissFortune",
       "Jayce",
@@ -2201,32 +2201,32 @@ window.COOK_DATA = {
     6672
    ],
    "champion_icon": "icons/champions/2.png",
-   "champion_win_rate": 0.4753,
-   "champion_pick_rate": 0.0186,
-   "champion_win_rank": 135,
-   "core_win_rate": 0.4905,
+   "champion_win_rate": 0.4737,
+   "champion_pick_rate": 0.0184,
+   "champion_win_rank": 137,
+   "core_win_rate": 0.4899,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.165,
+   "core_pick_rate": 0.164,
    "sim": {
-    "dps": 264,
-    "survival": 0.021,
-    "best_dps": 630,
-    "best_survival": 0.069,
-    "pct_of_best": 0.419,
+    "dps": 648,
+    "survival": 0.008,
+    "best_dps": 1856,
+    "best_survival": 0.011,
+    "pct_of_best": 0.349,
     "best_items": [
-     "Ionian Boots of Lucidity",
-     "Axiom Arc",
+     "Berserker's Greaves",
      "Blade of The Ruined King",
-     "Essence Reaver",
-     "Manamune",
-     "Serylda's Grudge"
+     "The Collector",
+     "Profane Hydra",
+     "Serylda's Grudge",
+     "Umbral Glaive"
     ],
     "best_augments": [
-     "Multishot",
-     "Giant Slayer",
      "Scopiest Weapons",
-     "The Boom and the Bass"
+     "Typhoon",
+     "The Boom and the Bass",
+     "Surge Field"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2245,16 +2245,16 @@ window.COOK_DATA = {
      "text": "Gain 100% Attack Speed. Increase Sword of Blossoming Dawn's healing to 250% when you attack enemy champions.",
      "core": true,
      "icon": "icons/augments/upgrade-sword-of-blossoming-dawn.png",
-     "win_rate": 0.4926,
-     "pick_rate": 0.0118,
-     "win_rank": 128,
+     "win_rate": 0.4968,
+     "pick_rate": 0.0122,
+     "win_rank": 109,
      "best_champions": [
       "Senna",
       "Sona",
       "Soraka",
       "Lulu",
-      "Seraphine",
-      "Renata"
+      "Janna",
+      "Milio"
      ],
      "champion_is_best": false
     },
@@ -2265,16 +2265,16 @@ window.COOK_DATA = {
      "text": "Healing or Shielding allied champions gathers Butterflies. After collecting Butterflies, damaging an enemy champion fires all of them to deal Magic damage.",
      "core": true,
      "icon": "icons/augments/enchanting-butterflies.png",
-     "win_rate": 0.549,
-     "pick_rate": 0.0771,
+     "win_rate": 0.5502,
+     "pick_rate": 0.0798,
      "win_rank": 3,
      "best_champions": [
       "Sona",
       "Yuumi",
       "Soraka",
-      "Seraphine",
       "Senna",
-      "Janna"
+      "Seraphine",
+      "Karma"
      ],
      "champion_is_best": false
     },
@@ -2285,16 +2285,16 @@ window.COOK_DATA = {
      "text": "Healing and Shielding allied champions builds up a Spirit Bomb. At max stacks, toss the bomb onto lowest Health ally to heal and shield them and nearby allies.",
      "core": true,
      "icon": "icons/augments/spirit-bomb.png",
-     "win_rate": 0.545,
-     "pick_rate": 0.039,
-     "win_rank": 6,
+     "win_rate": 0.5456,
+     "pick_rate": 0.0405,
+     "win_rank": 5,
      "best_champions": [
       "Sona",
       "Soraka",
       "Yuumi",
-      "Seraphine",
+      "Karma",
       "Janna",
-      "Karma"
+      "Senna"
      ],
      "champion_is_best": false
     },
@@ -2305,15 +2305,15 @@ window.COOK_DATA = {
      "text": "Healing or Shielding allies blesses them, causing their damage to fill you with devotion. When you have enough devotion, unleash a shockwave dealing magic damage and executes low health enemies.",
      "core": true,
      "icon": "icons/augments/empowered-by-the-faithful.png",
-     "win_rate": 0.4915,
-     "pick_rate": 0.0289,
-     "win_rank": 134,
+     "win_rate": 0.4938,
+     "pick_rate": 0.0297,
+     "win_rank": 123,
      "best_champions": [
       "Sona",
       "Soraka",
       "Yuumi",
-      "Seraphine",
       "Senna",
+      "Seraphine",
       "Janna"
      ],
      "champion_is_best": false
@@ -2355,32 +2355,32 @@ window.COOK_DATA = {
     3085
    ],
    "champion_icon": "icons/champions/895.png",
-   "champion_win_rate": 0.5216,
-   "champion_pick_rate": 0.0089,
-   "champion_win_rank": 31,
-   "core_win_rate": 0.5195,
+   "champion_win_rate": 0.5221,
+   "champion_pick_rate": 0.009,
+   "champion_win_rank": 33,
+   "core_win_rate": 0.5216,
    "tier": "Holds up",
    "core_usual": 0,
-   "core_pick_rate": 0.0392,
+   "core_pick_rate": 0.0406,
    "sim": {
-    "dps": 133,
-    "survival": 0.029,
-    "best_dps": 772,
-    "best_survival": 0.104,
-    "pct_of_best": 0.173,
+    "dps": 310,
+    "survival": 0.006,
+    "best_dps": 1730,
+    "best_survival": 0.009,
+    "pct_of_best": 0.179,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
      "The Collector",
-     "Essence Reaver",
-     "Navori Flickerblade",
+     "Kraken Slayer",
+     "Guinsoo's Rageblade",
      "Serylda's Grudge"
     ],
     "best_augments": [
-     "The Boom and the Bass",
+     "Typhoon",
      "Scopiest Weapons",
      "Third Times the Harm",
-     "Double Tap"
+     "Dual Wield"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2399,9 +2399,9 @@ window.COOK_DATA = {
      "text": "Snipe an enemy with a non-Ultimate Ability refunds 80% Cooldown (65% for periodic Abilities). Snipe - Damage enemies over 600 distance away",
      "core": true,
      "icon": "icons/augments/skilled-sniper.png",
-     "win_rate": 0.4835,
-     "pick_rate": 0.2572,
-     "win_rank": 169,
+     "win_rate": 0.4838,
+     "pick_rate": 0.2549,
+     "win_rank": 167,
      "best_champions": [
       "MissFortune",
       "Jayce",
@@ -2419,15 +2419,15 @@ window.COOK_DATA = {
      "text": "QUEST: Hit enemy Champions with the chosen ability times. REWARD: Fire additional missiles per Quest Level.",
      "core": true,
      "icon": "icons/augments/multishot.png",
-     "win_rate": 0.4588,
-     "pick_rate": 0.0571,
+     "win_rate": 0.4569,
+     "pick_rate": 0.0563,
      "win_rank": 225,
      "best_champions": [
       "Ashe",
       "Smolder",
       "Velkoz",
-      "Ekko",
       "Nidalee",
+      "Ekko",
       "Ezreal"
      ],
      "champion_is_best": false
@@ -2439,13 +2439,13 @@ window.COOK_DATA = {
      "text": "Your chosen ability missile splits into two on hit, at max Range, or when Recast. Additional target hit: Enemies take less damage if hit by the same spell.",
      "core": true,
      "icon": "icons/augments/spell-split.png",
-     "win_rate": 0.5025,
-     "pick_rate": 0.0795,
-     "win_rank": 85,
+     "win_rate": 0.5035,
+     "pick_rate": 0.0793,
+     "win_rank": 81,
      "best_champions": [
+      "Morgana",
       "Ashe",
       "Nidalee",
-      "Morgana",
       "Blitzcrank",
       "Ezreal",
       "Veigar"
@@ -2459,16 +2459,16 @@ window.COOK_DATA = {
      "text": "Dealing Ability damage fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage based on distance traveled.",
      "core": true,
      "icon": "icons/augments/magic-missile.png",
-     "win_rate": 0.4887,
-     "pick_rate": 0.2436,
+     "win_rate": 0.4885,
+     "pick_rate": 0.2424,
      "win_rank": 144,
      "best_champions": [
       "Brand",
       "MissFortune",
       "Teemo",
       "Morgana",
-      "Ziggs",
-      "Karthus"
+      "Karthus",
+      "Ziggs"
      ],
      "champion_is_best": false
     }
@@ -2497,31 +2497,31 @@ window.COOK_DATA = {
    ],
    "champion_icon": "icons/champions/421.png",
    "champion_win_rate": 0.4885,
-   "champion_pick_rate": 0.0095,
+   "champion_pick_rate": 0.0094,
    "champion_win_rank": 102,
-   "core_win_rate": 0.4834,
+   "core_win_rate": 0.4832,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1593,
+   "core_pick_rate": 0.1582,
    "sim": {
-    "dps": 96,
-    "survival": 0.013,
-    "best_dps": 529,
-    "best_survival": 0.044,
-    "pct_of_best": 0.181,
+    "dps": 279,
+    "survival": 0.005,
+    "best_dps": 1332,
+    "best_survival": 0.007,
+    "pct_of_best": 0.21,
     "best_items": [
-     "Berserker's Greaves",
+     "Ionian Boots of Lucidity",
      "Blade of The Ruined King",
-     "The Collector",
-     "Eclipse",
+     "Hubris",
+     "Profane Hydra",
      "Serylda's Grudge",
-     "Unending Despair"
+     "Umbral Glaive"
     ],
     "best_augments": [
      "Scopiest Weapons",
      "The Boom and the Bass",
-     "Bouncing Bees",
-     "Scopier Weapons"
+     "Typhoon",
+     "Bouncing Bees"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2540,9 +2540,9 @@ window.COOK_DATA = {
      "text": "Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).",
      "core": true,
      "icon": "icons/augments/ultimate-revolution.png",
-     "win_rate": 0.4608,
-     "pick_rate": 0.1988,
-     "win_rank": 222,
+     "win_rate": 0.4612,
+     "pick_rate": 0.198,
+     "win_rank": 221,
      "best_champions": [
       "Karthus",
       "Malphite",
@@ -2560,9 +2560,9 @@ window.COOK_DATA = {
      "text": "Gain 30 Ultimate Ability Haste. After using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
      "core": true,
      "icon": "icons/augments/ultimate-awakening.png",
-     "win_rate": 0.4802,
-     "pick_rate": 0.2133,
-     "win_rank": 180,
+     "win_rate": 0.4805,
+     "pick_rate": 0.2127,
+     "win_rank": 178,
      "best_champions": [
       "Hecarim",
       "Ashe",
@@ -2580,9 +2580,9 @@ window.COOK_DATA = {
      "text": "After casting your Ultimate, mark all enemies and store 40% of damage you deal to them. After 5 seconds, detonate the stored damage (8 second Cooldown).",
      "core": true,
      "icon": "icons/augments/it-s-killing-time.png",
-     "win_rate": 0.4649,
-     "pick_rate": 0.1994,
-     "win_rank": 216,
+     "win_rate": 0.4648,
+     "pick_rate": 0.2,
+     "win_rank": 217,
      "best_champions": [
       "Karthus",
       "Katarina",
@@ -2600,16 +2600,16 @@ window.COOK_DATA = {
      "text": "After casting your Ultimate, gain a 50% max Health Shield, 20% Omnivamp and 30% bonus Movement Speed for 10 seconds. (20 seconds Cooldown).",
      "core": true,
      "icon": "icons/augments/final-form.png",
-     "win_rate": 0.5017,
-     "pick_rate": 0.205,
-     "win_rank": 87,
+     "win_rate": 0.5007,
+     "pick_rate": 0.2047,
+     "win_rank": 92,
      "best_champions": [
       "Katarina",
       "Viego",
       "Aatrox",
       "Swain",
-      "Zed",
-      "Jayce"
+      "Jayce",
+      "Zed"
      ],
      "champion_is_best": false
     }
@@ -2650,32 +2650,32 @@ window.COOK_DATA = {
     4629
    ],
    "champion_icon": "icons/champions/72.png",
-   "champion_win_rate": 0.4747,
-   "champion_pick_rate": 0.0222,
+   "champion_win_rate": 0.4737,
+   "champion_pick_rate": 0.0212,
    "champion_win_rank": 137,
-   "core_win_rate": 0.4769,
+   "core_win_rate": 0.4768,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.2041,
+   "core_pick_rate": 0.2039,
    "sim": {
-    "dps": 430,
-    "survival": 0.021,
-    "best_dps": 1151,
-    "best_survival": 0.029,
-    "pct_of_best": 0.373,
+    "dps": 963,
+    "survival": 0.006,
+    "best_dps": 2450,
+    "best_survival": 0.006,
+    "pct_of_best": 0.393,
     "best_items": [
-     "Sorcerer's Shoes",
+     "Ionian Boots of Lucidity",
+     "Black Cleaver",
      "Blackfire Torch",
-     "Cryptbloom",
      "Liandry's Torment",
-     "Lich Bane",
-     "Spear of Shojin"
+     "Spear of Shojin",
+     "Trinity Force"
     ],
     "best_augments": [
-     "Rite of Ascension",
-     "Back To Basics",
-     "Weapon of Destiny",
-     "Giant Slayer"
+     "Surge Field",
+     "Gift of the Drowned",
+     "Scopiest Weapons",
+     "Back To Basics"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2694,16 +2694,16 @@ window.COOK_DATA = {
      "text": "Casting a spell refunds another random spell's cost by 30% of the original spell's Cooldown.",
      "core": true,
      "icon": "icons/augments/archmage.png",
-     "win_rate": 0.4762,
-     "pick_rate": 0.4079,
+     "win_rate": 0.4764,
+     "pick_rate": 0.4087,
      "win_rank": 191,
      "best_champions": [
       "Teemo",
       "MissFortune",
       "Ashe",
       "Zilean",
-      "Ezreal",
-      "Jayce"
+      "Jayce",
+      "Ezreal"
      ],
      "champion_is_best": false
     },
@@ -2714,9 +2714,9 @@ window.COOK_DATA = {
      "text": "Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).",
      "core": true,
      "icon": "icons/augments/ultimate-revolution.png",
-     "win_rate": 0.4608,
-     "pick_rate": 0.1988,
-     "win_rank": 222,
+     "win_rate": 0.4612,
+     "pick_rate": 0.198,
+     "win_rank": 221,
      "best_champions": [
       "Karthus",
       "Malphite",
@@ -2734,16 +2734,16 @@ window.COOK_DATA = {
      "text": "Gain a Shield for every second you spend Channeling.",
      "core": true,
      "icon": "icons/augments/don-t-change-the-channel.png",
-     "win_rate": 0.5039,
-     "pick_rate": 0.0455,
-     "win_rank": 81,
+     "win_rate": 0.5046,
+     "pick_rate": 0.0456,
+     "win_rank": 78,
      "best_champions": [
       "AurelionSol",
       "Katarina",
       "Varus",
       "Vladimir",
       "FiddleSticks",
-      "Nunu"
+      "Galio"
      ],
      "champion_is_best": false
     }
@@ -2784,31 +2784,31 @@ window.COOK_DATA = {
     4633
    ],
    "champion_icon": "icons/champions/39.png",
-   "champion_win_rate": 0.5011,
-   "champion_pick_rate": 0.0353,
-   "champion_win_rank": 61,
-   "core_win_rate": 0.4803,
+   "champion_win_rate": 0.5007,
+   "champion_pick_rate": 0.0362,
+   "champion_win_rank": 64,
+   "core_win_rate": 0.4807,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.2174,
    "sim": {
-    "dps": 226,
-    "survival": 0.032,
-    "best_dps": 1009,
-    "best_survival": 0.056,
-    "pct_of_best": 0.224,
+    "dps": 432,
+    "survival": 0.006,
+    "best_dps": 1848,
+    "best_survival": 0.006,
+    "pct_of_best": 0.234,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Lich Bane",
+     "Nashor's Tooth",
      "Rabadon's Deathcap",
      "Void Staff"
     ],
     "best_augments": [
+     "Ultimate Awakening",
      "Take'em Down Down Down",
      "Forged By The Master",
-     "Dashing",
      "The Boom and the Bass"
     ],
     "items_not_modeled": [],
@@ -2841,8 +2841,8 @@ window.COOK_DATA = {
      "text": "On-Hit reduce the cooldown of your abilities by 1.25 seconds.",
      "core": true,
      "icon": "icons/augments/mystic-punch.png",
-     "win_rate": 0.5232,
-     "pick_rate": 0.3175,
+     "win_rate": 0.5229,
+     "pick_rate": 0.3172,
      "win_rank": 25,
      "best_champions": [
       "Yasuo",
@@ -2861,9 +2861,9 @@ window.COOK_DATA = {
      "text": "Gain Attack Range and Attack Speed during Your chosen ability duration.",
      "core": true,
      "icon": "icons/augments/lil-extra-help.png",
-     "win_rate": 0.4863,
-     "pick_rate": 0.1263,
-     "win_rank": 155,
+     "win_rate": 0.4859,
+     "pick_rate": 0.128,
+     "win_rank": 157,
      "best_champions": [
       "Tristana",
       "Twitch",
@@ -2881,8 +2881,8 @@ window.COOK_DATA = {
      "text": "Attacks during the chosen ability gouge your target with Nails. Nails accumulate damage, execute, and grant Movement Speed upon expiration.",
      "core": true,
      "icon": "icons/augments/pin-cushion.png",
-     "win_rate": 0.4532,
-     "pick_rate": 0.0429,
+     "win_rate": 0.4536,
+     "pick_rate": 0.0434,
      "win_rank": 230,
      "best_champions": [
       "Twitch",
@@ -2890,7 +2890,7 @@ window.COOK_DATA = {
       "Tristana",
       "Vayne",
       "Yunara",
-      "Sivir"
+      "Sett"
      ],
      "champion_is_best": false
     }
@@ -2918,32 +2918,32 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/240.png",
-   "champion_win_rate": 0.4936,
+   "champion_win_rate": 0.4969,
    "champion_pick_rate": 0.0112,
-   "champion_win_rank": 88,
-   "core_win_rate": 0.4876,
+   "champion_win_rank": 80,
+   "core_win_rate": 0.4875,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1622,
+   "core_pick_rate": 0.1629,
    "sim": {
-    "dps": 334,
-    "survival": 0.015,
-    "best_dps": 880,
-    "best_survival": 0.018,
-    "pct_of_best": 0.379,
+    "dps": 764,
+    "survival": 0.005,
+    "best_dps": 2123,
+    "best_survival": 0.005,
+    "pct_of_best": 0.36,
     "best_items": [
      "Berserker's Greaves",
      "Axiom Arc",
-     "Hubris",
      "Profane Hydra",
      "Serylda's Grudge",
-     "Umbral Glaive"
+     "Umbral Glaive",
+     "Youmuu's Ghostblade"
     ],
     "best_augments": [
      "Surge Field",
+     "The Boom and the Bass",
      "Archmage",
-     "Weapon of Destiny",
-     "Giant Slayer"
+     "Back To Basics"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2962,9 +2962,9 @@ window.COOK_DATA = {
      "text": "Healing or Shielding an allied champion with the chosen ability casts that spell again on 2 other nearby allied champions. Heals and Shields are effective. The power of friendship!",
      "core": true,
      "icon": "icons/augments/group-hug.png",
-     "win_rate": 0.5236,
-     "pick_rate": 0.0149,
-     "win_rank": 23,
+     "win_rate": 0.5249,
+     "pick_rate": 0.0154,
+     "win_rank": 18,
      "best_champions": [
       "Morgana",
       "Yuumi",
@@ -2982,9 +2982,9 @@ window.COOK_DATA = {
      "text": "Using another Ability resets the cooldown of the chosen ability.",
      "core": true,
      "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4785,
-     "pick_rate": 0.1388,
-     "win_rank": 186,
+     "win_rate": 0.4772,
+     "pick_rate": 0.1383,
+     "win_rank": 190,
      "best_champions": [
       "Ryze",
       "Qiyana",
@@ -3002,14 +3002,14 @@ window.COOK_DATA = {
      "text": "Shielding an ally grants Move Speed and Ghost decaying over 1.5 seconds. Cooldown per target: 1.5 seconds.",
      "core": true,
      "icon": "icons/augments/sound-barrier.png",
-     "win_rate": 0.5249,
-     "pick_rate": 0.0171,
-     "win_rank": 19,
+     "win_rate": 0.5239,
+     "pick_rate": 0.0175,
+     "win_rank": 22,
      "best_champions": [
       "Sona",
       "Yuumi",
-      "Seraphine",
       "Karma",
+      "Seraphine",
       "Janna",
       "Milio"
      ],
@@ -3022,15 +3022,15 @@ window.COOK_DATA = {
      "text": "Your Abilities mark enemies, causing them to take additional magic damage from your ally's next Attack or Ability.",
      "core": true,
      "icon": "icons/augments/searing-dawn.png",
-     "win_rate": 0.4859,
-     "pick_rate": 0.0307,
-     "win_rank": 156,
+     "win_rate": 0.4871,
+     "pick_rate": 0.0306,
+     "win_rank": 150,
      "best_champions": [
       "Ashe",
       "Morgana",
       "AurelionSol",
-      "Seraphine",
       "TwistedFate",
+      "Seraphine",
       "TahmKench"
      ],
      "champion_is_best": false
@@ -3072,32 +3072,32 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/1.png",
-   "champion_win_rate": 0.4961,
-   "champion_pick_rate": 0.0219,
-   "champion_win_rank": 81,
-   "core_win_rate": 0.5032,
+   "champion_win_rate": 0.4973,
+   "champion_pick_rate": 0.0222,
+   "champion_win_rank": 76,
+   "core_win_rate": 0.5033,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0504,
+   "core_pick_rate": 0.0505,
    "sim": {
-    "dps": 139,
-    "survival": 0.05,
-    "best_dps": 808,
-    "best_survival": 0.099,
-    "pct_of_best": 0.172,
+    "dps": 242,
+    "survival": 0.008,
+    "best_dps": 1840,
+    "best_survival": 0.007,
+    "pct_of_best": 0.132,
     "best_items": [
      "Sorcerer's Shoes",
-     "Archangel's Staff",
      "Blackfire Torch",
      "Liandry's Torment",
+     "Rabadon's Deathcap",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
-     "Back To Basics",
-     "From Downtown",
-     "Giant Slayer",
-     "Weapon of Destiny"
+     "Surge Field",
+     "Glass Cannon",
+     "Tripleshot",
+     "From Downtown"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3116,16 +3116,16 @@ window.COOK_DATA = {
      "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
      "core": true,
      "icon": "icons/augments/earthwake.png",
-     "win_rate": 0.499,
-     "pick_rate": 0.0252,
+     "win_rate": 0.4985,
+     "pick_rate": 0.0255,
      "win_rank": 99,
      "best_champions": [
       "Yasuo",
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fizz",
-      "Fiora"
+      "Fiora",
+      "Fizz"
      ],
      "champion_is_best": false
     },
@@ -3136,15 +3136,15 @@ window.COOK_DATA = {
      "text": "Immobilizing or Grounding enemy champions with the chosen ability deals extra damage and heals you.",
      "core": true,
      "icon": "icons/augments/ravenous-bind.png",
-     "win_rate": 0.4962,
-     "pick_rate": 0.1893,
-     "win_rank": 109,
+     "win_rate": 0.4964,
+     "pick_rate": 0.191,
+     "win_rank": 111,
      "best_champions": [
       "Trundle",
       "Aatrox",
       "Swain",
       "Chogath",
-      "Maokai",
+      "Alistar",
       "Thresh"
      ],
      "champion_is_best": false
@@ -3156,16 +3156,16 @@ window.COOK_DATA = {
      "text": "On Immobilizing or Grounding a champion, summon a comet that lands after a delay, dealing magic damage to nearby enemies.",
      "core": true,
      "icon": "icons/augments/cruelty.png",
-     "win_rate": 0.4915,
-     "pick_rate": 0.0832,
-     "win_rank": 133,
+     "win_rate": 0.4912,
+     "pick_rate": 0.083,
+     "win_rank": 134,
      "best_champions": [
       "Alistar",
-      "Maokai",
+      "Galio",
       "Nautilus",
       "Rell",
-      "Thresh",
-      "Leona"
+      "Leona",
+      "Thresh"
      ],
      "champion_is_best": false
     },
@@ -3177,15 +3177,15 @@ window.COOK_DATA = {
      "core": true,
      "icon": "icons/augments/slime-time.png",
      "win_rate": 0.5318,
-     "pick_rate": 0.0772,
+     "pick_rate": 0.0759,
      "win_rank": 15,
      "best_champions": [
       "DrMundo",
       "TahmKench",
       "Swain",
       "Thresh",
-      "Maokai",
-      "Chogath"
+      "Galio",
+      "Maokai"
      ],
      "champion_is_best": false
     }
@@ -3226,19 +3226,19 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/154.png",
-   "champion_win_rate": 0.4604,
-   "champion_pick_rate": 0.0176,
-   "champion_win_rank": 156,
-   "core_win_rate": 0.5046,
+   "champion_win_rate": 0.4583,
+   "champion_pick_rate": 0.0179,
+   "champion_win_rank": 155,
+   "core_win_rate": 0.5045,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0937,
+   "core_pick_rate": 0.0939,
    "sim": {
-    "dps": 582,
-    "survival": 0.048,
-    "best_dps": 1129,
-    "best_survival": 0.037,
-    "pct_of_best": 0.515,
+    "dps": 1030,
+    "survival": 0.01,
+    "best_dps": 2188,
+    "best_survival": 0.015,
+    "pct_of_best": 0.471,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
@@ -3248,10 +3248,10 @@ window.COOK_DATA = {
      "Void Staff"
     ],
     "best_augments": [
-     "Rite of Ascension",
+     "Eureka",
      "Back To Basics",
-     "Giant Slayer",
-     "Heavy Is The Crown"
+     "Surge Field",
+     "Ominous Pact"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3270,12 +3270,12 @@ window.COOK_DATA = {
      "text": "Permanently gain 1 Ability Power when you damage enemy champions with Abilities. If taken as your second Augment, starts with 40 Ability Power. You have gained AP. Veigar would be proud!",
      "core": true,
      "icon": "icons/augments/phenomenal-evil.png",
-     "win_rate": 0.5063,
-     "pick_rate": 0.2951,
-     "win_rank": 75,
+     "win_rate": 0.5066,
+     "pick_rate": 0.2936,
+     "win_rank": 71,
      "best_champions": [
-      "AurelionSol",
       "Karthus",
+      "AurelionSol",
       "Brand",
       "Ryze",
       "Morgana",
@@ -3290,14 +3290,14 @@ window.COOK_DATA = {
      "text": "Your Attacks deal additional physical damage equal to 75% Ability Power.",
      "core": true,
      "icon": "icons/augments/marksmage.png",
-     "win_rate": 0.4986,
-     "pick_rate": 0.194,
-     "win_rank": 102,
+     "win_rate": 0.4968,
+     "pick_rate": 0.1911,
+     "win_rank": 108,
      "best_champions": [
       "Kayle",
       "Sylas",
-      "Fizz",
       "Ekko",
+      "Fizz",
       "Kaisa",
       "Gwen"
      ],
@@ -3310,13 +3310,13 @@ window.COOK_DATA = {
      "text": "On ability damage, fire missiles that deal magic damage each. Gain 25% Critical Strike Chance.",
      "core": true,
      "icon": "icons/augments/twin-fire.png",
-     "win_rate": 0.4929,
-     "pick_rate": 0.276,
-     "win_rank": 125,
+     "win_rate": 0.4928,
+     "pick_rate": 0.2735,
+     "win_rank": 129,
      "best_champions": [
       "MissFortune",
-      "Ezreal",
       "Smolder",
+      "Ezreal",
       "Brand",
       "TwistedFate",
       "Kaisa"
@@ -3330,16 +3330,16 @@ window.COOK_DATA = {
      "text": "Dealing Ability damage fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage based on distance traveled.",
      "core": true,
      "icon": "icons/augments/magic-missile.png",
-     "win_rate": 0.4887,
-     "pick_rate": 0.2436,
+     "win_rate": 0.4885,
+     "pick_rate": 0.2424,
      "win_rank": 144,
      "best_champions": [
       "Brand",
       "MissFortune",
       "Teemo",
       "Morgana",
-      "Ziggs",
-      "Karthus"
+      "Karthus",
+      "Ziggs"
      ],
      "champion_is_best": false
     }
@@ -3367,31 +3367,31 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/221.png",
-   "champion_win_rate": 0.4693,
+   "champion_win_rate": 0.4682,
    "champion_pick_rate": 0.0177,
    "champion_win_rank": 147,
-   "core_win_rate": 0.4966,
+   "core_win_rate": 0.4962,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.2522,
+   "core_pick_rate": 0.2501,
    "sim": {
-    "dps": 252,
-    "survival": 0.035,
-    "best_dps": 768,
-    "best_survival": 0.069,
-    "pct_of_best": 0.329,
+    "dps": 512,
+    "survival": 0.007,
+    "best_dps": 1626,
+    "best_survival": 0.008,
+    "pct_of_best": 0.315,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "Hexoptics C44",
      "Infinity Edge",
      "Lord Dominik's Regards",
+     "Runaan's Hurricane",
      "Yun Tal Wildarrows"
     ],
     "best_augments": [
-     "Bouncing Bees",
      "Glass Cannon",
-     "Big Shot",
+     "Bouncing Bees",
+     "Surge Field",
      "Heavy Is The Crown"
     ],
     "items_not_modeled": [],
@@ -3411,16 +3411,16 @@ window.COOK_DATA = {
      "text": "Gain Shield after Immobilizing or Grounding an enemy champion.",
      "core": true,
      "icon": "icons/augments/courage-of-the-colossus.png",
-     "win_rate": 0.495,
-     "pick_rate": 0.0858,
-     "win_rank": 113,
+     "win_rate": 0.4951,
+     "pick_rate": 0.0862,
+     "win_rank": 114,
      "best_champions": [
       "Leona",
       "Thresh",
       "Nautilus",
-      "Maokai",
       "Alistar",
-      "Galio"
+      "Galio",
+      "Maokai"
      ],
      "champion_is_best": false
     },
@@ -3431,7 +3431,7 @@ window.COOK_DATA = {
      "text": "Immobilizing an enemy champion grants 30 max Health. If taken as your second Augment, starts with Health.",
      "core": true,
      "icon": "icons/augments/soul-eater.png",
-     "win_rate": 0.5237,
+     "win_rate": 0.524,
      "pick_rate": 0.0795,
      "win_rank": 21,
      "best_champions": [
@@ -3451,16 +3451,16 @@ window.COOK_DATA = {
      "text": "Gain the Aftershock and Glacial Augment Keystone Runes. Aftershock: After Immobilizing an enemy champion, gain defenses and later deal a burst of magic damage around you. Glacial Augment: Immobilizing an enemy champion will spawn 3 glacial rays that Slow nearby enemies and reduce their damage to your allies.",
      "core": true,
      "icon": "icons/augments/impassable.png",
-     "win_rate": 0.4807,
-     "pick_rate": 0.041,
-     "win_rank": 177,
+     "win_rate": 0.4819,
+     "pick_rate": 0.0411,
+     "win_rank": 175,
      "best_champions": [
       "Thresh",
       "Nautilus",
       "Alistar",
+      "Galio",
       "Chogath",
-      "Leona",
-      "Maokai"
+      "Leona"
      ],
      "champion_is_best": false
     },
@@ -3471,16 +3471,16 @@ window.COOK_DATA = {
      "text": "On Immobilizing or Grounding a champion, summon a comet that lands after a delay, dealing magic damage to nearby enemies.",
      "core": true,
      "icon": "icons/augments/cruelty.png",
-     "win_rate": 0.4915,
-     "pick_rate": 0.0832,
-     "win_rank": 133,
+     "win_rate": 0.4912,
+     "pick_rate": 0.083,
+     "win_rank": 134,
      "best_champions": [
       "Alistar",
-      "Maokai",
+      "Galio",
       "Nautilus",
       "Rell",
-      "Thresh",
-      "Leona"
+      "Leona",
+      "Thresh"
      ],
      "champion_is_best": false
     }
@@ -3521,32 +3521,32 @@ window.COOK_DATA = {
     2502
    ],
    "champion_icon": "icons/champions/60.png",
-   "champion_win_rate": 0.4778,
+   "champion_win_rate": 0.4786,
    "champion_pick_rate": 0.0111,
-   "champion_win_rank": 127,
-   "core_win_rate": 0.4977,
+   "champion_win_rank": 119,
+   "core_win_rate": 0.498,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0724,
+   "core_pick_rate": 0.0725,
    "sim": {
-    "dps": 113,
-    "survival": 0.306,
-    "best_dps": 790,
-    "best_survival": 0.048,
-    "pct_of_best": 0.143,
+    "dps": 213,
+    "survival": 0.053,
+    "best_dps": 2100,
+    "best_survival": 0.007,
+    "pct_of_best": 0.102,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Lich Bane",
+     "Rabadon's Deathcap",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
-     "Eureka",
-     "Ominous Pact",
+     "Surge Field",
      "Glass Cannon",
-     "Heavy Is The Crown"
+     "Archmage",
+     "Tripleshot"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3565,13 +3565,13 @@ window.COOK_DATA = {
      "text": "When you use the chosen ability, dash towards your cursor.",
      "core": true,
      "icon": "icons/augments/quickstep.png",
-     "win_rate": 0.4634,
-     "pick_rate": 0.0653,
-     "win_rank": 219,
+     "win_rate": 0.4626,
+     "pick_rate": 0.0662,
+     "win_rank": 218,
      "best_champions": [
       "Sett",
-      "Darius",
       "Hecarim",
+      "Darius",
       "Garen",
       "Lillia",
       "Trundle"
@@ -3585,9 +3585,9 @@ window.COOK_DATA = {
      "text": "After using a Dash, Blink, or Teleport Ability or exiting Stealth, gain 300 Movement Speed for 2 seconds.",
      "core": true,
      "icon": "icons/augments/shadow-runner.png",
-     "win_rate": 0.5236,
-     "pick_rate": 0.1916,
-     "win_rank": 22,
+     "win_rate": 0.5235,
+     "pick_rate": 0.1925,
+     "win_rank": 24,
      "best_champions": [
       "Shaco",
       "Vayne",
@@ -3605,9 +3605,9 @@ window.COOK_DATA = {
      "text": "Gain 1% bonus damage per 10 Movement Speed more you have than the target.",
      "core": true,
      "icon": "icons/augments/don-t-blink.png",
-     "win_rate": 0.5129,
+     "win_rate": 0.5117,
      "pick_rate": 0.0522,
-     "win_rank": 52,
+     "win_rank": 55,
      "best_champions": [
       "Lillia",
       "Jhin",
@@ -3625,16 +3625,16 @@ window.COOK_DATA = {
      "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
      "core": true,
      "icon": "icons/augments/earthwake.png",
-     "win_rate": 0.499,
-     "pick_rate": 0.0252,
+     "win_rate": 0.4985,
+     "pick_rate": 0.0255,
      "win_rank": 99,
      "best_champions": [
       "Yasuo",
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fizz",
-      "Fiora"
+      "Fiora",
+      "Fizz"
      ],
      "champion_is_best": false
     }
@@ -3663,31 +3663,31 @@ window.COOK_DATA = {
    ],
    "champion_icon": "icons/champions/69.png",
    "champion_win_rate": 0.457,
-   "champion_pick_rate": 0.0191,
-   "champion_win_rank": 161,
-   "core_win_rate": 0.4997,
+   "champion_pick_rate": 0.0189,
+   "champion_win_rank": 158,
+   "core_win_rate": 0.4991,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0836,
+   "core_pick_rate": 0.0841,
    "sim": {
-    "dps": 181,
-    "survival": 0.126,
-    "best_dps": 1200,
-    "best_survival": 0.105,
+    "dps": 417,
+    "survival": 0.01,
+    "best_dps": 2761,
+    "best_survival": 0.006,
     "pct_of_best": 0.151,
     "best_items": [
      "Sorcerer's Shoes",
+     "Archangel's Staff",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Rabadon's Deathcap",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
+     "Tripleshot",
+     "Back To Basics",
      "From Downtown",
-     "Glass Cannon",
-     "Forged By The Master",
-     "Weapon of Destiny"
+     "Glass Cannon"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3706,16 +3706,16 @@ window.COOK_DATA = {
      "text": "You are now melee. Gain 24% Attack Damage, 24% Health, 20% Attack Speed, 20% Lifesteal, and 20% Move Speed (each further increased based on Attack Range lost).",
      "core": true,
      "icon": "icons/augments/draw-your-sword.png",
-     "win_rate": 0.5811,
-     "pick_rate": 0.1526,
+     "win_rate": 0.5798,
+     "pick_rate": 0.1532,
      "win_rank": 2,
      "best_champions": [
       "Graves",
       "Caitlyn",
       "Corki",
-      "Ezreal",
       "Lucian",
-      "Draven"
+      "Draven",
+      "Ezreal"
      ],
      "champion_is_best": false
     },
@@ -3726,13 +3726,13 @@ window.COOK_DATA = {
      "text": "Attack Damage is convertedinto Attack Speed. Attacks deal bonus magic damage On-Hit.",
      "core": true,
      "icon": "icons/augments/tickle-monster.png",
-     "win_rate": 0.4602,
-     "pick_rate": 0.085,
-     "win_rank": 223,
+     "win_rate": 0.4612,
+     "pick_rate": 0.0853,
+     "win_rank": 222,
      "best_champions": [
       "Vayne",
-      "XinZhao",
       "Kayle",
+      "XinZhao",
       "Ashe",
       "Belveth",
       "KogMaw"
@@ -3746,9 +3746,9 @@ window.COOK_DATA = {
      "text": "Your Abilities apply On-Hit effects. 1 second Cooldown per target.",
      "core": true,
      "icon": "icons/augments/ethereal-weapon.png",
-     "win_rate": 0.508,
-     "pick_rate": 0.4959,
-     "win_rank": 65,
+     "win_rate": 0.5083,
+     "pick_rate": 0.4922,
+     "win_rank": 64,
      "best_champions": [
       "Kaisa",
       "Teemo",
@@ -3766,9 +3766,9 @@ window.COOK_DATA = {
      "text": "Your Attacks grant you stacking Ability Power and your Abilities that damage enemies grant you Attack Damage.",
      "core": true,
      "icon": "icons/augments/master-of-duality.png",
-     "win_rate": 0.4942,
-     "pick_rate": 0.105,
-     "win_rank": 117,
+     "win_rate": 0.4947,
+     "pick_rate": 0.1052,
+     "win_rank": 115,
      "best_champions": [
       "XinZhao",
       "Kayle",
@@ -3803,32 +3803,32 @@ window.COOK_DATA = {
     3302
    ],
    "champion_icon": "icons/champions/268.png",
-   "champion_win_rate": 0.4791,
-   "champion_pick_rate": 0.0259,
-   "champion_win_rank": 123,
-   "core_win_rate": 0.5109,
+   "champion_win_rate": 0.4799,
+   "champion_pick_rate": 0.0247,
+   "champion_win_rank": 117,
+   "core_win_rate": 0.511,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.2096,
+   "core_pick_rate": 0.209,
    "sim": {
-    "dps": 404,
-    "survival": 0.067,
-    "best_dps": 1019,
-    "best_survival": 0.075,
-    "pct_of_best": 0.396,
+    "dps": 947,
+    "survival": 0.01,
+    "best_dps": 2034,
+    "best_survival": 0.007,
+    "pct_of_best": 0.465,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Lich Bane",
      "Rabadon's Deathcap",
+     "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
-     "Rite of Ascension",
+     "Surge Field",
+     "Back To Basics",
      "Glass Cannon",
-     "Heavy Is The Crown",
-     "Weapon of Destiny"
+     "Skilled Sniper"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3847,9 +3847,9 @@ window.COOK_DATA = {
      "text": "Your Mana costs double. Your Ability Heals, Shields, and damage are more effective.",
      "core": true,
      "icon": "icons/augments/overflow.png",
-     "win_rate": 0.5055,
-     "pick_rate": 0.1012,
-     "win_rank": 77,
+     "win_rate": 0.5059,
+     "pick_rate": 0.1005,
+     "win_rank": 73,
      "best_champions": [
       "Ryze",
       "Ezreal",
@@ -3867,13 +3867,13 @@ window.COOK_DATA = {
      "text": "Gain of the Mana you spend as a Shield for 1.5 seconds. Shields up to",
      "core": true,
      "icon": "icons/augments/blue-barrier.png",
-     "win_rate": 0.541,
-     "pick_rate": 0.0928,
+     "win_rate": 0.5415,
+     "pick_rate": 0.0921,
      "win_rank": 10,
      "best_champions": [
       "Ryze",
-      "Kassadin",
       "Sona",
+      "Kassadin",
       "Ezreal",
       "AurelionSol",
       "Sylas"
@@ -3887,15 +3887,15 @@ window.COOK_DATA = {
      "text": "Gain Adaptive Force for 3 seconds when you gain a Shield (5 seconds Cooldown).",
      "core": true,
      "icon": "icons/augments/mighty-shield.png",
-     "win_rate": 0.4987,
-     "pick_rate": 0.0219,
-     "win_rank": 101,
+     "win_rate": 0.4974,
+     "pick_rate": 0.0223,
+     "win_rank": 104,
      "best_champions": [
       "Yasuo",
       "Yone",
-      "Rumble",
       "Nautilus",
-      "Mordekaiser",
+      "Rumble",
+      "Shen",
       "Karma"
      ],
      "champion_is_best": false
@@ -3907,16 +3907,16 @@ window.COOK_DATA = {
      "text": "Gain the Ocean Soul, granting high Health and Mana Regen after damaging enemies.",
      "core": true,
      "icon": "icons/augments/ocean-soul.png",
-     "win_rate": 0.5074,
-     "pick_rate": 0.1167,
-     "win_rank": 67,
+     "win_rate": 0.5075,
+     "pick_rate": 0.1166,
+     "win_rank": 66,
      "best_champions": [
-      "TwistedFate",
       "Morgana",
+      "TwistedFate",
       "TahmKench",
       "Swain",
-      "Brand",
-      "Xerath"
+      "Xerath",
+      "Brand"
      ],
      "champion_is_best": false
     }
@@ -3944,19 +3944,19 @@ window.COOK_DATA = {
     3111
    ],
    "champion_icon": "icons/champions/34.png",
-   "champion_win_rate": 0.4469,
-   "champion_pick_rate": 0.0269,
+   "champion_win_rate": 0.4438,
+   "champion_pick_rate": 0.0285,
    "champion_win_rank": 170,
    "core_win_rate": 0.5131,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0832,
+   "core_pick_rate": 0.0829,
    "sim": {
-    "dps": 178,
-    "survival": 0.505,
-    "best_dps": 797,
-    "best_survival": 0.081,
-    "pct_of_best": 0.224,
+    "dps": 336,
+    "survival": 0.084,
+    "best_dps": 1684,
+    "best_survival": 0.007,
+    "pct_of_best": 0.2,
     "best_items": [
      "Sorcerer's Shoes",
      "Archangel's Staff",
@@ -3966,10 +3966,10 @@ window.COOK_DATA = {
      "Void Staff"
     ],
     "best_augments": [
-     "Back To Basics",
-     "Weapon of Destiny",
-     "Giant Slayer",
-     "Glass Cannon"
+     "Ultimate Awakening",
+     "Surge Field",
+     "Glass Cannon",
+     "Tripleshot"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3988,13 +3988,13 @@ window.COOK_DATA = {
      "text": "Your Attacks also Burn enemies, dealing 0.4% max Health magic damage per second over 5 seconds. This Burn stacks infinitely.",
      "core": true,
      "icon": "icons/augments/firebrand.png",
-     "win_rate": 0.4754,
+     "win_rate": 0.4762,
      "pick_rate": 0.102,
-     "win_rank": 194,
+     "win_rank": 192,
      "best_champions": [
+      "Katarina",
       "Teemo",
       "Ashe",
-      "Katarina",
       "Kayle",
       "Twitch",
       "Vayne"
@@ -4008,8 +4008,8 @@ window.COOK_DATA = {
      "text": "On-Hit reduce the cooldown of your abilities by 1.25 seconds.",
      "core": true,
      "icon": "icons/augments/mystic-punch.png",
-     "win_rate": 0.5232,
-     "pick_rate": 0.3175,
+     "win_rate": 0.5229,
+     "pick_rate": 0.3172,
      "win_rank": 25,
      "best_champions": [
       "Yasuo",
@@ -4028,16 +4028,16 @@ window.COOK_DATA = {
      "text": "After casting an Ability, your next Attack is faster, deals bonus magic damage, and grants you decaying Move Speed.",
      "core": true,
      "icon": "icons/augments/the-boom-and-the-bass.png",
-     "win_rate": 0.5391,
-     "pick_rate": 0.6058,
-     "win_rank": 12,
+     "win_rate": 0.5386,
+     "pick_rate": 0.6102,
+     "win_rank": 13,
      "best_champions": [
       "Yasuo",
       "Yone",
       "Hecarim",
+      "Jhin",
       "Fiora",
-      "Ezreal",
-      "Jhin"
+      "Ezreal"
      ],
      "champion_is_best": false
     },
@@ -4048,8 +4048,8 @@ window.COOK_DATA = {
      "text": "After casting an Ability, your next Attack deals bonus physical damage to nearby enemies.",
      "core": true,
      "icon": "icons/augments/armored-impact.png",
-     "win_rate": 0.5326,
-     "pick_rate": 0.2072,
+     "win_rate": 0.5327,
+     "pick_rate": 0.205,
      "win_rank": 14,
      "best_champions": [
       "Thresh",
@@ -4098,19 +4098,19 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/33.png",
-   "champion_win_rate": 0.4563,
-   "champion_pick_rate": 0.0198,
-   "champion_win_rank": 163,
+   "champion_win_rate": 0.4558,
+   "champion_pick_rate": 0.0208,
+   "champion_win_rank": 162,
    "core_win_rate": 0.5176,
    "tier": "Holds up",
    "core_usual": 0,
-   "core_pick_rate": 0.3081,
+   "core_pick_rate": 0.3086,
    "sim": {
-    "dps": 126,
-    "survival": 0.013,
-    "best_dps": 637,
-    "best_survival": 0.015,
-    "pct_of_best": 0.197,
+    "dps": 398,
+    "survival": 0.006,
+    "best_dps": 1425,
+    "best_survival": 0.006,
+    "pct_of_best": 0.279,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
@@ -4120,10 +4120,10 @@ window.COOK_DATA = {
      "Void Staff"
     ],
     "best_augments": [
-     "Slime Time",
+     "Surge Field",
+     "Cruelty",
      "Forged By The Master",
-     "Giant Slayer",
-     "FireFox"
+     "Slime Time"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4142,15 +4142,15 @@ window.COOK_DATA = {
      "text": "Your basic Attack stacks 6% Attack Speed on Critical Strikes up to 10 stacks. Gain 25% Crit chance.",
      "core": true,
      "icon": "icons/augments/critical-rhythm.png",
-     "win_rate": 0.4856,
+     "win_rate": 0.4847,
      "pick_rate": 0.2096,
-     "win_rank": 157,
+     "win_rank": 160,
      "best_champions": [
       "Caitlyn",
       "Jinx",
       "Yasuo",
-      "Twitch",
       "Yone",
+      "Tristana",
       "Vayne"
      ],
      "champion_is_best": false
@@ -4162,9 +4162,9 @@ window.COOK_DATA = {
      "text": "Your Critical Strikes apply On-Hit effects an additional time. Gain Crit chance.",
      "core": true,
      "icon": "icons/augments/double-tap.png",
-     "win_rate": 0.477,
-     "pick_rate": 0.1312,
-     "win_rank": 189,
+     "win_rate": 0.4784,
+     "pick_rate": 0.131,
+     "win_rank": 185,
      "best_champions": [
       "Vayne",
       "Caitlyn",
@@ -4182,16 +4182,16 @@ window.COOK_DATA = {
      "text": "Gain Critical Strike Chance and Attack Speed.",
      "core": true,
      "icon": "icons/augments/zealot.png",
-     "win_rate": 0.5056,
-     "pick_rate": 0.264,
-     "win_rank": 76,
+     "win_rate": 0.5058,
+     "pick_rate": 0.2627,
+     "win_rank": 74,
      "best_champions": [
       "Kaisa",
       "Kayle",
       "XinZhao",
       "Ashe",
       "MissFortune",
-      "Yone"
+      "Teemo"
      ],
      "champion_is_best": false
     },
@@ -4202,13 +4202,13 @@ window.COOK_DATA = {
      "text": "Attack Damage is convertedinto Attack Speed. Attacks deal bonus magic damage On-Hit.",
      "core": true,
      "icon": "icons/augments/tickle-monster.png",
-     "win_rate": 0.4602,
-     "pick_rate": 0.085,
-     "win_rank": 223,
+     "win_rate": 0.4612,
+     "pick_rate": 0.0853,
+     "win_rank": 222,
      "best_champions": [
       "Vayne",
-      "XinZhao",
       "Kayle",
+      "XinZhao",
       "Ashe",
       "Belveth",
       "KogMaw"
@@ -4252,32 +4252,32 @@ window.COOK_DATA = {
     6675
    ],
    "champion_icon": "icons/champions/85.png",
-   "champion_win_rate": 0.4498,
-   "champion_pick_rate": 0.0253,
+   "champion_win_rate": 0.4468,
+   "champion_pick_rate": 0.0266,
    "champion_win_rank": 169,
-   "core_win_rate": 0.4821,
+   "core_win_rate": 0.4825,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1725,
+   "core_pick_rate": 0.1721,
    "sim": {
-    "dps": 222,
-    "survival": 0.029,
-    "best_dps": 726,
-    "best_survival": 0.029,
-    "pct_of_best": 0.306,
+    "dps": 500,
+    "survival": 0.007,
+    "best_dps": 1704,
+    "best_survival": 0.006,
+    "pct_of_best": 0.293,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Lich Bane",
+     "Rabadon's Deathcap",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
-     "Glass Cannon",
-     "Giant Slayer",
+     "Spell Split",
      "Surge Field",
-     "Forged By The Master"
+     "Glass Cannon",
+     "From Downtown"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4296,16 +4296,16 @@ window.COOK_DATA = {
      "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
      "core": true,
      "icon": "icons/augments/earthwake.png",
-     "win_rate": 0.499,
-     "pick_rate": 0.0252,
+     "win_rate": 0.4985,
+     "pick_rate": 0.0255,
      "win_rank": 99,
      "best_champions": [
       "Yasuo",
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fizz",
-      "Fiora"
+      "Fiora",
+      "Fizz"
      ],
      "champion_is_best": false
     },
@@ -4316,16 +4316,16 @@ window.COOK_DATA = {
      "text": "Casting Your chosen ability sends a clone of the ability toward your mouse position and recasts it after 0.25 seconds.",
      "core": true,
      "icon": "icons/augments/echo-cast.png",
-     "win_rate": 0.5164,
-     "pick_rate": 0.0719,
+     "win_rate": 0.5161,
+     "pick_rate": 0.0732,
      "win_rank": 43,
      "best_champions": [
       "TwistedFate",
       "Hecarim",
       "Lux",
       "Sett",
-      "Blitzcrank",
-      "Darius"
+      "Darius",
+      "Blitzcrank"
      ],
      "champion_is_best": false
     },
@@ -4336,16 +4336,16 @@ window.COOK_DATA = {
      "text": "On Immobilizing or Grounding a champion, summon a comet that lands after a delay, dealing magic damage to nearby enemies.",
      "core": true,
      "icon": "icons/augments/cruelty.png",
-     "win_rate": 0.4915,
-     "pick_rate": 0.0832,
-     "win_rank": 133,
+     "win_rate": 0.4912,
+     "pick_rate": 0.083,
+     "win_rank": 134,
      "best_champions": [
       "Alistar",
-      "Maokai",
+      "Galio",
       "Nautilus",
       "Rell",
-      "Thresh",
-      "Leona"
+      "Leona",
+      "Thresh"
      ],
      "champion_is_best": false
     },
@@ -4356,16 +4356,16 @@ window.COOK_DATA = {
      "text": "Every 35 seconds, Autocast a sparkly tiara descends upon you. When it lands, gain Rakan's Ultimate, charming enemies you touch.",
      "core": true,
      "icon": "icons/augments/prom-queen.png",
-     "win_rate": 0.4795,
-     "pick_rate": 0.0218,
-     "win_rank": 182,
+     "win_rate": 0.4783,
+     "pick_rate": 0.0215,
+     "win_rank": 186,
      "best_champions": [
       "TahmKench",
       "Singed",
       "Thresh",
+      "Galio",
       "Sion",
-      "DrMundo",
-      "Nautilus"
+      "DrMundo"
      ],
      "champion_is_best": false
     }
@@ -4406,32 +4406,32 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/497.png",
-   "champion_win_rate": 0.4796,
+   "champion_win_rate": 0.4785,
    "champion_pick_rate": 0.0099,
    "champion_win_rank": 121,
-   "core_win_rate": 0.4966,
+   "core_win_rate": 0.496,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0505,
+   "core_pick_rate": 0.0508,
    "sim": {
-    "dps": 355,
-    "survival": 0.042,
-    "best_dps": 866,
-    "best_survival": 0.048,
-    "pct_of_best": 0.41,
+    "dps": 601,
+    "survival": 0.007,
+    "best_dps": 2043,
+    "best_survival": 0.006,
+    "pct_of_best": 0.294,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Lich Bane",
+     "Rabadon's Deathcap",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
+     "Ultimate Awakening",
      "Surge Field",
-     "Slime Time",
-     "Forged By The Master",
-     "Giant Slayer"
+     "Archmage",
+     "Back To Basics"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4450,9 +4450,9 @@ window.COOK_DATA = {
      "text": "Your Abilities apply On-Hit effects. 1 second Cooldown per target.",
      "core": true,
      "icon": "icons/augments/ethereal-weapon.png",
-     "win_rate": 0.508,
-     "pick_rate": 0.4959,
-     "win_rank": 65,
+     "win_rate": 0.5083,
+     "pick_rate": 0.4922,
+     "win_rank": 64,
      "best_champions": [
       "Kaisa",
       "Teemo",
@@ -4470,8 +4470,8 @@ window.COOK_DATA = {
      "text": "On-Hit reduce the cooldown of your abilities by 1.25 seconds.",
      "core": true,
      "icon": "icons/augments/mystic-punch.png",
-     "win_rate": 0.5232,
-     "pick_rate": 0.3175,
+     "win_rate": 0.5229,
+     "pick_rate": 0.3172,
      "win_rank": 25,
      "best_champions": [
       "Yasuo",
@@ -4490,9 +4490,9 @@ window.COOK_DATA = {
      "text": "Using another Ability resets the cooldown of the chosen ability.",
      "core": true,
      "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4785,
-     "pick_rate": 0.1388,
-     "win_rank": 186,
+     "win_rate": 0.4772,
+     "pick_rate": 0.1383,
+     "win_rank": 190,
      "best_champions": [
       "Ryze",
       "Qiyana",
@@ -4510,8 +4510,8 @@ window.COOK_DATA = {
      "text": "Damaging enemies shreds 1.5% Armor and Magic Resist for 4s, up to % at 20 stacks.",
      "core": true,
      "icon": "icons/augments/erosion.png",
-     "win_rate": 0.5073,
-     "pick_rate": 0.1554,
+     "win_rate": 0.5072,
+     "pick_rate": 0.1553,
      "win_rank": 68,
      "best_champions": [
       "Brand",
@@ -4560,32 +4560,32 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/20.png",
-   "champion_win_rate": 0.4554,
-   "champion_pick_rate": 0.0252,
-   "champion_win_rank": 166,
-   "core_win_rate": 0.5042,
+   "champion_win_rate": 0.456,
+   "champion_pick_rate": 0.0259,
+   "champion_win_rank": 160,
+   "core_win_rate": 0.5039,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.2769,
+   "core_pick_rate": 0.2757,
    "sim": {
-    "dps": 146,
-    "survival": 0.055,
-    "best_dps": 628,
-    "best_survival": 0.193,
-    "pct_of_best": 0.232,
+    "dps": 336,
+    "survival": 0.011,
+    "best_dps": 1198,
+    "best_survival": 0.011,
+    "pct_of_best": 0.28,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
+     "Rabadon's Deathcap",
      "Shadowflame",
-     "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
-     "Rite of Ascension",
-     "Giant Slayer",
-     "Forged By The Master",
-     "Slime Time"
+     "Surge Field",
+     "BEES!!!",
+     "Slime Time",
+     "Forged By The Master"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4604,9 +4604,9 @@ window.COOK_DATA = {
      "text": "Gain 30 Ultimate Ability Haste. After using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
      "core": true,
      "icon": "icons/augments/ultimate-awakening.png",
-     "win_rate": 0.4802,
-     "pick_rate": 0.2133,
-     "win_rank": 180,
+     "win_rate": 0.4805,
+     "pick_rate": 0.2127,
+     "win_rank": 178,
      "best_champions": [
       "Hecarim",
       "Ashe",
@@ -4624,16 +4624,16 @@ window.COOK_DATA = {
      "text": "Casting a spell refunds another random spell's cost by 30% of the original spell's Cooldown.",
      "core": true,
      "icon": "icons/augments/archmage.png",
-     "win_rate": 0.4762,
-     "pick_rate": 0.4079,
+     "win_rate": 0.4764,
+     "pick_rate": 0.4087,
      "win_rank": 191,
      "best_champions": [
       "Teemo",
       "MissFortune",
       "Ashe",
       "Zilean",
-      "Ezreal",
-      "Jayce"
+      "Jayce",
+      "Ezreal"
      ],
      "champion_is_best": false
     },
@@ -4644,16 +4644,16 @@ window.COOK_DATA = {
      "text": "Your healing and Health Regen deal 70% of the value magic damage to the nearest enemy champion.",
      "core": true,
      "icon": "icons/augments/circle-of-death.png",
-     "win_rate": 0.5235,
-     "pick_rate": 0.089,
-     "win_rank": 24,
+     "win_rate": 0.5237,
+     "pick_rate": 0.0892,
+     "win_rank": 23,
      "best_champions": [
       "DrMundo",
       "Swain",
       "Vladimir",
       "Trundle",
-      "Yuumi",
-      "Soraka"
+      "Soraka",
+      "Yuumi"
      ],
      "champion_is_best": false
     },
@@ -4664,16 +4664,16 @@ window.COOK_DATA = {
      "text": "Gain 60 Ability Haste, plus 3 Ability Haste per takedown.",
      "core": true,
      "icon": "icons/augments/infinite-recursion.png",
-     "win_rate": 0.5136,
-     "pick_rate": 0.3952,
+     "win_rate": 0.5134,
+     "pick_rate": 0.3961,
      "win_rank": 51,
      "best_champions": [
       "Karthus",
       "Teemo",
+      "Jayce",
       "MissFortune",
       "AurelionSol",
-      "Jayce",
-      "Brand"
+      "Gangplank"
      ],
      "champion_is_best": false
     }
@@ -4714,32 +4714,32 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/19.png",
-   "champion_win_rate": 0.4837,
-   "champion_pick_rate": 0.0269,
-   "champion_win_rank": 105,
-   "core_win_rate": 0.4984,
+   "champion_win_rate": 0.4842,
+   "champion_pick_rate": 0.0268,
+   "champion_win_rank": 104,
+   "core_win_rate": 0.4985,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.2763,
+   "core_pick_rate": 0.2767,
    "sim": {
-    "dps": 304,
-    "survival": 0.055,
-    "best_dps": 776,
-    "best_survival": 0.073,
-    "pct_of_best": 0.391,
+    "dps": 703,
+    "survival": 0.007,
+    "best_dps": 2129,
+    "best_survival": 0.007,
+    "pct_of_best": 0.33,
     "best_items": [
      "Berserker's Greaves",
-     "Axiom Arc",
      "Blade of The Ruined King",
      "Kraken Slayer",
-     "Manamune",
-     "Guinsoo's Rageblade"
+     "Guinsoo's Rageblade",
+     "Serylda's Grudge",
+     "Statikk Shiv"
     ],
     "best_augments": [
-     "The Boom and the Bass",
      "Third Times the Harm",
-     "Giant Slayer",
-     "Scopiest Weapons"
+     "Tickle Monster",
+     "Scopiest Weapons",
+     "Forged By The Master"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4758,9 +4758,9 @@ window.COOK_DATA = {
      "text": "Snipe an enemy with a non-Ultimate Ability refunds 80% Cooldown (65% for periodic Abilities). Snipe - Damage enemies over 600 distance away",
      "core": true,
      "icon": "icons/augments/skilled-sniper.png",
-     "win_rate": 0.4835,
-     "pick_rate": 0.2572,
-     "win_rank": 169,
+     "win_rate": 0.4838,
+     "pick_rate": 0.2549,
+     "win_rank": 167,
      "best_champions": [
       "MissFortune",
       "Jayce",
@@ -4778,16 +4778,16 @@ window.COOK_DATA = {
      "text": "Dealing Ability damage fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage based on distance traveled.",
      "core": true,
      "icon": "icons/augments/magic-missile.png",
-     "win_rate": 0.4887,
-     "pick_rate": 0.2436,
+     "win_rate": 0.4885,
+     "pick_rate": 0.2424,
      "win_rank": 144,
      "best_champions": [
       "Brand",
       "MissFortune",
       "Teemo",
       "Morgana",
-      "Ziggs",
-      "Karthus"
+      "Karthus",
+      "Ziggs"
      ],
      "champion_is_best": false
     },
@@ -4798,15 +4798,15 @@ window.COOK_DATA = {
      "text": "Periodically your next damaging Ability or Attack triggers a lightning blast, chaining through enemies to deal damage and Slow.",
      "core": true,
      "icon": "icons/augments/hextech-soul.png",
-     "win_rate": 0.484,
-     "pick_rate": 0.1215,
-     "win_rank": 165,
+     "win_rate": 0.4839,
+     "pick_rate": 0.1227,
+     "win_rank": 166,
      "best_champions": [
       "Kaisa",
       "MissFortune",
       "TwistedFate",
-      "Nidalee",
       "Ashe",
+      "Nidalee",
       "Teemo"
      ],
      "champion_is_best": false
@@ -4818,16 +4818,16 @@ window.COOK_DATA = {
      "text": "Heal for 30% of the damage dealt to enemy champions by the chosen ability.",
      "core": true,
      "icon": "icons/augments/siphon.png",
-     "win_rate": 0.4925,
-     "pick_rate": 0.1188,
-     "win_rank": 129,
+     "win_rate": 0.4926,
+     "pick_rate": 0.1193,
+     "win_rank": 130,
      "best_champions": [
       "Smolder",
       "Yasuo",
       "AurelionSol",
       "Ryze",
       "Trundle",
-      "LeeSin"
+      "DrMundo"
      ],
      "champion_is_best": false
     }
@@ -4868,31 +4868,31 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/429.png",
-   "champion_win_rate": 0.4908,
-   "champion_pick_rate": 0.022,
-   "champion_win_rank": 94,
+   "champion_win_rate": 0.4905,
+   "champion_pick_rate": 0.0219,
+   "champion_win_rank": 96,
    "core_win_rate": 0.4872,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1853,
+   "core_pick_rate": 0.1848,
    "sim": {
-    "dps": 192,
-    "survival": 0.044,
-    "best_dps": 754,
-    "best_survival": 0.096,
-    "pct_of_best": 0.254,
+    "dps": 342,
+    "survival": 0.008,
+    "best_dps": 1667,
+    "best_survival": 0.012,
+    "pct_of_best": 0.205,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "Hexoptics C44",
      "Infinity Edge",
      "Lord Dominik's Regards",
+     "Runaan's Hurricane",
      "Yun Tal Wildarrows"
     ],
     "best_augments": [
+     "Heavy Is The Crown",
      "Dual Wield",
      "Glass Cannon",
-     "Heavy Is The Crown",
      "Scopiest Weapons"
     ],
     "items_not_modeled": [],
@@ -4912,15 +4912,15 @@ window.COOK_DATA = {
      "text": "Your W gains 100 Ability Haste.",
      "core": true,
      "icon": "icons/augments/bread-and-jam.png",
-     "win_rate": 0.4706,
-     "pick_rate": 0.1661,
-     "win_rank": 204,
+     "win_rate": 0.4709,
+     "pick_rate": 0.1666,
+     "win_rank": 205,
      "best_champions": [
       "Kaisa",
+      "Vladimir",
       "Morgana",
       "Sett",
       "Khazix",
-      "Vladimir",
       "Shaco"
      ],
      "champion_is_best": false
@@ -4932,16 +4932,16 @@ window.COOK_DATA = {
      "text": "Gain a Shield for every second you spend Channeling.",
      "core": true,
      "icon": "icons/augments/don-t-change-the-channel.png",
-     "win_rate": 0.5039,
-     "pick_rate": 0.0455,
-     "win_rank": 81,
+     "win_rate": 0.5046,
+     "pick_rate": 0.0456,
+     "win_rank": 78,
      "best_champions": [
       "AurelionSol",
       "Katarina",
       "Varus",
       "Vladimir",
       "FiddleSticks",
-      "Nunu"
+      "Galio"
      ],
      "champion_is_best": false
     },
@@ -4952,16 +4952,16 @@ window.COOK_DATA = {
      "text": "Surrounds you in flames, causing you to apply a Burn every second to enemy champions within 300 units for 3 seconds that deals magic damage equal to 0.5% of your maximum health per second.",
      "core": true,
      "icon": "icons/augments/pressure-cooker.png",
-     "win_rate": 0.5065,
-     "pick_rate": 0.1182,
-     "win_rank": 74,
+     "win_rate": 0.5051,
+     "pick_rate": 0.1181,
+     "win_rank": 77,
      "best_champions": [
       "DrMundo",
       "TahmKench",
       "Swain",
       "Chogath",
-      "Leona",
-      "Nautilus"
+      "Nautilus",
+      "Leona"
      ],
      "champion_is_best": false
     },
@@ -4972,8 +4972,8 @@ window.COOK_DATA = {
      "text": "Taking damage from champions builds up a burst of needles that fly out of you, dealing damage and slowing nearby enemies.",
      "core": true,
      "icon": "icons/augments/porcupine.png",
-     "win_rate": 0.4868,
-     "pick_rate": 0.0583,
+     "win_rate": 0.4867,
+     "pick_rate": 0.0578,
      "win_rank": 152,
      "best_champions": [
       "DrMundo",
@@ -5022,32 +5022,32 @@ window.COOK_DATA = {
     3111
    ],
    "champion_icon": "icons/champions/11.png",
-   "champion_win_rate": 0.5355,
-   "champion_pick_rate": 0.1098,
-   "champion_win_rank": 16,
-   "core_win_rate": 0.4919,
+   "champion_win_rate": 0.5348,
+   "champion_pick_rate": 0.1103,
+   "champion_win_rank": 21,
+   "core_win_rate": 0.4918,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.097,
    "sim": {
-    "dps": 57,
-    "survival": 0.506,
-    "best_dps": 792,
-    "best_survival": 0.252,
-    "pct_of_best": 0.072,
+    "dps": 146,
+    "survival": 0.142,
+    "best_dps": 2060,
+    "best_survival": 0.024,
+    "pct_of_best": 0.071,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "Hubris",
      "Kraken Slayer",
      "Guinsoo's Rageblade",
-     "Serylda's Grudge"
+     "Serylda's Grudge",
+     "Titanic Hydra"
     ],
     "best_augments": [
-     "Scopiest Weapons",
      "Third Times the Harm",
      "Tickle Monster",
-     "Scopier Weapons"
+     "Scopiest Weapons",
+     "Forged By The Master"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5066,13 +5066,13 @@ window.COOK_DATA = {
      "text": "Gain 60% Attack Speed.",
      "core": true,
      "icon": "icons/augments/deft.png",
-     "win_rate": 0.5032,
+     "win_rate": 0.5027,
      "pick_rate": 0.2373,
-     "win_rank": 83,
+     "win_rank": 84,
      "best_champions": [
       "Vayne",
-      "Caitlyn",
       "Jinx",
+      "Caitlyn",
       "Yone",
       "Twitch",
       "Yasuo"
@@ -5086,13 +5086,13 @@ window.COOK_DATA = {
      "text": "Your Attacks grant you 10 Movement Speed. Gain Attack Speed. The buff stacks and refreshes infinitely but lasts 5 seconds.",
      "core": true,
      "icon": "icons/augments/tap-dancer.png",
-     "win_rate": 0.4908,
-     "pick_rate": 0.1007,
+     "win_rate": 0.4911,
+     "pick_rate": 0.1011,
      "win_rank": 135,
      "best_champions": [
       "Jinx",
-      "Vayne",
       "Jhin",
+      "Vayne",
       "Caitlyn",
       "Senna",
       "Ashe"
@@ -5106,14 +5106,14 @@ window.COOK_DATA = {
      "text": "When you Attack, fire a bolt that deals 40% damage and applies your On-Hit effects at 40% effectiveness. Gain 10% total Attack Speed.",
      "core": true,
      "icon": "icons/augments/dual-wield.png",
-     "win_rate": 0.5189,
-     "pick_rate": 0.2465,
-     "win_rank": 36,
+     "win_rate": 0.5182,
+     "pick_rate": 0.2486,
+     "win_rank": 40,
      "best_champions": [
       "Vayne",
-      "Twitch",
       "Jinx",
       "Caitlyn",
+      "Twitch",
       "Tristana",
       "MasterYi"
      ],
@@ -5126,13 +5126,13 @@ window.COOK_DATA = {
      "text": "Your Attacks also Burn enemies, dealing 0.4% max Health magic damage per second over 5 seconds. This Burn stacks infinitely.",
      "core": true,
      "icon": "icons/augments/firebrand.png",
-     "win_rate": 0.4754,
+     "win_rate": 0.4762,
      "pick_rate": 0.102,
-     "win_rank": 194,
+     "win_rank": 192,
      "best_champions": [
+      "Katarina",
       "Teemo",
       "Ashe",
-      "Katarina",
       "Kayle",
       "Twitch",
       "Vayne"
@@ -5177,32 +5177,32 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/68.png",
-   "champion_win_rate": 0.4985,
-   "champion_pick_rate": 0.062,
-   "champion_win_rank": 70,
-   "core_win_rate": 0.4971,
+   "champion_win_rate": 0.4983,
+   "champion_pick_rate": 0.0647,
+   "champion_win_rank": 72,
+   "core_win_rate": 0.497,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1716,
+   "core_pick_rate": 0.1722,
    "sim": {
-    "dps": 263,
-    "survival": 0.019,
-    "best_dps": 785,
-    "best_survival": 0.054,
-    "pct_of_best": 0.336,
+    "dps": 763,
+    "survival": 0.006,
+    "best_dps": 2244,
+    "best_survival": 0.007,
+    "pct_of_best": 0.34,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Rabadon's Deathcap",
      "Shadowflame",
+     "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
-     "Eureka",
-     "Ominous Pact",
+     "Surge Field",
      "Archmage",
-     "Back To Basics"
+     "Back To Basics",
+     "Giant Slayer"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5221,9 +5221,9 @@ window.COOK_DATA = {
      "text": "Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).",
      "core": true,
      "icon": "icons/augments/ultimate-revolution.png",
-     "win_rate": 0.4608,
-     "pick_rate": 0.1988,
-     "win_rank": 222,
+     "win_rate": 0.4612,
+     "pick_rate": 0.198,
+     "win_rank": 221,
      "best_champions": [
       "Karthus",
       "Malphite",
@@ -5241,9 +5241,9 @@ window.COOK_DATA = {
      "text": "Gain Ultimate Ability Haste.",
      "core": true,
      "icon": "icons/augments/ultimate-recursion.png",
-     "win_rate": 0.4651,
-     "pick_rate": 0.4033,
-     "win_rank": 215,
+     "win_rate": 0.4655,
+     "pick_rate": 0.4014,
+     "win_rank": 214,
      "best_champions": [
       "Teemo",
       "Karthus",
@@ -5261,9 +5261,9 @@ window.COOK_DATA = {
      "text": "Gain 30 Ultimate Ability Haste. After using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
      "core": true,
      "icon": "icons/augments/ultimate-awakening.png",
-     "win_rate": 0.4802,
-     "pick_rate": 0.2133,
-     "win_rank": 180,
+     "win_rate": 0.4805,
+     "pick_rate": 0.2127,
+     "win_rank": 178,
      "best_champions": [
       "Hecarim",
       "Ashe",
@@ -5281,16 +5281,16 @@ window.COOK_DATA = {
      "text": "Taking damage that would reduce your Health below % releases a shockwave which damages and Knocks Back nearby enemies and restores health to all allied champions in a large area around you.",
      "core": true,
      "icon": "icons/augments/salvation.png",
-     "win_rate": 0.518,
-     "pick_rate": 0.1461,
-     "win_rank": 40,
+     "win_rate": 0.5184,
+     "pick_rate": 0.1482,
+     "win_rank": 36,
      "best_champions": [
       "AurelionSol",
       "Sona",
       "Yasuo",
+      "Morgana",
       "Thresh",
-      "TahmKench",
-      "Morgana"
+      "Trundle"
      ],
      "champion_is_best": false
     }
@@ -5331,32 +5331,32 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/203.png",
-   "champion_win_rate": 0.4693,
-   "champion_pick_rate": 0.0306,
-   "champion_win_rank": 147,
-   "core_win_rate": 0.481,
+   "champion_win_rate": 0.4696,
+   "champion_pick_rate": 0.0292,
+   "champion_win_rank": 145,
+   "core_win_rate": 0.4814,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.2404,
+   "core_pick_rate": 0.2401,
    "sim": {
-    "dps": 66,
-    "survival": 0.09,
-    "best_dps": 721,
-    "best_survival": 0.059,
-    "pct_of_best": 0.091,
+    "dps": 163,
+    "survival": 0.01,
+    "best_dps": 1594,
+    "best_survival": 0.013,
+    "pct_of_best": 0.102,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "Hexoptics C44",
      "Infinity Edge",
      "Lord Dominik's Regards",
+     "Runaan's Hurricane",
      "Yun Tal Wildarrows"
     ],
     "best_augments": [
-     "Dual Wield",
-     "Glass Cannon",
      "Heavy Is The Crown",
-     "Giant Slayer"
+     "Glass Cannon",
+     "Dual Wield",
+     "Scopiest Weapons"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5375,15 +5375,15 @@ window.COOK_DATA = {
      "text": "Immobilizing or Grounding enemy champions with the chosen ability deals extra damage and heals you.",
      "core": true,
      "icon": "icons/augments/ravenous-bind.png",
-     "win_rate": 0.4962,
-     "pick_rate": 0.1893,
-     "win_rank": 109,
+     "win_rate": 0.4964,
+     "pick_rate": 0.191,
+     "win_rank": 111,
      "best_champions": [
       "Trundle",
       "Aatrox",
       "Swain",
       "Chogath",
-      "Maokai",
+      "Alistar",
       "Thresh"
      ],
      "champion_is_best": true
@@ -5395,16 +5395,16 @@ window.COOK_DATA = {
      "text": "Your healing and Health Regen deal 70% of the value magic damage to the nearest enemy champion.",
      "core": true,
      "icon": "icons/augments/circle-of-death.png",
-     "win_rate": 0.5235,
-     "pick_rate": 0.089,
-     "win_rank": 24,
+     "win_rate": 0.5237,
+     "pick_rate": 0.0892,
+     "win_rank": 23,
      "best_champions": [
       "DrMundo",
       "Swain",
       "Vladimir",
       "Trundle",
-      "Yuumi",
-      "Soraka"
+      "Soraka",
+      "Yuumi"
      ],
      "champion_is_best": true
     },
@@ -5415,9 +5415,9 @@ window.COOK_DATA = {
      "text": "Your chosen ability deals damage in an area around it.",
      "core": true,
      "icon": "icons/augments/terrain-d.png",
-     "win_rate": 0.5073,
-     "pick_rate": 0.04,
-     "win_rank": 70,
+     "win_rate": 0.5056,
+     "pick_rate": 0.0411,
+     "win_rank": 76,
      "best_champions": [
       "Trundle",
       "JarvanIV",
@@ -5436,14 +5436,14 @@ window.COOK_DATA = {
      "core": true,
      "icon": "icons/augments/bees.png",
      "win_rate": 0.5166,
-     "pick_rate": 0.6643,
-     "win_rank": 42,
+     "pick_rate": 0.6572,
+     "win_rank": 41,
      "best_champions": [
       "Teemo",
       "Kaisa",
       "Ashe",
-      "Brand",
       "MissFortune",
+      "Brand",
       "TwistedFate"
      ],
      "champion_is_best": false
@@ -5485,32 +5485,32 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/48.png",
-   "champion_win_rate": 0.5074,
-   "champion_pick_rate": 0.1072,
-   "champion_win_rank": 50,
-   "core_win_rate": 0.5109,
+   "champion_win_rate": 0.508,
+   "champion_pick_rate": 0.108,
+   "champion_win_rank": 53,
+   "core_win_rate": 0.5106,
    "tier": "Pure troll",
    "core_usual": 3,
-   "core_pick_rate": 0.2457,
+   "core_pick_rate": 0.2446,
    "sim": {
-    "dps": 159,
-    "survival": 0.096,
-    "best_dps": 735,
-    "best_survival": 0.044,
-    "pct_of_best": 0.216,
+    "dps": 350,
+    "survival": 0.012,
+    "best_dps": 1719,
+    "best_survival": 0.01,
+    "pct_of_best": 0.203,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
      "The Collector",
-     "Essence Reaver",
      "Kraken Slayer",
+     "Guinsoo's Rageblade",
      "Serylda's Grudge"
     ],
     "best_augments": [
-     "Scopiest Weapons",
-     "Scopier Weapons",
      "Third Times the Harm",
-     "Tickle Monster"
+     "The Boom and the Bass",
+     "Surge Field",
+     "Scopiest Weapons"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5529,9 +5529,9 @@ window.COOK_DATA = {
      "text": "Using another Ability resets the cooldown of the chosen ability.",
      "core": true,
      "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4785,
-     "pick_rate": 0.1388,
-     "win_rank": 186,
+     "win_rate": 0.4772,
+     "pick_rate": 0.1383,
+     "win_rank": 190,
      "best_champions": [
       "Ryze",
       "Qiyana",
@@ -5549,16 +5549,16 @@ window.COOK_DATA = {
      "text": "Casting a spell refunds another random spell's cost by 30% of the original spell's Cooldown.",
      "core": true,
      "icon": "icons/augments/archmage.png",
-     "win_rate": 0.4762,
-     "pick_rate": 0.4079,
+     "win_rate": 0.4764,
+     "pick_rate": 0.4087,
      "win_rank": 191,
      "best_champions": [
       "Teemo",
       "MissFortune",
       "Ashe",
       "Zilean",
-      "Ezreal",
-      "Jayce"
+      "Jayce",
+      "Ezreal"
      ],
      "champion_is_best": false
     },
@@ -5569,9 +5569,9 @@ window.COOK_DATA = {
      "text": "Gain 30 Ultimate Ability Haste. After using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
      "core": true,
      "icon": "icons/augments/ultimate-awakening.png",
-     "win_rate": 0.4802,
-     "pick_rate": 0.2133,
-     "win_rank": 180,
+     "win_rate": 0.4805,
+     "pick_rate": 0.2127,
+     "win_rank": 178,
      "best_champions": [
       "Hecarim",
       "Ashe",
@@ -5589,8 +5589,8 @@ window.COOK_DATA = {
      "text": "On-Hit reduce the cooldown of your abilities by 1.25 seconds.",
      "core": true,
      "icon": "icons/augments/mystic-punch.png",
-     "win_rate": 0.5232,
-     "pick_rate": 0.3175,
+     "win_rate": 0.5229,
+     "pick_rate": 0.3172,
      "win_rank": 25,
      "best_champions": [
       "Yasuo",
@@ -5639,19 +5639,19 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/117.png",
-   "champion_win_rate": 0.492,
-   "champion_pick_rate": 0.0157,
-   "champion_win_rank": 91,
-   "core_win_rate": 0.4895,
+   "champion_win_rate": 0.4934,
+   "champion_pick_rate": 0.0159,
+   "champion_win_rank": 88,
+   "core_win_rate": 0.4893,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.2694,
+   "core_pick_rate": 0.2692,
    "sim": {
-    "dps": 193,
-    "survival": 0.1,
-    "best_dps": 745,
-    "best_survival": 0.053,
-    "pct_of_best": 0.259,
+    "dps": 456,
+    "survival": 0.007,
+    "best_dps": 1533,
+    "best_survival": 0.006,
+    "pct_of_best": 0.297,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
@@ -5661,9 +5661,9 @@ window.COOK_DATA = {
      "Void Staff"
     ],
     "best_augments": [
-     "Skilled Sniper",
-     "From Downtown",
-     "Weapon of Destiny",
+     "Ultimate Awakening",
+     "Spell Split",
+     "Surge Field",
      "Glass Cannon"
     ],
     "items_not_modeled": [],
@@ -5683,9 +5683,9 @@ window.COOK_DATA = {
      "text": "Your Ultimate Ability is sealed. Gain 35% Ability Damage, Healing, Shielding, and 70 Ability Haste.",
      "core": true,
      "icon": "icons/augments/back-to-basics.png",
-     "win_rate": 0.5453,
-     "pick_rate": 0.3194,
-     "win_rank": 5,
+     "win_rate": 0.5443,
+     "pick_rate": 0.3204,
+     "win_rank": 6,
      "best_champions": [
       "Ryze",
       "TwistedFate",
@@ -5703,9 +5703,9 @@ window.COOK_DATA = {
      "text": "Striking enemy champions with the chosen ability forges a bond of Friendship.the chosen ability gains temporarily increased damage based on your level of Friendship.",
      "core": true,
      "icon": "icons/augments/trusty-weapon.png",
-     "win_rate": 0.477,
-     "pick_rate": 0.0539,
-     "win_rank": 190,
+     "win_rate": 0.4775,
+     "pick_rate": 0.0544,
+     "win_rank": 189,
      "best_champions": [
       "TwistedFate",
       "Ezreal",
@@ -5723,15 +5723,15 @@ window.COOK_DATA = {
      "text": "Gain Adaptive Force for 3 seconds when you gain a Shield (5 seconds Cooldown).",
      "core": true,
      "icon": "icons/augments/mighty-shield.png",
-     "win_rate": 0.4987,
-     "pick_rate": 0.0219,
-     "win_rank": 101,
+     "win_rate": 0.4974,
+     "pick_rate": 0.0223,
+     "win_rank": 104,
      "best_champions": [
       "Yasuo",
       "Yone",
-      "Rumble",
       "Nautilus",
-      "Mordekaiser",
+      "Rumble",
+      "Shen",
       "Karma"
      ],
      "champion_is_best": true
@@ -5743,16 +5743,16 @@ window.COOK_DATA = {
      "text": "Gain 25% Adaptive Force. Nearby allied minions are greatly empowered.",
      "core": true,
      "icon": "icons/augments/hand-of-baron.png",
-     "win_rate": 0.5394,
-     "pick_rate": 0.0444,
+     "win_rate": 0.5393,
+     "pick_rate": 0.0448,
      "win_rank": 11,
      "best_champions": [
       "AurelionSol",
       "Jayce",
-      "TwistedFate",
       "MissFortune",
-      "Ryze",
-      "Jhin"
+      "Jhin",
+      "TwistedFate",
+      "Ryze"
      ],
      "champion_is_best": false
     }
@@ -5793,32 +5793,32 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/157.png",
-   "champion_win_rate": 0.5891,
-   "champion_pick_rate": 0.1162,
+   "champion_win_rate": 0.5912,
+   "champion_pick_rate": 0.1168,
    "champion_win_rank": 1,
-   "core_win_rate": 0.5151,
-   "tier": "Holds up",
+   "core_win_rate": 0.5146,
+   "tier": "Pure troll",
    "core_usual": 1,
-   "core_pick_rate": 0.1099,
+   "core_pick_rate": 0.1105,
    "sim": {
-    "dps": 175,
-    "survival": 0.031,
-    "best_dps": 737,
-    "best_survival": 0.043,
-    "pct_of_best": 0.237,
+    "dps": 327,
+    "survival": 0.011,
+    "best_dps": 1854,
+    "best_survival": 0.012,
+    "pct_of_best": 0.177,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
      "The Collector",
-     "Essence Reaver",
-     "Kraken Slayer",
+     "Navori Flickerblade",
+     "Profane Hydra",
      "Serylda's Grudge"
     ],
     "best_augments": [
      "The Boom and the Bass",
      "Third Times the Harm",
-     "Giant Slayer",
-     "Forged By The Master"
+     "Double Tap",
+     "Giant Slayer"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5837,16 +5837,16 @@ window.COOK_DATA = {
      "text": "Your chosen ability targets 2 additional enemies in front of you. Additional Targets Hit: Units take less damage from the same spell.",
      "core": true,
      "icon": "icons/augments/tripleshot.png",
-     "win_rate": 0.4986,
-     "pick_rate": 0.0517,
-     "win_rank": 103,
+     "win_rate": 0.4973,
+     "pick_rate": 0.0526,
+     "win_rank": 105,
      "best_champions": [
       "Brand",
       "Jhin",
       "Ryze",
       "Teemo",
       "Veigar",
-      "MissFortune"
+      "Shaco"
      ],
      "champion_is_best": false
     },
@@ -5857,9 +5857,9 @@ window.COOK_DATA = {
      "text": "If a target Knocked Back by the chosen ability hits another champion, they are Knocked Up and dealt damage. When colliding with terrain, the Knock Up duration is extended and they are dealt bonus damage.",
      "core": true,
      "icon": "icons/augments/chain-reaction.png",
-     "win_rate": 0.4638,
-     "pick_rate": 0.0521,
-     "win_rank": 218,
+     "win_rate": 0.4619,
+     "pick_rate": 0.0511,
+     "win_rank": 220,
      "best_champions": [
       "Gragas",
       "LeeSin",
@@ -5877,9 +5877,9 @@ window.COOK_DATA = {
      "text": "After casting your Ultimate, mark all enemies and store 40% of damage you deal to them. After 5 seconds, detonate the stored damage (8 second Cooldown).",
      "core": true,
      "icon": "icons/augments/it-s-killing-time.png",
-     "win_rate": 0.4649,
-     "pick_rate": 0.1994,
-     "win_rank": 216,
+     "win_rate": 0.4648,
+     "pick_rate": 0.2,
+     "win_rank": 217,
      "best_champions": [
       "Karthus",
       "Katarina",
@@ -5897,9 +5897,9 @@ window.COOK_DATA = {
      "text": "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.",
      "core": true,
      "icon": "icons/augments/rise.png",
-     "win_rate": 0.4349,
-     "pick_rate": 0.0993,
-     "win_rank": 234,
+     "win_rate": 0.4357,
+     "pick_rate": 0.0994,
+     "win_rank": 233,
      "best_champions": [
       "Ezreal",
       "Draven",
@@ -5947,32 +5947,32 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/18.png",
-   "champion_win_rate": 0.4731,
-   "champion_pick_rate": 0.0679,
-   "champion_win_rank": 142,
-   "core_win_rate": 0.4656,
+   "champion_win_rate": 0.4732,
+   "champion_pick_rate": 0.0664,
+   "champion_win_rank": 139,
+   "core_win_rate": 0.4649,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1006,
+   "core_pick_rate": 0.1008,
    "sim": {
-    "dps": 150,
-    "survival": 0.022,
-    "best_dps": 1014,
-    "best_survival": 0.022,
-    "pct_of_best": 0.148,
+    "dps": 343,
+    "survival": 0.007,
+    "best_dps": 2612,
+    "best_survival": 0.006,
+    "pct_of_best": 0.131,
     "best_items": [
      "Berserker's Greaves",
-     "Hexoptics C44",
      "Infinity Edge",
      "Kraken Slayer",
      "Lord Dominik's Regards",
+     "Runaan's Hurricane",
      "Yun Tal Wildarrows"
     ],
     "best_augments": [
-     "Dual Wield",
-     "Glass Cannon",
      "Heavy Is The Crown",
-     "Rite of Ascension"
+     "Glass Cannon",
+     "Surge Field",
+     "Dual Wield"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5991,16 +5991,16 @@ window.COOK_DATA = {
      "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
      "core": true,
      "icon": "icons/augments/earthwake.png",
-     "win_rate": 0.499,
-     "pick_rate": 0.0252,
+     "win_rate": 0.4985,
+     "pick_rate": 0.0255,
      "win_rank": 99,
      "best_champions": [
       "Yasuo",
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fizz",
-      "Fiora"
+      "Fiora",
+      "Fizz"
      ],
      "champion_is_best": false
     },
@@ -6011,16 +6011,16 @@ window.COOK_DATA = {
      "text": "Reduce max Health by 30%. Deal extra damage as true damage.",
      "core": true,
      "icon": "icons/augments/glass-cannon.png",
-     "win_rate": 0.442,
-     "pick_rate": 0.0409,
-     "win_rank": 233,
+     "win_rate": 0.4404,
+     "pick_rate": 0.0407,
+     "win_rank": 232,
      "best_champions": [
       "Karthus",
       "Kaisa",
       "Ashe",
+      "Jayce",
       "MissFortune",
-      "Teemo",
-      "Jayce"
+      "Teemo"
      ],
      "champion_is_best": false
     },
@@ -6032,14 +6032,14 @@ window.COOK_DATA = {
      "core": true,
      "icon": "icons/augments/giant-slayer.png",
      "win_rate": 0.5161,
-     "pick_rate": 0.2789,
-     "win_rank": 45,
+     "pick_rate": 0.279,
+     "win_rank": 42,
      "best_champions": [
       "Jhin",
-      "Caitlyn",
-      "Lucian",
       "Draven",
       "MissFortune",
+      "Lucian",
+      "Caitlyn",
       "Vayne"
      ],
      "champion_is_best": false
@@ -6051,16 +6051,16 @@ window.COOK_DATA = {
      "text": "Gain 25% Adaptive Force. Nearby allied minions are greatly empowered.",
      "core": true,
      "icon": "icons/augments/hand-of-baron.png",
-     "win_rate": 0.5394,
-     "pick_rate": 0.0444,
+     "win_rate": 0.5393,
+     "pick_rate": 0.0448,
      "win_rank": 11,
      "best_champions": [
       "AurelionSol",
       "Jayce",
-      "TwistedFate",
       "MissFortune",
-      "Ryze",
-      "Jhin"
+      "Jhin",
+      "TwistedFate",
+      "Ryze"
      ],
      "champion_is_best": false
     }
@@ -6101,32 +6101,32 @@ window.COOK_DATA = {
     3031
    ],
    "champion_icon": "icons/champions/350.png",
-   "champion_win_rate": 0.5328,
-   "champion_pick_rate": 0.0326,
+   "champion_win_rate": 0.5354,
+   "champion_pick_rate": 0.0337,
    "champion_win_rank": 20,
-   "core_win_rate": 0.4991,
+   "core_win_rate": 0.4986,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0973,
+   "core_pick_rate": 0.0975,
    "sim": {
-    "dps": 66,
-    "survival": 0.083,
-    "best_dps": 686,
-    "best_survival": 0.102,
-    "pct_of_best": 0.097,
+    "dps": 120,
+    "survival": 0.007,
+    "best_dps": 969,
+    "best_survival": 0.008,
+    "pct_of_best": 0.124,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Luden's Echo",
      "Shadowflame",
+     "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
-     "Forged By The Master",
-     "From Downtown",
-     "Skilled Sniper",
-     "Glass Cannon"
+     "Ultimate Awakening",
+     "Glass Cannon",
+     "Giant Slayer",
+     "Forged By The Master"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -6145,9 +6145,9 @@ window.COOK_DATA = {
      "text": "Using another Ability resets the cooldown of the chosen ability.",
      "core": true,
      "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4785,
-     "pick_rate": 0.1388,
-     "win_rank": 186,
+     "win_rate": 0.4772,
+     "pick_rate": 0.1383,
+     "win_rank": 190,
      "best_champions": [
       "Ryze",
       "Qiyana",
@@ -6165,15 +6165,15 @@ window.COOK_DATA = {
      "text": "Quest: Hit enemy champions with abilities while located at least 600 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance).",
      "core": true,
      "icon": "icons/augments/from-downtown.png",
-     "win_rate": 0.5004,
-     "pick_rate": 0.142,
-     "win_rank": 95,
+     "win_rate": 0.5006,
+     "pick_rate": 0.1411,
+     "win_rank": 93,
      "best_champions": [
       "MissFortune",
       "Karthus",
       "TwistedFate",
-      "Seraphine",
       "Morgana",
+      "Seraphine",
       "Ziggs"
      ],
      "champion_is_best": false
@@ -6185,16 +6185,16 @@ window.COOK_DATA = {
      "text": "Dealing Ability damage fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage based on distance traveled.",
      "core": true,
      "icon": "icons/augments/magic-missile.png",
-     "win_rate": 0.4887,
-     "pick_rate": 0.2436,
+     "win_rate": 0.4885,
+     "pick_rate": 0.2424,
      "win_rank": 144,
      "best_champions": [
       "Brand",
       "MissFortune",
       "Teemo",
       "Morgana",
-      "Ziggs",
-      "Karthus"
+      "Karthus",
+      "Ziggs"
      ],
      "champion_is_best": false
     },
@@ -6205,8 +6205,8 @@ window.COOK_DATA = {
      "text": "Damaging enemies shreds 1.5% Armor and Magic Resist for 4s, up to % at 20 stacks.",
      "core": true,
      "icon": "icons/augments/erosion.png",
-     "win_rate": 0.5073,
-     "pick_rate": 0.1554,
+     "win_rate": 0.5072,
+     "pick_rate": 0.1553,
      "win_rank": 68,
      "best_champions": [
       "Brand",
@@ -6255,32 +6255,186 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/16.png",
-   "champion_win_rate": 0.5103,
-   "champion_pick_rate": 0.0372,
-   "champion_win_rank": 47,
-   "core_win_rate": 0.4937,
+   "champion_win_rate": 0.511,
+   "champion_pick_rate": 0.0378,
+   "champion_win_rank": 48,
+   "core_win_rate": 0.4934,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1699,
+   "core_pick_rate": 0.1693,
    "sim": {
-    "dps": 350,
-    "survival": 0.121,
-    "best_dps": 763,
-    "best_survival": 0.096,
-    "pct_of_best": 0.459,
+    "dps": 689,
+    "survival": 0.008,
+    "best_dps": 1871,
+    "best_survival": 0.007,
+    "pct_of_best": 0.368,
     "best_items": [
      "Sorcerer's Shoes",
-     "Archangel's Staff",
      "Blackfire Torch",
+     "Horizon Focus",
      "Liandry's Torment",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
-     "Forged By The Master",
-     "From Downtown",
+     "Surge Field",
      "Glass Cannon",
-     "Skilled Sniper"
+     "Skilled Sniper",
+     "From Downtown"
+    ],
+    "items_not_modeled": [],
+    "whole_build": true
+   }
+  },
+  {
+   "id": "tahmkench-synchronized-abyssal-diving",
+   "champion": "TahmKench",
+   "title": "Synchronized Abyssal Diving",
+   "tagline": "He goes under, comes up beneath your whole team, and he brought a friend",
+   "augments": [
+    {
+     "name": "Dashing",
+     "id": 1019,
+     "rarity": "Prismatic",
+     "text": "Your dash, leap, blink, or teleport Abilities gain 175 Ability Haste.",
+     "core": true,
+     "icon": "icons/augments/dashing.png",
+     "win_rate": 0.4829,
+     "pick_rate": 0.152,
+     "win_rank": 171,
+     "best_champions": [
+      "MasterYi",
+      "Fizz",
+      "Kayn",
+      "Sylas",
+      "Fiora",
+      "Shaco"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Bread And Jam",
+     "id": 1150,
+     "rarity": "Gold",
+     "text": "Your W gains 100 Ability Haste.",
+     "core": true,
+     "icon": "icons/augments/bread-and-jam.png",
+     "win_rate": 0.4709,
+     "pick_rate": 0.1666,
+     "win_rank": 205,
+     "best_champions": [
+      "Kaisa",
+      "Vladimir",
+      "Morgana",
+      "Sett",
+      "Khazix",
+      "Shaco"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Ultimate Awakening",
+     "id": 1349,
+     "rarity": "Prismatic",
+     "text": "Gain 30 Ultimate Ability Haste. After using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
+     "core": true,
+     "icon": "icons/augments/ultimate-awakening.png",
+     "win_rate": 0.4805,
+     "pick_rate": 0.2127,
+     "win_rank": 178,
+     "best_champions": [
+      "Hecarim",
+      "Ashe",
+      "Teemo",
+      "MasterYi",
+      "Karthus",
+      "Trundle"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Slap Around",
+     "id": 1136,
+     "rarity": "Silver",
+     "text": "Each time you Immobilize or Ground an enemy, gain a stack granting 10 Adaptive Force. Lose 50% stacks on death.",
+     "core": true,
+     "icon": "icons/augments/slap-around.png",
+     "win_rate": 0.5042,
+     "pick_rate": 0.104,
+     "win_rank": 79,
+     "best_champions": [
+      "Morgana",
+      "Maokai",
+      "Thresh",
+      "Aatrox",
+      "Alistar",
+      "Leona"
+     ],
+     "champion_is_best": false
+    }
+   ],
+   "core": 4,
+   "items": [
+    "Seraph's Embrace",
+    "Malignance",
+    "Blackfire Torch",
+    "Cosmic Drive",
+    "Cryptbloom",
+    "Ionian Boots of Lucidity"
+   ],
+   "why": "Tahm Kench quits tanking and becomes a submarine: Abyssal Dive comes back so fast that he spends most of the fight underground, popping up under the enemy team with a teammate in his belly.",
+   "how": [
+    [
+     "Abyssal Dive",
+     "A 1.35-second swim that knocks up everyone where he surfaces. Hitting a champion refunds half the cooldown at rank 5, and a Devoured ally rides along."
+    ],
+    [
+     "Augments",
+     "Dashing gives the dive 175 Ability Haste and Bread And Jam 100 more, so with items a 17-second cooldown drops to about 3.5 before the refund halves it. Ultimate Awakening resets it every time he Devours, and Slap Around turns each knock-up into Adaptive Force that stacks forever."
+    ],
+    [
+     "Items",
+     "Every dive costs mana, so Seraph's Embrace, Malignance and Blackfire Torch are the air tank. Cosmic Drive, Cryptbloom and Ionian Boots of Lucidity add the rest of the Ability Haste."
+    ]
+   ],
+   "play": "Max W first: the refund only reaches half at rank 5. Devour a teammate, dive into their back line, spit them out and keep diving on anyone you can hit.",
+   "chef": "2026-12-18",
+   "champion_name": "Tahm Kench",
+   "item_ids": [
+    3040,
+    3118,
+    2503,
+    4629,
+    3137,
+    3158
+   ],
+   "champion_icon": "icons/champions/223.png",
+   "champion_win_rate": 0.5527,
+   "champion_pick_rate": 0.1342,
+   "champion_win_rank": 6,
+   "core_win_rate": 0.4846,
+   "tier": "Pure troll",
+   "core_usual": 0,
+   "core_pick_rate": 0.1588,
+   "sim": {
+    "dps": 765,
+    "survival": 0.011,
+    "best_dps": 1846,
+    "best_survival": 0.009,
+    "pct_of_best": 0.414,
+    "best_items": [
+     "Sorcerer's Shoes",
+     "Liandry's Torment",
+     "Rabadon's Deathcap",
+     "Shadowflame",
+     "Stormsurge",
+     "Void Staff"
+    ],
+    "best_augments": [
+     "Surge Field",
+     "Ultimate Awakening",
+     "Jeweled Gauntlet",
+     "Heavy Is The Crown"
     ],
     "items_not_modeled": [],
     "whole_build": true

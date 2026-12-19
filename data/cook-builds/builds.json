@@ -1259,6 +1259,44 @@
       ],
       "play": "Max W, then E, and take Overloaded only when it lands on Equinox. Land Starcall, heal anyone nearby, drop a starfield, heal again, and keep going until the mana runs out.",
       "chef": "2026-12-11"
+    },
+    {
+      "id": "tahmkench-synchronized-abyssal-diving",
+      "champion": "TahmKench",
+      "title": "Synchronized Abyssal Diving",
+      "tagline": "He goes under, comes up beneath your whole team, and he brought a friend",
+      "augments": [
+        "Dashing",
+        "Bread And Jam",
+        "Ultimate Awakening",
+        "Slap Around"
+      ],
+      "core": 4,
+      "items": [
+        "Seraph's Embrace",
+        "Malignance",
+        "Blackfire Torch",
+        "Cosmic Drive",
+        "Cryptbloom",
+        "Ionian Boots of Lucidity"
+      ],
+      "why": "Tahm Kench quits tanking and becomes a submarine: Abyssal Dive comes back so fast that he spends most of the fight underground, popping up under the enemy team with a teammate in his belly.",
+      "how": [
+        [
+          "Abyssal Dive",
+          "A 1.35-second swim that knocks up everyone where he surfaces. Hitting a champion refunds half the cooldown at rank 5, and a Devoured ally rides along."
+        ],
+        [
+          "Augments",
+          "Dashing gives the dive 175 Ability Haste and Bread And Jam 100 more, so with items a 17-second cooldown drops to about 3.5 before the refund halves it. Ultimate Awakening resets it every time he Devours, and Slap Around turns each knock-up into Adaptive Force that stacks forever."
+        ],
+        [
+          "Items",
+          "Every dive costs mana, so Seraph's Embrace, Malignance and Blackfire Torch are the air tank. Cosmic Drive, Cryptbloom and Ionian Boots of Lucidity add the rest of the Ability Haste."
+        ]
+      ],
+      "play": "Max W first: the refund only reaches half at rank 5. Devour a teammate, dive into their back line, spit them out and keep diving on anyone you can hit.",
+      "chef": "2026-12-18"
     }
   ]
 }

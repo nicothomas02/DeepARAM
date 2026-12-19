@@ -684,5 +684,14 @@
  "A starfield that silences everyone inside for 1.5 seconds, then roots whoever stayed for up to 2. Its 16-second cooldown was the only thing keeping it fair.": "一片星域，范围内所有人沉默1.5秒，然后对留下的人定身最多2秒。它那16秒的冷却时间是唯一让它保持公平的东西。",
  "Overloaded resets Equinox whenever she casts another ability, and at max rank Astral Infusion is back every 2 seconds. From Downtown drops a meteor per enemy per cast, Magic Missile adds max Health true damage from range, and Erosion strips resistances with every hit.": "超负荷会在她释放其他技能时重置星体结界，满级后星之灌注每2秒就能回来一次。狙神飞星每次释放都会给每个敌人砸下一颗流星，魔法飞弹从远处附加基于最大生命值的真实伤害，侵蚀则让每次命中都削减敌人的抗性。",
  "At 60 Ability Haste the heal is back before a starfield fades and Starcall before its Rejuvenation ends, so the silence has no gap and the heal costs no Health. Seraph's Embrace, Blackfire Torch and Malignance are the mana tank; Horizon Focus and Imperial Mandate make far-away, rooted targets take more.": "到了60技能急速，治疗会在星域消失前回来，流星坠落会在回春效果结束前回来，所以沉默没有空档，治疗也不耗生命值。炽天使之拥、黯炎火炬和残疫是法力池；视界专注和帝国指令则让远处被定身的目标受到更多伤害。",
- "Quest: Hit enemy champions with abilities while located at least 600 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance).": "任务：在距离敌方英雄至少600单位时（命中瞬间）用技能命中他们15次（每次施放对每名英雄最多计1次命中）。"
+ "Quest: Hit enemy champions with abilities while located at least 600 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance).": "任务：在距离敌方英雄至少600单位时（命中瞬间）用技能命中他们15次（每次施放对每名英雄最多计1次命中）。",
+ "Synchronized Abyssal Diving": "双人深渊潜航",
+ "Tahm Kench quits tanking and becomes a submarine: Abyssal Dive comes back so fast that he spends most of the fight underground, popping up under the enemy team with a teammate in his belly.": "河流之王不当坦克改当潜艇了：深渊潜航冷却得飞快，他大半场团战都在地下，然后带着一个队友在肚子里，从敌方队伍脚下冒出来。",
+ "Max W first: the refund only reaches half at rank 5. Devour a teammate, dive into their back line, spit them out and keep diving on anyone you can hit.": "先点满W：5级时返还只有一半。用大快朵颐吞掉队友，潜进对面后排，把队友吐出来，然后对每个能打到的人继续潜。",
+ "He goes under, comes up beneath your whole team, and he brought a friend": "他潜下去，从你整个队伍脚下冒出来，还带了个朋友",
+ "Abyssal Dive": "深渊潜航",
+ "A 1.35-second swim that knocks up everyone where he surfaces. Hitting a champion refunds half the cooldown at rank 5, and a Devoured ally rides along.": "游动1.35秒，在他浮出的位置把所有人击飞。命中英雄在5级时返还一半冷却时间，被大快朵颐吞下的队友也一起走。",
+ "Dashing gives the dive 175 Ability Haste and Bread And Jam 100 more, so with items a 17-second cooldown drops to about 3.5 before the refund halves it. Ultimate Awakening resets it every time he Devours, and Slap Around turns each knock-up into Adaptive Force that stacks forever.": "全凭身法给深渊潜航175技能急速，面包和果酱再加100，所以有装备时17秒冷却会降到约3.5秒，然后再被返还减半。终极唤醒会在他每次大快朵颐时重置它，扇巴掌把每次击飞都变成无限叠加的适应之力。",
+ "Every dive costs mana, so Seraph's Embrace, Malignance and Blackfire Torch are the air tank. Cosmic Drive, Cryptbloom and Ionian Boots of Lucidity add the rest of the Ability Haste.": "每次潜水都要花法力，所以炽天使之拥、残疫和黯炎火炬就是氧气瓶。星界驱驰、蜕生和明朗之靴补上剩下的技能急速。",
+ "Your dash, leap, blink, or teleport Abilities gain 175 Ability Haste.": "你的冲刺、跳跃、闪现或传送技能获得175技能急速。"
 }

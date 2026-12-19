@@ -1,1 +1,1 @@
-window.COOK_CHEF = {"id": "soraka-equinox-cooldown-removed", "title": "Chevy Equinox", "champion": "Soraka", "champion_name": "Soraka", "chef": "2026-12-11", "count": 35};
+window.COOK_CHEF = {"id": "tahmkench-synchronized-abyssal-diving", "title": "Synchronized Abyssal Diving", "champion": "TahmKench", "champion_name": "Tahm Kench", "chef": "2026-12-18", "count": 36};
