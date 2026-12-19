@@ -6,7 +6,7 @@ import Link from "@/components/Link";
 import { useRouter, useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { allies, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, byPatch, lobbyChamps, playstyle, PLAYSTYLE_AXES, champsFaced, championStats, currentStreak, scoreTrends, type ScoreTrend, CURVE_LABELS, deathFacts, funFacts, gameDetail, gameList, inSet, lifetime, castBoard, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, byPatch, lobbyChamps, playstyle, champsFaced, championStats, currentStreak, scoreTrends, type ScoreTrend, CURVE_LABELS, deathFacts, funFacts, gameDetail, gameList, inSet, lifetime, castBoard, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 import { patchName } from "@/lib/patch-name";
 import { setOf } from "@/lib/sets";
 import type { TagInfo } from "@/lib/tag-info";
@@ -335,13 +335,11 @@ function Matches({ h, playMean }: { h: History; playMean: number }) {
             </span>
             <span className="app-stats-match-icons" aria-label={t("Augments")}>
               {g.augments.map((a) => (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img key={a} className="aug" src={`/icons/augments/${a}.webp`} alt={augName(a)} title={augName(a)} width={22} height={22} loading="lazy" />
               ))}
             </span>
             <span className="app-stats-match-icons" aria-label={t("Items")}>
               {g.items.map((i, k) => (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img key={k} src={dict?.items[i]?.icon ?? ""} alt={itemName(i)} title={itemName(i)} width={22} height={22} loading="lazy" />
               ))}
             </span>

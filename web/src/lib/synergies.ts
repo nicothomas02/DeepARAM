@@ -90,22 +90,6 @@ const itemHref = (id: number) => {
   return s ? `/items/${s}` : undefined;
 };
 
-function itemRow(r: ItemRaw, slot?: SynRow["slot"]): SynRow | null {
-  const its = r.items.map((id) => ({ id, it: item(id) }));
-  if (its.some((x) => !x.it?.icon)) return null;
-  return {
-    names: its.map((x) => ({ kind: "items", id: x.id, name: x.it!.name, icon: x.it!.icon })),
-    href: r.items.length === 1 ? itemHref(r.items[0]) : undefined,
-    score: r.expected,
-    pick: r.pick_rate,
-    games: r.games,
-    expected: r.kind === "expected" || undefined,
-    slot,
-    sim: sim(r.sim),
-    caution: r.caution?.length ? true : undefined,
-  };
-}
-
 export const fewGames = () => data()?.few_games ?? 1000;
 
 
