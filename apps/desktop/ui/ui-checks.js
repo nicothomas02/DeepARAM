@@ -98,7 +98,8 @@
       // Line by line, so two names on their own lines ("Double Tap" over "Tap Dancer") aren't read as one label;
       // a word said three times running is a name on purpose ("Take'em Down Down Down").
       const lines = (/** @type {HTMLElement} */ (el).innerText ?? el.textContent ?? "").split("\n");
-      const m = lines.map((l) => /\b(\w{3,})\s+\1\b/i.exec(l)).find((x) => x && !new RegExp(`\\b${x[1]}\\s+${x[1]}\\s+${x[1]}\\b`, "i").test(x.input));
+      // and a word followed by a name that starts with it ("Take Take'em Down Down Down now") isn't doubled either
+      const m = lines.map((l) => /\b(\w{3,})\s+\1\b(?!['’]\w)/i.exec(l)).find((x) => x && !new RegExp(`\\b${x[1]}\\s+${x[1]}\\s+${x[1]}\\b`, "i").test(x.input));
       if (m) add("doubled-word", "warn", `"${text(el).slice(0, 60)}" repeats "${m[1]}"`, el);
     }
 

@@ -374,12 +374,14 @@ test.describe("companion screen, read by a pretend player", () => {
 
   // Site sweep 2026-12-06: names split into one element per word ("Infinity" of "Infinity Edge"), two names on their
   // own lines ("Double Tap" over "Tap Dancer") and a name that repeats on purpose ("Take'em Down Down Down") were
-  // flagged. Real junk and a real doubled label still are.
+  // flagged, and so was the call "Take Take'em Down Down Down now" (ui-flags, 2026-12-19). Real junk and a real doubled
+  // label still are.
   test("checks don't flag item and augment names, and still flag real junk", async ({ page }) => {
     await page.setContent(`<main>
       <p><span class="w">Infinity</span> <span class="w">Edge</span></p>
       <button><div>Double Tap</div><div>Tap Dancer</div></button>
       <button>BEES!!! Take'em Down Down Down</button>
+      <div class="cue">Take Take'em Down Down Down now, no rerolls</div>
       <p>Win rate <span>NaN</span>%</p>
       <button>Take Take</button>
       <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">My Stats</h2>
