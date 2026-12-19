@@ -11,6 +11,11 @@ on:
   workflow_run:
     workflows: ["Patch day", "Simulator patch data"]
     types: [completed]
+  # The Simulator's own rebuild for a patch (simulator-rebuild.yml's pull request) lands as tuned_patch.txt, which the
+  # simulator-made tables wait for (2026-12-19).
+  push:
+    branches: [main]
+    paths: [simulator/data/tuned_patch.txt]
   workflow_dispatch:
     inputs:
       tables: { description: "Tables to rebuild, comma-separated (default: every stale one)", required: false, default: "" }
@@ -25,7 +30,7 @@ concurrency:
 
 jobs:
   plan:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:

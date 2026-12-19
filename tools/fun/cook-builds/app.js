@@ -137,10 +137,13 @@ LabI18n.ready(function () {
   const clock = (t) => t.toLocaleTimeString(LabI18n.lang === "en" ? "en-US" : LabI18n.lang, { hour: "numeric", minute: "2-digit" });
   /** @param {Date} t */
   const weekday = (t) => t.toLocaleDateString(LabI18n.lang === "en" ? "en-US" : LabI18n.lang, { weekday: "long" });
-  /** @param {CookBuild} b @returns {{ fresh: boolean, next?: string }} */
+  // Two weeks without a new one means the weekly specials are paused (as since the Claude plan ended, 2026-12-23):
+  // then the box promises no next special and says when this one was served.
+  /** @param {CookBuild} b @returns {{ fresh: boolean, paused?: boolean, next?: string }} */
   function freshness(b) {
     const now = new Date();
     if (b.chef > nyToday(new Date(now.getTime() - 7 * 86400000))) return { fresh: true };
+    if (b.chef <= nyToday(new Date(now.getTime() - 14 * 86400000))) return { fresh: false, paused: true };
     const p = nyParts(now);
     let add = (SERVE_DAY - new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay() + 7) % 7;
     if (add === 0 && nyServeTime(now) <= now) add = 7;
@@ -165,7 +168,7 @@ LabI18n.ready(function () {
       ? `<optgroup label="${esc(T("On the menu"))}">${onMenu.map(opt).join("")}</optgroup><optgroup label="${esc(T("Off-menu"))}">${offMenu.map(opt).join("")}</optgroup>`
       : specials.map(opt).join("");
     box.innerHTML = `<div class="chef-head"><p class="eyebrow" id="chef-label">${label}</p>
-      <p class="muted small">${f ? `${T("A new unconventional build every Friday, built on augments that work together.")}${f.next ? ` ${esc(f.next)}` : ""}` : `${esc(T("Served {date}.", { date: fullDay(b.chef) }))} <a href="#chefs-special">${T("Back to this week's")}</a>`}</p></div>
+      <p class="muted small">${f && !f.paused ? `${T("A new unconventional build every Friday, built on augments that work together.")}${f.next ? ` ${esc(f.next)}` : ""}` : f ? esc(T("Served {date}.", { date: fullDay(b.chef) })) : `${esc(T("Served {date}.", { date: fullDay(b.chef) }))} <a href="#chefs-special">${T("Back to this week's")}</a>`}</p></div>
       <div class="chef-archive" id="chef-archive" role="group" aria-label="${T("Chef Special archive")}">
         <span class="eyebrow">${esc(T(specials.length === 1 ? "Archive · {n} special" : "Archive · {n} specials", { n: specials.length }))}</span>
         <button type="button" data-go="${i + 1}"${i + 1 >= specials.length ? " disabled" : ""}>${T("‹ Earlier")}</button>

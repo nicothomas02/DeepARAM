@@ -1,0 +1,68 @@
+name: Site check
+
+# The scripted part of the old Claude "Daily DeepARAM site check" (Nico 2026-12-19: the Claude plan ends Dec 23 and
+# the site must keep working with no Claude at all). Daily:
+#   - pages: every page in the sitemap answers 200 with real content (tools/ci/site_check.py crawl)
+#   - browser: the main pages plus a rotating sample at phone and desktop width, for script errors, broken
+#     pictures/scripts/styles/fonts and sideways scrolling (tools/ci/site_browser_check.mjs)
+#   - errors: browser error reports in D1 deeparam-errors, alarm on a spike or a page that keeps failing
+#     (tools/ci/site_check.py errors; needs CLOUDFLARE_API_TOKEN, the same secret backup.yml uses)
+# A failed run shows in the "Stale or failing automation" issue (tools/ci/freshness.json), which emails Nico, and
+# its summary lists each problem. Uptime (every 30 min) and Deploy watch (every push, with rollback) still guard the
+# site between runs; this adds the pages they don't open. Read-only: it changes nothing on the site.
+on:
+  schedule:
+    - cron: "29 13 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: site-check
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE: https://deeparam.nico-ac-thomas.workers.dev
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/ci
+      - name: Every sitemap page answers with real content
+        run: python3 tools/ci/site_check.py crawl
+
+  errors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/ci
+      - name: Browser error reports (last 24 hours)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 tools/ci/site_check.py errors
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium || npx playwright install chromium
+      - name: Main pages and a daily sample at phone and desktop width
+        run: node ../tools/ci/site_browser_check.mjs
