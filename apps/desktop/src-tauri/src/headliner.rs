@@ -7,7 +7,10 @@
 //!   2. the headliner's own HUD panel, top right the whole game (NicoPC 2026-11-28): K/DA "COLLECT ALL CARDS",
 //!      Arcade "COLLECT COINS BY GETTING TAKEDOWNS"; the announcement's title sits top left ("Bit Rush Riven");
 //!   3. Pentakill's own cards on offer (HEAVY / POWER / THRASH / DOOM, client ids 3170-3173);
-//!   4. Superfans' level cap of 21: anyone at level 20 or more.
+//!   4. Superfans' level cap of 21: anyone at level 20 or more;
+//!   5. when the screen read misses the name (Nico 2026-12-19: 11 games this week found it late or never), the
+//!      game's own state: Maestro's screens hold 4 cards (every other headliner's 3: 2 of 2 Maestro games and none of
+//!      62 others, 12-12..12-19), and only HEARTSTEEL puts a band member's sticker on a card.
 //!
 //! Every detection says how it was found. Nothing is guessed from win rates.
 
@@ -112,6 +115,18 @@ impl Detector {
         }
     }
 
+    /// A screen the tracker accepted (its cards, read the same twice): 4 cards is Maestro's.
+    pub fn screen(&mut self, offer: &[i64]) {
+        if offer.len() == 4 {
+            self.set("Maestro", "4 cards on a screen");
+        }
+    }
+
+    /// A HEARTSTEEL sticker read on a card on offer (augscan::stickers).
+    pub fn sticker(&mut self) {
+        self.set("HEARTSTEEL", "a sticker on its cards");
+    }
+
     /// The highest level anyone in the game has.
     pub fn top_level(&mut self, level: u64) {
         if level >= 20 {
@@ -171,6 +186,24 @@ mod tests {
         assert_eq!(d.name, None);
         d.top_level(20);
         assert_eq!(d.name, Some("Superfans"));
+    }
+
+    #[test]
+    fn maestro_and_heartsteel_from_the_screens_when_no_name_was_read() {
+        let mut d = Detector::default();
+        d.screen(&[1001, 1002, 1003]);
+        assert_eq!(d.name, None);
+        d.screen(&[1088, 1194, 1053, 2135]);
+        assert_eq!((d.name, d.how), (Some("Maestro"), Some("4 cards on a screen")));
+        let mut d = Detector::default();
+        d.sticker();
+        assert_eq!((d.name, d.how), (Some("HEARTSTEEL"), Some("a sticker on its cards")));
+        // a name read first stays
+        let mut d = Detector::default();
+        d.lines(["Debonair"]);
+        d.screen(&[1, 2, 3, 4]);
+        d.sticker();
+        assert_eq!(d.name, Some("Debonair"));
     }
 
     #[test]

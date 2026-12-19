@@ -1178,6 +1178,15 @@ fn scan(app: &AppHandle) {
         s.offer = s.track.offer.clone();
         // stickers on the cards on offer: new ones join, cards that left the offer drop theirs (Nico 2026-12-11)
         let offer = s.offer.clone();
+        // the headliner from the game's own screens when no name was read (headliner.rs, 5.)
+        let was = s.headliner.name;
+        s.headliner.screen(&offer);
+        if seen_stickers.iter().any(|(id, _)| offer.contains(id)) {
+            s.headliner.sticker();
+        }
+        if s.headliner.name != was {
+            input_log(app, serde_json::json!({"now": now, "headliner": [s.headliner.name, s.headliner.how]}));
+        }
         let mut st: Vec<(i64, &'static str)> =
             s.stickers.iter().copied().filter(|(id, _)| offer.contains(id)).collect();
         for (id, m) in seen_stickers {

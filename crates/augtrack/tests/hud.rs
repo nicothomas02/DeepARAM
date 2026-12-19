@@ -149,3 +149,67 @@ fn a_band_slot_is_no_missed_round() {
         }]
     );
 }
+
+/// Riven 2026-12-18, round 1 (Maestro, 4 cards), replayed from its input log: Mad Scientist clicked while the cards
+/// read whole, then the screen read empty under the resting cursor, and a click near the top 4 s later landed over
+/// Fey Magic. One click alone was marked as the pick (Fey Magic, which she never took); now two reads must agree:
+/// the clicks disagree, so nothing is marked until the HUD icon names the pick.
+#[test]
+fn two_pick_clicks_that_disagree_mark_nothing_until_the_hud_agrees() {
+    const ULT_REV: i64 = 1088;
+    const FEY: i64 = 1194;
+    const MAD: i64 = 1053;
+    const PIN: i64 = 2135;
+    let cards = [ULT_REV, FEY, MAD, PIN];
+    let xs = vec![345.5, 755.5, 1163.0, 1572.5];
+    let whole = |t: &mut Tracker, now: f64| {
+        let read = Read {
+            ids: cards.to_vec(),
+            xs: xs.clone(),
+            from_window: false,
+            blank: false,
+        };
+        t.read(now, Some(read), Some((1210.0, 0.42)));
+    };
+    let empty = |t: &mut Tracker, now: f64, cursor: (f64, f64)| {
+        t.read(now, Some(Read::default()), Some(cursor))
+    };
+    let play = |agree: bool| {
+        let mut t = Tracker::new();
+        t.game(34.0, 1.0, 3, false, Headliner::None, 1920.0);
+        for k in 0..20 {
+            whole(&mut t, 43.1 + k as f64 * 0.4);
+        }
+        assert_eq!(t.offer, cards.to_vec());
+        t.click(52.9, 1222.0, 0.397);
+        // the cursor rests on the cards: the empty reads don't count as gone yet
+        for k in 0..10 {
+            empty(&mut t, 53.1 + k as f64 * 0.2, (1222.0, 0.4));
+        }
+        if agree {
+            t.click(56.9, 1190.0, 0.3);
+        } else {
+            t.click(56.9, 789.0, 0.108);
+        }
+        for k in 0..20 {
+            empty(&mut t, 57.0 + k as f64 * 0.2, (0.0, 0.99));
+        }
+        t
+    };
+    let mut t = play(false);
+    assert!(t.offer.is_empty(), "the screen closed");
+    assert!(
+        t.picked.is_empty(),
+        "no pick marked from clicks that disagree: {:?}",
+        t.picked
+    );
+    assert!(t
+        .events
+        .iter()
+        .any(|e| matches!(e, Event::Closed { pick: None, .. })));
+    t.hud(1, MAD);
+    assert_eq!(t.picked, vec![MAD]);
+    // a second click on the same card agrees: marked as before
+    let t = play(true);
+    assert_eq!(t.picked, vec![MAD]);
+}

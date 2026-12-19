@@ -178,6 +178,14 @@ pub struct Tracker {
     /// (Katarina 2026-12-11, round 2: the rerolled left card, Take'em Down Down Down, read once on its own).
     unread_card: Option<(Vec<i64>, i64)>,
     card_clicks: Vec<(Vec<i64>, usize, bool)>,
+    /// When the screen up now first read empty since its cards last read whole (hover reads included): None while
+    /// they read whole
+    blank_at: Option<f64>,
+    /// The card of the last pick-zone click made while this screen's cards still read whole
+    seen_pick: Option<(Vec<i64>, usize)>,
+    /// A screen whose pick clicks disagree: a pick click while the cards read whole, then one on another card after
+    /// they read empty. Its close marks nothing; the HUD icon, read the same twice in a row, names the pick
+    conflict: Option<Vec<i64>>,
     early_clicks: Vec<(f64, f64, f64)>,
     low_at: f64,
     hover_since: Option<f64>,
@@ -499,6 +507,7 @@ impl Tracker {
     fn accept(&mut self, now: f64, ids: Vec<i64>) {
         self.misses = 0;
         self.gone_at = None;
+        self.blank_at = None;
         self.seen_at = now;
         if self.last_xs.len() == ids.len() {
             self.layout = self.last_xs.clone();
@@ -600,6 +609,8 @@ impl Tracker {
             // a reroll or a new screen: only clicks on these cards count (a pick on a card the reroll didn't change
             // carries over: Alistar 2026-11-27)
             self.card_clicks.clear();
+            self.seen_pick = None;
+            self.conflict = None;
             // the carried pick is this screen's last card click, so a play click after the screen goes doesn't replace
             // it (Ahri 2026-12-08, round 3: the pick on No Mana, No Problem came 0.01 s before the reroll's new card
             // was read; a click over the middle card 3 s after the screen went marked Upgrade Zhonya's)
@@ -642,6 +653,7 @@ impl Tracker {
         // The cursor resting on the cards can cover the titles, so an empty read then proves nothing (Irelia
         // 2026-11-27). Empty reads count once the cursor is off the cards, or after 20 s.
         let hover = cursor.is_some_and(|(x, y)| self.card_at(x, y).is_some());
+        self.blank_at.get_or_insert(now);
         self.hover_since = if hover {
             Some(self.hover_since.unwrap_or(now))
         } else {
@@ -690,6 +702,7 @@ impl Tracker {
             self.offer.clear();
             self.misses = 0;
             self.gone_at = None;
+            self.blank_at = None;
             for r in self.reached.iter_mut() {
                 r.1 = f64::NEG_INFINITY;
             }
@@ -728,6 +741,13 @@ impl Tracker {
     fn mark_clicked(&mut self, offer: &[i64]) -> Option<usize> {
         let lc = self.last_click.take()?;
         if lc.cards != offer || self.game_clock() - lc.at > 60.0 {
+            return None;
+        }
+        // two pick clicks on this screen disagree: no mark until a second read agrees (the HUD check, two in a row).
+        // Riven 2026-12-18, round 1: Mad Scientist clicked while the 4 cards read whole, the screen read empty under
+        // the resting cursor, and a click 4 s later near the top over Fey Magic was marked as the pick
+        if self.conflict.as_deref() == Some(offer) {
+            self.conflict = None;
             return None;
         }
         // the same card clicked low and again with no new read between: if that was a reroll, the card taken isn't
@@ -929,6 +949,18 @@ impl Tracker {
         }
         self.card_clicks.retain(|c| c.0 == cards);
         self.card_clicks.push((cards.clone(), i, low));
+        if !low && zone(y_rel) == Some(Zone::Pick) {
+            if self.blank_at.is_none() && !late {
+                self.seen_pick = Some((cards.clone(), i));
+                self.conflict = None;
+            } else if self
+                .seen_pick
+                .as_ref()
+                .is_some_and(|(c, k)| *c == cards && *k != i)
+            {
+                self.conflict = Some(cards.clone());
+            }
+        }
         self.last_click = Some(Click {
             cards: cards.clone(),
             i,

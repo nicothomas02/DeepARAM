@@ -174,6 +174,12 @@ class Tracker {
   // the card such a pick click landed on, from a title read alone at that place (Katarina 2026-12-10, round 2)
   std::optional<std::pair<Ids, int64_t>> unread_card_;
   std::vector<CardClick> card_clicks_;
+  // when the screen up now first read empty since its cards last read whole (hover reads included)
+  std::optional<double> blank_at_;
+  // the card of the last pick-zone click made while this screen's cards still read whole
+  std::optional<std::pair<Ids, size_t>> seen_pick_;
+  // a screen whose pick clicks disagree: its close marks nothing (the HUD check names the pick)
+  std::optional<Ids> conflict_;
   std::vector<Early> early_clicks_;
   double low_at_;
   std::optional<double> hover_since_;

@@ -66,8 +66,8 @@ class FakePlatform : public Platform {
   Script* s_;
 };
 
-std::string live(double gt, int level, bool dead) {
-  return R"({"activePlayer":{"riotId":"me#1","level":)" + std::to_string(level) +
+std::string live(double gt, int level, bool dead, const std::string& name = "me#1") {
+  return R"({"activePlayer":{"riotId":")" + name + R"(","level":)" + std::to_string(level) +
          R"(},"allPlayers":[{"riotId":"me#1","level":)" + std::to_string(level) + R"(,"isDead":)" +
          (dead ? "true" : "false") + R"(,"items":[]}],"gameData":{"gameMode":"KIWI","gameTime":)" +
          std::to_string(gt) + "}}";
@@ -234,6 +234,59 @@ int main() {
     }
     CHECK(quiet());
     CHECK(paused() == 2);
+    // quietRetry (Nico 2026-12-19): a quiet from slow reads is lifted after 120 s and the readers read again
+    auto has = [&](const char* key) {
+      for (auto& e : got)
+        if (e.line.find(key) != std::string::npos) return true;
+      return false;
+    };
+    CHECK(has("\"retry_in_s\""));
+    q.cost = 0.01;
+    q.clock += 60;
+    rq.on_live(live(5, 3, true));
+    CHECK(!has("\"resume\""));
+    q.clock += 61;
+    rq.on_live(live(5, 3, true));
+    CHECK(has("\"resume\""));
+    rq.on_live("");
+    bool why = false;
+    for (auto& e : got)
+      if (e.kind == ReaderEvent::Kind::Game && e.line.find("\"end\"") != std::string::npos)
+        why = e.line.find("\"quiet_n\":1") != std::string::npos && e.line.find("\"resumed\":1") != std::string::npos;
+    CHECK(why);
+  }
+  {
+    // noPlayerRow (shadow games 5700921800, 5700930762): the first answer, on the loading screen, had no name yet. His
+    // row was never found, no death was seen, and nothing was read after the first 90 s. The name is asked again.
+    Script q;
+    std::vector<ReaderEvent> got;
+    Readers rq(o, [&](const ReaderEvent& e) { got.push_back(e); }, std::make_unique<FakePlatform>(&q));
+    q.clock = 50;
+    rq.on_live(live(0, 1, false, ""));
+    q.clock += 40;
+    rq.on_live(live(40, 1, false, ""));
+    bool noted = false;
+    for (auto& e : got)
+      if (e.line.find("\"no_player_row\":\"no name yet\"") != std::string::npos) noted = true;
+    CHECK(noted);
+    q.clock += 200;
+    rq.on_live(live(240, 7, true));
+    q.lines = {{"Can't Touch This", 576, 400, 180, 24}, {"Ethereal Weapon", 960, 400, 180, 24},
+               {"Mystic Punch", 1344, 400, 180, 24}};
+    for (int k = 0; k < 3; ++k) {
+      q.clock += 0.3;
+      rq.scan_now();
+    }
+    bool offered = false;
+    for (auto& e : got)
+      if (e.kind == ReaderEvent::Kind::Offer) offered = true;
+    CHECK(offered);
+    rq.on_live("");
+    bool missing = false;
+    for (auto& e : got)
+      if (e.kind == ReaderEvent::Kind::Game && e.line.find("\"end\"") != std::string::npos)
+        missing = e.line.find("\"row_missing_s\":0") == std::string::npos;
+    CHECK(missing);
   }
   return done("readers");
 }

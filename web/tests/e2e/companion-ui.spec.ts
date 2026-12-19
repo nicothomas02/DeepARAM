@@ -372,6 +372,26 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  // Exactly one card says Take (Nico 2026-12-19). The after-game review flagged "Blade Waltz says both Take and
+  // Reroll" and "2 cards say Take (Dashing, Blade Waltz)" on Riven 2026-12-13: Blade Waltz said Reroll, and its synergy
+  // tag named Take'em Down Down Down. A tag isn't a call; two Take badges are an error even under an "Either" line.
+  test("one card says Take: a synergy tag naming Take'em Down Down Down isn't a Take, two Take badges are", async ({ page }) => {
+    const offer = (cards: string, line = "") => `<main><section id="augs"><div class="offer">${line}${cards}</div></section></main>`;
+    const card = (name: string, badge: string, tag = "", n = "60") =>
+      `<div class="row aug card"><div><div class="name">${name}</div>${tag ? `<div class="cue sm green">${tag}</div>` : ""}${badge ? `<span class="badge">${badge}</span>` : ""}</div><div class="num big">${n}</div></div>`;
+    const confusedBy = async (html: string) => {
+      await page.setContent(html);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      return (await read(page)).confused;
+    };
+    const riven = await confusedBy(offer(card("Dashing", "Take", "", "62") + card("Blade Waltz", "Reroll", "Take'em Down Down Down", "55") + card("Flashy", "", "", "50")));
+    expect(riven, "a synergy tag is not a call").toEqual([]);
+    const two = await confusedBy(offer(card("Dashing", "Take") + card("Blade Waltz", "Take") + card("Flashy", ""), `<div class="cue gold">Either</div>`));
+    expect(two.some((c) => /2 cards say Take/.test(c)), `two Take badges flagged even with "Either": ${JSON.stringify(two)}`).toBe(true);
+    const both = await confusedBy(offer(card("Dashing", "Take") + `<div class="row aug card"><div><div class="name">Blade Waltz</div><span class="badge">Take</span><span class="badge">Reroll</span></div><div class="num big">50</div></div>`));
+    expect(both.some((c) => /"Blade Waltz" says both Take and Reroll/.test(c))).toBe(true);
+  });
+
   // Site sweep 2026-12-06: names split into one element per word ("Infinity" of "Infinity Edge"), two names on their
   // own lines ("Double Tap" over "Tap Dancer") and a name that repeats on purpose ("Take'em Down Down Down") were
   // flagged, and so was the call "Take Take'em Down Down Down now" (ui-flags, 2026-12-19). Real junk and a real doubled

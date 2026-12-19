@@ -45,6 +45,14 @@ constexpr const char* MAYHEM_MODE = "KIWI";
 constexpr int64_t ANVIL_ITEM = 6032;
 // slowReadPause: how long one slow frame read pauses captures (none while cards are up)
 constexpr double SLOW_PAUSE_S = 5.0;
+// quietRetry (Nico 2026-12-19, "retry the read and log why it saw nothing"): a quiet from slow frame reads is lifted
+// after this long, at most QUIET_RETRIES times a game; the next trip after that is for the rest of the game. CPU
+// quiets stay for the rest of the game. 4 of the 6 shadow games that missed rounds 12-12..12-18 went quiet on 3 slow
+// reads within seconds (127-129 s, one 76-198 ms burst) and never read again.
+constexpr double QUIET_RETRY_S = 120.0;
+constexpr int QUIET_RETRIES = 2;
+// noPlayerRow: seconds in game without finding his own row before it is logged (once a game)
+constexpr double NO_ROW_NOTE_S = 30.0;
 constexpr double HEARTBEAT_READ = 10.0;  // one read every 10 s in game, so an unexpected screen is still caught
 constexpr double CLICK_EVERY = 0.040;
 constexpr int VK_TAB_ = 0x09;
@@ -147,6 +155,13 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
   // fight (dead, on the platform at the start, a screen read up now, or just respawned with a round owed), and drop
   // to logging only for the rest of the game when the readers cost too much.
   bool quiet = false;            // logging only (self-check tripped)
+  double quiet_at = -1;          // readers' clock when the current quiet began
+  double quiet_until = -1;       // a slow-read quiet is lifted then (quietRetry); -1: for the rest of the game
+  int quiet_n = 0, resumed = 0;  // quiets this game, and how many were lifted
+  double quiet_s = 0;            // seconds spent quiet this game (closed spans)
+  double row_since = -1;         // readers' clock of the first tick without his own row (-1: found)
+  double row_missing_s = 0;      // seconds this game without his own row (no deaths seen: captures stay off)
+  bool row_noted = false;
   double paused_until = -1e18;   // readers' clock: a slow frame read pauses captures until then (slowReadPause)
   std::vector<double> slow_at;   // readers' clock of each slow frame read this game
   double game_time_now = 0;      // last tick's game clock
@@ -277,6 +292,12 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     blank_noted = false;
     n_reads = n_failed = n_errors = n_clicks = 0;
     quiet = false;
+    quiet_at = quiet_until = -1;
+    quiet_n = resumed = 0;
+    quiet_s = 0;
+    row_since = -1;
+    row_missing_s = 0;
+    row_noted = false;
     paused_until = -1e18;
     slow_at.clear();
     alive_since = -1e18;
@@ -310,7 +331,11 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     emit(ReaderEvent::Kind::Game, t,
          "{\"t\":" + num(t) + ",\"game\":\"end\",\"picked\":" + ids_json(track.picked) +
              ",\"rounds\":" + std::to_string(track.rounds) + ",\"reads\":" + std::to_string(n_reads) +
-             ",\"failed\":" + std::to_string(n_failed) + ",\"errors\":" + std::to_string(n_errors) + "}");
+             ",\"failed\":" + std::to_string(n_failed) + ",\"errors\":" + std::to_string(n_errors) +
+             // why a round could go unseen (Nico 2026-12-19): time quiet, quiets and retries, time without his row
+             ",\"quiet_s\":" + num(quiet_s + (quiet ? t - quiet_at : 0)) + ",\"quiet_n\":" + std::to_string(quiet_n) +
+             ",\"resumed\":" + std::to_string(resumed) +
+             ",\"row_missing_s\":" + num(row_missing_s + (row_since >= 0 ? t - row_since : 0)) + "}");
   }
 
   // ---- one Live Client Data tick (ingame.rs tick) ----
@@ -352,6 +377,16 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
       last_game_time = game_time;
       last_good_at = p->now();
     }
+    {
+      // noPlayerRow: a game started on its loading screen can answer before the active player has a name, and an
+      // empty name never finds his row, so no death was ever seen and captures stopped after the first 90 s (2 of the
+      // 6 shadow games that missed rounds 12-12..12-18, both started at game time 0). Ask again on every tick.
+      std::lock_guard<std::mutex> g(m);
+      if (me.empty()) {
+        me = v["activePlayer"]["riotId"].as_str();
+        if (me.empty()) me = v["activePlayer"]["summonerName"].as_str();
+      }
+    }
     const json::Value* row = nullptr;
     uint64_t top_lvl = 0;
     for (const auto& pl : v["allPlayers"].arr) {
@@ -386,6 +421,19 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
 
     std::lock_guard<std::mutex> g(m);
     double now = clock();
+    if (row && row_since >= 0) {
+      row_missing_s += now - row_since;
+      row_since = -1;
+    } else if (!row && row_since < 0) {
+      row_since = now;
+    }
+    if (!row && !row_noted && row_missing_s + (row_since >= 0 ? now - row_since : 0) >= NO_ROW_NOTE_S) {
+      row_noted = true;
+      emit(ReaderEvent::Kind::Health, now,
+           "{\"t\":" + num(now) + ",\"no_player_row\":" + json::quote(me.empty() ? "no name yet" : "name not in the list") +
+               "}");
+    }
+    maybe_resume(now);
     level = lvl;
     if (was_dead && !is_dead) alive_since = now;
     dead = is_dead;
@@ -438,11 +486,27 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     return dead || game_time_now < 90.0 || !track.offer.empty() || (track.owed > 0 && now - alive_since < 15.0);
   }
 
-  void go_quiet(double now, const std::string& why) {
+  void go_quiet(double now, const std::string& why, bool may_retry = false) {
     if (quiet) return;
     quiet = true;
+    quiet_at = now;
+    ++quiet_n;
+    quiet_until = may_retry && resumed < QUIET_RETRIES ? now + QUIET_RETRY_S : -1;
     p->capture_wanted(false);
-    emit(ReaderEvent::Kind::Health, now, "{\"t\":" + num(now) + ",\"quiet\":" + json::quote(why) + "}");
+    emit(ReaderEvent::Kind::Health, now,
+         "{\"t\":" + num(now) + ",\"quiet\":" + json::quote(why) +
+             (quiet_until >= 0 ? ",\"retry_in_s\":" + num(QUIET_RETRY_S) : std::string()) + "}");
+  }
+
+  // quietRetry: a slow-read quiet whose wait is over reads again (under m)
+  void maybe_resume(double now) {
+    if (!quiet || quiet_until < 0 || now < quiet_until) return;
+    quiet = false;
+    quiet_s += now - quiet_at;
+    quiet_at = quiet_until = -1;
+    ++resumed;
+    slow_at.clear();
+    emit(ReaderEvent::Kind::Health, now, "{\"t\":" + num(now) + ",\"resume\":\"quiet lifted, reading again\"}");
   }
 
   bool capture_client(Rect r, int out_w, int out_h, Picture* pic) {
@@ -473,7 +537,7 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
       slow_at.push_back(now);
       const std::string why = "a frame read took " + num(work * 1000) + " ms (limit 50)";
       if (slow_at.size() >= 3) {
-        go_quiet(now, why + ", 3 within 5 minutes");
+        go_quiet(now, why + ", 3 within 5 minutes", true);
       } else {
         const double for_s = track.offer.empty() ? SLOW_PAUSE_S : 0.0;
         paused_until = now + for_s;
@@ -756,6 +820,7 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
           std::lock_guard<std::mutex> g(m);
           ingame = in_game;
           double now = ingame ? clock() : 0;
+          if (ingame) maybe_resume(now);
           bool may = may_capture(now);
           want = may && (track.window || now < anvil_until);
           // the 10 s heartbeat read only while it can't cost anything (dead): catches a screen nothing announced
