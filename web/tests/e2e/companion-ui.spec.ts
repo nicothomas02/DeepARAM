@@ -140,6 +140,12 @@ async function playGame(page: Page, picks: Picks, champ: string, seed: number, o
     const took = pick ?? offer[0];
     taken.push(took);
     await page.evaluate((id) => (window as unknown as { autoTaken: (i: number) => void }).autoTaken(id), took);
+    // Following the Take badge counts as following the app, also when a near tie's tie-break card isn't the top card
+    // (PR #1430 review: the review logged the top card as the app's call)
+    if (owner && pick != null) {
+      const st = (await page.evaluate(() => (window as unknown as { companionState: () => { followed?: [number, number] } }).companionState())).followed;
+      if (st && st[0] !== st[1]) problems.push(`${champ} round ${k + 1}: took ${name(pick)} as the screen said, but the review counts ${st[0]}/${st[1]} calls followed`);
+    }
     await page.evaluate(() => (window as unknown as { showOffer: (i: number[]) => void }).showOffer([]));
     // Buy what the screen rings as next.
     me = await look(`after taking ${name(took)}`);
@@ -370,6 +376,62 @@ test.describe("companion screen, read by a pretend player", () => {
     }
     expect(bad).toEqual([]);
     expect(errors, "script errors").toEqual([]);
+  });
+
+  // PR #1430 review: when a near tie's tie-break (or the per-card advice) puts Take on a card other than the top one,
+  // the review logged the top card as the app's call, so following the Take badge read as ignoring the app. Offers
+  // here are near ties whose tie-break is the second card; taking the card that says Take must count as followed.
+  test("owner app: taking the card that says Take counts as following the app, also when it isn't the top card", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    // No per-card reroll advice (the engine gives none with fewer than 5 augments left to draw), and the top two cards
+    // a near tie whose tie-break is the second: Take goes to the second card. Real near ties are rare in a random
+    // draw, so the engine says so here. engine.js's exports are read-only, so the page gets a copy.
+    await page.addInitScript(() => {
+      let eng: unknown;
+      Object.defineProperty(window, "DeepEngine", {
+        configurable: true,
+        get: () => eng,
+        set: (v: Record<string, unknown>) => {
+          eng = { ...v, rerollAdvice: () => null, nearTies: (_d: unknown, _c: unknown, off: { id: number }[]) => (off.length >= 2 ? [off[1].id] : []), tieBreak: (_d: unknown, _c: unknown, ids: number[], ranked: { id: number }[]) => ranked.find((a) => a.id === ids[1]) ?? { id: ids[1] } };
+        },
+      });
+    });
+    await page.goto(`${APP}/companion.html?replay`);
+    await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+    expect(await page.evaluate(() => (window as unknown as { DeepEngine: { rerollAdvice: () => unknown } }).DeepEngine.rerollAdvice()), "engine stub took").toBeNull();
+    const r = rng(77);
+    const game = (champ: string) => ({ t: 420, champ, level: 7, items: [], dead: true, gold: 1800, skills: [3, 2, 1], kda: [2, 3, 5], headliner: null, enemies: [], allies: [] });
+    const show = (g: unknown) => page.evaluate((x) => (window as unknown as { showGame: (g: unknown) => void }).showGame(x), g);
+    let found = 0;
+    const wrong: string[] = [];
+    for (const champ of OWNER_CHAMPS) {
+      const ck = Object.keys(picks.champions).find((k) => k.toLowerCase() === champ.toLowerCase())!;
+      const name = (id: number) => picks.augments[id]?.[0] ?? `#${id}`;
+      for (const tier of ["silver", "gold", "prismatic"]) {
+        const pool = picks.champions[ck].map((row) => row[0]).filter((id) => picks.augments[id]?.[1] === tier);
+        for (let n = 0; n < 12 && found < 6 && pool.length >= 3; n++) {
+          const offer: number[] = [];
+          while (offer.length < 3) { const id = pool[Math.floor(r() * pool.length)]; if (!offer.includes(id)) offer.push(id); }
+          await show(game(champ === "Amumu" ? "Ornn" : "Amumu")); // a new champion: a fresh game, no calls yet
+          await show(game(champ));
+          await page.evaluate((ids) => (window as unknown as { showOffer: (i: number[]) => void }).showOffer(ids), offer);
+          await settle(page);
+          const me = await read(page);
+          const take = me.decision?.take;
+          if (!take) continue;
+          const id = offer.find((x) => name(x) === take);
+          if (id == null) continue;
+          found++;
+          await page.evaluate((x) => (window as unknown as { autoTaken: (i: number) => void }).autoTaken(x), id);
+          const st = (await page.evaluate(() => (window as unknown as { companionState: () => { followed?: [number, number] } }).companionState())).followed;
+          if (!st || st[0] !== 1 || st[1] !== 1) wrong.push(`${champ}: took ${take} (the tie-break card, not the top one); followed ${JSON.stringify(st)}`);
+        }
+      }
+      if (found >= 6) break;
+    }
+    expect(errors, "script errors").toEqual([]);
+    expect(found, "offers with a card that says Take").toBeGreaterThan(0);
+    expect(wrong, "Take followed, counted as not following the app").toEqual([]);
   });
 
   // Exactly one card says Take (Nico 2026-12-19). The after-game review flagged "Blade Waltz says both Take and

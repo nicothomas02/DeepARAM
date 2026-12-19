@@ -1167,11 +1167,8 @@
     const onOffer = offer.filter((id) => !taken.includes(id));
     /** @type {CompOffered[]} */
     const offered = onOffer.length ? [...ranked.filter((a) => onOffer.includes(a.id)), ...onOffer.filter((id) => !ranked.some((a) => a.id === id)).map((id) => ({ id, boost: null, deep: -1, mate: null, combo: null, potential: 0 }))] : [];
-    if (offered.length) appCall = offered[0].id;
     /** @type {{ html: string, card: number | null, why?: string, cards?: Record<number, string>, best?: number }} */
     const advice = offered.length >= 2 ? rerollAdvice(d, ranked, offered, taken) : { html: "", card: null };
-    // the review's "Followed the app" compares with the card that says Take (a near tie's tie-break card)
-    if (advice.best != null && offered.some((o) => o.id === advice.best)) appCall = advice.best;
     // Cards within noise of the best: highlighted too, "either is fine".
     const ties = offered.length >= 2 && offered.every((a) => typeof a.score === "number") ? E.nearTies(d, ck, /** @type {CompRanked[]} */ (offered)) : []; // every card has a score here
     // Can't decide between them: more combo potential, else the less common pick (Nico 2026-11-24).
@@ -1212,6 +1209,9 @@
       const top = tb && (tb.id === offered[0].id || ties.includes(tb.id)) ? tb.id : offered[0].id;
       return top !== advice.card ? top : offered.find((a) => a.id !== advice.card)?.id ?? null;
     })();
+    // the review's "Followed the app" compares with the card that says Take (PR #1430 review: a near tie's tie-break
+    // card isn't always the top card); no card says Take: no call to follow
+    if (offered.length) appCall = takeId ?? -1;
     /** @param {CompOffered} a @param {number} [_i] */
     const takes = (a, _i) => a.id === takeId;
     // The near-even group (the top card and its near ties), when the card that says Take is one of them.
@@ -2216,7 +2216,9 @@
   window.companionState = () => {
     if (!game) return { view: viewNow };
     return { view: "game", champ: game.champ, level: game.level, dead: !!game.dead, t: game.t ?? 0, pick: offer.length > 0 || owed > 0,
-      next: nextNames, win: game.live?.win ?? null, kda: game.kda ?? null };
+      next: nextNames, win: game.live?.win ?? null, kda: game.kda ?? null,
+      // augment calls so far, [followed, read]: what the review's "Followed the app" will say
+      followed: [calls.filter((c) => c.kind === "aug" && c.app != null && c.app >= 0 && c.app === c.got).length, calls.filter((c) => c.kind === "aug" && c.app != null && c.app >= 0).length] };
   };
   // The phone companion (owner's PC, src-tauri/src/phone.rs) takes the window's settings, so both recommend the same:
   // the window reports them when it opens and on every switch; the phone applies them as they come.
