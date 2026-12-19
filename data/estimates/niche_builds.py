@@ -69,6 +69,35 @@ def base(i):
     return i % 10000 if i > 100000 else i
 
 
+def limit_groups():
+    """web/src/data/item-limits.json: groups of items a player can hold only so many of (one Last Whisper item)."""
+    path = os.path.join(cm.REPO, "web", "src", "data", "item-limits.json")
+    return [({base(int(i)) for i in g["items"]}, g["max"]) for g in cm.load(path)] if os.path.exists(path) else []
+
+
+# Tear items in their stacking form: the game only blocks a second one while the first still stacks, so a finished
+# build can hold two different ones (web/src/lib/item-limits.ts TEARS, Nico 2026-11-27).
+TEARS = {3003, 3004, 3119, 2526}
+
+
+def clashes(a, b, groups):
+    """Two different items that can't be owned together (web/src/lib/item-limits.ts clashes; every group holds 1)."""
+    a, b = base(a), base(b)
+    if a == b or (a in TEARS and b in TEARS):
+        return False
+    return any(a in items and b in items for items, _ in groups)
+
+
+def within_limits(order, groups):
+    """order without the items that clash with one before them (crit Hecarim's Lord Dominik's Regards and Mortal
+    Reminder, 2026-12-19: a player can't hold both, so a build can't list both)."""
+    kept = []
+    for i in order:
+        if not any(clashes(i, k, groups) for k in kept):
+            kept.append(i)
+    return kept
+
+
 def main_style(i, styles):
     st = styles.get(i) or styles.get(base(i)) or []
     return st[0] if st else None
@@ -163,6 +192,7 @@ def style_pulls(styles, archive):
 def main():
     styles = item_styles()
     legend = legendary_ids()
+    LIMITS = limit_groups()
     arch = cm.load(os.path.join(cm.HERE, "build_archetypes.json"))["champions"]
     items, games = item_stats()
     pool = pools()
@@ -233,10 +263,10 @@ def main():
             rare = [i for i, (g, _) in sorted(its.items(), key=lambda kv: -kv[1][0])
                     if i in legend and g > 0 and main_style(i, styles) == x]
             order = own + rare + [i for i in mains if fits([i], x, styles)] + [i for i in mains if fits([i], x, styles, kin=True)]
-            order = list(dict.fromkeys(order))
+            order = within_limits(list(dict.fromkeys(order)), LIMITS)
             core = order[:3]
             for i in mainb.get("core", []):
-                if len(core) < 3 and i not in core:
+                if len(core) < 3 and i not in core and within_limits(core + [i], LIMITS) == core + [i]:
                     core.append(i)  # a style with fewer than three items of its own leans on the main core
             later = [i for i in order if i not in core]
             g_all = sum(r["games"] for r in good)
