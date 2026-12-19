@@ -93,6 +93,8 @@ class Readers {
 
   /// Tests and replays: one read of the card area now, on the calling thread.
   void scan_now();
+  /// Tests: the once-a-minute self-check (CPU limit) now, on the calling thread.
+  void health_now();
 
   /// Picks so far (thread-safe copy).
   std::vector<int64_t> picked() const;

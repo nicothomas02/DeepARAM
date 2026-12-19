@@ -487,7 +487,14 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
   }
 
   void go_quiet(double now, const std::string& why, bool may_retry = false) {
-    if (quiet) return;
+    if (quiet) {
+      // a permanent reason (the CPU limit) during a retryable quiet: no retry, the quiet holds for the rest of the game
+      if (!may_retry && quiet_until >= 0) {
+        quiet_until = -1;
+        emit(ReaderEvent::Kind::Health, now, "{\"t\":" + num(now) + ",\"quiet\":" + json::quote(why) + "}");
+      }
+      return;
+    }
     quiet = true;
     quiet_at = now;
     ++quiet_n;
@@ -1173,5 +1180,10 @@ std::vector<int64_t> Readers::picked() const {
 }
 
 void Readers::scan_now() { impl_->scan(); }
+
+void Readers::health_now() {
+  std::lock_guard<std::mutex> g(impl_->m);
+  if (impl_->in_game) impl_->health(impl_->clock());
+}
 
 }  // namespace readers
