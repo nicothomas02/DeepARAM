@@ -1,627 +1,627 @@
 {
-  "id": "soraka-equinox-cooldown-removed",
-  "title": "Chevy Equinox",
-  "champion": "Soraka",
-  "champion_name": "Soraka",
-  "chef": "2026-12-11",
-  "why": "Soraka quits healing and becomes the lobby's mute button: every heal she casts reloads Equinox, so the enemy team stands in a silence that never ends.",
-  "play": "Max W, then E, and take Overloaded only when it lands on Equinox. Land Starcall, heal anyone nearby, drop a starfield, heal again, and keep going until the mana runs out.",
+  "id": "tahmkench-synchronized-abyssal-diving",
+  "title": "Synchronized Abyssal Diving",
+  "champion": "TahmKench",
+  "champion_name": "Tahm Kench",
+  "chef": "2026-12-18",
+  "why": "Tahm Kench quits tanking and becomes a submarine: Abyssal Dive comes back so fast that he spends most of the fight underground, popping up under the enemy team with a teammate in his belly.",
+  "play": "Max W first: the refund only reaches half at rank 5. Devour a teammate, dive into their back line, spit them out and keep diving on anyone you can hit.",
   "items": [
     "Seraph's Embrace",
-    "Blackfire Torch",
-    "Horizon Focus",
     "Malignance",
-    "Imperial Mandate",
+    "Blackfire Torch",
+    "Cosmic Drive",
+    "Cryptbloom",
     "Ionian Boots of Lucidity"
   ],
   "core": 4,
-  "tagline": "The healer muted the whole enemy team, and the heal is just her reload button",
+  "tagline": "He goes under, comes up beneath your whole team, and he brought a friend",
   "how": [
     [
-      "Equinox",
-      "A starfield that silences everyone inside for 1.5 seconds, then roots whoever stayed for up to 2. Its 16-second cooldown was the only thing keeping it fair."
+      "Abyssal Dive",
+      "A 1.35-second swim that knocks up everyone where he surfaces. Hitting a champion refunds half the cooldown at rank 5, and a Devoured ally rides along."
     ],
     [
       "Augments",
-      "Overloaded resets Equinox whenever she casts another ability, and at max rank Astral Infusion is back every 2 seconds. From Downtown drops a meteor per enemy per cast, Magic Missile adds max Health true damage from range, and Erosion strips resistances with every hit."
+      "Dashing gives the dive 175 Ability Haste and Bread And Jam 100 more, so with items a 17-second cooldown drops to about 3.5 before the refund halves it. Ultimate Awakening resets it every time he Devours, and Slap Around turns each knock-up into Adaptive Force that stacks forever."
     ],
     [
       "Items",
-      "At 60 Ability Haste the heal is back before a starfield fades and Starcall before its Rejuvenation ends, so the silence has no gap and the heal costs no Health. Seraph's Embrace, Blackfire Torch and Malignance are the mana tank; Horizon Focus and Imperial Mandate make far-away, rooted targets take more."
+      "Every dive costs mana, so Seraph's Embrace, Malignance and Blackfire Torch are the air tank. Cosmic Drive, Cryptbloom and Ionian Boots of Lucidity add the rest of the Ability Haste."
     ]
   ],
-  "champion_icon": "/embed/fun/cook-builds/icons/champions/16.png",
+  "champion_icon": "/embed/fun/cook-builds/icons/champions/223.png",
   "augments": [
     {
-      "name": "Overloaded",
+      "name": "Dashing",
       "rarity": "Prismatic",
       "core": true,
-      "text": "Using another Ability resets the cooldown of the chosen ability.",
-      "icon": "/embed/fun/cook-builds/icons/augments/overloaded.png",
-      "id": 2123
+      "text": "Your dash, leap, blink, or teleport Abilities gain 175 Ability Haste.",
+      "icon": "/embed/fun/cook-builds/icons/augments/dashing.png",
+      "id": 1019
     },
     {
-      "name": "From Downtown",
+      "name": "Bread And Jam",
       "rarity": "Gold",
       "core": true,
-      "text": "Quest: Hit enemy champions with abilities while located at least 600 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance).",
-      "icon": "/embed/fun/cook-builds/icons/augments/from-downtown.png",
-      "id": 2103
+      "text": "Your W gains 100 Ability Haste.",
+      "icon": "/embed/fun/cook-builds/icons/augments/bread-and-jam.png",
+      "id": 1150
     },
     {
-      "name": "Magic Missile",
-      "rarity": "Gold",
+      "name": "Ultimate Awakening",
+      "rarity": "Prismatic",
       "core": true,
-      "text": "Dealing Ability damage fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage based on distance traveled.",
-      "icon": "/embed/fun/cook-builds/icons/augments/magic-missile.png",
-      "id": 1133
+      "text": "Gain 30 Ultimate Ability Haste. After using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
+      "icon": "/embed/fun/cook-builds/icons/augments/ultimate-awakening.png",
+      "id": 1349
     },
     {
-      "name": "Erosion",
+      "name": "Slap Around",
       "rarity": "Silver",
       "core": true,
-      "text": "Damaging enemies shreds 1.5% Armor and Magic Resist for 4s, up to % at 20 stacks.",
-      "icon": "/embed/fun/cook-builds/icons/augments/erosion.png",
-      "id": 1028
+      "text": "Each time you Immobilize or Ground an enemy, gain a stack granting 10 Adaptive Force. Lose 50% stacks on death.",
+      "icon": "/embed/fun/cook-builds/icons/augments/slap-around.png",
+      "id": 1136
     }
   ],
   "href": "/kitchen#chefs-special",
   "archive_href": "/kitchen#chef-archive",
-  "share_href": "/kitchen/2026-12-11",
-  "share_image": "/embed/fun/cook-builds/share/soraka-equinox-cooldown-removed.png",
+  "share_href": "/kitchen/2026-12-18",
+  "share_image": "/embed/fun/cook-builds/share/tahmkench-synchronized-abyssal-diving.png",
   "item_ids": [
     3040,
-    2503,
-    4628,
     3118,
-    4005,
+    2503,
+    4629,
+    3137,
     3158
   ],
   "i18n": {
     "ar": {
-      "title": "Chevy Equinox",
-      "why": "سوراكا تتوقف عن الشفاء وتتحول إلى زر الكتم في اللوبي: كل شفاء تلقيه يعيد شحن الاعتدال الفصلي، فيقف الفريق المعادي في صمت لا ينتهي.",
-      "play": "ارفع W إلى الحد الأقصى ثم E، ولا تأخذ الحمل الزائد إلا عندما يقع على الاعتدال الفصلي. أصب بنداء النجوم، اشفِ أي أحد قريب، ثم أسقط حقل النجوم، واشفِ مجددًا، وكرر حتى تنفد المانا.",
-      "tagline": "المعالجة كتمت الفريق المعادي كله، والشفاء مجرد زر إعادة الشحن عندها",
+      "title": "القفز المتزامن إلى الهاوية",
+      "why": "تام كينش يترك دور التانك ويتحول إلى غواصة: القفز إلى الهاوية يرجع بسرعة جنونية، فيقضي معظم المعركة تحت الأرض ثم يطلع فجأة تحت فريق الأعداء وفي بطنه زميل.",
+      "play": "ابدأ بتطوير W: الاسترجاع ما يوصل للنصف إلا عند المستوى 5. افترس زميلًا، اقفز إلى خلف صفوفهم، ابصقه، وكمّل قفزًا على أي أحد تقدر تصيبه.",
+      "tagline": "يغطس، ويطلع تحت فريقكم كله، وجاب معه صاحبه",
       "how": [
         [
-          "الاعتدال الفصلي",
-          "حقل نجوم يُسكت كل من بداخله لمدة 1.5 ثانية، ثم يثبّت من بقي لمدة تصل إلى 2. كانت فترة تبريده البالغة 16 ثانية الشيء الوحيد الذي يبقيه عادلًا."
+          "القفز إلى الهاوية",
+          "سباحة مدتها 1.35 ثانية تطرح في الهواء كل من يطلع تحتهم. إصابة بطل ترجع نصف وقت التهدئة عند المستوى 5، والحليف المفترس يركب معه."
         ],
         [
           "التعزيزات",
-          "الحمل الزائد يعيد ضبط الاعتدال الفصلي كلما أطلقت قدرة أخرى، وعند الرتبة القصوى يعود التسريب النجمي كل ثانيتين. من وسط المدينة يُسقط نيزكًا لكل عدو في كل إطلاق، والقذيفة السحرية تضيف ضررًا حقيقيًا بنسبة من الصحة القصوى من بعيد، والتآكل يمزق المقاومات مع كل إصابة."
+          "الاندفاع يمنح القفز 175 تسريع القدرات، وخبز ومربى 100 إضافية، فمع القطع ينزل وقت التهدئة من 17 ثانية إلى حوالي 3.5 قبل أن يقسمه الاسترجاع للنصف. الصحوة الخارقة تصفّره كل مرة يفترس فيها، واضرب من حولك يحوّل كل طرحة في الهواء إلى قوة متكيفة تتراكم بلا حد."
         ],
         [
           "العتاد",
-          "عند 60 من تسريع القدرات يعود الشفاء قبل أن يتلاشى حقل النجوم، ويعود نداء النجوم قبل أن ينتهي تأثير التجدد، فلا يبقى أي فراغ في الإسكات ولا يكلّف الشفاء أي صحة. عناق سيراف ومشعل النار السوداء والخبث هي خزان المانا، وتركيز الأفق والوصاية الإمبراطورية يجعلان الأهداف البعيدة والمثبّتة تتلقى ضررًا أكبر."
+          "كل قفزة تكلّف مانا، فعناق سيراف والخبث ومشعل النار السوداء هم خزان الأكسجين. الحافز الكوني وازدهار السرداب وحذاء الوعي الأيوني يكملون تسريع القدرات."
         ]
       ],
       "augments": [
-        "استخدام قدرة أخرى يعيد ضبط فترة تبريد القدرة المختارة.",
-        "المهمة: أصب أبطال العدو بالقدرات وأنت على بعد 600 وحدة على الأقل منهم (لحظة الإصابة) 15 مرة (يُحتسب حتى إصابة واحدة لكل بطل في كل إطلاق).",
-        "إلحاق ضرر القدرات يطلق 3 قذائف على كل عدو مصاب، تلحق كل منها ما يصل إلى 1% من الصحة القصوى ضررًا حقيقيًا بحسب المسافة المقطوعة.",
-        "إلحاق الضرر بالأعداء يخفض الدرع ومقاومة السحر بنسبة 1.5% لمدة 4ث، حتى % عند 20 شحنة."
+        "قدراتك الاندفاعية أو القفزية أو الوميضية أو الانتقالية تكسب 175 تسريع القدرات.",
+        "تكسب قدرة W تسريع قدرات بمقدار 100.",
+        "تكسب 30 تسارع قدرة خارقة. بعد استخدام القدرة الخارقة، تجدد قدراتك الأساسية وتكسب 300 تسارع قدرة أساسية لمدة 15ث. (فترة تبريد 20ث)",
+        "في كل مرة تشلّ فيها حركة عدو أو تثبّته أرضًا، تحصل على شحنة تمنح 10 قوة متكيفة. تفقد 50% من الشحنات عند الموت."
       ]
     },
     "cs": {
-      "title": "Chevy Equinox",
-      "why": "Soraka přestává léčit a stává se tlačítkem ztlumení celé lobby: každé její léčení resetuje Rovnodennost, takže nepřátelský tým stojí v tichu, které nikdy nekončí.",
-      "play": "Maxuj W, pak E, a Naprosté přesycení si vem jen tehdy, když padne na Rovnodennost. Trefíš Svolání hvězd, vyléčíš kohokoli poblíž, hodíš hvězdné pole, znovu vyléčíš a jedeš, dokud nedojde mana.",
-      "tagline": "Léčitelka ztlumila celý nepřátelský tým a léčení je jen její tlačítko resetu",
+      "title": "Synchronizované Ponoření do hlubiny",
+      "why": "Tahm Kench končí s tankováním a mění se v ponorku: Ponoření do hlubiny se mu vrací tak rychle, že většinu souboje stráví pod zemí a vynoří se pod nepřátelským týmem s kámošem v břiše.",
+      "play": "Nejdřív max W: vrácení cooldownu dosáhne poloviny až na ranku 5. Sněz spoluhráče, ponoř se do zadní linie, vyplivni ho a ponořuj se dál na každého, koho trefíš.",
+      "tagline": "Ponoří se, vynoří se pod celým vaším týmem a přivedl si kámoše",
       "how": [
         [
-          "Rovnodennost",
-          "Hvězdné pole, které na 1.5 sekundy umlčí všechny uvnitř a pak znehybní ty, kdo zůstali, až na 2. Jeho 16sekundový cooldown byl jediná věc, která ho držela fér."
+          "Ponoření do hlubiny",
+          "1,35sekundové plavání, které vyhodí do vzduchu všechny v místě vynoření. Zásah šampiona vrátí polovinu cooldownu na ranku 5 a snězený spojenec jede s ním."
         ],
         [
           "Augmenty",
-          "Naprosté přesycení resetuje Rovnodennost pokaždé, když seslá další schopnost, a na maximální úrovni je Astrální síla zpět každé 2 sekundy. Na komoru hodí meteor na každého nepřítele při každém seslání, Čarovná střela přidá z dálky pravé poškození podle maximálního zdraví a Eroze s každým zásahem rozdrtí odolnosti."
+          "Mrštný sprint dává ponoření 175 zrychlení schopností a Chléb vezdejší dalších 100, takže s předměty klesne 17sekundový cooldown na zhruba 3,5, než ho vrácení zpolovičí. Ultimátní probuzení ho resetuje při každém Obřím soustu a Podrážení mění každé vyhození do vzduchu na adaptivní sílu, která se stackuje donekonečna."
         ],
         [
           "Předměty",
-          "Při 60 Spěchu schopností je léčení zpět dřív, než hvězdné pole zmizí, a Svolání hvězd dřív, než skončí jeho Omlazení, takže umlčení nemá mezeru a léčení nestojí žádné Zdraví. Andělská náruč, Černá pochodeň a Zhoubnost jsou manová nádrž; Soustředěný horizont a Říšský rozkaz způsobí, že vzdálené a znehybněné cíle berou víc."
+          "Každé ponoření stojí manu, takže Andělská náruč, Zhoubnost a Černá pochodeň jsou vzduchová láhev. Kosmický pohon, Hřbitovní květ a Ionské boty jasnosti přidají zbytek zrychlení schopností."
         ]
       ],
       "augments": [
-        "Použití jiné schopnosti resetuje přebíjecí dobu zvolené schopnosti.",
-        "Úkol: Zasáhni nepřátelské šampiony schopnostmi ze vzdálenosti alespoň 600 jednotek (v okamžiku zásahu) 15krát (počítá se nejvýše 1 zásah na šampiona na seslání).",
-        "Způsobení poškození schopností vystřelí 3 střely na každého zasaženého nepřítele, z nichž každá způsobí až 1 % max. zdraví jako skutečné poškození podle uražené vzdálenosti.",
-        "Poškozování nepřátel snižuje zbroj a magickou odolnost o 1,5 % na 4 s, až o % při 20 záseccích."
+        "Tvoje schopnosti typu výpad, skok, blink nebo teleport získají 175 zrychlení schopností.",
+        "Tvé W získá 100 zrychlení schopností.",
+        "Získáš 30 ke zrychlení ultimátní schopnosti. Po použití ultimátky se ti obnoví základní schopnosti a na 15 sek. získáš 300 ke zrychlení základních schopností. (Přebíjecí doba 20 sek.)",
+        "Pokaždé když znehybníš nebo uzemníš nepřítele, získáš zásek, který přidává 10 adaptivní síly. Při smrti přijdeš o 50 % záseků."
       ]
     },
     "de": {
-      "title": "Chevy Equinox",
-      "why": "Soraka hört auf zu heilen und wird zum Stummschalter der Lobby: Jede Heilung, die sie wirkt, lädt das Äquinoktium neu, sodass das gegnerische Team in einer Stille steht, die nie endet.",
-      "play": "Maxe W, dann E, und nimm Überladen nur, wenn es auf dem Äquinoktium landet. Triff mit Sternenregen, heile irgendwen in der Nähe, wirf ein Sternenfeld, heile wieder und mach weiter, bis das Mana alle ist.",
-      "tagline": "Die Heilerin hat das ganze gegnerische Team stummgeschaltet, und die Heilung ist nur ihr Nachlade-Knopf",
+      "title": "Synchron-Tauchgang in den Abgrund",
+      "why": "Tahm Kench hängt das Tanken an den Nagel und wird zum U-Boot: Tauchgang in den Abgrund ist so schnell wieder da, dass er den Großteil des Kampfes unter der Erde verbringt und dann mitten im Gegnerteam auftaucht – mit einem Teammitglied im Bauch.",
+      "play": "Erst W maxen: Die Erstattung erreicht erst auf Rang 5 die Hälfte. Verschling einen Teamkollegen, tauch in die gegnerische Backline, spuck ihn aus und tauch weiter auf alles, was du triffst.",
+      "tagline": "Er taucht ab, kommt unter eurem ganzen Team wieder hoch und hat einen Kumpel dabei",
       "how": [
         [
-          "Äquinoktium",
-          "Ein Sternenfeld, das alle darin 1.5 Sekunden lang zum Schweigen bringt und dann alle, die geblieben sind, für bis zu 2 festsetzt. Seine Abklingzeit von 16 Sekunden war das Einzige, was es fair gehalten hat."
+          "Tauchgang in den Abgrund",
+          "Ein 1,35-sekündiger Schwimmzug, der alle an der Auftauchstelle hochschleudert. Einen Champion zu treffen erstattet auf Rang 5 die halbe Abklingzeit, und ein verschlungener Verbündeter fährt mit."
         ],
         [
           "Augments",
-          "Überladen setzt das Äquinoktium zurück, sobald sie eine andere Fähigkeit wirkt, und auf maximalem Rang ist Astralinfusion alle 2 Sekunden wieder da. Interkontinentale Rakete lässt pro Gegner und Zauber einen Meteor fallen, Magisches Geschoss fügt aus der Ferne wahren Schaden in Höhe eines Teils des maximalen Lebens zu, und Erosion zerfetzt mit jedem Treffer die Resistenzen."
+          "Ungestüm gibt dem Tauchgang 175 Fähigkeitstempo und Das A und W weitere 100, sodass mit Items aus 17 Sekunden Abklingzeit etwa 3,5 werden, bevor die Erstattung sie halbiert. Ultimatives Erwachen setzt sie bei jedem Verschlingen zurück, und Prügelknabe verwandelt jedes Hochschleudern in adaptive Kraft, die sich unbegrenzt stapelt."
         ],
         [
           "Gegenstände",
-          "Bei 60 Fähigkeitseile ist die Heilung zurück, bevor ein Sternenfeld verschwindet, und Sternenregen, bevor seine Verjüngung endet, also hat die Stille keine Lücke und die Heilung kostet kein Leben. Umarmung des Seraphen, Schwarzfeuer-Fackel und Bösartigkeit sind der Manatank; Horizontfokus und Imperiale Verfügung lassen weit entfernte, festgesetzte Ziele mehr schlucken."
+          "Jeder Tauchgang kostet Mana, deshalb sind Umarmung des Seraphen, Bösartigkeit und Schwarzfeuer-Fackel der Sauerstofftank. Kosmischer Antrieb, Kryptablume und Ionische Stiefel der Deutlichkeit liefern den Rest an Fähigkeitstempo."
         ]
       ],
       "augments": [
-        "Der Einsatz einer anderen Fähigkeit setzt die Abklingzeit der gewählten Fähigkeit zurück.",
-        "Quest: Triff gegnerische Champions mit Fähigkeiten, während du mindestens 600 Einheiten von ihnen entfernt bist (zum Zeitpunkt des Treffers), 15-mal (zählt bis zu 1 Treffer pro Champion und Zauberwirkung).",
-        "Fähigkeitsschaden feuert 3 Geschosse auf jeden getroffenen Gegner, die je bis zu 1 % des maximalen Lebens als absoluten Schaden verursachen, abhängig von der zurückgelegten Strecke.",
-        "Schaden an Gegnern verringert 4 Sek. lang 1,5 % Rüstung und Magieresistenz, bis zu % bei 20 Stapeln."
+        "Deine Fähigkeiten mit Sturmangriff, Sprung, Blinzeln oder Teleport erhalten 175 Fähigkeitstempo.",
+        "Deine W erhält 100 Fähigkeitstempo.",
+        "Erhalte 30 ultimatives Fähigkeitstempo. Nach dem Einsatz deiner ultimativen Fähigkeit werden deine Basisfähigkeiten aufgefrischt und du erhältst 15 Sek. lang 300 Fähigkeitstempo für Basisfähigkeiten. (20 Sek. Abklingzeit)",
+        "Jedes Mal, wenn du einen Gegner bewegungsunfähig machst oder festhältst, erhältst du eine Steigerung, die 10 adaptive Kraft gewährt. Beim Tod verlierst du 50 % der Steigerungen."
       ]
     },
     "el": {
-      "title": "Chevy Equinox",
-      "why": "Η Σοράκα παρατάει τη θεραπεία και γίνεται το κουμπί σίγασης του λόμπι: κάθε θεραπεία που ρίχνει ξαναφορτώνει τη Σιωπή των Άστρων, και η εχθρική ομάδα στέκεται σε μια σιωπή που δεν τελειώνει ποτέ.",
-      "play": "Μάξαρε το W και μετά το E, και πάρε την Υπέρταση μόνο όταν πέφτει στη Σιωπή των Άστρων. Πέτυχε με το Πεφταστέρι, θεράπευσε όποιον είναι κοντά, ρίξε ένα πεδίο άστρων, θεράπευσε ξανά και συνέχισε μέχρι να τελειώσει το μάνα.",
-      "tagline": "Η θεραπεύτρια έκανε σίγαση σε όλη την εχθρική ομάδα, και η θεραπεία είναι απλώς το κουμπί επαναφόρτισής της",
+      "title": "Συγχρονισμένη Βουτιά στην Άβυσσο",
+      "why": "Ο Ταμ Κεντς παρατάει το tanking και γίνεται υποβρύχιο: η Βουτιά στην Άβυσσο γυρίζει τόσο γρήγορα που περνάει τη μισή μάχη υπόγεια και βγαίνει κάτω από την εχθρική ομάδα με έναν συμπαίκτη στην κοιλιά του.",
+      "play": "Πρώτα max το W: η επιστροφή φτάνει μόνο στο μισό στο επίπεδο 5. Καταβρόχθισε έναν συμπαίκτη, βούτα στα πίσω των αντιπάλων, φτύσ' τον και συνέχισε να βουτάς σε όποιον πετύχεις.",
+      "tagline": "Βουτάει, βγαίνει κάτω από όλη την ομάδα σου και έφερε και παρέα",
       "how": [
         [
-          "Η Σιωπή των Άστρων",
-          "Ένα πεδίο άστρων που σιωπά όλους μέσα του για 1.5 δευτερόλεπτα και μετά ακινητοποιεί όσους έμειναν για έως 2. Ο χρόνος επαναφόρτισης των 16 δευτερολέπτων ήταν το μόνο που το κρατούσε δίκαιο."
+          "Βουτιά στην Άβυσσο",
+          "Μια κολύμβηση 1.35 δευτερολέπτων που εκτοξεύει στον αέρα όλους εκεί που βγαίνει. Αν χτυπήσει ήρωα, επιστρέφει το μισό Χρόνο Επαναφοράς στο επίπεδο 5, και ένας Καταβροχθισμένος σύμμαχος κάνει παρέα."
         ],
         [
           "Ενισχύσεις",
-          "Η Υπέρταση επαναφέρει τη Σιωπή των Άστρων κάθε φορά που ρίχνει άλλη ικανότητα, και στο μέγιστο επίπεδο η Αστρική Ίαση επιστρέφει κάθε 2 δευτερόλεπτα. Το Από Πέρα Μεριά ρίχνει έναν μετεωρίτη ανά εχθρό σε κάθε ρίψη, το Μαγικό Βλήμα προσθέτει από απόσταση πραγματική ζημιά βάσει της μέγιστης Ζωής και η Διάβρωση κόβει τις αντιστάσεις με κάθε χτύπημα."
+          "Η Εφορμώντας δίνει στη βουτιά 175 Επιτάχυνση Ικανοτήτων και το Ψωμί με Μαρμελάδα άλλες 100, οπότε με αντικείμενα ο Χρόνος Επαναφοράς των 17 δευτερολέπτων πέφτει στα 3.5 περίπου πριν η επιστροφή τον μισώσει. Η Υπέρτατη Αφύπνιση τον μηδενίζει κάθε φορά που καταβροχθίζει, και οι Ανελέητες Σφαλιάρες μετατρέπουν κάθε εκτίναξη στον αέρα σε Προσαρμοστική Δύναμη που στοιβάζεται επ' άπειρον."
         ],
         [
           "Αντικείμενα",
-          "Με 60 Ταχύτητα Ικανοτήτων η θεραπεία επιστρέφει πριν σβήσει το πεδίο άστρων και το Πεφταστέρι πριν τελειώσει η Αναζωογόνησή του, οπότε η σιωπή δεν έχει κενό και η θεραπεία δεν κοστίζει Ζωή. Η Προστασία των Σεραφείμ, ο Πυρσός Μαύρου Πυρός και η Κακοήθεια είναι η δεξαμενή μάνα· η Συγκέντρωση στον Ορίζοντα και η Αυτοκρατορική Διαταγή κάνουν τους μακρινούς, ακινητοποιημένους στόχους να τρώνε περισσότερα."
+          "Κάθε βουτιά κοστίζει Μάνα, οπότε η Προστασία των Σεραφείμ, η Κακοήθεια και ο Πυρσός Μαύρου Πυρός είναι η φιάλη οξυγόνου. Η Κοσμική Ενέργεια, το Άνθος της Κρύπτης και οι Ιόνιες Μπότες της Διαύγειας προσθέτουν την υπόλοιπη Επιτάχυνση Ικανοτήτων."
         ]
       ],
       "augments": [
-        "Η χρήση άλλης Ικανότητας επαναφέρει τον χρόνο επαναφόρτισης της επιλεγμένης ικανότητας.",
-        "Αποστολή: Χτύπησε εχθρικούς ήρωες με ικανότητες ενώ βρίσκεσαι τουλάχιστον 600 μονάδες μακριά τους (τη στιγμή του χτυπήματος) 15 φορές (μετράει έως 1 χτύπημα ανά ήρωα ανά ρίψη).",
-        "Η πρόκληση ζημιάς με ικανότητες ρίχνει 3 βλήματα σε κάθε εχθρό που χτυπιέται, καθένα από τα οποία προκαλεί έως 1% της μέγιστης Ζωής ως καθαρή ζημιά ανάλογα με την απόσταση που διένυσε.",
-        "Η ζημιά σε αντιπάλους μειώνει 1,5% Πανοπλία και Αντίσταση Μαγείας για 4 δευτ., έως % με 20 στοίβες."
+        "Οι ικανότητές σου με εφόρμηση, άλμα, αναλαμπή ή τηλεμεταφορά κερδίζουν 175 Επιτάχυνση Ικανοτήτων.",
+        "Το W σου παίρνει 100 Επιτάχυνση Ικανοτήτων.",
+        "Αποκτάτε 30 Επιτάχυνση Υπέρτατης Ικανότητας. Αφού χρησιμοποιήσετε την Υπέρτατη Ικανότητά σας, ανανεώνετε τις βασικές ικανότητές σας και αποκτάτε 300 Επιτάχυνση βασικών ικανοτήτων για 15 δευτ. (Χρόνος Επαναφόρτισης: 20 δευτ.)",
+        "Κάθε φορά που ακινητοποιείς ή καθηλώνεις έναν αντίπαλο, κερδίζεις μια στοίβα που δίνει 10 Προσαρμοστική Δύναμη. Χάνεις το 50% των στοιβών όταν πεθαίνεις."
       ]
     },
     "es-MX": {
-      "title": "Chevy Equinox",
-      "why": "Soraka deja de curar y se vuelve el botón de silenciar de la sala: cada curación que lanza recarga Equinoccio, así que el equipo enemigo se queda en un silencio que nunca termina.",
-      "play": "Sube W al máximo, luego E, y toma Sobrecargado solo cuando caiga en Equinoccio. Acierta Invocación Estelar, cura a quien tengas cerca, suelta un campo de estrellas, cura otra vez y sigue hasta que se acabe el maná.",
-      "tagline": "La sanadora silenció a todo el equipo enemigo, y la curación es solo su botón de recarga",
+      "title": "Clavados sincronizados: Inmersión Abisal",
+      "why": "Tahm Kench deja de tanquear y se vuelve submarino: Inmersión Abisal regresa tan rápido que pasa casi toda la pelea bajo tierra, saliendo debajo del equipo enemigo con un aliado en la panza.",
+      "play": "Primero sube la W al máximo: el reembolso solo llega a la mitad en el rango 5. Devora a un aliado, sumérgete en su retaguardia, escúpelo y sigue sumergiéndote en quien puedas pegarle.",
+      "tagline": "Se hunde, sale debajo de todo tu equipo y trajo un amigo",
       "how": [
         [
-          "Equinoccio",
-          "Un campo de estrellas que silencia a todos los de adentro por 1.5 segundos, y luego inmoviliza a quien se quedó hasta por 2. Su enfriamiento de 16 segundos era lo único que lo mantenía justo."
+          "Inmersión Abisal",
+          "Un nado de 1.35 segundos que lanza por los aires a todos donde sale. Pegarle a un campeón reembolsa la mitad del enfriamiento en el rango 5, y un aliado Devorado se va de aventón."
         ],
         [
           "Aumentos",
-          "Sobrecargado reinicia Equinoccio cada vez que lanza otra habilidad, y en rango máximo Infusión Astral vuelve cada 2 segundos. No supieron por dónde llegó suelta un meteorito por enemigo en cada lanzamiento, Misil Mágico agrega daño verdadero de vida máxima desde lejos y Erosión destroza las resistencias con cada golpe."
+          "Destellante le da a la inmersión 175 de aceleración de habilidad y Pan y mermelada 100 más, así que con objetos un enfriamiento de 17 segundos baja a unos 3.5 antes de que el reembolso lo parta a la mitad. Despertar Definitivo lo reinicia cada vez que Devora, y A Bofetadas convierte cada lanzamiento por los aires en fuerza adaptable que se acumula sin límite."
         ],
         [
           "Objetos",
-          "Con 60 de Celeridad de habilidad la curación regresa antes de que se desvanezca el campo de estrellas e Invocación Estelar antes de que termine su Rejuvenecimiento, así que el silencio no tiene huecos y la curación no cuesta vida. Abrazo del Serafín, Antorcha de Fuegoscuro y Maldad son el tanque de maná; Enfoque al Horizonte y Mandato Imperial hacen que los objetivos lejanos e inmovilizados reciban más."
+          "Cada inmersión cuesta maná, así que Abrazo del Serafín, Maldad y Antorcha de Fuegoscuro son el tanque de oxígeno. Impulso Cósmico, Criptorretoño y Botas Jonias de la Lucidez aportan el resto de la aceleración de habilidad."
         ]
       ],
       "augments": [
-        "Usar otra habilidad reinicia el enfriamiento de la habilidad elegida.",
-        "Misión: Golpea a campeones enemigos con habilidades estando a al menos 600 unidades de distancia (al momento del golpe) 15 veces (cuenta hasta 1 golpe por campeón por lanzamiento).",
-        "Infligir daño de habilidad dispara 3 proyectiles a cada enemigo alcanzado, cada uno con hasta un 1 % de la vida máxima como daño verdadero según la distancia recorrida.",
-        "Dañar a los enemigos reduce 1.5% la armadura y la resistencia mágica por 4 s, hasta % con 20 acumulaciones."
+        "Tus habilidades de embestida, salto, parpadeo o teletransportación obtienen 175 de aceleración de habilidad.",
+        "Tu W obtiene 100 de Velocidad de habilidades.",
+        "Obtienes 30 de velocidad de habilidades definitivas. Después de usar tu definitiva, se reinician tus habilidades básicas y obtienes 300 de velocidad de habilidades básicas por 15 s. (20 s de enfriamiento)",
+        "Cada vez que inmovilizas o dejas en el suelo a un enemigo, obtienes una acumulación que otorga 10 de fuerza adaptable. Pierdes el 50 % de las acumulaciones al morir."
       ]
     },
     "es": {
-      "title": "Chevy Equinox",
-      "why": "Soraka deja de curar y se convierte en el botón de silenciar de la sala: cada curación que lanza recarga Equinoccio, así que el equipo enemigo se queda en un silencio que nunca termina.",
-      "play": "Sube W al máximo, luego E, y coge Sobrecarga solo cuando caiga en Equinoccio. Acierta Invocación estelar, cura a quien tengas cerca, suelta un campo de estrellas, cura otra vez y sigue hasta que se acabe el maná.",
-      "tagline": "La sanadora silenció a todo el equipo enemigo, y la curación es solo su botón de recarga",
+      "title": "Saltos sincronizados: Inmersión abisal",
+      "why": "Tahm Kench deja de tanquear y se hace submarino: Inmersión abisal vuelve tan rápido que se pasa casi toda la pelea bajo tierra, y aparece debajo del equipo enemigo con un aliado en la barriga.",
+      "play": "Sube primero la W: el reembolso solo llega a la mitad en el rango 5. Devora a un aliado, sumérgete en su retaguardia, escúpelo y sigue sumergiéndote en cualquiera a quien puedas alcanzar.",
+      "tagline": "Se sumerge, sale justo debajo de todo tu equipo y se ha traído a un colega",
       "how": [
         [
-          "Equinoccio",
-          "Un campo de estrellas que silencia a todos los de dentro durante 1.5 segundos y luego inmoviliza a quien se quede hasta 2. Su enfriamiento de 16 segundos era lo único que lo mantenía justo."
+          "Inmersión abisal",
+          "Una nadada de 1.35 segundos que lanza por los aires a todos donde emerge. Alcanzar a un campeón reembolsa la mitad del enfriamiento en el rango 5, y un aliado devorado se sube al viaje."
         ],
         [
           "Aumentos",
-          "Sobrecarga reinicia Equinoccio cada vez que lanza otra habilidad, y en rango máximo Inyección astral vuelve cada 2 segundos. Desde el quinto pino suelta un meteorito por enemigo en cada lanzamiento, Misil mágico añade daño verdadero de vida máxima desde lejos y Erosión destroza las resistencias con cada golpe."
+          "Deslizamiento da a la inmersión 175 de velocidad de habilidades y Pan con tomate 100 más, así que con objetos un enfriamiento de 17 segundos baja a unos 3.5 antes de que el reembolso lo parta por la mitad. Despertar definitivo lo reinicia cada vez que devora, y A cachetazo limpio convierte cada lanzamiento por los aires en fuerza adaptable que se acumula sin límite."
         ],
         [
           "Objetos",
-          "Con 60 de celeridad de habilidad la curación vuelve antes de que se desvanezca el campo de estrellas e Invocación estelar antes de que termine su Rejuvenecimiento, así que el silencio no tiene huecos y la curación no cuesta vida. Abrazo del serafín, Antorcha de fuego negro y Malignidad son el tanque de maná; Precisión infalible y Mandato imperial hacen que los objetivos lejanos e inmovilizados reciban más."
+          "Cada inmersión gasta maná, así que Abrazo del serafín, Malignidad y Antorcha de fuego negro son la botella de oxígeno. Impulso cósmico, Florescencia sepulcral y Botas jonias de la lucidez aportan el resto de velocidad de habilidades."
         ]
       ],
       "augments": [
-        "Usar otra habilidad reinicia el enfriamiento de la habilidad elegida.",
-        "Misión: Golpea a campeones enemigos con habilidades estando a al menos 600 unidades de distancia (en el momento del golpe) 15 veces (cuenta hasta 1 golpe por campeón por lanzamiento).",
-        "Infligir daño de habilidad dispara 3 proyectiles a cada enemigo alcanzado, cada uno con hasta un 1 % de la vida máxima como daño verdadero según la distancia recorrida.",
-        "Dañar a los enemigos reduce un 1,5 % la armadura y la resistencia mágica durante 4 s, hasta un % con 20 acumulaciones."
+        "Tus habilidades de embestida, salto, parpadeo o teletransporte obtienen 175 de velocidad de habilidades.",
+        "Tu W obtiene 100 de velocidad de habilidades.",
+        "Obtienes 30 de velocidad de habilidades definitivas. Tras usar tu definitiva, se reinician tus habilidades básicas y obtienes 300 de velocidad de habilidades básicas durante 15 s. (20 s de enfriamiento)",
+        "Cada vez que inmovilizas o inmovilizas en el suelo a un enemigo, obtienes una acumulación que otorga 10 de fuerza adaptable. Pierdes el 50 % de las acumulaciones al morir."
       ]
     },
     "fr": {
-      "title": "Chevy Equinox",
-      "why": "Soraka arrête de soigner et devient le bouton muet du salon : chaque soin qu'elle lance recharge Équinoxe, et l'équipe adverse reste plantée dans un silence qui ne finit jamais.",
-      "play": "Montez W au maximum, puis E, et ne prenez Réinitialisation que sur Équinoxe. Touchez avec Appel de l'étoile, soignez quelqu'un à proximité, posez un champ d'étoiles, soignez encore et continuez jusqu'à la panne de mana.",
-      "tagline": "La soigneuse a rendu muette toute l'équipe adverse, et le soin n'est que son bouton de rechargement",
+      "title": "Plongeon synchronisé : Plongée abyssale",
+      "why": "Tahm Kench arrête de tanker et devient sous-marin : Plongée abyssale revient si vite qu'il passe presque tout le combat sous terre, avant de resurgir sous l'équipe ennemie avec un coéquipier dans le ventre.",
+      "play": "Monte d'abord le W : le remboursement n'atteint la moitié qu'au rang 5. Dévore un allié, plonge dans leur backline, recrache-le et continue de plonger sur tout ce que tu peux toucher.",
+      "tagline": "Il plonge, ressurgit sous toute votre équipe, et il a ramené un copain",
       "how": [
         [
-          "Équinoxe",
-          "Un champ d'étoiles qui réduit au silence tous ceux qui s'y trouvent pendant 1.5 seconde, puis immobilise ceux qui restent pendant jusqu'à 2. Son délai de récupération de 16 secondes était la seule chose qui le gardait équitable."
+          "Plongée abyssale",
+          "Une nage de 1.35 seconde qui projette en l'air tous ceux à l'endroit où il émerge. Toucher un champion rembourse la moitié du délai de récupération au rang 5, et un allié dévoré fait le trajet avec lui."
         ],
         [
           "Augments",
-          "Réinitialisation remet Équinoxe à zéro chaque fois qu'elle lance une autre compétence, et au rang maximal Infusion astrale revient toutes les 2 secondes. Sniper explosif fait tomber une météorite par ennemi à chaque lancer, Projectiles magiques ajoute des dégâts bruts en PV max à distance et Érosion réduit les résistances à chaque coup."
+          "Ruée des braves donne 175 d'accélération de compétence à la plongée et Maîtrise du Z 100 de plus, donc avec les objets un délai de 17 secondes tombe à environ 3.5 avant que le remboursement ne le divise par deux. Éveil ultime le réinitialise à chaque Dévoration, et Immobilisations en puissance transforme chaque projection en force adaptative qui se cumule à l'infini."
         ],
         [
           "Objets",
-          "À 60 d'accélération de compétence, le soin revient avant qu'un champ d'étoiles ne disparaisse et Appel de l'étoile avant la fin de sa Régénération, donc le silence ne connaît aucune pause et le soin ne coûte aucun PV. Étreinte du séraphin, Torche noire et Malfaisance forment le réservoir de mana ; Concentration lointaine et Mandat impérial font encaisser davantage les cibles lointaines et immobilisées."
+          "Chaque plongée coûte du mana, donc Étreinte du séraphin, Malfaisance et Torche noire sont la bouteille d'oxygène. Volonté cosmique, Fleur de crypte et Bottes de lucidité apportent le reste de l'accélération de compétence."
         ]
       ],
       "augments": [
-        "Utiliser une autre compétence réinitialise le délai de récupération de la compétence choisie.",
-        "Quête : Touchez des champions ennemis avec des compétences en étant à au moins 600 unités d'eux (au moment du coup) 15 fois (compte jusqu'à 1 coup par champion par lancer).",
-        "Infliger des dégâts de compétence tire 3 projectiles sur chaque ennemi touché, chacun infligeant jusqu'à 1 % des PV max en dégâts bruts selon la distance parcourue.",
-        "Infliger des dégâts aux ennemis réduit de 1,5 % l'armure et la résistance magique pendant 4 s, jusqu'à % à 20 charges."
+        "Vos compétences de ruée, de bond, de clignotement ou de téléportation gagnent 175 d'accélération de compétence.",
+        "Ton W gagne 100 d'accélération de compétence.",
+        "Gagnez 30 d'accélération de compétence ultime. Après avoir utilisé votre ultime, vos compétences de base sont réinitialisées et vous gagnez 300 d'accélération de compétence de base pendant 15 s. (20 s de délai de récupération)",
+        "Chaque fois que vous immobilisez ou clouez au sol un ennemi, gagnez une charge qui octroie 10 de force adaptative. Vous perdez 50 % des charges en mourant."
       ]
     },
     "hu": {
-      "title": "Chevy Equinox",
-      "why": "Soraka felhagy a gyógyítással, és a lobbi némítógombjává válik: minden gyógyítása újratölti a Napéjegyenlőséget, így az ellenség csapata végeláthatatlan csendben áll.",
-      "play": "Max W, aztán E, a Túltöltöttet pedig csak akkor vedd fel, ha a Napéjegyenlőségre esik. Találd el a Csillaghívással, gyógyíts meg bárkit a közelben, dobj le egy csillagmezőt, gyógyíts újra, és ismételd, amíg ki nem fogy a mana.",
-      "tagline": "A gyógyító az egész ellenséges csapatot elnémította, a gyógyítás pedig csak az újratöltő gombja",
+      "title": "Szinkron Mélységi merülés",
+      "why": "Tahm Kench felhagy a tankolással, és tengeralattjáróvá válik: a Mélységi merülés olyan gyorsan újratöltődik, hogy a harc nagy részét a föld alatt tölti, majd az ellenséges csapat alatt bukkan fel, a hasában egy csapattárssal.",
+      "play": "Először a W-t maxold: a visszatérítés csak az 5. szinten éri el a felet. Falj fel egy csapattársat, merülj az ellenséges hátsó sorba, köpd ki, és merülj tovább mindenkire, akit csak elérsz.",
+      "tagline": "Lemerül, a ti egész csapatotok alatt bukkan fel, és hozott magával egy haverot",
       "how": [
         [
-          "Napéjegyenlőség",
-          "Egy csillagmező, ami 1,5 másodpercre elnémít mindenkit benne, majd legfeljebb 2 másodpercre gyökerezi azt, aki bent maradt. A 16 másodperces lehűlési ideje volt az egyetlen, ami igazságosan tartotta."
+          "Mélységi merülés",
+          "1,35 másodperces úszás, ami mindenkit feldob, ahol felbukkan. Ha bajnokot talál el, az 5. szinten a töltési idő felét visszaadja, és a felfalt szövetséges is utazik vele."
         ],
         [
           "Bővítések",
-          "A Túltöltött visszaállítja a Napéjegyenlőséget, valahányszor másik képességet használ, és max rangon a Csillagkúra 2 másodpercenként visszatér. A De honnan lőtt? ellenségenként egy meteort dob minden használatnál, a Varázslövedék távolról max életerő alapú valós sebzést tesz hozzá, az Erózió pedig minden találattal csökkenti az ellenállásokat."
+          "A Rámenős 175 képességgyorsítást ad a merülésnek, a Lekváros kenyér pedig további 100-at, így itemekkel a 17 másodperces töltési idő nagyjából 3,5-re csökken, mielőtt a visszatérítés megfelezi. A Végső ébredés minden Lakománál visszaállítja, a Pofozkodás pedig minden feldobást adaptív erővé alakít, ami örökre halmozódik."
         ],
         [
           "Tárgyak",
-          "60 képességgyorsításnál a gyógyítás még a csillagmező elhalványulása előtt visszatér, a Csillaghívás pedig a Regeneráció vége előtt, így a csend nem szakad meg, és a gyógyítás nem kerül életerőbe. A szeráf ölelése, a Fekete fáklya és a Rosszindulat adja a mana-tankot; a Horizont és a Birodalmi parancs miatt a távoli, gyökerezett célpontok többet szenvednek."
+          "Minden merülés manába kerül, így A szeráf ölelése, a Rosszindulat és a Fekete fáklya a légzőpalack. A Kozmikus hajtómű, a Kriptavirág és az Ioniai fénycipő hozza a többi képességgyorsítást."
         ]
       ],
       "augments": [
-        "Egy másik képesség használata visszaállítja a választott képesség töltési idejét.",
-        "Küldetés: Találj el ellenséges hősöket képességekkel úgy, hogy legalább 600 egységre vagy tőlük (a találat pillanatában), 15 alkalommal (képességhasználatonként legfeljebb 1 találat számít hősönként).",
-        "A képességsebzés minden eltalált ellenfélre 3 lövedéket lő ki, mindegyik a megtett távolság alapján legfeljebb a maximális életerő 1%-ának megfelelő tiszta sebzést okoz.",
-        "Az ellenfelek sebzése 4 mp-re 1,5% páncélt és varázsellenállást csökkent, legfeljebb %-ig 20 töltetnél."
+        "A rohanó, ugró, villanó vagy teleportáló képességeid 175 képességgyorsítást kapnak.",
+        "A W-d 100 képességgyorsítást kap.",
+        "30 végsőképesség-gyorsítást kapsz. A végső képességed használata után minden alapképességed töltési ideje visszaáll, és 15 másodpercre 300 alapképesség-gyorsítást kapsz. (20 mp. töltési idő)",
+        "Valahányszor mozgásképtelenné teszel vagy földhöz szegezel egy ellenfelet, kapsz egy töltetet, amely 10 adaptív erőt ad. Halálkor a töltetek 50%-át elveszíted."
       ]
     },
     "id": {
-      "title": "Chevy Equinox",
-      "why": "Soraka berhenti nge-heal dan jadi tombol mute-nya lobi: setiap heal yang dia cast me-reload Equinox, jadi tim musuh berdiri dalam keheningan yang nggak pernah berakhir.",
-      "play": "Max W, lalu E, dan ambil Overloaded hanya kalau dapat di Equinox. Kenai dengan Starcall, heal siapa pun di dekat, jatuhkan starfield, heal lagi, dan terus ulangi sampai mana habis.",
-      "tagline": "Healer-nya me-mute seluruh tim musuh, dan heal itu cuma tombol reload-nya",
+      "title": "Synchronized Abyssal Diving",
+      "why": "Tahm Kench berhenti jadi tank dan berubah jadi kapal selam: Abyssal Dive balik begitu cepat sampai dia menghabiskan sebagian besar fight di bawah tanah, muncul di bawah tim musuh dengan teammate di dalam perutnya.",
+      "play": "Max W duluan: refund-nya baru mencapai setengah di rank 5. Devour teammate, dive ke backline musuh, muntahkan mereka, lalu terus dive ke siapa pun yang bisa kena.",
+      "tagline": "Dia masuk ke bawah tanah, muncul tepat di bawah seluruh timmu, dan bawa teman",
       "how": [
         [
-          "Equinox",
-          "Starfield yang men-silence semua yang ada di dalamnya selama 1,5 detik, lalu me-root siapa pun yang masih tinggal selama maksimal 2 detik. Cooldown 16 detiknya satu-satunya hal yang bikin ini tetap adil."
+          "Abyssal Dive",
+          "Berenang 1,35 detik yang melempar ke udara semua orang di tempat dia muncul. Kena champion me-refund setengah cooldown di rank 5, dan ally yang di-Devour ikut terbawa."
         ],
         [
           "Augment",
-          "Overloaded me-reset Equinox setiap kali dia cast ability lain, dan di rank maksimal Astral Infusion kembali tiap 2 detik. From Downtown menjatuhkan satu meteor per musuh per cast, Magic Missile menambah true damage berdasarkan max Health dari jarak jauh, dan Erosion mengikis resistance di setiap hit."
+          "Dashing memberi dive 175 Ability Haste dan Bread And Jam 100 lagi, jadi dengan item cooldown 17 detik turun jadi sekitar 3,5 sebelum refund memotongnya setengah. Ultimate Awakening me-reset-nya setiap kali dia Devour, dan Slap Around mengubah tiap knock-up jadi Adaptive Force yang menumpuk tanpa batas."
         ],
         [
           "Item",
-          "Di 60 Ability Haste, heal kembali sebelum starfield menghilang dan Starcall sebelum Rejuvenation-nya habis, jadi silence-nya nggak ada celah dan heal nggak makan Health. Seraph's Embrace, Blackfire Torch, dan Malignance jadi tank mana; Horizon Focus dan Imperial Mandate bikin target yang jauh dan ter-root kena damage lebih besar."
+          "Setiap dive memakan mana, jadi Seraph's Embrace, Malignance, dan Blackfire Torch adalah tabung oksigennya. Cosmic Drive, Cryptbloom, dan Ionian Boots of Lucidity menambah sisa Ability Haste."
         ]
       ],
       "augments": [
-        "Memakai Ability lain mereset cooldown ability yang dipilih.",
-        "Quest: Kenai champion musuh dengan ability saat berada minimal 600 unit dari mereka (pada saat mengenai) sebanyak 15 kali (dihitung maksimal 1 hit per champion per cast).",
-        "Memberi damage ability menembakkan 3 missile ke setiap musuh yang kena, masing-masing memberi hingga 1% Health maksimal sebagai true damage berdasarkan jarak tempuh.",
-        "Memberi damage ke musuh mengikis 1,5% Armor dan Magic Resist selama 4 detik, maksimal % pada 20 stack."
+        "Ability dash, leap, blink, atau teleport kamu mendapat 175 Ability Haste.",
+        "W-mu mendapat 100 Ability Haste.",
+        "Dapatkan 30 Ultimate Ability Haste. Setelah memakai Ultimate, segarkan ability dasarmu dan dapatkan 300 Ability Haste dasar selama 15 detik. (Cooldown 20 detik)",
+        "Setiap kali kamu meng-Immobilize atau meng-Ground musuh, dapatkan stack yang memberi 10 Adaptive Force. Kehilangan 50% stack saat mati."
       ]
     },
     "it": {
-      "title": "Chevy Equinox",
-      "why": "Soraka smette di curare e diventa il tasto muto della lobby: ogni cura che lancia ricarica Equinozio, così la squadra nemica resta in un silenzio che non finisce mai.",
-      "play": "W al massimo, poi E, e prendi Sovraccaricato solo quando capita su Equinozio. Colpisci con Tempesta stellare, cura chiunque sia vicino, lancia un campo di stelle, cura di nuovo e vai avanti finché non finisce il mana.",
-      "tagline": "La curatrice ha zittito tutta la squadra nemica, e la cura è solo il suo tasto di ricarica",
+      "title": "Tuffi sincronizzati nell'abisso",
+      "why": "Tahm Kench smette di fare il tank e diventa un sommergibile: Tuffo nell'abisso torna così in fretta che passa quasi tutto lo scontro sottoterra, spuntando sotto la squadra nemica con un alleato nella pancia.",
+      "play": "Prima W al massimo: il rimborso arriva a metà solo al rango 5. Divora un alleato, tuffati sulla backline nemica, sputalo fuori e continua a tuffarti su chiunque tu riesca a colpire.",
+      "tagline": "Si immerge, spunta sotto tutta la tua squadra e si è portato un amico",
       "how": [
         [
-          "Equinozio",
-          "Un campo di stelle che silenzia chiunque sia all'interno per 1,5 secondi, poi immobilizza chi è rimasto per un massimo di 2. Il suo tempo di ricarica di 16 secondi era l'unica cosa che lo teneva equo."
+          "Tuffo nell'abisso",
+          "Una nuotata di 1,35 secondi che lancia in aria tutti dove emerge. Colpire un campione rimborsa metà del tempo di recupero al rango 5, e un alleato Divorato viene trasportato insieme a lui."
         ],
         [
           "Potenziamenti",
-          "Sovraccaricato resetta Equinozio ogni volta che lancia un'altra abilità, e al rango massimo Infusione astrale torna ogni 2 secondi. Tiro da tre fa cadere un meteorite per nemico a ogni lancio, Proiettile magico aggiunge danni puri in base alla salute massima da lontano ed Erosione riduce le resistenze a ogni colpo."
+          "Impetuoso dà al tuffo 175 di velocità abilità e Pane e marmellata altri 100, quindi con gli oggetti un tempo di recupero di 17 secondi scende a circa 3,5 prima che il rimborso lo dimezzi. Risveglio supremo lo azzera ogni volta che Divora, e Sberle trasforma ogni lancio in aria in forza adattiva che si accumula all'infinito."
         ],
         [
           "Oggetti",
-          "Con 60 di velocità abilità la cura torna prima che il campo di stelle svanisca e Tempesta stellare prima che finisca la sua Rigenerazione, quindi il silenzio non ha buchi e la cura non costa salute. Abbraccio serafico, Torcia del fuoco tetro e Malignità sono il serbatoio di mana; Concentrazione dell'orizzonte e Mandato imperiale fanno subire di più ai bersagli lontani e immobilizzati."
+          "Ogni tuffo costa mana, quindi Abbraccio serafico, Malignità e Torcia del fuoco tetro sono la bombola d'aria. Spirito cosmico, Bocciolo della cripta e Stivali dell'acume di Ionia aggiungono il resto della velocità abilità."
         ]
       ],
       "augments": [
-        "Usare un'altra abilità azzera la ricarica dell'abilità scelta.",
-        "Missione: colpisci campioni nemici con le abilità mentre ti trovi ad almeno 600 unità da loro (al momento del colpo) 15 volte (conta al massimo 1 colpo per campione per lancio).",
-        "Infliggere danni da abilità spara 3 proiettili su ogni nemico colpito, ognuno dei quali infligge fino all'1% della salute massima in danni puri in base alla distanza percorsa.",
-        "Danneggiare i nemici riduce dell'1,5% armatura e resistenza magica per 4 s, fino a % con 20 cariche."
+        "Le tue abilità di scatto, balzo, blink o teletrasporto ottengono 175 di velocità abilità.",
+        "La tua W ottiene 100 di velocità abilità.",
+        "Ottieni 30 di velocità abilità suprema. Dopo aver usato la tua suprema, le tue abilità base vengono ripristinate e ottieni 300 di velocità abilità base per 15 s. (20 s di ricarica)",
+        "Ogni volta che immobilizzi o blocchi a terra un nemico, ottieni una carica che conferisce 10 forza adattiva. Perdi il 50% delle cariche alla morte."
       ]
     },
     "ja": {
-      "title": "Chevy Equinox",
-      "why": "ソラカは回復をやめて、ロビーのミュートボタンになる。回復するたびに星の静寂がリロードされ、敵チームは終わらない静寂の中に立ち尽くす。",
-      "play": "W、E の順でマックスにして、オーバーロードは星の静寂に当たったときだけ取る。星のささやきを当てて、近くの誰かを回復、星域を展開、また回復。マナが尽きるまで続けよう。",
-      "tagline": "ヒーラーが敵チーム全員をミュートした。しかも回復はただのリロードボタン",
+      "title": "シンクロ川潜り",
+      "why": "タム・ケンチはタンクをやめて潜水艦になる。川潜りの再使用がとにかく速くて、戦闘のほとんどを地中で過ごし、味方を腹に入れたまま敵チームの真下から飛び出してくる。",
+      "play": "まずWを最優先。リファンドは5レベルでやっと半分になる。味方を丸呑みして敵のバックラインに潜り、吐き出して、当てられる相手には潜り続けよう。",
+      "tagline": "潜って、味方全員の真下から出てきて、しかも友達連れ",
       "how": [
         [
-          "星の静寂",
-          "範囲内の全員を1.5秒間サイレンスし、その後とどまった相手を最大2秒間足止めする星域。クールダウン16秒だけがバランスを保っていた。"
+          "川潜り",
+          "1.35秒間泳いで、浮上した地点の全員をノックアップする。チャンピオンに当たるとレベル5で再使用時間の半分を返還し、丸呑みした味方も一緒に運ぶ。"
         ],
         [
           "オーグメント",
-          "オーバーロードにより、他のスキルを使うたびに星の静寂がリセットされ、最大レベルでは星霊の癒しが2秒ごとに戻ってくる。ロングシュートは使用ごとに敵1体につき隕石を1個落とし、マジックミサイルは遠距離から最大体力に応じた確定ダメージを追加、浸食は命中のたびに耐性を削る。"
+          "疾走が川潜りにスキルヘイスト175、パンとジャムがさらに100を与えるので、アイテムがあれば17秒のクールダウンは返還で半分になる前に約3.5秒まで縮む。究極の目覚めは丸呑みするたびにリセットし、叩きまくれはノックアップのたびにアダプティブフォースに変えて、永遠に積み上がる。"
         ],
         [
           "アイテム",
-          "スキルヘイスト60なら、星域が消える前に回復が戻り、星のささやきも持続回復が切れる前に戻るので、サイレンスに隙間はなく、回復に体力コストもかからない。セラフ エンブレイス、黒炎のトーチ、マリグナンスがマナのタンク役。ホライゾン フォーカスと帝国の指令で、遠くにいる足止め中の相手はさらに大ダメージ。"
+          "潜るたびにマナを消費するので、セラフ エンブレイス、マリグナンス、黒炎のトーチが酸素ボンベ代わり。コズミック ドライブ、クリプトブルーム、アイオニア ブーツで残りのスキルヘイストを補おう。"
         ]
       ],
       "augments": [
-        "他のスキルを使うと、選んだスキルのクールダウンがリセットされる。",
-        "クエスト: 敵チャンピオンから(命中時点で)600ユニット以上離れた位置からスキルを命中させる。15回(1回の発動につきチャンピオン1体あたり最大1ヒットまでカウント)。",
-        "アビリティでダメージを与えると、当たった敵1体ごとにミサイルを3発発射し、それぞれが飛んだ距離に応じて最大で最大体力の1%の確定ダメージを与える。",
-        "ダメージを与えると、4秒間物理防御と魔法防御を1.5%削り、20スタックで最大%まで届く。"
+        "ダッシュ、リープ、ブリンク、テレポートのスキルにスキルヘイスト175を得る。",
+        "Wのスキルヘイストが100増加する。",
+        "アルティメットスキルヘイスト30を獲得。アルティメット使用後、通常スキルをリフレッシュし、15秒間通常スキルのスキルヘイスト300を獲得する。(クールダウン20秒)",
+        "敵にスネアまたはグラウンドを与えるたびに、10のアダプティブフォースを得るスタックを獲得する。キルされるとスタックの50%を失う。"
       ]
     },
     "ko": {
-      "title": "Chevy Equinox",
-      "why": "소라카는 치유를 때려치우고 로비의 음소거 버튼이 된다. 치유를 쓸 때마다 별의 균형이 재충전되어, 적 팀은 끝나지 않는 침묵 속에 서 있게 된다.",
-      "play": "W 먼저, 그다음 E를 마스터하고, 과충전은 별의 균형에 붙을 때만 선택하세요. 별부름을 맞히고, 근처 아무나 치유하고, 별밭을 깔고, 다시 치유하고, 마나가 바닥날 때까지 반복하세요.",
-      "tagline": "힐러가 적 팀 전체를 음소거했고, 치유는 그냥 재장전 버튼일 뿐",
+      "title": "싱크로나이즈드 심연 잠수",
+      "why": "탐 켄치가 탱킹을 그만두고 잠수함이 됩니다. 심연 잠수가 너무 빨리 돌아와서 교전 대부분을 땅속에서 보내다가, 아군을 배 속에 넣은 채 적 팀 한가운데서 튀어나옵니다.",
+      "play": "W부터 마스터하세요. 환급은 5레벨에서야 절반이 됩니다. 아군을 집어삼키고, 적 후열로 잠수해서 뱉어낸 다음, 맞힐 수 있는 상대에게 계속 잠수하세요.",
+      "tagline": "잠수해서 아군 전체 발밑에서 튀어나오는데, 친구까지 데려왔다",
       "how": [
         [
-          "별의 균형",
-          "안에 있는 모두를 1.5초 동안 침묵시키고, 남아 있는 대상을 최대 2초 동안 속박하는 별밭. 16초 재사용 대기시간이 유일한 균형 장치였다."
+          "심연 잠수",
+          "1.35초 동안 헤엄치고, 떠오른 곳의 모두를 공중에 띄웁니다. 챔피언을 맞히면 5레벨에서 재사용 대기시간의 절반을 돌려받고, 집어삼킨 아군도 함께 이동합니다."
         ],
         [
           "증강",
-          "과충전은 다른 스킬을 쓸 때마다 별의 균형을 초기화하고, 최대 랭크에서는 은하의 마력이 2초마다 돌아온다. 초장거리 저격은 시전할 때마다 적 한 명당 운석 하나를 떨어뜨리고, 마법 미사일은 먼 거리에서 최대 체력 비례 고정 피해를 더하며, 부식은 적중할 때마다 저항력을 깎는다."
+          "돌진이 잠수에 스킬 가속 175를, 빵과 잼이 100을 더 주기 때문에, 아이템을 갖추면 17초 재사용 대기시간이 환급으로 절반이 되기 전에 약 3.5초까지 줄어듭니다. 궁극의 각성은 집어삼킬 때마다 초기화하고, 우당탕탕은 띄우기마다 적응형 능력치로 바꿔 무한히 쌓입니다."
         ],
         [
           "아이템",
-          "스킬 가속 60이면 별밭이 사라지기 전에 치유가 돌아오고 별부름은 재생이 끝나기 전에 돌아오므로, 침묵에 빈틈이 없고 치유에 체력 비용도 들지 않는다. 대천사의 포옹, 어둠불꽃 횃불, 악의가 마나 탱크 역할을 하고, 지평선의 초점과 제국의 명령 덕분에 멀리 있는 속박된 대상은 더 아프게 맞는다."
+          "잠수할 때마다 마나가 들기 때문에 대천사의 포옹, 악의, 어둠불꽃 횃불이 산소통 역할을 합니다. 우주의 추진력, 무덤꽃, 명석함의 아이오니아 장화가 나머지 스킬 가속을 채워 줍니다."
         ]
       ],
       "augments": [
-        "다른 스킬을 쓰면 선택한 스킬의 재사용 대기시간이 초기화된다.",
-        "퀘스트: 적 챔피언과 (적중 시점에) 600 유닛 이상 떨어진 상태에서 스킬로 적 챔피언을 15번 적중시키세요 (시전 1회당 챔피언 1명에 최대 1회 적중만 집계).",
-        "스킬 피해를 입히면 맞은 적마다 미사일 3발을 발사하며, 각각 날아간 거리에 따라 최대 체력의 최대 1%만큼 고정 피해를 입힙니다.",
-        "피해를 주면 4초 동안 방어력과 마법 저항력을 1.5% 깎고, 20중첩에서 최대 %에 이른다."
+        "돌진, 도약, 점멸, 순간이동 스킬이 스킬 가속 175를 얻습니다.",
+        "W의 스킬 가속이 100 증가합니다.",
+        "궁극기 스킬 가속 30을 얻는다. 궁극기를 쓴 후 기본 스킬을 초기화하고 15초 동안 기본 스킬 가속 300을 얻는다. (재사용 대기시간 20초)",
+        "적을 이동 불가 또는 속박 상태로 만들 때마다 적응형 능력치 10을 주는 중첩을 얻습니다. 사망 시 중첩의 50%를 잃습니다."
       ]
     },
     "pl": {
-      "title": "Chevy Equinox",
-      "why": "Soraka rzuca leczenie i zostaje przyciskiem wyciszenia w lobby: każde jej leczenie odnawia Równonoc, więc wroga drużyna stoi w ciszy, która nigdy się nie kończy.",
-      "play": "Maksuj W, potem E, a Przeciążenie bierz tylko wtedy, gdy trafi na Równonoc. Trafiaj Deszczem Gwiazd, lecz kogokolwiek w pobliżu, rzuć pole gwiazd, lecz ponownie i tak w kółko, aż skończy się mana.",
-      "tagline": "Healerka wyciszyła całą wrogą drużynę, a leczenie to tylko jej przycisk przeładowania",
+      "title": "Synchroniczny Nur w Otchłań",
+      "why": "Tahm Kench przestaje tankować i zamienia się w łódź podwodną: Nur w Otchłań wraca tak szybko, że większość walki spędza pod ziemią, wyskakując pod wrogą drużyną z sojusznikiem w brzuchu.",
+      "play": "Najpierw maksuj W: zwrot dochodzi do połowy dopiero na 5. poziomie. Pożrej sojusznika, nurkuj w tylną linię wroga, wypluj go i nurkuj dalej w każdego, kogo trafisz.",
+      "tagline": "Znika pod ziemią, wynurza się pod całą waszą drużyną i jeszcze zabrał kumpla",
       "how": [
         [
-          "Równonoc",
-          "Pole gwiazd, które na 1,5 sekundy uciszy wszystkich w środku, a potem unieruchamia tych, którzy zostali, na maksymalnie 2 sekundy. Jego 16-sekundowy czas odnowienia był jedyną rzeczą, która trzymała je w ryzach."
+          "Nur w Otchłań",
+          "Pływanie trwające 1,35 sekundy, które podbija wszystkich w miejscu wynurzenia. Trafienie bohatera zwraca połowę czasu odnowienia na 5. poziomie, a pożarty sojusznik płynie razem z nim."
         ],
         [
           "Wzmocnienia",
-          "Przeciążenie resetuje Równonoc za każdym razem, gdy użyje innej umiejętności, a na maksymalnym poziomie Astralne Natchnienie wraca co 2 sekundy. Rakiety ziemia-ziemia zrzucają po meteorycie na każdego wroga przy każdym użyciu, Magiczny Pocisk z dystansu dodaje obrażenia nieuchronne zależne od maksymalnego zdrowia, a Erozja zdziera odporności z każdym trafieniem."
+          "Skoczność daje nurkowi 175 przyspieszenia umiejętności, a Bułka z Dżemem kolejne 100, więc z przedmiotami czas odnowienia 17 sekund spada do ok. 3,5, zanim zwrot go przetnie na pół. Ostateczne Przebudzenie resetuje go przy każdym Pożarciu, a Sponiewieranie zamienia każde podbicie w adaptacyjną siłę, która kumuluje się bez końca."
         ],
         [
           "Przedmioty",
-          "Przy 60 przyspieszenia umiejętności leczenie wraca, zanim pole gwiazd zgaśnie, a Deszcz Gwiazd, zanim skończy się jego Regeneracja, więc cisza nie ma przerw, a leczenie nie kosztuje zdrowia. Uścisk Serafina, Pochodnia Mrocznego Ognia i Złowrogość to zbiornik many; Skupienie Horyzontalne i Imperialny Mandat sprawiają, że odległe, unieruchomione cele obrywają mocniej."
+          "Każdy nur kosztuje manę, więc Uścisk Serafina, Złowrogość i Pochodnia Mrocznego Ognia to butla z tlenem. Kosmiczny Impuls, Kryptokwiat i Ioniańskie Buty Jasności Umysłu dokładają resztę przyspieszenia umiejętności."
         ]
       ],
       "augments": [
-        "Użycie innej umiejętności resetuje czas odnowienia wybranej umiejętności.",
-        "Zadanie: Trafiaj wrogich bohaterów umiejętnościami, znajdując się co najmniej 600 jednostek od nich (w chwili trafienia), 15 razy (liczy się maksymalnie 1 trafienie na bohatera na użycie).",
-        "Zadawanie obrażeń umiejętnościami wystrzeliwuje 3 pociski w każdego trafionego wroga, z których każdy zadaje do 1% maks. zdrowia jako obrażenia nieuchronne zależnie od przebytego dystansu.",
-        "Zadawanie obrażeń wrogom zmniejsza pancerz i odporność na magię o 1,5% na 4 sek., do % przy 20 ładunkach."
+        "Twoje umiejętności przemieszczające, skoki, blinki i teleporty zyskują 175 przyspieszenia umiejętności.",
+        "Twoje W zyskuje 100 przyspieszenia umiejętności.",
+        "Zyskujesz 30 jedn. przyspieszenia superumiejętności. Po użyciu swojej superumiejętności odświeżasz umiejętności podstawowe i zyskujesz 300 jedn. przyspieszenia podstawowych umiejętności na 15 sek. (20 sek. odnowienia).",
+        "Za każdym razem, gdy unieruchomisz lub uziemisz wroga, zyskujesz ładunek dający 10 pkt. adaptacyjnej siły. Po śmierci tracisz 50% ładunków."
       ]
     },
     "pt-BR": {
-      "title": "Chevy Equinox",
-      "why": "Soraka larga a cura e vira o botão de mutar do lobby: toda cura que ela lança recarrega o Equinócio, e o time inimigo fica num silêncio que nunca acaba.",
-      "play": "Maximize W, depois E, e pegue Sobrecarga só quando cair no Equinócio. Acerte o Chamado Estelar, cure qualquer um por perto, solte um campo estelar, cure de novo e continue até a mana acabar.",
-      "tagline": "A curandeira mutou o time inimigo inteiro, e a cura é só o botão de recarregar dela",
+      "title": "Mergulho Abissal Sincronizado",
+      "why": "Tahm Kench larga o papel de tank e vira submarino: o Mergulho Abissal volta tão rápido que ele passa a maior parte da luta debaixo da terra, surgindo embaixo do time inimigo com um aliado na barriga.",
+      "play": "Maximize o W primeiro: o reembolso só chega à metade no rank 5. Devore um aliado, mergulhe na retaguarda inimiga, cuspa ele e continue mergulhando em quem você conseguir acertar.",
+      "tagline": "Ele some, aparece embaixo do seu time inteiro e ainda trouxe um amigo",
       "how": [
         [
-          "Equinócio",
-          "Um campo estelar que silencia todo mundo lá dentro por 1,5 segundo e depois imobiliza quem ficou por até 2. A recarga de 16 segundos era a única coisa que o mantinha justo."
+          "Mergulho Abissal",
+          "Uma nadada de 1,35 segundo que arremessa para o ar todo mundo onde ele emerge. Acertar um campeão reembolsa metade da recarga no rank 5, e um aliado Devorado vai junto."
         ],
         [
           "Aumentos",
-          "Sobrecarga reseta o Equinócio sempre que ela lança outra habilidade, e no nível máximo a Infusão Astral volta a cada 2 segundos. Lá de Longe derruba um meteoro por inimigo a cada lançamento, Projétil Mágico adiciona dano verdadeiro da Vida máxima à distância e Erosão tira resistências a cada acerto."
+          "Avançar dá 175 de Aceleração de Habilidade ao mergulho e Pão com Geleia mais 100, então com itens uma recarga de 17 segundos cai para cerca de 3,5 antes de o reembolso cortá-la pela metade. Despertar Supremo reinicia a cada Devorar, e Pancada Sucessiva transforma cada arremesso para o ar em Força Adaptativa que acumula para sempre."
         ],
         [
           "Itens",
-          "Com 60 de Aceleração de Habilidade, a cura volta antes de o campo estelar sumir e o Chamado Estelar antes de o Rejuvenescimento acabar, então o silêncio não tem brechas e a cura não custa Vida. Abraço de Seraph, Tocha de Chamas Negras e Malevolência são o tanque de mana; Foco do Horizonte e Mandato Imperial fazem alvos distantes e imobilizados tomarem mais dano."
+          "Cada mergulho gasta mana, então Abraço de Seraph, Malevolência e Tocha de Chamas Negras são o cilindro de oxigênio. Ímpeto Cósmico, Criptoflora e Botas Ionianas da Lucidez completam a Aceleração de Habilidade."
         ]
       ],
       "augments": [
-        "Usar outra habilidade reinicia a recarga da habilidade escolhida.",
-        "Missão: Acerte campeões inimigos com habilidades estando a pelo menos 600 unidades de distância deles (no momento do acerto) 15 vezes (conta no máximo 1 acerto por campeão por lançamento).",
-        "Causar dano de habilidade dispara 3 projéteis em cada inimigo atingido, cada um causando até 1% da Vida máxima como dano verdadeiro com base na distância percorrida.",
-        "Causar dano aos inimigos reduz 1,5% da Armadura e da Resistência Mágica por 4s, até % com 20 acúmulos."
+        "Suas habilidades de investida, salto, blink ou teletransporte ganham 175 de Aceleração de Habilidade.",
+        "Seu W ganha 100 de Aceleração de Habilidade.",
+        "Ganhe 30 de Aceleração de Habilidade suprema. Depois de usar sua suprema, suas habilidades básicas são renovadas e você ganha 300 de Aceleração de Habilidade básica por 15s. (20s de Recarga)",
+        "Cada vez que você Imobiliza ou Prende ao chão um inimigo, ganha um acúmulo que concede 10 de Força Adaptativa. Perde 50% dos acúmulos ao morrer."
       ]
     },
     "ro": {
-      "title": "Chevy Equinox",
-      "why": "Soraka renunță la vindecat și devine butonul de mute al lobby-ului: fiecare vindecare lansată reîncarcă Echinox, așa că echipa inamică stă într-o tăcere fără sfârșit.",
-      "play": "Maximizează W, apoi E, și ia Supraîncărcat doar când se aplică pe Echinox. Lovește cu Chemarea stelelor, vindecă pe oricine e în preajmă, aruncă un câmp de stele, vindecă iar și continuă până se termină mana.",
-      "tagline": "Vindecătoarea a dat mute întregii echipe inamice, iar vindecarea e doar butonul ei de reload",
+      "title": "Scufundare abisală sincronizată",
+      "why": "Tahm Kench lasă tankatul și devine submarin: Scufundarea abisală se reîncarcă atât de repede că petrece cea mai mare parte a luptei sub pământ, apărând sub echipa inamică cu un aliat în burtă.",
+      "play": "Maximizează W primul: rambursarea ajunge la jumătate abia la rangul 5. Devorare pe un aliat, scufundă-te în backline-ul lor, scuipă-l afară și continuă să te scufunzi pe oricine poți lovi.",
+      "tagline": "Se scufundă, iese chiar sub toată echipa ta și a adus un prieten",
       "how": [
         [
-          "Echinox",
-          "Un câmp de stele care reduce la tăcere pe toți dinăuntru timp de 1,5 secunde, apoi imobilizează pe cine a rămas până la 2. Timpul lui de reîncărcare de 16 secunde era singurul lucru care îl ținea corect."
+          "Scufundare abisală",
+          "O înot de 1,35 secunde care aruncă în aer pe toți de unde iese la suprafață. Lovirea unui campion rambursează jumătate din timpul de reîncărcare la rangul 5, iar un aliat devorat vine la pachet."
         ],
         [
           "Augmentări",
-          "Supraîncărcat resetează Echinox de fiecare dată când lansează altă abilitate, iar la rang maxim Infuzie astrală revine la fiecare 2 secunde. Din cealaltă emisferă aruncă un meteorit per inamic la fiecare lansare, Proiectile magice adaugă daune absolute din viața maximă de la distanță, iar Eroziune reduce rezistențele la fiecare lovitură."
+          "Năpustire dă scufundării 175 Grabă abilități, iar În al treilea rând încă 100, așa că cu iteme o reîncărcare de 17 secunde scade la aproximativ 3,5 înainte ca rambursarea s-o înjumătățească. Trezire supremă o resetează de fiecare dată când Devorează, iar Încăierare transformă fiecare aruncare în aer în Forță adaptivă care se cumulează la nesfârșit."
         ],
         [
           "Obiecte",
-          "La 60 de Grabă abilități, vindecarea revine înainte să dispară un câmp de stele, iar Chemarea stelelor înainte să se termine Regenerarea ei, deci tăcerea nu are pauze, iar vindecarea nu costă viață. Îmbrățișarea serafimului, Torța focului negru și Nocivitate sunt rezervorul de mană; Focalizarea orizontului și Decret imperial fac ca țintele îndepărtate și imobilizate să primească mai mult."
+          "Fiecare scufundare costă mană, așa că Îmbrățișarea serafimului, Nocivitate și Torța focului negru sunt butelia de oxigen. Avânt cosmic, Florile din criptă și Cizme ioniene pentru luciditate adaugă restul de Grabă abilități."
         ]
       ],
       "augments": [
-        "Folosirea altei abilități resetează timpul de reîncărcare al abilității alese.",
-        "Misiune: Lovește campionii inamici cu abilități aflându-te la cel puțin 600 de unități de ei (în momentul loviturii) de 15 ori (se numără maximum o lovitură per campion per lansare).",
-        "Provocarea de daune cu abilități lansează 3 proiectile spre fiecare inamic lovit, fiecare provocând până la 1% din viața maximă ca daune absolute în funcție de distanța parcursă.",
-        "Provocarea de daune inamicilor reduce cu 1,5% armura și rezistența magică timp de 4 s, până la % la 20 de cumuluri."
+        "Abilitățile tale de tip năvală, săritură, blink sau teleportare primesc 175 Grabă abilități.",
+        "W-ul tău primește 100 de Grabă a abilităților.",
+        "Primești 30 de grabă a abilităților supreme. După ce folosești abilitatea supremă, abilitățile de bază se reîmprospătează și primești 300 de grabă a abilităților de bază timp de 15 s. (20 s timp de reîncărcare)",
+        "De fiecare dată când imobilizezi sau țintuiești la sol un inamic, primești un cumul care oferă 10 forță adaptivă. Pierzi 50% din cumuluri la moarte."
       ]
     },
     "ru": {
-      "title": "Chevy Equinox",
-      "why": "Сорака бросает лечение и становится кнопкой мута для всего лобби: каждое её лечение перезаряжает Равноденствие, и вражеская команда стоит в вечной тишине.",
-      "play": "Качайте W, потом E и берите Подзарядку, только если она выпала на Равноденствие. Попадите Звездопадом, подлечите всех рядом, киньте звёздное поле, подлечите снова и так до конца маны.",
-      "tagline": "Хилер замутил всю вражескую команду, а лечение — просто её кнопка перезарядки",
+      "title": "Синхронный Подводный рывок",
+      "why": "Таам Кенч бросает танкование и становится подлодкой: Подводный рывок откатывается так быстро, что он почти весь бой проводит под землёй и всплывает под вражеской командой с союзником в животе.",
+      "play": "Сначала качай W: возврат откатывается лишь наполовину на 5 ранге. Проглоти союзника с помощью Хватай-глотай, нырни в тыл врагов, выплюни его и продолжай нырять под любого, до кого дотянешься.",
+      "tagline": "Он уходит под воду, всплывает под всей вашей командой, и не один",
       "how": [
         [
-          "Равноденствие",
-          "Звёздное поле, которое на 1,5 секунды обеззвучивает всех внутри, а затем обездвиживает тех, кто остался, до 2 секунд. Только перезарядка в 16 секунд делала его честным."
+          "Подводный рывок",
+          "Заплыв на 1,35 секунды подбрасывает всех там, где он всплывает. Попадание по чемпиону возвращает половину перезарядки на 5 ранге, а проглоченный союзник едет с ним."
         ],
         [
           "Аугменты",
-          "Подзарядка сбрасывает Равноденствие при каждом использовании другого умения, а на максимальном ранге Звездная пыль возвращается каждые 2 секунды. С другого конца карты роняет по метеориту на каждого врага при каждом применении, Волшебные стрелы добавляют чистый урон от макс. здоровья издалека, а Эрозия снижает сопротивления с каждым попаданием."
+          "Стремительность даёт рывку 175 ускорения умений, а Хлеб с вареньем ещё 100, так что с предметами перезарядка в 17 секунд падает примерно до 3,5, а потом возврат режет её вдвое. Абсолютное пробуждение сбрасывает её при каждом Хватай-глотай, а Большая взбучка превращает каждое подбрасывание в адаптивную силу, которая копится бесконечно."
         ],
         [
           "Предметы",
-          "При 60 ускорения умений лечение возвращается раньше, чем исчезнет звёздное поле, а Звездопад — раньше, чем закончится его Восстановление, так что тишина идёт без перерывов, а лечение не стоит здоровья. Объятья серафима, Факел тёмного огня и Пагубность дают запас маны; Хекстековый прицел и Имперский мандат заставляют далёкие обездвиженные цели получать больше урона."
+          "Каждый рывок стоит маны, так что Объятья серафима, Пагубность и Факел темного огня — это баллон с воздухом. Космический ускоритель, Могильный цветок и Ионийские сапоги просветления добавляют остальное ускорение умений."
         ]
       ],
       "augments": [
-        "Применение другого умения сбрасывает перезарядку выбранного умения.",
-        "Задание: попадите по вражеским чемпионам умениями, находясь не менее чем в 600 единицах от них (в момент попадания), 15 раз (засчитывается до 1 попадания по чемпиону за одно применение).",
-        "Нанесение урона умениями выпускает 3 снаряда в каждого задетого врага, каждый из которых наносит до 1% от максимального запаса здоровья в виде чистого урона в зависимости от пройденного расстояния.",
-        "Нанесение урона врагам снижает броню и магическое сопротивление на 1,5% на 4 сек., до % при 20 зарядах."
+        "Ваши умения-рывки, прыжки, блинки и телепорты получают 175 ускорения умений.",
+        "Ваше W получает 100 ускорения умений.",
+        "Вы получаете 30 ускорения абсолютного умения. После применения абсолютного умения перезарядка всех ваших базовых умений сбрасывается, и вы получаете 300 ускорения базовых умений на 15 сек. Перезарядка: 20 сек.",
+        "Каждый раз, когда вы обездвиживаете или приземляете врага, вы получаете заряд, дающий 10 адаптивной силы. При смерти теряется 50% зарядов."
       ]
     },
     "th": {
-      "title": "Chevy Equinox",
-      "why": "Soraka เลิกฮีลแล้วกลายเป็นปุ่มมิวต์ของล็อบบี้: ทุกครั้งที่เธอฮีล Equinox จะรีโหลด ทีมศัตรูเลยยืนเงียบกริบไม่มีวันจบ",
-      "play": "อัป W ก่อน แล้วตามด้วย E และเลือก Overloaded เฉพาะตอนที่มันลงที่ Equinox ยิง Starcall ให้โดน ฮีลคนที่อยู่ใกล้ ๆ ปล่อยสนามดวงดาว ฮีลอีกรอบ แล้วทำซ้ำไปเรื่อย ๆ จนมานาหมด",
-      "tagline": "ซัพมิวต์ทั้งทีมศัตรู แล้วฮีลก็เป็นแค่ปุ่มรีโหลดของเธอ",
+      "title": "Synchronized Abyssal Dive กระโดดน้ำซิงโครไนซ์",
+      "why": "Tahm Kench เลิกเป็นแทงก์แล้วกลายเป็นเรือดำน้ำ: Abyssal Dive คูลดาวน์กลับมาไวมากจนเขาอยู่ใต้ดินเกือบทั้งไฟต์ แล้วโผล่ใต้ทีมศัตรูพร้อมเพื่อนร่วมทีมในท้อง",
+      "play": "อัป W ก่อน: คืนคูลดาวน์ได้แค่ครึ่งเดียวที่แรงก์ 5 กิน Devour เพื่อนร่วมทีม ดำน้ำเข้าไปแบ็คไลน์ศัตรู คายเพื่อนออกมา แล้วดำต่อใส่ใครก็ได้ที่โดน",
+      "tagline": "ลงใต้ดิน โผล่ใต้ทีมคุณทั้งทีม แถมพาเพื่อนมาด้วย",
       "how": [
         [
-          "Equinox",
-          "สนามดวงดาวที่ทำให้ทุกคนข้างในโดนใบ้ 1.5 วินาที แล้วตรึงคนที่ยังอยู่ต่ออีกสูงสุด 2 วินาที คูลดาวน์ 16 วินาทีคือสิ่งเดียวที่ทำให้มันยังแฟร์"
+          "Abyssal Dive",
+          "ว่ายน้ำ 1.35 วินาที ลอยทุกคนตรงจุดที่เขาโผล่ขึ้นมา โดนแชมเปี้ยนคืนคูลดาวน์ครึ่งหนึ่งที่แรงก์ 5 และเพื่อนที่ถูก Devour ก็ติดไปด้วย"
         ],
         [
           "Augment",
-          "Overloaded รีเซ็ต Equinox ทุกครั้งที่เธอใช้สกิลอื่น และที่เลเวลสูงสุด Astral Infusion กลับมาทุก 2 วินาที From Downtown ทิ้งอุกกาบาตใส่ศัตรูทุกตัวในทุกครั้งที่ใช้สกิล Magic Missile เพิ่มทรูดาเมจตามเลือดสูงสุดจากระยะไกล และ Erosion ลดค่าต้านทานทุกครั้งที่โดน"
+          "Dashing ให้ Abyssal Dive มี Ability Haste 175 และ Bread And Jam เพิ่มอีก 100 พอใส่ของแล้วคูลดาวน์ 17 วินาทีจะเหลือประมาณ 3.5 ก่อนที่การคืนคูลดาวน์จะลดลงครึ่งหนึ่ง Ultimate Awakening รีเซ็ตทุกครั้งที่เขา Devour และ Slap Around เปลี่ยนทุกการลอยเป็น Adaptive Force ที่สะสมไม่สิ้นสุด"
         ],
         [
           "ไอเทม",
-          "ที่ Ability Haste 60 ฮีลกลับมาก่อนสนามดวงดาวจะหาย และ Starcall กลับมาก่อน Rejuvenation จะหมด ทำให้ความเงียบไม่มีช่องว่าง และฮีลไม่เสียเลือด Seraph's Embrace, Blackfire Torch และ Malignance คือถังมานา ส่วน Horizon Focus กับ Imperial Mandate ทำให้เป้าหมายที่อยู่ไกลและโดนตรึงเจ็บหนักขึ้น"
+          "ดำทุกครั้งเสียมานา Seraph's Embrace, Malignance และ Blackfire Torch เลยเป็นถังอากาศ ส่วน Cosmic Drive, Cryptbloom และ Ionian Boots of Lucidity เพิ่ม Ability Haste ที่เหลือ"
         ]
       ],
       "augments": [
-        "การใช้สกิลอื่นจะรีเซ็ตคูลดาวน์ของสกิลที่เลือก",
-        "ภารกิจ: ใช้สกิลโดนแชมเปี้ยนศัตรูขณะอยู่ห่างจากพวกเขาอย่างน้อย 600 หน่วย (ณ ตอนที่โดน) ให้ครบ 15 ครั้ง (นับสูงสุด 1 ครั้งต่อแชมเปี้ยนต่อการใช้สกิลหนึ่งครั้ง)",
-        "การสร้างดาเมจจากสกิลจะยิงมิสไซล์ 3 ลูกใส่ศัตรูทุกตัวที่โดน แต่ละลูกสร้างดาเมจจริงสูงสุด 1% ของพลังชีวิตสูงสุดตามระยะทางที่บิน",
-        "การสร้างความเสียหายจะลดเกราะและต้านทานเวท 1.5% เป็นเวลา 4 วินาที สูงสุด % ที่ 20 สแต็ก"
+        "สกิลพุ่ง กระโดด บลิงก์ หรือเทเลพอร์ตของคุณได้รับ Ability Haste 175",
+        "W ของคุณได้รับ Ability Haste 100",
+        "รับ Ultimate Ability Haste 30 หลังใช้อัลติเมต รีเฟรชสกิลพื้นฐานและรับ Ability Haste สกิลพื้นฐาน 300 เป็นเวลา 15 วินาที (คูลดาวน์ 20 วินาที)",
+        "ทุกครั้งที่ทำให้ศัตรูขยับไม่ได้หรือติดพื้น จะได้รับสแตกที่ให้ Adaptive Force 10 เสียสแตก 50% เมื่อตาย"
       ]
     },
     "tr": {
-      "title": "Chevy Equinox",
-      "why": "Soraka iyileştirmeyi bırakıp lobinin sessize alma tuşu oluyor: yaptığı her iyileştirme Ekinoks'u yeniliyor, rakip takım da bitmeyen bir sessizlikte bekliyor.",
-      "play": "Önce W, sonra E'yi maksimumla ve Aşırı Yüklü'yü yalnızca Ekinoks'a denk gelirse al. Yıldız Yağmuru'nu isabet ettir, yakındaki herkesi iyileştir, bir yıldız alanı bırak, tekrar iyileştir ve mana bitene kadar devam et.",
-      "tagline": "Şifacı bütün rakip takımı sessize aldı, iyileştirme de onun sadece yenileme tuşu",
+      "title": "Senkronize Lezzet Yolculuğu",
+      "why": "Tahm Kench tanklığı bırakıp denizaltıya dönüşüyor: Lezzet Yolculuğu o kadar hızlı geri geliyor ki savaşın çoğunu yerin altında geçiriyor ve karnında bir takım arkadaşıyla düşman takımın altından çıkıyor.",
+      "play": "Önce W'yu maksimumla: iade 5. seviyede ancak yarıya ulaşıyor. Bir takım arkadaşını Ham Yap ile ye, düşmanın arka hattına dal, onu tükür ve vurabildiğin herkese dalmaya devam et.",
+      "tagline": "Dalıyor, bütün takımının altından çıkıyor ve yanında bir arkadaş getirmiş",
       "how": [
         [
-          "Ekinoks",
-          "İçindeki herkesi 1,5 saniye sessiz bırakan, sonra kalanları 2 saniyeye kadar köklerden yakalayan bir yıldız alanı. Adil kalmasını sağlayan tek şey 16 saniyelik bekleme süresiydi."
+          "Lezzet Yolculuğu",
+          "Çıktığı yerdeki herkesi havaya uçuran 1,35 saniyelik bir yüzüş. Bir şampiyona vurmak 5. seviyede bekleme süresinin yarısını iade eder ve Ham Yap ile yutulan müttefik de yanında gelir."
         ],
         [
           "Güçlendirmeler",
-          "Aşırı Yüklü, başka bir yetenek kullandığında Ekinoks'u sıfırlar; maksimum seviyede Astral İlham her 2 saniyede bir geri gelir. Keskin Nişancı Tohumu her kullanımda her rakibe bir meteor düşürür, Büyü Atışı uzaktan azami cana bağlı gerçek hasar ekler, Erozyon da her vuruşta direnç siler."
+          "Atılgan dalışa 175, Reçelli Ekmek ise 100 Yetenek Hızı daha verir; yani eşyalarla 17 saniyelik bekleme süresi, iade onu yarıya indirmeden önce yaklaşık 3,5'a düşer. Ulti Uyanışı onu her Ham Yap'ta sıfırlar, Eylemsizlik Kanunu ise her havaya kaldırmayı sonsuza kadar yığılan Uyarlanabilir Kuvvet'e çevirir."
         ],
         [
           "Eşyalar",
-          "60 Yetenek Hızı'nda iyileştirme bir yıldız alanı sönmeden, Yıldız Yağmuru da Yenilenmesi bitmeden geri gelir; yani sessizlikte boşluk kalmaz ve iyileştirme can harcatmaz. Seraph'ın Şefkati, Siyahateş Meşalesi ve Habaset mana deposudur; Ufukgetiren ile İmparatorun Fermanı uzaktaki, kök atmış hedeflerin daha fazla hasar almasını sağlar."
+          "Her dalış mana harcar, bu yüzden Seraph'ın Şefkati, Habaset ve Siyahateş Meşalesi hava tüpü görevi görür. Kozmik Hızlandırıcı, Makber Çiçeği ve Ionia Çizmeleri kalan Yetenek Hızı'nı ekler."
         ]
       ],
       "augments": [
-        "Başka bir Yetenek kullanmak seçilen yeteneğin bekleme süresini sıfırlar.",
-        "Görev: Rakip şampiyonlara, onlardan en az 600 birim uzaktayken (isabet anında) yeteneklerle 15 kez isabet ettir (yetenek kullanımı başına şampiyon başına en fazla 1 isabet sayılır).",
-        "Yetenek hasarı vermek, isabet edilen her rakibe 3 mermi fırlatır; her biri kat edilen mesafeye bağlı olarak azami canın %1'ine kadar gerçek hasar verir.",
-        "Düşmanlara hasar vermek 4 sn. boyunca Zırhı ve Büyü Direncini %1,5 aşındırır, 20 yükte % değerine kadar."
+        "Atılma, zıplama, ışınlanma veya teleport yeteneklerin 175 Yetenek Hızı kazanır.",
+        "W'n 100 Yetenek Hızı kazanır.",
+        "30 Ulti Hızı kazanırsın. Ultini kullandıktan sonra temel yeteneklerinin bekleme süreleri sıfırlanır ve 15 saniyeliğine 300 Temel Yetenek Hızı kazanırsın (20 sn. bekleme süresi).",
+        "Bir rakibi her hareketsiz bıraktığında veya yere çaktığında 10 uyarlanabilir kuvvet veren bir yük kazanırsın. Ölünce yüklerin %50'sini kaybedersin."
       ]
     },
     "vi": {
-      "title": "Chevy Equinox",
-      "why": "Soraka bỏ nghề hồi máu và trở thành nút tắt tiếng của cả phòng: mỗi lần cô hồi máu là Điểm Phân Cực được nạp lại, nên đội địch đứng im thin thít mãi không dứt.",
-      "play": "Tối đa W, rồi E, và chỉ lấy Quá Tải Sát Thương khi nó rơi vào Điểm Phân Cực. Trúng Vẫn Tinh, hồi máu cho ai ở gần, thả một vùng sao, hồi máu lần nữa, rồi cứ thế đến khi hết năng lượng.",
-      "tagline": "Cô y tá tắt tiếng cả đội địch, còn hồi máu chỉ là nút nạp lại của cô",
+      "title": "Nhảy Cầu Đồng Bộ: Du Ngoạn Thủy Vực",
+      "why": "Tahm Kench bỏ nghề đỡ đòn và hóa thành tàu ngầm: Du Ngoạn Thủy Vực hồi nhanh đến mức anh ta ở dưới lòng đất gần hết giao tranh, rồi trồi lên giữa đội địch với một đồng đội trong bụng.",
+      "play": "Tối đa W trước: hoàn lại chỉ được một nửa ở cấp 5. Đánh Chén một đồng đội, lặn vào hàng sau của địch, nhả đồng đội ra rồi cứ thế lặn vào bất kỳ ai bạn đánh trúng.",
+      "tagline": "Anh ta lặn xuống, trồi lên ngay dưới cả đội bạn, và còn dắt theo một người bạn",
       "how": [
         [
-          "Điểm Phân Cực",
-          "Một vùng sao khiến mọi kẻ bên trong bị câm lặng 1,5 giây, rồi trói chân những ai còn ở lại tối đa 2 giây. Thời gian hồi 16 giây là thứ duy nhất giữ cho nó công bằng."
+          "Du Ngoạn Thủy Vực",
+          "Bơi 1,35 giây rồi hất tung mọi người ở chỗ anh ta trồi lên. Trúng tướng hoàn lại một nửa thời gian hồi ở cấp 5, và đồng minh bị Đánh Chén đi cùng."
         ],
         [
           "Lõi nâng cấp",
-          "Quá Tải Sát Thương đặt lại Điểm Phân Cực mỗi khi cô dùng kỹ năng khác, và ở cấp tối đa Tinh Tú Hộ Mệnh quay lại sau mỗi 2 giây. Quà Yêu Thương Từ Jinx thả một thiên thạch lên mỗi kẻ địch mỗi lần dùng, Tên Lửa Ma Pháp thêm sát thương chuẩn theo Máu tối đa từ xa, còn Xói Mòn bào mòn kháng tính sau mỗi đòn trúng."
+          "Thân Thủ Lả Lướt cho Du Ngoạn Thủy Vực 175 Điểm Hồi Kỹ Năng, Bánh Mỳ & Mứt thêm 100 nữa, nên với trang bị thời gian hồi 17 giây giảm còn khoảng 3,5 trước khi hoàn lại cắt đi một nửa. Thức Tỉnh Tối Thượng đặt lại nó mỗi lần anh ta Đánh Chén, còn Quăng Quật biến mỗi lần hất tung thành Sức Mạnh Thích Ứng cộng dồn vô hạn."
         ],
         [
           "Trang bị",
-          "Với 60 Điểm Hồi Kỹ Năng, hồi máu quay lại trước khi vùng sao tan và Vẫn Tinh quay lại trước khi Hồi Phục của nó hết, nên câm lặng không có khoảng hở và hồi máu không tốn Máu. Quyền Trượng Đại Thiên Sứ, Đuốc Lửa Đen và Hỏa Khuẩn là bể năng lượng; Kính Nhắm Ma Pháp và Trát Lệnh Đế Vương khiến mục tiêu ở xa, bị trói chịu thêm sát thương."
+          "Mỗi lần lặn tốn năng lượng, nên Quyền Trượng Đại Thiên Sứ, Hỏa Khuẩn và Đuốc Lửa Đen là bình khí. Động Cơ Vũ Trụ, Hoa Tử Linh và Giày Khai Sáng Ionia thêm phần Điểm Hồi Kỹ Năng còn lại."
         ]
       ],
       "augments": [
-        "Dùng kỹ năng khác sẽ đặt lại hồi chiêu của kỹ năng đã chọn.",
-        "Nhiệm vụ: Dùng kỹ năng đánh trúng tướng địch khi đứng cách họ ít nhất 600 đơn vị (tại thời điểm trúng) 15 lần (chỉ tính tối đa 1 lần trúng mỗi tướng cho mỗi lần dùng kỹ năng).",
-        "Gây sát thương kỹ năng sẽ bắn 3 tên lửa vào mỗi kẻ địch bị trúng, mỗi tên lửa gây tối đa 1% Máu tối đa dưới dạng sát thương chuẩn dựa trên quãng đường bay.",
-        "Gây sát thương sẽ bào mòn 1,5% Giáp và Kháng Phép trong 4 giây, tối đa % ở 20 cộng dồn."
+        "Các kỹ năng lướt, nhảy, chớp hoặc dịch chuyển của bạn nhận 175 Điểm Hồi Kỹ Năng.",
+        "W của bạn nhận 100 Điểm Hồi Kỹ Năng.",
+        "Nhận 30 Gia Tốc Chiêu Cuối. Sau khi dùng Chiêu Cuối, làm mới các kỹ năng cơ bản và nhận 300 gia tốc kỹ năng cơ bản trong 15 giây. (Hồi chiêu 20 giây)",
+        "Mỗi lần Bất Động hoặc Trói Chân một kẻ địch, nhận một cộng dồn cho 10 Sức Mạnh Thích Ứng. Mất 50% cộng dồn khi chết."
       ]
     },
     "zh-CN": {
-      "title": "Chevy Equinox",
-      "why": "索拉卡不奶了，改行当全场的静音键：她每次治疗都会重置星体结界，敌方全队只能在永无止境的沉默中罚站。",
-      "play": "主升W，再升E，只有当超负荷落在星体结界上时才选它。命中流星坠落，治疗附近的任何人，放下星域，再治疗，一直循环到蓝量耗尽。",
-      "tagline": "奶妈把整个敌方队伍禁言了，而治疗只是她的刷新键",
+      "title": "双人深渊潜航",
+      "why": "河流之王不当坦克改当潜艇了：深渊潜航冷却得飞快，他大半场团战都在地下，然后带着一个队友在肚子里，从敌方队伍脚下冒出来。",
+      "play": "先点满W：5级时返还只有一半。用大快朵颐吞掉队友，潜进对面后排，把队友吐出来，然后对每个能打到的人继续潜。",
+      "tagline": "他潜下去，从你整个队伍脚下冒出来，还带了个朋友",
       "how": [
         [
-          "星体结界",
-          "一片星域，范围内所有人沉默1.5秒，然后对留下的人定身最多2秒。它那16秒的冷却时间是唯一让它保持公平的东西。"
+          "深渊潜航",
+          "游动1.35秒，在他浮出的位置把所有人击飞。命中英雄在5级时返还一半冷却时间，被大快朵颐吞下的队友也一起走。"
         ],
         [
           "海克斯强化",
-          "超负荷会在她释放其他技能时重置星体结界，满级后星之灌注每2秒就能回来一次。狙神飞星每次释放都会给每个敌人砸下一颗流星，魔法飞弹从远处附加基于最大生命值的真实伤害，侵蚀则让每次命中都削减敌人的抗性。"
+          "全凭身法给深渊潜航175技能急速，面包和果酱再加100，所以有装备时17秒冷却会降到约3.5秒，然后再被返还减半。终极唤醒会在他每次大快朵颐时重置它，扇巴掌把每次击飞都变成无限叠加的适应之力。"
         ],
         [
           "装备",
-          "到了60技能急速，治疗会在星域消失前回来，流星坠落会在回春效果结束前回来，所以沉默没有空档，治疗也不耗生命值。炽天使之拥、黯炎火炬和残疫是法力池；视界专注和帝国指令则让远处被定身的目标受到更多伤害。"
+          "每次潜水都要花法力，所以炽天使之拥、残疫和黯炎火炬就是氧气瓶。星界驱驰、蜕生和明朗之靴补上剩下的技能急速。"
         ]
       ],
       "augments": [
-        "使用其他技能会重置所选技能的冷却时间。",
-        "任务：在距离敌方英雄至少600单位时（命中瞬间）用技能命中他们15次（每次施放对每名英雄最多计1次命中）。",
-        "造成技能伤害时会对每个被命中的敌人发射3枚飞弹，每枚根据飞行距离造成最多相当于最大生命值1%的真实伤害。",
-        "造成伤害会削减1.5%护甲和魔法抗性，持续4秒，20层时最高达%。"
+        "你的冲刺、跳跃、闪现或传送技能获得175技能急速。",
+        "你的W获得100技能急速。",
+        "获得30终极技能急速。使用终极技能后，刷新你的基础技能，并在15秒内获得300基础技能急速。（20秒冷却）",
+        "每次定身或禁锢一名敌人，获得一层提供10点自适应之力的效果。死亡时失去50%层数。"
       ]
     },
     "zh-TW": {
-      "title": "Chevy Equinox",
-      "why": "索拉卡不補血了，改行當全場的靜音鍵：她每次治療都會重置寂靜星河，敵方全隊只能在永無止境的沉默中罰站。",
-      "play": "主升W，再升E，只有當輸出超負荷落在寂靜星河上時才選它。命中殞星召喚，治療附近的任何人，放下星域，再治療，一路循環到魔力耗盡。",
-      "tagline": "補師把整個敵方隊伍禁言了，而治療只是她的重置鍵",
+      "title": "雙人遨遊深淵",
+      "why": "貪啃奇不坦了，改當潛水艇：遨遊深淵冷卻得飛快，他大半場團戰都在地下，然後帶著一個隊友在肚子裡，從敵方隊伍腳下冒出來。",
+      "play": "先點滿W：5級時返還只有一半。用大快朵頤吞掉隊友，潛進對面後排，把隊友吐出來，然後對每個能打到的人繼續潛。",
+      "tagline": "他潛下去，從你整個隊伍腳下冒出來，還帶了個朋友",
       "how": [
         [
-          "寂靜星河",
-          "一片星域，範圍內所有人沉默1.5秒，接著對留下的人定身最多2秒。它那16秒的冷卻時間是唯一讓它保持公平的東西。"
+          "遨遊深淵",
+          "游動1.35秒，在他浮出的位置把所有人擊飛。命中英雄在5級時返還一半冷卻時間，被大快朵頤吞下的隊友也一起走。"
         ],
         [
           "強化",
-          "輸出超負荷會在她施放其他技能時重置寂靜星河，滿級後星界灌注每2秒就能回來一次。超遠射擊每次施放都會對每個敵人砸下一顆流星，魔法導彈從遠處附加依最大生命值計算的真實傷害，侵蝕裝甲則讓每次命中都削減敵人的抗性。"
+          "衝鋒給遨遊深淵175技能加速，土司和果醬再加100，所以有裝備時17秒冷卻會降到約3.5秒，然後再被返還減半。大絕覺醒會在他每次大快朵頤時重置它，痛打一頓把每次擊飛都變成無限疊加的適性之力。"
         ],
         [
           "裝備",
-          "到了60技能加速，治療會在星域消失前回來，殞星召喚會在回春效果結束前回來，所以沉默沒有空檔，治療也不耗生命值。熾天使的擁抱、黑焰火炬和惡意是魔力池；視界專注和帝王命令則讓遠處被定身的目標承受更多傷害。"
+          "每次潛水都要花魔力，所以熾天使的擁抱、惡意和黑焰火炬就是氧氣瓶。星河馳騁、死墓之花和愛歐尼亞之靴補上剩下的技能加速。"
         ]
       ],
       "augments": [
-        "使用其他技能會重置所選技能的冷卻時間。",
-        "任務：在距離敵方英雄至少600單位時（命中瞬間）用技能命中他們15次（每次施放對每名英雄最多計1次命中）。",
-        "造成技能傷害時會對每個被命中的敵人發射3枚飛彈，每枚依飛行距離造成最多相當於最大生命值1%的真實傷害。",
-        "造成傷害會削減1.5%護甲和魔法防禦，持續4秒，20層時最高達%。"
+        "你的衝刺、跳躍、閃現或傳送技能獲得175技能加速。",
+        "你的W獲得100技能加速。",
+        "獲得30終極技能加速。使用終極技能後，刷新你的基礎技能，並在15秒內獲得300基礎技能加速。（20秒冷卻）",
+        "每次定身或禁錮一名敵人，獲得一層提供10點適性之力的效果。死亡時失去50%層數。"
       ]
     }
   }
