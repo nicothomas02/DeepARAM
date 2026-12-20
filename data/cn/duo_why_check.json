@@ -188,7 +188,7 @@
   },
   "16.24": {
    "unlabelled": {
-    "pairs": 6025,
+    "pairs": 6024,
     "mean": 0.28
    },
    "rules": {
@@ -196,37 +196,37 @@
      "pairs": 34,
      "mean": 0.26,
      "positive": 0.529,
-     "z_vs_unlabelled": -0.07
+     "z_vs_unlabelled": -0.09
     },
     "Heals and shields keep the carry fighting.": {
-     "pairs": 348,
+     "pairs": 349,
      "mean": 0.66,
-     "positive": 0.721,
-     "z_vs_unlabelled": 6.01
+     "positive": 0.725,
+     "z_vs_unlabelled": 6.13
     },
     "Hooks and traps catch targets for burst.": {
-     "pairs": 237,
+     "pairs": 238,
      "mean": 0.19,
-     "positive": 0.654,
-     "z_vs_unlabelled": -1.31
+     "positive": 0.66,
+     "z_vs_unlabelled": -1.25
     },
     "Engage locks enemies down for burst damage.": {
-     "pairs": 266,
+     "pairs": 269,
      "mean": 0.61,
-     "positive": 0.805,
-     "z_vs_unlabelled": 7.86
+     "positive": 0.792,
+     "z_vs_unlabelled": 7.87
     },
     "A frontline peels for the carry.": {
-     "pairs": 289,
+     "pairs": 287,
      "mean": 1.25,
      "positive": 0.958,
-     "z_vs_unlabelled": 20.79
+     "z_vs_unlabelled": 20.62
     },
     "Crowd control groups enemies for area damage.": {
      "pairs": 47,
-     "mean": 0.15,
+     "mean": 0.16,
      "positive": 0.553,
-     "z_vs_unlabelled": -0.68
+     "z_vs_unlabelled": -0.61
     }
    }
   }
