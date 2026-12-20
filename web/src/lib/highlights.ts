@@ -249,6 +249,8 @@ type RawSpecial = {
   augments?: { name: string; rarity: string; core: boolean; win_rate?: number; icon?: string }[];
   href?: string;
 };
+const nyDate = (t: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(t);
+
 export function chefsSpecial() {
   const s = readRepoJson<RawSpecial | null>("data/cook-builds/chefs-special.json");
   if (!s?.title || !s.champion) return null;
@@ -257,6 +259,9 @@ export function chefsSpecial() {
     id: s.id || `${s.chef ?? ""}-${s.champion}`,
     title: s.title,
     date: /^\d{4}-\d{2}-\d{2}$/.test(s.chef ?? "") ? s.chef! : null,
+    // "This week's" only while the special is under a week old (New York dates, like The Kitchen's own label);
+    // older, Home calls it the latest one (specials paused when the Claude plan ended, 2026-12-23).
+    fresh: /^\d{4}-\d{2}-\d{2}$/.test(s.chef ?? "") && s.chef! > nyDate(Date.now() - 7 * 86400000),
     champion: s.champion,
     name: s.champion_name || champName(s.champion),
     tier: s.tier ?? "",

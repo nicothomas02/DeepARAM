@@ -1,0 +1,121 @@
+name: Simulator rebuild after patch
+
+# The post-patch Simulator rebuild that only the Claude site check (its part B) did until the Claude plan ended on
+# 2026-12-23 (Nico 2026-12-19). "Simulator patch data" already moves the game data, the WASM and the fight snapshots
+# to the new patch; this finishes the job: best builds and fight replays (live and PBE), replay assets, team pairs,
+# dummy DPS, leaderboards, common builds, item icons, the item pages' simulations, sounds, the Accuracy and Tuning
+# analysis, REPLAY_VERSION, and simulator/data/tuned_patch.txt (which the simulator-made site tables wait for).
+# It does NOT hand-tune champions (the old step B3): that needs a person reading simulator/analysis/validation.json.
+#
+# It opens a pull request; Nico merges it when Tests are green (one tap per patch). Merging it starts Patch tables,
+# which rebuilds the simulator-made site tables for the new patch.
+# Started after "Simulator patch data" succeeds, or by hand. By hand with "force" it rebuilds even when tuned_patch.txt
+# already matches the live patch, and with "open_pr" off it only builds and tests (a dry run that changes nothing).
+on:
+  workflow_run:
+    workflows: ["Simulator patch data"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if the Simulator is already on the live patch"
+        type: boolean
+        default: false
+      open_pr:
+        description: "Push a branch and open a pull request (off: build and test only)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: simulator-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04   # the Simulator's fight snapshots are pinned on Ubuntu 24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 200
+      - name: Is the Simulator behind the live patch?
+        id: p
+        run: |
+          live=$(python3 -c "import json;print(json.load(open('web/public/assets/manifest.json'))['patch'])")
+          data=$(cat simulator/data/data_patch.txt 2>/dev/null || echo "")
+          tuned=$(cat simulator/data/tuned_patch.txt)
+          echo "live=$live" >> "$GITHUB_OUTPUT"
+          if [ "$data" != "$live" ]; then
+            echo "::warning::The Simulator's game data is on ${data:-?}, not $live: run \"Simulator patch data\" first."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif [ "$tuned" != "$live" ] || [ "${{ inputs.force }}" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; echo "Rebuilding for $live (was $tuned)"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Simulator already rebuilt for $live"
+          fi
+          git ls-remote --exit-code --heads origin "sim-$live-auto" >/dev/null 2>&1 && [ "${{ inputs.open_pr }}" != "false" ] \
+            && { echo "::notice::Branch sim-$live-auto already exists (its pull request is waiting)."; echo "run=false" >> "$GITHUB_OUTPUT"; } || true
+      - uses: actions/setup-python@v7
+        if: steps.p.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        if: steps.p.outputs.run == 'true'
+        with:
+          node-version: 22
+      - uses: mymindstorm/setup-emsdk@v16
+        if: steps.p.outputs.run == 'true'
+        with:
+          version: 4.0.12
+          actions-cache-folder: emsdk-cache
+      - name: Record the outgoing version, build and test the simulator
+        if: steps.p.outputs.run == 'true'
+        run: |
+          pip install xxhash pytest numpy
+          python3 simulator/tools/validation.py history simulator/analysis/validation-history.json \
+            "$(git log -1 --format=%h -- simulator/src simulator/data)"
+          make -C simulator mayhem_sim test
+      - name: Best builds, replays, WASM, leaderboards, item pages, analysis
+        if: steps.p.outputs.run == 'true'
+        run: |
+          # First, so build_item_sim.py and the analysis stamp the new patch (tests compare them with this file).
+          echo "${{ steps.p.outputs.live }}" > simulator/data/tuned_patch.txt
+          make -C simulator replay
+          sh simulator/tools/refresh_pbe.sh || echo "::warning::PBE data not refreshed; keeping the saved copy"
+          for f in simulator/viewer/index.html simulator/viewer/team.html; do
+            v=$(sed -n 's/.*window.REPLAY_VERSION = "\([0-9]*\)".*/\1/p' "$f")
+            [ -n "$v" ] && sed -i "s/window.REPLAY_VERSION = \"$v\"/window.REPLAY_VERSION = \"$((v+1))\"/" "$f"
+          done
+          python3 simulator/tools/make_full_viewer.py   # full.html (3D) is made from index.html, new version included
+      - name: Simulator and data tests (fight snapshots re-pinned for the new numbers, as every patch does)
+        if: steps.p.outputs.run == 'true'
+        run: |
+          UPDATE_SNAPSHOTS=1 python3 -m pytest tests/simulator/test_sim_snapshots.py -q || true
+          python3 -m pytest tests/simulator tests/data -q -x
+      - name: Open the pull request
+        if: steps.p.outputs.run == 'true' && inputs.open_pr != false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIVE: ${{ steps.p.outputs.live }}
+        run: |
+          b="sim-$LIVE-auto"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$b"
+          git add -A simulator tests/simulator web/src/data/item-sim.json
+          git commit -m "Simulator rebuilt for patch $LIVE"
+          git push -u origin "$b"
+          body="Automatic Simulator rebuild for patch $LIVE (best builds, replays, leaderboards, item pages, analysis, tuned_patch.txt). No champion was hand-tuned. Merge when Tests are green; merging starts Patch tables, which moves the simulator-made site tables to $LIVE. Close it to keep the Simulator on its previous rebuild."
+          gh api repos/${{ github.repository }}/pulls -f title="Simulator rebuilt for patch $LIVE" -f head="$b" -f base=main -f body="$body" --jq .html_url
+          gh workflow run tests.yml --ref "$b"
+      - name: Summary
+        if: always() && steps.p.outputs.run == 'true'
+        run: |
+          { echo "### Simulator rebuild for ${{ steps.p.outputs.live }}"; git status --short | head -40; } >> "$GITHUB_STEP_SUMMARY"

@@ -355,7 +355,7 @@ export default function Home() {
             <FreshChefSpecial id={special.id} />
             <div className="card-head">
               <h2>
-                <T>This week&apos;s Chef Special</T>
+                {special.fresh ? <T>This week&apos;s Chef Special</T> : <T>Latest Chef Special</T>}
               </h2>
               <Link href={special.href}>
                 <T>The Kitchen →</T>
