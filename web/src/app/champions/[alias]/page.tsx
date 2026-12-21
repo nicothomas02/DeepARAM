@@ -96,6 +96,7 @@ import { augmentScores, byPicks, offeredAlone, publicOrder, rankedAugments } fro
 import { augmentFlags } from "@/lib/augment-flags";
 import { augmentTiming } from "@/lib/augment-timing";
 import { championRollOdds } from "@/lib/roll-odds";
+import { augmentRealItems } from "@/lib/augment-real-items";
 import { championPairOdds } from "@/lib/champion-pair-odds";
 import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
 import TipButton, { Mark, type TipPart } from "@/components/TipButton";
@@ -648,6 +649,13 @@ export default async function ChampionPage({
       return true;
     })
     .slice(0, SYNERGY_SHOWN);
+  // Items with your augments: the champion's augments (offered on their own, with games) whose holders build some items
+  // clearly more (lib/augment-real-items.ts), biggest change first.
+  const realItems = augmentRealItems(c.alias);
+  const shift = (id: number) => Math.max(...realItems[id].map((it) => it.share - it.usual));
+  const augItems = pickRows
+    .flatMap((a) => (realItems[a.id] ? [{ id: a.id, items: realItems[a.id] }] : []))
+    .sort((x, y) => shift(y.id) - shift(x.id));
   const interactions = kitInteractions(c.alias, p.augments);
   const bestStart = p.cardStart;
   // Skill orders: real level-ups ranked by DeepScore (lib/skill-orders.ts), best first.
@@ -1354,7 +1362,15 @@ export default async function ChampionPage({
                 {gains.map((r, i) => (
                   <Row key={`${r.a}-${r.b}`} rank={i + 1} cols={1} cells={<PairOdds p={pairOdds(r.a, r.b)} />}>
                     {/* Why they feed each other on hover, focus or tap (Nico 2026-12-05: reasons out of the row). */}
-                    <TipButton className="cp-pair" parts={[{ augment: r.a, en: AUG_NAMES[r.a] ?? "" }, { augment: r.b, en: AUG_NAMES[r.b] ?? "" }, ...(r.why ? [r.why] : [])]}>
+                    <TipButton
+                      className="cp-pair"
+                      parts={[
+                        { augment: r.a, en: AUG_NAMES[r.a] ?? "" },
+                        { augment: r.b, en: AUG_NAMES[r.b] ?? "" },
+                        ...(r.why ? [r.why] : []),
+                        ...(r.proven ? ["Real games back it: players who take both win clearly more often than the two apart would predict."] : []),
+                      ]}
+                    >
                       {[r.a, r.b].map((id) => (
                         <span key={id} className="cp-pair-one">
                           <img className="cp-icon round" src={`/icons/augments/${id}.webp`} alt="" width={32} height={32} loading="lazy" />
@@ -1366,6 +1382,11 @@ export default async function ChampionPage({
                         </span>
                       ))}
                     </TipButton>
+                    {r.proven && (
+                      <span className="cp-pill cp-syn up cp-proven">
+                        <T ns={NS}>Proven in games</T>
+                      </span>
+                    )}
                   </Row>
                 ))}
               </ShowMore>
@@ -1394,6 +1415,51 @@ export default async function ChampionPage({
                 names={Object.fromEntries(augBuilds.builds.flatMap((b) => b.augments).map((id) => [id, AUG_NAMES[id] ?? ""]))}
                 changes={CHANGES_BUILD}
               />
+            </Panel>
+          )}
+          {/* Items with your augments (Nico 2026-12-21, idea 3 of his VOD notes): what real players who take each common
+              augment build clearly more than this champion's players overall (pick shares only, lib/augment-real-items.ts). */}
+          {augItems.length > 0 && (
+            <Panel
+              id="augment-items"
+              title="Items with your augments"
+              count={augItems.length}
+              note={<T ns={NS}>{"What players who take each augment build more often than this champion's players overall."}</T>}
+            >
+              <ShowMore total={augItems.length} limit={5}>
+                {augItems.map(({ id, items }, i) => (
+                  <Row key={id} rank={i + 1} cols={0} cells={null}>
+                    <span className="cp-ai-aug">
+                      <img className="cp-icon round" src={`/icons/augments/${id}.webp`} alt="" width={32} height={32} loading="lazy" />
+                      <span className="cp-name">
+                        {augmentHref(id) ? (
+                          <Link href={augmentHref(id)!}>
+                            <Name kind="augments" id={id}>
+                              {AUG_NAMES[id] ?? ""}
+                            </Name>
+                          </Link>
+                        ) : (
+                          <Name kind="augments" id={id}>
+                            {AUG_NAMES[id] ?? ""}
+                          </Name>
+                        )}
+                      </span>
+                    </span>
+                    <span className="cp-ai-items">
+                      {items.map((it) => (
+                        <Link key={it.id} href={`/items/${it.slug}`} title={it.name}>
+                          <img className="cp-icon" src={it.icon} alt={it.name} width={28} height={28} loading="lazy" />
+                          <small>
+                            <T ns={NS} v={{ pct: `${Math.round(it.share * 100)}%`, usual: `${Math.round(it.usual * 100)}%` }}>
+                              {"{pct} (usually {usual})"}
+                            </T>
+                          </small>
+                        </Link>
+                      ))}
+                    </span>
+                  </Row>
+                ))}
+              </ShowMore>
             </Panel>
           )}
           {/* Situational items live in the game card only (Nico 2026-12-06: "Situational items repeated twice"): each

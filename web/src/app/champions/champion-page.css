@@ -379,6 +379,46 @@
 .cp-row[data-cols="4"] {
   grid-template-columns: 2.6rem minmax(0, 1fr) repeat(4, 5.4rem);
 }
+/* Items with your augments (lib/augment-real-items.ts): the augment, then the items its holders build more. */
+.cp-row[data-cols="0"] {
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+}
+.cp-ai-aug {
+  display: inline-flex;
+  flex: 0 0 13.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.cp-ai-aug a {
+  color: inherit;
+  text-decoration: none;
+}
+.cp-ai-aug a:hover {
+  text-decoration: underline;
+}
+.cp-ai-items {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.cp-ai-items a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+.cp-ai-items small {
+  white-space: nowrap;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.cp-ai-items b {
+  color: var(--fg);
+  font-weight: 600;
+}
 /* Teammates: the numbers sit right beside the champion instead of at the far edge. */
 @media (min-width: 561px) {
   #mates .cp-th,
@@ -806,6 +846,15 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   .cp-row[data-cols="4"] .cp-what {
     flex-wrap: wrap;
     row-gap: 0.25rem;
+  }
+  /* Items with your augments: the items wrap under the augment. */
+  .cp-row[data-cols="0"] .cp-what {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+  .cp-row[data-cols="0"] .cp-ai-aug,
+  .cp-row[data-cols="0"] .cp-ai-items {
+    flex-basis: 100%;
   }
   .cp-th {
     padding-block: 0.4rem;

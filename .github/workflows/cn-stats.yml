@@ -78,6 +78,12 @@ jobs:
       - name: Fetch each augment's results by augment pick (round pick shares, early / late marks, owner lift by round)
         continue-on-error: true
         run: python3 data/cn/augment_timing.py
+      - name: Fetch augment pairs per champion every 3 days (proven / clashing pairs on champion pages, ~7,000 calls)
+        continue-on-error: true
+        run: python3 data/cn/augment_pairs.py --every 3
+      - name: Fetch what augment holders build per champion every 3 days (Build for your augments, ~7,000 calls)
+        continue-on-error: true
+        run: python3 data/cn/augment_items.py --every 3
       - name: Save the live patch's duo synergies (for the Duos tab's hold check)
         run: python3 data/cn/partner_history.py
       - name: Re-test the Duos tab's "why it works" rules on the newest patch (faded rules are skipped)
