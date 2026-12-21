@@ -2,16 +2,17 @@
 // a real style many players build that wins clearly less than the champion's default build. Only styles read from
 // players' own games (not niche or played estimates, whose game counts mean something else), at least TRAP_SHARE of
 // the champion's builds and TRAP_MIN_GAMES games, and the whole 95% range of the gap at least TRAP_POINTS below the
-// default. On 16.24: 19 tabs on 15 champions (Senna crit, Kayle on-hit, Volibear tank, Sylas AP...). The tag never
+// default. On 16.24: about 20 tabs (Senna crit, Kayle on-hit, Ashe AP, Volibear tank...). The tag never
 // hides a tab (every real playstyle keeps one, Nico 2026-12-05).
 export const TRAP_SHARE = 0.05;
 export const TRAP_MIN_GAMES = 1000;
 export const TRAP_POINTS = 0.02;
 
-type Tab = { main?: boolean; niche?: boolean; share: number; games: number; winRate: number };
+type Tab = { niche?: boolean; share: number; games: number; winRate: number };
 
 export function buildTrap(b: Tab, main: Tab | undefined): { points: number } | null {
-  if (!main || b === main || b.main || b.niche || main.niche) return null;
+  // `main` is the tab the card opens on; compared by identity (the card-holder build can be another tab).
+  if (!main || b === main || b.niche || main.niche) return null;
   if (b.share < TRAP_SHARE || b.games < TRAP_MIN_GAMES || !main.games) return null;
   if (!Number.isFinite(b.winRate) || !Number.isFinite(main.winRate)) return null;
   const gap = b.winRate - main.winRate;

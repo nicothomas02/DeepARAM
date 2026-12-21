@@ -863,8 +863,10 @@ export default async function ChampionPage({
         // Niche builds are estimated; one reading above the champion's own build stands on few games (Braum's
         // enchanter build, 2.9% of his games: 63 vs Tank 38).
         const few = b.niche && (tabScore(b) ?? 0) > (mainScore ?? 0);
-        const mainBuild = p.builds.find((x) => x.main);
-        const trap = isMain ? null : buildTrap(b, mainBuild);
+        // the default the card opens on (Recommended's tab, else the first), which isn't always the card-holder build
+        // (Ashe's Recommended opens on crit while AP holds `main`)
+        const mainBuild = p.builds[rec ? tabStyles.recAt : tabStyles.order[0]];
+        const trap = isMain || b === mainBuild ? null : buildTrap(b, mainBuild);
         const marks: TabSpec["marks"] = [
           // a popular build that wins clearly less than the default (lib/build-traps.ts)
           ...(trap && mainBuild

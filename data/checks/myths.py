@@ -109,7 +109,7 @@ def item_cells(items_tbl, item_ids, champs, field="items", base_of=None):
             continue
         rows = t.get(field) or {}
         if base_of:
-            base = base_of(t)
+            base = base_of(cid, t)
         else:
             a = t.get("all") or [0, None]
             base = a[1] / a[0] if a[0] and a[1] is not None else champ_base(rows)
@@ -187,9 +187,17 @@ def test(c, live):
         dest = table(patch, "destiny")
         A = champ_set(c.get("champions"))
 
-        def base_of(t):
-            rows = t.get("items") or {}
-            return champ_base(rows)
+        wod = aug_id("Weapon of Destiny", aug_tbl)
+
+        # Measured against all of the champion's Weapon of Destiny holders, as the site's Weapon of Destiny list does
+        # (lib/weapon-of-destiny.ts baselines): the table's own `all` when it has wins, else the augment's row on the
+        # champion. Averaging only the listed items forced a champion with one listed item (Hecarim) to zero lift.
+        def base_of(cid, t):
+            g, w = t.get("all") or [0, None]
+            if g and w is not None:
+                return w / g
+            row = (aug_tbl.get(cid) or {}).get(wod)
+            return row[1] / row[0] if row and row[0] else None
 
         ia = item_key_ids(c["a"])
         cells_a = item_cells(dest, ia, A, base_of=base_of)
@@ -200,7 +208,7 @@ def test(c, live):
             res = verdict(min(na, nb), la - lb, va + vb, d)
         else:
             res = verdict(na, la, va, d)
-        return dict(res, items=sorted(ia | item_key_ids(c.get("b", []))), champions=c.get("champions", []), augments=[aug_id("Weapon of Destiny", aug_tbl)], patch=patch)
+        return dict(res, items=sorted(ia | item_key_ids(c.get("b", []))), champions=c.get("champions", []), augments=[wod], patch=patch)
     if kind in ("item_group", "item_lift"):
         items = table(patch, "items")
         ids = stat_items(c["stat"]) if kind == "item_group" else item_key_ids([c["item"]])

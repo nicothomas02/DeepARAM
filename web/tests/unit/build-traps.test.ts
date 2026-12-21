@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { buildTrap } from "@/lib/build-traps";
 
-const main = { main: true, share: 0.6, games: 200_000, winRate: 0.52 };
+const main = { share: 0.6, games: 200_000, winRate: 0.52 };
 
 describe("build traps", () => {
   it("tags a popular real style that wins clearly less than the default", () => {
