@@ -27,6 +27,8 @@ function ruleFor(req: NextRequest): Rule | null {
   if (path === "/api/history") return req.method === "GET" ? null : SHARE;
   // The owner's PC app sends the live game for the iPhone every few seconds during a game.
   if (path === "/api/widget/live") return SHARE;
+  // The MCP servers (app/mcp) and their OAuth endpoints: assistants call these a few times per answer.
+  if (path === "/mcp" || path === "/mcp/owner" || path.startsWith("/api/mcp/")) return req.method === "POST" ? SHARE : null;
   if (path.startsWith("/api/account")) {
     // Sign in with Google, Apple and the rest start and finish with GETs (Apple's finish is a POST).
     if (path.startsWith("/api/account/oauth/")) return SIGNIN;
@@ -83,4 +85,4 @@ export async function middleware(req: NextRequest) {
   );
 }
 
-export const config = { matcher: ["/api/log", "/api/hit", "/api/profile", "/api/games", "/api/history", "/api/account", "/api/account/:path*", "/api/contact", "/champions/:alias", "/items/:slug", "/augments/:slug"] };
+export const config = { matcher: ["/api/log", "/api/hit", "/api/profile", "/api/games", "/api/history", "/api/account", "/api/account/:path*", "/api/contact", "/mcp", "/mcp/owner", "/api/mcp/:path*", "/champions/:alias", "/items/:slug", "/augments/:slug"] };
