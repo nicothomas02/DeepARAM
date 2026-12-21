@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "オーグメント: {hit}が引き続き上位、最多ピックは{phit}",
  "Champion pool changes": "チャンピオン別プールの変更",
  "no longer offered": "提示されなくなった",
- "offered again": "再び提示される"
+ "offered again": "再び提示される",
+ "Augments switched off": "停止されたオーグメント",
+ "offered to no champion this patch": "このパッチではどのチャンピオンにも提示されない",
+ "Augments back": "復活したオーグメント",
+ "offered again after a patch off": "休止後に再び提示"
 }

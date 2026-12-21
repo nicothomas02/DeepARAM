@@ -59,5 +59,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Augments: {hit} still ahead, most picked {phit}",
  "Champion pool changes": "Champion pool changes",
  "no longer offered": "no longer offered",
- "offered again": "offered again"
+ "offered again": "offered again",
+ "Augments switched off": "Augments switched off",
+ "offered to no champion this patch": "offered to no champion this patch",
+ "Augments back": "Augments back",
+ "offered again after a patch off": "offered again after a patch off"
 }

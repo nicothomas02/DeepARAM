@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "التعزيزات: {hit} لا تزال متقدمة، الأكثر اختيارًا {phit}",
  "Champion pool changes": "تغييرات مجموعة الأبطال",
  "no longer offered": "لم يعد يُعرض",
- "offered again": "يُعرض مجددًا"
+ "offered again": "يُعرض مجددًا",
+ "Augments switched off": "التعزيزات المتوقفة",
+ "offered to no champion this patch": "لا تُعرض على أي بطل في هذا التحديث",
+ "Augments back": "التعزيزات العائدة",
+ "offered again after a patch off": "تُعرض مجددًا بعد غياب"
 }

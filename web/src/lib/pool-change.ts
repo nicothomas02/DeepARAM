@@ -113,3 +113,15 @@ export function augmentPool(id: string, patch: string): { offered: string[]; not
 
 // The newest patch with an augment table (the live patch, or its carried copy on patch day).
 export const latestPoolPatch = () => readRepoJson<{ latest?: string }>("data/aramhex/patches/index.json")?.latest ?? null;
+
+// Augments switched off for every champion (offered somewhere on `before`, nowhere on `live`) or switched back on
+// (the other way round). Players track these silent changes by hand (12 augments off at 26.21's launch, 8 back on
+// 26.23). Augments the game files added or removed are the recap's own lists; the caller leaves those out.
+export function globalMoves(before: string, live: string): { off: string[]; on: string[] } {
+  const a = poolsOf(before);
+  const b = poolsOf(live);
+  if (!a || !b) return { off: [], on: [] };
+  const inA = offeredAnywhere(a);
+  const inB = offeredAnywhere(b);
+  return { off: [...inA].filter((id) => !inB.has(id)).sort(), on: [...inB].filter((id) => !inA.has(id)).sort() };
+}

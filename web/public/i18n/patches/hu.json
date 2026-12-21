@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Augmentek: {hit} még elöl, legtöbbet választott {phit}",
  "Champion pool changes": "Bajnokkészlet-változások",
  "no longer offered": "már nem kínálja fel",
- "offered again": "újra felkínálja"
+ "offered again": "újra felkínálja",
+ "Augments switched off": "Kikapcsolt bővítések",
+ "offered to no champion this patch": "ebben a patchben egy hős sem kapja meg",
+ "Augments back": "Visszatért bővítések",
+ "offered again after a patch off": "szünet után újra elérhetők"
 }

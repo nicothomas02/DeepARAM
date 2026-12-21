@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "ออคเมนต์: {hit} ยังนำอยู่ ที่ถูกเลือกมากที่สุด {phit}",
  "Champion pool changes": "การเปลี่ยนแปลงพูลของแชมเปี้ยน",
  "no longer offered": "ไม่ถูกเสนออีกต่อไป",
- "offered again": "ถูกเสนออีกครั้ง"
+ "offered again": "ถูกเสนออีกครั้ง",
+ "Augments switched off": "Augments ที่ถูกปิด",
+ "offered to no champion this patch": "ไม่ถูกเสนอให้แชมเปี้ยนใดในแพตช์นี้",
+ "Augments back": "Augments ที่กลับมา",
+ "offered again after a patch off": "กลับมาถูกเสนออีกครั้งหลังหายไป"
 }

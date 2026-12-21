@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Lõi nâng cấp: {hit} vẫn dẫn trước, được chọn nhiều nhất {phit}",
  "Champion pool changes": "Thay đổi nhóm của tướng",
  "no longer offered": "không còn được đưa ra",
- "offered again": "được đưa ra lại"
+ "offered again": "được đưa ra lại",
+ "Augments switched off": "Lõi Nâng Cấp bị tắt",
+ "offered to no champion this patch": "không được đề xuất cho tướng nào ở bản này",
+ "Augments back": "Lõi Nâng Cấp trở lại",
+ "offered again after a patch off": "được đề xuất lại sau một thời gian vắng"
 }

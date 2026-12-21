@@ -48,9 +48,11 @@ def table(patch, name):
 
 def aug_id(name, augs):
     """The id of an augment name that has the most games on this patch (old and new ids share names)."""
-    ids = [k for k, v in AUG_NAMES.items() if v == name]
+    ids = [k for k, v in AUG_NAMES.items() if v.lower() == name.lower()]
+    if not ids:
+        raise SystemExit(f"myth_claims.json: unknown augment {name!r}")
     games = {k: sum(c.get(k, [0])[0] for c in augs.values()) for k in ids}
-    return max(ids, key=lambda k: games[k]) if ids else None
+    return max(ids, key=lambda k: games[k])
 
 
 def norm_item(i):

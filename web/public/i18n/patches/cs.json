@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Augmenty: {hit} stále vpředu, nejčastěji brané {phit}",
  "Champion pool changes": "Změny v nabídce šampionů",
  "no longer offered": "už se nenabízí",
- "offered again": "znovu nabízeno"
+ "offered again": "znovu nabízeno",
+ "Augments switched off": "Vypnuté augmenty",
+ "offered to no champion this patch": "v tomto patchi je nedostane žádný šampion",
+ "Augments back": "Vrácené augmenty",
+ "offered again after a patch off": "znovu nabízeny po pauze"
 }

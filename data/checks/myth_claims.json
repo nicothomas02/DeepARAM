@@ -189,6 +189,131 @@
    "augment": "Ultra Hydra",
    "champions": "all",
    "direction": -1
+  },
+  {
+   "id": "boom-bass-instant",
+   "claim": "The Boom and the Bass is huge on Fiora, Ezreal and Hecarim (it triggers instantly on their spells).",
+   "kind": "augment_on",
+   "augment": "The Boom and the Bass",
+   "champions": [
+    "Fiora",
+    "Ezreal",
+    "Hecarim"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "triggered-inferno-passives",
+   "claim": "Triggered Inferno is extra strong on Lillia and Brand, whose passives count as spell hits.",
+   "kind": "augment_group",
+   "augment": "Triggered Inferno",
+   "a": [
+    "Lillia",
+    "Brand"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "ethereal-heartsteel",
+   "claim": "Ethereal Weapon is great on Singed, Skarner and Zac because their spells proc Heartsteel.",
+   "kind": "augment_on",
+   "augment": "Ethereal Weapon",
+   "champions": [
+    "Singed",
+    "Skarner",
+    "Zac"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "mystic-punch-loop",
+   "claim": "Mystic Punch is broken on Hecarim, Zac, Vladimir and Ezreal (near-zero cooldown spell spam).",
+   "kind": "augment_on",
+   "augment": "Mystic Punch",
+   "champions": [
+    "Hecarim",
+    "Zac",
+    "Vladimir",
+    "Ezreal"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "one-hit-wonder-casters",
+   "claim": "One Hit Wonder is big on Karthus, Ezreal, Kayn, Xerath and LeBlanc.",
+   "kind": "augment_on",
+   "augment": "One Hit Wonder",
+   "champions": [
+    "Karthus",
+    "Ezreal",
+    "Kayn",
+    "Xerath",
+    "Leblanc"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "eureka-teemo",
+   "claim": "Eureka turns Teemo into a shroom machine.",
+   "kind": "augment_on",
+   "augment": "Eureka",
+   "champions": [
+    "Teemo"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "heavy-crown-kayle",
+   "claim": "Heavy is the Crown is huge on Kayle.",
+   "kind": "augment_on",
+   "augment": "Heavy is the Crown",
+   "champions": [
+    "Kayle"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "jeweled-gauntlet-corki",
+   "claim": "Jeweled Gauntlet one-shots on Corki and Lucian.",
+   "kind": "augment_on",
+   "augment": "Jeweled Gauntlet",
+   "champions": [
+    "Corki",
+    "Lucian"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "clown-college-bard",
+   "claim": "Clown College is huge on Bard.",
+   "kind": "augment_on",
+   "augment": "Clown College",
+   "champions": [
+    "Bard"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "spirit-bomb-strong",
+   "claim": "Spirit Bomb came back as one of the strongest augments.",
+   "kind": "augment_on",
+   "augment": "Spirit Bomb",
+   "champions": "all",
+   "direction": 1
+  },
+  {
+   "id": "serpents-fang-undervalued",
+   "claim": "Serpent's Fang is undervalued: it wins more than its buyers' other builds.",
+   "kind": "item_lift",
+   "item": "serpents_fang",
+   "direction": 1
+  },
+  {
+   "id": "whispering-circlet-weak",
+   "claim": "Whispering Circlet is weak in Mayhem (it missed ARAM's faster Tear stacking).",
+   "kind": "item_lift",
+   "item": "whispering_circlet",
+   "direction": -1
   }
  ]
 }

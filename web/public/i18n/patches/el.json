@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Augments: {hit} ακόμα μπροστά, τα πιο επιλεγμένα {phit}",
  "Champion pool changes": "Αλλαγές στη δεξαμενή πρωταθλητών",
  "no longer offered": "δεν προσφέρεται πια",
- "offered again": "προσφέρεται ξανά"
+ "offered again": "προσφέρεται ξανά",
+ "Augments switched off": "Βελτιώσεις που απενεργοποιήθηκαν",
+ "offered to no champion this patch": "δεν προσφέρονται σε κανέναν champion σε αυτό το patch",
+ "Augments back": "Βελτιώσεις που επέστρεψαν",
+ "offered again after a patch off": "προσφέρονται ξανά μετά από διακοπή"
 }

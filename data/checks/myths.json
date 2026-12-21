@@ -324,6 +324,229 @@
    ],
    "champions": [],
    "patch": "16.24"
+  },
+  {
+   "id": "boom-bass-instant",
+   "claim": "The Boom and the Bass is huge on Fiora, Ezreal and Hecarim (it triggers instantly on their spells).",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "real",
+   "games": 1443421,
+   "points": 7.5,
+   "low": 7.4,
+   "high": 7.6,
+   "augments": [
+    "3078"
+   ],
+   "champions": [
+    "Ezreal",
+    "Fiora",
+    "Hecarim"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "triggered-inferno-passives",
+   "claim": "Triggered Inferno is extra strong on Lillia and Brand, whose passives count as spell hits.",
+   "kind": "augment_group",
+   "direction": 1,
+   "verdict": "myth",
+   "games": 45909,
+   "points": -1.2,
+   "low": -1.6,
+   "high": -0.7,
+   "augments": [
+    "2005"
+   ],
+   "champions": [
+    "Brand",
+    "Lillia"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "ethereal-heartsteel",
+   "claim": "Ethereal Weapon is great on Singed, Skarner and Zac because their spells proc Heartsteel.",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "myth",
+   "games": 454900,
+   "points": -2.2,
+   "low": -2.4,
+   "high": -2.1,
+   "augments": [
+    "1029"
+   ],
+   "champions": [
+    "Singed",
+    "Skarner",
+    "Zac"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "mystic-punch-loop",
+   "claim": "Mystic Punch is broken on Hecarim, Zac, Vladimir and Ezreal (near-zero cooldown spell spam).",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "real",
+   "games": 880211,
+   "points": 4.2,
+   "low": 4.1,
+   "high": 4.3,
+   "augments": [
+    "1058"
+   ],
+   "champions": [
+    "Ezreal",
+    "Hecarim",
+    "Vladimir",
+    "Zac"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "one-hit-wonder-casters",
+   "claim": "One Hit Wonder is big on Karthus, Ezreal, Kayn, Xerath and LeBlanc.",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "myth",
+   "games": 947944,
+   "points": -0.2,
+   "low": -0.3,
+   "high": -0.1,
+   "augments": [
+    "3060"
+   ],
+   "champions": [
+    "Ezreal",
+    "Karthus",
+    "Kayn",
+    "Leblanc",
+    "Xerath"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "eureka-teemo",
+   "claim": "Eureka turns Teemo into a shroom machine.",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "real",
+   "games": 815025,
+   "points": 2.8,
+   "low": 2.7,
+   "high": 2.9,
+   "augments": [
+    "1030"
+   ],
+   "champions": [
+    "Teemo"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "heavy-crown-kayle",
+   "claim": "Heavy is the Crown is huge on Kayle.",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "real",
+   "games": 49740,
+   "points": 1.8,
+   "low": 1.4,
+   "high": 2.2,
+   "augments": [
+    "3132"
+   ],
+   "champions": [
+    "Kayle"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "jeweled-gauntlet-corki",
+   "claim": "Jeweled Gauntlet one-shots on Corki and Lucian.",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "real",
+   "games": 1237450,
+   "points": 6.0,
+   "low": 5.9,
+   "high": 6.1,
+   "augments": [
+    "1048"
+   ],
+   "champions": [
+    "Corki",
+    "Lucian"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "clown-college-bard",
+   "claim": "Clown College is huge on Bard.",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "unclear",
+   "games": 4166,
+   "points": 0.1,
+   "low": -1.4,
+   "high": 1.7,
+   "augments": [
+    "1310"
+   ],
+   "champions": [
+    "Bard"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "spirit-bomb-strong",
+   "claim": "Spirit Bomb came back as one of the strongest augments.",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "real",
+   "games": 1558322,
+   "points": 3.3,
+   "low": 3.2,
+   "high": 3.4,
+   "augments": [
+    "2104"
+   ],
+   "champions": [],
+   "patch": "16.24"
+  },
+  {
+   "id": "serpents-fang-undervalued",
+   "claim": "Serpent's Fang is undervalued: it wins more than its buyers' other builds.",
+   "kind": "item_lift",
+   "direction": 1,
+   "verdict": "myth",
+   "games": 6313838,
+   "points": -3.6,
+   "low": -3.7,
+   "high": -3.6,
+   "items": [
+    6695
+   ],
+   "champions": [],
+   "patch": "16.24"
+  },
+  {
+   "id": "whispering-circlet-weak",
+   "claim": "Whispering Circlet is weak in Mayhem (it missed ARAM's faster Tear stacking).",
+   "kind": "item_lift",
+   "direction": -1,
+   "verdict": "myth",
+   "games": 6109246,
+   "points": 1.2,
+   "low": 1.2,
+   "high": 1.2,
+   "items": [
+    2526
+   ],
+   "champions": [],
+   "patch": "16.24"
   }
  ]
 }
