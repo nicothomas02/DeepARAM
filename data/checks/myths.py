@@ -33,6 +33,7 @@ def load(p):
 
 
 CHAMP_ID = {a: str(i) for a, i in load(ROOT / "web" / "src" / "data" / "champion-ids.json").items()}
+CHAMP_LOWER = {a.lower(): i for a, i in CHAMP_ID.items()}
 AUG_NAMES = load(ROOT / "web" / "src" / "data" / "augment-names.json")
 ITEMS = load(ROOT / "simulator" / "data" / "items.json")["items"]
 CHAMPS = load(ROOT / "simulator" / "data" / "champions.json")["champions"]
@@ -85,7 +86,13 @@ def champ_set(spec):
         return MELEE
     if spec == "all" or spec is None:
         return None
-    return {CHAMP_ID[a] for a in spec if a in CHAMP_ID}
+    out = set()
+    for a in spec:
+        cid = CHAMP_LOWER.get(a.lower())
+        if cid is None:
+            raise SystemExit(f"myth_claims.json: unknown champion {a!r}")
+        out.add(cid)
+    return out
 
 
 def augment_cells(augs, aug, champs):

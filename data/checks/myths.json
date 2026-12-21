@@ -200,14 +200,15 @@
    "kind": "augment_group",
    "direction": 1,
    "verdict": "real",
-   "games": 398930,
-   "points": 2.8,
+   "games": 424676,
+   "points": 2.7,
    "low": 2.6,
    "high": 2.9,
    "augments": [
     "1006"
    ],
    "champions": [
+    "FiddleSticks",
     "Garen",
     "Rumble",
     "Udyr",
