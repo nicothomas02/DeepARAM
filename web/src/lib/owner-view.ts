@@ -17,7 +17,11 @@ export type OwnerPoints = {
   tierList: Record<string, { lift: N; edge: N; spread: N; best: string | null; wr: N; score?: N }>;
   /** Augment pages: id -> DeepScore lead, best champions by boost [alias, boost], each champion's synergy score, and the
    *  live win rate with its rank among all augments, and its DeepScore (0-100). */
-  augments: Record<string, { edge: N; best: [string, N][]; champions: Record<string, number>; wr: N; rank: N; score?: N }>;
+  augments: Record<string, {
+    edge: N; best: [string, N][]; champions: Record<string, number>; wr: N; rank: N; score?: N;
+    /** By augment pick (lib/augment-timing.ts): [round 1-4, lift over that round's average pick, games]. */
+    rounds?: [number, number, number][];
+  }>;
   /** Champion pages: alias -> each augment's [boost, DeepScore lead (pooled), DeepScore lead (live patch only), estimated
    *  win rate on this champion, DeepScore on this champion (0-100)], and the
    *  synergy pairs' points [a, b, points, then the two pick-order points when order matters]. */

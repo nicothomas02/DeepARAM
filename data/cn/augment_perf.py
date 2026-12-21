@@ -23,14 +23,26 @@ import csv
 import json
 import os
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fetch_cn import odp  # noqa: E402
+from fetch_cn import odp as odp_once  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "augment_perf")
 MIN_GAMES = 100
 FIELDS = ["augment_id", "games", "lift", "low", "high"]
+
+
+def odp(endpoint, params, tries=4):
+    """fetch_cn.odp with retries: the backend now and then times out a handshake."""
+    for i in range(tries):
+        try:
+            return odp_once(endpoint, params)
+        except OSError:
+            if i == tries - 1:
+                raise
+            time.sleep(5 * (i + 1))
 
 
 def live_version():

@@ -68,6 +68,11 @@ out). It uses the Mayhem station endpoints `hex_station_hero_rank` and `hex_hero
 (both take `version_id=16.24`; the backend keeps earlier patches too). The site turns them into bait and sleeper
 marks (`web/src/lib/augment-flags.ts`); the lift numbers are the signed-in owner's only.
 
+`augment_timing.py` saves each augment's results by the augment pick it was taken at (1st to 4th), all champions
+together, to `augment_timing/<version>.json` (`hex_station_augment_pick_timing`, one call per augment). The site uses
+the round pick shares (public), early / late marks (`web/src/lib/augment-timing.ts`) and the owner's lift by round;
+`data/estimates/build.py` takes its augment stages and each round's rarity split from it.
+
 ## Champion builds
 
 `builds.py` fetches each champion's Mayhem build page data (`fuwen_hero_rank?championid=N`)

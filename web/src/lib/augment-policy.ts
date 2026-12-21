@@ -6,6 +6,8 @@ export const SHOW_AUGMENT_WIN_RATES = false;
  * Share of an augment's picks needed to tag it with a pick (1st to 4th). The pick timing comes from the owner's archived
  * games (all ten players, about 49k picks; the main feed has none), so the tag asks for a clear share: at 35% nine in ten
  * tags hold up against another stats site's much larger sample, against eight in ten at 25% (checked 2026-11-21).
+ * Since 2026-12-21 the augment's own round shares come from real picks by round (data/cn/augment_timing,
+ * data/estimates/build.py); only the per-champion split is still estimated.
  */
 export const PICK_TAG_SHARE = 0.35;
 

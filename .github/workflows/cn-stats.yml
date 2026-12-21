@@ -75,6 +75,9 @@ jobs:
       - name: Fetch each champion's augment results on the live patch (bait/sleeper marks, owner lift)
         continue-on-error: true
         run: python3 data/cn/augment_perf.py
+      - name: Fetch each augment's results by augment pick (round pick shares, early / late marks, owner lift by round)
+        continue-on-error: true
+        run: python3 data/cn/augment_timing.py
       - name: Save the live patch's duo synergies (for the Duos tab's hold check)
         run: python3 data/cn/partner_history.py
       - name: Re-test the Duos tab's "why it works" rules on the newest patch (faded rules are skipped)
