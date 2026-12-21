@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/releases.mjs && node scripts/sync-embeds.mjs && node scripts/static-data.mjs --clean && vite-node --config vitest.config.ts scripts/owner-points.ts",
+    "predev": "node scripts/releases.mjs && node scripts/sync-embeds.mjs && node scripts/static-data.mjs --clean && vite-node --config vitest.config.ts scripts/owner-points.ts && vite-node --config vitest.config.ts scripts/mcp-data.ts",
     "dev": "next dev",
-    "prebuild": "node scripts/releases.mjs && node scripts/sync-embeds.mjs && node scripts/static-data.mjs --clean && vite-node --config vitest.config.ts scripts/owner-points.ts",
+    "prebuild": "node scripts/releases.mjs && node scripts/sync-embeds.mjs && node scripts/static-data.mjs --clean && vite-node --config vitest.config.ts scripts/owner-points.ts && vite-node --config vitest.config.ts scripts/mcp-data.ts",
     "build": "next build",
     "postbuild": "node scripts/static-data.mjs",
     "start": "next start",

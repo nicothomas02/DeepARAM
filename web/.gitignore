@@ -62,3 +62,6 @@ next-env.d.ts
 
 # typecheck-pages.mjs: inline page scripts copied out for tsc
 /typecheck/.inline/
+
+# MCP server data, written before each build (scripts/mcp-data.ts)
+/public/mcp-data/

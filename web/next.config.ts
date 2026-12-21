@@ -76,6 +76,16 @@ const nextConfig: NextConfig = {
       { source: "/engine/cpp/:file*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
     ];
   },
+  // OAuth metadata for the owner's MCP server (app/mcp/owner, lib/mcp/oauth.ts) at the addresses the specs fix.
+  async rewrites() {
+    return [
+      { source: "/.well-known/oauth-authorization-server", destination: "/api/mcp/oauth/metadata" },
+      { source: "/.well-known/oauth-authorization-server/:path*", destination: "/api/mcp/oauth/metadata" },
+      { source: "/.well-known/openid-configuration", destination: "/api/mcp/oauth/metadata" },
+      { source: "/.well-known/oauth-protected-resource", destination: "/api/mcp/oauth/resource" },
+      { source: "/.well-known/oauth-protected-resource/:path*", destination: "/api/mcp/oauth/resource" },
+    ];
+  },
   // Old addresses of moved tabs. A #hash (like /tools/champions#Yasuo) carries over.
   async redirects() {
     return [
