@@ -123,7 +123,7 @@ const TOOLS: Tool[] = [
     name: "simulator_results",
     title: "Fight simulator results",
     description:
-      "DeepARAM fight simulator results for one champion: its numbers per fight (damage, damage taken, mitigated, healing, shields, ally heals and shields, crowd control seconds, time alive) with its players' most common build, and the best build the simulator found for each of those stats.",
+      "DeepARAM fight simulator results for one champion: its numbers per fight (damage per second, damage taken, mitigated, healing, shields, ally heals and shields, crowd control seconds, time alive) with its players' most common build, and the best build the simulator found for each of those stats.",
     inputSchema: obj({ champion: { type: "string", description: "Champion name." } }, ["champion"]),
     async run(a, req) {
       const c = await findChampion(req, a.champion);
@@ -228,8 +228,9 @@ const INSTRUCTIONS =
   "DeepARAM answers questions about League of Legends' ARAM Mayhem mode on the live patch: champion tiers and builds, items, augments, fight simulator results and PBE changes. Rates are fractions (0.52 = 52%). DeepScore is a 0-100 rating. Link the deeparam.com page given in a result's url when useful.";
 
 async function handle(msg: RpcRequest, tools: Tool[], req: Request, instructions: string): Promise<unknown | null> {
+  if (!msg || typeof msg !== "object" || Array.isArray(msg)) return rpcError(null, -32600, "Invalid request");
   const id = msg.id;
-  if (!msg || typeof msg !== "object" || typeof msg.method !== "string") return rpcError(id, -32600, "Invalid request");
+  if (typeof msg.method !== "string") return rpcError(id, -32600, "Invalid request");
   const isNotification = id === undefined;
   switch (msg.method) {
     case "initialize": {
@@ -297,7 +298,9 @@ export async function serve(req: Request, tools: Tool[], instructions = INSTRUCT
     return Response.json(rpcError(null, -32700, "Parse error"), { status: 400, headers: noStore });
   }
   const batch = Array.isArray(body);
-  const msgs = (batch ? (body as unknown[]) : [body]).slice(0, 20) as RpcRequest[];
+  if (batch && ((body as unknown[]).length === 0 || (body as unknown[]).length > 20))
+    return Response.json(rpcError(null, -32600, "Send 1 to 20 requests per batch."), { status: 400, headers: noStore });
+  const msgs = (batch ? (body as unknown[]) : [body]) as RpcRequest[];
   const out = (await Promise.all(msgs.map((m) => handle(m, tools, req, instructions)))).filter((r) => r !== null);
   if (!out.length) return new Response(null, { status: 202, headers: noStore });
   return Response.json(batch ? out : out[0], { headers: noStore });

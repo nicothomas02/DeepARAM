@@ -79,6 +79,11 @@ describe("MCP JSON-RPC", () => {
     expect((await serve(rpc({ jsonrpc: "2.0", method: "notifications/initialized" }), PUBLIC_TOOLS)).status).toBe(202);
     expect((await (await serve(rpc({ jsonrpc: "2.0", id: 3, method: "nope" }), PUBLIC_TOOLS)).json()).error.code).toBe(-32601);
     expect((await serve(new Request("https://deeparam.com/mcp", { method: "POST", body: "{" }), PUBLIC_TOOLS)).status).toBe(400);
+    expect((await (await serve(rpc(null), PUBLIC_TOOLS)).json()).error.code).toBe(-32600);
+    const mixed = await (await serve(rpc([null, { jsonrpc: "2.0", id: 9, method: "ping" }]), PUBLIC_TOOLS)).json();
+    expect(mixed.map((r: { id: unknown }) => r.id)).toEqual([null, 9]);
+    const big = Array.from({ length: 21 }, (_, i) => ({ jsonrpc: "2.0", id: i, method: "ping" }));
+    expect((await serve(rpc(big), PUBLIC_TOOLS)).status).toBe(400);
   });
 
   it("finds champions by name, nickname or part of a name", async () => {

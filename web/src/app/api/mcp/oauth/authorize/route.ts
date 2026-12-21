@@ -36,6 +36,7 @@ export async function GET(req: Request) {
   if (!client) return problem("This app isn't registered. Remove the connector and add it again.");
   if (!client.redirectUris.includes(redirectUri)) return problem("The app's return address doesn't match its registration.");
   const state = q.get("state") ?? "";
+  if (state.length > 2000) return back(redirectUri, { error: "invalid_request", error_description: "state is too long." });
   // From here on, errors go back to the app.
   if (q.get("response_type") !== "code") return back(redirectUri, { error: "unsupported_response_type", state });
   const codeChallenge = q.get("code_challenge") ?? "";
@@ -52,7 +53,7 @@ export async function GET(req: Request) {
     );
   }
 
-  const r: AuthRequest = { clientId: client.id, redirectUri, state: state.slice(0, 500), codeChallenge, scope: SCOPE, resource: q.get("resource") ?? "" };
+  const r: AuthRequest = { clientId: client.id, redirectUri, state, codeChallenge, scope: SCOPE, resource: q.get("resource") ?? "" };
   const id = await savePending(r, account.id);
   const host = new URL(redirectUri).host;
   return page(

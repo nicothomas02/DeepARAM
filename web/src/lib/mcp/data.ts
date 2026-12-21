@@ -131,7 +131,8 @@ export function mcpSim(): Record<string, unknown> {
   const packed = simLeaderboardsPacked();
   if (!packed) return {};
   const boards = unpackBoards(packed);
-  const label = Object.fromEntries(LEADER_STATS.map((s) => [s.key, s.label]));
+  // The board's damage is damage per second (simulator mean_dps); the other stats are per fight.
+  const label = Object.fromEntries(LEADER_STATS.map((s) => [s.key, s.key === "dps" ? "Damage per second" : s.label]));
   const out: Record<string, unknown> = {};
   for (const r of boards.rows) {
     const build = (p: { items: { name: string }[]; augments: { name: string }[] }) => ({ items: p.items.map((x) => x.name), augments: p.augments.map((x) => x.name) });
