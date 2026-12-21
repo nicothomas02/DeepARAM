@@ -95,6 +95,7 @@ import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byPicks, offeredAlone, publicOrder, rankedAugments } from "@/lib/champion-augments";
 import { augmentFlags } from "@/lib/augment-flags";
 import { augmentTiming } from "@/lib/augment-timing";
+import { championRollOdds } from "@/lib/roll-odds";
 import { championPairOdds } from "@/lib/champion-pair-odds";
 import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
 import TipButton, { Mark, type TipPart } from "@/components/TipButton";
@@ -594,6 +595,8 @@ export default async function ChampionPage({
   const pickStages = championAugmentStages(p.augments);
   // Bait / sleeper marks (lib/augment-flags.ts): the flag only, the lift numbers are the owner's.
   const flags = augmentFlags(c.alias);
+  // Roll odds (lib/roll-odds.ts): rough chance a game offers each augment, with and without rerolls.
+  const roll = championRollOdds(c.alias);
   const augRows = p.augments
     .map((a) => ({
       ...a,
@@ -616,6 +619,7 @@ export default async function ChampionPage({
       changesBuild: changers.has(a.id),
       flag: flags.get(a.id),
       timing: augmentTiming(a.id),
+      odds: roll.has(a.id) ? [roll.get(a.id)!.rerolls, roll.get(a.id)!.plain] as [number, number] : undefined,
     }))
     .sort(augOrder);
   // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy) that games

@@ -25,6 +25,7 @@ import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerAugmentWinRate, OwnerRoundLift } from "@/components/OwnerWinRate";
 import { augmentTiming } from "@/lib/augment-timing";
+import { augmentGotchas } from "@/lib/augment-gotchas";
 import { KING_ME, TRANSMUTE, WEAPON_OF_DESTINY } from "@/lib/engine/build-engine";
 import { augmentItemList } from "@/lib/augment-item-tiers";
 import { ProjectedMark, RIGHT_ITEMS_WHY } from "@/components/AugmentItems";
@@ -85,6 +86,8 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
   const stages = augmentStages(a.id);
   // Pays off taken early or late (lib/augment-timing.ts): the word only, the lifts by round are the owner's.
   const timing = augmentTiming(a.id);
+  // "Good to know" (lib/augment-gotchas.ts): when it can show up, what it needs, what stops it, players' claims.
+  const gotchas = augmentGotchas(a.id);
   // Items it makes better (simulated, lib/augment-item-tiers.ts) replace the Synergies "Items" tab, which only listed
   // what its champions usually build with or without it.
   const betterItems = augmentItemList(a.id);
@@ -450,6 +453,84 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
             <p className="table-note">
               <T ns="augments">Share of this augment&apos;s picks at each augment selection, and how often a pick there is of its rarity.</T>
             </p>
+          </section>
+        )}
+        {gotchas.length > 0 && (
+          <section className="card span-6" data-accent="lab" id="good-to-know">
+            <div className="card-head">
+              <h2>
+                <T ns="augments">Good to know</T>
+              </h2>
+            </div>
+            <dl className="aug-gotchas">
+              {gotchas.map((g, i) =>
+                g.kind === "rounds" ? (
+                  <div key={i}>
+                    <dt>
+                      <T ns="augments">When can it show up?</T>
+                    </dt>
+                    <dd>
+                      <T ns="augments" v={{ picks: g.rounds.join(", "), pct: pct(g.share) }}>
+                        {"Only at augment picks {picks}: {pct} of its picks are there."}
+                      </T>
+                    </dd>
+                  </div>
+                ) : g.kind === "requires" ? (
+                  <div key={i}>
+                    <dt>
+                      <T ns="augments">Does it need another augment?</T>
+                    </dt>
+                    <dd>
+                      <T ns="augments" v={{ names: g.names.join(", ") }}>
+                        {"Yes: it's only offered once you hold {names}."}
+                      </T>
+                    </dd>
+                  </div>
+                ) : g.kind === "blocked" ? (
+                  <div key={i}>
+                    <dt>
+                      <T ns="augments">Can an item keep it away?</T>
+                    </dt>
+                    <dd>
+                      <T ns="augments">Yes: it stops being offered once you&apos;ve built</T>{" "}
+                      {g.items.map((it, k) => (
+                        <span key={k}>
+                          {k > 0 && ", "}
+                          {it.href ? (
+                            <Link className="inline-link" href={it.href}>
+                              {it.name}
+                            </Link>
+                          ) : (
+                            it.name
+                          )}
+                        </span>
+                      ))}
+                      .
+                    </dd>
+                  </div>
+                ) : (
+                  <div key={i}>
+                    <dt>{g.claim}</dt>
+                    <dd>
+                      <b className={`aug-verdict ${g.verdict}`}>
+                        {g.verdict === "real" ? (
+                          <T ns="augments">Real</T>
+                        ) : g.verdict === "small" ? (
+                          <T ns="augments">Real, but small</T>
+                        ) : g.verdict === "myth" ? (
+                          <T ns="augments">Myth</T>
+                        ) : (
+                          <T ns="augments">Not clear yet</T>
+                        )}
+                      </b>{" "}
+                      <Link className="inline-link" href="/kitchen?tab=myths">
+                        <T ns="augments">How we checked</T>
+                      </Link>
+                    </dd>
+                  </div>
+                ),
+              )}
+            </dl>
           </section>
         )}
       </div>
