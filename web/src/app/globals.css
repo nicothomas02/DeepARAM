@@ -8416,3 +8416,10 @@ b.adv-close { color: var(--muted); }
 .funnel-bars rect:hover { opacity: 0.7; }
 .funnel-bars .mark { stroke: var(--fg); stroke-width: 1; stroke-dasharray: 2 2; }
 .funnel-titles { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.45; }
+
+/* The Kitchen's Myth or Real? cards: games, patch and points under the claim. */
+.myth-numbers {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

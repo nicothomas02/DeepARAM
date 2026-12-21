@@ -20,5 +20,13 @@
  "In game": "實戰中",
  "How to test": "測試方法",
  "Missing augments": "缺少的強化",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "幾乎所有英雄都能拿到這些強化，但下面每位英雄都常被選用，卻從未見過拿取所示的強化。用它玩一場並留意強化選項：如果某個從不出現，代表Riot把它對該英雄排除了；如果看起來不是刻意的，值得回報。"
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "幾乎所有英雄都能拿到這些強化，但下面每位英雄都常被選用，卻從未見過拿取所示的強化。用它玩一場並留意強化選項：如果某個從不出現，代表Riot把它對該英雄排除了；如果看起來不是刻意的，值得回報。",
+ "Real": "真相",
+ "Real, but small": "真相，但影響小",
+ "Myth": "謠言",
+ "Not clear": "尚不明確",
+ "{n} games": "{n} 場",
+ "patch {patch}": "{patch} 版本",
+ "{pts} win-rate points (95% range {lo} to {hi})": "勝率 {pts} 個百分點（95% 區間 {lo} 至 {hi}）",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "玩家關於強化符文、裝備和出裝的說法，用真實對局檢驗。每項檢驗都把英雄與其自身平均水準比較，因此強勢英雄不會讓它的強化符文顯得更強。一起獲勝並不能證明其中一個導致了另一個。"
 }

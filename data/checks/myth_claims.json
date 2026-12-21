@@ -1,0 +1,194 @@
+{
+ "about": "Player claims checked against real games for The Kitchen's 'Myth or Real?' tab (data/checks/myths.py). Wording is ours; claims are what players say, never numbers from other sites. kind: augment_group (augment better on champions A than on the rest, or on group B), augment_on (augment on one or more champions beats their average), augment_vs (augment A beats augment B on champions offered both), augment_shift (augment's lift moved between two patches), destiny_vs (Weapon of Destiny items A beat item B), item_group (items with a stat on champions lose: a build trap), item_lift (item across its buyers).",
+ "claims": [
+  {
+   "id": "bees-stack-passives",
+   "claim": "BEES!!! is much stronger on champions whose passives count every hit (Braum, Kai'Sa, Twitch, Varus, Ekko, Volibear, Rek'Sai, Tahm Kench).",
+   "kind": "augment_group",
+   "augment": "BEES!!!",
+   "a": [
+    "Braum",
+    "Kaisa",
+    "Twitch",
+    "Varus",
+    "Ekko",
+    "Volibear",
+    "RekSai",
+    "TahmKench"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "destiny-two-stat",
+   "claim": "Weapon of Destiny is best on items with two stats to grow (Lord Dominik's, Void Staff, Serpent's Fang, Shadowflame, Endless Hunger, Dawncore, Thornmail, Banshee's).",
+   "kind": "destiny_vs",
+   "a": [
+    "lord_dominiks",
+    "void_staff",
+    "serpents_fang",
+    "shadowflame",
+    "endless_hunger",
+    "dawncore",
+    "thornmail",
+    "banshees"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "destiny-endless-hunger",
+   "claim": "Weapon of Destiny on Endless Hunger is a monster on Hecarim, Jax and Samira.",
+   "kind": "destiny_vs",
+   "a": [
+    "endless_hunger"
+   ],
+   "champions": [
+    "Hecarim",
+    "Jax",
+    "Samira"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "adapt-vs-escapade",
+   "claim": "ADAPt is far better than escAPADe.",
+   "kind": "augment_vs",
+   "augment": "ADAPt",
+   "other": "escAPADe",
+   "direction": 1
+  },
+  {
+   "id": "ap-akshan-trap",
+   "claim": "AP Akshan is a trap: AP items lose on him.",
+   "kind": "item_group",
+   "champions": [
+    "Akshan"
+   ],
+   "stat": "ap",
+   "direction": -1
+  },
+  {
+   "id": "crit-kennen-trap",
+   "claim": "Crit Kennen is a trap: crit items lose on him.",
+   "kind": "item_group",
+   "champions": [
+    "Kennen"
+   ],
+   "stat": "crit",
+   "direction": -1
+  },
+  {
+   "id": "collector-overbought",
+   "claim": "The Collector is overbought: it wins less than its buyers' other builds.",
+   "kind": "item_lift",
+   "item": "collector",
+   "direction": -1
+  },
+  {
+   "id": "get-jinxed-hecarim",
+   "claim": "Get Jinxed is huge on Hecarim (all that move speed turns into damage).",
+   "kind": "augment_on",
+   "augment": "Get Jinxed",
+   "champions": [
+    "Hecarim"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "overloaded-qiyana",
+   "claim": "Overloaded Qiyana ends games.",
+   "kind": "augment_on",
+   "augment": "Overloaded",
+   "champions": [
+    "Qiyana"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "blade-waltz-channels",
+   "claim": "Blade Waltz is extra strong on champions with spinning or channelled spells (Garen, Rumble, Fiddlesticks, Volibear, Udyr).",
+   "kind": "augment_group",
+   "augment": "Blade Waltz",
+   "a": [
+    "Garen",
+    "Rumble",
+    "Fiddlesticks",
+    "Volibear",
+    "Udyr"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "still-here-ranged",
+   "claim": "Still Here is still too strong on ranged champions.",
+   "kind": "augment_group",
+   "augment": "Still Here",
+   "a": "ranged",
+   "b": "melee",
+   "direction": 1
+  },
+  {
+   "id": "ekko-on-hit",
+   "claim": "Ekko with an on-hit augment (BEES!!!, Ethereal Weapon, Marksmage) deletes people.",
+   "kind": "augment_on",
+   "augment": [
+    "BEES!!!",
+    "Ethereal Weapon",
+    "Marksmage"
+   ],
+   "champions": [
+    "Ekko"
+   ],
+   "direction": 1
+  },
+  {
+   "id": "armored-impact-fighters",
+   "claim": "Before it left their pool, Armored Impact was stronger on fighters (Irelia, Jax, Yasuo, Yone, Fiora, Hecarim, Wukong, Trundle) than on tanks (Malphite, Rammus, Leona, Taric).",
+   "kind": "augment_group",
+   "augment": "Armored Impact",
+   "a": [
+    "Irelia",
+    "Jax",
+    "Yasuo",
+    "Yone",
+    "Fiora",
+    "Hecarim",
+    "MonkeyKing",
+    "Trundle"
+   ],
+   "b": [
+    "Malphite",
+    "Rammus",
+    "Leona",
+    "Taric"
+   ],
+   "direction": 1,
+   "patch": "16.21"
+  },
+  {
+   "id": "take-em-down-buff",
+   "claim": "Take'em Down Down Down was nerfed on 26.24 but plays stronger than before.",
+   "kind": "augment_shift",
+   "augment": "Take'em Down Down Down",
+   "from": "16.23",
+   "to": "16.24",
+   "direction": 1
+  },
+  {
+   "id": "bouncing-bees-fell",
+   "claim": "Bouncing Bees got much weaker on 26.23.",
+   "kind": "augment_shift",
+   "augment": "Bouncing Bees",
+   "from": "16.22",
+   "to": "16.23",
+   "direction": -1
+  },
+  {
+   "id": "ultra-hydra-slow",
+   "claim": "Ultra Hydra isn't worth it: it takes too long to finish.",
+   "kind": "augment_on",
+   "augment": "Ultra Hydra",
+   "champions": "all",
+   "direction": -1
+  }
+ ]
+}

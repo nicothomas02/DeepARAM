@@ -20,5 +20,13 @@
  "In game": "Meccsen",
  "How to test": "Hogyan teszteld",
  "Missing augments": "Hiányzó augmentek",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Szinte minden bajnok megkapja ezeket az augmenteket, de az alábbi bajnokokat gyakran választják, és még sosem látták őket a mutatottakat felvenni. Játssz vele, és figyeld az augment-választékot: ha valamelyik sosem jön fel, a Riot kihagyta ennél a bajnoknál, és ha ez nem tűnik szándékosnak, érdemes jelenteni."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Szinte minden bajnok megkapja ezeket az augmenteket, de az alábbi bajnokokat gyakran választják, és még sosem látták őket a mutatottakat felvenni. Játssz vele, és figyeld az augment-választékot: ha valamelyik sosem jön fel, a Riot kihagyta ennél a bajnoknál, és ha ez nem tűnik szándékosnak, érdemes jelenteni.",
+ "Real": "Valóság",
+ "Real, but small": "Valóság, de kicsi",
+ "Myth": "Mítosz",
+ "Not clear": "Nem egyértelmű",
+ "{n} games": "{n} meccs",
+ "patch {patch}": "{patch} patch",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} győzelmi arány pont (95%-os tartomány {lo}–{hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Játékosok állításai augmentekről, tárgyakról és buildekről, valódi meccseken ellenőrizve. Minden ellenőrzés a bajnokokat a saját átlagukhoz méri, így az erős bajnokok nem teszik erősnek látszóvá az augmentjeiket. Az együttes győzelem nem bizonyítja, hogy az egyik okozza a másikat."
 }

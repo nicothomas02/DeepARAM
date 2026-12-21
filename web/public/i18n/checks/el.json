@@ -20,5 +20,13 @@
  "In game": "Στο παιχνίδι",
  "How to test": "Πώς να το δοκιμάσεις",
  "Missing augments": "Augments που λείπουν",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Σχεδόν κάθε πρωταθλητής παίρνει αυτά τα augments, αλλά κάθε πρωταθλητής παρακάτω επιλέγεται συχνά και δεν έχει φανεί ποτέ να παίρνει αυτά που δείχνονται. Παίξε τον και πρόσεχε τις επιλογές augment: αν κάποιο δεν εμφανιστεί ποτέ, η Riot το έχει αφαιρέσει για αυτόν τον πρωταθλητή, και αν δεν μοιάζει σκόπιμο, αξίζει να το αναφέρεις."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Σχεδόν κάθε πρωταθλητής παίρνει αυτά τα augments, αλλά κάθε πρωταθλητής παρακάτω επιλέγεται συχνά και δεν έχει φανεί ποτέ να παίρνει αυτά που δείχνονται. Παίξε τον και πρόσεχε τις επιλογές augment: αν κάποιο δεν εμφανιστεί ποτέ, η Riot το έχει αφαιρέσει για αυτόν τον πρωταθλητή, και αν δεν μοιάζει σκόπιμο, αξίζει να το αναφέρεις.",
+ "Real": "Αλήθεια",
+ "Real, but small": "Αλήθεια, αλλά μικρό",
+ "Myth": "Μύθος",
+ "Not clear": "Ασαφές",
+ "{n} games": "{n} παιχνίδια",
+ "patch {patch}": "patch {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} μονάδες ποσοστού νικών (εύρος 95% {lo} έως {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Ισχυρισμοί παικτών για augments, αντικείμενα και builds, ελεγμένοι σε πραγματικά παιχνίδια. Κάθε έλεγχος συγκρίνει τους πρωταθλητές με τον δικό τους μέσο όρο, ώστε οι δυνατοί πρωταθλητές να μην κάνουν τα augments τους να φαίνονται δυνατά. Το να κερδίζουν μαζί δεν αποδεικνύει ότι το ένα προκαλεί το άλλο."
 }

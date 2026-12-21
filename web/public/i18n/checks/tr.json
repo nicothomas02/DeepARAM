@@ -20,5 +20,13 @@
  "In game": "Oyunda",
  "How to test": "Nasıl denenir",
  "Missing augments": "Eksik güçlendirmeler",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Neredeyse her şampiyon bu güçlendirmeleri alıyor, ama aşağıdaki her şampiyon sık seçildiği hâlde gösterilenleri alırken hiç görülmedi. Onu oyna ve güçlendirme seçeneklerine bak: biri hiç çıkmıyorsa Riot onu o şampiyon için çıkarmıştır, bilerek yapılmış gibi görünmüyorsa bildirmeye değer."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Neredeyse her şampiyon bu güçlendirmeleri alıyor, ama aşağıdaki her şampiyon sık seçildiği hâlde gösterilenleri alırken hiç görülmedi. Onu oyna ve güçlendirme seçeneklerine bak: biri hiç çıkmıyorsa Riot onu o şampiyon için çıkarmıştır, bilerek yapılmış gibi görünmüyorsa bildirmeye değer.",
+ "Real": "Gerçek",
+ "Real, but small": "Gerçek ama küçük",
+ "Myth": "Efsane",
+ "Not clear": "Belirsiz",
+ "{n} games": "{n} maç",
+ "patch {patch}": "{patch} yaması",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} kazanma oranı puanı (%95 aralık {lo} ile {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Oyuncuların güçlendirmeler, eşyalar ve dizilimler hakkındaki iddiaları, gerçek maçlarla kontrol edildi. Her kontrol şampiyonları kendi ortalamalarıyla karşılaştırır; böylece güçlü şampiyonlar güçlendirmelerini güçlü göstermez. Birlikte kazanmak, birinin diğerine yol açtığını kanıtlamaz."
 }

@@ -20,5 +20,13 @@
  "In game": "En partida",
  "How to test": "Cómo probarlo",
  "Missing augments": "Aumentos que faltan",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Casi todos los campeones reciben estos aumentos, pero cada campeón de abajo se elige seguido y nunca se le ha visto tomar los que se muestran. Juégalo y fíjate en tus opciones de aumento: si uno nunca aparece, Riot lo dejó fuera para ese campeón, y si no parece a propósito, vale la pena reportarlo."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Casi todos los campeones reciben estos aumentos, pero cada campeón de abajo se elige seguido y nunca se le ha visto tomar los que se muestran. Juégalo y fíjate en tus opciones de aumento: si uno nunca aparece, Riot lo dejó fuera para ese campeón, y si no parece a propósito, vale la pena reportarlo.",
+ "Real": "Real",
+ "Real, but small": "Real, pero pequeño",
+ "Myth": "Mito",
+ "Not clear": "No está claro",
+ "{n} games": "{n} partidas",
+ "patch {patch}": "parche {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} puntos de tasa de victoria (rango del 95 % {lo} a {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Afirmaciones de jugadores sobre aumentos, objetos y builds, comprobadas con partidas reales. Cada prueba compara a los campeones con su propio promedio, para que los campeones fuertes no hagan parecer fuertes sus aumentos. Ganar juntos no prueba que uno cause lo otro."
 }
