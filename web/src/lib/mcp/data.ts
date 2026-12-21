@@ -133,6 +133,8 @@ export function mcpSim(): Record<string, unknown> {
   const boards = unpackBoards(packed);
   // The board's damage is damage per second (simulator mean_dps); the other stats are per fight.
   const label = Object.fromEntries(LEADER_STATS.map((s) => [s.key, s.key === "dps" ? "Damage per second" : s.label]));
+  // Small values (crowd control seconds) keep two decimals so 0.3 s doesn't read as none.
+  const num = (v: number) => (Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 100) / 100);
   const out: Record<string, unknown> = {};
   for (const r of boards.rows) {
     const build = (p: { items: { name: string }[]; augments: { name: string }[] }) => ({ items: p.items.map((x) => x.name), augments: p.augments.map((x) => x.name) });
@@ -142,9 +144,9 @@ export function mcpSim(): Record<string, unknown> {
       patch: patchName(boards.patch) || boards.patch,
       url: `${SITE}/simulator`,
       commonBuild: build(r),
-      stats: Object.fromEntries(Object.entries(r.stats).map(([k, v]) => [label[k] ?? k, Math.round(v)])),
+      stats: Object.fromEntries(Object.entries(r.stats).map(([k, v]) => [label[k] ?? k, num(v)])),
       bestBuildPerStat: Object.fromEntries(
-        Object.entries({ ...r.peak, ...r.best }).map(([k, p]) => [label[k] ?? k, { value: Math.round(p.v), ...build(p) }]),
+        Object.entries({ ...r.peak, ...r.best }).map(([k, p]) => [label[k] ?? k, { value: num(p.v), ...build(p) }]),
       ),
     };
   }
