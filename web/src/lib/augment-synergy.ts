@@ -2,6 +2,7 @@ import "server-only";
 import championIds from "@/data/champion-ids.json";
 import { readRepoJson } from "./repo-data";
 import type { SynergyPair } from "./synergy-picks";
+import { pairVerdict, realPairs } from "./real-pairs";
 
 // Augment pairs that feed each other on one champion (data/estimates/augment_synergy.py, estimated): the Simulator's
 // gain of the pair over the two alone, in win-rate points, plus confirmed mechanics (augment_synergy_rules.json).
@@ -29,8 +30,18 @@ export function augmentSynergy(alias: string, ids: Iterable<number>): SynergyPai
     (readRepoJson<PairCheck>("data/estimates/pair_check.json")?.pairs ?? []).filter((p) => p.verdict === "prune" && p.ids?.length === 2).map((p) => pairKey(p.ids![0], p.ids![1])),
   );
   const have = new Set(ids);
+  // Real pair results on this champion (lib/real-pairs.ts, Nico 2026-12-21): a pair whose real games clearly go the
+  // other way from the rule (a bonus that clashes, an overlap that works) is dropped (data first); one they clearly
+  // back is marked proven.
+  const real = realPairs(alias);
+  const backed = (r: (typeof rows)[number]) => {
+    const v = pairVerdict(real.get(pairKey(r.a, r.b)));
+    const sign = Math.sign(r.source === "order" ? Math.max(r.a_first ?? 0, r.b_first ?? 0) : (r.points ?? 0));
+    return !v || !sign ? undefined : (v === "proven") === sign > 0;
+  };
   return rows
     .filter((r) => have.has(r.a) && have.has(r.b) && (r.source !== "sim" || !!r.why) && !pruned!.has(pairKey(r.a, r.b)))
+    .filter((r) => backed(r) !== false)
     .map((r) => ({
       a: r.a,
       b: r.b,
@@ -38,5 +49,6 @@ export function augmentSynergy(alias: string, ids: Iterable<number>): SynergyPai
       rule: r.source !== "sim" || !!r.why,
       ...(r.source === "order" ? { order: [r.a_first ?? 0, r.b_first ?? 0] as [number, number] } : {}),
       ...(r.why ? { why: r.why } : {}),
+      ...(backed(r) ? { proven: true } : {}),
     }));
 }

@@ -73,6 +73,14 @@ together, to `augment_timing/<version>.json` (`hex_station_augment_pick_timing`,
 the round pick shares (public), early / late marks (`web/src/lib/augment-timing.ts`) and the owner's lift by round;
 `data/estimates/build.py` takes its augment stages and each round's rarity split from it.
 
+`augment_pairs.py` saves, per champion, augment pairs held together (300+ games) with their win rate, the win rate the
+two augments' own results predict and the difference (lift) to `augment_pairs/<version>.json`
+(`hex_augments_relative`, one call per champion and common augment). `augment_items.py` saves, per champion, each
+item's share of games overall and with each common augment to `augment_items/<version>.json`
+(`hex_station_hero_equip_perf` with `augmentid`; needs `hide_low_sample=0`). Both take thousands of calls, so the daily
+run refreshes them every 3 days (`--every 3`). The site marks proven pairs and drops clashing ones
+(`web/src/lib/real-pairs.ts`) and shows what holders build more (`web/src/lib/augment-real-items.ts`).
+
 ## Champion builds
 
 `builds.py` fetches each champion's Mayhem build page data (`fuwen_hero_rank?championid=N`)
