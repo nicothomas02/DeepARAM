@@ -99,7 +99,9 @@ export function recap(patch: string): Recap | null {
   const moves = prev ? poolMoves(prev, patch).filter((m) => augmentHref(m.id)) : [];
   const listed = new Set([...(entry?.added ?? []), ...(entry?.removed ?? [])]);
   const global = prev ? globalMoves(prev, patch) : { off: [], on: [] };
-  const silent = (ids: string[]) => ids.filter((id) => augmentHref(id) && !listed.has(id)).map(ref);
+  // A real augment has a page or is in the augment history (Pentakill Empowers have neither). Augments still switched
+  // off today have no page, so they render without a link, like removed ones.
+  const silent = (ids: string[]) => ids.filter((id) => (augmentHref(id) || h?.augments[id]) && !listed.has(id)).map(ref);
   const byChamp = new Map<string, { id: string; name: string; cut: AugRef[]; back: AugRef[] }>();
   const champRow = (c: string) => byChamp.get(c) ?? byChamp.set(c, { id: c, name: champName(c), cut: [], back: [] }).get(c)!;
   for (const m of moves) {
