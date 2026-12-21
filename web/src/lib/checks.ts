@@ -155,8 +155,9 @@ type RawMyth = {
   items?: number[];
   patch: string;
 };
-// Augment claims are augment win rates, which only the owner sees; item claims show their points like the Traps tab.
-const AUGMENT_KINDS = new Set(["augment_group", "augment_on", "augment_vs", "augment_shift"]);
+// Augment claims are augment win rates, which only the owner sees; so are Weapon of Destiny item claims (win rates of
+// the augment's holders by item). Item claims show their points like the Traps tab.
+const AUGMENT_KINDS = new Set(["augment_group", "augment_on", "augment_vs", "augment_shift", "destiny_vs"]);
 
 export function myths(showAugmentPoints: boolean): Myth[] {
   const data = readRepoJson<{ myths: RawMyth[] }>("data/checks/myths.json");

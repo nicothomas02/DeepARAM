@@ -16,6 +16,9 @@ describe("Myth or Real?", () => {
   it("hides augment win-rate points from public viewers but keeps item points", () => {
     const pub = myths(false);
     expect(pub.find((m) => m.id === "bees-stack-passives")?.points).toBeNull();
+    expect(pub.find((m) => m.id === "destiny-two-stat")?.points).toBeNull();
+    // only item claims keep numbers in public: every claim with points names items and no augment
+    for (const m of pub.filter((x) => x.points)) expect(m.augments).toEqual([]);
     expect(pub.find((m) => m.id === "ap-akshan-trap")?.points).not.toBeNull();
     expect(myths(true).find((m) => m.id === "bees-stack-passives")?.points).not.toBeNull();
   });
