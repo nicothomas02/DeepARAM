@@ -16,4 +16,8 @@ describe("build traps", () => {
     expect(buildTrap({ niche: true, share: 0.3, games: 50_000, winRate: 0.4 }, main)).toBeNull();
     expect(buildTrap(main, main)).toBeNull();
   });
+  it("leaves a tab whose own DeepScore is S tier (Kayle On-hit, 77)", () => {
+    expect(buildTrap({ share: 0.3, games: 50_000, winRate: 0.47 }, main, 77)).toBeNull();
+    expect(buildTrap({ share: 0.3, games: 50_000, winRate: 0.47 }, main, 60)?.points).toBeCloseTo(0.05);
+  });
 });

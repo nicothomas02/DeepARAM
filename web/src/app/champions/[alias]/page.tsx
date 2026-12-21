@@ -866,7 +866,7 @@ export default async function ChampionPage({
         // the default the card opens on (Recommended's tab, else the first), which isn't always the card-holder build
         // (Ashe's Recommended opens on crit while AP holds `main`)
         const mainBuild = p.builds[rec ? tabStyles.recAt : tabStyles.order[0]];
-        const trap = isMain || b === mainBuild ? null : buildTrap(b, mainBuild);
+        const trap = isMain || b === mainBuild ? null : buildTrap(b, mainBuild, tabScore(b) ?? undefined);
         const marks: TabSpec["marks"] = [
           // a popular build that wins clearly less than the default (lib/build-traps.ts)
           ...(trap && mainBuild
