@@ -175,8 +175,9 @@ export async function ownerTools(account: string): Promise<Tool[]> {
       async run(a, req) {
         const c = await findChampion(req, a.champion);
         const cid = (championIds as Record<string, number>)[c.id];
+        // Every game on the champion: only the owner's own participant comes back, a few hundred bytes each.
         const { results } = await (await db())
-          .prepare(`SELECT p.value AS me ${MINE} AND json_extract(p.value, '$.championId') = ?3 ORDER BY g.played DESC LIMIT 2000`)
+          .prepare(`SELECT p.value AS me ${MINE} AND json_extract(p.value, '$.championId') = ?3 ORDER BY g.played DESC`)
           .bind(account, since(a.days), cid)
           .all<{ me: string }>();
         if (!results.length) return { champion: c.name, games: 0 };
