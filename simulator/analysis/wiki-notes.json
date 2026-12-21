@@ -6615,21 +6615,21 @@
    "weight": 0.0801
   },
   {
-   "key": "4a15495396e4",
+   "key": "8381d7c01a7a",
    "kind": "champion",
    "owner": "Sion",
    "where": "Q Decimating Smash",
-   "note": "Charm, Dredge Line and Stretching Strikes will not cause the ability to be placed on the reduced cooldown when interrupted, but on full cooldown instead.",
+   "note": "Charm, Dredge Line[https://www.youtube.com/watch?v=L06efyg0h08] and Stretching Strikes[https://www.youtube.com/watch?v=dE5csEFtWTk] will not cause the ability to be placed on the reduced cooldown when interrupted, but on full cooldown instead.",
    "status": "todo",
    "by": "",
    "weight": 0.0801
   },
   {
-   "key": "8ab9319c49e3",
+   "key": "67253d9b1a18",
    "kind": "champion",
    "owner": "Sion",
    "where": "Q Decimating Smash",
-   "note": "Body Slam, Shadow Dash and Vault Breaker will set the ability cooldown to 2 seconds, even in a short window after the ability has sucessfully released.",
+   "note": "Body Slam[https://imgur.com/a/gragas-e-refund-sionq-ZqYFcGR], Shadow Dash[https://imgur.com/a/shen-e-refund-sion-q-CYXmv4f] and Vault Breaker[https://imgur.com/a/vi-q-refunding-sion-q-hjl9nyn] will set the ability cooldown to 2 seconds, even in a short window after the ability has sucessfully released.",
    "status": "todo",
    "by": "",
    "weight": 0.0801
