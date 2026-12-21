@@ -112,6 +112,8 @@ export default function AugmentTable({
     changesBuild?: boolean;
     /** Bait (popular here, wins clearly less) or sleeper (rare here, wins clearly more): lib/augment-flags.ts. */
     flag?: "bait" | "sleeper";
+    /** Pays off taken at an early or a late augment pick, all champions together (lib/augment-timing.ts). */
+    timing?: "early" | "late";
   })[];
 }) {
   const t = useT("champions");
@@ -552,6 +554,18 @@ export default function AugmentTable({
                   }
                 >
                   {a.flag === "bait" ? t("Bait") : t("Sleeper")}
+                </span>
+              )}
+              {a.timing && (
+                <span
+                  className="cp-pill cp-tag"
+                  title={
+                    a.timing === "early"
+                      ? t("Players who take it at an earlier augment pick win clearly more often with it.")
+                      : t("Players who take it at a later augment pick win clearly more often with it.")
+                  }
+                >
+                  {a.timing === "early" ? t("Best early") : t("Better later")}
                 </span>
               )}
               {a.changesBuild && (

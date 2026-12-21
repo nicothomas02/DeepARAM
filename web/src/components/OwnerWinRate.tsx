@@ -29,6 +29,21 @@ export function OwnerAugmentWinRate({ id, of }: { id: number; of: number }) {
   );
 }
 
+/** Augment page "When it's picked" row: the win-rate lift over the average pick at that augment pick, and its games. */
+export function OwnerRoundLift({ id, round }: { id: number; round: number }) {
+  const o = useOwnerPoints("augments", id);
+  const r = o?.rounds?.find((x) => x[0] === round);
+  if (!r) return null;
+  const pts = `${r[1] > 0 ? "+" : ""}${(r[1] * 100).toFixed(1)}`;
+  return (
+    <small className={r[1] >= 0.01 ? "wr-good" : r[1] <= -0.01 ? "wr-low" : undefined} title={`${r[2].toLocaleString("en-US")} games`}>
+      <T ns="augments" v={{ n: pts }}>
+        {"{n} pts"}
+      </T>
+    </small>
+  );
+}
+
 /** Patch recap row: today's win rate for an augment still in the pool. */
 export function OwnerRecapWinRate({ id }: { id: string | number }) {
   const o = useOwnerPoints("tierList");

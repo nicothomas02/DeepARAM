@@ -6606,6 +6606,12 @@ html[data-view="simple"] [data-detailed] {
 }
 /* "Augment 1" keeps its width and the rarity line wraps instead (2026-12-05: on phones the long line squeezed the label away). */
 .rank.aug-stages > div { grid-template-columns: max-content 3.5rem minmax(0, 1fr); }
+/* The owner's lift by round (components/OwnerWinRate.tsx OwnerRoundLift) sits under the share. */
+.rank.aug-stages .rank-v small { display: block; }
+/* "Best taken early" / "Better later" under "When it's picked" (lib/augment-timing.ts). */
+.aug-timing { margin: 0 0 0.5rem; font-weight: 600; }
+.aug-timing.up { color: var(--good); }
+.aug-timing.down { color: var(--accent); }
 .rank.aug-stages > .is-top .rank-name { font-weight: 600; color: var(--fg); }
 .fun-kinds { flex-wrap: wrap; margin-bottom: 0.75rem; }
 .fun-kinds button { flex: 1 0 auto; }

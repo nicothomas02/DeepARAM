@@ -163,10 +163,29 @@ STAGE_PRIOR = 100
 STAGE_MIN = 100
 
 
-def augment_stages(fitted, fair, tiers):
+def real_rounds():
+    """Real picks by augment pick (data/cn/augment_timing/<live>.json: augment -> [[round, games, wr, lift], ...]),
+    millions of picks per augment against the archive's tens to hundreds (Nico 2026-12-21). {} without the file."""
+    path = os.path.join(cm.HERE, "..", "cn", "augment_timing", f"{cm.live_patch()}.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {a: {r: g for r, g, *_ in rows} for a, rows in json.load(f)["augments"].items()}
+
+
+def augment_stages(fitted, fair, tiers, real=None):
     by_stage = fitted["stages"]["by_stage"]
     out = {}
+    # Real round shares first; the archive fit below only fills augments the real table doesn't have yet.
+    for a, rounds in (real or {}).items():
+        tot = sum(rounds.values())
+        if tot < STAGE_MIN:
+            continue
+        shares = [round(rounds.get(k, 0) / tot, 3) for k in (1, 2, 3, 4)]
+        out[a] = {"stages": shares, "picks": tot, "usual": 1 + max(range(4), key=lambda i: shares[i]), "real": True}
     for a, v in fitted["augment_stages"].items():
+        if a in out:
+            continue
         tot = sum(x[0] for x in v)
         rarity = tiers.get(a) or (fair.get(a) or {}).get("tier")
         prior = [s.get(rarity, 0.25) for s in by_stage] if rarity in cm.RARITIES else [1.0] * 4
@@ -179,7 +198,21 @@ def augment_stages(fitted, fair, tiers):
     return out
 
 
-def rarity_odds(fair, tiers, fitted):
+def real_by_stage(real, tiers):
+    """Share of each round's real picks that are Silver / Gold / Prismatic, or None without real rounds."""
+    acc = [defaultdict(float) for _ in range(4)]
+    for a, rounds in (real or {}).items():
+        t = tiers.get(a)
+        if t in cm.RARITIES:
+            for r, g in rounds.items():
+                if 1 <= r <= 4:
+                    acc[r - 1][t] += g
+    if not all(sum(x.values()) for x in acc):
+        return None
+    return [{t: round(x[t] / sum(x.values()), 4) for t in cm.RARITIES} for x in acc]
+
+
+def rarity_odds(fair, tiers, fitted, real=None):
     picks = defaultdict(float)
     for a, r in fair.items():
         t = tiers.get(a) or r.get("tier")
@@ -187,7 +220,7 @@ def rarity_odds(fair, tiers, fitted):
             picks[t] += r["pick_rate"]
     tot = sum(picks.values())
     return {"overall": {t: round(picks[t] / tot, 4) for t in cm.RARITIES},
-            "by_stage": fitted["stages"]["by_stage"], "next": fitted["stages"]["next"]}
+            "by_stage": real_by_stage(real, tiers) or fitted["stages"]["by_stage"], "next": fitted["stages"]["next"]}
 
 
 def items(stats, builds, granted):
@@ -289,6 +322,7 @@ def main():
     granted = {g["id"] for g in rules.get("grantedItems", [])}
     augs = augments_on_champions(stats, builds, fair, fitted["augment_model"])
     prof = profiles(stats, fitted)
+    real = real_rounds()
     out = {
         "patch": cm.live_patch(),
         "estimated": True,
@@ -297,9 +331,9 @@ def main():
         "profiles": prof,
         "augments": augs,
         "augment_pairs": augment_pairs(stats, builds, augs, tiers),
-        "augment_stages": augment_stages(fitted, fair, tiers),
+        "augment_stages": augment_stages(fitted, fair, tiers, real),
         "augment_items": augment_items(stats, builds),
-        "rarity_odds": rarity_odds(fair, tiers, fitted),
+        "rarity_odds": rarity_odds(fair, tiers, fitted, real),
         "items": items(stats, builds, granted),
         "duos": duos(stats),
         "game_length": game_length(fitted),

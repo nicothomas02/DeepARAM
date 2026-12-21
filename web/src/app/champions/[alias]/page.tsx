@@ -94,6 +94,7 @@ import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byPicks, offeredAlone, publicOrder, rankedAugments } from "@/lib/champion-augments";
 import { augmentFlags } from "@/lib/augment-flags";
+import { augmentTiming } from "@/lib/augment-timing";
 import { championPairOdds } from "@/lib/champion-pair-odds";
 import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
 import TipButton, { Mark, type TipPart } from "@/components/TipButton";
@@ -614,6 +615,7 @@ export default async function ChampionPage({
       desc: AUG_DESC[String(a.id)],
       changesBuild: changers.has(a.id),
       flag: flags.get(a.id),
+      timing: augmentTiming(a.id),
     }))
     .sort(augOrder);
   // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy) that games
