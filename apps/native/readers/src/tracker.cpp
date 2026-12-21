@@ -625,7 +625,9 @@ void Tracker::hud(size_t filled, int64_t shown) {
   std::optional<int64_t> replaced;
   if (missed && picked.size() < filled) {
     picked.push_back(shown);
-  } else if (!picked.empty() && filled >= picked.size() && has(round, picked.back())) {
+  } else if (!picked.empty() && filled >= picked.size() && has(round, picked.back()) && !is_random_draw(picked.back())) {
+    // Pandora's Box and Transmute turn their own slot into a random augment, so its icon never names the pick
+    // (Singed 2026-12-18: the pick became Triggered Inferno)
     replaced = picked.back();
     picked.back() = shown;
   } else {

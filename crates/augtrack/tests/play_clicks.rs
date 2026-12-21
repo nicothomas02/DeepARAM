@@ -212,3 +212,33 @@ fn a_pick_on_an_unread_place_takes_the_title_read_alone_there() {
     let t = replay(include_str!("data/katarina-2026-12-10-round2.jsonl"));
     assert_eq!(t.picked, vec![3116]);
 }
+
+#[test]
+fn the_hud_never_renames_a_pandoras_box_pick() {
+    // Singed 2026-12-18, round 3 (game 5700792399): Triggered Inferno rerolled into Pandora's Box, taken; Pandora's
+    // slot then showed a drawn augment the HUD reader matched to Triggered Inferno, a card of that round, and the pick
+    // became Triggered Inferno. Pandora's Box and Transmute change their own slot, so its icon can't name the pick.
+    let mut t = Tracker::new();
+    t.game(0.0, 600.0, 11, true, Headliner::None, 1920.0);
+    t.read(1.0, row(&[2005, 1323, 2115], &[550.0, 959.5, 1368.5]), None);
+    t.read(1.2, row(&[2005, 1323, 2115], &[550.0, 959.5, 1368.5]), None);
+    t.click(3.0, 550.0, 0.85); // reroll the left card
+    t.read(
+        4.0,
+        row(&[12317, 1323, 2115], &[550.0, 959.5, 1368.5]),
+        None,
+    );
+    t.read(
+        4.2,
+        row(&[12317, 1323, 2115], &[550.0, 959.5, 1368.5]),
+        None,
+    );
+    t.click(6.0, 550.0, 0.45);
+    for k in 0..12 {
+        t.read(6.5 + k as f64 * 0.5, row(&[], &[]), None);
+    }
+    assert_eq!(t.picked, vec![12317]);
+    t.hud(1, 2005);
+    t.hud(1, 2005);
+    assert_eq!(t.picked, vec![12317]);
+}
