@@ -197,8 +197,11 @@ export async function ownerTools(account: string): Promise<Tool[]> {
             const v = m.get(key) ?? [0, 0];
             m.set(key, [v[0] + 1, v[1] + won]);
           };
-          for (let i = 1; i <= 6; i++) add(augs, Number(s[`playerAugment${i}`]) > 0 ? augName(Number(s[`playerAugment${i}`])) : null);
-          for (let i = 0; i <= 5; i++) add(items, Number(s[`item${i}`]) > 0 ? item(Number(s[`item${i}`])) : null);
+          // Each augment and item counts once per game, however many copies were held.
+          const ids = (keys: string[], name: (id: number) => string | null) =>
+            new Set(keys.map((k) => Number(s[k])).filter((x) => x > 0).map(name));
+          for (const a of ids([1, 2, 3, 4, 5, 6].map((i) => `playerAugment${i}`), augName)) add(augs, a);
+          for (const it of ids([0, 1, 2, 3, 4, 5].map((i) => `item${i}`), item)) add(items, it);
         }
         const top = (m: Map<string, [number, number]>) =>
           [...m].sort((x, y) => y[1][0] - x[1][0]).slice(0, 15).map(([name, [n, won]]) => ({ name, games: n, wins: won }));

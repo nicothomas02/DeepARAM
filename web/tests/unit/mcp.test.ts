@@ -122,7 +122,7 @@ describe("owner MCP OAuth", () => {
       CREATE TABLE account_games (account TEXT NOT NULL, game_id TEXT NOT NULL, played INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY (account, game_id));`);
     const ins = sqlite.prepare("INSERT INTO account_games VALUES (?, ?, ?, ?)");
     for (let i = 0; i < 6; i++) {
-      const me = { puuid: "me", championId: i < 4 ? 22 : 4, stats: { win: i % 2 === 0, kills: i, deaths: 2, assists: 7, totalDamageDealtToChampions: 10_000, playerAugment1: 1, item0: 3031 } };
+      const me = { puuid: "me", championId: i < 4 ? 22 : 4, stats: { win: i % 2 === 0, kills: i, deaths: 2, assists: 7, totalDamageDealtToChampions: 10_000, playerAugment1: 1, item0: 3031, item1: 3031 } };
       const mate = { championId: 1, teamId: 100, riotIdGameName: "Friend", stats: { kills: 1 } };
       ins.run(account, String(i), Date.now() - i * 3600_000, JSON.stringify({ gameDuration: 1200, gameVersion: "16.24.1", participants: [me, mate] }));
     }
@@ -171,9 +171,9 @@ describe("owner MCP OAuth", () => {
     expect(champs[0]).toMatchObject({ champion: "Ashe", games: 4, wins: 2 });
     const recent = (await call(tools, "my_recent_games", { limit: 3, champion: "Ashe" })).data.games;
     expect(recent).toHaveLength(3);
-    expect(recent[0]).toMatchObject({ champion: "Ashe", augments: ["Accelerating Sorcery"], items: ["Infinity Edge"] });
+    expect(recent[0]).toMatchObject({ champion: "Ashe", augments: ["Accelerating Sorcery"], items: ["Infinity Edge", "Infinity Edge"] });
     const one = (await call(tools, "my_champion", { champion: "Ashe" })).data;
-    expect(one).toMatchObject({ games: 4, augments: [{ name: "Accelerating Sorcery", games: 4, wins: 2 }] });
+    expect(one).toMatchObject({ games: 4, augments: [{ name: "Accelerating Sorcery", games: 4, wins: 2 }], items: [{ name: "Infinity Edge", games: 4, wins: 2 }] });
     expect(JSON.stringify([o, champs, recent, one])).not.toMatch(/Friend/);
     const nums = (await call(tools, "augment_numbers", { augment: "Accelerating Sorcery", champion: "Ashe" })).data;
     expect(nums.augment).toMatchObject({ winRate: 0.53, deepScore: 71 });
