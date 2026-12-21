@@ -18,7 +18,7 @@ import type { AugmentRow } from "@/lib/champion-page";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { PICK_TAG_SHARE, SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { comboPotential, synergyWhyTemplate, synergyWith, type SynergyPair } from "@/lib/synergy-picks";
-import { ownerPairs, useOwnerPoints } from "@/lib/owner-view";
+import { ownerPairs, perfRange, useOwnerPoints } from "@/lib/owner-view";
 
 // A new patch's new augment, no games with it here yet: its DeepScore is projected (lib/champion-augments.ts), marked
 // with the site's estimated wave like other projected values, the reason on hover or tap.
@@ -110,6 +110,8 @@ export default function AugmentTable({
     stages?: number[];
     /** The Simulator's best items with it differ from its best items without it (lib/augment-builds.ts). */
     changesBuild?: boolean;
+    /** Bait (popular here, wins clearly less) or sleeper (rare here, wins clearly more): lib/augment-flags.ts. */
+    flag?: "bait" | "sleeper";
   })[];
 }) {
   const t = useT("champions");
@@ -138,6 +140,14 @@ export default function AugmentTable({
       ? Object.fromEntries(Object.entries(tierOwner).flatMap(([id, o]) => (typeof o.score === "number" ? [[Number(id), o.score]] : [])))
       : undefined);
   const synergy = owner ? ownerPairs(publicSynergy, owner.pairs) : publicSynergy;
+  // Owner only: "Lift +3.1 pts (2.9 to 3.3), 12,345 games" for an augment's bait / sleeper hover and lift line.
+  const perfLine = (id: number) => {
+    const p = owner?.perf?.[String(id)];
+    if (!p) return "";
+    const [lift, lo, hi] = perfRange(p, owner?.base);
+    const pts = (x: number) => (x * 100).toFixed(1);
+    return t("Lift {n} ({lo} to {hi}), {games} games.", { n: tt("{n} pts", { n: signedPts(lift) }), lo: pts(lo), hi: pts(hi), games: p[1].toLocaleString("en-US") });
+  };
   // Win rates: hidden on the public site (lib/augment-policy.ts), back for the signed-in owner.
   const showWr = SHOW_AUGMENT_WIN_RATES || full;
   const [rarity, setRarity] = useKept<(typeof RARITIES)[number]>(
@@ -146,6 +156,8 @@ export default function AugmentTable({
     "rarity",
   );
   const [pick, setPick] = useKept<(typeof PICKS)[number]>("any", box, "pick");
+  // Bait / sleeper filter (lib/augment-flags.ts): sleepers are rare picks, so they sit on the last pages by pick rate.
+  const [flagOn, setFlagOn] = useKept<"any" | "sleeper" | "bait">("any", box, "flag");
   // Compact rows: the one whose details a tap (or Enter) opened.
   const [opened, setOpened] = useState<number | null>(null);
   const [page, setPage] = useKept(0, box, "page");
@@ -239,6 +251,7 @@ export default function AugmentTable({
   const ranked = rows
     .filter((r) => rarity === "all" || r.rarity === rarity)
     .filter((r) => pick === "any" || (r.stages?.[pick] ?? 0) >= FAIR_SHARE)
+    .filter((r) => flagOn === "any" || !allRows.some((x) => x.flag) || r.flag === flagOn)
     .sort((a, b) => {
       const x = a[sortKey];
       const y = b[sortKey];
@@ -407,6 +420,30 @@ export default function AugmentTable({
             ))}
           </div>
         )}
+        {allRows.some((r) => r.flag) && (
+          <div className="cp-seg" role="group" aria-label={t("Bait and sleeper augments")}>
+            {(["any", "sleeper", "bait"] as const).map((f) => (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={flagOn === f}
+                title={
+                  f === "sleeper"
+                    ? t("Few players take these on this champion, but they win clearly more often with them.")
+                    : f === "bait"
+                      ? t("Many players take these on this champion, but they win clearly less often with them.")
+                      : undefined
+                }
+                onClick={() => {
+                  setFlagOn(f);
+                  setPage(0);
+                }}
+              >
+                {f === "any" ? t("Every augment") : f === "sleeper" ? t("Sleepers") : t("Baits")}
+              </button>
+            ))}
+          </div>
+        )}
         {full && est && Array.from(combos.values()).some((c) => c.points > 0) && (
           <div className="cp-seg" role="group" aria-label={t("Rank by")}>
             <button
@@ -503,6 +540,20 @@ export default function AugmentTable({
                   </span>
                 ) : null;
               })()}
+              {a.flag && (
+                // Bait / sleeper (lib/augment-flags.ts): the word for everyone, the lift numbers for the owner only.
+                <span
+                  className={`cp-pill cp-syn cp-flag ${a.flag === "bait" ? "down" : "up"}`}
+                  title={
+                    (a.flag === "bait"
+                      ? t("Bait: many players take it on this champion, but they win clearly less often with it.")
+                      : t("Sleeper: few players take it on this champion, but they win clearly more often with it.")) +
+                    (perfLine(a.id) ? ` ${perfLine(a.id)}` : "")
+                  }
+                >
+                  {a.flag === "bait" ? t("Bait") : t("Sleeper")}
+                </span>
+              )}
               {a.changesBuild && (
                 // Not an <a>: the whole row already links to the augment, and a link inside a link breaks the page's
                 // hydration. A click here picks the augment in the augment build picker and jumps there instead of opening it.
@@ -627,6 +678,12 @@ export default function AugmentTable({
             <div className="cp-cell">
               <b>{(a.pickRate * 100).toFixed(1)}%</b>
               {!compact && <small className="cp-wide">{t("Pick rate")}</small>}
+              {/* Owner only: lift over the champion's win rate from the large sample behind the bait / sleeper marks. */}
+              {owner?.perf?.[String(a.id)] && (
+                <small className={`cp-wide ${tone(owner.perf[String(a.id)][0]) ?? ""}`} title={perfLine(a.id)}>
+                  {t("Lift {n}", { n: tt("{n} pts", { n: signedPts(owner.perf[String(a.id)][0]) }) })}
+                </small>
+              )}
             </div>
             </>
           );
