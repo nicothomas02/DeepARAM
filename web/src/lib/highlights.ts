@@ -2,6 +2,7 @@ import "server-only";
 import augmentNames from "@/data/augment-names.json";
 import championNames from "@/data/champion-names.json";
 import championNicknames from "@/data/champion-nicknames.json";
+import itemTransforms from "@/data/item-transforms.json";
 import type { SearchItem } from "@/components/SearchPalette";
 import languages from "@/i18n/languages.json";
 import { augmentHref } from "./augments";
@@ -251,6 +252,13 @@ type RawSpecial = {
 };
 const nyDate = (t: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(t);
 
+const TRANSFORMS = itemTransforms as Record<string, number>;
+/** An upgraded item (item-transforms.json) by its English name, the Mayhem copy first. */
+function upgradedItem(name: string) {
+  const all = [...allItems().values()].filter((i) => i.name === name && TRANSFORMS[String(i.id % 10000)] && i.icon);
+  return all.find((i) => Math.floor(i.id / 10000) === 22) ?? all.find((i) => i.id < 10000) ?? null;
+}
+
 export function chefsSpecial() {
   const s = readRepoJson<RawSpecial | null>("data/cook-builds/chefs-special.json");
   if (!s?.title || !s.champion) return null;
@@ -269,7 +277,15 @@ export function chefsSpecial() {
     champWinRate: s.champion_win_rate ?? null,
     why: s.why,
     play: s.play ?? "",
-    items: (s.items ?? []).map((name) => ({ name, icon: pages.get(name)?.icon, href: pages.has(name) ? `/items/${pages.get(name)!.slug}` : null })),
+    items: (s.items ?? []).map((name) => {
+      const page = pages.get(name);
+      if (page) return { name, icon: page.icon, href: `/items/${page.slug}` };
+      // An upgraded item with no page of its own (Seraph's Embrace, Fimbulwinter...): its own icon, linking to the
+      // item it upgrades from.
+      const it = upgradedItem(name);
+      const from = it ? itemPages().find((p) => p.id % 10000 === TRANSFORMS[String(it.id % 10000)]) : undefined;
+      return { name, icon: it?.icon, href: from ? `/items/${from.slug}` : null };
+    }),
     augments: (s.augments ?? []).map((a) => ({ name: a.name, rarity: a.rarity.toLowerCase(), core: a.core, icon: a.icon })),
     href: s.href || "/kitchen#chefs-special",
   };
