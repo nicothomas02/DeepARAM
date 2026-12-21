@@ -1029,7 +1029,24 @@ void PlanRun::owned_replan() {
   const bool pathTyped = typed("ap") != typed("ad");
   const std::string want = pathMagic ? "ad" : "ap";
   Ids offTyped;
-  for (double i : off) if (pure(i) == want && !aug_pulled(i)) offTyped.push_back(i);
+  // (not while a type converter is held: ADAPt or escAPADe makes the other type's items the plan's own)
+  bool converting = false;
+  for (double a : taken) if (TO_AP.has(a) || TO_AD.has(a)) converting = true;
+  // what the plan adds whatever its type stays no evidence: a held quest's items and reward, the Weapon of Destiny pick
+  auto quest_pulled = [&](double i) {
+    const double id = owned_id(i);
+    for (double a : taken) {
+      const Ids* q = quest_items(a);
+      if (q && includes(*q, id)) return true;
+      const auto qr = quest_reward(a);
+      if (qr && *qr == id) return true;
+    }
+    return rule("destinyFirst") && includes(taken, WEAPON_OF_DESTINY) && champ0.get("destiny").truthy() && iid(champ0.get("destiny")) == id;
+  };
+  for (double i : off) if (pure(i) == want && (rule("pulledEvidence") && !converting ? !quest_pulled(i) : !aug_pulled(i))) offTyped.push_back(i);
+  // the items a style's build must hold: an augment's own item needn't be in it (it fits any style of its type, `hit`)
+  Ids offPlain;
+  for (double i : offTyped) if (!aug_pulled(i)) offPlain.push_back(i);
   Ids switches;
   if (rule("augmentTypeSwitch"))
     for (double a : taken) {
@@ -1108,8 +1125,8 @@ void PlanRun::owned_replan() {
     for (double i : fin) if (idset.has(i) || (pure(i) == want && aug_pulled(i))) hit++;
     const double pref = (ownStyles.has(st) ? 2 : 0) + (magic && st == "ap" ? 1 : 0);
     double offHit = 0;
-    for (double i : offTyped) if (idset.has(i)) offHit++;
-    if (offHit >= std::min(2.0, static_cast<double>(offTyped.size())) && hit + static_cast<double>(switches.size()) > inPath0 &&
+    for (double i : offPlain) if (idset.has(i)) offHit++;
+    if (offHit >= std::min(rule("styleOneHit") ? 1.0 : 2.0, static_cast<double>(offPlain.size())) && hit + static_cast<double>(switches.size()) > inPath0 &&
         (!best || hit > best->hit || (hit == best->hit && pref > best->pref)))
       best = Best{st, hit, pref};
   }
