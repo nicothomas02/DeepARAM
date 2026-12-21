@@ -837,8 +837,14 @@ describe("build engine", () => {
     expect(CONVERTER_FLIPS["1206"].vi.ap[0]).toBeLessThan(-Math.max(1, 2 * CONVERTER_FLIPS["1206"].vi.ap[1]));
     expect(one("Vi", [1206]).switched).toBeNull();
     expect(one("Diana", [1205]).switched?.style).toBe("AD");
+    // With the rule off, Vi switches as before, as long as her AP niche build still lists escAPADe as a trigger: the
+    // niche keeps its triggers only while it isn't clearly worse than her best-winning usual build (augment-picks.ts
+    // leans, NICHE_WR_GAP). Since the 2026-12-20 data her lethality build wins enough more that the AP niche lost its
+    // triggers, so nothing switches her to AP with or without the rule.
+    const viAp = p0.builds?.[Object.keys(p0.builds ?? {}).find((x) => x.toLowerCase() === "vi")!]?.find(([st]) => st === "ap");
+    const viLeans = !!viAp?.[5]?.includes(1206);
     RULES.converterSimFlip.on = false;
-    try { expect(one("Vi", [1206]).switched?.style).toBe("AP"); } finally { RULES.converterSimFlip.on = true; }
+    try { expect(one("Vi", [1206]).switched?.style ?? null).toBe(viLeans ? "AP" : null); } finally { RULES.converterSimFlip.on = true; }
     // converterRealFlip (Nico 2026-12-07, 'Follow real games (switch)'): real games override the block where the switched
     // style clearly beats the converter's holders (z >= 4): Qiyana AP (+7.3, z 18) switches, Vi (+1.4, z 2.2) stays
     expect(CONVERTER_REAL["1206"].qiyana.ap[1]).toBeGreaterThanOrEqual(4);
