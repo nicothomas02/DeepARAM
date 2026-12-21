@@ -10,6 +10,7 @@
 //   You take one augment a selection, so getting both needs A in one selection and B in another:
 //   P = Σ over every outcome of the n selections (each: neither, A, B, or both shown) of its chance, counting the
 //   outcomes where A and B show in two different selections. Inside one selection A and B are treated as independent.
+// Since 2026-12-21 each augment only counts at the picks real players take it at (lib/roll-odds.ts offeredRounds).
 // It leaves out offer weights, headliners and that a taken augment isn't offered again, so it is a rough guide.
 
 export type Rarity = "Silver" | "Gold" | "Prismatic";
@@ -31,11 +32,14 @@ export function pairChance(
   rules: AugmentRules,
   byStage: Partial<Record<Rarity, number>>[],
   pools?: Partial<Record<Rarity, number>>,
+  /** The augment picks (1-4) each can show up at (lib/roll-odds.ts offeredRounds); every pick when left out. */
+  rounds?: [number[]?, number[]?],
 ): number {
   const ra = rarityOf(a);
   const rb = rarityOf(b);
-  const qa = byStage.map((s) => (s[ra] ?? 0) * offerChance(rules, ra, pools));
-  const qb = byStage.map((s) => (s[rb] ?? 0) * offerChance(rules, rb, pools));
+  const at = (k: number, r?: number[]) => (!r || r.includes(k + 1) ? 1 : 0);
+  const qa = byStage.map((s, k) => (s[ra] ?? 0) * offerChance(rules, ra, pools) * at(k, rounds?.[0]));
+  const qb = byStage.map((s, k) => (s[rb] ?? 0) * offerChance(rules, rb, pools) * at(k, rounds?.[1]));
   // Walk the selections keeping the chance of each state: whether A has shown, whether B has shown, and whether some
   // earlier selection showed both at once (then a later one showing either completes the pair).
   // state key: [aSeen, bSeen, bothOnlyTogether] → chance; success is absorbing.

@@ -6608,6 +6608,12 @@ html[data-view="simple"] [data-detailed] {
 .rank.aug-stages > div { grid-template-columns: max-content 3.5rem minmax(0, 1fr); }
 /* The owner's lift by round (components/OwnerWinRate.tsx OwnerRoundLift) sits under the share. */
 .rank.aug-stages .rank-v small { display: block; }
+/* "Good to know" on augment pages (lib/augment-gotchas.ts). */
+.aug-gotchas { display: grid; gap: 0.75rem; margin: 0; }
+.aug-gotchas dt { font-weight: 600; color: var(--fg); }
+.aug-gotchas dd { margin: 0.15rem 0 0; }
+.aug-verdict.real { color: var(--good); }
+.aug-verdict.myth { color: var(--bad); }
 /* "Best taken early" / "Better later" under "When it's picked" (lib/augment-timing.ts). */
 .aug-timing { margin: 0 0 0.5rem; font-weight: 600; }
 .aug-timing.up { color: var(--good); }

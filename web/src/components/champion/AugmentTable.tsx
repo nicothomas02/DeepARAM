@@ -114,6 +114,8 @@ export default function AugmentTable({
     flag?: "bait" | "sleeper";
     /** Pays off taken at an early or a late augment pick, all champions together (lib/augment-timing.ts). */
     timing?: "early" | "late";
+    /** Rough chance a game offers it at least once: [every reroll used, no rerolls] (lib/roll-odds.ts). */
+    odds?: [number, number];
   })[];
 }) {
   const t = useT("champions");
@@ -554,6 +556,16 @@ export default function AugmentTable({
                   }
                 >
                   {a.flag === "bait" ? t("Bait") : t("Sleeper")}
+                </span>
+              )}
+              {a.odds && (
+                <span
+                  className="cp-pill cp-tag"
+                  title={t("Rough chance a game offers it at least once on this champion if you use every reroll ({plain} without rerolling).", {
+                    plain: `${Math.round(a.odds[1] * 100)}%`,
+                  })}
+                >
+                  {t("Offered in ~{pct} of games", { pct: `${Math.round(a.odds[0] * 100)}%` })}
                 </span>
               )}
               {a.timing && (
