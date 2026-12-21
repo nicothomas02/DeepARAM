@@ -13,6 +13,8 @@ export type SynergyPair = {
   rule: boolean;
   /** Why, for rule pairs (English). */
   why?: string;
+  /** Real games clearly back the pair's direction (lib/real-pairs.ts): a bonus that wins more, an overlap that wins less. */
+  proven?: boolean;
 };
 
 /** A synergy pair for the public page: which way it goes (1 adds, -1 overlaps), never how many win-rate points

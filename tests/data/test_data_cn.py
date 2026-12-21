@@ -500,3 +500,31 @@ def test_no_build_row_claims_every_game(builds):
         for key, rows in (b.get("items") or {}).items():
             for r in rows:
                 assert (r.get("pick_rate") or 0) < 0.999, (cid, key, r["items"])
+
+
+# Augment pairs and augment-conditional items (data/cn/augment_pairs.py, augment_items.py, Nico 2026-12-21 idea 3).
+def test_augment_pairs_keep_only_clear_pairs_against_the_two_added_up():
+    m = load_module("data/cn/augment_pairs.py", "deeparam_cn_augment_pairs", extra_path=["data/cn"])
+    champ = {"games": 100_000, "win_rate": 0.5, "augments": [[1, 10_000, 0.05, 0, 0], [2, 10_000, 0.05, 0, 0], [3, 500, 0, 0, 0]]}
+    added = 1 / (1 + math.exp(-2 * math.log(0.55 / 0.45)))  # two +5 augments with no synergy: ~59.9%, not 55%
+    rows = [[1, 2, 5000, round(added, 4), 0.55, 0.04],  # the plain average would call this +4.9: no synergy here
+            [1, 2, 5000, 0.66, 0.55, 0.11]]
+    kept = m.keep_pairs(champ, rows[:1])
+    assert kept == []
+    kept = m.keep_pairs(champ, rows[1:])
+    assert len(kept) == 1 and kept[0][4] == pytest.approx(added, abs=1e-4) and kept[0][5] > 0.05
+    assert m.keep_pairs(champ, [[1, 3, 5000, 0.8, 0.5, 0.3]]) == []  # augment 3 is under 2% of games
+    assert m.keep_pairs(champ, [[1, 2, 999, 0.8, 0.5, 0.3]]) == []  # too few games
+
+
+def test_augment_items_keep_clear_shifts_biggest_first():
+    m = load_module("data/cn/augment_items.py", "deeparam_cn_augment_items", extra_path=["data/cn"])
+    base = [[10, 0.30, 9000, 0.5], [11, 0.50, 9000, 0.5]]
+    rows = [[10, 0.40, 900, 0.5], [11, 0.53, 900, 0.5], [12, 0.20, 400, 0.5], [13, 0.30, 200, 0.5]]
+    assert m.shifted(base, rows) == [[12, 0.20, 0.0], [10, 0.40, 0.30]]
+
+
+@pytest.mark.parametrize("folder", ["augment_pairs", "augment_items"])
+def test_augment_pair_and_item_files_stay_small(folder):
+    for path in glob.glob(os.path.join(REPO, "data", "cn", folder, "*.json")):
+        assert os.path.getsize(path) < 1_500_000, path  # read into the site build; the raw fetch is ~25 MB
