@@ -8423,3 +8423,9 @@ b.adv-close { color: var(--muted); }
   color: var(--muted);
   font-size: 0.875rem;
 }
+
+/* A build tab many players build that wins clearly less than the default (lib/build-traps.ts). */
+.est-mark.mark-trap {
+  color: var(--bad);
+  border-color: var(--bad);
+}

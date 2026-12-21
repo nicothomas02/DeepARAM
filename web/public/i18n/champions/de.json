@@ -575,5 +575,6 @@
  "Different core items": "Andere Kern-Items",
  "Misses an item most players finish": "Ohne ein Item, das die meisten Spieler fertig bauen",
  "Lost on the slot-by-slot item picks": "Bei der Item-Wahl pro Slot unterlegen",
- "The build at the top, with other boots": "Der Build oben, mit anderen Stiefeln"
+ "The build at the top, with other boots": "Der Build oben, mit anderen Stiefeln",
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Falle: {share} der Spieler bauen das, aber es gewinnt {pts} Punkte seltener als der {main}-Build."
 }

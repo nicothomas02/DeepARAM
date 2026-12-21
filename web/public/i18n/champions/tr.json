@@ -520,5 +520,6 @@
  "Different core items": "Farklı temel eşyalar",
  "Misses an item most players finish": "Çoğu oyuncunun tamamladığı bir eşya eksik",
  "Lost on the slot-by-slot item picks": "Yuva yuva eşya seçiminde elendi",
- "The build at the top, with other boots": "Üstteki dizilim, farklı botlarla"
+ "The build at the top, with other boots": "Üstteki dizilim, farklı botlarla",
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Tuzak: oyuncuların {share}'i bunu diziyor ama {main} diziliminden {pts} puan daha az kazanıyor."
 }
