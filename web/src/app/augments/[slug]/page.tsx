@@ -23,7 +23,8 @@ import { whatItDoes } from "@/lib/mechanisms";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { SHOW_AUGMENT_SCORES, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
-import { OwnerAugmentWinRate } from "@/components/OwnerWinRate";
+import { OwnerAugmentWinRate, OwnerRoundLift } from "@/components/OwnerWinRate";
+import { augmentTiming } from "@/lib/augment-timing";
 import { KING_ME, TRANSMUTE, WEAPON_OF_DESTINY } from "@/lib/engine/build-engine";
 import { augmentItemList } from "@/lib/augment-item-tiers";
 import { ProjectedMark, RIGHT_ITEMS_WHY } from "@/components/AugmentItems";
@@ -82,6 +83,8 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
   const patch = livePatch() && patchName(livePatch());
   const offer = odds(a.tier);
   const stages = augmentStages(a.id);
+  // Pays off taken early or late (lib/augment-timing.ts): the word only, the lifts by round are the owner's.
+  const timing = augmentTiming(a.id);
   // Items it makes better (simulated, lib/augment-item-tiers.ts) replace the Synergies "Items" tab, which only listed
   // what its champions usually build with or without it.
   const betterItems = augmentItemList(a.id);
@@ -412,8 +415,17 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
               <h2>
                 <T ns="augments">When it&apos;s picked</T>
               </h2>
-              <EstMark />
+              {!stages.real && <EstMark />}
             </div>
+            {timing && (
+              <p className={`aug-timing ${timing === "early" ? "up" : "down"}`}>
+                {timing === "early" ? (
+                  <T ns="augments">Best taken early: players who take it at an earlier augment pick win clearly more often with it.</T>
+                ) : (
+                  <T ns="augments">Better later: players who take it at a later augment pick win clearly more often with it.</T>
+                )}
+              </p>
+            )}
             <div className="rank plain aug-stages">
               {stages.stages.map((share, k) => (
                 <div key={k} className={k + 1 === stages.usual ? "is-top" : undefined}>
@@ -422,7 +434,9 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                       {"Augment {n}"}
                     </T>
                   </span>
-                  <span className="rank-v">{pct(share)}</span>
+                  <span className="rank-v">
+                    {pct(share)} <OwnerRoundLift id={a.id} round={k + 1} />
+                  </span>
                   {rarity && (
                     <span className="rank-v">
                       <T ns="augments" v={{ pct: pct(rarity.byStage[k]) }}>

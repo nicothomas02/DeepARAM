@@ -17,11 +17,22 @@ export type OwnerPoints = {
   tierList: Record<string, { lift: N; edge: N; spread: N; best: string | null; wr: N; score?: N }>;
   /** Augment pages: id -> DeepScore lead, best champions by boost [alias, boost], each champion's synergy score, and the
    *  live win rate with its rank among all augments, and its DeepScore (0-100). */
-  augments: Record<string, { edge: N; best: [string, N][]; champions: Record<string, number>; wr: N; rank: N; score?: N }>;
+  augments: Record<string, {
+    edge: N; best: [string, N][]; champions: Record<string, number>; wr: N; rank: N; score?: N;
+    /** By augment pick (lib/augment-timing.ts): [round 1-4, lift over that round's average pick, games]. */
+    rounds?: [number, number, number][];
+  }>;
   /** Champion pages: alias -> each augment's [boost, DeepScore lead (pooled), DeepScore lead (live patch only), estimated
    *  win rate on this champion, DeepScore on this champion (0-100)], and the
    *  synergy pairs' points [a, b, points, then the two pick-order points when order matters]. */
-  champions: Record<string, { rows: Record<string, [N, N, N, N?, N?]>; pairs: [number, number, number, ...number[]][] }>;
+  champions: Record<string, {
+    rows: Record<string, [N, N, N, N?, N?]>;
+    pairs: [number, number, number, ...number[]][];
+    /** Each augment's lift over the champion's win rate on the live patch from the large sample behind the bait and
+     *  sleeper marks (lib/augment-flags.ts): [lift, games]; base is the champion's win rate there, for the 95% range. */
+    perf?: Record<string, [number, number]>;
+    base?: number | null;
+  }>;
   /** Patches page scorecard: from-patch -> augment [DeepScore picks' lead, most picked's lead] (fractions). */
   patches: Record<string, [number, number]>;
   /** Home: the Chef's Special core's win rate. */
@@ -53,6 +64,13 @@ export function useOwnerPoints<V extends OwnerView>(view: V, id?: string | numbe
     };
   }, [view, id]);
   return data;
+}
+
+/** An augment's lift with its 95% range (the binomial range of the win rate with it), from the owner's perf row. */
+export function perfRange(p: [number, number], base: number | null | undefined): [number, number, number] {
+  const wr = Math.min(0.999, Math.max(0.001, (base ?? 0.5) + p[0]));
+  const h = 1.96 * Math.sqrt((wr * (1 - wr)) / Math.max(1, p[1]));
+  return [p[0], p[0] - h, p[0] + h];
 }
 
 /** The public pairs (direction only) with the owner's points put back. */

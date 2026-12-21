@@ -78,7 +78,10 @@ function Line({ c, b }: { c: SiteCase; b: SiteBuild }) {
       {aug && <>{aug}: </>}
       <Style b={b} />:{" "}
       {beats ? <P>projected to beat the default</P> : v.shift > 0 ? <P>gains on the default</P> : <P>loses ground to the default</P>}{" "}
-      <b className={tone(v.shift)}>{signed(v.shift)}</b>
+      {/* The gap to the default moves in points (its lead was +8% and is now +173%: +165 pts), not percent. */}
+      <b className={tone(v.shift)}>
+        {signedTenths(v.shift)} <P>pts</P>
+      </b>
     </span>
   );
 }
