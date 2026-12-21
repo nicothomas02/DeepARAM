@@ -1,31 +1,35 @@
+// Per-champion augment pools (lib/pool-change.ts): the Patches recap's "Champion pool changes" and the augment page's
+// "Not offered to" list, checked on saved patches.
 import { describe, expect, it } from "vitest";
-import { mayhemChanged, poolChanged } from "@/lib/pool-change";
-import { champStats, plusRows, PRIOR_GAMES, type PatchRow } from "@/lib/tiers";
+import { augmentPool, poolMoves } from "@/lib/pool-change";
 
-// "{live}+" keeps current-patch power (Nico 2026-11-27, Yunara after Critical Missile left on 16.21).
-describe("champion pooling and pool changes", () => {
-  it("flags Yunara when Critical Missile left the pool (16.20 -> 16.21)", () => {
-    expect(poolChanged("16.20", "16.21")).toContain("Yunara");
+const ARMORED_IMPACT = "3049";
+const ECHO_CAST = "2062";
+const ETHEREAL_WEAPON = "1029";
+
+describe("champion augment pools", () => {
+  it("sees Armored Impact leave fighters' pools on 16.22 but stay for tanks", () => {
+    const m = poolMoves("16.21", "16.22").find((x) => x.id === ARMORED_IMPACT);
+    expect(m?.cut).toEqual(expect.arrayContaining(["Fiora", "Yasuo", "Hecarim"]));
+    expect(augmentPool(ARMORED_IMPACT, "16.22")?.offered).toEqual(expect.arrayContaining(["Malphite", "Rammus"]));
   });
 
-  it("flags champions the live patch's Mayhem notes changed (16.23: Ziggs, Yasuo), not SR-only changes (Annie)", () => {
-    expect(mayhemChanged("16.23")).toEqual(expect.arrayContaining(["Ziggs", "Yasuo", "Zaahen"]));
-    expect(poolChanged("16.22", "16.23")).toContain("Ziggs");
-    expect(poolChanged("16.22", "16.23")).not.toContain("Annie");
+  it("sees Echo Cast come back to Morgana on 16.24", () => {
+    expect(poolMoves("16.23", "16.24").find((x) => x.id === ECHO_CAST)?.back).toContain("Morgana");
   });
 
-  const row = (patch: string, name: string, win_rate: number, pick_rate = 0.05): PatchRow =>
-    ({ patch, days: 7, name, win_rate, pick_rate, damage: null, tank: null, kp: null, dead: null, augs: "" });
-  const rows = [row("a", "X", 0.53), row("b", "X", 0.5), row("a", "Y", 0.5), row("b", "Y", 0.5)];
-  const matches = { a: 10_000_000, b: 40_000 }; // 500k earlier games vs 2,000 live ones
-
-  it("a pool change keeps the live patch alone", () => {
-    expect(plusRows(rows, "b", "a", matches, ["X"]).filter((r) => r.name === "X").map((r) => r.patch)).toEqual(["b"]);
+  it("finds nothing when a patch is compared with itself (a carried patch-day table)", () => {
+    expect(poolMoves("16.24", "16.24")).toEqual([]);
   });
 
-  it("the earlier patch counts as at most PRIOR_GAMES games", () => {
-    const x = (cap?: number) => champStats(plusRows(rows, "b", "a", matches), new Set(["a", "b"]), matches, true, cap).find((c) => c.name === "X")!;
-    // Capped, 500k earlier games count as PRIOR_GAMES next to the 2,000 live ones.
-    expect(x(PRIOR_GAMES).win_rate).toBeCloseTo((0.5 * 2000 + 0.53 * PRIOR_GAMES) / (2000 + PRIOR_GAMES), 3);
+  it("lists Lux as not offered Ethereal Weapon on 16.24, with every champion on one side", () => {
+    const p = augmentPool(ETHEREAL_WEAPON, "16.24")!;
+    expect(p.notOffered).toContain("Lux");
+    expect(p.offered).not.toContain("Lux");
+    expect(new Set([...p.offered, ...p.notOffered]).size).toBe(p.offered.length + p.notOffered.length);
+  });
+
+  it("has no augment in a patch's pools that no champion is offered", () => {
+    expect(augmentPool("999999", "16.24")).toBeNull();
   });
 });

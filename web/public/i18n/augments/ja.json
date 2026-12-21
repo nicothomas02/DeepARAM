@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "両方を取ったときの勝率です。よく組み合わせるチャンピオン全体で集計しています。",
  "Win rate": "勝率",
  "Synergies": "シナジー",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "提示されるチャンピオン",
+ "Not offered to": "提示されないチャンピオン",
+ "offered to {n} of {total} champions": "{total}体中{n}体に提示"
 }

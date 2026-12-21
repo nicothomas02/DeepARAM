@@ -29,6 +29,8 @@ import { augmentItemList } from "@/lib/augment-item-tiers";
 import { ProjectedMark, RIGHT_ITEMS_WHY } from "@/components/AugmentItems";
 import DeepScore from "@/components/DeepScore";
 import { itemPages } from "@/lib/item-pages";
+import { augmentPool, latestPoolPatch } from "@/lib/pool-change";
+import { champName } from "@/lib/highlights";
 
 // The right-items value's items (lib/augment-tiers.ts rightItems), those with a page and an icon.
 function rightItemIcons(ids: number[]) {
@@ -90,6 +92,11 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
   const { ranges: allRanges, stats: rangeStats } = augmentRanges();
   const mine = rangeStats.get(a.id) ?? {};
   const ranges = allRanges.filter((r) => r.key === "live" || mine[r.key]);
+  // Riot offers each augment to only some champions: list the shorter side (lib/pool-change.ts augmentPool).
+  const poolPatch = latestPoolPatch();
+  const pool = poolPatch ? augmentPool(String(a.id), poolPatch) : null;
+  const poolOnly = pool && pool.notOffered.length > 0 && pool.offered.length < pool.notOffered.length;
+  const poolList = pool ? (poolOnly ? pool.offered : pool.notOffered) : [];
   return (
     <>
       <Breadcrumbs
@@ -375,6 +382,26 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                   </span>
                   <span className="rank-v">{pct(c.pickRate)}</span>
                 </RowLink>
+              ))}
+            </div>
+          </section>
+        )}
+        {pool && poolList.length > 0 && (
+          <section className="card span-6" data-accent="lab" id="pool">
+            <div className="card-head">
+              <h2>{poolOnly ? <T ns="augments">Only offered to</T> : <T ns="augments">Not offered to</T>}</h2>
+              <span className="card-note">
+                <T ns="augments" v={{ n: pool.offered.length, total: pool.offered.length + pool.notOffered.length }}>
+                  {"offered to {n} of {total} champions"}
+                </T>
+              </span>
+            </div>
+            <div className="pool-champs pool-page">
+              {poolList.map((c) => (
+                <Link key={c} href={`/champions/${c}`} className={`pool-champ ${poolOnly ? "pool-back" : "pool-cut"}`} title={champName(c)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/icons/champions/${c}.webp`} alt={champName(c)} width={28} height={28} loading="lazy" />
+                </Link>
               ))}
             </div>
           </section>

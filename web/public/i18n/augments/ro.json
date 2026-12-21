@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "Rata de victorie când sunt luate amândouă, la campionii care le asociază des.",
  "Win rate": "Rată de victorie",
  "Synergies": "Sinergii",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "Oferit doar pentru",
+ "Not offered to": "Nu este oferit pentru",
+ "offered to {n} of {total} champions": "oferit pentru {n} din {total} campioni"
 }

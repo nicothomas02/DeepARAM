@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "Tỉ lệ thắng khi lấy cả hai, tính trên các tướng thường kết hợp chúng.",
  "Win rate": "Tỉ lệ thắng",
  "Synergies": "Tương hợp",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "Chỉ đưa ra cho",
+ "Not offered to": "Không đưa ra cho",
+ "offered to {n} of {total} champions": "đưa ra cho {n} trên {total} tướng"
 }

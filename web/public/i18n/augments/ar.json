@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "نسبة الفوز عند أخذ الاثنين معًا، عبر الأبطال الذين يجمعونهما غالبًا.",
  "Win rate": "نسبة الفوز",
  "Synergies": "التآزرات",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "يُعرض فقط على",
+ "Not offered to": "لا يُعرض على",
+ "offered to {n} of {total} champions": "يُعرض على {n} من {total} بطلًا"
 }

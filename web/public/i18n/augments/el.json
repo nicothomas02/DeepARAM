@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "Ποσοστό νίκης όταν παίρνονται και οι δύο, στους πρωταθλητές που τις συνδυάζουν συχνά.",
  "Win rate": "Ποσοστό νικών",
  "Synergies": "Συνέργειες",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "Προσφέρεται μόνο σε",
+ "Not offered to": "Δεν προσφέρεται σε",
+ "offered to {n} of {total} champions": "σε {n} από {total} πρωταθλητές"
 }

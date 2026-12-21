@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "둘 다 골랐을 때의 승률로, 자주 함께 고르는 챔피언들을 합쳐 계산했습니다.",
  "Win rate": "승률",
  "Synergies": "시너지",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "제공되는 챔피언",
+ "Not offered to": "제공되지 않는 챔피언",
+ "offered to {n} of {total} champions": "{total}명 중 {n}명에게 제공"
 }

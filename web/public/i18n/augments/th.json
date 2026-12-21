@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "อัตราชนะเมื่อเลือกทั้งสองอย่าง จากแชมเปียนที่มักเลือกคู่กัน",
  "Win rate": "อัตราชนะ",
  "Synergies": "ซินเนอร์จี",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "เสนอให้เฉพาะ",
+ "Not offered to": "ไม่เสนอให้",
+ "offered to {n} of {total} champions": "เสนอให้ {n} จาก {total} แชมเปี้ยน"
 }

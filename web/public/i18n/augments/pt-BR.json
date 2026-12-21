@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "Taxa de vitória quando os dois são escolhidos, entre os campeões que costumam combiná-los.",
  "Win rate": "Taxa de vitórias",
  "Synergies": "Sinergias",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "Oferecido só para",
+ "Not offered to": "Não é oferecido para",
+ "offered to {n} of {total} champions": "oferecido para {n} de {total} campeões"
 }

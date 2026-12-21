@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "İkisi birlikte alındığında kazanma oranı, onları sık eşleştiren şampiyonlar genelinde.",
  "Win rate": "Kazanma oranı",
  "Synergies": "Sinerjiler",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "Yalnızca bunlara sunuluyor",
+ "Not offered to": "Bunlara sunulmuyor",
+ "offered to {n} of {total} champions": "{total} şampiyondan {n} tanesine sunuluyor"
 }

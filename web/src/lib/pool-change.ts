@@ -46,3 +46,70 @@ function augmentPoolChanged(before: string, live: string): string[] {
     return tot && ALIAS[cid] && lost / tot >= POOL_CHANGE_SHARE ? [ALIAS[cid]] : [];
   });
 }
+
+// Each champion's augment pool, as seen in its games: Riot offers every champion only part of the augments (about 145
+// of 238 on 16.24) and the rest never show up. An augment is in a champion's pool when it gets at least POOL_SHARE of
+// the champion's augment picks: on 16.24 the shares split cleanly at 1e-5 (14,385 champion-augment rows at 1e-3..1e-2
+// and 3,374 at 1e-4..1e-3, against 7 between 1e-5.5 and 1e-4.5; the 1,600-odd below are one- or two-pick strays out of
+// a million or more picks, research 2026-12-21 in thread "Add augment pool tracker and Myth or Real"). Champions with
+// fewer than POOL_MIN_PICKS picks on a patch are left out, and a cut needs the earlier share to expect POOL_MIN_EXPECTED
+// picks on the later patch, so a thin first day can't fake one.
+export const POOL_SHARE = 1e-5;
+export const POOL_MIN_PICKS = 200_000;
+export const POOL_MIN_EXPECTED = 20;
+
+type Pool = { total: number; share: Map<string, number> };
+const pools = new Map<string, Map<string, Pool> | null>();
+function poolsOf(patch: string): Map<string, Pool> | null {
+  if (pools.has(patch)) return pools.get(patch)!;
+  const t = load(patch);
+  const out = t
+    ? new Map(
+        Object.entries(t).flatMap(([cid, rows]) => {
+          const total = Object.values(rows).reduce((s, [g]) => s + g, 0);
+          if (!ALIAS[cid] || total < POOL_MIN_PICKS) return [];
+          const share = new Map(Object.entries(rows).flatMap(([id, [g]]) => (g / total >= POOL_SHARE ? [[id, g / total] as const] : [])));
+          return [[ALIAS[cid], { total, share }] as const];
+        }),
+      )
+    : null;
+  pools.set(patch, out);
+  return out;
+}
+const offeredAnywhere = (p: Map<string, Pool>) => new Set([...p.values()].flatMap((c) => [...c.share.keys()]));
+
+export type PoolMove = { id: string; cut: string[]; back: string[] };
+// Augments still in the game on both patches that left some champions' pools (cut) or came back to them (back).
+// Augments added to or removed from the whole game are the recap's own lists, so they are left out here.
+export function poolMoves(before: string, live: string): PoolMove[] {
+  const a = poolsOf(before);
+  const b = poolsOf(live);
+  if (!a || !b) return [];
+  const inA = offeredAnywhere(a);
+  const inB = offeredAnywhere(b);
+  const moves = new Map<string, PoolMove>();
+  const move = (id: string) => moves.get(id) ?? moves.set(id, { id, cut: [], back: [] }).get(id)!;
+  for (const [champ, pa] of a) {
+    const pb = b.get(champ);
+    if (!pb) continue;
+    for (const [id, s] of pa.share) if (inB.has(id) && !pb.share.has(id) && s * pb.total >= POOL_MIN_EXPECTED) move(id).cut.push(champ);
+    for (const [id, s] of pb.share) if (inA.has(id) && !pa.share.has(id) && s * pa.total >= POOL_MIN_EXPECTED) move(id).back.push(champ);
+  }
+  return [...moves.values()]
+    .map((m) => ({ ...m, cut: m.cut.sort(), back: m.back.sort() }))
+    .sort((x, y) => y.cut.length + y.back.length - (x.cut.length + x.back.length) || x.id.localeCompare(y.id));
+}
+
+// Which champions an augment is offered to on a patch (the augment page's "Not offered to"). null when the patch has no
+// table or the augment is in no pool there.
+export function augmentPool(id: string, patch: string): { offered: string[]; notOffered: string[] } | null {
+  const p = poolsOf(patch);
+  if (!p) return null;
+  const offered: string[] = [];
+  const notOffered: string[] = [];
+  for (const [champ, c] of p) (c.share.has(id) ? offered : notOffered).push(champ);
+  return offered.length ? { offered: offered.sort(), notOffered: notOffered.sort() } : null;
+}
+
+// The newest patch with an augment table (the live patch, or its carried copy on patch day).
+export const latestPoolPatch = () => readRepoJson<{ latest?: string }>("data/aramhex/patches/index.json")?.latest ?? null;
