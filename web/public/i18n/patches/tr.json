@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Güçlendirmeler: {hit} hâlâ önde, en çok seçilenler {phit}",
  "Champion pool changes": "Şampiyon havuzu değişiklikleri",
  "no longer offered": "artık sunulmuyor",
- "offered again": "yeniden sunuluyor"
+ "offered again": "yeniden sunuluyor",
+ "Augments switched off": "Kapatılan güçlendirmeler",
+ "offered to no champion this patch": "bu yamada hiçbir şampiyona sunulmuyor",
+ "Augments back": "Geri dönen güçlendirmeler",
+ "offered again after a patch off": "bir aradan sonra yeniden sunuluyor"
 }

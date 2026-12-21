@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "强化符文：{hit}仍然领先，最常选的{phit}",
  "Champion pool changes": "英雄强化池变动",
  "no longer offered": "不再出现",
- "offered again": "重新出现"
+ "offered again": "重新出现",
+ "Augments switched off": "已关闭的强化符文",
+ "offered to no champion this patch": "本版本没有任何英雄会获得",
+ "Augments back": "回归的强化符文",
+ "offered again after a patch off": "停用后再次出现"
 }

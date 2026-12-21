@@ -95,7 +95,7 @@ export default async function PatchPage({ params }: { params: Promise<{ patch: s
   const i = all.indexOf(r.patch);
   const newer = i > 0 ? all[i - 1] : null;
   const older = all[i + 1] ?? null;
-  const quiet = r.hasAugmentHistory && !r.added.length && !r.removed.length && !r.changed.length && !r.pool.length;
+  const quiet = r.hasAugmentHistory && !r.added.length && !r.removed.length && !r.changed.length && !r.pool.length && !r.off.length && !r.on.length;
   return (
     <>
       <Breadcrumbs
@@ -346,6 +346,41 @@ export default async function PatchPage({ params }: { params: Promise<{ patch: s
                 .map((a) => (
                   <Aug key={a.id} a={a} info={pages.get(a.id)} />
                 ))}
+            </div>
+          </section>
+        )}
+        {/* Still in the game files, but switched off for every champion or switched back on (players track these by hand). */}
+        {r.off.length > 0 && (
+          <section className="card span-6" data-accent="lab" id="switched-off">
+            <div className="card-head">
+              <h2>
+                <T ns="patches">Augments switched off</T>
+              </h2>
+              <span className="card-note">
+                <T ns="patches">offered to no champion this patch</T>
+              </span>
+            </div>
+            <div className="rank plain recap-list">
+              {r.off.map((a) => (
+                <Aug key={a.id} a={a} />
+              ))}
+            </div>
+          </section>
+        )}
+        {r.on.length > 0 && (
+          <section className="card span-6" data-accent="gold" id="switched-on">
+            <div className="card-head">
+              <h2>
+                <T ns="patches">Augments back</T>
+              </h2>
+              <span className="card-note">
+                <T ns="patches">offered again after a patch off</T>
+              </span>
+            </div>
+            <div className="rank plain recap-list">
+              {r.on.map((a) => (
+                <Aug key={a.id} a={a} info={pages.get(a.id)} />
+              ))}
             </div>
           </section>
         )}

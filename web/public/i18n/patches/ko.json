@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "증강: {hit} 여전히 앞섬, 최다 선택 {phit}",
  "Champion pool changes": "챔피언별 풀 변경",
  "no longer offered": "더 이상 제공되지 않음",
- "offered again": "다시 제공됨"
+ "offered again": "다시 제공됨",
+ "Augments switched off": "비활성화된 증강",
+ "offered to no champion this patch": "이번 패치에서 어떤 챔피언에게도 제시되지 않음",
+ "Augments back": "돌아온 증강",
+ "offered again after a patch off": "휴식 후 다시 제시됨"
 }

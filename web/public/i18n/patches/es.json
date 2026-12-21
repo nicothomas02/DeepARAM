@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Aumentos: {hit} siguen por delante, más elegidos {phit}",
  "Champion pool changes": "Cambios en el grupo de campeones",
  "no longer offered": "ya no se ofrece",
- "offered again": "se ofrece de nuevo"
+ "offered again": "se ofrece de nuevo",
+ "Augments switched off": "Aumentos desactivados",
+ "offered to no champion this patch": "no se ofrecen a ningún campeón en este parche",
+ "Augments back": "Aumentos de vuelta",
+ "offered again after a patch off": "se ofrecen de nuevo tras una pausa"
 }

@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Аугменты: {hit} всё ещё впереди, самые популярные {phit}",
  "Champion pool changes": "Изменения пула чемпионов",
  "no longer offered": "больше не предлагается",
- "offered again": "снова предлагается"
+ "offered again": "снова предлагается",
+ "Augments switched off": "Отключённые аугментации",
+ "offered to no champion this patch": "в этом патче не предлагаются ни одному чемпиону",
+ "Augments back": "Вернувшиеся аугментации",
+ "offered again after a patch off": "снова предлагаются после перерыва"
 }

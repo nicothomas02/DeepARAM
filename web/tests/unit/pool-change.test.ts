@@ -1,7 +1,7 @@
 // Per-champion augment pools (lib/pool-change.ts): the Patches recap's "Champion pool changes" and the augment page's
 // "Not offered to" list, checked on saved patches.
 import { describe, expect, it } from "vitest";
-import { augmentPool, poolMoves } from "@/lib/pool-change";
+import { augmentPool, globalMoves, poolMoves } from "@/lib/pool-change";
 
 const ARMORED_IMPACT = "3049";
 const ECHO_CAST = "2062";
@@ -33,3 +33,12 @@ describe("champion augment pools", () => {
     expect(augmentPool("999999", "16.24")).toBeNull();
   });
 });
+
+describe("augments switched off or back for every champion", () => {
+  it("finds Spirit Bomb off on 16.21 and back on 16.23 (2104)", () => {
+    expect(globalMoves("16.20", "16.21").off).toContain("2104");
+    expect(globalMoves("16.22", "16.23").on).toContain("2104");
+    expect(globalMoves("16.24", "16.24")).toEqual({ off: [], on: [] });
+  });
+});
+

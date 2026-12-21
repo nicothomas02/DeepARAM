@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Augment: {hit} masih unggul, paling sering dipilih {phit}",
  "Champion pool changes": "Perubahan pool champion",
  "no longer offered": "tidak ditawarkan lagi",
- "offered again": "ditawarkan lagi"
+ "offered again": "ditawarkan lagi",
+ "Augments switched off": "Augment dimatikan",
+ "offered to no champion this patch": "tidak ditawarkan ke champion mana pun di patch ini",
+ "Augments back": "Augment kembali",
+ "offered again after a patch off": "ditawarkan lagi setelah absen"
 }

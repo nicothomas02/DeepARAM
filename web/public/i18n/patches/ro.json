@@ -61,5 +61,9 @@
  "Augments: {hit} still ahead, most picked {phit}": "Augmenturi: {hit} încă în față, cele mai alese {phit}",
  "Champion pool changes": "Schimbări în fondul campionilor",
  "no longer offered": "nu mai este oferit",
- "offered again": "oferit din nou"
+ "offered again": "oferit din nou",
+ "Augments switched off": "Augmentări dezactivate",
+ "offered to no champion this patch": "nu sunt oferite niciunui campion în acest patch",
+ "Augments back": "Augmentări revenite",
+ "offered again after a patch off": "oferite din nou după o pauză"
 }
