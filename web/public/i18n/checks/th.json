@@ -20,5 +20,13 @@
  "In game": "ในเกม",
  "How to test": "วิธีทดสอบ",
  "Missing augments": "ออคเมนต์ที่หายไป",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "แชมเปี้ยนแทบทุกตัวได้ออคเมนต์เหล่านี้ แต่แชมเปี้ยนแต่ละตัวด้านล่างถูกเลือกบ่อยและไม่เคยถูกพบว่าเลือกออคเมนต์ที่แสดง ลองเล่นแล้วดูตัวเลือกออคเมนต์: ถ้าตัวใดไม่เคยขึ้นเลย แปลว่า Riot ตัดออกสำหรับแชมเปี้ยนนั้น และถ้าดูไม่ใช่ความตั้งใจ ก็ควรรายงาน"
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "แชมเปี้ยนแทบทุกตัวได้ออคเมนต์เหล่านี้ แต่แชมเปี้ยนแต่ละตัวด้านล่างถูกเลือกบ่อยและไม่เคยถูกพบว่าเลือกออคเมนต์ที่แสดง ลองเล่นแล้วดูตัวเลือกออคเมนต์: ถ้าตัวใดไม่เคยขึ้นเลย แปลว่า Riot ตัดออกสำหรับแชมเปี้ยนนั้น และถ้าดูไม่ใช่ความตั้งใจ ก็ควรรายงาน",
+ "Real": "จริง",
+ "Real, but small": "จริง แต่น้อย",
+ "Myth": "ไม่จริง",
+ "Not clear": "ยังไม่ชัด",
+ "{n} games": "{n} เกม",
+ "patch {patch}": "แพตช์ {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "อัตราชนะ {pts} แต้ม (ช่วง 95% {lo} ถึง {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "คำกล่าวของผู้เล่นเกี่ยวกับออคเมนต์ ไอเทม และบิลด์ ตรวจสอบกับเกมจริง แต่ละการตรวจเทียบแชมเปี้ยนกับค่าเฉลี่ยของตัวเอง แชมเปี้ยนที่แข็งแกร่งจึงไม่ทำให้ออคเมนต์ดูแข็งแกร่ง การชนะไปด้วยกันไม่ได้พิสูจน์ว่าสิ่งหนึ่งเป็นสาเหตุของอีกสิ่ง"
 }

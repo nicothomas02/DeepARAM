@@ -20,5 +20,13 @@
  "In game": "게임에서",
  "How to test": "시험 방법",
  "Missing augments": "나오지 않는 증강",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "이 증강은 거의 모든 챔피언에게 나오지만, 아래 챔피언들은 자주 선택되는데도 표시된 증강을 고른 기록이 없습니다. 플레이하며 증강 선택지를 확인해 보세요. 한 번도 나오지 않으면 Riot이 그 챔피언에서 뺀 것이고, 의도된 것 같지 않다면 제보할 만합니다."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "이 증강은 거의 모든 챔피언에게 나오지만, 아래 챔피언들은 자주 선택되는데도 표시된 증강을 고른 기록이 없습니다. 플레이하며 증강 선택지를 확인해 보세요. 한 번도 나오지 않으면 Riot이 그 챔피언에서 뺀 것이고, 의도된 것 같지 않다면 제보할 만합니다.",
+ "Real": "진짜",
+ "Real, but small": "진짜지만 작음",
+ "Myth": "속설",
+ "Not clear": "불분명",
+ "{n} games": "{n}게임",
+ "patch {patch}": "{patch} 패치",
+ "{pts} win-rate points (95% range {lo} to {hi})": "승률 {pts}포인트 (95% 범위 {lo}~{hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "증강, 아이템, 빌드에 대한 플레이어들의 주장을 실제 게임으로 확인합니다. 각 확인은 챔피언을 그 챔피언의 평균과 비교하므로, 강한 챔피언 때문에 증강이 강해 보이지 않습니다. 함께 이긴다고 해서 하나가 다른 하나의 원인이라는 증거는 아닙니다."
 }

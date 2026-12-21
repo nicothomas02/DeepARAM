@@ -520,5 +520,6 @@
  "Different core items": "Más alaptárgyak",
  "Misses an item most players finish": "Hiányzik egy tárgy, amit a legtöbb játékos befejez",
  "Lost on the slot-by-slot item picks": "Kiesett a helyenkénti tárgyválasztáson",
- "The build at the top, with other boots": "A fenti build, más csizmával"
+ "The build at the top, with other boots": "A fenti build, más csizmával",
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Csapda: a játékosok {share}-a ezt építi, de {pts} ponttal kevesebbet nyer, mint a(z) {main} build."
 }

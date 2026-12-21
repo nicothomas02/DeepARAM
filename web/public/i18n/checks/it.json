@@ -20,5 +20,13 @@
  "In game": "In partita",
  "How to test": "Come provarlo",
  "Missing augments": "Potenziamenti mancanti",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Quasi ogni campione riceve questi potenziamenti, ma ogni campione qui sotto è scelto spesso e non è mai stato visto prendere quelli mostrati. Giocalo e osserva le scelte di potenziamento: se uno non compare mai, Riot l'ha escluso per quel campione, e se non sembra voluto, vale la pena segnalarlo."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Quasi ogni campione riceve questi potenziamenti, ma ogni campione qui sotto è scelto spesso e non è mai stato visto prendere quelli mostrati. Giocalo e osserva le scelte di potenziamento: se uno non compare mai, Riot l'ha escluso per quel campione, e se non sembra voluto, vale la pena segnalarlo.",
+ "Real": "Vero",
+ "Real, but small": "Vero, ma piccolo",
+ "Myth": "Mito",
+ "Not clear": "Non chiaro",
+ "{n} games": "{n} partite",
+ "patch {patch}": "patch {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} punti di percentuale di vittoria (intervallo 95% da {lo} a {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Affermazioni dei giocatori su potenziamenti, oggetti e build, verificate su partite reali. Ogni verifica confronta i campioni con la loro media, così i campioni forti non fanno sembrare forti i loro potenziamenti. Vincere insieme non prova che una cosa causi l'altra."
 }

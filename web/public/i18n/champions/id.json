@@ -520,5 +520,6 @@
  "Different core items": "Item inti berbeda",
  "Misses an item most players finish": "Tidak ada item yang diselesaikan sebagian besar pemain",
  "Lost on the slot-by-slot item picks": "Kalah saat item dipilih per slot",
- "The build at the top, with other boots": "Build di atas, dengan sepatu lain"
+ "The build at the top, with other boots": "Build di atas, dengan sepatu lain",
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Jebakan: {share} pemain memakai build ini, tapi menang {pts} poin lebih sedikit dari build {main}."
 }

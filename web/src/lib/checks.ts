@@ -126,3 +126,49 @@ export function mergeSimTraps(list: Finding[]): Finding[] {
   }
   return out;
 }
+
+// The Kitchen's "Myth or Real?" tab: player claims checked against real games (data/checks/myths.py).
+export type MythVerdict = "real" | "small" | "myth" | "unclear";
+export type Myth = {
+  id: string;
+  claim: string;
+  verdict: MythVerdict;
+  games: number;
+  /** Win-rate points and their 95% range; null where the site shows no augment win rates (lib/augment-policy.ts). */
+  points: { value: number; low: number; high: number } | null;
+  champions: Named[];
+  augments: Named[];
+  items: Named[];
+  patch: string;
+};
+type RawMyth = {
+  id: string;
+  claim: string;
+  kind: string;
+  verdict: MythVerdict;
+  games: number;
+  points: number;
+  low: number;
+  high: number;
+  champions?: string[];
+  augments?: (string | null)[];
+  items?: number[];
+  patch: string;
+};
+// Augment claims are augment win rates, which only the owner sees; item claims show their points like the Traps tab.
+const AUGMENT_KINDS = new Set(["augment_group", "augment_on", "augment_vs", "augment_shift"]);
+
+export function myths(showAugmentPoints: boolean): Myth[] {
+  const data = readRepoJson<{ myths: RawMyth[] }>("data/checks/myths.json");
+  return (data?.myths ?? []).map((m) => ({
+    id: m.id,
+    claim: m.claim,
+    verdict: m.verdict,
+    games: m.games,
+    points: AUGMENT_KINDS.has(m.kind) && !showAugmentPoints ? null : { value: m.points, low: m.low, high: m.high },
+    champions: (m.champions ?? []).map(champion),
+    augments: (m.augments ?? []).filter((a): a is string => !!a).map((a) => augment(Number(a))),
+    items: (m.items ?? []).map(anItem).filter((i) => i.icon),
+    patch: m.patch,
+  }));
+}

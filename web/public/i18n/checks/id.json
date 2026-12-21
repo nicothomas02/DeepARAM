@@ -20,5 +20,13 @@
  "In game": "Di game",
  "How to test": "Cara menguji",
  "Missing augments": "Augment yang hilang",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Hampir semua champion bisa mendapat augment ini, tapi setiap champion di bawah sering dipilih dan belum pernah terlihat mengambil augment yang ditampilkan. Mainkan dan perhatikan pilihan augment-mu: kalau salah satunya tidak pernah muncul, Riot mengecualikannya untuk champion itu, dan kalau itu tidak terlihat disengaja, layak dilaporkan."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Hampir semua champion bisa mendapat augment ini, tapi setiap champion di bawah sering dipilih dan belum pernah terlihat mengambil augment yang ditampilkan. Mainkan dan perhatikan pilihan augment-mu: kalau salah satunya tidak pernah muncul, Riot mengecualikannya untuk champion itu, dan kalau itu tidak terlihat disengaja, layak dilaporkan.",
+ "Real": "Nyata",
+ "Real, but small": "Nyata, tapi kecil",
+ "Myth": "Mitos",
+ "Not clear": "Belum jelas",
+ "{n} games": "{n} game",
+ "patch {patch}": "patch {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} poin win rate (rentang 95% {lo} sampai {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Klaim pemain tentang augment, item, dan build, dicek dengan game nyata. Setiap cek membandingkan champion dengan rata-rata mereka sendiri, jadi champion kuat tidak membuat augment mereka terlihat kuat. Menang bersamaan bukan bukti bahwa yang satu menyebabkan yang lain."
 }

@@ -20,5 +20,13 @@
  "In game": "في المباراة",
  "How to test": "كيف تختبره",
  "Missing augments": "تعزيزات مفقودة",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "يحصل كل الأبطال تقريبًا على هذه التعزيزات، لكن كل بطل أدناه يُختار كثيرًا ولم يُشاهد قط وهو يأخذ التعزيزات الظاهرة. العب به وراقب خيارات التعزيز: إن لم يظهر أحدها أبدًا فقد استبعدته Riot لهذا البطل، وإن لم يبدُ ذلك مقصودًا فيستحق الإبلاغ."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "يحصل كل الأبطال تقريبًا على هذه التعزيزات، لكن كل بطل أدناه يُختار كثيرًا ولم يُشاهد قط وهو يأخذ التعزيزات الظاهرة. العب به وراقب خيارات التعزيز: إن لم يظهر أحدها أبدًا فقد استبعدته Riot لهذا البطل، وإن لم يبدُ ذلك مقصودًا فيستحق الإبلاغ.",
+ "Real": "حقيقة",
+ "Real, but small": "حقيقة، لكنها صغيرة",
+ "Myth": "خرافة",
+ "Not clear": "غير واضح",
+ "{n} games": "{n} مباراة",
+ "patch {patch}": "التحديث {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} نقطة في نسبة الفوز (نطاق 95%: {lo} إلى {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "ادعاءات اللاعبين عن التعزيزات والعناصر والبنيات، مختبرة على مباريات حقيقية. كل اختبار يقارن الأبطال بمتوسطهم الخاص، حتى لا يجعل الأبطال الأقوياء تعزيزاتهم تبدو قوية. الفوز معًا ليس دليلًا على أن أحدهما يسبب الآخر."
 }

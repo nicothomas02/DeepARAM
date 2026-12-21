@@ -520,5 +520,6 @@
  "Different core items": "Jiné základní předměty",
  "Misses an item most players finish": "Chybí předmět, který většina hráčů dokončí",
  "Lost on the slot-by-slot item picks": "Prohrál při výběru předmětů slot po slotu",
- "The build at the top, with other boots": "Build nahoře, s jinými botami"
+ "The build at the top, with other boots": "Build nahoře, s jinými botami",
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Past: {share} hráčů staví tohle, ale vyhrává o {pts} bodu méně než build {main}."
 }

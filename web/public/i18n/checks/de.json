@@ -20,5 +20,13 @@
  "In game": "Im Spiel",
  "How to test": "So testest du es",
  "Missing augments": "Fehlende Augmente",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Fast jeder Champion bekommt diese Augmente, aber jeder Champion unten wird oft gespielt und wurde nie mit den gezeigten gesehen. Spiel ihn und achte auf deine Augment-Auswahl: Taucht eines nie auf, hat Riot es für diesen Champion weggelassen, und wenn das nicht gewollt aussieht, lohnt sich eine Meldung."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Fast jeder Champion bekommt diese Augmente, aber jeder Champion unten wird oft gespielt und wurde nie mit den gezeigten gesehen. Spiel ihn und achte auf deine Augment-Auswahl: Taucht eines nie auf, hat Riot es für diesen Champion weggelassen, und wenn das nicht gewollt aussieht, lohnt sich eine Meldung.",
+ "Real": "Echt",
+ "Real, but small": "Echt, aber klein",
+ "Myth": "Mythos",
+ "Not clear": "Unklar",
+ "{n} games": "{n} Spiele",
+ "patch {patch}": "Patch {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} Siegquoten-Punkte (95%-Bereich {lo} bis {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Behauptungen von Spielern über Augments, Items und Builds, an echten Spielen geprüft. Jeder Test vergleicht Champions mit ihrem eigenen Schnitt, damit starke Champions ihre Augments nicht stark aussehen lassen. Gemeinsames Gewinnen beweist nicht, dass das eine das andere verursacht."
 }

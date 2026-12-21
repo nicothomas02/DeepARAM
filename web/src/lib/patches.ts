@@ -7,6 +7,7 @@ import { readRepoCsv, repoHas, repoPath } from "./repo-data";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { champStats } from "./tiers";
+import { poolMoves } from "./pool-change";
 
 // A short recap per live patch (/patches/<patch>): what changed for Mayhem augments (changed numbers,
 // from guide/history.js), the augments it added to or removed from the pool, and which champions rose and fell most that patch.
@@ -40,6 +41,11 @@ export type Recap = {
   added: AugRef[];
   removed: AugRef[];
   changed: (AugRef & { changes: { name: string; old: string; new: string }[] })[];
+  // Augments that left some champions' pools or came back to them (lib/pool-change.ts poolMoves).
+  pool: (AugRef & { cut: { id: string; name: string }[]; back: { id: string; name: string }[] })[];
+  // The same moves grouped by champion; the page shows whichever grouping needs fewer rows (a champion whose whole
+  // pool was reworked, like Ivern on 16.24, reads best as one row; one augment cut from twenty fighters as another).
+  poolByChampion: { id: string; name: string; cut: AugRef[]; back: AugRef[] }[];
   up: { id: string; name: string; winRate: number; change: number }[];
   down: { id: string; name: string; winRate: number; change: number }[];
   hasAugmentHistory: boolean;
@@ -86,6 +92,14 @@ export function recap(patch: string): Recap | null {
     href: augmentHref(id),
     icon: icon(id),
   });
+  // Only augments with a page: Pentakill Empowers (DOOM, POWER...) sit in the same table but aren't augments.
+  const moves = prev ? poolMoves(prev, patch).filter((m) => augmentHref(m.id)) : [];
+  const byChamp = new Map<string, { id: string; name: string; cut: AugRef[]; back: AugRef[] }>();
+  const champRow = (c: string) => byChamp.get(c) ?? byChamp.set(c, { id: c, name: champName(c), cut: [], back: [] }).get(c)!;
+  for (const m of moves) {
+    for (const c of m.cut) champRow(c).cut.push(ref(m.id));
+    for (const c of m.back) champRow(c).back.push(ref(m.id));
+  }
   return {
     patch,
     prev,
@@ -96,6 +110,12 @@ export function recap(patch: string): Recap | null {
     changed: (entry?.changed ?? []).map((c) => ({
       ...ref(c.id),
       changes: c.changes.map((x) => ({ name: label(x.name), old: value(x.old), new: value(x.new) })),
+    })),
+    poolByChampion: [...byChamp.values()].sort((a, b) => b.cut.length + b.back.length - (a.cut.length + a.back.length) || a.name.localeCompare(b.name)),
+    pool: moves.map((m) => ({
+          ...ref(m.id),
+          cut: m.cut.map((c) => ({ id: c, name: champName(c) })),
+      back: m.back.map((c) => ({ id: c, name: champName(c) })),
     })),
     up: moved.slice(0, 5),
     down: moved.slice(-5).reverse(),

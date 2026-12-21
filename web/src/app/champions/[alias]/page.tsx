@@ -33,6 +33,7 @@ import { matchesByPatch } from "@/lib/sample";
 import { closeCall, fewPlayersSpell, FLASH, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { rareSpellWhy } from "@/lib/rare-spells";
 import { ANVIL_ICON, ARCH_LABEL } from "@/lib/build-labels";
+import { buildTrap } from "@/lib/build-traps";
 import {
   buildOrder,
   buildTabStyles,
@@ -862,7 +863,25 @@ export default async function ChampionPage({
         // Niche builds are estimated; one reading above the champion's own build stands on few games (Braum's
         // enchanter build, 2.9% of his games: 63 vs Tank 38).
         const few = b.niche && (tabScore(b) ?? 0) > (mainScore ?? 0);
+        // the default the card opens on (Recommended's tab, else the first), which isn't always the card-holder build
+        // (Ashe's Recommended opens on crit while AP holds `main`)
+        const mainBuild = p.builds[rec ? tabStyles.recAt : tabStyles.order[0]];
+        const trap = isMain || b === mainBuild ? null : buildTrap(b, mainBuild);
         const marks: TabSpec["marks"] = [
+          // a popular build that wins clearly less than the default (lib/build-traps.ts)
+          ...(trap && mainBuild
+            ? [
+                {
+                  kind: "trap",
+                  parts: [
+                    {
+                      t: "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.",
+                      v: { share: `${Math.round(b.share * 100)}%`, pts: (trap.points * 100).toFixed(1), main: ARCH_LABEL[mainBuild.style] ?? mainBuild.style },
+                    },
+                  ],
+                },
+              ]
+            : []),
           // what Recommended is (hidden-issue sweep 2026-12-14: it read "best by DeepScore" beside another tab scoring higher):
           // its items win the most, item for item; a tab's score rates its players' games as a whole
           ...(home ? [{ kind: "recommended", parts: [{ t: "Recommended: its items win the most, compared item by item. Tab scores rate each build's games as a whole." }] }] : []),

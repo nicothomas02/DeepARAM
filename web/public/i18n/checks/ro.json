@@ -20,5 +20,13 @@
  "In game": "În meci",
  "How to test": "Cum testezi",
  "Missing augments": "Augmentări lipsă",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Aproape fiecare campion primește aceste augmentări, dar fiecare campion de mai jos e ales des și n-a fost văzut niciodată luându-le pe cele arătate. Joacă-l și urmărește alegerile de augmentări: dacă una nu apare niciodată, Riot a scos-o pentru acel campion, iar dacă nu pare intenționat, merită raportat."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Aproape fiecare campion primește aceste augmentări, dar fiecare campion de mai jos e ales des și n-a fost văzut niciodată luându-le pe cele arătate. Joacă-l și urmărește alegerile de augmentări: dacă una nu apare niciodată, Riot a scos-o pentru acel campion, iar dacă nu pare intenționat, merită raportat.",
+ "Real": "Adevărat",
+ "Real, but small": "Adevărat, dar mic",
+ "Myth": "Mit",
+ "Not clear": "Neclar",
+ "{n} games": "{n} meciuri",
+ "patch {patch}": "patch {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} puncte de rată de victorie (interval 95% {lo} – {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Afirmațiile jucătorilor despre augmentări, obiecte și builduri, verificate pe meciuri reale. Fiecare verificare compară campionii cu propria medie, astfel încât campionii puternici să nu își facă augmentările să pară puternice. A câștiga împreună nu dovedește că unul îl cauzează pe celălalt."
 }

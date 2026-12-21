@@ -20,5 +20,13 @@
  "In game": "В игре",
  "How to test": "Как проверить",
  "Missing augments": "Недостающие аугменты",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Эти аугменты достаются почти каждому чемпиону, но каждого чемпиона ниже часто выбирают, и ни разу не видели, чтобы он брал показанные. Сыграйте им и следите за выбором аугментов: если один так и не появится, Riot убрала его для этого чемпиона, а если это не похоже на задумку, стоит сообщить."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Эти аугменты достаются почти каждому чемпиону, но каждого чемпиона ниже часто выбирают, и ни разу не видели, чтобы он брал показанные. Сыграйте им и следите за выбором аугментов: если один так и не появится, Riot убрала его для этого чемпиона, а если это не похоже на задумку, стоит сообщить.",
+ "Real": "Правда",
+ "Real, but small": "Правда, но мало",
+ "Myth": "Миф",
+ "Not clear": "Неясно",
+ "{n} games": "{n} игр",
+ "patch {patch}": "патч {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} п. процента побед (95% диапазон {lo} до {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Утверждения игроков об аугментах, предметах и сборках, проверенные на реальных играх. Каждая проверка сравнивает чемпионов с их собственным средним, чтобы сильные чемпионы не делали свои аугменты сильными на вид. Совместные победы не доказывают, что одно вызывает другое."
 }

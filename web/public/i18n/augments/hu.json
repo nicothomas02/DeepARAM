@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "Győzelmi arány, ha mindkettőt felveszik, azoknál a hősöknél, akik gyakran párosítják őket.",
  "Win rate": "Győzelmi arány",
  "Synergies": "Szinergiák",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "Csak ezeknek kínálja fel",
+ "Not offered to": "Nem kínálja fel ezeknek",
+ "offered to {n} of {total} champions": "{total} bajnokból {n} kapja"
 }

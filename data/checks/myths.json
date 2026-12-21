@@ -1,0 +1,329 @@
+{
+ "patch": "16.24",
+ "built": "2026-12-21",
+ "myths": [
+  {
+   "id": "bees-stack-passives",
+   "claim": "BEES!!! is much stronger on champions whose passives count every hit (Braum, Kai'Sa, Twitch, Varus, Ekko, Volibear, Rek'Sai, Tahm Kench).",
+   "kind": "augment_group",
+   "direction": 1,
+   "verdict": "real",
+   "games": 2403907,
+   "points": 6.6,
+   "low": 6.6,
+   "high": 6.7,
+   "augments": [
+    "3086"
+   ],
+   "champions": [
+    "Braum",
+    "Ekko",
+    "Kaisa",
+    "RekSai",
+    "TahmKench",
+    "Twitch",
+    "Varus",
+    "Volibear"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "destiny-two-stat",
+   "claim": "Weapon of Destiny is best on items with two stats to grow (Lord Dominik's, Void Staff, Serpent's Fang, Shadowflame, Endless Hunger, Dawncore, Thornmail, Banshee's).",
+   "kind": "destiny_vs",
+   "direction": 1,
+   "verdict": "real",
+   "games": 5136902,
+   "points": 2.5,
+   "low": 2.4,
+   "high": 2.5,
+   "items": [
+    2517,
+    3036,
+    3075,
+    3102,
+    3135,
+    4645,
+    6621,
+    6695
+   ],
+   "champions": [],
+   "augments": [
+    "3081"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "destiny-endless-hunger",
+   "claim": "Weapon of Destiny on Endless Hunger is a monster on Hecarim, Jax and Samira.",
+   "kind": "destiny_vs",
+   "direction": 1,
+   "verdict": "real",
+   "games": 282939,
+   "points": 2.4,
+   "low": 2.3,
+   "high": 2.6,
+   "items": [
+    2517
+   ],
+   "champions": [
+    "Hecarim",
+    "Jax",
+    "Samira"
+   ],
+   "augments": [
+    "3081"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "adapt-vs-escapade",
+   "claim": "ADAPt is far better than escAPADe.",
+   "kind": "augment_vs",
+   "direction": 1,
+   "verdict": "myth",
+   "games": 1973592,
+   "points": -1.7,
+   "low": -1.8,
+   "high": -1.6,
+   "augments": [
+    "1205",
+    "1206"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "ap-akshan-trap",
+   "claim": "AP Akshan is a trap: AP items lose on him.",
+   "kind": "item_group",
+   "direction": -1,
+   "verdict": "unclear",
+   "games": 220102,
+   "points": -0.8,
+   "low": -1.1,
+   "high": -0.5,
+   "items": [
+    2503,
+    2510,
+    3003,
+    3087,
+    3089,
+    3100,
+    3102,
+    3115
+   ],
+   "champions": [
+    "Akshan"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "crit-kennen-trap",
+   "claim": "Crit Kennen is a trap: crit items lose on him.",
+   "kind": "item_group",
+   "direction": -1,
+   "verdict": "unclear",
+   "games": 25686,
+   "points": -1.5,
+   "low": -2.6,
+   "high": -0.3,
+   "items": [
+    2512,
+    2523,
+    3031,
+    3032,
+    3033,
+    3036,
+    3039,
+    3046
+   ],
+   "champions": [
+    "Kennen"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "collector-overbought",
+   "claim": "The Collector is overbought: it wins less than its buyers' other builds.",
+   "kind": "item_lift",
+   "direction": -1,
+   "verdict": "small",
+   "games": 48821434,
+   "points": -0.7,
+   "low": -0.7,
+   "high": -0.7,
+   "items": [
+    6676
+   ],
+   "champions": [],
+   "patch": "16.24"
+  },
+  {
+   "id": "get-jinxed-hecarim",
+   "claim": "Get Jinxed is huge on Hecarim (all that move speed turns into damage).",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "myth",
+   "games": 134481,
+   "points": -2.9,
+   "low": -3.2,
+   "high": -2.7,
+   "augments": [
+    "3004"
+   ],
+   "champions": [
+    "Hecarim"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "overloaded-qiyana",
+   "claim": "Overloaded Qiyana ends games.",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "real",
+   "games": 225461,
+   "points": 10.4,
+   "low": 10.2,
+   "high": 10.6,
+   "augments": [
+    "2123"
+   ],
+   "champions": [
+    "Qiyana"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "blade-waltz-channels",
+   "claim": "Blade Waltz is extra strong on champions with spinning or channelled spells (Garen, Rumble, Fiddlesticks, Volibear, Udyr).",
+   "kind": "augment_group",
+   "direction": 1,
+   "verdict": "real",
+   "games": 424676,
+   "points": 2.7,
+   "low": 2.6,
+   "high": 2.9,
+   "augments": [
+    "1006"
+   ],
+   "champions": [
+    "FiddleSticks",
+    "Garen",
+    "Rumble",
+    "Udyr",
+    "Volibear"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "still-here-ranged",
+   "claim": "Still Here is still too strong on ranged champions.",
+   "kind": "augment_group",
+   "direction": 1,
+   "verdict": "real",
+   "games": 7039565,
+   "points": 1.1,
+   "low": 1.1,
+   "high": 1.2,
+   "augments": [
+    "3131"
+   ],
+   "champions": [],
+   "patch": "16.24"
+  },
+  {
+   "id": "ekko-on-hit",
+   "claim": "Ekko with an on-hit augment (BEES!!!, Ethereal Weapon, Marksmage) deletes people.",
+   "kind": "augment_on",
+   "direction": 1,
+   "verdict": "real",
+   "games": 1613698,
+   "points": 4.0,
+   "low": 3.9,
+   "high": 4.0,
+   "augments": [
+    "3086",
+    "1029",
+    "1129"
+   ],
+   "champions": [
+    "Ekko"
+   ],
+   "patch": "16.24"
+  },
+  {
+   "id": "armored-impact-fighters",
+   "claim": "Before it left their pool, Armored Impact was stronger on fighters (Irelia, Jax, Yasuo, Yone, Fiora, Hecarim, Wukong, Trundle) than on tanks (Malphite, Rammus, Leona, Taric).",
+   "kind": "augment_group",
+   "direction": 1,
+   "verdict": "myth",
+   "games": 2119152,
+   "points": -0.9,
+   "low": -1.0,
+   "high": -0.9,
+   "augments": [
+    "3049"
+   ],
+   "champions": [
+    "Fiora",
+    "Hecarim",
+    "Irelia",
+    "Jax",
+    "MonkeyKing",
+    "Trundle",
+    "Yasuo",
+    "Yone"
+   ],
+   "patch": "16.21"
+  },
+  {
+   "id": "take-em-down-buff",
+   "claim": "Take'em Down Down Down was nerfed on 26.24 but plays stronger than before.",
+   "kind": "augment_shift",
+   "direction": 1,
+   "verdict": "small",
+   "games": 14990523,
+   "points": 0.4,
+   "low": 0.3,
+   "high": 0.4,
+   "augments": [
+    "3116"
+   ],
+   "patch": "16.24",
+   "since": "16.23"
+  },
+  {
+   "id": "bouncing-bees-fell",
+   "claim": "Bouncing Bees got much weaker on 26.23.",
+   "kind": "augment_shift",
+   "direction": -1,
+   "verdict": "real",
+   "games": 4503137,
+   "points": -2.3,
+   "low": -2.4,
+   "high": -2.2,
+   "augments": [
+    "3048"
+   ],
+   "patch": "16.23",
+   "since": "16.22"
+  },
+  {
+   "id": "ultra-hydra-slow",
+   "claim": "Ultra Hydra isn't worth it: it takes too long to finish.",
+   "kind": "augment_on",
+   "direction": -1,
+   "verdict": "myth",
+   "games": 6074097,
+   "points": 1.5,
+   "low": 1.4,
+   "high": 1.5,
+   "augments": [
+    "2141"
+   ],
+   "champions": [],
+   "patch": "16.24"
+  }
+ ]
+}

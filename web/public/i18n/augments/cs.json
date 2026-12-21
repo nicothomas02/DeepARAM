@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "Míra výher, když vezmeš obě, napříč šampiony, kteří je často kombinují.",
  "Win rate": "Procento výher",
  "Synergies": "Synergie",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "Nabízeno jen",
+ "Not offered to": "Nenabízeno",
+ "offered to {n} of {total} champions": "nabízeno {n} z {total} šampionů"
 }

@@ -20,5 +20,13 @@
  "In game": "W grze",
  "How to test": "Jak sprawdzić",
  "Missing augments": "Brakujące ulepszenia",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Prawie każdy bohater dostaje te ulepszenia, ale każdy bohater poniżej jest często wybierany i nigdy nie widziano, by brał pokazane. Zagraj nim i obserwuj wybór ulepszeń: jeśli któreś nigdy się nie pojawia, Riot je dla niego wyłączył, a jeśli nie wygląda to na celowe, warto to zgłosić."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Prawie każdy bohater dostaje te ulepszenia, ale każdy bohater poniżej jest często wybierany i nigdy nie widziano, by brał pokazane. Zagraj nim i obserwuj wybór ulepszeń: jeśli któreś nigdy się nie pojawia, Riot je dla niego wyłączył, a jeśli nie wygląda to na celowe, warto to zgłosić.",
+ "Real": "Prawda",
+ "Real, but small": "Prawda, ale niewielka",
+ "Myth": "Mit",
+ "Not clear": "Niejasne",
+ "{n} games": "{n} gier",
+ "patch {patch}": "patch {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} pkt. proc. zwycięstw (95% zakres {lo} do {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Twierdzenia graczy o ulepszeniach, przedmiotach i buildach, sprawdzone na prawdziwych grach. Każdy test porównuje bohaterów z ich własną średnią, więc silni bohaterowie nie sprawiają, że ich ulepszenia wyglądają na silne. Wspólne wygrane nie dowodzą, że jedno powoduje drugie."
 }

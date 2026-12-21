@@ -520,5 +520,6 @@
  "Different core items": "핵심 아이템이 다름",
  "Misses an item most players finish": "대부분의 플레이어가 완성하는 아이템이 없음",
  "Lost on the slot-by-slot item picks": "슬롯별 아이템 선택에서 밀림",
- "The build at the top, with other boots": "위의 빌드, 다른 신발"
+ "The build at the top, with other boots": "위의 빌드, 다른 신발",
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "함정: 플레이어의 {share}가 이 빌드를 쓰지만, {main} 빌드보다 승률이 {pts}포인트 낮습니다."
 }

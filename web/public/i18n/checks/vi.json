@@ -20,5 +20,13 @@
  "In game": "Trong trận",
  "How to test": "Cách thử",
  "Missing augments": "Lõi nâng cấp bị thiếu",
- "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Gần như mọi tướng đều nhận được các lõi này, nhưng mỗi tướng bên dưới được chọn thường xuyên mà chưa từng thấy lấy các lõi được hiển thị. Hãy chơi tướng đó và để ý lựa chọn lõi: nếu một lõi không bao giờ xuất hiện, Riot đã bỏ nó khỏi tướng đó, và nếu điều đó có vẻ không cố ý thì nên báo cáo."
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Gần như mọi tướng đều nhận được các lõi này, nhưng mỗi tướng bên dưới được chọn thường xuyên mà chưa từng thấy lấy các lõi được hiển thị. Hãy chơi tướng đó và để ý lựa chọn lõi: nếu một lõi không bao giờ xuất hiện, Riot đã bỏ nó khỏi tướng đó, và nếu điều đó có vẻ không cố ý thì nên báo cáo.",
+ "Real": "Thật",
+ "Real, but small": "Thật, nhưng nhỏ",
+ "Myth": "Lời đồn",
+ "Not clear": "Chưa rõ",
+ "{n} games": "{n} trận",
+ "patch {patch}": "bản {patch}",
+ "{pts} win-rate points (95% range {lo} to {hi})": "{pts} điểm tỉ lệ thắng (khoảng 95% {lo} đến {hi})",
+ "Player claims about augments, items and builds, checked against real games. Each check compares champions with their own average, so strong champions don't make their augments look strong. Winning together isn't proof that one causes the other.": "Những nhận định của người chơi về lõi nâng cấp, trang bị và lối lên đồ, được kiểm tra bằng trận thật. Mỗi phép kiểm so sánh tướng với mức trung bình của chính nó, nên tướng mạnh không làm lõi của nó trông mạnh. Thắng cùng nhau không chứng minh cái này gây ra cái kia."
 }

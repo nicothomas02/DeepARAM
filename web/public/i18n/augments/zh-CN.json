@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "两者都选时的胜率，统计常搭配它们的英雄。",
  "Win rate": "胜率",
  "Synergies": "协同",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "仅对以下英雄出现",
+ "Not offered to": "不对以下英雄出现",
+ "offered to {n} of {total} champions": "{total} 位英雄中有 {n} 位"
 }

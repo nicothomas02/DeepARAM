@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "Процент побед, когда взяты оба, среди чемпионов, которые часто их сочетают.",
  "Win rate": "Процент побед",
  "Synergies": "Синергии",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "Предлагается только",
+ "Not offered to": "Не предлагается",
+ "offered to {n} of {total} champions": "предлагается {n} из {total} чемпионов"
 }

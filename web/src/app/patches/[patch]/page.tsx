@@ -95,7 +95,7 @@ export default async function PatchPage({ params }: { params: Promise<{ patch: s
   const i = all.indexOf(r.patch);
   const newer = i > 0 ? all[i - 1] : null;
   const older = all[i + 1] ?? null;
-  const quiet = r.hasAugmentHistory && !r.added.length && !r.removed.length && !r.changed.length;
+  const quiet = r.hasAugmentHistory && !r.added.length && !r.removed.length && !r.changed.length && !r.pool.length;
   return (
     <>
       <Breadcrumbs
@@ -268,6 +268,64 @@ export default async function PatchPage({ params }: { params: Promise<{ patch: s
             </ul>
           </section>
         )}
+        {r.pool.length > 0 && (
+          <section className="card span-all" data-accent="duo" id="pool">
+            <div className="card-head">
+              <h2>
+                <T ns="patches">Champion pool changes</T>
+              </h2>
+              <span className="card-note">
+                <span className="pool-cut">−</span> <T ns="patches">no longer offered</T> · <span className="pool-back">+</span>{" "}
+                <T ns="patches">offered again</T>
+              </span>
+            </div>
+            {r.poolByChampion.length < r.pool.length ? (
+              <ul className="recap-pool">
+                {r.poolByChampion.map((c) => (
+                  <li key={c.id}>
+                    <div className="rank plain recap-list">
+                      <RowLink href={`/champions/${c.id}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img className="icon" src={`/icons/champions/${c.id}.webp`} alt="" width={24} height={24} loading="lazy" />
+                        <span className="rank-name">
+                          <Name kind="champions" id={c.id}>
+                            {c.name}
+                          </Name>
+                        </span>
+                      </RowLink>
+                    </div>
+                    <div className="pool-champs">
+                      {c.cut.map((a) => (
+                        <PoolAug key={`c${a.id}`} a={a} kind="cut" />
+                      ))}
+                      {c.back.map((a) => (
+                        <PoolAug key={`b${a.id}`} a={a} kind="back" />
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="recap-pool">
+                {r.pool.map((a) => (
+                  <li key={a.id}>
+                    <div className="rank plain recap-list">
+                      <Aug a={a} />
+                    </div>
+                    <div className="pool-champs">
+                      {a.cut.map((c) => (
+                        <PoolChamp key={`c${c.id}`} c={c} kind="cut" />
+                      ))}
+                      {a.back.map((c) => (
+                        <PoolChamp key={`b${c.id}`} c={c} kind="back" />
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
         {r.added.length > 0 && (
           <section className="card span-6" data-accent="gold">
             <div className="card-head">
@@ -340,5 +398,34 @@ export default async function PatchPage({ params }: { params: Promise<{ patch: s
         )}
       </p>
     </>
+  );
+}
+
+// A champion whose pool lost (cut) or regained (back) the augment: icon with a red or green mark, name on hover.
+function PoolChamp({ c, kind }: { c: { id: string; name: string }; kind: "cut" | "back" }) {
+  return (
+    <Link href={`/champions/${c.id}`} className={`pool-champ pool-${kind}`} title={c.name}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/icons/champions/${c.id}.webp`} alt={c.name} width={28} height={28} loading="lazy" />
+    </Link>
+  );
+}
+
+// An augment the champion's pool lost (cut) or regained (back), for the by-champion grouping.
+function PoolAug({ a, kind }: { a: AugRef; kind: "cut" | "back" }) {
+  const img = a.icon ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`/icons/augments/${a.id}.webp`} alt={a.name} width={28} height={28} loading="lazy" />
+  ) : (
+    <span className="pool-noicon">{a.name.slice(0, 2)}</span>
+  );
+  return a.href ? (
+    <Link href={a.href} className={`pool-champ pool-${kind}`} title={a.name}>
+      {img}
+    </Link>
+  ) : (
+    <span className={`pool-champ pool-${kind}`} title={a.name}>
+      {img}
+    </span>
   );
 }

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import BuildChecks from "@/components/BuildChecks";
+import MythChecks from "@/components/MythChecks";
+import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import Embed from "@/components/Embed";
 import Intro from "@/components/Intro";
 import NeedsScript from "@/components/NeedsScript";
 import SubTabs from "@/components/SubTabs";
 import { T } from "@/components/I18n";
 import ToolPage, { toolMetadata } from "@/components/ToolPage";
-import { checks } from "@/lib/checks";
+import { checks, myths } from "@/lib/checks";
 import { repoHas } from "@/lib/repo-data";
 import { discoverToolTabs } from "@/lib/tabs";
 
@@ -41,6 +43,7 @@ export default function KitchenPage() {
             ),
           },
           { id: "traps", label: "Traps", content: <BuildChecks mode="traps" findings={found.traps} /> },
+          { id: "myths", label: "Myth or Real?", content: <MythChecks myths={myths(SHOW_AUGMENT_WIN_RATES)} /> },
           { id: "bug-finder", label: "Bug finder", content: <BuildChecks mode="bugs" findings={found.bugs} /> },
         ]}
       />

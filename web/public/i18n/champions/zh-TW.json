@@ -520,5 +520,6 @@
  "Different core items": "核心裝備不同",
  "Misses an item most players finish": "缺少大多數玩家會合成的裝備",
  "Lost on the slot-by-slot item picks": "在逐欄位的裝備選擇中落選",
- "The build at the top, with other boots": "頂部的出裝，鞋子不同"
+ "The build at the top, with other boots": "頂部的出裝，鞋子不同",
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "陷阱：{share} 的玩家這樣出裝，但勝率比 {main} 出裝低 {pts} 個百分點。"
 }

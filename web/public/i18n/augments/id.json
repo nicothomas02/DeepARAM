@@ -65,5 +65,8 @@
  "Win rate when both are taken, across the champions that often pair them.": "Win rate saat keduanya diambil, pada champion yang sering memasangkannya.",
  "Win rate": "Win rate",
  "Synergies": "Sinergi",
- "DeepScore": "DeepScore"
+ "DeepScore": "DeepScore",
+ "Only offered to": "Hanya ditawarkan ke",
+ "Not offered to": "Tidak ditawarkan ke",
+ "offered to {n} of {total} champions": "ditawarkan ke {n} dari {total} champion"
 }
