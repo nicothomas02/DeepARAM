@@ -3,6 +3,7 @@ import championIds from "@/data/champion-ids.json";
 import { augmentTiers } from "./augment-tiers";
 import { augmentPages } from "./augments";
 import { augmentScores } from "./champion-augments";
+import { augmentBase, augmentPerf } from "./augment-flags";
 import { augmentSynergy } from "./augment-synergy";
 import { championPage } from "./champion-page";
 import { champList } from "./champions";
@@ -48,7 +49,15 @@ export function ownerPoints(): OwnerPoints {
     const pairs = augmentSynergy(alias, p.augments.map((a) => a.id)).map(
       (x): [number, number, number, ...number[]] => [x.a, x.b, x.points, ...(x.order ?? [])],
     );
-    out.champions[alias] = { rows, pairs };
+    const perf: Record<string, [number, number]> = {};
+    // The table's own augments only, to a tenth of a point (keeps the Worker bundle small).
+    const r3 = (n: number) => Math.round(n * 1000) / 1000;
+    const pf = augmentPerf(alias);
+    for (const a of p.augments) {
+      const x = pf.get(a.id);
+      if (x) perf[a.id] = [r3(x.lift), x.games];
+    }
+    out.champions[alias] = { rows, pairs, perf, base: augmentBase(alias) };
   }
   for (const s of scorecard()) {
     const x = s.augments;

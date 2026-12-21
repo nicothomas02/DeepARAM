@@ -93,6 +93,7 @@ import { itemRecipe, itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byPicks, offeredAlone, publicOrder, rankedAugments } from "@/lib/champion-augments";
+import { augmentFlags } from "@/lib/augment-flags";
 import { championPairOdds } from "@/lib/champion-pair-odds";
 import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
 import TipButton, { Mark, type TipPart } from "@/components/TipButton";
@@ -590,6 +591,8 @@ export default async function ChampionPage({
   const everywhere = SHOW_AUGMENT_SCORES ? Object.fromEntries(augmentTiers().map((x) => [x.id, x.deepScore])) : undefined;
   // Each augment's share of this champion's picks at the 1st to 4th augment pick (estimated).
   const pickStages = championAugmentStages(p.augments);
+  // Bait / sleeper marks (lib/augment-flags.ts): the flag only, the lift numbers are the owner's.
+  const flags = augmentFlags(c.alias);
   const augRows = p.augments
     .map((a) => ({
       ...a,
@@ -610,6 +613,7 @@ export default async function ChampionPage({
       href: augmentHref(a.id) ?? undefined,
       desc: AUG_DESC[String(a.id)],
       changesBuild: changers.has(a.id),
+      flag: flags.get(a.id),
     }))
     .sort(augOrder);
   // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy) that games

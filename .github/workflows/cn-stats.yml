@@ -72,6 +72,9 @@ jobs:
         run: python3 data/cn/history.py ${TODAY:+--today}
         env:
           TODAY: ${{ inputs.today && '1' || '' }}
+      - name: Fetch each champion's augment results on the live patch (bait/sleeper marks, owner lift)
+        continue-on-error: true
+        run: python3 data/cn/augment_perf.py
       - name: Save the live patch's duo synergies (for the Duos tab's hold check)
         run: python3 data/cn/partner_history.py
       - name: Re-test the Duos tab's "why it works" rules on the newest patch (faded rules are skipped)
