@@ -51,11 +51,17 @@ describe.skipIf(!FILE)("engine on real archived games", () => {
       bad("coreLen over path", out.coreLen <= p.length);
       for (const x of out.next) { const id = itemId(x.icon); bad("Next owned", !owned.has(id), `${id}`); if (RULES.pathOrder.on) bad("Next not in path", pathSet.has(id), `${id} path ${p}`); }
       for (const r of out.rules) bad("unknown rule", !!RULES[r]?.on, r);
+      // a full-build swap (fullBuildSwap, engine 1.4.118) sells one owned item for the counter Next names: that one swap
+      // may replace an owned item, and that item is the one owned legendary allowed off the path
+      const fullSwap = out.rules.includes("fullBuildSwap");
+      const sold = fullSwap ? out.swaps.filter((sw) => sw.replaces && owned.has(itemId(sw.replaces.icon)) && out.next.some((x) => itemId(x.icon) === itemId(sw.item.icon))) : [];
+      if (fullSwap) bad("full-build swap without one sold item", sold.length === 1, `${out.swaps.map((sw) => itemId(sw.item.icon))}`);
+      const soldId = sold.length === 1 ? itemId(sold[0].replaces!.icon) : -1;
       for (const sw of out.swaps) {
         bad("swap without reason", sw.why.length > 0);
         if ("label" in sw) bad("swap without label", (sw as { label: string }).label.length > 0, `${itemId(sw.item.icon)} ${sw.kind}`);
         // the plain Boots you hold are what a boots swap upgrades, so replacing them is the point
-        if (sw.replaces) bad("swap replaces an owned item", !owned.has(itemId(sw.replaces.icon)) || TIER1_BOOTS.has(itemId(sw.replaces.icon)), `${itemId(sw.replaces.icon)}`);
+        if (sw.replaces && sw !== sold[0]) bad("swap replaces an owned item", !owned.has(itemId(sw.replaces.icon)) || TIER1_BOOTS.has(itemId(sw.replaces.icon)), `${itemId(sw.replaces.icon)}`);
         bad("swap names an owned item", !owned.has(itemId(sw.item.icon)), `${itemId(sw.item.icon)}`);
       }
       for (const b of out.breakpoints) bad("breakpoint passed flag", b.passed === (b.value >= b.threshold));
@@ -63,7 +69,9 @@ describe.skipIf(!FILE)("engine on real archived games", () => {
       // what you bought stays on the path: every finished legendary you hold (the engine's boughtFirst promise)
       const legend = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(i));
       // except an off-type item sellMismatch drops on purpose (it says so in rules, and a sell tip follows once gold allows)
-      if (legend.length <= 6 && !out.rules.includes("sellMismatch")) for (const i of legend) bad("owned legendary dropped", pathSet.has(i), `${i} path ${p}`);
+      if (legend.length <= 6 && !out.rules.includes("sellMismatch")) for (const i of legend) bad("owned legendary dropped", pathSet.has(i) || i === soldId, `${i} path ${p}`);
+      // and the full-build swap's sell tip names the item it replaces
+      if (fullSwap) for (const t of out.tips) if (t.kind === "sell") bad("full-build swap sells another item", t.item === soldId || ownedId(t.item!) === soldId, `${t.item} not ${soldId}`);
       if (penOn && out.rules.includes("penSecond")) {
         bump("_penSecond");
         bad("penSecond without a lit reason", out.lit.some((l) => /^Enemy [a-z ]+ about \d+/.test(l.why)));
