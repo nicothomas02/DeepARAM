@@ -576,5 +576,6 @@
  "Misses an item most players finish": "Ohne ein Item, das die meisten Spieler fertig bauen",
  "Lost on the slot-by-slot item picks": "Bei der Item-Wahl pro Slot unterlegen",
  "The build at the top, with other boots": "Der Build oben, mit anderen Stiefeln",
- "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Falle: {share} der Spieler bauen das, aber es gewinnt {pts} Punkte seltener als der {main}-Build."
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Falle: {share} der Spieler bauen das, aber es gewinnt {pts} Punkte seltener als der {main}-Build.",
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Seit Patch 26.24 wandelt {1} die Fähigkeitstempo seiner eigenen Fähigkeit in Schaden um, daher speist dieses Tempo es, wenn beide auf derselben Fähigkeit liegen."
 }

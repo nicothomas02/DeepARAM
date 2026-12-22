@@ -521,5 +521,6 @@
  "Misses an item most players finish": "Hiányzik egy tárgy, amit a legtöbb játékos befejez",
  "Lost on the slot-by-slot item picks": "Kiesett a helyenkénti tárgyválasztáson",
  "The build at the top, with other boots": "A fenti build, más csizmával",
- "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Csapda: a játékosok {share}-a ezt építi, de {pts} ponttal kevesebbet nyer, mint a(z) {main} build."
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Csapda: a játékosok {share}-a ezt építi, de {pts} ponttal kevesebbet nyer, mint a(z) {main} build.",
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "A 26.24-es frissítés óta a(z) {1} a saját képességének gyorsítását sebzéssé alakítja, így ennek a gyorsítása táplálja, ha mindkettő ugyanazon a képességen van."
 }

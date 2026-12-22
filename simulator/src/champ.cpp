@@ -6783,8 +6783,24 @@ private:
         if (immobilizes(a)) h += FX("immob_ah");  // Imperial Mandate's Control
         if (a.spinning) h += FX("spin_ah");  // Spin To Win
         for (const auto& bd : bound_)
-            if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a) h += get(*bd.fx, "spell_ah");
+            if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a) h += get(*bd.fx, "spell_ah") * questLevels(*bd.fx);
         return h;
+    }
+    // A quest that pays per level by champion hits with one ability (Pursuit of Haste): the levels done by this fight's
+    // game minute (Rules::levelMinutes), at quest_hits_per_min hits a minute from quest_from_minute; level k once
+    // quest_hits_l1 + ... + quest_hits_lk hits are in. No quest keys: the reward counts once.
+    double questLevels(const Bag& f) const {
+        if (get(f, "quest_hits_l1") <= 0) return 1.0;
+        const double m = rules_.minuteAt(sc_.level);
+        const double hits = (m >= 1e8 ? 1e9 : std::max(0.0, m - get(f, "quest_from_minute")) * get(f, "quest_hits_per_min"));
+        double need = 0, levels = 0;
+        for (int k = 1; k <= 4; ++k) {
+            const double n = get(f, "quest_hits_l" + std::to_string(k));
+            if (n <= 0) break;
+            need += n;
+            if (hits + 1e-9 >= need) levels = k;
+        }
+        return levels;
     }
     double hasteFor(const Ability& a) const {
         // One Hit Wonder: the chosen ability's cooldown ignores every ability haste: general, basic ability haste and,
