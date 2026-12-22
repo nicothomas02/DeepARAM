@@ -31,7 +31,7 @@ use tauri::{webview::PageLoadEvent, AppHandle, Manager, PhysicalPosition, Webvie
 
 use crate::{
     augscan,
-    ingame::{self, champion_alias, local_agent, my_row, MAYHEM_MODE},
+    ingame::{self, local_agent, my_row, row_alias, MAYHEM_MODE},
     procs,
     review::{self, Sample},
     Store,
@@ -107,7 +107,7 @@ impl Steady {
         self.t = t;
         for p in players {
             let key = player_key(p);
-            let name = p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias);
+            let name = row_alias(p);
             if let Some(name) = name.filter(|_| !key.is_empty()) {
                 *self.names.entry(key).or_default().entry(name.to_owned()).or_default() += 1;
             }
@@ -115,8 +115,7 @@ impl Steady {
     }
     /// The player's champion: the name seen most this game (a tie goes to the alphabetically first), else the raw one.
     pub fn champ(&self, p: &Value) -> String {
-        let raw =
-            p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default().to_owned();
+        let raw = row_alias(p).unwrap_or_default().to_owned();
         self.names
             .get(&player_key(p))
             .and_then(|m| m.iter().max_by(|a, b| a.1.cmp(b.1).then_with(|| b.0.cmp(a.0))).map(|(n, _)| n.clone()))
@@ -572,7 +571,7 @@ pub fn sample_from(t: f64, team: &str, players: &[Value], events: &[Value], fit:
         let k = sign(p);
         s.kills += k * num(p.get("scores").and_then(|x| x.get("kills")));
         s.levels += k * num(p.get("level"));
-        let alias = p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
+        let alias = row_alias(p).unwrap_or_default();
         s.comp += k * (fit.get(alias).copied().unwrap_or(0.5) - 0.5);
     }
     for e in events {
@@ -739,7 +738,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         // a snapshot of the names (cheap: ten players), so the rest of the read needs no lock
         Steady { t: s.steady.t, names: s.steady.names.clone(), skills: None }
     };
-    let raw_champ = row.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
+    let raw_champ = row_alias(row).unwrap_or_default();
     let champ = steady.champ(row);
     // In inventory slot order: Weapon of Destiny, King Me and Ornn's Masterwork upgrade the first Legendary in slots 1-6.
     let items_of = |p: &Value| -> Vec<i64> {
