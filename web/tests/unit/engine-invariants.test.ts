@@ -172,3 +172,46 @@ describe("engine regression suite (every champion, seeded games)", () => {
     }
   }, 120_000);
 });
+
+// The shop tips, played by someone who does exactly what they say (Nico 2026-12-22: "a thread pretend to use app as a
+// player relying on app to make decisions"). On his recorded games the app named parts that six full slots can't hold and
+// spent the same gold twice; prices here come from the recipes, not from the engine.
+describe("shop tips fit the gold and six slots", () => {
+  it("every champion, a starter kept, from 900 to 4,000 gold a visit", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const cost = (i: number) => k.recipes[i]?.[1] ?? 0, kids = (i: number) => k.recipes[i]?.[2] ?? [];
+    const due = (i: number, pool: number[]): number => { const j = pool.indexOf(i); if (j >= 0) { pool.splice(j, 1); return 0; } return cost(i) - kids(i).reduce((n, c) => n + cost(c) - due(c, pool), 0); };
+    const bad: string[] = [];
+    let buys = 0;
+    for (const [ci, c] of champs.entries()) {
+      await tick();
+      const r = rng(ci + 77);
+      let items = [r() < 0.5 ? 3177 : 3112], gold = 500; // Guardian's Blade or Orb
+      for (let v = 0; v < 12; v++) {
+        gold += 900 + Math.floor(r() * 3100);
+        const level = Math.min(18, 3 + v + Math.floor(v / 2));
+        const p = plan({ champ: c, kinds: k, picks, fit, taken: [], game: { champ: c.id, t: 120 + v * 90, level, dead: true, gold, items, enemies: [], allies: [], skills: [1, 1, 1, 0] } as GameState });
+        let left = gold, inv = [...items];
+        for (const t of p.tips.filter((x) => x.kind === "sell")) { const j = inv.indexOf(t.item! % 10000); if (j < 0) bad.push(`${c.id}: sells ${t.item}, not held`); else { inv.splice(j, 1); left += Math.round(cost(t.item! % 10000) * 0.7); } }
+        for (const t of p.tips) {
+          if (t.kind === "anvil") left -= 750;
+          if (t.kind === "elixir") left -= 500;
+          if (t.kind !== "buy") continue;
+          for (const id of [t.item, t.item2].filter((x): x is number => x != null).map(ownedId)) {
+            const pool = [...inv];
+            left -= cost(id) - kids(id).reduce((n, x) => n + cost(x) - due(x, pool), 0);
+            if (pool.length >= 6) bad.push(`${c.id}: buys ${k.recipes[id]?.[0]} with six slots full (${inv.map((i) => k.recipes[i]?.[0]).join(", ")})`);
+            inv = [...pool, id];
+            buys++;
+          }
+        }
+        if (left < 0) bad.push(`${c.id} level ${level}: ${gold} gold, ${-left} short: ${p.tips.filter((t) => ["buy", "sell", "anvil", "elixir"].includes(t.kind)).map((t) => t.text).join(" | ")}`);
+        items = inv;
+        gold = Math.max(0, left);
+      }
+    }
+    expect(buys).toBeGreaterThan(champs.length * 5);
+    expect(bad).toEqual([]);
+  }, 120_000);
+});
