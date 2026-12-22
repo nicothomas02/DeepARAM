@@ -80,6 +80,7 @@
   .rank .rk .wl { font-weight: 400; } .rank .rk .wl span { overflow: hidden; text-overflow: ellipsis; }
   .rank .tg { font-style: normal; font-size: 12px; font-weight: 700; color: var(--good); padding: 1px 8px; border-radius: 999px; background: rgb(76 201 139 / .12); }
   .rank .ds { min-width: 2.2em; text-align: right; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; } .rank .ds:not([class*="t-"]) { color: var(--muted); } .rank .ds.held { opacity: .55; font-weight: 600; }
+  .rank .tg.old { color: var(--muted); background: rgb(127 127 127 / .14); }
   .rank .tg.pl { color: var(--gold); background: rgb(224 180 92 / .12); }
   .rank .rk.top { opacity: 1; color: var(--gold); font-weight: 700; } .rank b { font-size: .8em; min-width: 1.2em; text-align: center; border-radius: 50%; background: var(--raised, #1a2028); }
   .cue.gold { color: var(--gold); } .cue.blue { color: var(--accent); } .cue.green { color: var(--good); } .cue.red { color: var(--bad); }
@@ -115,25 +116,26 @@
   .slot { display: grid; justify-items: center; gap: 3px; font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
   .slot img { width: min(100%, 72px); height: auto; aspect-ratio: 1; border-radius: 8px; }
   .slot.own { opacity: .35; }
-  .slot.nx img { box-shadow: 0 0 0 2px var(--gold); }
+  /* Gold in this row means one thing: buy this next (Nico 2026-12-22: "sometimes an item is highlighted that isn't
+     leftmost unbought which is confusing"). In 122 of 161 recorded games a second tile had a gold ring too: a swap, an
+     item an augment opened, or one that had just changed. Those keep their word or badge, and a change glows blue. */
+  .slot.nx > img:not(.opaug) { box-shadow: 0 0 0 3px var(--gold), 0 0 14px rgba(224, 180, 92, .55); }
   .slot.nx span { color: var(--gold); }
-  /* a slot the build just changed (Nico 2026-12-07): gold glow and a "New" chip for 90 s of game time */
-  .slot.moved > img:not(.opaug) { box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgba(232, 185, 74, .8); }
-  .newb { font-size: 10px; font-weight: 800; line-height: 14px; text-transform: uppercase; letter-spacing: .04em; padding: 0 5px; border-radius: 7px; background: var(--gold); color: #111; }
+  /* a slot the build just changed (Nico 2026-12-07): blue ring and a "New" chip for 90 s of game time */
+  .slot.moved:not(.nx) > img:not(.opaug) { box-shadow: 0 0 0 2px var(--accent); }
+  .newb { font-size: 10px; font-weight: 800; line-height: 14px; text-transform: uppercase; letter-spacing: .04em; padding: 0 5px; border-radius: 7px; background: var(--accent); color: #0b0f14; }
   /* inside the icon's top edge: above it, the chip sat on the card's "Full build · N changes" line (after-game screen
      review: 56 overlaps in Dec 8-13 games) */
   .slot .newb { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); }
   .counted .slot .newb { display: none; }
-  .chlog summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--gold); }
+  .chlog summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); }
   .chlog .cl { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; line-height: 1.3; }
-  #bchgN { float: right; } .nchg { margin-left: 8px; font-size: 12px; font-weight: 700; line-height: 16px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--gold); color: var(--gold); text-transform: none; letter-spacing: 0; cursor: help; }
-  .slot.sw img { outline: 2px dashed var(--gold); outline-offset: 1px; }
-  .slot.op > img:not(.opaug) { box-shadow: 0 0 0 2px var(--gold), 0 0 10px rgba(232, 185, 74, .55); }
-  .slot.op.proj > img:not(.opaug) { box-shadow: 0 0 10px rgba(232, 185, 74, .55); outline: 2px dashed var(--gold); outline-offset: 1px; }
+  #bchgN { float: right; } .nchg { margin-left: 8px; font-size: 12px; font-weight: 700; line-height: 16px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); text-transform: none; letter-spacing: 0; cursor: help; }
+  .slot.sw:not(.nx):not(.own) > img:not(.opaug) { outline: 1px dashed var(--muted); outline-offset: 1px; }
   /* Past 100% crit: the order to sell the crit items you own in (overlay feed critSell, Nico 2026-12-04), 1 = sell first. */
   .slot .csell { position: absolute; top: -6px; left: -6px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; border: 1px solid var(--muted, #888); background: var(--bg, #000); color: var(--fg, #eee); font: 700 10px/14px system-ui, sans-serif; text-align: center; }
-  .slot .csell.first { border-color: var(--gold); color: var(--gold); }
-  .slot .opaug { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--gold); background: var(--bg, #000); }
+  .slot .csell.first { border-color: var(--bad); color: var(--bad); }
+  .slot .opaug { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--bg, #000); }
   .tip.lit { color: var(--gold); }
   @media (min-width: 1000px) { .slot { font-size: 11px; } }
   .offer .reroll { margin: 8px 2px 2px; }
@@ -1183,7 +1185,12 @@
     // Filters: the rarity chips (auto = the screen's rarity, as before) and the round chips (that round's cards).
     const want = bestRarity === "auto" ? tiers : bestRarity === "all" ? new Set() : new Set([bestRarity]);
     const inRound = bestRound ? roundCards[bestRound - 1] ?? new Set() : null;
-    const shown = ranked.filter((a) => !PENTA[a.id] && (!want.size || want.has(d.augments[a.id]?.[1] ?? "")) && (!inRound || inRound.has(a.id)));
+    // By the number each row shows (Nico 2026-12-22): the ranking puts a rarer augment first when two are within noise,
+    // which left a 77 above a 78 here. The cards on offer keep the ranking's order.
+    /** @param {CompRanked} a */
+    const numOf = (a) => (typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : a.deep);
+    const shown = ranked.filter((a) => !PENTA[a.id] && (!want.size || want.has(d.augments[a.id]?.[1] ?? "")) && (!inRound || inRound.has(a.id)))
+      .sort((a, b) => Number(!!a.conflict) - Number(!!b.conflict) || numOf(b) - numOf(a));
     // Thin data is labelled, never hidden (project rule): no real games on this champion = projected; a wide
     // standard error (over 4 win-rate points, about 150 games or fewer) = low sample.
     const seOf = new Map((d.champions?.[ck] ?? []).map((r) => [r[0], typeof r[4] === "number" ? r[4] : -1]));
@@ -1634,7 +1641,10 @@
     const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
     // Weapon of Destiny's item options, best first (shown below the Next list), while the augment is on offer or taken.
     // No pin needed here: the engine's next item leads the list, so its Weapon pick (destinyFirst) already does.
+    // After the pick, the numbers run high to low as in the Next list (Nico 2026-12-22); a score from an earlier patch isn't
+    // on this patch's scale, so those go last and say so (13 of 130 champions listed one above a higher number).
     const destinyOpts = weaponOptions(champ, k);
+    destinyOpts.splice(1, Infinity, ...destinyOpts.slice(1).sort((a, b) => Number(!!a.patch) - Number(!!b.patch) || (b.ds ?? -1) - (a.ds ?? -1)));
     /** @param {number} id @returns {{ score: number, how: string } | null} */
     const scoreOf = (id) => {
       if (fitBase == null) return null;
@@ -1671,7 +1681,7 @@
     if (!p.path.length) { box.innerHTML = `<p class="note">No build for this champion yet.</p>` + tip; return; }
     // One full six-item path (Nico, 2026-11-23): the core, then the 4th/5th/6th picks, as icons labelled with their
     // slot. A real swap (an augment's item, or a counter that passed its test) takes the slot it replaces, with a
-    // dashed gold ring; other lit situational items are options under the path. Owned items fade; next is ringed.
+    // thin dashed ring; other lit situational items are options under the path. Owned items fade; next is ringed in gold.
     /** @param {string} u */
     const src = (u) => (u.startsWith("http") ? u : SITE + u);
     const nextId = p.next[0] ? itemId(/** @type {string} */ (p.next[0].icon)) : -1;
@@ -1706,7 +1716,7 @@
       // reads as what to buy now, not as items you hold or the start
       return `<div class="deadshop" data-buy="${out.map((i) => i % 10000).join(",")}" title="${game.dead ? "Dead" : "Shop"}: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))})"><span class="lbl">${ico("up")} Buy now</span>${out.map(pic).join("")}</div>`;
     })();
-    const shown = p.path.map((it, i) => {
+    const pathShown = p.path.map((it, i) => {
       // engine 1.4.13 (swapsInPath): the swap is in the path itself, in the slot its buyers usually take it
       const sw = p.swaps.find((x) => x.replaces && itemId(/** @type {string} */ (x.item.icon)) === itemId(/** @type {string} */ (it.icon)));
       // The hover: the engine's tested "why it's best" line (Nico approved 2026-11-23) when there is one, else the slot reason.
@@ -1716,6 +1726,16 @@
       return sw ? { it, why: `${sw.why}\nInstead of ${/** @type {CompNamed} */ (sw.replaces).name}`, sw: true, does: false, tag: sw.label }
         : { it, why: r?.text ?? p.why[i] ?? "", sw: false, does: r?.kind === "does", tag: pen ? `${/only about/.test(p.why[i]) ? "Low" : "Vs"} ${/Enemy armor/.test(p.why[i]) ? "armor" : "MR"}` : "" };
     }).filter(({ it }) => { const k = itemId(it.icon ?? "") % 10000; if (seenIds.has(k)) return false; seenIds.add(k); return true; });
+    // The row reads left to right as you buy (Nico 2026-12-22: "sometimes an item is highlighted that isn't leftmost
+    // unbought which is confusing"): what you own, then the item to buy next, then the one after it, then the rest in
+    // the plan's order. The plan keeps each item in its usual slot, so its next buy (boots held back, a counter due
+    // now, a full-build swap) could sit past one you haven't bought: 91 of 161 recorded games.
+    const second = p.next[1]?.icon ? itemId(p.next[1].icon) : -1;
+    const rankOf = (/** @type {CompNamed} */ it) => {
+      const id = itemId(it.icon ?? "");
+      return owned.has(id) || (hasBoots && bootIds.has(id)) ? 0 : id === nextId ? 1 : id === second ? 2 : 3;
+    };
+    const shown = pathShown.map((x, i) => ({ x, i, r: rankOf(x.it) })).sort((a, b) => a.r - b.r || a.i - b.i).map(({ x }) => x);
     logShown("items", { path: shown.map(({ it, sw }) => (sw ? -1 : 1) * itemId(it.icon ?? "")), next: nextId, taken: getTaken(game) });
     /** @param {CompNamed} it */
     const state = (it) => {
@@ -1758,29 +1778,32 @@
     const tile = ({ it, why, sw, does, tag }) => {
       const boot = bootIds.has(itemId(/** @type {string} */ (it.icon)));
       const slotN = boot ? "Boots" : ord(++n);
-      const lbl = tag || slotN;
       const st = state(it);
+      // the one to buy says so; a swap there keeps its reason on hover
+      const lbl = st === " nx" ? "Next" : tag || slotN;
       // The item being built, in place (Nico 2026-11-24, as PC 1.26.9): arrow, gold ring, a bar for the parts you own.
       const nx = st === " nx";
       const bar = nx ? `<i class="pbar"><b data-style="width:${Math.round(partsOwned(itemId(it.icon ?? "")) * 100)}%"></b></i>` : "";
       // An item an augment you took put on the path (engine 1.4.71 opened; Nico 2026-12-04: "Rare items are too small
-      // in app"): a gold ring with that augment's icon on its corner, so it reads without hovering. Dashed when projected.
+      // in app"): that augment's icon on its corner, so it reads without hovering.
       const op = (p.opened ?? []).find((o) => o.id % 10000 === itemId(it.icon ?? "") % 10000);
       const opCls = op && st !== " own" ? ` op${op.projected ? " proj" : ""}` : "";
       const opBadge = op && opCls ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : "";
       const sn = sellN.get(itemId(it.icon ?? "") % 10000);
       const sell = sn ? `<b class="csell${sn === 1 ? " first" : ""}" title="${sn === 1 ? "Past 100% crit: sell this one first" : `Past 100% crit: sell order ${sn}`}">${sn}</b>` : "";
       const mv = movedIds.has(itemId(it.icon ?? "") % 10000) && st !== " own";
-      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}${mv ? " moved" : ""}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${mv ? `<b class="newb">New</b>` : ""}${bar}<span>${lbl}</span><em class="nm${Math.max(...it.name.split(/\s+/).map((w) => w.length)) >= 10 ? " long" : ""}">${esc(it.name)}</em></div>`;
+      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}${mv ? " moved" : ""}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why.replace(/^(\w+) item: players usually buy it \w+/, "Players usually buy it $1")}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${mv ? `<b class="newb">New</b>` : ""}${bar}<span>${lbl}</span><em class="nm${Math.max(...it.name.split(/\s+/).map((w) => w.length)) >= 10 ? " long" : ""}">${esc(it.name)}</em></div>`;
     };
+    // "4th item" as the row shows it; the changes are found in the plan's own order, so a row that only reads in another
+    // order after a buy isn't a change
     let bn = 0;
-    const plan = shown.map(({ it, sw }) => {
+    const slotOf = new Map(shown.map(({ it }) => [itemId(it.icon ?? "") % 10000, bootIds.has(itemId(it.icon ?? "")) ? "Boots" : `${ord(++bn)} item`]));
+    const plan = pathShown.map(({ it, sw }) => {
       const id = itemId(it.icon ?? "") % 10000;
-      const boot = bootIds.has(itemId(it.icon ?? ""));
       pathNames.set(id, it.name);
       const swp = sw ? p.swaps.find((x) => itemId(/** @type {string} */ (x.item.icon)) % 10000 === id) : undefined;
       const op = (p.opened ?? []).find((o) => o.id % 10000 === id);
-      return { id, name: it.name, slot: boot ? "Boots" : `${ord(++bn)} item`,
+      return { id, name: it.name, slot: slotOf.get(id) ?? "",
         /** @param {number[]} prevTaken */
         why: (prevTaken) => {
           const fresh = getTaken(/** @type {CompGame} */ (game)).find((a) => !prevTaken.includes(a));
@@ -1813,10 +1836,10 @@
     const recent = changes.filter((c) => nowT - c.t < CHANGE_SHOW && !owned.has(c.to));
     /** @param {typeof changes[number]} c */
     const changeLine = (c) => `${clock(c.t)} ${c.slot}: ${c.toName}${c.fromName ? ` instead of ${c.fromName}` : ""} (${c.why})`;
-    const changed = recent.length ? `<div class="cue gold bchg" title="${esc(["Build changed:", ...recent.map(changeLine)].join("\n"))}"><b class="newb">New</b> ${recent.slice(-2).map((c) => `${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}${c.aug != null ? ` ${augIco(c.aug)}` : ""}`).join(" ")}</div>` : "";
+    const changed = recent.length ? `<div class="cue blue bchg" title="${esc(["Build changed:", ...recent.map(changeLine)].join("\n"))}"><b class="newb">New</b> ${recent.slice(-2).map((c) => `${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}${c.aug != null ? ` ${augIco(c.aug)}` : ""}`).join(" ")}</div>` : "";
     const head = document.getElementById("bchgN");
     // the slots' "New" chips hide while the card's "N changes" count shows (Nico 2026-12-19: about 10 after-game
-    // reports had them drawn over each other); the changed slots keep their gold glow, and the cue keeps its "New"
+    // reports had them drawn over each other); the changed slots keep their blue ring, and the cue keeps its "New"
     head?.closest(".card")?.classList.toggle("counted", changes.length > 0);
     if (head) head.innerHTML = changes.length ? `<span class="nchg" title="${esc(["Build changes this game:", ...changes.map(changeLine)].join("\n"))}">${changes.length} change${changes.length > 1 ? "s" : ""}</span>` : "";
     // the same log as a dropdown under the full build (Nico 12-08: "a dropdown under the full build that logs what
@@ -1903,7 +1926,7 @@
       const opts = destinyOpts;
       if (!opts.length) return "";
       const onOffer = !getTaken(game).includes(WOD);
-      const line = (/** @type {{ item: CompNamed, v: number | null, ds?: number, games?: number, patch?: string }} */ o, /** @type {number} */ j) => `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${o.item.name}${o.v != null ? `\nSimulated gain ${o.v.toFixed(1)} pts against this enemy team (estimated): the order` : ""}${typeof o.ds === "number" ? `\nDeepScore ${o.ds} (${deepTier(o.ds)}) as players' Weapon on ${champ?.name ?? "this champion"}${o.games ? `, ${o.games.toLocaleString("en-US")} games` : ""}${o.patch ? ` (patch ${o.patch}: this patch's table doesn't list it, so the pick comes from the newest patch's)` : ""}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(o.item.icon ?? "")}" alt="" data-drop><span class="nm">${esc(o.item.name)}</span>${j ? "" : `<em class="tg pl">Weapon pick</em>`}${typeof o.ds === "number" ? `<span class="ds ${tierCls(o.ds)}">${o.ds}</span>` : ""}</li>`;
+      const line = (/** @type {{ item: CompNamed, v: number | null, ds?: number, games?: number, patch?: string }} */ o, /** @type {number} */ j) => `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${o.item.name}${o.v != null ? `\nSimulated gain ${o.v.toFixed(1)} pts against this enemy team (estimated): the order` : ""}${typeof o.ds === "number" ? `\nDeepScore ${o.ds} (${deepTier(o.ds)}) as players' Weapon on ${champ?.name ?? "this champion"}${o.games ? `, ${o.games.toLocaleString("en-US")} games` : ""}${o.patch ? ` (patch ${o.patch}: this patch's table doesn't list it, so the pick comes from the newest patch's)` : ""}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(o.item.icon ?? "")}" alt="" data-drop><span class="nm">${esc(o.item.name)}</span>${j ? "" : `<em class="tg pl">Weapon pick</em>`}${o.patch ? `<em class="tg old">Older patch</em>` : typeof o.ds === "number" ? `<span class="ds ${tierCls(o.ds)}">${o.ds}</span>` : ""}</li>`;
       const byReal = opts.some((o) => typeof o.ds === "number");
       return `<div class="rank"><div class="rankh" title="${byReal ? "Items players make their Weapon on this champion, the build's pick first, then by DeepScore in real games with the augment." : "Items Weapon of Destiny can upgrade for you, best first: players' best Weapon items, ordered by the simulator against this game's enemy team (estimated). The number is each item's DeepScore as players' Weapon on this champion."} The first Legendary you finish becomes the Weapon.">${onOffer ? "If you take Weapon of Destiny" : "Weapon of Destiny, best first"}</div><ol>${opts.slice(0, 6).map(line).join("")}</ol></div>`;
     })();

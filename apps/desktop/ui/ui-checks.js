@@ -286,6 +286,9 @@
     const owned = slots.filter((s) => s.classList.contains("own")).length;
     if (nx.length > 1) confused.push(`${nx.length} items are ringed as the one to build next`);
     if (nx.some((s) => s.classList.contains("own"))) confused.push("The item ringed as next is one I already own");
+    // The row reads left to right as I buy (Nico 2026-12-22): the ringed item is the first one I don't own.
+    const firstOpen = slots.find((s) => !s.classList.contains("own"));
+    if (nx.length === 1 && firstOpen && firstOpen !== nx[0]) confused.push("The item ringed as next isn't the first one I haven't bought");
     const buyNow = [...doc.querySelectorAll("#items .cue")].filter(visible).some((c) => /^Buy now$/i.test(text(c)));
     if (buyNow && !nx.length) confused.push('"Buy now" shows but no item is ringed to buy');
     const imgOf = (/** @type {Element} */ s) => s.querySelector("img")?.getAttribute("src") ?? "";

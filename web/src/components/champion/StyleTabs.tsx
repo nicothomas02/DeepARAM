@@ -99,7 +99,7 @@ export default function StyleTabs({ tabs, param, open, other }: { tabs: BuildTab
     <div className="cp-style-tabs" ref={root} data-on={tabs[on]?.key} onClick={goto}>
       <div className="cp-style-tablist" role="tablist">
         {tabs.map((t, i) => (
-          <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}`} data-style={t.style ?? undefined} hidden={!more && !shown.has(t.key) && i !== on}>
+          <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}${i === 0 && tabs.length > 1 && (tabs[1].score ?? -1) > (t.score ?? -1) ? " cp-tab-lead" : ""}`} data-style={t.style ?? undefined} hidden={!more && !shown.has(t.key) && i !== on}>
             {t.needs && t.needs.augments.length > 0 && <NeedsMark needs={t.needs} tab={t.key} />}
             <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} aria-controls={`build-panel-${t.key}`} onClick={() => pick(i)}>
               {t.style && STYLE_ICON[t.style] && (
