@@ -359,6 +359,11 @@
   "on": true,
   "why": "An item a held augment opens in place of a planned 4th-6th item (augmentOpens) takes that item's slot, and the planned item becomes the slot's option, as critCap and stickToType already swap a later slot. Before, the opened item went in right after the core while the planned item kept its slot, so the path's last item fell off: Enchanting Butterflies' Dawncore for Nami's 5th item (Imperial Mandate) pushed out her 6th, Staff of Flowing Water (2026-12-07)."
  },
+ "headlinerAnvils": {
+  "source": "data",
+  "on": true,
+  "why": "In a True Damage game (the headliner's takedowns and turrets drop Stat Anvils) each augment card adds what those anvils make it worth (Nico 2026-12-22: 'True Damage provides anvils making stat conversion augments more valuable including Protein Shake'). Match data never names the headliner, but Stats!, Stats on Stats! and Stats on Stats on Stats! hand out the same anvils (2, 3 and 4: AmountOfStatAnvils, kiwi.bin), so an augment's real-game lift next to them (win-rate points over the two added up, each champion centered on its own mean pair lift, champions pooled, patches 16.23 + 16.24) per anvil, shrunk toward 0 (empirical Bayes, prior fitted on all 208 augments), times the 2.28 extra anvils a True Damage game gave in the owner app's anvil log (19 True Damage games vs 91 with other headliners), is the card's shift (web/src/data/headliner-anvils.json, research/headliners/true_damage_anvils.py; values under 0.1 points dropped). Largest: Armored Impact +1.9, Enchanting Butterflies +0.7, Protein Shake +0.6; Tank Engine -0.7. Only once the app has read the headliner; holding a Stats augment is a pair, not this rule. Correlated, estimated."
+ },
  "styleAugShift": {
   "source": "assumption",
   "on": true,
