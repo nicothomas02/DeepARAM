@@ -1,9 +1,9 @@
 {
  "patch": "16.24",
- "built": "2026-12-20",
+ "built": "2026-12-22",
  "checks": {
   "loops": 3,
-  "gap": 47,
+  "gap": 46,
   "sim": 17,
   "wasted": 0,
   "kitchen": 27
@@ -1116,21 +1116,6 @@
    "items": [],
    "theory": "At least 93% of champions get Back To Basics, Twin Fire, Erosion, With Haste and Bread And Jam, but Vayne has never been seen taking them, even though Vayne is picked often.",
    "test": "Play Vayne and watch your augment choices. If they never show up, Riot has left them out for Vayne. If that doesn't look like it's on purpose, it's worth reporting.",
-   "status": "to_test"
-  },
-  {
-   "id": "gap-Velkoz",
-   "kind": "gap",
-   "title": "Vel'Koz never gets Brass Blast",
-   "champions": [
-    "Velkoz"
-   ],
-   "augments": [
-    3071
-   ],
-   "items": [],
-   "theory": "At least 98% of champions get Brass Blast, but Vel'Koz has never been seen taking it, even though Vel'Koz is picked often.",
-   "test": "Play Vel'Koz and watch your augment choices. If it never shows up, Riot has left it out for Vel'Koz. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {

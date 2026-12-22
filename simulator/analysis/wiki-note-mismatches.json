@@ -674,7 +674,7 @@
    "note": "This virtual cap is 60%-55.5% Tenacity based on channel time beyond 1 second. Every value below this cap will lower the CC duration with no diminished returns."
   },
   {
-   "key": "8ab9319c49e3",
+   "key": "67253d9b1a18",
    "kind": "champion",
    "owner": "Sion",
    "where": "Q Decimating Smash",
@@ -682,7 +682,7 @@
    "not_in_data": [
     "2 seconds"
    ],
-   "note": "Body Slam, Shadow Dash and Vault Breaker will set the ability cooldown to 2 seconds, even in a short window after the ability has sucessfully released."
+   "note": "Body Slam[https://imgur.com/a/gragas-e-refund-sionq-ZqYFcGR], Shadow Dash[https://imgur.com/a/shen-e-refund-sion-q-CYXmv4f] and Vault Breaker[https://imgur.com/a/vi-q-refunding-sion-q-hjl9nyn] will set the ability cooldown to 2 seconds, even in a short window after the ability has sucessfully released."
   },
   {
    "key": "aac8db77638a",
