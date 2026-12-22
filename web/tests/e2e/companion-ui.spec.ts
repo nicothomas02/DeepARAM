@@ -490,6 +490,17 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(both.some((c) => /"Blade Waltz" says both Take and Reroll/.test(c))).toBe(true);
   });
 
+  // Nico 2026-12-22: "sometimes an item is highlighted that isn't leftmost unbought which is confusing"
+  test("the item ringed as next is the first one not bought yet", async ({ page }) => {
+    const confusedBy = async (slots: string[]) => {
+      await page.setContent(`<main><section id="items"><div class="path">${slots.map((c, i) => `<div class="slot ${c}"><img src="/icons/items/${3001 + i}.png" alt=""><span>x</span></div>`).join("")}</div></section></main>`);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      return (await read(page)).confused.filter((c) => /first one I haven't bought/.test(c));
+    };
+    expect(await confusedBy(["own", "nx", "", ""])).toEqual([]);
+    expect(await confusedBy(["own", "", "nx", ""])).toHaveLength(1);
+  });
+
   // Site sweep 2026-12-06: names split into one element per word ("Infinity" of "Infinity Edge"), two names on their
   // own lines ("Double Tap" over "Tap Dancer") and a name that repeats on purpose ("Take'em Down Down Down") were
   // flagged, and so was the call "Take Take'em Down Down Down now" (ui-flags, 2026-12-19). Real junk and a real doubled

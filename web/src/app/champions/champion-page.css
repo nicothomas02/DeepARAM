@@ -2390,6 +2390,20 @@ button.cp-avoid-tag {
   background: var(--accent-soft, rgba(127, 127, 255, 0.18));
   border-color: var(--accent, #7f7fff);
 }
+/* The build the page picks leads even when another tab scores higher (its reason is on the tab's marks): a line after it
+   parts "our pick" from the rest, which run high to low (Nico 2026-12-22: numbers out of order read as a mistake). */
+.cp-style-tablist .cp-tab-lead {
+  position: relative;
+  margin-right: 0.9rem;
+}
+.cp-style-tablist .cp-tab-lead::after {
+  content: "";
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  right: -0.7rem;
+  border-right: 1px solid var(--line, rgba(127, 127, 127, 0.35));
+}
 .cp-style-tablist .cp-tab > button[role="tab"] {
   font: inherit;
   font-size: 14px;
