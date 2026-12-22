@@ -6,7 +6,7 @@
 // count an enemy Viego as a second copy of his victim. The name seen on the most game-clock ticks wins; a short
 // possession never outvotes the rest of the game. Skill levels stay at their highest seen and don't move while
 // possessed (Viego's borrowed abilities, Sylas's stolen R). A clock that runs back past 30 s is a new game.
-const __steady = { t: -1, names: new Map(), skills: null };
+const __steady = { t: -1, names: new Map(), shared: new Set(), skills: null };
 // rawChampionName is "game_character_displayname_<Alias>", but Seraphine's is "Character_Seraphine_Name" (and Aatrox
 // had another shape too: both read as no champion in all 29 lobbies they were in, before 2026-12-22). Else the champion
 // in rawSkinName ("game_character_skin_displayname_<Alias>_<n>"). Same rule as ingame.rs row_alias.
@@ -26,17 +26,26 @@ const playerKey = (p) => String(p?.riotId || p?.summonerName || "");
 function steadyTick(data, players) {
   const t = data?.gameData?.gameTime;
   if (typeof t !== "number" || t === __steady.t) return;
-  if (t + 30 < __steady.t) { __steady.names = new Map(); __steady.skills = null; }
+  if (t + 30 < __steady.t) { __steady.names = new Map(); __steady.shared = new Set(); __steady.skills = null; }
   __steady.t = t;
+  // two players with one Riot ID: each keeps its raw champion (pooled, both showed the alphabetically first all game:
+  // Janna twice and no Varus, 5697503502). Same rule as companion.rs Steady.
+  const keys = new Set();
+  for (const p of players) {
+    const key = playerKey(p);
+    if (key && keys.has(key)) { __steady.shared.add(key); __steady.names.delete(key); }
+    keys.add(key);
+  }
   for (const p of players) {
     const key = playerKey(p), name = champAlias(p.rawChampionName, p);
-    if (!key || !name) continue;
+    if (!key || !name || __steady.shared.has(key)) continue;
     const seen = __steady.names.get(key) ?? new Map();
     seen.set(name, (seen.get(name) ?? 0) + 1);
     __steady.names.set(key, seen);
   }
 }
 function steadyChamp(p) {
+  if (__steady.shared.has(playerKey(p))) return champAlias(p.rawChampionName, p);
   const seen = __steady.names.get(playerKey(p));
   let best = champAlias(p.rawChampionName, p), top = 0;
   if (seen) for (const [name, n] of seen) if (n > top) { best = name; top = n; }
