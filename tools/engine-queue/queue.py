@@ -21,6 +21,7 @@ message) where one is needed; it lets a flagged change or a snapshot re-pin thro
   queue.py prepare PR             -> run inside the pull request's checkout (the workflow's prepare job)
   queue.py live VERSION SHA       -> waits for the site to serve VERSION and compares the WebAssembly to SHA's
 """
+import base64
 import io
 import json
 import os
@@ -261,15 +262,30 @@ def gate_step(pr, head, base_main, token):
         return "wait"
     if run["conclusion"] != "success":
         return block(pr, "claude", f"The before/after check failed to run (DeepARAM-PC run {run['id']}).")
-    arts = api(f"repos/{PC_REPO}/actions/runs/{run['id']}/artifacts", token=token)["artifacts"]
-    blob = api(f"repos/{PC_REPO}/actions/artifacts/{arts[0]['id']}/zip", token=token, raw=True)
-    z = zipfile.ZipFile(io.BytesIO(blob))
-    md = z.read("before-after.md").decode()
-    verdict = json.loads(z.read("before-after.json"))["verdict"]
+    md, verdict = gate_result(run["id"], token)
+    if md is None:
+        return block(pr, "claude", f"The before/after check ran but left no result to read (DeepARAM-PC run {run['id']}).")
     comment(pr, md + f"\n\nBase `{base_used}`, head `{head[:12]}`. Verdict **{verdict}**: "
             + ("merging on green." if verdict == "OK" else "this needs Nico's OK (`queue-approved`) to merge."))
     set_status(head, CTX_GATE, "success" if verdict == "OK" else "failure", f"before/after {verdict}")
     return "ok" if verdict == "OK" else "flag"
+
+
+def gate_result(run_id, token):
+    """The before/after summary (markdown, verdict) from the run's artifact, else from its log. The run prints both files
+    base64-encoded in its log because an artifact upload fails once the account's free Actions storage for the month is
+    used up (2026-12-22: PR 1448's check passed twice but its upload hit the quota); logs don't count against it."""
+    arts = api(f"repos/{PC_REPO}/actions/runs/{run_id}/artifacts", token=token)["artifacts"]
+    if arts:
+        z = zipfile.ZipFile(io.BytesIO(api(f"repos/{PC_REPO}/actions/artifacts/{arts[0]['id']}/zip", token=token, raw=True)))
+        return z.read("before-after.md").decode(), json.loads(z.read("before-after.json"))["verdict"]
+    for job in api(f"repos/{PC_REPO}/actions/runs/{run_id}/jobs", token=token)["jobs"]:
+        log = api(f"repos/{PC_REPO}/actions/jobs/{job['id']}/logs", token=token, raw=True).decode(errors="replace")
+        js = re.search(r"BEFORE_AFTER_JSON_B64=([A-Za-z0-9+/=]+)", log)
+        mds = re.search(r"BEFORE_AFTER_MD_B64=([A-Za-z0-9+/=]+)", log)
+        if js and mds:
+            return base64.b64decode(mds.group(1)).decode(), json.loads(base64.b64decode(js.group(1)))["verdict"]
+    return None, None
 
 
 def decide():
