@@ -23,6 +23,11 @@ int main() {
   CHECK(is(headliner_from_line("KDA is here tonight"), nullptr));
   CHECK(is(headliner_from_line("Archmage"), nullptr));
   CHECK(is(headliner_from_line("Kda1"), nullptr));
+  // OCR lines from Sivir 2026-12-21 (game 5703326538) and the game's own spelling
+  CHECK(is(headliner_from_line("La Ilusi\xC3\xB6n Renata Glasc"), "La Ilusion"));
+  CHECK(is(headliner_from_line("La Ilusi\xC3\xB3n Sivir"), "La Ilusion"));
+  CHECK(is(headliner_from_line("La Ilusion"), "La Ilusion"));
+  CHECK(is(headliner_from_line("La Ilusi6n Cassiopeia"), "La Ilusion"));
   {
     HeadlinerDetector d;
     d.lines({"45 vs 42", "COLLECT ALL CARDS", "REWARD"});

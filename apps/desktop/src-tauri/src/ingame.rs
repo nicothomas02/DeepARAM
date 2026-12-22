@@ -850,7 +850,7 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         s.dead = dead;
         let was = s.headliner.name;
         s.headliner.top_level(top);
-        if let Some(lines) = &hud {
+        if let (Some(lines), true) = (&hud, s.game_time >= crate::headliner::ANNOUNCE_FROM) {
             s.headliner.lines(lines.iter().map(|l| l.text.as_str()));
         }
         let now = clock(&s);
@@ -1168,7 +1168,7 @@ fn scan(app: &AppHandle) {
         if let Some(r) = &read {
             s.headliner.cards(&r.ids);
         }
-        if let (Some(lines), true) = (&texts, s.track.window) {
+        if let (Some(lines), true) = (&texts, s.track.window && s.game_time >= crate::headliner::ANNOUNCE_FROM) {
             s.headliner.lines(lines.iter().map(String::as_str));
         }
         if s.headliner.name != was {

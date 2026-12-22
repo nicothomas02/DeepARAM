@@ -55,15 +55,41 @@ size_t hl_distance(const std::string& a, const std::string& b) {
 
 bool starts_with(const std::string& s, const std::string& p) { return s.compare(0, p.size(), p) == 0; }
 
+// A Latin letter with an accent (UTF-8, U+00C0-U+00FF) as its plain letter, before norm: the game writes "La Ilusión"
+// and the OCR reads "Ilusión" or "Ilusiön" (Sivir 2026-12-21), as headliner.rs's fold.
+std::string fold(std::string_view s) {
+  static const char* map =  // U+00C0..U+00FF
+      "AAAAAAACEEEEIIII" "DNOOOOO*OUUUUYTs" "aaaaaaaceeeeiiii" "dnooooo/ouuuuyty";
+  std::string out;
+  for (size_t i = 0; i < s.size(); ++i) {
+    unsigned char c = static_cast<unsigned char>(s[i]);
+    if ((c == 0xC3) && i + 1 < s.size()) {
+      unsigned char d = static_cast<unsigned char>(s[i + 1]);
+      if (d >= 0x80 && d <= 0xBF) {
+        out += map[d - 0x80 + 0x00];
+        ++i;
+        continue;
+      }
+    }
+    out += static_cast<char>(c);
+  }
+  return out;
+}
+
 }  // namespace
 
+// n starts with a, or (9 letters or more) with a and one letter misread (Cassiopeia 2026-12-14: "La Ilusi6n")
+static bool starts_like(const std::string& n, const std::string& a) {
+  return starts_with(n, a) || (a.size() >= 9 && n.size() >= a.size() && hl_distance(n.substr(0, a.size()), a) <= 1);
+}
+
 const char* headliner_from_line(std::string_view text) {
-  std::string n = norm(text);
+  std::string n = norm(fold(text));
   if (starts_with(n, "collectallcards") || hl_distance(n, "collectallcards") <= 2) return "K/DA";
   if (starts_with(n, "collectcoins")) return "Arcade";
   for (const Hl& h : headliners())
     for (const auto& a : h.aliases)
-      if (a.size() >= 7 && starts_with(n, a) && n.size() <= a.size() + 14) return h.name;
+      if (a.size() >= 7 && starts_like(n, a) && n.size() <= a.size() + 14) return h.name;
   if (n.size() < 3 || n.size() > 16) return nullptr;
   for (const Hl& h : headliners())
     for (const auto& a : h.aliases)

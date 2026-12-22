@@ -35,9 +35,30 @@ const HEADLINERS: &[(&str, &str, &[&str])] = &[
 /// Pentakill's own augment cards (client ids): only that headliner offers them.
 const PENTAKILL_CARDS: [i64; 4] = [3170, 3171, 3172, 3173];
 
+/// Lowercase letters and digits only, accents dropped: the game writes "La Ilusión" and the OCR reads it as "Ilusión"
+/// or "Ilusiön" (Sivir 2026-12-21: "La Ilusiön Renata Glasc" all game, never matched "lailusion").
 fn norm(s: &str) -> String {
-    s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
+    s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).map(fold).collect()
 }
+
+/// A Latin letter with an accent as its plain letter.
+fn fold(c: char) -> char {
+    match c {
+        'à' | 'á' | 'â' | 'ã' | 'ä' | 'å' => 'a',
+        'ç' => 'c',
+        'è' | 'é' | 'ê' | 'ë' => 'e',
+        'ì' | 'í' | 'î' | 'ï' => 'i',
+        'ñ' => 'n',
+        'ò' | 'ó' | 'ô' | 'õ' | 'ö' => 'o',
+        'ù' | 'ú' | 'û' | 'ü' => 'u',
+        'ý' | 'ÿ' => 'y',
+        _ => c,
+    }
+}
+
+/// Game time (s) before which no announcement can be on screen: a read then is a frame left from the game before
+/// (shadow reader, Sivir 2026-12-21: "Pentakill" at 0.2 s, the game before's headliner, then La Ilusion all game).
+pub const ANNOUNCE_FROM: f64 = 3.0;
 
 fn distance(a: &str, b: &str) -> usize {
     let (a, b): (Vec<char>, Vec<char>) = (a.chars().collect(), b.chars().collect());
@@ -55,6 +76,12 @@ fn distance(a: &str, b: &str) -> usize {
     prev[b.len()]
 }
 
+/// `n` starts with `a`, or (9 letters or more) with `a` and one letter misread (Cassiopeia 2026-12-14: "La Ilusi6n").
+fn starts_like(n: &str, a: &str) -> bool {
+    let k = a.chars().count();
+    n.starts_with(a) || (k >= 9 && n.chars().count() >= k && distance(&n.chars().take(k).collect::<String>(), a) <= 1)
+}
+
 /// The headliner a text line names, when the line is (almost) only that name. Short names (K/DA, Disco) must match
 /// exactly; longer ones allow one misread letter (two from 10 letters).
 pub fn from_line(text: &str) -> Option<&'static str> {
@@ -69,7 +96,7 @@ pub fn from_line(text: &str) -> Option<&'static str> {
     // the start announcement's title, "<band> <champion>" ("Bit Rush Riven", top left): a long band name first
     if let Some((_, name, _)) = HEADLINERS
         .iter()
-        .find(|(_, _, aliases)| aliases.iter().any(|a| a.len() >= 7 && n.starts_with(a) && n.len() <= a.len() + 14))
+        .find(|(_, _, aliases)| aliases.iter().any(|a| a.len() >= 7 && starts_like(&n, a) && n.len() <= a.len() + 14))
     {
         return Some(name);
     }
@@ -164,6 +191,15 @@ mod tests {
         assert_eq!(from_line("KDA is here tonight"), None);
         assert_eq!(from_line("Archmage"), None);
         assert_eq!(from_line("Kda1"), None);
+    }
+
+    #[test]
+    fn la_ilusion_with_its_accent() {
+        // OCR lines from Sivir 2026-12-21 (game 5703326538) and the game's own spelling
+        assert_eq!(from_line("La Ilusiön Renata Glasc"), Some("La Ilusion"));
+        assert_eq!(from_line("La Ilusión Sivir"), Some("La Ilusion"));
+        assert_eq!(from_line("La Ilusion"), Some("La Ilusion"));
+        assert_eq!(from_line("La Ilusi6n Cassiopeia"), Some("La Ilusion"));
     }
 
     #[test]

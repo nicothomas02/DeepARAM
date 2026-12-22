@@ -442,7 +442,7 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     was_dead = dead;
     const char* was = hl.name;
     hl.top_level(top_lvl);
-    if (!strip.empty()) hl.lines(strip);
+    if (!strip.empty() && game_time >= ANNOUNCE_FROM) hl.lines(strip);
     if (hl.name != was)
       emit(ReaderEvent::Kind::Headliner, now,
            "{\"t\":" + num(now) + ",\"headliner\":[" + json::quote(hl.name) + "," + json::quote(hl.how) + "]}");
@@ -684,7 +684,7 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     last_read = now;
     const char* was = hl.name;
     if (read) hl.cards(read->ids);
-    if (read && track.window) hl.lines(texts);
+    if (read && track.window && game_time_now >= ANNOUNCE_FROM) hl.lines(texts);
     if (hl.name != was)
       emit(ReaderEvent::Kind::Headliner, now,
            "{\"t\":" + num(now) + ",\"headliner\":[" + json::quote(hl.name) + "," + json::quote(hl.how) + "]}");
