@@ -524,7 +524,41 @@ def test_augment_items_keep_clear_shifts_biggest_first():
     assert m.shifted(base, rows) == [[12, 0.20, 0.0], [10, 0.40, 0.30]]
 
 
-@pytest.mark.parametrize("folder", ["augment_pairs", "augment_items"])
+# Synergies the app has no rule for and rules real games contradict (data/cn/synergy_leads.py, Nico 2026-12-22).
+def _leads():
+    return load_module("data/cn/synergy_leads.py", "deeparam_cn_synergy_leads")
+
+
+def test_synergy_leads_center_each_champion_and_pool_over_champions():
+    m = _leads()
+    n = 30
+    perf = {"champions": {str(c): {"win_rate": 0.5, "augments": [[a, 90_000, 0.0, 0, 0] for a in range(n)]} for c in range(5)}}
+    rows = [[a, b, 4000, 0.58 if (a, b) == (0, 1) else 0.52, 0, 0] for a in range(n) for b in range(a + 1, n)]
+    table = m.lifts({"champions": {str(c): rows for c in range(5)}}, perf)
+    lift = {(a, b): x for a, b, x, *_ in m.pooled(table)}
+    assert lift[(0, 1)] == pytest.approx(6, abs=0.1)  # +8 less the +2 every pair shows
+    assert lift[(2, 3)] == pytest.approx(0, abs=0.1)
+    assert m.pooled({(0, 1): {str(c): (5.0, 1.0, 900) for c in range(m.MIN_CHAMPIONS - 1)}}) == []
+
+
+def test_synergy_leads_need_two_patches_no_rule_and_no_review():
+    m = _leads()
+    row = lambda a, b, lift, se=0.2: [a, b, lift, se, 10, 9000]
+    new = [row(1, 2, 3), row(1, 3, 3), row(1, 4, 3), row(1, 5, -3), row(1, 6, -2), row(1, 7, 2), row(1, 8, 3), row(1, 3170, 9)]
+    old = [row(1, 2, 3), row(1, 3, -3), row(1, 4, 3), row(1, 5, -3), row(1, 6, -2), row(1, 7, 2), row(1, 3170, 9)]
+    got = m.find_leads(new, old, {(1, 6): 12, (1, 7): 12}, {(1, 6), (1, 7)}, {"1-4": "shown"}, {1: "One", 2: "Two"})
+    assert [r["names"] for r in got["missing"]["top"]] == [["One", "Two"]]
+    assert [r["b"] for r in got["clash"]["top"]] == [5]
+    assert [(r["b"], r["app_champions"]) for r in got["wrong_rules"]["top"]] == [(6, 12)]
+
+
+def test_synergy_leads_count_only_champions_whose_own_games_dont_already_drop_the_rule():
+    m = _leads()
+    rule = [{"a": 2, "b": 1, "points": 1}, {"a": 3, "b": 1, "points": -1}]
+    assert dict(m.app_points({"10": rule, "11": rule}, {"10": [[1, 2, 5000, 0.4, 0.5, -0.1]]})) == {(1, 2): 1}
+
+
+@pytest.mark.parametrize("folder", ["augment_pairs", "augment_items", "synergy_leads"])
 def test_augment_pair_and_item_files_stay_small(folder):
     for path in glob.glob(os.path.join(REPO, "data", "cn", folder, "*.json")):
         assert os.path.getsize(path) < 1_500_000, path  # read into the site build; the raw fetch is ~25 MB
