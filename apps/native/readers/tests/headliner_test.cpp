@@ -23,6 +23,11 @@ int main() {
   CHECK(is(headliner_from_line("KDA is here tonight"), nullptr));
   CHECK(is(headliner_from_line("Archmage"), nullptr));
   CHECK(is(headliner_from_line("Kda1"), nullptr));
+  // OCR lines from Sivir 2026-12-21 (game 5703326538) and the game's own spelling
+  CHECK(is(headliner_from_line("La Ilusi\xC3\xB6n Renata Glasc"), "La Ilusion"));
+  CHECK(is(headliner_from_line("La Ilusi\xC3\xB3n Sivir"), "La Ilusion"));
+  CHECK(is(headliner_from_line("La Ilusion"), "La Ilusion"));
+  CHECK(is(headliner_from_line("La Ilusi6n Cassiopeia"), "La Ilusion"));
   {
     HeadlinerDetector d;
     d.lines({"45 vs 42", "COLLECT ALL CARDS", "REWARD"});
@@ -36,15 +41,20 @@ int main() {
     d.cards({1001, 3171, 1002});
     CHECK(is(d.name, "Pentakill"));
     HeadlinerDetector e;
-    e.top_level(19);
+    e.levels({19, 18, 17});
     CHECK(is(e.name, nullptr));
-    e.top_level(20);
+    e.levels({21, 19, 19, 18, 18, 17, 17, 16, 16, 15});  // HEARTSTEEL: one K'Sante sticker holder
+    CHECK(is(e.name, nullptr));
+    e.levels({20, 20, 18});
     CHECK(is(e.name, "Superfans"));
+    HeadlinerDetector f;
+    f.levels({19, 19, 19, 19, 19, 18});
+    CHECK(is(f.name, "Superfans"));
   }
   {
     HeadlinerDetector d;
     d.lines({"Debonair"});
-    d.top_level(20);
+    d.levels({20, 21});
     CHECK(is(d.name, "Debonair"));
   }
   return done("headliner");
