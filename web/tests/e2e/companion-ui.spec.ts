@@ -378,32 +378,38 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
-  test("Next list: a Mayhem-only item shows its DeepScore, never \"too few games\"", async ({ page, baseURL, request }) => {
-    // Hubris, Rite of Ruin and Sword of Blossoming Dawn are keyed by their full id in the feed (126697...) and were
-    // looked up by their base id, so they showed a dash on every champion (2026-12-22).
+  test("Next list: planned item first, scores never rise down the list, Mayhem-only items have one", async ({ page, baseURL, request }) => {
+    // Nico 2026-12-22: "sorted with best fitting one in build ... DeepScore to be descending". Also that day: Hubris, Rite
+    // of Ruin and Sword of Blossoming Dawn (keyed by their full id in the feed) showed a dash on every champion.
     const errors = await openCompanion(page, baseURL!, true);
     type W = { showGame: (g: unknown) => void };
     const overlay = await (await request.get("/data/overlay.json")).json();
-    type C = { id: string; itemScores?: Record<string, number>; later?: { name: string; icon?: string }[] };
-    const cases = (overlay.champions as C[]).flatMap((c) => (c.later ?? []).flatMap((x) => {
-      const id = Number(/(\d+)\.\w+$/.exec(x.icon ?? "")?.[1] ?? 0) % 10000;
-      const key = Object.keys(c.itemScores ?? {}).find((k) => Number(k) >= 10000 && Number(k) % 10000 === id);
-      return key ? [{ champ: c.id, item: x.name, ds: c.itemScores![key] }] : [];
-    }));
-    expect(cases.length, "champions with a Mayhem-only item among their options").toBeGreaterThan(5);
-    let seen = 0;
+    type C = { id: string; itemScores?: Record<string, number>; items?: { id?: number; icon?: string }[] };
+    const champs = (overlay.champions as C[]).filter((c) => c.itemScores);
+    const mayhem = champs.filter((c) => Object.keys(c.itemScores!).some((k) => Number(k) >= 100000)).slice(0, 12);
+    const list = [...new Set([...mayhem, ...champs.filter((c) => [...OWNER_CHAMPS, "Riven", "Akali", "Vayne"].includes(c.id))])];
+    expect(mayhem.length, "champions with a Mayhem-only item").toBeGreaterThan(5);
     const bad: string[] = [];
-    for (const c of cases.slice(0, 25)) {
-      await page.evaluate((x) => (window as unknown as W).showGame(x), { champ: c.champ, t: 420, level: 7, skills: [3, 2, 1], kda: [0, 0, 0], headliner: null, enemies: [], allies: [], items: [], dead: true, gold: 1800 });
-      if (c === cases[0]) await page.locator("#items .rk").first().waitFor({ timeout: 90_000 }); // the site's data is in
-      await settle(page);
-      const rows = await page.locator("#items .rk").evaluateAll((ls) => ls.map((l) => ({ text: l.querySelector(".nm")?.textContent ?? "", ds: l.querySelector(".ds")?.textContent ?? "" })));
-      const row = rows.find((r) => r.text.includes(c.item));
-      if (!row) continue; // past the list's six rows, or on the path
-      seen++;
-      if (row.ds !== String(c.ds)) bad.push(`${c.champ}: ${c.item} shows "${row.ds}", not ${c.ds}`);
+    let extra = 0, named = 0;
+    for (const [n, c] of list.entries()) {
+      // the first legendary and boots bought, so the list plans the second
+      const first = (c.items ?? []).map((x) => (x.id ?? 0) % 10000).filter((i) => i && !BOOTS.has(i))[0];
+      for (const items of [[], [first, 3020]]) {
+        await page.evaluate((x) => (window as unknown as W).showGame(x), { champ: c.id, t: 420 + n, level: 9, skills: [5, 3, 1], kda: [0, 0, 0], headliner: null, enemies: [], allies: [], items, dead: true, gold: 1800 });
+        if (!n) await page.locator("#items .rk").first().waitFor({ timeout: 90_000 }); // the site's data is in
+        await settle(page);
+        const rows = await page.locator('#items .rank:has(.rankh:text-is("Next item")) .rk').evaluateAll((ls) => ls.map((l) => ({ name: l.querySelector(".nm .nmt, .nm")?.firstChild?.textContent?.trim() ?? "", tag: l.querySelector(".tg")?.textContent ?? "", ds: l.querySelector(".ds")?.textContent ?? "" })));
+        const at = `${c.id} (${items.length} items)`;
+        if (rows.length > 6) extra++;
+        if (rows.length > 8) bad.push(`${at}: ${rows.length} rows`);
+        if (rows.length && !/Planned|Swap/.test(rows[0].tag)) bad.push(`${at}: the list leads with ${rows[0].name}, not the planned item`);
+        const ds = rows.map((r) => (r.ds === "–" ? -1 : Number(r.ds)));
+        if (ds.some((d, i) => i && d > ds[i - 1])) bad.push(`${at}: scores rise down the list: ${rows.map((r) => `${r.name} ${r.ds}`).join(", ")}`);
+        for (const r of rows) if (/^(Hubris|Rite of Ruin|Sword of Blossoming Dawn)$/.test(r.name)) { named++; if (r.ds === "–") bad.push(`${at}: ${r.name} has no score`); }
+      }
     }
-    expect(seen, "lists that hold one").toBeGreaterThan(0);
+    expect(named, "lists that hold a Mayhem-only item").toBeGreaterThan(0);
+    expect(extra, "lists with extra rows").toBeGreaterThan(0);
     expect(bad).toEqual([]);
     expect(errors, "script errors").toEqual([]);
   });
