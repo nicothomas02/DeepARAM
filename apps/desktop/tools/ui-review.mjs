@@ -219,47 +219,74 @@ async function reviewGame(browser, id, names, recipes) {
 // nothing to spend it on, an item bought on the app's word and then sold on its word, a part that can't fit.
 async function followGame(browser, lines, recipes) {
   const none = { findings: [], story: [] };
-  const games = lines.map((l) => /^window\.showGame\((.*)\)\s*$/.exec(l.js)?.[1]).filter(Boolean).map((j) => JSON.parse(j));
-  if (!recipes || !games.length) return none;
+  // the game's calls in order: its snapshots, and what carries your augments (offers and picks) between them
+  const steps = lines.flatMap(({ js }) => {
+    const g = /^window\.showGame\((.*)\)\s*$/.exec(js)?.[1];
+    if (g) return [{ game: JSON.parse(g) }];
+    return /\b(showReview|showOver|whatMattered|setResult|eogPicks)\b/.test(js.slice(0, 60)) ? [] : [{ js }];
+  });
+  const first = steps.find((s) => s.game)?.game;
+  if (!recipes || !first) return none;
   guard();
   const { page } = await openPage(browser, { owner: true, width: 420, height: 680, companion: true });
   await page.goto(`${APP}/companion.html?replay`);
   await addChecks(page);
   // the first screen loads the data; after that each screen draws in the same tick
-  await page.evaluate((g) => window.showGame(g), games[0]);
+  await page.evaluate((g) => window.showGame(g), first);
   await page.locator("#items .path").first().waitFor({ timeout: 30_000 }).catch(() => {});
   await settle(page);
-  const visits = await page.evaluate(async ([games, recipes]) => {
+  await page.evaluate((recipes) => {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const base = (id) => (id === 220000 || id === 220013 ? id : id % 10000), cost = (id) => recipes[base(id)]?.[1] ?? 0;
+    // What the recorded player earned between two snapshots: the change in their gold, plus what they paid for what
+    // they bought (less the parts it used up), minus what a sale gave back (70%, or all of it when it was an undo).
+    const income = (a, b) => {
+      const gone = a.items.map(base), got = [];
+      for (const i of b.items.map(base)) { const j = gone.indexOf(i); if (j >= 0) gone.splice(j, 1); else got.push(i); }
+      const use = (id) => { for (const c of recipes[id]?.[2] ?? []) { const j = gone.indexOf(c); if (j >= 0) { paid -= cost(c); gone.splice(j, 1); } else use(c); } };
+      let paid = 0;
+      for (const id of got) { paid += cost(id); use(id); }
+      for (const e of b.elixirs ?? []) if (!(a.elixirs ?? []).includes(e)) paid += cost(e);
+      const lost = gone.reduce((sum, id) => sum + cost(id), 0), change = b.gold - a.gold + paid;
+      return Math.max(0, Math.min(1500, change >= lost - 1 ? change - lost : change - Math.round(lost * 0.7)));
+    };
     let prev = null, respawned = -1e9, inv = [], earned = 0, spent = 0, elixirs = [], visit = null;
-    const visits = [];
-    for (const o of games) {
-      if (prev && o.t < prev.t - 5) { prev = null; inv = []; earned = spent = 0; elixirs = []; visit = null; visits.length = 0; respawned = -1e9; }
-      earned += prev ? Math.max(0, Math.min(1500, o.gold - prev.gold)) : o.gold;
-      if (prev?.dead && !o.dead) respawned = o.t;
-      prev = o;
-      // the shop: dead, just respawned (companion shopOpen) or the start of the game
-      const open = o.dead || (o.t >= respawned && o.t - respawned <= 25) || o.t < 40;
-      if (!open) { visit = null; continue; }
-      if (!visit) visits.push((visit = { t: o.t, did: [], findings: [], gold: 0, inv: [] }));
-      for (let step = 0; step < 8; step++) {
-        const g = { ...o, items: [...inv], gold: earned - spent, elixirs: elixirs.filter((e) => e.until > o.t).map((e) => e.id) };
-        delete g.stats; // the stat sheet belongs to the items he really had
-        window.showGame(g);
-        await wait(5);
-        const s = window.DeepUiChecks.shop(g, recipes);
-        visit.findings.push(...s.findings);
-        visit.did.push(...s.did);
-        for (const d of s.did) if (d.do === "buy" && d.id >= 2138 && d.id <= 2140) elixirs.push({ id: d.id, until: o.t + 180 });
-        inv = s.inv;
-        spent = earned - s.gold;
-        visit.gold = Math.round(s.gold);
-        visit.inv = [...inv];
-        if (!s.did.length) break;
+    const visits = (window.__visits = []);
+    window.__follow = async (steps) => {
+      for (const { game: o, js } of steps) {
+        if (js) { try { (0, eval)(js); } catch {} continue; }
+        if (prev && o.t < prev.t - 5) { prev = null; inv = []; earned = spent = 0; elixirs = []; visit = null; visits.length = 0; respawned = -1e9; }
+        earned += prev ? income(prev, o) : o.gold;
+        if (prev?.dead && !o.dead) respawned = o.t;
+        prev = o;
+        // the shop: dead, just respawned (companion shopOpen) or the start of the game
+        const open = o.dead || (o.t >= respawned && o.t - respawned <= 25) || o.t < 40;
+        if (!open) { visit = null; continue; }
+        if (!visit) visits.push((visit = { t: o.t, did: [], findings: [], gold: 0, inv: [] }));
+        for (let step = 0; step < 8; step++) {
+          const g = { ...o, items: [...inv], gold: earned - spent, elixirs: elixirs.filter((e) => e.until > o.t).map((e) => e.id) };
+          delete g.stats; // the stat sheet belongs to the items he really had
+          window.showGame(g);
+          await wait(5);
+          const s = window.DeepUiChecks.shop(g, recipes);
+          visit.findings.push(...s.findings);
+          visit.did.push(...s.did);
+          for (const d of s.did) if (d.do === "buy" && d.id >= 2138 && d.id <= 2140) elixirs.push({ id: d.id, until: o.t + 180 });
+          inv = s.inv;
+          spent = earned - s.gold;
+          visit.gold = Math.round(s.gold);
+          visit.inv = [...inv];
+          if (!s.did.length) break;
+        }
       }
-    }
-    return visits;
-  }, [games, recipes]);
+    };
+  }, recipes);
+  // a few seconds of replay at a time, with a look for League between them (never during a game)
+  for (let i = 0; i < steps.length; i += 40) {
+    guard();
+    await page.evaluate((batch) => window.__follow(batch), steps.slice(i, i + 40));
+  }
+  const visits = await page.evaluate(() => window.__visits);
   await page.close();
   const nm = (id) => (id === 220000 ? "Stat Bonus" : recipes[id]?.[0] ?? `#${id}`);
   // one line per rule: the first time it happened and how often
