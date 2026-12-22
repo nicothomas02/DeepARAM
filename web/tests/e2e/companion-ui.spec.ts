@@ -368,12 +368,48 @@ test.describe("companion screen, read by a pretend player", () => {
       await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 20 });
       await settle(page);
       const weapon = (await rows("Weapon of Destiny, best first"))[0]?.name;
-      const next = await rows("Next item, best first");
+      const next = await rows("Next item");
       if (!weapon) { bad.push(`${champ}: no options with Weapon of Destiny taken`); continue; }
       // the engine plans the Weapon pick as the first Legendary (destinyFirst): the list leads with it
       const planned = next.find((r) => r.tag === "Planned");
       if (planned?.name === weapon && next[0]?.name !== weapon) bad.push(`${champ}: Next leads with ${next[0]?.name}, not the Weapon pick ${weapon}`);
     }
+    expect(bad).toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  test("Next list: planned item first, scores never rise down the list, Mayhem-only items have one", async ({ page, baseURL, request }) => {
+    // Nico 2026-12-22: "sorted with best fitting one in build ... DeepScore to be descending". Also that day: Hubris, Rite
+    // of Ruin and Sword of Blossoming Dawn (keyed by their full id in the feed) showed a dash on every champion.
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const overlay = await (await request.get("/data/overlay.json")).json();
+    type C = { id: string; itemScores?: Record<string, number>; items?: { id?: number; icon?: string }[] };
+    const champs = (overlay.champions as C[]).filter((c) => c.itemScores);
+    const mayhem = champs.filter((c) => Object.keys(c.itemScores!).some((k) => Number(k) >= 100000)).slice(0, 12);
+    const list = [...new Set([...mayhem, ...champs.filter((c) => [...OWNER_CHAMPS, "Riven", "Akali", "Vayne"].includes(c.id))])];
+    expect(mayhem.length, "champions with a Mayhem-only item").toBeGreaterThan(5);
+    const bad: string[] = [];
+    let extra = 0, named = 0;
+    for (const [n, c] of list.entries()) {
+      // the first legendary and boots bought, so the list plans the second
+      const first = (c.items ?? []).map((x) => (x.id ?? 0) % 10000).filter((i) => i && !BOOTS.has(i))[0];
+      for (const items of [[], [first, 3020]]) {
+        await page.evaluate((x) => (window as unknown as W).showGame(x), { champ: c.id, t: 420 + n, level: 9, skills: [5, 3, 1], kda: [0, 0, 0], headliner: null, enemies: [], allies: [], items, dead: true, gold: 1800 });
+        if (!n) await page.locator("#items .rk").first().waitFor({ timeout: 90_000 }); // the site's data is in
+        await settle(page);
+        const rows = await page.locator('#items .rank:has(.rankh:text-is("Next item")) .rk').evaluateAll((ls) => ls.map((l) => ({ name: l.querySelector(".nm .nmt, .nm")?.firstChild?.textContent?.trim() ?? "", tag: l.querySelector(".tg")?.textContent ?? "", ds: l.querySelector(".ds")?.textContent ?? "" })));
+        const at = `${c.id} (${items.length} items)`;
+        if (rows.length > 6) extra++;
+        if (rows.length > 8) bad.push(`${at}: ${rows.length} rows`);
+        if (rows.length && !/Planned|Swap/.test(rows[0].tag)) bad.push(`${at}: the list leads with ${rows[0].name}, not the planned item`);
+        const ds = rows.map((r) => (r.ds === "–" ? -1 : Number(r.ds)));
+        if (ds.some((d, i) => i && d > ds[i - 1])) bad.push(`${at}: scores rise down the list: ${rows.map((r) => `${r.name} ${r.ds}`).join(", ")}`);
+        for (const r of rows) if (/^(Hubris|Rite of Ruin|Sword of Blossoming Dawn)$/.test(r.name)) { named++; if (r.ds === "–") bad.push(`${at}: ${r.name} has no score`); }
+      }
+    }
+    expect(named, "lists that hold a Mayhem-only item").toBeGreaterThan(0);
+    expect(extra, "lists with extra rows").toBeGreaterThan(0);
     expect(bad).toEqual([]);
     expect(errors, "script errors").toEqual([]);
   });

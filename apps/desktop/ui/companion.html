@@ -1581,24 +1581,68 @@
       // Endless Hunger and Collector until 17 min; his Lux game 2026-12-11 mixed mage and enchanter items).
       for (const x of buildRow?.later ?? []) addOpt(x);
     }
-    // The list is in the engine's order, not re-ranked here (Nico card 2026-12-13 "Rebuild the Next list on one
-    // buy-time score, step by step", step 1: one ranker, the engine): its next item, its own alternatives, what this
-    // game calls for, then the build's later items. Re-sorting by DeepScore mixed two scales (a core's score for items
-    // in a core with what you own, the item's own score for the rest: Morgana 2026-12-12, Archangel's 64 led over the
-    // planned Rylai's at its core's 37) and needed caps for rare and late items. Archive replay, 54,857 moments of
-    // 13,270 players (research/next-list-rebuild/): players who bought the engine's next item won +3.9 +- 1.9 pts more
-    // than those who bought the re-sorted list's top, where the two differed (21,124 moments); the re-sorted top's
-    // buyers led the rest by +1.2 +- 0.7, the engine's by +2.0 +- 0.6. Each option shows its own DeepScore on the champion
-    // (one scale), not a rank.
+    // One order and one number (Nico 2026-12-22: "rows to be sorted with best fitting one in build ... adjust DeepScore to
+    // be descending sort so it's not confusing"). The number is the build's DeepScore if you buy that row next: the
+    // build's own score on the planned item, less a cost on every other row (fitCost), so the order and the numbers
+    // always agree. The item's own DeepScore on the champion page is on hover.
+    // Archive replay, 41,400 buys (research/item-visibility-2026-12-22/): buyers of a listed alternative won 1.3 +- 1.0
+    // pts less than buyers of the planned item, also when its own DeepScore was the higher one (-4.0 +- 2.5 for the
+    // list's top score), so the planned item leads. Among the rest a higher DeepScore is a little better: sorted this
+    // way the 2nd row's buyers did as well as with the engine's order (+0.3 +- 3.6).
+    // By base id: a Mayhem-only item (Hubris, Rite of Ruin, Sword of Blossoming Dawn) is keyed by its full id in the feed
+    // but looked up by its base id, so it used to show "too few games".
     /** @type {Record<string, number>} */
-    const itemDs = /** @type {any} */ (champ)?.itemScores ?? {};
+    const itemDs = Object.fromEntries(Object.entries(/** @type {any} */ (champ)?.itemScores ?? {}).map(([i, d]) => [Number(i) % 10000, d]));
+    const lateSlots = Object.fromEntries(Object.entries(/** @type {Record<string, number>} */ (/** @type {any} */ (champ)?.lateSlots ?? {})).map(([i, n]) => [Number(i) % 10000, n]));
+    const isLegendary = (/** @type {number} */ i) => (k?.recipes?.[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i);
+    const buySlot = [...owned].filter(isLegendary).length + 1; // the legendary you buy next: 1st, 2nd...
+    /** An item's DeepScore less 3 a slot it's early (0.6 +- 0.5 win pts a slot, 0.18 a DeepScore point). @param {number} id */
+    const nowDs = (id) => (typeof itemDs[id] === "number" ? itemDs[id] - 3 * Math.max(0, (lateSlots[id] ?? 0) - buySlot) : null);
+    /** DeepScore points a row costs the build: 7 for the usual alternative (DeepScore 61), 0.8 more a point below it, and
+     *  fading toward 0 above it, never past the planned item. @param {number} d */
+    const fitCost = (d) => Math.max(1, Math.round(d > 61 ? 7 * Math.exp((-0.8 * (d - 61)) / 7) : 7 + 0.8 * (61 - d)));
+    // Clearly better items the list left out (Nico card 2026-12-22 "Add extra rows"): up to EXTRA_ROWS past the six, when
+    // the champion's own players build it (feed `bought`: 1,000+ games, 0.5%+), its real lead clearly beats the planned
+    // item's (clearLead), it's bought at this slot or earlier, and it fits the build as every option does. A defensive
+    // item that answers a situation stays with that situation. Archive: its buyers won +5.8 +- 3.2 pts more than the
+    // planned item's (300 vs 1,660).
+    const EXTRA_ROWS = 2;
+    const nextBase = itemId(p.next[0]?.icon ?? "") % 10000;
+    if (!fullSwap && nextRanked.length && buildRow === champ && E.clearLead && isLegendary(nextBase)) {
+      const situ = new Set(/** @type {any[]} */ (/** @type {any} */ (champ)?.situational ?? []).map((x) => x.id % 10000));
+      const defensive = (/** @type {number} */ i) => !tagsOf(i).includes("ad") && !tagsOf(i).includes("ap");
+      const listed = new Set(nextRanked.map((x) => itemId(x.icon ?? "") % 10000));
+      const better = /** @type {[number, number][]} */ (/** @type {any} */ (champ)?.bought ?? []).map(([i]) => i % 10000)
+        .filter((i) => isLegendary(i) && !listed.has(i) && !pathIds.has(i) && !owned.has(i) && typeof itemDs[i] === "number" && exactIcon(i)
+          && !(situ.has(i) && defensive(i)) && buySlot >= (lateSlots[i] ?? 0) - 0.5
+          && !(ruleSet && [...owned].some((o) => ruleSet.clash(o, i))) && fitsBuild(i)
+          && E.clearLead(/** @type {CompGame} */ (game).champ, i, nextBase))
+        .sort((a, b) => (E.itemScore?.(/** @type {CompGame} */ (game).champ, b)?.score ?? 0) - (E.itemScore?.(/** @type {CompGame} */ (game).champ, a)?.score ?? 0));
+      for (const i of better.slice(0, EXTRA_ROWS)) nextRanked.push({ name: k?.recipes?.[i]?.[0] ?? "", icon: exactIcon(i) });
+    }
+    // The build's DeepScore: the best core inside what you own and plan; off the measured cores, the champion's own
+    // recommended core (its page's build).
+    const fitBase = (() => {
+      if (buildRow !== champ && typeof buildRow?.deepScore === "number") return buildRow.deepScore;
+      const cores = /** @type {[number[], number][]} */ (/** @type {any} */ (champ)?.coreScores ?? []);
+      const best = (/** @type {Set<number>} */ held) => Math.max(...cores.filter(([its]) => its.every((i) => held.has(i % 10000))).map(([, d]) => d));
+      const page = new Set(/** @type {CompNamed[]} */ (/** @type {any} */ (champ)?.items ?? []).map((x) => itemId(x.icon ?? "") % 10000));
+      return [best(new Set(planned)), best(page), Math.max(...cores.map(([, d]) => d))].find((d) => Number.isFinite(d)) ?? null;
+    })();
+    // Planned first, then the best fit; an item with no DeepScore goes last.
+    nextRanked.splice(1, Infinity, ...nextRanked.slice(1).map((x) => ({ x, d: nowDs(itemId(x.icon ?? "") % 10000) ?? -Infinity })).sort((a, b) => b.d - a.d).map((r) => r.x));
     const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
     // Weapon of Destiny's item options, best first (shown below the Next list), while the augment is on offer or taken.
-    // No pin needed here: the list keeps the engine's order, so its Weapon pick (destinyFirst) already leads.
+    // No pin needed here: the engine's next item leads the list, so its Weapon pick (destinyFirst) already does.
     const destinyOpts = weaponOptions(champ, k);
     /** @param {number} id @returns {{ score: number, how: string } | null} */
-    const scoreOf = (id) => (typeof itemDs[id] === "number" ? { score: itemDs[id], how: "the item on this champion" } : null);
-    // The list's top is the engine's next item (the list keeps the engine's order), so the arrow, Buy now and the
+    const scoreOf = (id) => {
+      if (fitBase == null) return null;
+      if (id === plannedId) return { score: fitBase, how: "your build with its planned item next" };
+      const d = nowDs(id);
+      return d == null ? null : { score: Math.max(1, fitBase - fitCost(d)), how: "your build if you buy this next" };
+    };
+    // The list's top is the engine's next item, so the arrow, Buy now and the
     // dead-shop box follow it (Nico 2026-12-11 card "List's top item leads").
     // Path and next items carry their icons.
     const nextId0 = p.next[0] ? itemId(/** @type {string} */ (p.next[0].icon)) : -1;
@@ -1796,7 +1840,7 @@
     for (const x of p.pointers ?? []) if (x.item?.icon) tags.set(itemId(x.item.icon) % 10000, { tag: x.label || "This game", why: String(x.why ?? "") });
     for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item") tags.set(b.id % 10000, { tag: vsLabel(b), why: `${b.why} (estimated, simulator math)` });
     // Each option's DeepScore on the champion in its tier colour as on the site (Nico 2026-12-07: "show DeepScore for
-    // each item in rankings"); the list keeps the engine's order.
+    // each item in rankings"), as the build's score with it next (scoreOf).
     // Why each option (Nico 2026-12-10, idea 4): the situation that lit it, else the engine's tested "why it's best" line
     // (whyBest: an augment you took, most players build it, kit match, what it does), else the path's own reason for
     // the planned item, said shorter. Shown under the top option, on hover for the rest.
@@ -1844,8 +1888,8 @@
       const sc = scoreOf(id);
       const ds = sc?.score;
       const w = itemWhy(x);
-      const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} on ${champ?.name ?? "this champion"} (50 is average).`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
-      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${sold ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${sellFor(sold)}` : j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(x.name)}</span>${partsFor(id)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
+      const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} (50 is average).${typeof itemDs[id] === "number" ? ` The item alone on ${champ?.name ?? "this champion"}: ${itemDs[id]}.` : ""}`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
+      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}): ${sc?.how}${typeof itemDs[id] === "number" ? `. The item alone: ${itemDs[id]}` : ""}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${sold ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${sellFor(sold)}` : j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(x.name)}</span>${partsFor(id)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
     // Weapon of Destiny taken (Nico 2026-12-11: "Want to see list of best weapon of destiny options in order when
     // augment is taken"), or its card on screen (so the pick can weigh them): its item options best first
@@ -1858,7 +1902,7 @@
       const byReal = opts.some((o) => typeof o.ds === "number");
       return `<div class="rank"><div class="rankh" title="${byReal ? "Items players make their Weapon on this champion, the build's pick first, then by DeepScore in real games with the augment." : "Items Weapon of Destiny can upgrade for you, best first: players' best Weapon items, ordered by the simulator against this game's enemy team (estimated). The number is each item's DeepScore as players' Weapon on this champion."} The first Legendary you finish becomes the Weapon.">${onOffer ? "If you take Weapon of Destiny" : "Weapon of Destiny, best first"}</div><ol>${opts.slice(0, 6).map(line).join("")}</ol></div>`;
     })();
-    const nextRow = nextRanked.length >= 2 || (fullSwap && nextRanked.length) ? `<div class="rank"><div class="rankh" title="Every item you could buy next: the build's next item first, then its alternatives, what this game calls for and the build's later items. Planned marks the build's next item; a tag says what this game calls for. The number is each item's DeepScore on this champion.">Next item</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
+    const nextRow = nextRanked.length >= 2 || (fullSwap && nextRanked.length) ? `<div class="rank"><div class="rankh" title="Every item you could buy next: the build's next item first, then the best fit for your build. Planned marks the build's next item; a tag says what this game calls for. The number is your build's DeepScore if you buy that item next.">Next item</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
     logShown("ranked", { next: nextRanked.map((x) => itemId(x.icon ?? "")), taken: getTaken(game) });
     // the cues under the path, most important first (rankCues shows two)
     const cues = [
