@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Which augments are worth more in Pentakill games. Pentakill is the one headliner the match data marks: augment 3176
-sits on every player at the start. So "3176 + augment X" in the pair table is X's result in Pentakill games only, and
-comparing it with X's usual result on the same champion says what the headliner changes. Champion strength in Pentakill
-games is taken out with the champion's average over all its augments there.
+"""How an augment's result next to Pentakill's marker (augment 3176, on every player in those games) differs from its
+usual one on the same champion. READ THIS FIRST: the difference is pick timing, not Pentakill. The pair table seems to
+keep a player's first four augment entries, and the marker and an Empower take two, so these pairs only see augments
+taken in the first two rounds (README.md, the trap). Champion strength in these games is taken out with the champion's
+average over all its augments there.
 
     python3 research/synergy-scan/pentakill_marker.py raw_old.json raw_new.json old new out.json
 """
