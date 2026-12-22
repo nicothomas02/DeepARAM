@@ -91,7 +91,7 @@ const finished = Object.entries(kinds.recipes).filter(([, r]) => r[1] >= 2000).m
 // augments enemies can hold that change their fight stats (enemyFightStats), for the app's Tab-scoreboard reads
 const FIGHT_AUGS = Object.keys(JSON.parse(readFileSync(join(here, "../../../../web/src/data/enemy-fight-stats.json"), "utf8")).augments).map(Number);
 const parts = Object.entries(kinds.recipes).filter(([, r]) => r[1] > 0 && r[1] < 1500).map(([id]) => Number(id));
-const HEADLINERS = [undefined, undefined, undefined, "K/DA", "Command Line", "Maestro", "Debonair", "HEARTSTEEL", "La Ilusion", "Cafe Cuties", "Superfans", "Pentakill"];
+const HEADLINERS = [undefined, undefined, undefined, "K/DA", "Command Line", "Maestro", "Debonair", "HEARTSTEEL", "La Ilusion", "Cafe Cuties", "Superfans", "Pentakill", "True Damage"];
 const TIERS = ["silver", "gold", "prismatic"];
 const tierOf = (id) => picks.augments[id]?.[1] ?? "";
 const keyIn = (obj, c) => Object.keys(obj).find((k) => k.toLowerCase() === c.toLowerCase());
