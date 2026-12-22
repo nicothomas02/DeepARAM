@@ -34,6 +34,7 @@ import {
   whyBest,
   plan,
   rankAugments,
+  TRUE_DAMAGE_ANVILS,
   rerollAdvice,
   RULES,
   CLEAR_LEAD_MARGIN,
@@ -963,6 +964,27 @@ describe("build engine", () => {
     // the default style (the champion's first build) adds nothing
     const first = p0.builds?.[alias]?.[0]?.[0];
     if (first) expect(rankAugments(p0, alias, [], { style: first }).every((r) => !r.styled)).toBe(true);
+  }, 60_000);
+
+  it("True Damage's Stat Anvils shift augment cards once the headliner is known (headlinerAnvils)", async () => {
+    const p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-22: "True Damage provides anvils making stat conversion augments more valuable including protein shake"
+    const alias = Object.keys(p0.champions).find((a) => a === "Sona")!;
+    const base = rankAugments(p0, alias, []);
+    const td = rankAugments(p0, alias, [], { headliner: "True Damage" });
+    const other = rankAugments(p0, alias, [], { headliner: "K/DA" });
+    let checked = 0;
+    for (const a of base) {
+      const b = td.find((r) => r.id === a.id)!;
+      const pts = TRUE_DAMAGE_ANVILS[String(a.id)] ?? 0;
+      expect(b.score - a.score).toBeCloseTo(pts, 6);
+      expect(b.anvils ?? 0).toBe(pts);
+      if (pts) checked++;
+    }
+    expect(checked).toBeGreaterThan(3);
+    expect(TRUE_DAMAGE_ANVILS["1324"]).toBeGreaterThan(0); // Protein Shake
+    // other headliners add nothing
+    expect(other.every((r) => !r.anvils)).toBe(true);
   }, 60_000);
 
   it("the simulator tier of converterBeats swaps boots only for its champions (Projected)", async () => {
