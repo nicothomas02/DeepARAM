@@ -21,7 +21,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use serde_json::{json, Value};
 use tauri::{AppHandle, Manager};
 
-use crate::ingame::{champion_alias, my_row};
+use crate::ingame::{my_row, row_alias};
 
 /// The game mode Live Client Data reports for the Practice Tool.
 pub(crate) const PRACTICE_MODE: &str = "PRACTICETOOL";
@@ -59,7 +59,7 @@ pub fn own_items(ids: impl IntoIterator<Item = u64>) -> Vec<u64> {
 pub fn reading(all: &Value) -> Option<Value> {
     let me = all["activePlayer"]["riotId"].as_str().or_else(|| all["activePlayer"]["summonerName"].as_str())?;
     let row = my_row(me, all["allPlayers"].as_array()?)?;
-    let champ = row["rawChampionName"].as_str().and_then(champion_alias)?;
+    let champ = row_alias(row)?;
     let level = all["activePlayer"]["level"].as_u64()?;
     let stats = all["activePlayer"]["championStats"].as_object().filter(|s| !s.is_empty())?;
     let items = own_items(row["items"].as_array()?.iter().filter_map(|i| i["itemID"].as_u64()));
