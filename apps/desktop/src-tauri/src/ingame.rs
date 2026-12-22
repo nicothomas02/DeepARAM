@@ -977,10 +977,6 @@ fn resource_of(active: &Value) -> Option<Value> {
     Some(serde_json::json!([value, max, kind]))
 }
 
-/// Augments that hand out random augments in their HUD slot (Transmute: Gold, Prismatic, Chaos) or swap every held
-/// one (Pandora's Box), short ids (the Mayhem ids are these plus 1000 or 12000).
-const RANDOM_DRAW: [i64; 4] = [237, 238, 243, 317];
-
 /// A tooltip read (tick, or watch_tips between ticks): logged once, and one on a Tab scoreboard cell names that
 /// player's augment for the engine (tabaugs.rs). Called with the state locked.
 fn take_tip(
@@ -1005,7 +1001,8 @@ fn take_tip(
     // slots names it (Nico 2026-12-11). Only once one of those is held, and only a slot not named this way yet.
     if let Some(k) = tip_slot.filter(|_| seen.1.is_none()) {
         let id = seen.0.id;
-        if s.track.picked.iter().any(|p| RANDOM_DRAW.contains(&(p % 10000)))
+        // (full ids: the old `% 10000` check never matched a Mayhem id, 1237 or 12317, so no slot was ever named)
+        if s.track.picked.iter().any(|&p| augtrack::is_random_draw(p))
             && s.slot_named[k] != Some(id)
             && !s.track.picked.contains(&id)
         {
