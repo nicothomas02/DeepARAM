@@ -102,6 +102,10 @@ def api(path, method="GET", token=None, raw=False, **fields):
     if token:
         env["GH_TOKEN"] = token
     r = subprocess.run(cmd, capture_output=True, env=env)
+    if r.returncode and raw and b"--allow-escape-sequences" in r.stderr:
+        # Newer gh (GitHub's runners, 2026-12-22) won't print a raw body with terminal escape codes, such as a job log
+        # with colours, without this flag; older gh has no such flag, so only add it when asked to.
+        r = subprocess.run(cmd + ["--allow-escape-sequences"], capture_output=True, env=env)
     if r.returncode:
         raise RuntimeError(f"gh api {method} {path}: {r.stderr.decode(errors='replace').strip()[:2000]}")
     if raw:

@@ -16,6 +16,7 @@
 // or the game.
 //
 //   node apps/desktop/tools/ui-review.mjs [--offers <dir>] [--out <dir>] [--days 14] [--max 10] [--force] [--game <id>] [--live-data]
+//   ... --play    only the pretend player that buys just what the screen says (played.md), no screenshots: for many games
 //   node apps/desktop/tools/ui-review.mjs --site [--out <dir>]      the live site's main pages at desktop and phone size, and in the app's window
 //
 // Needs playwright-core (or playwright) resolvable from here or from DEEPARAM_PLAYWRIGHT (a node_modules folder). On
@@ -124,13 +125,21 @@ const settle = async (page) => { await page.waitForLoadState("networkidle", { ti
 const addChecks = (page) => page.addScriptTag({ path: join(UI, "ui-checks.js") });
 
 // ---- one recorded game
-async function reviewGame(browser, id, names) {
+async function reviewGame(browser, id, names, recipes) {
   const dir = join(offersDir, id);
   const lines = readLines(join(dir, "screens.jsonl"));
   const shown = readLines(join(dir, "shown.jsonl"));
   if (!lines.length) return null;
   const out = join(outDir, id);
   mkdirSync(out, { recursive: true });
+  // --play: only the pretend player's run of the game, no screenshots (many games at once)
+  if (flag("play")) {
+    const played = await followGame(browser, lines, recipes);
+    const who = lines.map((l) => /^window\.showGame\((.*)\)\s*$/.exec(l.js)?.[1]).filter(Boolean).map((j) => JSON.parse(j).champ).find(Boolean) ?? "";
+    for (const f of played.findings) appendFileSync(join(outDir, "flags.jsonl"), JSON.stringify({ game: id, champ: who, what: "pretend player", ...f }) + "\n");
+    writeFileSync(join(out, "played.md"), `# ${who} · game ${id}: buying only what the screen says\n\n${played.story.join("\n")}\n`);
+    return { champ: who, moments: [], played: played.findings, dataErrors: [] };
+  }
   const { page, errors, dataErrors } = await openPage(browser, { owner: true, width: 420, height: 680, companion: true }); // the companion's own window size
   await page.goto(`${APP}/companion.html?replay`);
   await addChecks(page);
@@ -166,6 +175,12 @@ async function reviewGame(browser, id, names) {
     const gameT = (/"t":(\d+(?:\.\d+)?)/.exec(lines[i].js) ?? [])[1];
     const label = `${String(moments.length + 1).padStart(2, "0")}-${what.replace(/\W+/g, "-")}`;
     const res = await page.evaluate(() => ({ findings: window.DeepUiChecks.check(), read: window.DeepUiChecks.readAsPlayer(), now: window.__deepNow ?? {} }));
+    // what the screen tells him to buy, against his gold and six slots
+    const g = /^window\.showGame\((.*)\)\s*$/.exec(lines[i].js);
+    if (g) {
+      const s = await page.evaluate(([g, r]) => (r ? window.DeepUiChecks.shop(JSON.parse(g), r) : null), [g[1], recipes]);
+      if (s) { res.findings.push(...s.findings); res.read.said.push(...s.said); }
+    }
     // What the app meant then: its shown line closest after this call (it logs once it has drawn).
     const kind = what === "offer" ? "augs" : "items";
     const meant = [...shown].filter((s) => s.shown?.kind === kind && s.t >= t - 1500 && s.t <= t + 4000).at(-1)?.shown ?? null;
@@ -182,6 +197,9 @@ async function reviewGame(browser, id, names) {
     for (const f of res.findings) appendFileSync(join(outDir, "flags.jsonl"), JSON.stringify({ game: id, champ, t, what, png: join(id, `${label}.png`), ...f }) + "\n");
   }
   await page.close();
+  const played = await followGame(browser, lines, recipes);
+  for (const f of played.findings) appendFileSync(join(outDir, "flags.jsonl"), JSON.stringify({ game: id, champ, what: "pretend player", ...f }) + "\n");
+  if (played.story.length) story.push("\n## The same game, buying only what the screen says\n", ...played.story);
   // A review that couldn't load the site's data shows "No build" everywhere: say so loudly instead of passing quietly.
   const missing = [...dataErrors];
   if (missing.length) {
@@ -189,10 +207,78 @@ async function reviewGame(browser, id, names) {
     appendFileSync(join(outDir, "flags.jsonl"), JSON.stringify({ game: id, champ, what: "setup", ...f }) + "\n");
     story.unshift(`- ⚑ ${f.level}: ${f.text}`);
   }
-  const review = { game: id, champ, reviewedAt: new Date().toISOString(), moments, scriptErrors: errors, dataErrors: missing };
+  const review = { game: id, champ, reviewedAt: new Date().toISOString(), moments, played: played.findings, scriptErrors: errors, dataErrors: missing };
   writeFileSync(join(out, "review.json"), JSON.stringify(review, null, 1));
   writeFileSync(join(out, "player.md"), `# ${champ} · game ${id}\n\nA pretend player reading only what the companion showed, moment by moment.\n\n${story.join("\n")}\n${errors.length ? `\nScript errors: ${errors.join("; ")}\n` : ""}`);
   return review;
+}
+
+// ---- the same game, played by someone who only does what the screen says (Nico 2026-12-22: "having a thread pretend to
+// use app as a player relying on app to make decisions"): the recorded deaths, levels, enemies and gold income, but the
+// inventory is only what the companion told them to buy. Bugs that your own shopping hides show up here: gold with
+// nothing to spend it on, an item bought on the app's word and then sold on its word, a part that can't fit.
+async function followGame(browser, lines, recipes) {
+  const none = { findings: [], story: [] };
+  const games = lines.map((l) => /^window\.showGame\((.*)\)\s*$/.exec(l.js)?.[1]).filter(Boolean).map((j) => JSON.parse(j));
+  if (!recipes || !games.length) return none;
+  guard();
+  const { page } = await openPage(browser, { owner: true, width: 420, height: 680, companion: true });
+  await page.goto(`${APP}/companion.html?replay`);
+  await addChecks(page);
+  // the first screen loads the data; after that each screen draws in the same tick
+  await page.evaluate((g) => window.showGame(g), games[0]);
+  await page.locator("#items .path").first().waitFor({ timeout: 30_000 }).catch(() => {});
+  await settle(page);
+  const visits = await page.evaluate(async ([games, recipes]) => {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    let prev = null, respawned = -1e9, inv = [], earned = 0, spent = 0, elixirs = [], visit = null;
+    const visits = [];
+    for (const o of games) {
+      if (prev && o.t < prev.t - 5) { prev = null; inv = []; earned = spent = 0; elixirs = []; visit = null; visits.length = 0; respawned = -1e9; }
+      earned += prev ? Math.max(0, Math.min(1500, o.gold - prev.gold)) : o.gold;
+      if (prev?.dead && !o.dead) respawned = o.t;
+      prev = o;
+      // the shop: dead, just respawned (companion shopOpen) or the start of the game
+      const open = o.dead || (o.t >= respawned && o.t - respawned <= 25) || o.t < 40;
+      if (!open) { visit = null; continue; }
+      if (!visit) visits.push((visit = { t: o.t, did: [], findings: [], gold: 0, inv: [] }));
+      for (let step = 0; step < 8; step++) {
+        const g = { ...o, items: [...inv], gold: earned - spent, elixirs: elixirs.filter((e) => e.until > o.t).map((e) => e.id) };
+        delete g.stats; // the stat sheet belongs to the items he really had
+        window.showGame(g);
+        await wait(5);
+        const s = window.DeepUiChecks.shop(g, recipes);
+        visit.findings.push(...s.findings);
+        visit.did.push(...s.did);
+        for (const d of s.did) if (d.do === "buy" && d.id >= 2138 && d.id <= 2140) elixirs.push({ id: d.id, until: o.t + 180 });
+        inv = s.inv;
+        spent = earned - s.gold;
+        visit.gold = Math.round(s.gold);
+        visit.inv = [...inv];
+        if (!s.did.length) break;
+      }
+    }
+    return visits;
+  }, [games, recipes]);
+  await page.close();
+  const nm = (id) => (id === 220000 ? "Stat Bonus" : recipes[id]?.[0] ?? `#${id}`);
+  // one line per rule: the first time it happened and how often
+  const seen = new Map();
+  const flagAt = (v, rule, level, text) => { const f = seen.get(rule); if (f) f.n++; else seen.set(rule, { rule, level, text: `${clock(v.t)}: ${text}`, n: 1 }); };
+  const boughtAt = new Map();
+  for (const v of visits) {
+    for (const f of v.findings) flagAt(v, `played-${f.rule}`, f.level, f.text);
+    for (const d of v.did) {
+      if (d.do === "buy") boughtAt.set(d.id, v.t);
+      // a starter is meant to go once the slots fill up
+      else if (boughtAt.has(d.id) && boughtAt.get(d.id) > 120) flagAt(v, "played-buy-then-sell", "flag", `the app has them sell ${nm(d.id)}, which it had them buy at ${clock(boughtAt.get(d.id))}`);
+    }
+    if (v.gold >= 1500 && v.t > 200) flagAt(v, "played-idle-gold", "flag", `they leave the shop with ${v.gold} gold: the screen has nothing more to buy (${v.inv.map(nm).join(", ")})`);
+  }
+  return {
+    findings: [...seen.values()].map(({ n, ...f }) => ({ ...f, text: n > 1 ? `${f.text} (${n} times this game)` : f.text })),
+    story: visits.map((v) => ({ ...v, findings: [...new Map(v.findings.map((f) => [f.text, f])).values()] })).filter((v) => v.did.length || v.findings.length).map((v) => `- ${clock(v.t)}: ${v.did.map((d) => `${d.do} ${nm(d.id)}`).join(", ") || "nothing"} (${v.gold} gold left)${v.findings.length ? `  \n  ⚑ ${v.findings.map((f) => f.text).join("  \n  ⚑ ")}` : ""}`),
+  };
 }
 
 // ---- the live site, for the weekly fresh-eyes pass
@@ -254,10 +340,18 @@ async function main() {
       picks = await fetch(`${origin}/data/augment-picks.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     }
     picks ??= { augments: {} };
+    // item prices and parts, for the shop checks
+    const localKinds = localSite("/data/damage-types.json");
+    let kinds = localKinds ? JSON.parse(readFileSync(localKinds, "utf8")) : null;
+    for (const origin of ORIGINS) {
+      if (kinds) break;
+      kinds = await fetch(`${origin}/data/damage-types.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    }
+    if (!kinds?.recipes) console.log("ui-review: no item prices, so the shop checks are skipped");
     const names = Object.fromEntries(Object.entries(picks.augments ?? {}).map(([k, v]) => [k, v[0]]));
     for (const { d } of ids) {
       guard();
-      const r = await reviewGame(browser, d, names);
+      const r = await reviewGame(browser, d, names, kinds?.recipes ?? null);
       if (!r) continue;
       const f = r.moments.flatMap((m) => m.findings);
       console.log(`ui-review: ${d} ${r.champ}: ${r.moments.length} moments, ${f.filter((x) => x.level === "error").length} errors, ${f.filter((x) => x.level === "warn").length} warnings, ${f.filter((x) => x.level === "flag").length} possible issues${r.dataErrors.length ? `; SITE DATA MISSING: ${r.dataErrors.join("; ")}` : ""}`);

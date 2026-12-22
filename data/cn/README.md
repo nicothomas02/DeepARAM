@@ -73,6 +73,10 @@ together, to `augment_timing/<version>.json` (`hex_station_augment_pick_timing`,
 the round pick shares (public), early / late marks (`web/src/lib/augment-timing.ts`) and the owner's lift by round;
 `data/estimates/build.py` takes its augment stages and each round's rarity split from it.
 
+`synergy_leads.py` pools every pair `augment_pairs.py --raw` fetched over champions and compares two patches:
+`synergy_leads/leads.json` lists pairs that clearly win or lose together with no rule in the app, and rules real games
+contradict. Leads are questions for review, never scores; pairs already reviewed go in `synergy_leads/reviewed.json`.
+
 `augment_pairs.py` saves, per champion, augment pairs held together (300+ games) with their win rate, the win rate the
 two augments' own results predict and the difference (lift) to `augment_pairs/<version>.json`
 (`hex_augments_relative`, one call per champion and common augment). `augment_items.py` saves, per champion, each

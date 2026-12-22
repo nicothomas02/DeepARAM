@@ -1,0 +1,1500 @@
+{
+ "version": "16.24",
+ "previous": "16.23",
+ "date": "20261220",
+ "missing": {
+  "count": 230,
+  "top": [
+   {
+    "a": 3049,
+    "b": 3063,
+    "names": [
+     "Armored Impact",
+     "Gift of the Drowned"
+    ],
+    "lift": 4.8,
+    "range": 1.0,
+    "champions": 16,
+    "games": 27446
+   },
+   {
+    "a": 3016,
+    "b": 3058,
+    "names": [
+     "Third Times the Harm",
+     "Tickle Monster"
+    ],
+    "lift": 4.3,
+    "range": 0.6,
+    "champions": 14,
+    "games": 115698
+   },
+   {
+    "a": 1041,
+    "b": 1152,
+    "names": [
+     "Goliath",
+     "Steel Your Heart"
+    ],
+    "lift": 3.7,
+    "range": 0.2,
+    "champions": 72,
+    "games": 1730417
+   },
+   {
+    "a": 2083,
+    "b": 3049,
+    "names": [
+     "Tooth Fairy",
+     "Armored Impact"
+    ],
+    "lift": 4.3,
+    "range": 0.8,
+    "champions": 23,
+    "games": 73857
+   },
+   {
+    "a": 2141,
+    "b": 3063,
+    "names": [
+     "Ultra Hydra",
+     "Gift of the Drowned"
+    ],
+    "lift": 3.9,
+    "range": 0.4,
+    "champions": 35,
+    "games": 88611
+   },
+   {
+    "a": 1002,
+    "b": 1152,
+    "names": [
+     "Apex Inventor",
+     "Steel Your Heart"
+    ],
+    "lift": 3.6,
+    "range": 0.2,
+    "champions": 62,
+    "games": 390270
+   },
+   {
+    "a": 1048,
+    "b": 3123,
+    "names": [
+     "Jeweled Gauntlet",
+     "Jeweled Bracelet"
+    ],
+    "lift": 3.7,
+    "range": 0.4,
+    "champions": 26,
+    "games": 2032460
+   },
+   {
+    "a": 1029,
+    "b": 2141,
+    "names": [
+     "Ethereal Weapon",
+     "Ultra Hydra"
+    ],
+    "lift": 3.9,
+    "range": 0.6,
+    "champions": 56,
+    "games": 280347
+   },
+   {
+    "a": 1353,
+    "b": 1361,
+    "names": [
+     "Tank Engine",
+     "Icathia's Fall"
+    ],
+    "lift": 3.5,
+    "range": 0.2,
+    "champions": 62,
+    "games": 646364
+   },
+   {
+    "a": 1152,
+    "b": 1361,
+    "names": [
+     "Steel Your Heart",
+     "Icathia's Fall"
+    ],
+    "lift": 3.5,
+    "range": 0.3,
+    "champions": 61,
+    "games": 313320
+   },
+   {
+    "a": 1134,
+    "b": 1325,
+    "names": [
+     "Draw Your Sword",
+     "Glass Cannon"
+    ],
+    "lift": 3.4,
+    "range": 0.5,
+    "champions": 9,
+    "games": 14750
+   },
+   {
+    "a": 1388,
+    "b": 3053,
+    "names": [
+     "Infinite Recursion",
+     "Mosh Monster"
+    ],
+    "lift": 3.4,
+    "range": 0.7,
+    "champions": 9,
+    "games": 9899
+   },
+   {
+    "a": 2140,
+    "b": 2141,
+    "names": [
+     "Upgrade Ravenous Hydra",
+     "Ultra Hydra"
+    ],
+    "lift": 3.0,
+    "range": 0.4,
+    "champions": 43,
+    "games": 169209
+   },
+   {
+    "a": 1030,
+    "b": 1156,
+    "names": [
+     "Eureka",
+     "Wooglet's Witchcap"
+    ],
+    "lift": 2.8,
+    "range": 0.2,
+    "champions": 76,
+    "games": 680160
+   },
+   {
+    "a": 1041,
+    "b": 1361,
+    "names": [
+     "Goliath",
+     "Icathia's Fall"
+    ],
+    "lift": 2.8,
+    "range": 0.2,
+    "champions": 60,
+    "games": 341624
+   },
+   {
+    "a": 1379,
+    "b": 2018,
+    "names": [
+     "Upgrade Sword of Blossoming Dawn",
+     "Purist - Caster"
+    ],
+    "lift": 3.4,
+    "range": 0.9,
+    "champions": 13,
+    "games": 28067
+   },
+   {
+    "a": 1030,
+    "b": 3132,
+    "names": [
+     "Eureka",
+     "Heavy Is The Crown"
+    ],
+    "lift": 2.7,
+    "range": 0.3,
+    "champions": 69,
+    "games": 384331
+   },
+   {
+    "a": 1152,
+    "b": 1353,
+    "names": [
+     "Steel Your Heart",
+     "Tank Engine"
+    ],
+    "lift": 2.5,
+    "range": 0.2,
+    "champions": 64,
+    "games": 2109423
+   },
+   {
+    "a": 1156,
+    "b": 1180,
+    "names": [
+     "Wooglet's Witchcap",
+     "Big Brain"
+    ],
+    "lift": 2.5,
+    "range": 0.2,
+    "champions": 56,
+    "games": 224814
+   },
+   {
+    "a": 1138,
+    "b": 3049,
+    "names": [
+     "Goredrink",
+     "Armored Impact"
+    ],
+    "lift": 2.7,
+    "range": 0.5,
+    "champions": 23,
+    "games": 101174
+   },
+   {
+    "a": 3049,
+    "b": 3078,
+    "names": [
+     "Armored Impact",
+     "The Boom and the Bass"
+    ],
+    "lift": 2.5,
+    "range": 0.3,
+    "champions": 37,
+    "games": 379835
+   },
+   {
+    "a": 1015,
+    "b": 1152,
+    "names": [
+     "Circle of Death",
+     "Steel Your Heart"
+    ],
+    "lift": 2.5,
+    "range": 0.4,
+    "champions": 29,
+    "games": 305417
+   },
+   {
+    "a": 1152,
+    "b": 1319,
+    "names": [
+     "Steel Your Heart",
+     "Upgrade Immolate"
+    ],
+    "lift": 2.4,
+    "range": 0.3,
+    "champions": 59,
+    "games": 567502
+   },
+   {
+    "a": 2127,
+    "b": 2141,
+    "names": [
+     "Forged By The Master",
+     "Ultra Hydra"
+    ],
+    "lift": 2.3,
+    "range": 0.2,
+    "champions": 46,
+    "games": 178961
+   },
+   {
+    "a": 1025,
+    "b": 1310,
+    "names": [
+     "Dive Bomber",
+     "Clown College"
+    ],
+    "lift": 2.2,
+    "range": 0.2,
+    "champions": 78,
+    "games": 751018
+   },
+   {
+    "a": 1071,
+    "b": 3049,
+    "names": [
+     "Scopier Weapons",
+     "Armored Impact"
+    ],
+    "lift": 2.4,
+    "range": 0.4,
+    "champions": 23,
+    "games": 118511
+   },
+   {
+    "a": 2102,
+    "b": 2127,
+    "names": [
+     "Pressure Cooker",
+     "Forged By The Master"
+    ],
+    "lift": 2.4,
+    "range": 0.4,
+    "champions": 34,
+    "games": 119626
+   },
+   {
+    "a": 1015,
+    "b": 1353,
+    "names": [
+     "Circle of Death",
+     "Tank Engine"
+    ],
+    "lift": 2.3,
+    "range": 0.3,
+    "champions": 28,
+    "games": 467425
+   },
+   {
+    "a": 1028,
+    "b": 2102,
+    "names": [
+     "Erosion",
+     "Pressure Cooker"
+    ],
+    "lift": 2.3,
+    "range": 0.3,
+    "champions": 28,
+    "games": 49725
+   },
+   {
+    "a": 1087,
+    "b": 2141,
+    "names": [
+     "Typhoon",
+     "Ultra Hydra"
+    ],
+    "lift": 2.2,
+    "range": 0.3,
+    "champions": 35,
+    "games": 72227
+   },
+   {
+    "a": 1129,
+    "b": 1156,
+    "names": [
+     "Marksmage",
+     "Wooglet's Witchcap"
+    ],
+    "lift": 2.1,
+    "range": 0.2,
+    "champions": 65,
+    "games": 319631
+   },
+   {
+    "a": 1156,
+    "b": 2132,
+    "names": [
+     "Wooglet's Witchcap",
+     "Warlock Juicebox"
+    ],
+    "lift": 2.1,
+    "range": 0.2,
+    "champions": 71,
+    "games": 850206
+   },
+   {
+    "a": 1344,
+    "b": 1388,
+    "names": [
+     "Final Form",
+     "Infinite Recursion"
+    ],
+    "lift": 2.1,
+    "range": 0.2,
+    "champions": 96,
+    "games": 177073
+   },
+   {
+    "a": 2018,
+    "b": 3078,
+    "names": [
+     "Purist - Caster",
+     "The Boom and the Bass"
+    ],
+    "lift": 2.2,
+    "range": 0.3,
+    "champions": 107,
+    "games": 632763
+   },
+   {
+    "a": 2141,
+    "b": 3086,
+    "names": [
+     "Ultra Hydra",
+     "BEES!!!"
+    ],
+    "lift": 2.2,
+    "range": 0.3,
+    "champions": 75,
+    "games": 264774
+   },
+   {
+    "a": 1015,
+    "b": 1028,
+    "names": [
+     "Circle of Death",
+     "Erosion"
+    ],
+    "lift": 2.5,
+    "range": 0.6,
+    "champions": 12,
+    "games": 28076
+   },
+   {
+    "a": 1054,
+    "b": 3058,
+    "names": [
+     "Master of Duality",
+     "Tickle Monster"
+    ],
+    "lift": 2.5,
+    "range": 0.6,
+    "champions": 16,
+    "games": 163466
+   },
+   {
+    "a": 1170,
+    "b": 3049,
+    "names": [
+     "Scoped Weapons",
+     "Armored Impact"
+    ],
+    "lift": 2.3,
+    "range": 0.4,
+    "champions": 22,
+    "games": 72497
+   },
+   {
+    "a": 1322,
+    "b": 3049,
+    "names": [
+     "Get Excited!",
+     "Armored Impact"
+    ],
+    "lift": 2.4,
+    "range": 0.5,
+    "champions": 22,
+    "games": 45959
+   },
+   {
+    "a": 1386,
+    "b": 3049,
+    "names": [
+     "Spin Me Right Round",
+     "Armored Impact"
+    ],
+    "lift": 2.4,
+    "range": 0.5,
+    "champions": 23,
+    "games": 23524
+   }
+  ]
+ },
+ "clash": {
+  "count": 430,
+  "top": [
+   {
+    "a": 1152,
+    "b": 1156,
+    "names": [
+     "Steel Your Heart",
+     "Wooglet's Witchcap"
+    ],
+    "lift": -5.8,
+    "range": 0.8,
+    "champions": 21,
+    "games": 34834
+   },
+   {
+    "a": 1361,
+    "b": 2141,
+    "names": [
+     "Icathia's Fall",
+     "Ultra Hydra"
+    ],
+    "lift": -5.2,
+    "range": 0.6,
+    "champions": 17,
+    "games": 17673
+   },
+   {
+    "a": 1156,
+    "b": 3049,
+    "names": [
+     "Wooglet's Witchcap",
+     "Armored Impact"
+    ],
+    "lift": -6.1,
+    "range": 1.6,
+    "champions": 12,
+    "games": 14320
+   },
+   {
+    "a": 2102,
+    "b": 2141,
+    "names": [
+     "Pressure Cooker",
+     "Ultra Hydra"
+    ],
+    "lift": -4.9,
+    "range": 0.6,
+    "champions": 25,
+    "games": 32385
+   },
+   {
+    "a": 2102,
+    "b": 3063,
+    "names": [
+     "Pressure Cooker",
+     "Gift of the Drowned"
+    ],
+    "lift": -6.5,
+    "range": 2.2,
+    "champions": 7,
+    "games": 6636
+   },
+   {
+    "a": 1156,
+    "b": 2102,
+    "names": [
+     "Wooglet's Witchcap",
+     "Pressure Cooker"
+    ],
+    "lift": -5.3,
+    "range": 1.1,
+    "champions": 6,
+    "games": 5224
+   },
+   {
+    "a": 1401,
+    "b": 3063,
+    "names": [
+     "Growth Spurt",
+     "Gift of the Drowned"
+    ],
+    "lift": -5.2,
+    "range": 1.1,
+    "champions": 5,
+    "games": 5852
+   },
+   {
+    "a": 1156,
+    "b": 1319,
+    "names": [
+     "Wooglet's Witchcap",
+     "Upgrade Immolate"
+    ],
+    "lift": -4.9,
+    "range": 1.0,
+    "champions": 10,
+    "games": 9023
+   },
+   {
+    "a": 1152,
+    "b": 2141,
+    "names": [
+     "Steel Your Heart",
+     "Ultra Hydra"
+    ],
+    "lift": -4.2,
+    "range": 0.4,
+    "champions": 46,
+    "games": 130684
+   },
+   {
+    "a": 1181,
+    "b": 3063,
+    "names": [
+     "Heavy Hitter",
+     "Gift of the Drowned"
+    ],
+    "lift": -4.6,
+    "range": 0.9,
+    "champions": 18,
+    "games": 25109
+   },
+   {
+    "a": 1030,
+    "b": 3049,
+    "names": [
+     "Eureka",
+     "Armored Impact"
+    ],
+    "lift": -5.0,
+    "range": 1.4,
+    "champions": 17,
+    "games": 46429
+   },
+   {
+    "a": 1156,
+    "b": 1181,
+    "names": [
+     "Wooglet's Witchcap",
+     "Heavy Hitter"
+    ],
+    "lift": -4.7,
+    "range": 1.1,
+    "champions": 10,
+    "games": 16358
+   },
+   {
+    "a": 1319,
+    "b": 3150,
+    "names": [
+     "Upgrade Immolate",
+     "Upgrade Stormsurge"
+    ],
+    "lift": -4.4,
+    "range": 0.9,
+    "champions": 13,
+    "games": 10554
+   },
+   {
+    "a": 1007,
+    "b": 3058,
+    "names": [
+     "Blunt Force",
+     "Tickle Monster"
+    ],
+    "lift": -3.9,
+    "range": 0.4,
+    "champions": 28,
+    "games": 117770
+   },
+   {
+    "a": 1225,
+    "b": 2018,
+    "names": [
+     "Dual Wield",
+     "Purist - Caster"
+    ],
+    "lift": -4.6,
+    "range": 1.1,
+    "champions": 19,
+    "games": 49031
+   },
+   {
+    "a": 1152,
+    "b": 1336,
+    "names": [
+     "Steel Your Heart",
+     "Upgrade Infinity Edge"
+    ],
+    "lift": -4.0,
+    "range": 0.6,
+    "champions": 6,
+    "games": 15969
+   },
+   {
+    "a": 1206,
+    "b": 3150,
+    "names": [
+     "escAPADe",
+     "Upgrade Stormsurge"
+    ],
+    "lift": -4.5,
+    "range": 1.1,
+    "champions": 8,
+    "games": 10606
+   },
+   {
+    "a": 3048,
+    "b": 3058,
+    "names": [
+     "Bouncing Bees",
+     "Tickle Monster"
+    ],
+    "lift": -4.5,
+    "range": 1.1,
+    "champions": 13,
+    "games": 44053
+   },
+   {
+    "a": 1152,
+    "b": 2140,
+    "names": [
+     "Steel Your Heart",
+     "Upgrade Ravenous Hydra"
+    ],
+    "lift": -3.6,
+    "range": 0.4,
+    "champions": 31,
+    "games": 45359
+   },
+   {
+    "a": 1205,
+    "b": 2141,
+    "names": [
+     "ADAPt",
+     "Ultra Hydra"
+    ],
+    "lift": -4.5,
+    "range": 1.3,
+    "champions": 11,
+    "games": 13773
+   },
+   {
+    "a": 1320,
+    "b": 2102,
+    "names": [
+     "Upgrade Collector",
+     "Pressure Cooker"
+    ],
+    "lift": -4.7,
+    "range": 1.5,
+    "champions": 4,
+    "games": 2786
+   },
+   {
+    "a": 2141,
+    "b": 3049,
+    "names": [
+     "Ultra Hydra",
+     "Armored Impact"
+    ],
+    "lift": -3.8,
+    "range": 0.7,
+    "champions": 18,
+    "games": 64062
+   },
+   {
+    "a": 1030,
+    "b": 3048,
+    "names": [
+     "Eureka",
+     "Bouncing Bees"
+    ],
+    "lift": -5.2,
+    "range": 2.2,
+    "champions": 7,
+    "games": 10188
+   },
+   {
+    "a": 1007,
+    "b": 1030,
+    "names": [
+     "Blunt Force",
+     "Eureka"
+    ],
+    "lift": -3.9,
+    "range": 1.0,
+    "champions": 10,
+    "games": 33802
+   },
+   {
+    "a": 1152,
+    "b": 2083,
+    "names": [
+     "Steel Your Heart",
+     "Tooth Fairy"
+    ],
+    "lift": -3.5,
+    "range": 0.6,
+    "champions": 45,
+    "games": 74246
+   },
+   {
+    "a": 1152,
+    "b": 3150,
+    "names": [
+     "Steel Your Heart",
+     "Upgrade Stormsurge"
+    ],
+    "lift": -3.8,
+    "range": 0.9,
+    "champions": 21,
+    "games": 37858
+   },
+   {
+    "a": 1152,
+    "b": 3018,
+    "names": [
+     "Steel Your Heart",
+     "Big Shot"
+    ],
+    "lift": -3.7,
+    "range": 0.9,
+    "champions": 5,
+    "games": 13446
+   },
+   {
+    "a": 1015,
+    "b": 3049,
+    "names": [
+     "Circle of Death",
+     "Armored Impact"
+    ],
+    "lift": -3.3,
+    "range": 0.5,
+    "champions": 11,
+    "games": 100129
+   },
+   {
+    "a": 1152,
+    "b": 1318,
+    "names": [
+     "Steel Your Heart",
+     "Upgrade Zhonya's"
+    ],
+    "lift": -3.4,
+    "range": 0.6,
+    "champions": 15,
+    "games": 19201
+   },
+   {
+    "a": 1181,
+    "b": 3018,
+    "names": [
+     "Heavy Hitter",
+     "Big Shot"
+    ],
+    "lift": -3.5,
+    "range": 0.7,
+    "champions": 5,
+    "games": 8451
+   },
+   {
+    "a": 2083,
+    "b": 2104,
+    "names": [
+     "Tooth Fairy",
+     "Spirit Bomb"
+    ],
+    "lift": -4.0,
+    "range": 1.2,
+    "champions": 7,
+    "games": 7526
+   },
+   {
+    "a": 3049,
+    "b": 3150,
+    "names": [
+     "Armored Impact",
+     "Upgrade Stormsurge"
+    ],
+    "lift": -4.3,
+    "range": 1.6,
+    "champions": 16,
+    "games": 27139
+   },
+   {
+    "a": 1001,
+    "b": 3063,
+    "names": [
+     "Titan's Resolve",
+     "Gift of the Drowned"
+    ],
+    "lift": -3.5,
+    "range": 0.9,
+    "champions": 15,
+    "games": 16501
+   },
+   {
+    "a": 1015,
+    "b": 3063,
+    "names": [
+     "Circle of Death",
+     "Gift of the Drowned"
+    ],
+    "lift": -4.5,
+    "range": 1.9,
+    "champions": 5,
+    "games": 5236
+   },
+   {
+    "a": 1030,
+    "b": 1361,
+    "names": [
+     "Eureka",
+     "Icathia's Fall"
+    ],
+    "lift": -3.7,
+    "range": 1.1,
+    "champions": 9,
+    "games": 9813
+   },
+   {
+    "a": 1311,
+    "b": 3059,
+    "names": [
+     "Overflow",
+     "No Mana, No Problem"
+    ],
+    "lift": -3.1,
+    "range": 0.5,
+    "champions": 33,
+    "games": 88010
+   },
+   {
+    "a": 1007,
+    "b": 1156,
+    "names": [
+     "Blunt Force",
+     "Wooglet's Witchcap"
+    ],
+    "lift": -4.1,
+    "range": 1.5,
+    "champions": 5,
+    "games": 8213
+   },
+   {
+    "a": 2141,
+    "b": 3058,
+    "names": [
+     "Ultra Hydra",
+     "Tickle Monster"
+    ],
+    "lift": -3.3,
+    "range": 0.7,
+    "champions": 14,
+    "games": 33159
+   },
+   {
+    "a": 1026,
+    "b": 3132,
+    "names": [
+     "Don't Blink",
+     "Heavy Is The Crown"
+    ],
+    "lift": -3.3,
+    "range": 0.8,
+    "champions": 5,
+    "games": 6551
+   },
+   {
+    "a": 1030,
+    "b": 2139,
+    "names": [
+     "Eureka",
+     "Porcupine"
+    ],
+    "lift": -3.4,
+    "range": 0.9,
+    "champions": 7,
+    "games": 5956
+   }
+  ]
+ },
+ "wrong_rules": {
+  "count": 50,
+  "top": [
+   {
+    "a": 1081,
+    "b": 1134,
+    "names": [
+     "Tap Dancer",
+     "Draw Your Sword"
+    ],
+    "lift": -1.9,
+    "range": 0.4,
+    "champions": 24,
+    "games": 59874,
+    "app_champions": 2
+   },
+   {
+    "a": 1029,
+    "b": 3049,
+    "names": [
+     "Ethereal Weapon",
+     "Armored Impact"
+    ],
+    "lift": -1.7,
+    "range": 0.4,
+    "champions": 30,
+    "games": 322580,
+    "app_champions": 21
+   },
+   {
+    "a": 3149,
+    "b": 3163,
+    "names": [
+     "Group Hug",
+     "Enchanting Butterflies"
+    ],
+    "lift": -1.4,
+    "range": 0.2,
+    "champions": 5,
+    "games": 109872,
+    "app_champions": 2
+   },
+   {
+    "a": 1018,
+    "b": 1353,
+    "names": [
+     "Courage of the Colossus",
+     "Tank Engine"
+    ],
+    "lift": -1.3,
+    "range": 0.2,
+    "champions": 44,
+    "games": 568237,
+    "app_champions": 47
+   },
+   {
+    "a": 1015,
+    "b": 3131,
+    "names": [
+     "Circle of Death",
+     "Still Here"
+    ],
+    "lift": -1.4,
+    "range": 0.3,
+    "champions": 24,
+    "games": 121141,
+    "app_champions": 29
+   },
+   {
+    "a": 1015,
+    "b": 2140,
+    "names": [
+     "Circle of Death",
+     "Upgrade Ravenous Hydra"
+    ],
+    "lift": -1.6,
+    "range": 0.7,
+    "champions": 11,
+    "games": 18447,
+    "app_champions": 25
+   },
+   {
+    "a": 1018,
+    "b": 1041,
+    "names": [
+     "Courage of the Colossus",
+     "Goliath"
+    ],
+    "lift": -1.1,
+    "range": 0.2,
+    "champions": 43,
+    "games": 297982,
+    "app_champions": 55
+   },
+   {
+    "a": 1013,
+    "b": 1018,
+    "names": [
+     "Celestial Body",
+     "Courage of the Colossus"
+    ],
+    "lift": -1.0,
+    "range": 0.1,
+    "champions": 34,
+    "games": 280521,
+    "app_champions": 51
+   },
+   {
+    "a": 1015,
+    "b": 1138,
+    "names": [
+     "Circle of Death",
+     "Goredrink"
+    ],
+    "lift": -1.3,
+    "range": 0.4,
+    "champions": 28,
+    "games": 165149,
+    "app_champions": 39
+   },
+   {
+    "a": 1324,
+    "b": 3025,
+    "names": [
+     "Protein Shake",
+     "Sound Barrier"
+    ],
+    "lift": -1.2,
+    "range": 0.3,
+    "champions": 9,
+    "games": 55014,
+    "app_champions": 15
+   },
+   {
+    "a": 1015,
+    "b": 1077,
+    "names": [
+     "Circle of Death",
+     "Soul Siphon"
+    ],
+    "lift": -1.4,
+    "range": 0.6,
+    "champions": 11,
+    "games": 20446,
+    "app_champions": 2
+   },
+   {
+    "a": 1018,
+    "b": 1375,
+    "names": [
+     "Courage of the Colossus",
+     "Soul Eater"
+    ],
+    "lift": -0.9,
+    "range": 0.2,
+    "champions": 22,
+    "games": 194843,
+    "app_champions": 77
+   },
+   {
+    "a": 1018,
+    "b": 1152,
+    "names": [
+     "Courage of the Colossus",
+     "Steel Your Heart"
+    ],
+    "lift": -0.8,
+    "range": 0.2,
+    "champions": 44,
+    "games": 398390,
+    "app_champions": 51
+   },
+   {
+    "a": 2104,
+    "b": 3121,
+    "names": [
+     "Spirit Bomb",
+     "Fruitify"
+    ],
+    "lift": -0.9,
+    "range": 0.3,
+    "champions": 13,
+    "games": 66906,
+    "app_champions": 20
+   },
+   {
+    "a": 1018,
+    "b": 3053,
+    "names": [
+     "Courage of the Colossus",
+     "Mosh Monster"
+    ],
+    "lift": -1.2,
+    "range": 0.6,
+    "champions": 5,
+    "games": 8787,
+    "app_champions": 9
+   },
+   {
+    "a": 1004,
+    "b": 2004,
+    "names": [
+     "Back To Basics",
+     "Empowered By The Faithful"
+    ],
+    "lift": -1.0,
+    "range": 0.5,
+    "champions": 8,
+    "games": 14295,
+    "app_champions": 17
+   },
+   {
+    "a": 1005,
+    "b": 2004,
+    "names": [
+     "Wee Woo Wee Woo",
+     "Empowered By The Faithful"
+    ],
+    "lift": -0.8,
+    "range": 0.3,
+    "champions": 12,
+    "games": 95104,
+    "app_champions": 16
+   },
+   {
+    "a": 1005,
+    "b": 3025,
+    "names": [
+     "Wee Woo Wee Woo",
+     "Sound Barrier"
+    ],
+    "lift": -0.8,
+    "range": 0.3,
+    "champions": 8,
+    "games": 47683,
+    "app_champions": 14
+   },
+   {
+    "a": 1076,
+    "b": 3149,
+    "names": [
+     "Sonic Boom",
+     "Group Hug"
+    ],
+    "lift": -0.8,
+    "range": 0.3,
+    "champions": 5,
+    "games": 48067,
+    "app_champions": 5
+   },
+   {
+    "a": 3086,
+    "b": 3116,
+    "names": [
+     "BEES!!!",
+     "Take'em Down Down Down"
+    ],
+    "lift": -0.6,
+    "range": 0.1,
+    "champions": 137,
+    "games": 849210,
+    "app_champions": 148
+   },
+   {
+    "a": 1006,
+    "b": 1058,
+    "names": [
+     "Blade Waltz",
+     "Mystic Punch"
+    ],
+    "lift": -0.8,
+    "range": 0.4,
+    "champions": 37,
+    "games": 108480,
+    "app_champions": 96
+   },
+   {
+    "a": 1041,
+    "b": 1067,
+    "names": [
+     "Goliath",
+     "Rejuvenation"
+    ],
+    "lift": -0.8,
+    "range": 0.4,
+    "champions": 9,
+    "games": 73506,
+    "app_champions": 9
+   },
+   {
+    "a": 1095,
+    "b": 1324,
+    "names": [
+     "Windspeaker's Blessing",
+     "Protein Shake"
+    ],
+    "lift": -0.8,
+    "range": 0.4,
+    "champions": 12,
+    "games": 51797,
+    "app_champions": 18
+   },
+   {
+    "a": 1005,
+    "b": 2133,
+    "names": [
+     "Wee Woo Wee Woo",
+     "Mercy's Strike"
+    ],
+    "lift": -0.7,
+    "range": 0.3,
+    "champions": 11,
+    "games": 58308,
+    "app_champions": 10
+   },
+   {
+    "a": 2004,
+    "b": 3149,
+    "names": [
+     "Empowered By The Faithful",
+     "Group Hug"
+    ],
+    "lift": -0.7,
+    "range": 0.3,
+    "champions": 5,
+    "games": 28199,
+    "app_champions": 6
+   },
+   {
+    "a": 1053,
+    "b": 1098,
+    "names": [
+     "Mad Scientist",
+     "With Haste"
+    ],
+    "lift": -0.4,
+    "range": 0.1,
+    "champions": 86,
+    "games": 258511,
+    "app_champions": 156
+   },
+   {
+    "a": 1073,
+    "b": 1329,
+    "names": [
+     "Shadow Runner",
+     "Biggest Snowball Ever"
+    ],
+    "lift": -0.4,
+    "range": 0.1,
+    "champions": 58,
+    "games": 221269,
+    "app_champions": 88
+   },
+   {
+    "a": 1005,
+    "b": 3163,
+    "names": [
+     "Wee Woo Wee Woo",
+     "Enchanting Butterflies"
+    ],
+    "lift": -0.6,
+    "range": 0.3,
+    "champions": 15,
+    "games": 253370,
+    "app_champions": 14
+   },
+   {
+    "a": 2107,
+    "b": 3086,
+    "names": [
+     "Hellbent",
+     "BEES!!!"
+    ],
+    "lift": -0.6,
+    "range": 0.3,
+    "champions": 55,
+    "games": 48418,
+    "app_champions": 155
+   },
+   {
+    "a": 1053,
+    "b": 3063,
+    "names": [
+     "Mad Scientist",
+     "Gift of the Drowned"
+    ],
+    "lift": -0.5,
+    "range": 0.3,
+    "champions": 35,
+    "games": 81872,
+    "app_champions": 87
+   },
+   {
+    "a": 1063,
+    "b": 1329,
+    "names": [
+     "Outlaw's Grit",
+     "Biggest Snowball Ever"
+    ],
+    "lift": -0.4,
+    "range": 0.2,
+    "champions": 34,
+    "games": 61778,
+    "app_champions": 83
+   },
+   {
+    "a": 2004,
+    "b": 3039,
+    "names": [
+     "Empowered By The Faithful",
+     "Salvation"
+    ],
+    "lift": -0.5,
+    "range": 0.3,
+    "champions": 12,
+    "games": 53520,
+    "app_champions": 18
+   },
+   {
+    "a": 1053,
+    "b": 3129,
+    "names": [
+     "Mad Scientist",
+     "Sap Magic"
+    ],
+    "lift": -0.3,
+    "range": 0.1,
+    "champions": 69,
+    "games": 308014,
+    "app_champions": 82
+   },
+   {
+    "a": 1026,
+    "b": 1326,
+    "names": [
+     "Don't Blink",
+     "Nightstalking"
+    ],
+    "lift": -0.7,
+    "range": 0.5,
+    "champions": 7,
+    "games": 20097,
+    "app_champions": 58
+   },
+   {
+    "a": 1206,
+    "b": 1390,
+    "names": [
+     "escAPADe",
+     "Phenomenal Evil"
+    ],
+    "lift": -1.3,
+    "range": 1.1,
+    "champions": 11,
+    "games": 27794,
+    "app_champions": 22
+   },
+   {
+    "a": 1353,
+    "b": 2131,
+    "names": [
+     "Tank Engine",
+     "Don't Change the Channel"
+    ],
+    "lift": -0.7,
+    "range": 0.5,
+    "champions": 13,
+    "games": 47571,
+    "app_champions": 15
+   },
+   {
+    "a": 1118,
+    "b": 3163,
+    "names": [
+     "Critical Healing",
+     "Enchanting Butterflies"
+    ],
+    "lift": -0.4,
+    "range": 0.3,
+    "champions": 15,
+    "games": 260228,
+    "app_champions": 17
+   },
+   {
+    "a": 1015,
+    "b": 1332,
+    "names": [
+     "Circle of Death",
+     "Ominous Pact"
+    ],
+    "lift": -0.6,
+    "range": 0.5,
+    "champions": 8,
+    "games": 20220,
+    "app_champions": 32
+   },
+   {
+    "a": 1018,
+    "b": 1056,
+    "names": [
+     "Courage of the Colossus",
+     "Mind to Matter"
+    ],
+    "lift": -0.3,
+    "range": 0.2,
+    "champions": 22,
+    "games": 70194,
+    "app_champions": 67
+   },
+   {
+    "a": 1026,
+    "b": 3086,
+    "names": [
+     "Don't Blink",
+     "BEES!!!"
+    ],
+    "lift": -0.3,
+    "range": 0.2,
+    "champions": 33,
+    "games": 109526,
+    "app_champions": 59
+   }
+  ]
+ }
+}

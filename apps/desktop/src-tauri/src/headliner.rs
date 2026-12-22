@@ -7,7 +7,8 @@
 //!   2. the headliner's own HUD panel, top right the whole game (NicoPC 2026-11-28): K/DA "COLLECT ALL CARDS",
 //!      Arcade "COLLECT COINS BY GETTING TAKEDOWNS"; the announcement's title sits top left ("Bit Rush Riven");
 //!   3. Pentakill's own cards on offer (HEAVY / POWER / THRASH / DOOM, client ids 3170-3173);
-//!   4. Superfans' level cap of 21: anyone at level 20 or more;
+//!   4. Superfans' level cap of 21: 2 or more players at level 20+, or 5 or more at 19+ (one player past 19 can
+//!      be HEARTSTEEL: K'Sante's sticker adds a level and raises the cap; ~700 archived games, 12-22);
 //!   5. when the screen read misses the name (Nico 2026-12-19: 11 games this week found it late or never), the
 //!      game's own state: Maestro's screens hold 4 cards (every other headliner's 3: 2 of 2 Maestro games and none of
 //!      62 others, 12-12..12-19), and only HEARTSTEEL puts a band member's sticker on a card.
@@ -35,9 +36,30 @@ const HEADLINERS: &[(&str, &str, &[&str])] = &[
 /// Pentakill's own augment cards (client ids): only that headliner offers them.
 const PENTAKILL_CARDS: [i64; 4] = [3170, 3171, 3172, 3173];
 
+/// Lowercase letters and digits only, accents dropped: the game writes "La Ilusión" and the OCR reads it as "Ilusión"
+/// or "Ilusiön" (Sivir 2026-12-21: "La Ilusiön Renata Glasc" all game, never matched "lailusion").
 fn norm(s: &str) -> String {
-    s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
+    s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).map(fold).collect()
 }
+
+/// A Latin letter with an accent as its plain letter.
+fn fold(c: char) -> char {
+    match c {
+        'à' | 'á' | 'â' | 'ã' | 'ä' | 'å' => 'a',
+        'ç' => 'c',
+        'è' | 'é' | 'ê' | 'ë' => 'e',
+        'ì' | 'í' | 'î' | 'ï' => 'i',
+        'ñ' => 'n',
+        'ò' | 'ó' | 'ô' | 'õ' | 'ö' => 'o',
+        'ù' | 'ú' | 'û' | 'ü' => 'u',
+        'ý' | 'ÿ' => 'y',
+        _ => c,
+    }
+}
+
+/// Game time (s) before which no announcement can be on screen: a read then is a frame left from the game before
+/// (shadow reader, Sivir 2026-12-21: "Pentakill" at 0.2 s, the game before's headliner, then La Ilusion all game).
+pub const ANNOUNCE_FROM: f64 = 3.0;
 
 fn distance(a: &str, b: &str) -> usize {
     let (a, b): (Vec<char>, Vec<char>) = (a.chars().collect(), b.chars().collect());
@@ -55,6 +77,12 @@ fn distance(a: &str, b: &str) -> usize {
     prev[b.len()]
 }
 
+/// `n` starts with `a`, or (9 letters or more) with `a` and one letter misread (Cassiopeia 2026-12-14: "La Ilusi6n").
+fn starts_like(n: &str, a: &str) -> bool {
+    let k = a.chars().count();
+    n.starts_with(a) || (k >= 9 && n.chars().count() >= k && distance(&n.chars().take(k).collect::<String>(), a) <= 1)
+}
+
 /// The headliner a text line names, when the line is (almost) only that name. Short names (K/DA, Disco) must match
 /// exactly; longer ones allow one misread letter (two from 10 letters).
 pub fn from_line(text: &str) -> Option<&'static str> {
@@ -69,7 +97,7 @@ pub fn from_line(text: &str) -> Option<&'static str> {
     // the start announcement's title, "<band> <champion>" ("Bit Rush Riven", top left): a long band name first
     if let Some((_, name, _)) = HEADLINERS
         .iter()
-        .find(|(_, _, aliases)| aliases.iter().any(|a| a.len() >= 7 && n.starts_with(a) && n.len() <= a.len() + 14))
+        .find(|(_, _, aliases)| aliases.iter().any(|a| a.len() >= 7 && starts_like(&n, a) && n.len() <= a.len() + 14))
     {
         return Some(name);
     }
@@ -127,10 +155,16 @@ impl Detector {
         self.set("HEARTSTEEL", "a sticker on its cards");
     }
 
-    /// The highest level anyone in the game has.
-    pub fn top_level(&mut self, level: u64) {
-        if level >= 20 {
-            self.set("Superfans", "level 20 or more");
+    /// Every player's level. HEARTSTEEL games in the archive have at most one player at 20-21 and at most 4 at 19+;
+    /// Superfans games have 2+ at 20+ and 8-10 at 19+.
+    pub fn levels(&mut self, levels: impl IntoIterator<Item = u64>) {
+        let (mut at20, mut at19) = (0, 0);
+        for l in levels {
+            at20 += (l >= 20) as u32;
+            at19 += (l >= 19) as u32;
+        }
+        if at20 >= 2 || at19 >= 5 {
+            self.set("Superfans", "levels past 19");
         }
     }
 
@@ -167,6 +201,15 @@ mod tests {
     }
 
     #[test]
+    fn la_ilusion_with_its_accent() {
+        // OCR lines from Sivir 2026-12-21 (game 5703326538) and the game's own spelling
+        assert_eq!(from_line("La Ilusiön Renata Glasc"), Some("La Ilusion"));
+        assert_eq!(from_line("La Ilusión Sivir"), Some("La Ilusion"));
+        assert_eq!(from_line("La Ilusion"), Some("La Ilusion"));
+        assert_eq!(from_line("La Ilusi6n Cassiopeia"), Some("La Ilusion"));
+    }
+
+    #[test]
     fn kda_from_its_card_panel() {
         let mut d = Detector::default();
         d.lines(["45 vs 42", "COLLECT ALL CARDS", "REWARD"]);
@@ -182,9 +225,15 @@ mod tests {
         d.cards(&[1001, 3171, 1002]);
         assert_eq!(d.name, Some("Pentakill"));
         let mut d = Detector::default();
-        d.top_level(19);
+        d.levels([19, 18, 17]);
         assert_eq!(d.name, None);
-        d.top_level(20);
+        // HEARTSTEEL: one K'Sante sticker holder past the usual cap
+        d.levels([21, 19, 19, 18, 18, 17, 17, 16, 16, 15]);
+        assert_eq!(d.name, None);
+        d.levels([20, 20, 18]);
+        assert_eq!(d.name, Some("Superfans"));
+        let mut d = Detector::default();
+        d.levels([19, 19, 19, 19, 19, 18]);
         assert_eq!(d.name, Some("Superfans"));
     }
 
@@ -210,7 +259,7 @@ mod tests {
     fn the_first_signal_stays() {
         let mut d = Detector::default();
         d.lines(["Debonair"]);
-        d.top_level(20);
+        d.levels([20, 21]);
         assert_eq!(d.name, Some("Debonair"));
     }
 }

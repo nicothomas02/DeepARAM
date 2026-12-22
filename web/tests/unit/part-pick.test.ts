@@ -73,4 +73,23 @@ describe("partPick: parts to buy toward the next item", () => {
     const full = k.recipes[6692][1] - 2 * k.recipes[1036][1];
     expect(buyNow(k, 6692, new Set([1036]), full, undefined, false, [1036, 1036])?.whole).toBe(true);
   });
+
+  // 2026-12-22: Buy now named a part on 243 of 764 recorded shop visits that the full inventory can't hold.
+  it("names only what fits in six slots", async () => {
+    const k = (await feed(kindsGET)) as Kinds;
+    const full = [3089, 3157, 3020, 3135, 4645, 1056]; // six slots, nothing of Morellonomicon's
+    expect(buyNow(k, 3165, new Set(full), 1700, undefined, false, full)).toBeNull();
+    expect(buyNow(k, 3165, new Set(full), 5000, undefined, false, full)).toBeNull();
+    // one slot free: one part, not two
+    const five = full.slice(0, 5);
+    const one = buyNow(k, 3165, new Set(five), 1700, undefined, false, five);
+    expect(one?.id).toBe(1026);
+    expect(one?.also).toBeUndefined();
+    // full, but a held Amplifying Tome gives its slot to the Aether Wisp built from it (Lich Bane), or to the item itself
+    const tome = [...five, 1052];
+    expect(buyNow(k, 3100, new Set(tome), 600, undefined, false, tome)?.id).toBe(3113);
+    expect(buyNow(k, 3100, new Set(tome), 5000, undefined, false, tome)?.whole).toBe(true);
+    // a Stat Bonus takes no slot
+    expect(buyNow(k, 3165, new Set(five), 900, undefined, false, [...five, 6032])?.id).toBe(1026);
+  });
 });

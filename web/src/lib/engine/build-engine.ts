@@ -2253,7 +2253,8 @@ export function consumablePick(vals: number[], left: number, gold: number, runni
 const PART_RANKS = (partRanksData as unknown as { champions: Record<string, Record<string, number[]>> }).champions;
 
 /** What your gold buys now toward the next item: the item itself, else the best part you can afford and, with the gold
- *  left, a second (partPick); before partPick, the priciest affordable part. antiHeal: anti-heal parts go first. */
+ *  left, a second (partPick); before partPick, the priciest affordable part. antiHeal: anti-heal parts go first.
+ *  With `held`, only what fits: six slots, and a part that uses up parts you hold takes their place. */
 export function buyNow(k: Kinds, nextId: number, owned: Set<number>, gold: number, champ?: string, antiHeal?: boolean, held?: number[]): { id: number; name: string; whole: boolean; cost?: number; also?: { id: number; name: string; cost: number } } | null {
   const r = k.recipes[nextId];
   if (!r) return null;
@@ -2275,11 +2276,17 @@ export function buyNow(k: Kinds, nextId: number, owned: Set<number>, gold: numbe
   const walk = (xs: Part[]) => { for (const x of xs) { all.push(x); walk(x.kids); } };
   walk(top);
   const cost = (id: number) => k.recipes[id]?.[1] ?? 0;
+  // Six inventory slots (161 recorded games: never more than six priced items). Buying a part takes one slot and gives
+  // back those of the held parts it uses up. Full with none of them held, the shop sells you nothing toward this item:
+  // the app named an unbuyable part on 243 of 764 recorded shop visits (2026-12-22). The Stat Bonus takes no slot.
+  const room = held ? 6 - held.filter((i) => cost(ownedId(i)) > 0 && !STAT_BONUS_IDS.has(ownedId(i))).length : Infinity;
+  const frees = (xs: Part[]): number => xs.reduce((n, x) => n + (x.held ? 1 : frees(x.kids)), 0);
+  if (room + frees(top) < 1) return null;
   // the shop takes every held part of the tree off the price
   const heldIn = (xs: Part[]): number => xs.reduce((sum, x) => sum + (x.held ? cost(x.id) : heldIn(x.kids)), 0);
-  if (gold >= r[1] - heldIn(top)) return { id: nextId, name: r[0], whole: true };
+  if (gold >= r[1] - heldIn(top)) return { id: nextId, name: r[0], whole: true, cost: r[1] - heldIn(top) };
   if (!RULES.partPick.on) {
-    const parts = top.filter((x) => !x.held && (k.recipes[x.id]?.[1] ?? 1e9) <= gold).sort((x, y) => cost(y.id) - cost(x.id));
+    const parts = top.filter((x) => !x.held && (k.recipes[x.id]?.[1] ?? 1e9) <= gold && room + frees(x.kids) >= 1).sort((x, y) => cost(y.id) - cost(x.id));
     return parts.length ? { id: parts[0].id, name: k.recipes[parts[0].id][0], whole: false, cost: cost(parts[0].id) } : null;
   }
   // its price less the parts of it you already hold
@@ -2289,13 +2296,14 @@ export function buyNow(k: Kinds, nextId: number, owned: Set<number>, gold: numbe
   const at = (c: number) => (rank.includes(c) ? rank.indexOf(c) : rank.length);
   const heal = (c: number) => (antiHeal && ANTI_HEAL.has(c) ? 0 : 1);
   const open = all
-    .filter((x) => !x.held && cost(x.id) > 0 && price(x) <= gold)
+    .filter((x) => !x.held && cost(x.id) > 0 && price(x) <= gold && room + frees(x.kids) >= 1)
     .sort((x, y) => heal(x.id) - heal(y.id) || at(x.id) - at(y.id) || cost(y.id) - cost(x.id));
   if (!open.length) return null;
   const first = open[0];
   const left = gold - price(first);
+  const roomLeft = room + frees(first.kids) - 1;
   // a second part beside it: another place in the recipe (the same item again counts: the second Long Sword)
-  const second = open.find((x) => x !== first && !under(x, first) && !under(first, x) && price(x) <= left);
+  const second = open.find((x) => x !== first && !under(x, first) && !under(first, x) && price(x) <= left && roomLeft + frees(x.kids) >= 1);
   const out: { id: number; name: string; whole: boolean; cost?: number; also?: { id: number; name: string; cost: number } } = { id: first.id, name: k.recipes[first.id][0], whole: false, cost: price(first) };
   if (second !== undefined) out.also = { id: second.id, name: k.recipes[second.id][0], cost: price(second) };
   return out;
@@ -4284,6 +4292,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const shop = game.dead ? "You're dead: a good time to shop." : (game.t ?? 999) < 60 ? "In base: a good time to shop." : "";
   if (shop) tips.push({ rank: 0, kind: "shop", text: shop });
   let buyAnti = false;
+  // the next item's buy tip, and what Tear and that tip take off your gold (held parts and a sale counted once)
+  let itemTip: Tip | undefined, tearPaid = 0, itemPaid = 0;
   const buyTipOf = (buy: NonNullable<ReturnType<typeof buyNow>>): Tip => ({
     rank: 2, kind: "buy", item: buy.id,
     ...(buy.also ? { item2: buy.also.id } : {}),
@@ -4298,31 +4308,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     tips.push({ rank: 2, kind: "sell", item: ownedId(itemId(fullSwap.sold.icon)), text: `Full build: sell ${fullSwap.sold.name} for ${fullSwap.item.name}.` });
     tips.push({ rank: 2, kind: "buy", item: itemId(fullSwap.item.icon), text: `Your gold buys ${fullSwap.item.name} now.` });
   }
-  if (RULES.shopTips.on && shop && k && next.length && !fullSwap) {
-    // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
-    buyAnti = healerCount((game.enemies ?? []).filter((e) => e.champ)) >= 2 && !allyAntiHeal(game.allies);
-    // tearEarly (rule text): Tear of the Goddess first while no legendary is finished and a Tear item is 2nd or 3rd
-    let gold = game.gold ?? 0;
-    const tearCost = k.recipes[TEAR_OF_THE_GODDESS]?.[1] ?? Infinity;
-    const tearHeld = [...owned].some((i) => i === TEAR_OF_THE_GODDESS || TEAR_ITEMS.has(i));
-    const legs = path.filter((it) => (k.recipes[ownedId(itemId(it.icon))]?.[1] ?? 0) >= 2000 && !bootIds.has(ownedId(itemId(it.icon))));
-    const tearAt = legs.findIndex((it) => TEAR_ITEMS.has(ownedId(itemId(it.icon))));
-    if (RULES.tearEarly.on && !finished && !noMana && !tearHeld && (tearAt === 1 || tearAt === 2) && !TEAR_ITEMS.has(ownedId(itemId(next[0].icon))) && gold >= tearCost) {
-      tips.push({ rank: 2, kind: "buy", item: TEAR_OF_THE_GODDESS, text: `Buy Tear of the Goddess now (${tearCost} gold): it stacks for ${legs[tearAt].name} later.` });
-      gold -= tearCost;
-      applied("tearEarly");
-    }
-    const buy = buyNow(k, itemId(next[0].icon), owned, gold, game.champ, buyAnti, game.items ?? []);
-    if (buy) {
-      if (!buy.whole && RULES.partPick.on) applied("partPick");
-      tips.push(buyTipOf(buy));
-    }
-  }
-  if (nearCap) tips.push({ rank: 3, kind: "cap", text: "Attack speed is near Mayhem's 5.0 cap: attack-speed items moved back." });
-  else if (RULES.hasteMath.on && haste >= 100 && next[0] && has(next[0], "haste"))
-    tips.push({ rank: 3, kind: "haste", text: `You have ${Math.round(haste)} ability haste: cooldowns are ${Math.round((haste / (100 + haste)) * 100)}% shorter.` });
-  if (stack > 0) tips.push({ rank: 4, kind: "stacking", item: itemId(next[0].icon), text: `${next[0].name} stacks over time, so it goes first.` });
-  for (const t of [timing.find((x) => next[0] && x.item === next[0]) ?? timing[0]].filter(Boolean)) tips.push({ rank: 4, kind: "timing", item: itemId(t.item.icon), text: `${t.item.name} next: ${t.because}.` });
+  // Inventory full: what to sell so the next item fits, once your gold plus the sale (70%) buys it whole. Worked out
+  // before the buy tip, which then names that item (sell and buy in one visit).
+  let fullSell: { id: number; refund: number } | null = null;
   if (RULES.shopTips.on && k && next.length && !fullSwap) {
     // the Stat Bonus anvil takes no inventory slot (archive: 2,135 moments with six items and a Stat Bonus)
     const slots = game.items.filter((i) => (k.recipes[ownedId(i)]?.[1] ?? 0) > 0 && !bootIds.has(ownedId(i)) && !STAT_BONUS_IDS.has(ownedId(i))).length + ([...owned].some((i) => bootIds.has(i)) ? 1 : 0);
@@ -4346,10 +4334,43 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       // never a finished item for boots (keeping boots isn't proven better than a legendary: never bought +0.6 +- 1.7 pts)
       const sell = junk.find((i) => !bootIds.has(n0) || (k.recipes[i]?.[1] ?? 0) < 2000);
       const cost = k.recipes[n0]?.[1] ?? Infinity;
-      if (sell !== undefined && (game.gold ?? 0) + Math.round((k.recipes[sell]?.[1] ?? 0) * 0.7) >= cost)
-        tips.push({ rank: 3, kind: "sell", item: sell, text: `${(k.recipes[sell]?.[1] ?? 0) >= 2000 ? "Full build" : "Inventory full"}: sell ${k.recipes[sell][0]} for ${next[0].name}.` });
+      const refund = Math.round((k.recipes[sell ?? -1]?.[1] ?? 0) * 0.7);
+      if (sell !== undefined && (game.gold ?? 0) + refund >= cost) fullSell = { id: sell, refund };
     }
   }
+  // the inventory once that is sold
+  const heldNow = [...(game.items ?? [])];
+  if (fullSell) heldNow.splice(heldNow.findIndex((i) => ownedId(i) === fullSell!.id), 1);
+  if (RULES.shopTips.on && shop && k && next.length && !fullSwap) {
+    // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
+    buyAnti = healerCount((game.enemies ?? []).filter((e) => e.champ)) >= 2 && !allyAntiHeal(game.allies);
+    // tearEarly (rule text): Tear of the Goddess first while no legendary is finished and a Tear item is 2nd or 3rd
+    let gold = game.gold ?? 0;
+    const tearCost = k.recipes[TEAR_OF_THE_GODDESS]?.[1] ?? Infinity;
+    const tearHeld = [...owned].some((i) => i === TEAR_OF_THE_GODDESS || TEAR_ITEMS.has(i));
+    const legs = path.filter((it) => (k.recipes[ownedId(itemId(it.icon))]?.[1] ?? 0) >= 2000 && !bootIds.has(ownedId(itemId(it.icon))));
+    const tearAt = legs.findIndex((it) => TEAR_ITEMS.has(ownedId(itemId(it.icon))));
+    if (RULES.tearEarly.on && !finished && !noMana && !tearHeld && (tearAt === 1 || tearAt === 2) && !TEAR_ITEMS.has(ownedId(itemId(next[0].icon))) && gold >= tearCost
+      && heldNow.filter((i) => (k.recipes[ownedId(i)]?.[1] ?? 0) > 0 && !STAT_BONUS_IDS.has(ownedId(i))).length < 6) {
+      tips.push({ rank: 2, kind: "buy", item: TEAR_OF_THE_GODDESS, text: `Buy Tear of the Goddess now (${tearCost} gold): it stacks for ${legs[tearAt].name} later.` });
+      gold -= tearCost;
+      tearPaid = tearCost;
+      heldNow.push(TEAR_OF_THE_GODDESS);
+      applied("tearEarly");
+    }
+    const buy = buyNow(k, itemId(next[0].icon), owned, gold + (fullSell?.refund ?? 0), game.champ, buyAnti, heldNow);
+    if (buy) {
+      if (!buy.whole && RULES.partPick.on) applied("partPick");
+      itemPaid = (buy.cost ?? 0) + (buy.also?.cost ?? 0) - (fullSell?.refund ?? 0);
+      tips.push((itemTip = buyTipOf(buy)));
+    }
+  }
+  if (nearCap) tips.push({ rank: 3, kind: "cap", text: "Attack speed is near Mayhem's 5.0 cap: attack-speed items moved back." });
+  else if (RULES.hasteMath.on && haste >= 100 && next[0] && has(next[0], "haste"))
+    tips.push({ rank: 3, kind: "haste", text: `You have ${Math.round(haste)} ability haste: cooldowns are ${Math.round((haste / (100 + haste)) * 100)}% shorter.` });
+  if (stack > 0) tips.push({ rank: 4, kind: "stacking", item: itemId(next[0].icon), text: `${next[0].name} stacks over time, so it goes first.` });
+  for (const t of [timing.find((x) => next[0] && x.item === next[0]) ?? timing[0]].filter(Boolean)) tips.push({ rank: 4, kind: "timing", item: itemId(t.item.icon), text: `${t.item.name} next: ${t.because}.` });
+  if (fullSell && k) tips.push({ rank: 3, kind: "sell", item: fullSell.id, text: `${(k.recipes[fullSell.id]?.[1] ?? 0) >= 2000 ? "Full build" : "Inventory full"}: sell ${k.recipes[fullSell.id][0]} for ${next[0].name}.` });
   // Stat Bonus and elixirs on death (fullBuildShop): the simulator's values per champion, weighed over the time left
   const vals = RULES.fullBuildShop.on && k && shop ? elixirValues(game.champ, game.level ?? 0) : null;
   // both need level 9 (item data)
@@ -4357,17 +4378,17 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // nothing to buy yet
   } else if (vals && k) {
     const level = game.level ?? 0;
-    const buyTip = tips.find((t) => t.kind === "buy");
     const n0 = next[0] ? itemId(next[0].icon) : 0;
     const r0 = n0 ? k.recipes[n0] : undefined;
-    const have0 = r0 ? r0[2].filter((c) => owned.has(c)).reduce((sum, c) => sum + (k.recipes[c]?.[1] ?? 0), 0) : 0;
-    const whole = !!buyTip && buyTip.item === n0;
+    // the next item's direct parts you hold, each held item once (one Needlessly Large Rod isn't both of Rabadon's)
+    const pool = (game.items ?? []).map(ownedId);
+    const have0 = r0 ? r0[2].filter((c) => { const j = pool.indexOf(c); if (j < 0) return false; pool.splice(j, 1); return true; }).reduce((sum, c) => sum + (k.recipes[c]?.[1] ?? 0), 0) : 0;
     const partCost = (id?: number) => (id === undefined ? 0 : k.recipes[id]?.[1] ?? 0);
     // gold the item tips spend now
-    const spent = !buyTip ? 0 : whole ? (r0?.[1] ?? 0) - have0 - (fullSwap?.refund ?? 0) : partCost(buyTip.item) + partCost(buyTip.item2);
+    const spent = swapNow ? (r0?.[1] ?? 0) - have0 - (fullSwap?.refund ?? 0) : itemPaid;
     const left = minutesLeft(level);
     const gpm = ELIXIR_VALUES.gpm[String(Math.min(18, Math.max(6, level)))] ?? 800;
-    const gold = game.gold ?? 0;
+    const gold = (game.gold ?? 0) - tearPaid;
     // Power now against the long run (Nico 2026-12-06: "also have to decide whether early elixir is worth getting even
     // if not finished with full build"; "evaluate immediate powerspike in buying elixir(s) vs long-term downside of
     // less gold to finish build quicker and less stat anvils"). Gold spent here pushes every later buy back by
@@ -4383,9 +4404,11 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const why = done ? (n0 ? "That finishes your build" : "Build done") : "Worth more now than its gold toward your build";
     const mid = !done;
     const paid = pick.reduce((sum, id) => sum + (id === STAT_BONUS ? 750 : 500), 0);
-    if (mid && buyTip && !fullSwap && paid > gold - spent) {
+    if (mid && itemTip && paid > gold - spent) {
+      // the item no longer fits the gold, so nothing is sold for it either
+      if (fullSell) tips.splice(tips.findIndex((t) => t.kind === "sell"), 1);
       const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti, game.items ?? []);
-      tips.splice(tips.indexOf(buyTip), 1, ...(b ? [buyTipOf(b)] : []));
+      tips.splice(tips.indexOf(itemTip), 1, ...(b ? [buyTipOf(b)] : []));
     }
     for (const id of pick)
       tips.push(id === STAT_BONUS
