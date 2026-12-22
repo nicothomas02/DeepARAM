@@ -1590,8 +1590,10 @@
     // than those who bought the re-sorted list's top, where the two differed (21,124 moments); the re-sorted top's
     // buyers led the rest by +1.2 +- 0.7, the engine's by +2.0 +- 0.6. Each option shows its own DeepScore on the champion
     // (one scale), not a rank.
+    // By base id: a Mayhem-only item (Hubris, Rite of Ruin, Sword of Blossoming Dawn) is keyed by its full id in the feed
+    // but looked up by its base id, so it used to show "too few games".
     /** @type {Record<string, number>} */
-    const itemDs = /** @type {any} */ (champ)?.itemScores ?? {};
+    const itemDs = Object.fromEntries(Object.entries(/** @type {any} */ (champ)?.itemScores ?? {}).map(([i, d]) => [Number(i) % 10000, d]));
     const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
     // Weapon of Destiny's item options, best first (shown below the Next list), while the augment is on offer or taken.
     // No pin needed here: the list keeps the engine's order, so its Weapon pick (destinyFirst) already leads.

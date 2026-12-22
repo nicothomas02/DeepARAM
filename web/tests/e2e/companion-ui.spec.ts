@@ -378,6 +378,36 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("Next list: a Mayhem-only item shows its DeepScore, never \"too few games\"", async ({ page, baseURL, request }) => {
+    // Hubris, Rite of Ruin and Sword of Blossoming Dawn are keyed by their full id in the feed (126697...) and were
+    // looked up by their base id, so they showed a dash on every champion (2026-12-22).
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const overlay = await (await request.get("/data/overlay.json")).json();
+    type C = { id: string; itemScores?: Record<string, number>; later?: { name: string; icon?: string }[] };
+    const cases = (overlay.champions as C[]).flatMap((c) => (c.later ?? []).flatMap((x) => {
+      const id = Number(/(\d+)\.\w+$/.exec(x.icon ?? "")?.[1] ?? 0) % 10000;
+      const key = Object.keys(c.itemScores ?? {}).find((k) => Number(k) >= 10000 && Number(k) % 10000 === id);
+      return key ? [{ champ: c.id, item: x.name, ds: c.itemScores![key] }] : [];
+    }));
+    expect(cases.length, "champions with a Mayhem-only item among their options").toBeGreaterThan(5);
+    let seen = 0;
+    const bad: string[] = [];
+    for (const c of cases.slice(0, 25)) {
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { champ: c.champ, t: 420, level: 7, skills: [3, 2, 1], kda: [0, 0, 0], headliner: null, enemies: [], allies: [], items: [], dead: true, gold: 1800 });
+      if (c === cases[0]) await page.locator("#items .rk").first().waitFor({ timeout: 90_000 }); // the site's data is in
+      await settle(page);
+      const rows = await page.locator("#items .rk").evaluateAll((ls) => ls.map((l) => ({ text: l.querySelector(".nm")?.textContent ?? "", ds: l.querySelector(".ds")?.textContent ?? "" })));
+      const row = rows.find((r) => r.text.includes(c.item));
+      if (!row) continue; // past the list's six rows, or on the path
+      seen++;
+      if (row.ds !== String(c.ds)) bad.push(`${c.champ}: ${c.item} shows "${row.ds}", not ${c.ds}`);
+    }
+    expect(seen, "lists that hold one").toBeGreaterThan(0);
+    expect(bad).toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   // PR #1430 review: when a near tie's tie-break (or the per-card advice) puts Take on a card other than the top one,
   // the review logged the top card as the app's call, so following the Take badge read as ignoring the app. Offers
   // here are near ties whose tie-break is the second card; taking the card that says Take must count as followed.
