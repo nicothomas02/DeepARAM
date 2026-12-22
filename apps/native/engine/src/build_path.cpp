@@ -1558,7 +1558,7 @@ Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, con
   const Val recipes = k.get("recipes");
   const Val r = recipes.get(next_id);
   if (!r.truthy()) return Val(nullptr);
-  // TS buyNow: the recipe as the shop sees it, each part once per time the recipe names it, each held item used once
+  // TS buyNow (with held, only what fits in six slots): the recipe as the shop sees it, each part once per time the recipe names it, each held item used once
   // (held: the inventory with repeats; without it, owned, one of each)
   struct Part { double id; int up; bool held; std::vector<int> kids; };
   std::vector<Part> parts;
@@ -1589,16 +1589,28 @@ Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, con
   };
   walk(top);
   auto cost = [&](double id) { return js::coalesce(recipes.get(id).get(1), Val(0)).num(); };
+  // six slots: a part takes one and gives back those of the held parts it uses up (no `held`: no limit)
+  int room = 1 << 20;
+  if (held) {
+    room = 6;
+    for (double i : *held) if (cost(owned_id(i)) > 0 && !STAT_BONUS_IDS.has(owned_id(i))) room--;
+  }
+  std::function<int(const std::vector<int>&)> frees = [&](const std::vector<int>& xs) {
+    int n = 0;
+    for (int x : xs) n += parts[x].held ? 1 : frees(parts[x].kids);
+    return n;
+  };
+  if (room + frees(top) < 1) return Val(nullptr);
   std::function<double(const std::vector<int>&)> held_in = [&](const std::vector<int>& xs) {
     double sum = 0;
     for (int x : xs) sum = sum + (parts[x].held ? cost(parts[x].id) : held_in(parts[x].kids));
     return sum;
   };
-  if (gold >= r.get(1).num() - held_in(top)) return Val::obj({{"id", next_id}, {"name", r.get(0)}, {"whole", true}});
+  if (gold >= r.get(1).num() - held_in(top)) return Val::obj({{"id", next_id}, {"name", r.get(0)}, {"whole", true}, {"cost", r.get(1).num() - held_in(top)}});
   if (!rule("partPick")) {
     std::vector<int> direct;
     for (int x : top)
-      if (!parts[x].held && js::coalesce(recipes.get(parts[x].id).get(1), Val(1e9)).num() <= gold) direct.push_back(x);
+      if (!parts[x].held && js::coalesce(recipes.get(parts[x].id).get(1), Val(1e9)).num() <= gold && room + frees(parts[x].kids) >= 1) direct.push_back(x);
     std::stable_sort(direct.begin(), direct.end(), [&](int x, int y) { return cost(parts[y].id) - cost(parts[x].id) < 0; });
     if (direct.empty()) return Val(nullptr);
     const double id = parts[direct[0]].id;
@@ -1617,7 +1629,7 @@ Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, con
   auto heal = [&](double c) { return anti_heal && BP_ANTI_HEAL().has(c) ? 0.0 : 1.0; };
   std::vector<int> open;
   for (int x : all)
-    if (!parts[x].held && cost(parts[x].id) > 0 && price(x) <= gold) open.push_back(x);
+    if (!parts[x].held && cost(parts[x].id) > 0 && price(x) <= gold && room + frees(parts[x].kids) >= 1) open.push_back(x);
   std::stable_sort(open.begin(), open.end(), [&](int x, int y) {
     const double h = heal(parts[x].id) - heal(parts[y].id);
     if (h != 0) return h < 0;
@@ -1628,10 +1640,11 @@ Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, con
   if (open.empty()) return Val(nullptr);
   const int first = open[0];
   const double left = gold - price(first);
+  const int room_left = room + frees(parts[first].kids) - 1;
   const double fid = parts[first].id;
   Val out = Val::obj({{"id", fid}, {"name", recipes.get(fid).get(0)}, {"whole", false}, {"cost", price(first)}});
   for (int x : open) {
-    if (x != first && !under(x, first) && !under(first, x) && price(x) <= left) {
+    if (x != first && !under(x, first) && !under(first, x) && price(x) <= left && room_left + frees(parts[x].kids) >= 1) {
       const double id = parts[x].id;
       out.set("also", Val::obj({{"id", id}, {"name", recipes.get(id).get(0)}, {"cost", price(x)}}));
       break;

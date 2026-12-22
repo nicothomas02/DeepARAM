@@ -1674,7 +1674,10 @@
     }
     /** @param {CompTip} t */
     const tone = (t) => (t.kind === "skill" ? "blue" : "gold");
-    const tip = tipLines.filter((t) => ACT[t.kind] && (t.kind !== "skill" || skillCue)).slice(0, 2).map((t) => `<div class="cue ${tone(t)}" title="${esc(t.text)}">${tipHtml(t)}</div>`).join("");
+    // the item ids an action buys or sells, for the screen checks (ui-checks.js shop): pictures and names are ambiguous
+    /** @param {CompTip} t */
+    const actIds = (t) => t.item == null || !["Buy", "Sell"].includes(ACT[t.kind] ?? "") ? "" : ` data-${ACT[t.kind].toLowerCase()}="${[t.item, t.item2].filter((i) => i != null).map((i) => Number(i) % 10000 || i).join(",")}"`;
+    const tip = tipLines.filter((t) => ACT[t.kind] && (t.kind !== "skill" || skillCue)).slice(0, 2).map((t) => `<div class="cue ${tone(t)}"${actIds(t)} title="${esc(t.text)}">${tipHtml(t)}</div>`).join("");
     if (!p.path.length) { box.innerHTML = `<p class="note">No build for this champion yet.</p>` + tip; return; }
     // One full six-item path (Nico, 2026-11-23): the core, then the 4th/5th/6th picks, as icons labelled with their
     // slot. A real swap (an augment's item, or a counter that passed its test) takes the slot it replaces, with a
@@ -1685,38 +1688,33 @@
     const seenIds = new Set();
     lastNext = nextId;
     nextNames = p.next.slice(0, 2).map((x) => x.name).filter(Boolean);
+    // The blue Start box is up: it already says what your first gold buys, so nothing else tells you to buy (all 60 of
+    // the last recorded games opened with two lists that 1,400 gold can't both pay for, 2026-12-22).
+    const start = startBox(champ, k);
     // Dead, shop open: exactly what to buy with your gold toward the next item, icons only. The whole item if your
-    // parts make up the rest, else its missing parts, most expensive first.
+    // parts make up the rest, else its missing parts.
     // Ornn alive with Living Forge ready: the same box, one item (one per forge)
     const forge = !shopNow && game.champ.toLowerCase() === "ornn" && (game.t ?? 0) >= 60 && (game.t ?? 0) - forgedAt >= 120;
     const deadShop = (() => {
-      if (!(shopNow || forge) || nextId < 0 || !k?.recipes || !p.next[0]?.icon) return "";
+      if (!(shopNow || forge) || nextId < 0 || !k?.recipes || !p.next[0]?.icon || start) return "";
       // a full-build swap is sold and bought in one visit: the Sell tip leads, and no part is bought before it
       if (fullSwap) return "";
       const base = src(p.next[0].icon).replace(/\d+\.png$/, "");
       /** @param {number} id */
       const cost = (id) => k.recipes[id]?.[1] ?? 0;
-      /** @param {number} id @param {number[]} pool @returns {number} */
-      const rem = (id, pool) => { const j = pool.indexOf(id); if (j >= 0) { pool.splice(j, 1); return 0; }
-        return cost(id) - (k.recipes[id]?.[2] ?? []).reduce((s, c) => s + cost(c) - rem(c, pool), 0); };
-      /** @param {number} id @param {number[]} pool @param {number} gold @param {number[]} out @returns {number} */
-      const buy = (id, pool, gold, out) => {
-        const trial = [...pool], need = rem(id, trial);
-        if (need <= gold) { pool.splice(0, pool.length, ...trial); if (need > 0) out.push(id); return gold - need; }
-        for (const c of [...(k.recipes[id]?.[2] ?? [])].sort((a, b) => cost(b) - cost(a))) gold = buy(c, pool, gold, out);
-        return gold;
-      };
-      const out = /** @type {number[]} */ ([]), left = buy(nextId, game.items.map((i) => i % 10000), game.gold ?? 0, out);
-      // the engine's own pick when it names one (partPick: simulator rank, anti-heal first), so the box and the rule agree
-      const eng = shopNow ? p.tips.find((t) => t.kind === "buy" && t.item != null) : undefined;
-      if (eng) out.splice(0, out.length, .../** @type {number[]} */ ([eng.item, eng.item2].filter((i) => i != null)));
+      // The engine's own buy tips and nothing else: when it names no part, either none fits (six items) or the gold goes
+      // to an elixir or Stat Bonus first, shown as its own action. The box used to fill itself with all your gold then, so
+      // the screen spent the same gold twice (215 of 764 shop visits, 2026-12-22). The forge has no tip: same engine rule.
+      const g = /** @type {CompGame} */ (game);
+      const b = shopNow ? null : E.buyNow?.(k, nextId, owned, g.gold ?? 0, g.champ, undefined, g.items.map((i) => i % 10000));
+      const out = /** @type {number[]} */ ((shopNow ? p.tips.filter((t) => t.kind === "buy").flatMap((t) => [t.item, t.item2]) : [b?.id]).filter((i) => i != null));
       if (!out.length) return "";
       /** @param {number} i */
       const pic = (i) => { const fin = cost(i) >= 2000; if (exactIcon(i)) return `<img src="${exactIcon(i)}" alt="" data-drop>`; return `<img src="${base}${fin ? 220000 + i : i}.png" data-alt="${base}${fin ? i : 220000 + i}.png" alt="" data-drop>`; };
       if (!shopNow) return `<div class="deadshop" title="Living Forge ready: forge ${esc(String(k.recipes[out[0]]?.[0] ?? out[0]))} (4 s channel, one item per forge)">${pic(out[0])}</div>`;
       // labelled (Nico 2026-12-06: "Not sure if app was showing item components to go"): a green box with a word, so it
       // reads as what to buy now, not as items you hold or the start
-      return `<div class="deadshop" title="${game.dead ? "Dead" : "Shop"}: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))})${eng ? "" : `, ${Math.round(left)} gold left`}"><span class="lbl">${ico("up")} Buy now</span>${out.map(pic).join("")}</div>`;
+      return `<div class="deadshop" data-buy="${out.map((i) => i % 10000).join(",")}" title="${game.dead ? "Dead" : "Shop"}: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))})"><span class="lbl">${ico("up")} Buy now</span>${out.map(pic).join("")}</div>`;
     })();
     const pathShown = p.path.map((it, i) => {
       // engine 1.4.13 (swapsInPath): the swap is in the path itself, in the slot its buyers usually take it
@@ -1882,12 +1880,19 @@
     // components affordable"). What your gold buys now, in green; else the first parts to save for, dimmed.
     const partsFor = (/** @type {number} */ id) => {
       const r = k?.recipes?.[id];
-      if (!k || !r || !(r[2] ?? []).length || !E.buyNow) return "";
+      if (!k || !r || !(r[2] ?? []).length || !E.buyNow || start) return ""; // the Start box covers the first gold
       const g = /** @type {CompGame} */ (game), gold = g.gold ?? 0;
       // the parts' value you hold, repeats counted once each (two Long Swords for Caulfield's Warhammer: partsOwned), and
       // the inventory itself for the engine, so a second copy of a part you hold still shows (Nico's Riven game 2026-12-15)
       const have = Math.round(partsOwned(id) * r[1]), held = g.items.map((i) => i % 10000);
-      const now = E.buyNow(k, id, owned, gold, g.champ, undefined, held);
+      // shop open: the same parts as the green box (the engine's tip, after any elixir it puts first), never a second opinion
+      /** @param {number} x @param {number} part @returns {boolean} */
+      const uses = (x, part) => (k.recipes[x]?.[2] ?? []).some((c) => c === part || uses(c, part));
+      const tb = shopNow ? p.tips.filter((t) => t.kind === "buy" && t.item != null && (t.item % 10000 === id || uses(id, t.item))).at(-1) : undefined;
+      /** @param {number} i */
+      const part = (i) => ({ id: i, name: String(k.recipes[i]?.[0] ?? i), cost: k.recipes[i]?.[1] ?? 0 });
+      const now = !shopNow ? E.buyNow(k, id, owned, gold, g.champ, undefined, held)
+        : tb?.item == null ? null : { ...part(tb.item), whole: tb.item % 10000 === id, also: tb.item2 != null ? part(tb.item2) : undefined };
       if (now?.whole) return `<span class="parts" title="${esc(`Your ${Math.round(gold)} gold buys ${now.name} now`)}">${ico("up")}<span>Buy it now</span></span>`;
       const b = now ?? E.buyNow(k, id, owned, r[1] - have - 1, g.champ, undefined, held);
       if (!b || b.whole) return "";
@@ -1953,21 +1958,26 @@
     // One top action, then at most two cues ranked by importance, the rest on hover (Nico 2026-12-06, "Both" on
     // the overlay overhaul card: the most important thing first, less on screen). Dead: the green Buy now box is the
     // action. Alive: the first action tip, sell before buy before a skill point.
-    const acts = tipLines.filter((t) => ACT[t.kind] && (t.kind !== "skill" || skillCue))
+    const acts = tipLines.filter((t) => ACT[t.kind] && (t.kind !== "skill" || skillCue) && !(start && ACT[t.kind] === "Buy"))
       .sort((a, b) => TOP_ORDER.indexOf(a.kind) - TOP_ORDER.indexOf(b.kind));
     const strip = document.getElementById("augShop");
     if (strip && strip.innerHTML !== deadShop) strip.innerHTML = deadShop;
     const top = deadShop ? null : acts[0] ?? null;
-    const doNow = deadShop || (top ? `<div class="do ${tone(top)}" title="${esc(top.text)}">${tipHtml(top)}</div>` : "");
-    // the green box already says what to buy: a buy cue would repeat it
-    const tipCues = acts.filter((t) => t !== top && !(deadShop && t.kind === "buy")).map((t) => `<div class="cue ${tone(t)}" title="${esc(t.text)}">${tipHtml(t)}</div>`);
+    const doNow = deadShop || (top ? `<div class="do ${tone(top)}"${actIds(top)} title="${esc(top.text)}">${tipHtml(top)}</div>` : "");
+    // the green box already says what to buy: a buy cue would repeat it. What to sell, and what to buy for it, come before
+    // the notes: two notes used to push half of "sell this, buy that" into "+N", so a player sold an item for nothing
+    const trade = (/** @type {CompTip} */ t) => t.kind === "sell" || t.kind === "buy";
+    /** @param {CompTip[]} list */
+    const actCues = (list) => list.filter((t) => t !== top && !(deadShop && t.kind === "buy")).map((t) => `<div class="cue ${tone(t)}"${actIds(t)} title="${esc(t.text)}">${tipHtml(t)}</div>`);
+    // what the screen told you to do, for the after-game checks (the tips were never logged)
+    logShown("tips", { box: !!deadShop, start: !!start, do: acts.map((t) => [t.kind, t.item ?? t.label ?? null, t.item2 ?? null]) });
     box.innerHTML = `<div class="box${shop ? " now" : ""}">
-      ${startBox(champ, k)}
+      ${start}
       ${doNow}
       <div class="path">${tiles}</div>
       ${nextRow}
       ${destinyRow}
-      ${rankCues([...cues, ...tipCues])}</div>`;
+      ${rankCues([...actCues(acts.filter(trade)), ...cues, ...actCues(acts.filter((t) => !trade(t)))])}</div>`;
   }
 
   // At most two cues on screen, in the order given (most important first); the rest are one "+N" chip whose hover
@@ -1996,7 +2006,7 @@
     if (!st.start.length) return "";
     const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
     const why = st.filled ? "You have extra gold: spend it on these parts" : st.augment ? "Changed by your first augment" : st.rich ? "You have extra gold to start" : "Buy these first";
-    return `<div class="startbox" title="${why}"><span class="lbl">Start</span>${st.start.map((it) => `<span class="st"><img src="${src(it.icon)}" alt="" data-drop><span>${esc(it.name)}</span></span>`).join("")}</div>`;
+    return `<div class="startbox" data-buy="${st.start.map((it) => itemId(it.icon ?? "") % 10000).join(",")}" title="${why}"><span class="lbl">Start</span>${st.start.map((it) => `<span class="st"><img src="${src(it.icon)}" alt="" data-drop><span>${esc(it.name)}</span></span>`).join("")}</div>`;
   }
 
   // The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the

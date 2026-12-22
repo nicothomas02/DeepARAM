@@ -388,9 +388,9 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
       }
     }
     const json::Value* row = nullptr;
-    uint64_t top_lvl = 0;
+    std::vector<uint64_t> lvls;
     for (const auto& pl : v["allPlayers"].arr) {
-      top_lvl = std::max<uint64_t>(top_lvl, static_cast<uint64_t>(pl["level"].as_num()));
+      lvls.push_back(static_cast<uint64_t>(pl["level"].as_num()));
       if (!row && !me.empty() && (pl["riotId"].as_str() == me || pl["summonerName"].as_str() == me)) row = &pl;
     }
     uint64_t lvl = row ? static_cast<uint64_t>((*row)["level"].as_num()) : 0;
@@ -441,8 +441,8 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     if (dead && !was_dead) recap_at = now + 1.5;  // the death recap opens on death
     was_dead = dead;
     const char* was = hl.name;
-    hl.top_level(top_lvl);
-    if (!strip.empty()) hl.lines(strip);
+    hl.levels(lvls);
+    if (!strip.empty() && game_time >= ANNOUNCE_FROM) hl.lines(strip);
     if (hl.name != was)
       emit(ReaderEvent::Kind::Headliner, now,
            "{\"t\":" + num(now) + ",\"headliner\":[" + json::quote(hl.name) + "," + json::quote(hl.how) + "]}");
@@ -684,7 +684,7 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     last_read = now;
     const char* was = hl.name;
     if (read) hl.cards(read->ids);
-    if (read && track.window) hl.lines(texts);
+    if (read && track.window && game_time_now >= ANNOUNCE_FROM) hl.lines(texts);
     if (hl.name != was)
       emit(ReaderEvent::Kind::Headliner, now,
            "{\"t\":" + num(now) + ",\"headliner\":[" + json::quote(hl.name) + "," + json::quote(hl.how) + "]}");

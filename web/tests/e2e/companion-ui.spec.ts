@@ -230,6 +230,8 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(await start.locator("img").count(), "start items").toBeGreaterThan(0);
     expect((await start.locator("img").first().boundingBox())!.width, "start icons as big as the path's").toBeGreaterThanOrEqual(40);
     await expect(page.locator("#quick")).not.toContainText("Start");
+    // and nothing else tells you to buy at the same time
+    expect(await page.locator("#items .deadshop, #items .do.gold, #items .cue[data-buy], #items .parts").count(), "a second buy list beside the start").toBe(0);
     // after the first buy the start is gone; dead with gold for a part, the green box says Buy now with the part
     await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300, level: 6, items: [1055, 1036], dead: true, gold: 900 });
     await settle(page);
@@ -241,6 +243,39 @@ test.describe("companion screen, read by a pretend player", () => {
     // the small buy cue doesn't repeat it
     expect(await page.locator("#items .cue.gold", { hasText: /^Buy/ }).count(), "repeated buy cue").toBe(0);
     expect((await check(page)).filter((f) => f.level === "error"), "screen checks").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  test("shopping: what the screen says to buy is one list that fits the gold and six slots", async ({ page, baseURL, request }) => {
+    // Nico 2026-12-22: "a thread pretend to use app as a player relying on app to make decisions". His recorded games had
+    // two different start lists (60 of 60), the same gold spent twice (215 of 764 shop visits) and a part that a full
+    // inventory can't hold (243). This player owns only what the screen told them to buy.
+    const errors = await openCompanion(page, baseURL!, true);
+    const recipes = (await (await request.get("/data/damage-types.json")).json()).recipes as Record<string, [string, number, number[]]>;
+    type Shop = { findings: Finding[]; did: { do: string; id: number }[]; inv: number[]; gold: number };
+    type W = { showGame: (g: unknown) => void; DeepUiChecks: { shop: (g: unknown, r: unknown) => Shop } };
+    const problems: string[] = [];
+    for (const champ of ["Jinx", "Ahri", "Riven", "Malphite", "Soraka", "Zeri", "Kayn", "Ryze"]) {
+      let items: number[] = [], gold = 1400, bought = 0;
+      for (let visit = 0; visit < 16; visit++) {
+        const t = visit === 0 ? 5 : 60 + visit * 75, level = Math.min(18, 3 + visit);
+        for (let step = 0; step < 6; step++) {
+          const g = { t, champ, level, skills: [1, 1, 1, 0], kda: [0, 0, 0], headliner: null, items, gold, dead: visit > 0,
+            enemies: ["Soraka", "Aatrox", "Vladimir", "Malphite", "Brand"].map((c) => ({ champ: c, level, items: [] })), allies: [] };
+          await page.evaluate((x) => (window as unknown as W).showGame(x), g);
+          if (!visit && !step) await settle(page);
+          const s = await page.evaluate(([x, r]) => (window as unknown as W).DeepUiChecks.shop(x, r), [g, recipes] as const);
+          for (const f of s.findings) problems.push(`${champ} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}: ${f.text}`);
+          items = s.inv;
+          gold = s.gold;
+          bought += s.did.length;
+          if (!s.did.length) break;
+        }
+        gold += 1100;
+      }
+      expect(bought, `${champ}: purchases the screen named`).toBeGreaterThan(8);
+    }
+    expect(problems).toEqual([]);
     expect(errors, "script errors").toEqual([]);
   });
 
