@@ -713,11 +713,13 @@ export default async function ChampionPage({
   // `core`: the build's first three items, its core, in one bracket (Full builds, Nico 2026-12-11).
   // `vsCard`: the row holding the card's build gets the star; a row scoring above the card says why the card passes it
   // over (site review 2026-12-12, lib/card-vs-table.ts).
-  const itemRows = (rows: typeof p.core, sep = false, core = false, vsCard?: (i: number) => { pick: boolean; boots?: boolean; gaps?: CardGap[] }) =>
+  const startsByScore = [...p.starting].sort((x, y) => (y.deepScore ?? -1) - (x.deepScore ?? -1));
+  const cardStartRow = bestStart ? p.starting.find((r) => [...r.items].sort().join() === [...bestStart.items].sort().join()) : undefined;
+  const itemRows = (rows: typeof p.core, sep = false, core = false, vsCard?: (i: number) => { pick: boolean; boots?: boolean; start?: boolean; gaps?: CardGap[] }) =>
     rows.map((r, i) => {
       const vs = vsCard?.(i);
       return (
-      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "cp-items aug-item" : "cp-items"} cells={<ScoredCells r={r} />} pick={vs?.pick} pickLabel={vs?.boots ? "The build at the top, with other boots" : "The build at the top"}>
+      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "cp-items aug-item" : "cp-items"} cells={<ScoredCells r={r} />} pick={vs?.pick} pickLabel={vs?.start ? undefined : vs?.boots ? "The build at the top, with other boots" : "The build at the top"}>
         {core && r.items.length > 3 ? (
           <>
             <span className="cp-core-group">
@@ -1469,7 +1471,10 @@ export default async function ChampionPage({
             <Panel title="Starter items" count={p.starting.length}>
               <Head what="Starter items" cols={SCORED_COLS} />
               <ShowMore total={p.starting.length} limit={5}>
-                {itemRows(p.starting, false)}
+                {/* Numbers run high to low (Nico 2026-12-22: "adjust DeepScore to be descending sort so it's not
+                    confusing"): the list kept the build's own start on top and starts few players buy last, so 27 of 28
+                    champions had a higher number under a lower one. The star marks the build's start. */}
+                {itemRows(startsByScore, false, false, (i) => ({ pick: startsByScore[i] === cardStartRow, start: true }))}
               </ShowMore>
             </Panel>
           )}
