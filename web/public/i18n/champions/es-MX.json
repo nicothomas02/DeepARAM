@@ -521,5 +521,6 @@
  "Misses an item most players finish": "Le falta un objeto que la mayoría de los jugadores completa",
  "Lost on the slot-by-slot item picks": "Descartada en la elección espacio por espacio",
  "The build at the top, with other boots": "La build de arriba, con otras botas",
- "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Trampa: el {share} de los jugadores arma esto, pero gana {pts} puntos menos que la build {main}."
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Trampa: el {share} de los jugadores arma esto, pero gana {pts} puntos menos que la build {main}.",
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Desde el parche 26.24, {1} convierte la celeridad de su propia habilidad en daño, así que la celeridad de este lo potencia cuando ambos están en la misma habilidad."
 }

@@ -521,5 +521,6 @@
  "Misses an item most players finish": "Του λείπει ένα αντικείμενο που ολοκληρώνουν οι περισσότεροι παίκτες",
  "Lost on the slot-by-slot item picks": "Έχασε στην επιλογή αντικειμένων θέση προς θέση",
  "The build at the top, with other boots": "Το build στην κορυφή, με άλλες μπότες",
- "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Παγίδα: το {share} των παικτών το φτιάχνει, αλλά κερδίζει {pts} μονάδες λιγότερο από το build {main}."
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Παγίδα: το {share} των παικτών το φτιάχνει, αλλά κερδίζει {pts} μονάδες λιγότερο από το build {main}.",
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Από το patch 26.24 το {1} μετατρέπει την ταχύτητα της δικής του ικανότητας σε ζημιά, οπότε η ταχύτητα αυτού το τροφοδοτεί όταν βρίσκονται στην ίδια ικανότητα."
 }
