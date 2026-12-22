@@ -19,7 +19,7 @@
 // It reads only the League client's and the game's own local APIs on 127.0.0.1; nothing is injected or read from
 // game memory. The window's web view exists only while it's open.
 use std::{
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     fs,
     sync::Mutex,
     thread,
@@ -88,10 +88,14 @@ pub struct State {
 /// possession never outvotes the rest of the game. Skill points stay at their highest seen and don't move while you're
 /// possessing (Viego's borrowed abilities, Sylas's stolen R). A clock that runs back past 30 s is a new game.
 /// Same rule as the native overlay (apps/native/core/live_game.js).
+/// Players are told apart by Riot ID, but two enemies can come through with the same one: the app then pooled their
+/// names and, at a tie, showed the alphabetically first for both, all game (5697503502: Janna twice and no Varus;
+/// 5698175491: Sion in place of Tristana). A key two players share keeps each player's raw champion instead.
 #[derive(Default)]
 pub struct Steady {
     t: f64,
     names: HashMap<String, HashMap<String, u32>>,
+    shared: HashSet<String>,
     skills: Option<Vec<u64>>,
 }
 
@@ -105,10 +109,18 @@ impl Steady {
             *self = Steady::default();
         }
         self.t = t;
+        let mut seen = HashSet::new();
+        for p in players {
+            let key = player_key(p);
+            if !key.is_empty() && !seen.insert(key.clone()) {
+                self.names.remove(&key);
+                self.shared.insert(key);
+            }
+        }
         for p in players {
             let key = player_key(p);
             let name = row_alias(p);
-            if let Some(name) = name.filter(|_| !key.is_empty()) {
+            if let Some(name) = name.filter(|_| !key.is_empty() && !self.shared.contains(&key)) {
                 *self.names.entry(key).or_default().entry(name.to_owned()).or_default() += 1;
             }
         }
@@ -116,8 +128,12 @@ impl Steady {
     /// The player's champion: the name seen most this game (a tie goes to the alphabetically first), else the raw one.
     pub fn champ(&self, p: &Value) -> String {
         let raw = row_alias(p).unwrap_or_default().to_owned();
+        let key = player_key(p);
+        if self.shared.contains(&key) {
+            return raw;
+        }
         self.names
-            .get(&player_key(p))
+            .get(&key)
             .and_then(|m| m.iter().max_by(|a, b| a.1.cmp(b.1).then_with(|| b.0.cmp(a.0))).map(|(n, _)| n.clone()))
             .unwrap_or(raw)
     }
@@ -736,7 +752,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         let mut s = s.lock().unwrap();
         s.steady.tick(t, &players);
         // a snapshot of the names (cheap: ten players), so the rest of the read needs no lock
-        Steady { t: s.steady.t, names: s.steady.names.clone(), skills: None }
+        Steady { t: s.steady.t, names: s.steady.names.clone(), shared: s.steady.shared.clone(), skills: None }
     };
     let raw_champ = row_alias(row).unwrap_or_default();
     let champ = steady.champ(row);
@@ -1137,6 +1153,20 @@ mod tests {
         st.tick(2.0, &tick("Ornn", "Jinx"));
         assert_eq!(st.champ(&tick("Ornn", "Jinx")[0]), "Ornn");
         assert_eq!(st.skills(vec![1, 0, 0, 0], false), vec![1, 0, 0, 0]);
+    }
+
+    #[test]
+    fn two_players_with_one_riot_id_keep_their_own_champions() {
+        let same = vec![
+            json!({"riotId": "Special#1", "rawChampionName": "game_character_displayname_Janna"}),
+            json!({"riotId": "Special#1", "rawChampionName": "game_character_displayname_Varus"}),
+        ];
+        let mut st = Steady::default();
+        for t in 1..=10 {
+            st.tick(t as f64, &same);
+        }
+        assert_eq!(st.champ(&same[0]), "Janna");
+        assert_eq!(st.champ(&same[1]), "Varus");
     }
 
     #[test]
