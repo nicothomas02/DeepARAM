@@ -5276,9 +5276,9 @@ private:
         for (const auto& bd : bound_) {
             if (bd.idx != idx) continue;
             const Bag& f = *bd.fx;
-            // One Hit Wonder: per point of general and basic ability haste it has when cast ("ability haste or basic
-            // ability haste", wiki 2026-12)
-            spellAmp += get(f, "spell_amp") + get(f, "spell_amp_per_ah") * (ah_ + basicAhNow(a));
+            // One Hit Wonder: per point of general, basic and (since 26.24) its slot's own ability haste it has when
+            // cast ("ability haste or basic ability haste", wiki 2026-12; "Converts slot Ability Haste", 26.24 notes)
+            spellAmp += get(f, "spell_amp") + (get(f, "spell_amp_per_ah") > 0 ? get(f, "spell_amp_per_ah") * (ah_ + basicAhNow(a) + slotAh(a)) : 0.0);
             spellCrit = std::max(spellCrit, get(f, "spell_crit"));
             extraTargets += get(f, "spell_extra_targets");
             extraAmp = std::max(extraAmp, get(f, "spell_extra_amp"));
@@ -6775,21 +6775,24 @@ private:
         if (zoneFor_ > 0 && inZone()) h += FX("zone_basic_ah");  // Surge Field's Basic Ability Haste
         return h;
     }
-    double hasteFor(const Ability& a) const {
-        // One Hit Wonder: the chosen ability ignores general ability haste and basic ability haste ("no longer
-        // affected by ability haste and basic ability haste", wiki 2026-12); haste augments on that ability or its
-        // slot still count (wiki notes: Bread and Butter, Dashing, Pentakill, Spin To Win...).
-        bool noGeneral = false;
-        for (const auto& bd : bound_)
-            if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a && get(*bd.fx, "spell_no_haste") > 0) noGeneral = true;
-        double h = noGeneral ? 0.0 : ah_;
-        h += a.slot == 'Q' ? FX("ah_q") : a.slot == 'W' ? FX("ah_w") : a.slot == 'E' ? FX("ah_e") : FX("ah_r");
+    // Haste for one ability alone (slot haste): Bread and Butter's Q, Spear of Shojin's basic abilities, Dashing's dash,
+    // Imperial Mandate's immobilizing abilities, Spin To Win, and the augments bound to it (Pursuit of Haste).
+    double slotAh(const Ability& a) const {
+        double h = a.slot == 'Q' ? FX("ah_q") : a.slot == 'W' ? FX("ah_w") : a.slot == 'E' ? FX("ah_e") : FX("ah_r");
         if (a.geo.move != Move::None) h += FX("ah_dash");
         if (immobilizes(a)) h += FX("immob_ah");  // Imperial Mandate's Control
         if (a.spinning) h += FX("spin_ah");  // Spin To Win
         for (const auto& bd : bound_)
             if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a) h += get(*bd.fx, "spell_ah");
-        if (!noGeneral) h += basicAhNow(a);
+        return h;
+    }
+    double hasteFor(const Ability& a) const {
+        // One Hit Wonder: the chosen ability's cooldown ignores every ability haste: general, basic ability haste and,
+        // since 26.24, its slot's own haste ("NEW Effect: Converts slot Ability Haste in addition to Ability Haste",
+        // patch 26.24 notes); all of it becomes damage instead (spell_amp_per_ah).
+        for (const auto& bd : bound_)
+            if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a && get(*bd.fx, "spell_no_haste") > 0) return 0.0;
+        double h = ah_ + slotAh(a) + basicAhNow(a);
         if (ultOnlyHaste_) h = a.slot == 'R' ? 1.5 * h : 0.0;
         return h;
     }

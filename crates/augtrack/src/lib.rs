@@ -29,6 +29,14 @@ pub fn is_band(id: i64) -> bool {
     (3170..=3176).contains(&id)
 }
 
+/// Augments that hand out random augments in their own HUD slot (Transmute: Silver, Gold, Prismatic, Chaos) or swap
+/// every held one (Pandora's Box): Arena ids and their Mayhem ids.
+pub const RANDOM_DRAW: [i64; 9] = [237, 238, 243, 317, 378, 1237, 1238, 1243, 12317];
+
+pub fn is_random_draw(id: i64) -> bool {
+    RANDOM_DRAW.contains(&id)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Headliner {
     None,
@@ -1017,9 +1025,14 @@ impl Tracker {
         let replaced = if missed && self.picked.len() < filled {
             self.picked.push(shown);
             None
-        } else if let Some(p) =
-            last.filter(|&p| filled >= self.picked.len() && round.contains(&self.picked[p]))
-        {
+        } else if let Some(p) = last.filter(|&p| {
+            // Pandora's Box and Transmute turn their own slot into a random augment, so that slot's icon never names
+            // the pick (Singed 2026-12-18: Pandora's Box's slot showed a drawn augment that looked like Triggered
+            // Inferno, a card of the same round, and the pick became Triggered Inferno)
+            filled >= self.picked.len()
+                && round.contains(&self.picked[p])
+                && !is_random_draw(self.picked[p])
+        }) {
             Some(std::mem::replace(&mut self.picked[p], shown))
         } else {
             return;

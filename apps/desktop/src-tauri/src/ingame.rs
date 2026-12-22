@@ -146,9 +146,27 @@ impl State {
 
 pub type Shared = Mutex<State>;
 
-/// `rawChampionName` is "game_character_displayname_<Alias>", whatever language the game runs in.
+/// `rawChampionName` is "game_character_displayname_<Alias>", whatever language the game runs in, except for a few
+/// champions whose name string has another key: Seraphine's is "Character_Seraphine_Name" (archive/probe, 6 of 6
+/// rows). Before 2026-12-22 the app read those as no champion: Aatrox and Seraphine were blank in all 29 lobbies
+/// they were in, so their items and augments never counted (anti-heal against Aatrox, Seraphine's shields).
 pub fn champion_alias(raw: &str) -> Option<&str> {
-    raw.strip_prefix("game_character_displayname_").filter(|a| !a.is_empty())
+    raw.strip_prefix("game_character_displayname_")
+        .or_else(|| raw.strip_prefix("Character_").and_then(|r| r.strip_suffix("_Name")))
+        .filter(|a| !a.is_empty() && a.chars().all(|c| c.is_ascii_alphanumeric()))
+}
+
+/// A player row's champion alias: its `rawChampionName`, else the champion in its `rawSkinName`
+/// ("game_character_displayname_<Alias>" for the base skin, "game_character_skin_displayname_<Alias>_<n>" for others),
+/// so a champion whose name key has yet another shape is still known.
+pub fn row_alias(p: &Value) -> Option<&str> {
+    p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).or_else(|| {
+        let skin = p.get("rawSkinName").and_then(Value::as_str)?;
+        match skin.strip_prefix("game_character_skin_displayname_") {
+            Some(rest) => rest.rsplit_once('_').map(|(a, _)| a).filter(|a| !a.is_empty()),
+            None => champion_alias(skin),
+        }
+    })
 }
 
 /// The player's own row in /playerlist, by the Riot ID from /activeplayername.
@@ -704,6 +722,12 @@ pub fn stop(app: &AppHandle) {
         // The next game's first seconds showed this game's headliner until its own start (Katarina showed La
         // Ilusion, the Akali game's, 2026-12-03): the companion reads it before the next game's start resets it.
         s.headliner = crate::headliner::Detector::default();
+        // The same for the Tab scoreboard's augments and the elixirs running: the next game's first screen put this
+        // game's enemy augments on whoever sat in the same scoreboard rows (49 of the 64 owner games since 2026-12-14
+        // opened with them, e.g. the last game's Lissandra augments on this game's Galio), and an Elixir of Wrath
+        // drunk near the end showed as running at the next game's start (5699691082).
+        s.tab = crate::tabaugs::Board::default();
+        s.elixirs.clear();
         (
             std::mem::take(&mut s.in_game),
             std::mem::take(&mut s.samples),
@@ -977,10 +1001,6 @@ fn resource_of(active: &Value) -> Option<Value> {
     Some(serde_json::json!([value, max, kind]))
 }
 
-/// Augments that hand out random augments in their HUD slot (Transmute: Gold, Prismatic, Chaos) or swap every held
-/// one (Pandora's Box), short ids (the Mayhem ids are these plus 1000 or 12000).
-const RANDOM_DRAW: [i64; 4] = [237, 238, 243, 317];
-
 /// A tooltip read (tick, or watch_tips between ticks): logged once, and one on a Tab scoreboard cell names that
 /// player's augment for the engine (tabaugs.rs). Called with the state locked.
 fn take_tip(
@@ -1005,7 +1025,8 @@ fn take_tip(
     // slots names it (Nico 2026-12-11). Only once one of those is held, and only a slot not named this way yet.
     if let Some(k) = tip_slot.filter(|_| seen.1.is_none()) {
         let id = seen.0.id;
-        if s.track.picked.iter().any(|p| RANDOM_DRAW.contains(&(p % 10000)))
+        // (full ids: the old `% 10000` check never matched a Mayhem id, 1237 or 12317, so no slot was ever named)
+        if s.track.picked.iter().any(|&p| augtrack::is_random_draw(p))
             && s.slot_named[k] != Some(id)
             && !s.track.picked.contains(&id)
         {
@@ -1522,6 +1543,22 @@ mod tests {
         assert_eq!(champion_alias("game_character_displayname_MonkeyKing"), Some("MonkeyKing"));
         assert_eq!(champion_alias("game_character_displayname_"), None);
         assert_eq!(champion_alias("Wukong"), None);
+        // Seraphine's name key (archive/probe 5687300716): read as no champion before 2026-12-22
+        assert_eq!(champion_alias("Character_Seraphine_Name"), Some("Seraphine"));
+        assert_eq!(champion_alias("Character__Name"), None);
+        let row = |raw: &str, skin: &str| serde_json::json!({"rawChampionName": raw, "rawSkinName": skin});
+        assert_eq!(
+            row_alias(&row("Character_Seraphine_Name", "game_character_skin_displayname_Seraphine_2")),
+            Some("Seraphine")
+        );
+        // an unknown name key falls back to the skin's champion
+        assert_eq!(row_alias(&row("Something_Else", "game_character_skin_displayname_Aatrox_7")), Some("Aatrox"));
+        assert_eq!(row_alias(&row("Something_Else", "game_character_displayname_Aatrox")), Some("Aatrox"));
+        assert_eq!(
+            row_alias(&row("game_character_displayname_Viego", "game_character_skin_displayname_Aatrox_7")),
+            Some("Viego")
+        );
+        assert_eq!(row_alias(&serde_json::json!({})), None);
     }
 
     #[test]
