@@ -7,7 +7,21 @@
 // possession never outvotes the rest of the game. Skill levels stay at their highest seen and don't move while
 // possessed (Viego's borrowed abilities, Sylas's stolen R). A clock that runs back past 30 s is a new game.
 const __steady = { t: -1, names: new Map(), skills: null };
-const champAlias = (raw) => (typeof raw === "string" && raw.startsWith("game_character_displayname_") ? raw.slice(27) : "");
+// rawChampionName is "game_character_displayname_<Alias>", but Seraphine's is "Character_Seraphine_Name" (and Aatrox
+// had another shape too: both read as no champion in all 29 lobbies they were in, before 2026-12-22). Else the champion
+// in rawSkinName ("game_character_skin_displayname_<Alias>_<n>"). Same rule as ingame.rs row_alias.
+const rawAlias = (raw) => {
+  if (typeof raw !== "string") return "";
+  const m = /^game_character_displayname_([A-Za-z0-9]+)$/.exec(raw) || /^Character_([A-Za-z0-9]+)_Name$/.exec(raw);
+  return m ? m[1] : "";
+};
+const champAlias = (raw, p) => {
+  const a = rawAlias(raw);
+  if (a || !p) return a;
+  const skin = p.rawSkinName;
+  const m = typeof skin === "string" && /^game_character_skin_displayname_([A-Za-z0-9]+)_\d+$/.exec(skin);
+  return m ? m[1] : rawAlias(skin);
+};
 const playerKey = (p) => String(p?.riotId || p?.summonerName || "");
 function steadyTick(data, players) {
   const t = data?.gameData?.gameTime;
@@ -15,7 +29,7 @@ function steadyTick(data, players) {
   if (t + 30 < __steady.t) { __steady.names = new Map(); __steady.skills = null; }
   __steady.t = t;
   for (const p of players) {
-    const key = playerKey(p), name = champAlias(p.rawChampionName);
+    const key = playerKey(p), name = champAlias(p.rawChampionName, p);
     if (!key || !name) continue;
     const seen = __steady.names.get(key) ?? new Map();
     seen.set(name, (seen.get(name) ?? 0) + 1);
@@ -24,7 +38,7 @@ function steadyTick(data, players) {
 }
 function steadyChamp(p) {
   const seen = __steady.names.get(playerKey(p));
-  let best = champAlias(p.rawChampionName), top = 0;
+  let best = champAlias(p.rawChampionName, p), top = 0;
   if (seen) for (const [name, n] of seen) if (n > top) { best = name; top = n; }
   return best;
 }
@@ -70,7 +84,7 @@ function liveGame(data, t, offer, headliner) {
     gold: typeof ap.currentGold === "number" ? ap.currentGold : 0,
     // lethality and flat magic pen too: the engine's augmentPen counts what augments add (Tooth Fairy)
     stats: ["critChance", "attackSpeed", "abilityHaste", "physicalLethality", "magicPenetrationFlat"].map((k) => ap.championStats?.[k] ?? 0),
-    skills: steadySkills(data, ["Q", "W", "E", "R"].map((k) => ap.abilities?.[k]?.abilityLevel ?? 0), champAlias(row.rawChampionName) !== alias(row)),
+    skills: steadySkills(data, ["Q", "W", "E", "R"].map((k) => ap.abilities?.[k]?.abilityLevel ?? 0), champAlias(row.rawChampionName, row) !== alias(row)),
     offer: offer ?? [],
     headliner: headliner ?? null,
     live: null,
