@@ -290,9 +290,16 @@
     const imgOf = (/** @type {Element} */ s) => s.querySelector("img")?.getAttribute("src") ?? "";
     // The item's id as the game reports it (the engine's own mapping: The Collector's picture is 667666, the game says 6676).
     const E = /** @type {any} */ (doc.defaultView ?? window).DeepEngine;
-    const idOf = (/** @type {string} */ src) => (E?.itemId ? E.itemId(src) : Number(/(\d+)\.png/.exec(src)?.[1] ?? 0) % 10000);
-    const next = nx[0] ? String(idOf(imgOf(nx[0]))) : null;
-    if (slots.length) said.push(next ? `I build item ${next} next` : owned === slots.length ? "My build is done" : "I don't know which item to build next");
+    // A picture the engine can't map (Shaco 2026-12-18: a ringed tile whose picture wasn't an item id file) gives NaN:
+    // then the file name's number, else no id at all, never "NaN"
+    const idOf = (/** @type {string} */ src) => {
+      const e = E?.itemId ? Number(E.itemId(src)) : NaN;
+      const f = Number(/(\d+)\.(?:png|webp)/.exec(src)?.[1] ?? NaN) % 10000;
+      return Number.isFinite(e) && e > 0 ? e : Number.isFinite(f) && f > 0 ? f : null;
+    };
+    const nid = nx[0] ? idOf(imgOf(nx[0])) : null;
+    const next = nid !== null ? String(nid) : null;
+    if (slots.length) said.push(next ? `I build item ${next} next` : nx.length ? "I build the ringed item next" : owned === slots.length ? "My build is done" : "I don't know which item to build next");
     if (slots.length && !nx.length && owned < slots.length) confused.push("No item is ringed as next though the build isn't done");
     const ids = slots.map((s) => idOf(imgOf(s))).filter(Boolean);
     if (new Set(ids).size < ids.length) confused.push("The same item shows twice in the build path");

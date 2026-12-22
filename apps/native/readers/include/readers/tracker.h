@@ -37,6 +37,12 @@ inline constexpr double REACT = 0.35;
 
 /// Pentakill's own cards (HEAVY/POWER/THRASH...): an extra screen, never an augment round.
 inline bool is_band(int64_t id) { return id >= 3170 && id <= 3176; }
+// Transmute (Silver, Gold, Prismatic, Chaos) and Pandora's Box: their HUD slot turns into a random augment
+inline bool is_random_draw(int64_t id) {
+  for (int64_t r : {237, 238, 243, 317, 378, 1237, 1238, 1243, 12317})
+    if (id == r) return true;
+  return false;
+}
 
 enum class Headliner { None, Pentakill, Superfans, Kda };
 
