@@ -1589,9 +1589,9 @@
     // pts less than buyers of the planned item, also when its own DeepScore was the higher one (-4.0 +- 2.5 for the
     // list's top score), so the planned item leads. Among the rest a higher DeepScore is a little better: sorted this
     // way the 2nd row's buyers did as well as with the engine's order (+0.3 +- 3.6).
-    /** @type {Record<string, number>} */
     // By base id: a Mayhem-only item (Hubris, Rite of Ruin, Sword of Blossoming Dawn) is keyed by its full id in the feed
     // but looked up by its base id, so it used to show "too few games".
+    /** @type {Record<string, number>} */
     const itemDs = Object.fromEntries(Object.entries(/** @type {any} */ (champ)?.itemScores ?? {}).map(([i, d]) => [Number(i) % 10000, d]));
     const lateSlots = Object.fromEntries(Object.entries(/** @type {Record<string, number>} */ (/** @type {any} */ (champ)?.lateSlots ?? {})).map(([i, n]) => [Number(i) % 10000, n]));
     const isLegendary = (/** @type {number} */ i) => (k?.recipes?.[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i);

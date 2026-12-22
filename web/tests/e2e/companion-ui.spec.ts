@@ -368,7 +368,7 @@ test.describe("companion screen, read by a pretend player", () => {
       await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 20 });
       await settle(page);
       const weapon = (await rows("Weapon of Destiny, best first"))[0]?.name;
-      const next = await rows("Next item, best first");
+      const next = await rows("Next item");
       if (!weapon) { bad.push(`${champ}: no options with Weapon of Destiny taken`); continue; }
       // the engine plans the Weapon pick as the first Legendary (destinyFirst): the list leads with it
       const planned = next.find((r) => r.tag === "Planned");
