@@ -539,9 +539,10 @@ SPEC = {
     3118: {"effects": {"kill_refund_r": lvl("UltimateRefund")},
            "note": "takedowns within 3 s of damaging the champion; the 5v5 counts kills and assists (assists by its 10 s window), the single-target mode only your kills"},
     3060: {"spell_bind": "any", "effects": {"spell_no_haste": 1, "spell_amp_per_ah": 0.0075},
-           "note": "7.5% more damage per 10 ability haste or basic ability haste, and neither shortens its cooldown (wiki "
-                   "2026-12; client 75 per 100); the game picks the ability per champion, "
-                   "the simulator its best basic ability by damage per cooldown"},
+           "note": "7.5% more damage per 10 ability haste, basic ability haste or (since 26.24) its own slot's ability haste "
+                   "(Pursuit of Haste, Bread and Butter, Spear of Shojin, Dashing), and none of them shortens its cooldown "
+                   "(wiki 2026-12; client 75 per 100; 26.24 notes 'Converts slot Ability Haste'); the game picks the "
+                   "ability per champion, the simulator its best basic ability by damage per cooldown"},
     2133: {"spell_bind": "ally", "effects": {"cast_empower_max_hp": dv("HealthPercentBase"), "cast_empower_max_hp_per_hsp": dv("HSPercent")},
            "note": "the attack after the bound cast deals 2.5% (client; the wiki says 3%) + 2% per 10% heal and shield power of "
                    "the target's max Health; its 300 range and 75% attack speed are not modeled; bound to the basic "
