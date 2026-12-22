@@ -762,6 +762,9 @@ struct PlanRun {
   std::string why_of(const Val& it, size_t i);
   void tips_part();
   void shop_tips();
+  std::optional<double> fullSell;  // inventory full: what to sell so the next item fits
+  double sellRefund = 0;           // 70% of its price
+  Ids heldNow;                     // the inventory once that is sold
   void sell_mismatch();
   Val result();
 };
@@ -3385,6 +3388,10 @@ void PlanRun::tips_part() {
     tips.push_back(Val::obj({{"rank", Val(2)}, {"kind", Val("buy")}, {"item", Val(iid(fullSwapItem))},
                              {"text", Val("Your gold buys " + sv(fullSwapItem.get("name")) + " now.")}}));
   }
+  shop_tips();
+  // the next item's buy tip (its place in tips), and what Tear and that tip take off your gold
+  int itemTip = -1;
+  double tearPaid = 0, itemPaid = 0;
   if (rule("shopTips") && !shop.empty() && k.truthy() && !next.empty() && !fullSwap) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
     buy_anti = healer_count(js::coalesce(game.get("enemies"), Val::arr())) >= 2 && !ally_anti_heal(game.get("allies"));
@@ -3397,15 +3404,21 @@ void PlanRun::tips_part() {
     for (const Val& it : path) if (recipe(owned_id(iid(it))).get(1).num_or(0) >= 2000 && !bootIds.has(owned_id(iid(it)))) legs.push_back(it);
     int tearAt = -1;
     for (size_t n = 0; n < legs.size(); ++n) if (TEAR_ITEMS.has(owned_id(iid(legs[n])))) { tearAt = static_cast<int>(n); break; }
-    if (rule("tearEarly") && finished == 0 && !noMana && !tearHeld && (tearAt == 1 || tearAt == 2) && !TEAR_ITEMS.has(owned_id(iid(next[0]))) && gold >= tearCost) {
+    int heldCount = 0;
+    for (double i : heldNow) if (cost(owned_id(i)) > 0 && !STAT_BONUS_IDS.has(owned_id(i))) heldCount++;
+    if (rule("tearEarly") && finished == 0 && !noMana && !tearHeld && (tearAt == 1 || tearAt == 2) && !TEAR_ITEMS.has(owned_id(iid(next[0]))) && gold >= tearCost && heldCount < 6) {
       tips.push_back(Val::obj({{"rank", Val(2)}, {"kind", Val("buy")}, {"item", Val(TEAR_OF_THE_GODDESS)},
                                {"text", Val("Buy Tear of the Goddess now (" + js::num_str(tearCost) + " gold): it stacks for " + sv(legs[tearAt].get("name")) + " later.")}}));
       gold -= tearCost;
+      tearPaid = tearCost;
+      heldNow.push_back(TEAR_OF_THE_GODDESS);
       applied("tearEarly");
     }
-    const Val buy = buy_now(k, iid(next[0]), owned, gold, gchamp, buy_anti, &gitems);
+    const Val buy = buy_now(k, iid(next[0]), owned, gold + sellRefund, gchamp, buy_anti, &heldNow);
     if (buy.truthy()) {
       if (!buy.get("whole").truthy() && rule("partPick")) applied("partPick");
+      itemPaid = buy.get("cost").num_or(0) + buy.get("also").get("cost").num_or(0) - sellRefund;
+      itemTip = static_cast<int>(tips.size());
       tips.push_back(buy_tip_of(buy));
     }
   }
@@ -3433,28 +3446,38 @@ void PlanRun::tips_part() {
                                {"item", Val(iid(t.get("item")))},
                                {"text", Val(sv(t.get("item").get("name")) + " next: " + sv(t.get("because")) + ".")}}));
   }
-  shop_tips();
+  if (fullSell)
+    tips.push_back(Val::obj({{"rank", Val(3)},
+                             {"kind", Val("sell")},
+                             {"item", Val(*fullSell)},
+                             {"text", Val(std::string(cost(*fullSell) >= 2000 ? "Full build" : "Inventory full") + ": sell " + sv(recipe(*fullSell).get(0)) +
+                                          " for " + sv(next[0].get("name")) + ".")}}));
   // Stat Bonus and elixirs on death (fullBuildShop): the simulator's values per champion, weighed over the time left
   const std::vector<double> vals = rule("fullBuildShop") && k.truthy() && !shop.empty() ? elixir_values(game.get("champ"), game.get("level").num_or(0)) : std::vector<double>{};
   if (!vals.empty() && game.get("level").num_or(0) < 9) {
     // both need level 9 (item data)
   } else if (!vals.empty()) {
     const double level = game.get("level").num_or(0);
-    Val buyTip;
-    for (const Val& t : tips)
-      if (t.get("kind").is_str() && t.get("kind").str() == "buy") { buyTip = t; break; }
     const double n0 = next.empty() ? 0 : iid(next[0]);
     const Val r0 = n0 ? recipe(n0) : Val();
     double have0 = 0;
-    if (r0.truthy())
-      for (const Val& c : each(r0.get(2))) if (owned.has(c.num())) have0 += recipe(c.num()).get(1).num_or(0);
-    const bool whole = buyTip.truthy() && buyTip.get("item").num_or(-1) == n0;
+    // the next item's direct parts you hold, each held item once
+    if (r0.truthy()) {
+      Ids pool;
+      for (double i : gitems) pool.push_back(owned_id(i));
+      for (const Val& c : each(r0.get(2))) {
+        auto it = std::find(pool.begin(), pool.end(), c.num());
+        if (it == pool.end()) continue;
+        pool.erase(it);
+        have0 += recipe(c.num()).get(1).num_or(0);
+      }
+    }
     auto part_cost = [&](const Val& id) { return id.nullish() ? 0.0 : recipe(id.num()).get(1).num_or(0); };
     // gold the item tips spend now
-    const double spent = !buyTip.truthy() ? 0 : whole ? r0.get(1).num_or(0) - have0 - fullSwapRefund : part_cost(buyTip.get("item")) + part_cost(buyTip.get("item2"));
+    const double spent = swapNow ? r0.get(1).num_or(0) - have0 - fullSwapRefund : itemPaid;
     const double left = minutes_left(level);
     const double gpm = data("elixir-values").get("gpm").get(js::num_str(std::min(18.0, std::max(6.0, level)))).num_or(800);
-    const double gold = game.get("gold").num_or(0);
+    const double gold = game.get("gold").num_or(0) - tearPaid;
     Ids running;
     for (const Val& e : each(game.get("elixirs"))) running.push_back(e.num());
     // power now against the long run: gold spent here pushes every later buy back by gold / gpm minutes, the rest of
@@ -3473,14 +3496,14 @@ void PlanRun::tips_part() {
     const bool mid = !done;
     double paid = 0;
     for (double id : pick) paid += id == STAT_BONUS ? 750 : 500;
-    if (mid && buyTip.truthy() && !fullSwap && paid > gold - spent) {
+    if (mid && itemTip >= 0 && paid > gold - spent) {
+      // the item no longer fits the gold, so nothing is sold for it either (its sell tip comes after the buy tip)
+      if (fullSell)
+        for (std::size_t i = 0; i < tips.size(); i++)
+          if (tips[i].get("kind").is_str() && tips[i].get("kind").str() == "sell") { tips.erase(tips.begin() + static_cast<std::ptrdiff_t>(i)); break; }
       const Val b = buy_now(k, n0, owned, gold - paid, gchamp, buy_anti, &gitems);
-      for (std::size_t i = 0; i < tips.size(); i++)
-        if (tips[i].get("kind").is_str() && tips[i].get("kind").str() == "buy") {
-          if (b.truthy()) tips[i] = buy_tip_of(b);
-          else tips.erase(tips.begin() + static_cast<std::ptrdiff_t>(i));
-          break;
-        }
+      if (b.truthy()) tips[itemTip] = buy_tip_of(b);
+      else tips.erase(tips.begin() + itemTip);
     }
     for (double id : pick)
       tips.push_back(id == STAT_BONUS ? Val::obj({{"rank", Val(2)}, {"kind", Val("anvil")}, {"item", Val(STAT_BONUS)}, {"text", Val(why + ": buy a Stat Bonus (permanent stat).")}})
@@ -3518,8 +3541,9 @@ void PlanRun::tips_part() {
   js::sort_by(tips, [](const Val& x, const Val& y) { return x.get("rank").num() - y.get("rank").num(); });
 }
 
-// Full inventory: sell what loses least for the next item (shopTips).
+// Inventory full: what to sell so the next item fits (shopTips), worked out before the buy tip.
 void PlanRun::shop_tips() {
+  heldNow = gitems;
   if (!(rule("shopTips") && k.truthy() && !next.empty() && !fullSwap)) return;
   // the Stat Bonus anvil takes no inventory slot
   double slots = 0;
@@ -3575,12 +3599,12 @@ void PlanRun::shop_tips() {
   std::optional<double> sell;
   for (double i : junk) if (!bootIds.has(n0) || cost(i) < 2000) { sell = i; break; }
   const double costN = recipe(n0).get(1).num_or(INF);
-  if (sell && game.get("gold").num_or(0) + js::math_round(cost(*sell) * 0.7) >= costN)
-    tips.push_back(Val::obj({{"rank", Val(3)},
-                             {"kind", Val("sell")},
-                             {"item", Val(*sell)},
-                             {"text", Val(std::string(cost(*sell) >= 2000 ? "Full build" : "Inventory full") + ": sell " + sv(recipe(*sell).get(0)) +
-                                          " for " + sv(next[0].get("name")) + ".")}}));
+  const double refund = sell ? js::math_round(cost(*sell) * 0.7) : 0;
+  if (!(sell && game.get("gold").num_or(0) + refund >= costN)) return;
+  fullSell = sell;
+  sellRefund = refund;
+  for (std::size_t i = 0; i < heldNow.size(); i++)
+    if (owned_id(heldNow[i]) == *sell) { heldNow.erase(heldNow.begin() + static_cast<std::ptrdiff_t>(i)); break; }
 }
 
 // Sell pushback (sellMismatch): exactly one finished item of the other damage type than the champion's own build.

@@ -7,6 +7,7 @@
 //   DeepUiChecks.readAsPlayer(doc) a pretend player: reads the screen, decides what to do, says what confused it
 // DeepUiChecks.compare(read, shown) then checks the player's decision against what the app meant (the owner app's
 // shown.jsonl line: {kind: "augs", offer, take, reroll} or {kind: "items", next, path}).
+//   DeepUiChecks.shop(game, recipes) what the screen says to buy and sell, against your gold and six slots
 //
 // Never loaded by the app itself: only by the page tests (web/tests/e2e/companion-ui.spec.ts) and the after-game
 // screen review (apps/desktop/tools/ui-review.mjs), both of which run outside a game. Plain script, no build step.
@@ -328,5 +329,57 @@
     return out;
   }
 
-  /** @type {any} */ (window).DeepUiChecks = { check, readAsPlayer, compare, visible };
+  // The shopkeeper's view of the screen: everything it tells you to buy or sell right now, against your gold and your six
+  // slots (Nico 2026-12-22: "a thread pretend to use app as a player relying on app to make decisions"). Prices come from
+  // the shop's recipes, not from the app's engine, so a wrong engine answer shows too.
+  // game: the showGame call; recipes: /data/damage-types.json `recipes` (id -> [name, price, parts]).
+  /** @param {{ t?: number, gold?: number, items?: number[] }} game @param {Record<string, [string, number, number[]]>} recipes @param {Document} [doc] */
+  function shop(game, recipes, doc = document) {
+    const cost = (/** @type {number} */ i) => recipes[i]?.[1] ?? 0, kids = (/** @type {number} */ i) => recipes[i]?.[2] ?? [];
+    const isStat = (/** @type {number} */ i) => i === 220000 || i === 6032; // the Stat Bonus anvil: no slot, 750 gold
+    const name = (/** @type {number} */ i) => (isStat(i) ? "Stat Bonus" : recipes[i]?.[0] ?? `#${i}`);
+    const ids = (/** @type {Element} */ el, /** @type {string} */ a) => (el.getAttribute(a) ?? "").split(",").filter(Boolean).map(Number);
+    /** @type {UiFinding[]} */
+    const findings = [];
+    const add = (/** @type {string} */ rule, /** @type {string} */ t) => findings.push({ rule, level: "error", text: t });
+    // the companion's Items box (the strip above augment cards repeats its green box)
+    const root = doc.getElementById("items");
+    const els = [...(root?.querySelectorAll("[data-buy], [data-sell]") ?? [])].filter(visible);
+    const lists = els.filter((e) => e.matches(".startbox, .deadshop, .do") && e.hasAttribute("data-buy"));
+    if (lists.length > 1) add("two-buy-lists", `Two lists say what to buy: ${lists.map((e) => ids(e, "data-buy").map(name).join(" + ")).join(" and ")}`);
+    let inv = (game.items ?? []).map((i) => i % 10000).filter((i) => cost(i) > 0 && !isStat(i));
+    let gold = game.gold ?? 0;
+    const start = gold;
+    /** @type {{ do: "buy" | "sell", id: number }[]} */
+    const did = [];
+    // the first seconds, before the game hands out the starting gold: the start list is a plan, not a purchase
+    if (!gold && (game.t ?? 0) < 60) return { findings, did, inv, gold, said: [], start };
+    for (const id of els.flatMap((e) => ids(e, "data-sell"))) {
+      const j = inv.indexOf(id);
+      if (j < 0) { add("sells-unheld", `The screen says to sell ${name(id)}, which isn't in the inventory`); continue; }
+      inv.splice(j, 1);
+      gold += Math.round(cost(id) * 0.7);
+      did.push({ do: "sell", id });
+    }
+    // what's still to pay for an item, using up the parts held (as the shop does)
+    /** @param {number} id @param {number[]} pool @returns {number} */
+    const due = (id, pool) => { const j = pool.indexOf(id); if (j >= 0) { pool.splice(j, 1); return 0; } return cost(id) - kids(id).reduce((sum, c) => sum + cost(c) - due(c, pool), 0); };
+    let spent = 0;
+    for (const el of els) for (const id of ids(el, "data-buy")) {
+      const eats = id >= 2138 && id <= 2140; // an elixir is drunk on the spot
+      const pool = [...inv];
+      const price = isStat(id) ? 750 : eats ? 500 : cost(id) - kids(id).reduce((sum, c) => sum + cost(c) - due(c, pool), 0);
+      spent += price;
+      if (spent > gold + 1) { add("over-gold", `The screen spends ${spent} gold with ${Math.round(gold)}: ${name(id)} (${price}) doesn't fit after the rest`); spent -= price; continue; }
+      if (!isStat(id) && !eats) {
+        if (cost(id) >= 2000 && inv.includes(id)) add("buys-owned", `The screen says to buy ${name(id)}, which is already in the inventory`);
+        if (pool.length + 1 > 6) { add("no-slot", `The screen says to buy ${name(id)} with six full slots (${inv.map(name).join(", ")})`); spent -= price; continue; }
+        inv = [...pool, id];
+      }
+      did.push({ do: "buy", id });
+    }
+    return { findings, did, inv, gold: gold - spent, said: did.map((d) => `I ${d.do} ${name(d.id)}`), start };
+  }
+
+  /** @type {any} */ (window).DeepUiChecks = { check, readAsPlayer, compare, shop, visible };
 })();
