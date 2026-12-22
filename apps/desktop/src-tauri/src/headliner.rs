@@ -7,7 +7,8 @@
 //!   2. the headliner's own HUD panel, top right the whole game (NicoPC 2026-11-28): K/DA "COLLECT ALL CARDS",
 //!      Arcade "COLLECT COINS BY GETTING TAKEDOWNS"; the announcement's title sits top left ("Bit Rush Riven");
 //!   3. Pentakill's own cards on offer (HEAVY / POWER / THRASH / DOOM, client ids 3170-3173);
-//!   4. Superfans' level cap of 21: anyone at level 20 or more;
+//!   4. Superfans' level cap of 21: 2 or more players at level 20+, or 5 or more at 19+ (one player past 19 can
+//!      be HEARTSTEEL: K'Sante's sticker adds a level and raises the cap; ~700 archived games, 12-22);
 //!   5. when the screen read misses the name (Nico 2026-12-19: 11 games this week found it late or never), the
 //!      game's own state: Maestro's screens hold 4 cards (every other headliner's 3: 2 of 2 Maestro games and none of
 //!      62 others, 12-12..12-19), and only HEARTSTEEL puts a band member's sticker on a card.
@@ -154,10 +155,16 @@ impl Detector {
         self.set("HEARTSTEEL", "a sticker on its cards");
     }
 
-    /// The highest level anyone in the game has.
-    pub fn top_level(&mut self, level: u64) {
-        if level >= 20 {
-            self.set("Superfans", "level 20 or more");
+    /// Every player's level. HEARTSTEEL games in the archive have at most one player at 20-21 and at most 4 at 19+;
+    /// Superfans games have 2+ at 20+ and 8-10 at 19+.
+    pub fn levels(&mut self, levels: impl IntoIterator<Item = u64>) {
+        let (mut at20, mut at19) = (0, 0);
+        for l in levels {
+            at20 += (l >= 20) as u32;
+            at19 += (l >= 19) as u32;
+        }
+        if at20 >= 2 || at19 >= 5 {
+            self.set("Superfans", "levels past 19");
         }
     }
 
@@ -218,9 +225,15 @@ mod tests {
         d.cards(&[1001, 3171, 1002]);
         assert_eq!(d.name, Some("Pentakill"));
         let mut d = Detector::default();
-        d.top_level(19);
+        d.levels([19, 18, 17]);
         assert_eq!(d.name, None);
-        d.top_level(20);
+        // HEARTSTEEL: one K'Sante sticker holder past the usual cap
+        d.levels([21, 19, 19, 18, 18, 17, 17, 16, 16, 15]);
+        assert_eq!(d.name, None);
+        d.levels([20, 20, 18]);
+        assert_eq!(d.name, Some("Superfans"));
+        let mut d = Detector::default();
+        d.levels([19, 19, 19, 19, 19, 18]);
         assert_eq!(d.name, Some("Superfans"));
     }
 
@@ -246,7 +259,7 @@ mod tests {
     fn the_first_signal_stays() {
         let mut d = Detector::default();
         d.lines(["Debonair"]);
-        d.top_level(20);
+        d.levels([20, 21]);
         assert_eq!(d.name, Some("Debonair"));
     }
 }

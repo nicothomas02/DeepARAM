@@ -117,8 +117,15 @@ void HeadlinerDetector::cards(const std::vector<int64_t>& ids) {
     }
 }
 
-void HeadlinerDetector::top_level(uint64_t level) {
-  if (level >= 20) set("Superfans", "level 20 or more");
+// HEARTSTEEL games in the archive have at most one player at 20-21 and at most 4 at 19+; Superfans games have 2+ at
+// 20+ and 8-10 at 19+.
+void HeadlinerDetector::levels(const std::vector<uint64_t>& levels) {
+  int at20 = 0, at19 = 0;
+  for (uint64_t l : levels) {
+    at20 += l >= 20;
+    at19 += l >= 19;
+  }
+  if (at20 >= 2 || at19 >= 5) set("Superfans", "levels past 19");
 }
 
 Headliner HeadlinerDetector::for_tracker() const {

@@ -790,7 +790,7 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
     let row = me.as_deref().and_then(|me| my_row(me, &players));
     let level = row.and_then(|r| r.get("level")?.as_u64()).unwrap_or(0);
     let dead = row.and_then(|r| r.get("isDead")?.as_bool()).unwrap_or(false);
-    let top = players.iter().filter_map(|p| p.get("level")?.as_u64()).max().unwrap_or(0);
+    let levels: Vec<u64> = players.iter().filter_map(|p| p.get("level")?.as_u64()).collect();
     // gold, level and stats for the anvil watcher: a shop anvil is used up at once, so it never shows in items
     let active = live(agent, "/activeplayer");
     let mut items: Vec<i64> = row
@@ -849,7 +849,7 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         let died = dead && !s.dead;
         s.dead = dead;
         let was = s.headliner.name;
-        s.headliner.top_level(top);
+        s.headliner.levels(levels);
         if let (Some(lines), true) = (&hud, s.game_time >= crate::headliner::ANNOUNCE_FROM) {
             s.headliner.lines(lines.iter().map(|l| l.text.as_str()));
         }

@@ -41,15 +41,20 @@ int main() {
     d.cards({1001, 3171, 1002});
     CHECK(is(d.name, "Pentakill"));
     HeadlinerDetector e;
-    e.top_level(19);
+    e.levels({19, 18, 17});
     CHECK(is(e.name, nullptr));
-    e.top_level(20);
+    e.levels({21, 19, 19, 18, 18, 17, 17, 16, 16, 15});  // HEARTSTEEL: one K'Sante sticker holder
+    CHECK(is(e.name, nullptr));
+    e.levels({20, 20, 18});
     CHECK(is(e.name, "Superfans"));
+    HeadlinerDetector f;
+    f.levels({19, 19, 19, 19, 19, 18});
+    CHECK(is(f.name, "Superfans"));
   }
   {
     HeadlinerDetector d;
     d.lines({"Debonair"});
-    d.top_level(20);
+    d.levels({20, 21});
     CHECK(is(d.name, "Debonair"));
   }
   return done("headliner");
