@@ -62,8 +62,13 @@ pub fn parse(lines: &[Line], names: &[(i64, String)], gh: i32) -> Option<Tip> {
             && l.x > title.x - 150.0 * s
             && l.x < title.x + 700.0 * s
     };
-    // the description starts left of the title (under the icon) and is a sentence, not a name
-    let described = lines.iter().any(|l| below(&l, 140.0) && l.x < title.x + 20.0 * s && l.text.len() >= 20);
+    // the description starts left of the title (under the icon) and is a sentence, not a name. Clearly left: an item's
+    // tooltip has its passive's name on a line of its own, level with the text under it, and some passives share an
+    // augment's name (Lord Dominik's and Perplexity's Giant Slayer, Heartsteel's Goliath, Echoes of Helia's Soul
+    // Siphon, Darksteel Talons' Gash). Those read as the augment: 21 of the 66 tooltip reads in the owner archive
+    // naming an augment nobody in the game held, and Giant Slayer sat on enemy Karma's scoreboard row for 4 minutes
+    // (5703264180). An augment's text starts an icon's width left of its title (77 px at 1200 high).
+    let described = lines.iter().any(|l| below(&l, 140.0) && l.x < title.x - 40.0 * s && l.text.len() >= 20);
     if !described {
         return None;
     }
@@ -139,6 +144,18 @@ mod tests {
     fn a_title_without_text_is_not_a_tooltip() {
         let lines = vec![line("Dive Bomber", 683.0, 765.0), line("13/7/23", 640.0, 690.0)];
         assert!(parse(&lines, &names(), 1200).is_none());
+    }
+
+    #[test]
+    fn an_item_passive_named_like_an_augment_is_not_a_tooltip() {
+        // Lord Dominik's Regards: its passive's name on its own line, level with the text under it
+        let names = vec![(1195, norm("Giant Slayer"))];
+        let lines = vec![
+            line("Lord Dominik's Regards", 683.0, 700.0),
+            line("Giant Slayer", 606.0, 765.0),
+            line("Deal bonus physical damage against enemies with more maximum Health than you.", 606.0, 795.0),
+        ];
+        assert!(parse(&lines, &names, 1200).is_none());
     }
 
     #[test]
