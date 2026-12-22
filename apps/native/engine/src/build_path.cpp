@@ -1355,6 +1355,29 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
       if (strong) because.set(st, id);
     }
   }
+  // votesFitOwned: a style vote gives way once the finished items you own of the other damage type outnumber its type's
+  // (not while a type converter is held: ADAPt or escAPADe makes the other type's items that style's own)
+  bool converting = false;
+  for (double a : taken) if (TO_AP.has(a) || TO_AD.has(a)) converting = true;
+  if (rule("votesFitOwned") && !converting) {
+    NumSet bootSet;
+    for (const auto& b : arr_or_empty(k.get("boots")).items()) bootSet.add(b.num());
+    auto tg = [&](double i, const char* t) { return has_val(tags_of(k, i), Val(t)); };
+    auto n = [&](const std::string& t) {
+      const char* o = t == "ap" ? "ad" : "ap";
+      int c = 0;
+      for (double i : owned.list())
+        if (js::coalesce(k.get("recipes").get(i).get(1), Val(0)).num() >= 2000 && !bootSet.has(i) && tg(i, t.c_str()) && !tg(i, o)) ++c;
+      return c;
+    };
+    Val kept = Val::obj();
+    for (const auto& [x, v] : votes.entries()) {
+      const auto t = style_type(x);
+      if (t && n(*t == "ap" ? "ad" : "ap") > n(*t)) continue;
+      kept.set(x, v);
+    }
+    votes = kept;
+  }
   // Candidates by votes (at equal votes a style the champion has its own build for goes first), then the style your
   // items point to. A style that can't make a plan (no own build, no class build) doesn't block the next one.
   auto own = [&](const std::string& x) {
