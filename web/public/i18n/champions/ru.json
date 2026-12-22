@@ -521,5 +521,6 @@
  "Misses an item most players finish": "Нет предмета, который собирает большинство игроков",
  "Lost on the slot-by-slot item picks": "Проиграла при выборе предметов по слотам",
  "The build at the top, with other boots": "Сборка вверху, с другими сапогами",
- "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Ловушка: {share} игроков собирают это, но оно выигрывает на {pts} п. реже, чем сборка {main}."
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Ловушка: {share} игроков собирают это, но оно выигрывает на {pts} п. реже, чем сборка {main}.",
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "С патча 26.24 {1} превращает ускорение своего умения в урон, поэтому ускорение от этого усиливает его, когда оба действуют на одно умение."
 }

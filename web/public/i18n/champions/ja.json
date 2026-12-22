@@ -576,5 +576,6 @@
  "Misses an item most players finish": "ほとんどのプレイヤーが完成させるアイテムがない",
  "Lost on the slot-by-slot item picks": "スロットごとのアイテム選びで外れた",
  "The build at the top, with other boots": "上のビルド（ブーツ違い）",
- "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "罠：{share}のプレイヤーがこのビルドを使うが、{main}ビルドより勝率が{pts}ポイント低い。"
+ "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "罠：{share}のプレイヤーがこのビルドを使うが、{main}ビルドより勝率が{pts}ポイント低い。",
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "パッチ26.24以降、{1}は自身のスキルにかかるスキルヘイストをダメージに変換するため、同じスキルにかかる場合はこのオーグメントのヘイストが強化につながる。"
 }

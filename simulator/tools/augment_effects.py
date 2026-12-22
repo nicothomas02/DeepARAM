@@ -364,8 +364,13 @@ SPEC = {
                        "trig_chance": 0.36},
            "note": "each enemy's next Vital 4 s after its last one is used (wiki: a new Vital appears 4 s later), at 6% "
                    "+ one 1.5% stack assumed; 36% of Vitals hit, fitted on archived holders' true damage share"},
-    2100: {"spell_bind": "any", "effects": {"spell_ah": dv("AbilityHasteReward")},
-           "note": "quest assumed done: the reward haste on your strongest basic ability"},
+    2100: {"spell_bind": "any", "effects": {"spell_ah": dv("AbilityHasteReward"), "quest_hits_l1": 10, "quest_hits_l2": 30,
+                                            "quest_hits_per_min": 1.5, "quest_from_minute": 0.5},
+           "note": "the reward haste on the ability its card names (else the strongest basic ability), per quest level: "
+                   "level 1 after 10 champion hits with it, level 2 after 30 more (SpecializedRecursionQuest milestones "
+                   "10 and 30; up to 160, MaxAbilityHasteReward); about 1.5 hits a minute from the first augment round "
+                   "(median of Nico's in-game Quest Progress reads, 6 games 2026-12-14 to 12-20), so level 1 from about "
+                   "minute 7 and level 2 only past minute 27, after the levels the simulator plays"},
     2103: {"effects": {"trig_on": ABILITY, "trig_cd": dv("PerTargetPerCastIDCooldown"), "trig_per_target": 1, "trig_per_cast": 1,
                        "trig_min_range": dv("SnipeDistance"), "trig_type": MAGIC, "trig_scale": 1.3,
                        "trig_": calc("Damage")},
