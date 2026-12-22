@@ -33,6 +33,7 @@ const STACKS = (gritStacks as { champions: Record<string, { stacks: number }> })
 // whose holders do clearly worse than its two augments alone is pruned.
 type PairCheck = { pairs: { ids?: number[]; verdict: string }[] };
 let pruned: Set<string> | null = null;
+let ruleRows: Data["champions"] | null = null; // read once: every champion page and feed row asks for its own
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const champKey = (alias: string) => alias.toLowerCase().replace(/[^a-z]/g, "");
@@ -41,7 +42,8 @@ const pairKey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 /** The champion's pairs whose augments are both in `ids` (the augments its players take). */
 export function augmentSynergy(alias: string, ids: Iterable<number>): SynergyPair[] {
   const key = (championIds as Record<string, number>)[alias];
-  const rows = readRepoJson<Data>("data/estimates/augment_synergy.json")?.champions[String(key)] ?? [];
+  ruleRows ??= readRepoJson<Data>("data/estimates/augment_synergy.json")?.champions ?? {};
+  const rows = ruleRows[String(key)] ?? [];
   pruned ??= new Set(
     (readRepoJson<PairCheck>("data/estimates/pair_check.json")?.pairs ?? []).filter((p) => p.verdict === "prune" && p.ids?.length === 2).map((p) => pairKey(p.ids![0], p.ids![1])),
   );

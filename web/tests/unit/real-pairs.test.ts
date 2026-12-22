@@ -52,23 +52,25 @@ describe("real results set the pair points, hand rules fill in where games are t
 
   it("every pair games speak for carries their points, and a reason only when it agrees with them", () => {
     let real = 0, reasons = 0, hand = 0;
+    const wrong: string[] = []; // one check at the end: 100,000 pairs is too many expect() calls for a slow runner
     for (const { id } of champList()) {
       const points = new Map(pairPoints(id).map(([a, b, p]) => [pairKey(a, b), p]));
       const seen = new Set<string>();
       for (const s of all(id)) {
         const key = pairKey(s.a, s.b);
-        expect(seen.has(key)).toBe(false);
+        if (seen.has(key)) wrong.push(`${id} ${key} twice`);
         seen.add(key);
         const p = points.get(key);
         if (p === undefined) hand++;
         else {
-          expect(s.points).toBe(p);
+          if (s.points !== p) wrong.push(`${id} ${key} ${s.points} instead of ${p}`);
           if (s.rule) reasons++;
           else real++;
         }
-        if (!s.rule) expect(s.why).toBeUndefined();
+        if (!s.rule && s.why) wrong.push(`${id} ${key} has a reason`);
       }
     }
+    expect(wrong).toEqual([]);
     expect(real).toBeGreaterThan(10_000);
     expect(reasons).toBeGreaterThan(5_000);
     expect(hand).toBeGreaterThan(0);
