@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import { augmentRealItems, SHIFT_POINTS } from "@/lib/augment-real-items";
 import { augmentSynergy } from "@/lib/augment-synergy";
 import { champList } from "@/lib/champions";
+import { pairPoints, pairPointsVersion } from "@/lib/pair-points";
+import { comboPotential, synergyWith } from "@/lib/synergy-picks";
 import { PAIR_MIN_GAMES, PAIR_POINTS, pairKey, pairVerdict, realPairs, type RealPair } from "@/lib/real-pairs";
 
 const pair = (games: number, winRate: number, lift: number): RealPair => {
@@ -42,6 +44,58 @@ describe("rule pairs meet real games", () => {
       }
     }
     expect(proven).toBeGreaterThan(50);
+  });
+});
+
+describe("real results set the pair points, hand rules fill in where games are thin (Nico 2026-12-22)", () => {
+  const all = (id: string) => augmentSynergy(id, [...pairPoints(id).flatMap(([a, b]) => [a, b]), ...realPairs(id).values()].flatMap((x) => (typeof x === "number" ? [x] : [x.a, x.b])));
+
+  it("every pair games speak for carries their points, and a reason only when it agrees with them", () => {
+    let real = 0, reasons = 0, hand = 0;
+    for (const { id } of champList()) {
+      const points = new Map(pairPoints(id).map(([a, b, p]) => [pairKey(a, b), p]));
+      const seen = new Set<string>();
+      for (const s of all(id)) {
+        const key = pairKey(s.a, s.b);
+        expect(seen.has(key)).toBe(false);
+        seen.add(key);
+        const p = points.get(key);
+        if (p === undefined) hand++;
+        else {
+          expect(s.points).toBe(p);
+          if (s.rule) reasons++;
+          else real++;
+        }
+        if (!s.rule) expect(s.why).toBeUndefined();
+      }
+    }
+    expect(real).toBeGreaterThan(10_000);
+    expect(reasons).toBeGreaterThan(5_000);
+    expect(hand).toBeGreaterThan(0);
+  });
+
+  it("Gift of the Drowned no longer gains from Steel Your Heart (real games: clearly worse together)", () => {
+    const [gift, heart] = [1152, 3063];
+    let n = 0;
+    for (const { id } of champList())
+      for (const s of augmentSynergy(id, [gift, heart])) {
+        expect(s.points).toBeLessThan(0);
+        n++;
+      }
+    expect(n).toBeGreaterThan(20);
+  });
+
+  it("a new patch keeps the last one's points until it has a file, and a future file waits", () => {
+    expect(pairPointsVersion(["16.9", "16.24", "16.23"], "16.24")).toBe("16.24");
+    expect(pairPointsVersion(["16.9", "16.24"], "17.1")).toBe("16.24");
+    expect(pairPointsVersion(["16.23", "16.24"], "16.23")).toBe("16.23");
+    expect(pairPointsVersion([], "16.24")).toBeUndefined();
+  });
+
+  it("a real pair without a reason counts on the page like the apps: held, and as combo potential", () => {
+    const p = [{ a: 1, b: 2, points: 3, rule: false, real: true as const }];
+    expect(synergyWith(p, [1]).get(2)?.total).toBeCloseTo(0.03, 6);
+    expect(comboPotential(p, [], new Set([1, 2]), 4).get(1)?.with).toBe(2);
   });
 });
 

@@ -3,6 +3,7 @@ parsers, run on small synthetic payloads (never the network)."""
 import csv
 import datetime as dt
 import glob
+import json
 import math
 import os
 import re
@@ -556,6 +557,39 @@ def test_synergy_leads_count_only_champions_whose_own_games_dont_already_drop_th
     m = _leads()
     rule = [{"a": 2, "b": 1, "points": 1}, {"a": 3, "b": 1, "points": -1}]
     assert dict(m.app_points({"10": rule, "11": rule}, {"10": [[1, 2, 5000, 0.4, 0.5, -0.1]]})) == {(1, 2): 1}
+
+
+def _points():
+    return load_module("data/cn/pair_points.py", "deeparam_cn_pair_points")
+
+
+def test_pair_points_pull_thin_results_toward_the_pairs_average():
+    m = _points()
+    table = {(1, 2): {str(c): (4.0, 0.5, 5000) for c in range(8)}, (1, 3): {str(c): (0.0, 0.5, 5000) for c in range(8)},
+             (1, 4): {str(c): (-4.0, 0.5, 5000) for c in range(8)}, (1, 3170): {str(c): (9.0, 0.5, 5000) for c in range(8)}}
+    table[(1, 2)]["99"] = (-20.0, 400.0, 300)  # few games: mostly the average
+    table[(5, 6)] = {"99": (12.0, 9.0, 400)}  # no average to lean on: pulled toward 0
+    by, average = m.points(table)
+    assert average[(1, 2)] == pytest.approx(4, abs=0.4) and average[(1, 4)] == pytest.approx(-4, abs=0.4)
+    assert by["0"][(1, 2)] == pytest.approx(4, abs=0.4)
+    assert by["99"][(1, 2)] > 3
+    assert 0 < by["99"][(5, 6)] < 12
+    assert not any(3170 in key for c in by.values() for key in c)  # Pentakill's Empowers aren't picks
+
+
+def test_pair_points_rows_keep_what_matters_and_answer_every_hand_rule():
+    m = _points()
+    got = m.rows({(1, 2): 2.04, (1, 3): 0.4, (1, 4): -0.02, (1, 5): -1.3}, {(1, 6): 0.7, (1, 7): 3.0}, {(1, 4), (1, 6), (8, 9)})
+    assert got == [[1, 2, 2.0], [1, 4, 0.0], [1, 5, -1.3], [1, 6, 0.7]]  # (8, 9) has no games: the rule keeps its points
+    assert "-0.0" not in json.dumps(got)
+
+
+def test_pair_points_files_cover_the_roster():
+    for path in glob.glob(os.path.join(REPO, "data", "cn", "pair_points", "*.json")):
+        d = json.load(open(path, encoding="utf-8"))
+        assert d["fields"] == ["a", "b", "points"] and len(d["champions"]) > 160
+        assert all(a < b and abs(p) < 40 for rows in d["champions"].values() for a, b, p in rows)
+        assert os.path.getsize(path) < 2_500_000, path  # read into the site build
 
 
 @pytest.mark.parametrize("folder", ["augment_pairs", "augment_items", "synergy_leads"])

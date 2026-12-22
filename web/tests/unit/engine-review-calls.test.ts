@@ -211,22 +211,22 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
   }, 120_000);
 });
 
-describe("Outlaw's Grit pairs count by the stacks the kit holds (gritStacks, Nico 2026-11-29)", () => {
-  it("Maokai (one dash, Twisted Advance 10 s) holds 1.5 stacks: his Grit pairs count 0.3 of their points", async () => {
+describe("Outlaw's Grit pairs count by the stacks the kit holds (gritStacks, Nico 2026-11-29; off since the points come from real games, 2026-12-22)", () => {
+  it("the feed's points count as they are; the rule would scale them again", async () => {
     const { picks } = await get();
     expect(E.GRIT_STACKS.maokai.stacks).toBe(1.5);
     const grit = aug(picks, "Outlaw's Grit");
-    const pairs = picks.pairs[E.keyIn(picks.pairs, "Maokai")!].filter(([a, b, p]) => (a === grit || b === grit) && p > 0);
+    const pairs = picks.pairs[E.keyIn(picks.pairs, "Maokai")!].filter(([a, b]) => a === grit || b === grit);
     expect(pairs.length).toBeGreaterThan(0);
     const [a, b, p] = pairs[0];
     const partner = a === grit ? b : a;
     const held = (r: E.RankedAugment[]) => r.find((x) => x.id === grit)?.held ?? 0;
-    expect(held(E.rankAugments(picks, "Maokai", [partner]))).toBeCloseTo(p * 0.3, 2);
-    E.RULES.gritStacks.on = false;
+    expect(held(E.rankAugments(picks, "Maokai", [partner]))).toBeCloseTo(p, 5);
+    E.RULES.gritStacks.on = true;
     try {
-      expect(held(E.rankAugments(picks, "Maokai", [partner]))).toBeCloseTo(p, 5);
+      expect(held(E.rankAugments(picks, "Maokai", [partner]))).toBeCloseTo(p * 0.3, 2);
     } finally {
-      E.RULES.gritStacks.on = true;
+      E.RULES.gritStacks.on = false;
     }
   }, 120_000);
 

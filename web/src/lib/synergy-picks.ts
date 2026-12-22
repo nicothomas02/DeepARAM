@@ -5,12 +5,14 @@ import { COMBO_CAP, COMBO_ODDS } from "./engine/combo";
 export type SynergyPair = {
   a: number;
   b: number;
-  /** Estimated win-rate points the pair adds over the two alone (negative: they overlap). */
+  /** Win-rate points the pair adds over the two alone (negative: they overlap), from real games where there are enough. */
   points: number;
   /** When pick order decides (One Hit Wonder and Purist Caster): points with a taken first, and with b taken first. */
   order?: [number, number];
   /** From a confirmed mechanic rather than the Simulator alone. */
   rule: boolean;
+  /** From real games alone, with no known reason (lib/pair-points.ts). */
+  real?: true;
   /** Why, for rule pairs (English). */
   why?: string;
   /** Real games clearly back the pair's direction (lib/real-pairs.ts): a bonus that wins more, an overlap that wins less. */
@@ -56,8 +58,8 @@ export const COMBO_SHARE_PER_PICK = COMBO_ODDS;
 export const COMBO_SHARE_MAX = COMBO_CAP;
 
 /**
- * Combo potential (Nico 2026-11-21): each augment not yet taken whose confirmed partner (a rule pair, never the
- * Simulator alone) is still in the pool and not taken gets a share of the pair's points: 4% per pick left after it,
+ * Combo potential (Nico 2026-11-21): each augment not yet taken whose partner (a rule or real-game pair, never
+ * the Simulator alone) is still in the pool and not taken gets a share of the pair's points: 4% per pick left after it,
  * at most 12%, from its best partner. Points as in the pairs (win-rate points). Matches the desktop companion.
  */
 export function comboPotential(
@@ -72,7 +74,7 @@ export function comboPotential(
   const share = Math.min(COMBO_SHARE_MAX, COMBO_SHARE_PER_PICK * Math.max(0, left));
   if (!share) return out;
   for (const p of pairs) {
-    if (!p.rule) continue;
+    if (!p.rule && !p.real) continue;
     for (const [mine, other] of [
       [p.a, p.b],
       [p.b, p.a],
