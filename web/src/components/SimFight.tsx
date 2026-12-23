@@ -21,6 +21,8 @@ const OLD_TABS: Record<string, Size> = { "2v2": 2, teamfight: 5 };
 export default function SimFight() {
   const t = useT("simulator");
   const [size, setSize] = useState<Size>(1);
+  // ?allies=Jinx,Lux,... (the Tier List's Full teams, "Simulate this team"): the team page starts with that team.
+  const [allies, setAllies] = useState("");
   const [lite, setLite] = useSimLite();
   const box = useRef<HTMLDivElement>(null);
   // The frames on this tab do the work: the replay picks a random champion (1v1), team.html fills both teams and
@@ -33,6 +35,7 @@ export default function SimFight() {
     const asked = Number(getParam("size")) as Size;
     const want = old ?? (SIZES.includes(asked) ? asked : 1);
     setSize(want);
+    setAllies(getParam("allies") ?? "");
     // An old 2v2 or Teamfight link becomes the Fight tab's own address.
     if (old) setParams({ tab: null, size: String(old) });
   }, []);
@@ -94,7 +97,7 @@ export default function SimFight() {
           <div ref={replay} className="sim-team-replay">
             <SimReplayEmbed key={size} team={size} lite={lite} />
           </div>
-          <Embed key={size} src={`/embed/simulator/team.html?size=${size}`} title={`Mayhem ${size}v${size}`} minHeight={size === 5 ? 1100 : 900} />
+          <Embed key={size} src={`/embed/simulator/team.html?size=${size}${allies ? `&allies=${encodeURIComponent(allies)}` : ""}`} title={`Mayhem ${size}v${size}`} minHeight={size === 5 ? 1100 : 900} />
         </>
       )}
     </div>

@@ -129,5 +129,6 @@
  "Share of this champion's games this patch that finished {item}.": "このパッチでこのチャンピオンの試合のうち、{item}を完成させた割合。",
  "No other item cuts shields.": "シールドを減らすアイテムは他にありません。",
  "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "ADチャンピオンのみ。近接チャンピオンの方がシールドを大きく減らします（50%対35%）。「剣を構えよ」を取った遠隔チャンピオンは近接として扱われます。",
- "Augments are listed by how often players pick them.": "オーグメントはプレイヤーが選ぶ頻度の順に並んでいます。"
+ "Augments are listed by how often players pick them.": "オーグメントはプレイヤーが選ぶ頻度の順に並んでいます。",
+ "Simulate this team": "このチームをシミュレーション"
 }

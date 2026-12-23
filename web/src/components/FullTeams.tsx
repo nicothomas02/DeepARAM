@@ -81,6 +81,18 @@ export default function FullTeams({ data, shapes, tagInfo }: { data: TeamRow[]; 
                 )}
               </span>
               <small className="ft-tag">{t("Projected")}</small>
+              {/* The team as Your team in the Simulator's 5v5 (SimFight reads ?allies=); an icon, its name on hover. */}
+              <Link
+                className="ft-sim"
+                href={`/simulator?size=5&allies=${r.champions.join(",")}`}
+                aria-label={t("Simulate this team")}
+                title={t("Simulate this team")}
+                data-tip={t("Simulate this team")}
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" />
+                </svg>
+              </Link>
             </li>
           );
         })}

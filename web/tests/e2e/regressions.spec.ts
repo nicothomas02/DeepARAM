@@ -510,6 +510,24 @@ test("team shapes open on DeepScore and can switch to most played or win rate", 
   expect([...n].sort((a, b) => b - a)).toEqual(n);
 });
 
+// Nico 2026-12-23: each projected full team opens in the Simulator's 5v5 as Your team (?allies=, an icon link).
+test("Full teams: Simulate this team opens the team as Your team in the 5v5", async ({ page }) => {
+  await page.goto("/tier-list?cview=teams");
+  const row = page.locator(".ft-row").first();
+  const sim = row.getByRole("link", { name: "Simulate this team" });
+  await expect(sim).toBeVisible();
+  const champs = await row.locator(".ft-champ").evaluateAll((els) => els.map((e) => e.getAttribute("href")!.split("/").pop()!));
+  expect(champs).toHaveLength(5);
+  await expect(sim).toHaveAttribute("href", `/simulator?size=5&allies=${champs.join(",")}`);
+  test.skip(test.info().project.name !== "desktop");
+  await sim.click();
+  await expect(page.locator(".sim-sizes [aria-checked=true]")).toHaveText("5v5");
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
+  const allies = await frame.locator("#allies .slot .pick select").evaluateAll((s) => s.map((x) => (x as HTMLSelectElement).value.toLowerCase()));
+  expect(allies).toEqual(champs.map((c) => c.toLowerCase()));
+});
+
 // Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive": no section twice.
 // 2026-12-11: the Situational items box left the card for notes on All items.
 test("champion pages: no item list or section twice, no Situational items", async ({ page }) => {
