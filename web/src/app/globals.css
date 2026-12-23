@@ -7543,8 +7543,11 @@ html[data-view="detailed"] .wr-ci {
   margin-bottom: 0.4rem;
 }
 /* Full teams > Team shapes (FullTeams.tsx TeamShapes): the shape's tag chips, then how teams like it did. */
+/* The won column fits "Teams like this won 54.4%" and "546 games" on one line in every language (Nico 2026-12-23: at
+   14rem it wrapped; French needs the most, about 23rem). Every row keeps the same width so the bars line up; a
+   narrower screen gives it less and the line wraps. */
 .ft-row.ts-row {
-  grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 14rem) auto;
+  grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 23rem) auto;
 }
 .ts-order {
   display: inline-flex;
