@@ -9,6 +9,7 @@ stat conversion augments more value". The automatic part is `data/cn/synergy_lea
 | `residual.py` | Which pair lifts are left after build style (holders moving to the same items) is taken out |
 | `anvil_proxy.py` | Headliners leave no mark in match data. Stats! / Stats on Stats! / Stats on Stats on Stats! hand out the same anvils True Damage drops, Donation the same gold Debonair and Space Groove pay: which augments gain next to them |
 | `pentakill_marker.py` | Pentakill is marked (augment 3176 on every player). Its table measures PICK TIMING, not Pentakill (see the trap below) |
+| `close_call_swaps.mjs`, `close_call_test.py` | Does the engine pick better items with `augmentCloseCall` (an augment's real item results settle close calls)? See below |
 | `item_lifts.py` | Which items win more or less than usual next to an augment |
 | `confront.py` | Own augment vs enemy augment. The station lists only pairs at -2 or worse, so it can't rank matchups |
 
@@ -20,3 +21,26 @@ early-against-late lift (slope 0.96, R2 0.79 over 190 augments), and how often X
 0.99, R2 0.97). With Haste's -2.3 there is timing (-2.2 predicted), not a Pentakill effect, and so is the Bread
 augments' +8. Ordinary pairs barely move (95% within 0.3 points, no sign flips above 1 point), but pairs with an Empower
 (3170-3176) move up to 2.4: `NOT_PICKS` leaves them out.
+
+## Close item calls with an augment (2026-12-23, rule `augmentCloseCall`)
+
+Nico on Tooth Fairy and survival items: "Sounds right, typically leaning to burst in build doesn't change much". Held up
+on two patches, but by item stat it isn't "survival": lifesteal, armor, magic resist and crit gain, health, lethality and
+burn lose. The rule is general: no augment or item is named.
+
+Held-out: points from 16.23 only, the engine's own swaps scored on 16.24 (win rate with the augment on that champion, new
+item minus planned item).
+
+| | Swaps scored | Gain | Better |
+|---|---|---|---|
+| All | 232 | +2.94 [2.45, 3.46] | 91% |
+| Champions left out of the points | 174 | +2.93 [2.38, 3.52] | 90% |
+| Same items without the augment (control) | 232 | +0.59 | |
+
+By augment: 35 pass (gain past two standard errors), 9 unclear, 0 fail. 184 more swaps had too few games on 16.24 to
+score, mostly augments under 3% of a champion's games; the left-out-champions row is the evidence for those. Swaps where
+holders don't build the new item more than usual gain as much (+3.8, 63 swaps), so it isn't holders following a trend.
+With both patches pooled, 521 of 18,079 champion and augment plans change (3.5% of held augments, weighted by games).
+
+Limits: items are the ones held at game end and win rates are correlations. The same bias on both patches would repeat
+too; buying within one slot of each other is the guard against late items looking better.
