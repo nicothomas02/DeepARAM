@@ -1,5 +1,7 @@
 import "server-only";
 import championNames from "@/data/champion-names.json";
+import championIds from "@/data/champion-ids.json";
+import { liveWithChange } from "./champions";
 import { grade, lowerBound } from "./deepscore";
 import { readRepoJson } from "./repo-data";
 
@@ -72,6 +74,10 @@ export type TeamShape = {
   deepScore: number;
   tier: string;
   edge: number;
+  /** The most popular five champions built this way (popularFive), for its Simulate button; empty when none fit. */
+  popular: string[];
+  /** English display names of those five, by alias. */
+  english: Record<string, string>;
 };
 
 /** Team shapes, best DeepScore first (Nico 2026-12-06: DeepScore is the default order, popularity and win rate stay a
@@ -97,8 +103,76 @@ export function teamShapes(): { shapes: TeamShape[]; teams: number; minGames: nu
       range: s.range95,
       ...graded[i],
       score: scores[i],
+      popular: popularFive(s),
     }))
+    .map((s) => ({ ...s, english: Object.fromEntries(s.popular.map((a) => [a, (championNames as Record<string, string>)[a] ?? a])) }))
     .sort((a, b) => b.score - a.score)
     .map(({ score, ...s }) => (void score, s));
   return { shapes, teams: file?.teams ?? 0, minGames: file?.min_games ?? 0 };
+}
+
+type Tags = { champions: Record<string, { id: number; classes?: string[]; subclasses?: string[] }> };
+type Role = { front: boolean; marksman: boolean; controller: boolean };
+/** A champion's part in a team shape, the way data/estimates/team_shapes.py reads champions/tags.json: a frontliner is
+ *  a Tank (first class) or a Vanguard, Warden or Juggernaut; a Marksman by first class; a Controller is an Enchanter
+ *  or a Catcher. */
+export function shapeRole(c: { classes?: string[]; subclasses?: string[] }): Role {
+  const sub = c.subclasses ?? [];
+  return {
+    front: c.classes?.[0] === "Tank" || sub.some((x) => x === "Vanguard" || x === "Warden" || x === "Juggernaut"),
+    marksman: c.classes?.[0] === "Marksman",
+    controller: sub.some((x) => x === "Enchanter" || x === "Catcher"),
+  };
+}
+
+/** The five most popular champions that make a team of this shape (Nico 2026-12-23, the shapes' Simulate button): the
+ *  five whose live pick rates (the Tier List's own) add up highest among the teams that fit it exactly: that many
+ *  frontliners (2 means 2 or more), and a Marksman and a Controller only when the shape has one. Real data, no hand
+ *  list: no game records which five-champion teams of a shape are played most, so the five most picked that fit
+ *  stand in for it. Most picked first; empty when no five fit. */
+export function popularFive(
+  shape: { frontline: number; marksman: boolean; controller: boolean },
+  pool?: { alias: string; pick: number; role: Role }[],
+): string[] {
+  const list = pool ?? shapePool();
+  // Best sum of pick rates for each state: champions taken (0-5), frontliners (0, 1, 2+), Marksman, Controller.
+  type Best = { sum: number; picks: number[] };
+  const key = (n: number, f: number, m: boolean, c: boolean) => `${n}${f}${+m}${+c}`;
+  let best = new Map<string, Best>([[key(0, 0, false, false), { sum: 0, picks: [] }]]);
+  list.forEach((ch, i) => {
+    if ((ch.role.marksman && !shape.marksman) || (ch.role.controller && !shape.controller)) return;
+    const next = new Map(best);
+    for (const [k, b] of best) {
+      const n = Number(k[0]);
+      if (n >= 5) continue;
+      const f = Math.min(2, Number(k[1]) + +ch.role.front);
+      if (f > shape.frontline && shape.frontline < 2) continue;
+      const nk = key(n + 1, f, k[2] === "1" || ch.role.marksman, k[3] === "1" || ch.role.controller);
+      const sum = b.sum + ch.pick;
+      // Ties keep the earlier (more picked) champions.
+      if (!next.has(nk) || sum > next.get(nk)!.sum) next.set(nk, { sum, picks: [...b.picks, i] });
+    }
+    best = next;
+  });
+  const done = best.get(key(5, shape.frontline, shape.marksman, shape.controller));
+  return done ? done.picks.map((i) => list[i].alias) : [];
+}
+
+let pool: { alias: string; pick: number; role: Role }[] | null = null;
+/** Every champion with a live pick rate and classes, most picked first. */
+function shapePool() {
+  if (pool) return pool;
+  const tags = readRepoJson<Tags>("champions/tags.json")?.champions ?? {};
+  const byId = new Map(Object.values(tags).map((c) => [c.id, c]));
+  const ids = championIds as Record<string, number>;
+  const seen = new Set<string>();
+  pool = liveWithChange()
+    .live.flatMap((r) => {
+      const c = byId.get(ids[r.name]);
+      if (!c || r.build || seen.has(r.name) || !(r.pick_rate > 0)) return [];
+      seen.add(r.name);
+      return [{ alias: r.name, pick: r.pick_rate, role: shapeRole(c) }];
+    })
+    .sort((a, b) => b.pick - a.pick || a.alias.localeCompare(b.alias));
+  return pool;
 }

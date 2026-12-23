@@ -552,6 +552,29 @@ test("Full teams: Simulate this team opens the team as Your team in the 5v5", as
   expect(allies).toEqual(champs.map((c) => c.toLowerCase()));
 });
 
+// Nico 2026-12-23: each team shape has the same Simulate button, loading the most popular five champions that fit it.
+test("Team shapes: Simulate loads a popular team of that shape as Your team in the 5v5", async ({ page }) => {
+  await page.goto("/tier-list?cview=teams");
+  await page.locator(".ft-lists button", { hasText: "Team shapes" }).click();
+  const rows = page.locator(".ts-row");
+  await expect(rows.first()).toBeVisible();
+  const n = await rows.count();
+  await expect(rows.locator(".ft-sim")).toHaveCount(n);
+  const sim = rows.first().locator(".ft-sim");
+  await expect(sim).toHaveAttribute("aria-label", /^Simulate a popular team like this: [^,]+(, [^,]+){4}$/);
+  const href = (await sim.getAttribute("href"))!;
+  expect(href).toMatch(/^\/simulator\?size=5&allies=\w+(,\w+){4}$/);
+  const champs = href.split("allies=")[1].split(",");
+  expect(new Set(champs).size).toBe(5);
+  test.skip(test.info().project.name !== "desktop");
+  await sim.click();
+  await expect(page.locator(".sim-sizes [aria-checked=true]")).toHaveText("5v5");
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
+  const allies = await frame.locator("#allies .slot .pick select").evaluateAll((s) => s.map((x) => (x as HTMLSelectElement).value.toLowerCase()));
+  expect(allies).toEqual(champs.map((c) => c.toLowerCase()));
+});
+
 // Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive": no section twice.
 // 2026-12-11: the Situational items box left the card for notes on All items.
 test("champion pages: no item list or section twice, no Situational items", async ({ page }) => {

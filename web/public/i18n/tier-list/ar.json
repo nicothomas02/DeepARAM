@@ -131,5 +131,6 @@
  "AD champions only (at least {p}% of their damage physical) · {n} champions": "لأبطال الضرر الجسدي فقط (ما لا يقل عن {p}% من ضررهم جسدي) · {n} بطلًا",
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "الأبطال القريبو المدى يقللون الدروع أكثر (50% مقابل 35%)؛ «استلَّ سيفك» يجعل البطل البعيد المدى يُحتسب بطلًا قريب المدى.",
  "Augments are listed by how often players pick them.": "التعزيزات مرتبة حسب عدد مرات اختيار اللاعبين لها.",
- "Simulate this team": "حاكِ هذا الفريق"
+ "Simulate this team": "حاكِ هذا الفريق",
+ "Simulate a popular team like this: {names}": "محاكاة فريق شائع من هذا النوع: {names}"
 }

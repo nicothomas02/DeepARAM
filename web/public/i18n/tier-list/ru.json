@@ -131,5 +131,6 @@
  "AD champions only (at least {p}% of their damage physical) · {n} champions": "Только AD-чемпионы (не менее {p}% их урона физический) · чемпионов: {n}",
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Чемпионы ближнего боя сильнее ослабляют щиты (50% против 35%); «Меч к бою» делает чемпиона дальнего боя чемпионом ближнего боя.",
  "Augments are listed by how often players pick them.": "Аугментации упорядочены по тому, как часто их выбирают игроки.",
- "Simulate this team": "Симулировать эту команду"
+ "Simulate this team": "Симулировать эту команду",
+ "Simulate a popular team like this: {names}": "Смоделировать популярную команду такого состава: {names}"
 }

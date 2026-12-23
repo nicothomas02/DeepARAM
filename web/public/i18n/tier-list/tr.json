@@ -131,5 +131,6 @@
  "AD champions only (at least {p}% of their damage physical) · {n} champions": "Yalnızca AD şampiyonlar (hasarlarının en az %{p} kadarı fiziksel) · {n} şampiyon",
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Yakın dövüşçüler kalkanları daha çok azaltır (%35'e karşı %50); Çek Kılıcını!, menzilli bir şampiyonu yakın dövüşçü sayar.",
  "Augments are listed by how often players pick them.": "Güçlendirmeler, oyuncuların onları ne sıklıkla seçtiğine göre sıralanır.",
- "Simulate this team": "Bu takımı simüle et"
+ "Simulate this team": "Bu takımı simüle et",
+ "Simulate a popular team like this: {names}": "Bu yapıda popüler bir takımı simüle et: {names}"
 }

@@ -131,5 +131,6 @@
  "AD champions only (at least {p}% of their damage physical) · {n} champions": "Solo campeones de AD (al menos el {p} % de su daño es físico) · {n} campeones",
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Los campeones cuerpo a cuerpo reducen más los escudos (50 % frente a 35 %); ¡Desenvaina la espada! hace que un campeón a distancia cuente como cuerpo a cuerpo.",
  "Augments are listed by how often players pick them.": "Los aumentos se ordenan según la frecuencia con que los eligen los jugadores.",
- "Simulate this team": "Simular este equipo"
+ "Simulate this team": "Simular este equipo",
+ "Simulate a popular team like this: {names}": "Simular un equipo popular como este: {names}"
 }
