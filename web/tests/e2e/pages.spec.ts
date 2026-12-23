@@ -308,6 +308,28 @@ test("Champions: tags behind a Filter button, Duos as a view, and every row show
   await expect(champs.locator(".data-table th", { hasText: "Win rate boost" }).first()).toBeVisible();
 });
 
+// Nico 2026-12-23: the Champions tab's sub-view (?cview=, Duos' ?dview=) doesn't follow to Augments or Items, so a link
+// shared from there opens just that tab; Back still returns to the sub-view.
+test("switching to Augments drops the Champions sub-view from the address, and Back restores it", async ({ page }) => {
+  await page.goto("/tier-list?cview=duos&dview=all");
+  const view = page.locator("#panel-champions .champ-view");
+  await expect(view.locator("button", { hasText: "Duos" })).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#tab-augments").click();
+  await expect(page).toHaveURL(/tab=augments/);
+  expect(page.url()).not.toMatch(/[?&][cd]view=/);
+  await page.goBack();
+  await expect(page).toHaveURL(/cview=duos&dview=all/);
+  await expect(page.locator("#tab-champions")).toHaveAttribute("aria-selected", "true");
+  await expect(view.locator("button", { hasText: "Duos" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#panel-champions .duos-bar button", { hasText: "All pairs" })).toHaveAttribute("aria-pressed", "true");
+  // Leaving and coming back by the tabs opens plain Champions, as the address says.
+  await page.locator("#tab-items").click();
+  expect(page.url()).not.toMatch(/[?&][cd]view=/);
+  await page.locator("#tab-champions").click();
+  await expect(view.locator("button").first()).toHaveAttribute("aria-pressed", "true");
+  expect(page.url()).not.toMatch(/[?&][cd]view=/);
+});
+
 test("champion quests show on both champions' pages and under Duos", async ({ page }) => {
   await page.goto("/champions/Viktor");
   const quest = page.locator("#quests");

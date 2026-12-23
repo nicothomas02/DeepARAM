@@ -26,13 +26,29 @@ export default function ChampionsPanel({
   const [opened, setOpened] = useState<Set<View>>(new Set());
   useEffect(() => {
     // Letter case is ignored, like ?tab= (#1247): a typed or shared ?cview=DUOS opened single champions (walkthrough 2026-12-18).
-    const cview = getParam("cview")?.toLowerCase();
+    const fromUrl = (): View => {
+      const cview = getParam("cview")?.toLowerCase();
+      return duos && cview === "duos" ? "duos" : teams && cview === "teams" ? "teams" : team && cview === "team" ? "team" : "solo";
+    };
     if (duos && getParam("tab")?.toLowerCase() === "duos") {
       setParams({ tab: null, cview: "duos" });
       setView("duos");
-    } else if (duos && cview === "duos") setView("duos");
-    else if (teams && cview === "teams") setView("teams");
-    else if (team && cview === "team") setView("team");
+    } else setView(fromUrl());
+    // Switching to Augments or Items drops ?cview= (and Duos' ?dview=) from the address (SubTabs clears, Nico
+    // 2026-12-23), so a link shared from there doesn't reopen a sub-view. Coming back, or Back and Forward, follow the
+    // address; views it doesn't name are closed, so one opened again starts from the address too (Duos' list).
+    const sync = () => {
+      const v = fromUrl();
+      setView(v);
+      if (v === "solo") setOpened(new Set());
+    };
+    // deeparam-url: every address change made on the page (url-state.ts setParams), tab switches included.
+    window.addEventListener("popstate", sync);
+    window.addEventListener("deeparam-url", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("deeparam-url", sync);
+    };
   }, [duos, teams, team]);
   useEffect(() => {
     if (view !== "solo")
