@@ -195,6 +195,25 @@ test("Anti-heal & anti-shield lists every scored champion in two tables, old ?cv
   await expect(view.locator(".data-table").first().locator("tbody tr").first()).toBeVisible();
 });
 
+// Nico 2026-12-23: one search box filters both tables (they list the same champions), not one box per table.
+test("Anti-heal & anti-shield: one search box filters both tables", async ({ page }) => {
+  await page.goto("/tier-list?cview=team");
+  const view = page.locator("#build-who");
+  const tables = view.locator(".data-table");
+  await expect(tables).toHaveCount(2);
+  await expect(view.locator(".table-search")).toHaveCount(1);
+  await view.locator(".table-search").fill("Jinx");
+  for (const table of await tables.all()) {
+    await expect(table.locator("tbody tr")).toHaveCount(1);
+    await expect(table.locator("tbody tr")).toContainText("Jinx");
+  }
+  await view.locator(".table-search").fill("zzzz");
+  await expect(view.locator(".empty-state")).toHaveCount(2);
+  await view.locator(".empty-state button").first().click();
+  await expect(view.locator(".table-search")).toHaveValue("");
+  await expect(view.locator(".empty-state")).toHaveCount(0);
+});
+
 test("Augment items opens on Apex Inventor and switches augment from its picker", async ({ page }) => {
   await page.goto("/tier-list?tab=augment-items");
   const panel = page.locator("#panel-augment-items");
