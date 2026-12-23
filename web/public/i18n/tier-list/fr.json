@@ -130,5 +130,6 @@
  "No other item cuts shields.": "Aucun autre objet ne réduit les boucliers.",
  "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Champions AD uniquement. Les champions de mêlée réduisent davantage les boucliers (50 % contre 35 %) ; Combat rapproché fait compter un champion à distance comme un champion de mêlée.",
  "Augments are listed by how often players pick them.": "Les augments sont classés selon la fréquence à laquelle les joueurs les choisissent.",
- "Simulate this team": "Simuler cette équipe"
+ "Simulate this team": "Simuler cette équipe",
+ "Simulate a popular team like this: {names}": "Simuler une équipe populaire de ce type : {names}"
 }

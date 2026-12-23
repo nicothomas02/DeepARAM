@@ -121,6 +121,7 @@ function TeamShapes({ shapes: given, teams, minGames, info }: Shapes & { info: T
   const t = useT("tier-list");
   const tc = useT("champions");
   const tr = useT("tags");
+  const names = useNames();
   const [order, setOrder] = useState<ShapeOrder>("score");
   // lib/teams.ts hands them over best DeepScore first.
   const shapes =
@@ -174,6 +175,21 @@ function TeamShapes({ shapes: given, teams, minGames, info }: Shapes & { info: T
                 <small>{t("Teams like this won {p}%", { p: (s.winRate * 100).toFixed(1) })}</small>
                 <small className="ts-n">{t("{n} games", { n: s.games.toLocaleString() })}</small>
               </span>
+              {/* Like Full teams' play icon (Nico 2026-12-23): the most popular five that fit the shape (lib/teams.ts
+                  popularFive) as Your team in the Simulator's 5v5, the five named on hover. */}
+              {s.popular.length === 5 &&
+                (() => {
+                  const label = t("Simulate a popular team like this: {names}", {
+                    names: s.popular.map((a) => names("champions", a, s.english[a] ?? a)).join(", "),
+                  });
+                  return (
+                    <Link className="ft-sim" href={`/simulator?size=5&allies=${s.popular.join(",")}`} aria-label={label} title={label} data-tip={label}>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" />
+                      </svg>
+                    </Link>
+                  );
+                })()}
             </li>
           );
         })}

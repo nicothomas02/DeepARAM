@@ -130,5 +130,6 @@
  "No other item cuts shields.": "ไม่มีไอเทมอื่นที่ลดโล่",
  "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "เฉพาะแชมเปี้ยน AD แชมเปี้ยนระยะประชิดลดโล่ได้มากกว่า (50% เทียบกับ 35%) Draw Your Sword ทำให้แชมเปี้ยนระยะไกลนับเป็นแชมเปี้ยนระยะประชิด",
  "Augments are listed by how often players pick them.": "Augments เรียงตามความถี่ที่ผู้เล่นเลือก",
- "Simulate this team": "จำลองทีมนี้"
+ "Simulate this team": "จำลองทีมนี้",
+ "Simulate a popular team like this: {names}": "จำลองทีมยอดนิยมแบบนี้: {names}"
 }

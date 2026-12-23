@@ -130,5 +130,6 @@
  "No other item cuts shields.": "Không có trang bị nào khác giảm lá chắn.",
  "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Chỉ tướng AD. Tướng cận chiến giảm lá chắn nhiều hơn (50% so với 35%); Rút Kiếm Ra khiến tướng đánh xa được tính là cận chiến.",
  "Augments are listed by how often players pick them.": "Lõi Nâng Cấp được sắp xếp theo tần suất người chơi chọn.",
- "Simulate this team": "Mô phỏng đội này"
+ "Simulate this team": "Mô phỏng đội này",
+ "Simulate a popular team like this: {names}": "Mô phỏng một đội phổ biến kiểu này: {names}"
 }

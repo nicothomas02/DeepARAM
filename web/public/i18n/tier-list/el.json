@@ -130,5 +130,6 @@
  "No other item cuts shields.": "Κανένα άλλο αντικείμενο δεν μειώνει τις ασπίδες.",
  "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Μόνο πρωταθλητές AD. Οι πρωταθλητές εξ επαφής μειώνουν περισσότερο τις ασπίδες (50% έναντι 35%)· το «Τράβα Το Σπαθί Σου» κάνει έναν πρωταθλητή εξ αποστάσεως να μετράει ως πρωταθλητής εξ επαφής.",
  "Augments are listed by how often players pick them.": "Οι βελτιώσεις ταξινομούνται με βάση το πόσο συχνά τις επιλέγουν οι παίκτες.",
- "Simulate this team": "Προσομοίωση αυτής της ομάδας"
+ "Simulate this team": "Προσομοίωση αυτής της ομάδας",
+ "Simulate a popular team like this: {names}": "Προσομοίωση μιας δημοφιλούς ομάδας σαν αυτή: {names}"
 }

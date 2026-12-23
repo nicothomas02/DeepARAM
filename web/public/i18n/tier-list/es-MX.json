@@ -130,5 +130,6 @@
  "No other item cuts shields.": "Ningún otro objeto reduce escudos.",
  "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Solo campeones de AD. Los campeones cuerpo a cuerpo reducen más los escudos (50 % frente a 35 %); Desenvaina tu Espada hace que un campeón a distancia cuente como cuerpo a cuerpo.",
  "Augments are listed by how often players pick them.": "Los aumentos se ordenan según qué tan seguido los eligen los jugadores.",
- "Simulate this team": "Simular este equipo"
+ "Simulate this team": "Simular este equipo",
+ "Simulate a popular team like this: {names}": "Simular un equipo popular como este: {names}"
 }

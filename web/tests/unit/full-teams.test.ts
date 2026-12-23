@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { fullTeams, teamShapes } from "@/lib/teams";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it, vi } from "vitest";
+vi.mock("server-only", () => ({}));
+import { fullTeams, popularFive, shapeRole, teamShapes } from "@/lib/teams";
 
 // Full teams (lib/teams.ts): five champions per row, a champions-vs-synergy split between 0 and 1, and no win rate.
 describe("fullTeams", () => {
@@ -33,5 +36,49 @@ describe("teamShapes", () => {
     // The order is not just the win rate order once the games behind each shape differ.
     const fewer = byWin.find((s, i) => i > 0 && s.games > byWin[i - 1].games * 2 && s.winRate > byWin[i - 1].winRate - 0.01);
     if (fewer) expect(shapes.indexOf(fewer)).toBeLessThan(shapes.indexOf(byWin[byWin.indexOf(fewer) - 1]));
+  });
+});
+
+// Nico 2026-12-23: each team shape's Simulate button loads the most popular five champions that fit the shape: the
+// five most picked (live pick rates) whose classes make exactly that shape, read the way team_shapes.py reads them.
+describe("popularFive", () => {
+  const tags = (JSON.parse(readFileSync(join(__dirname, "../../../champions/tags.json"), "utf8")) as {
+    champions: Record<string, { classes?: string[]; subclasses?: string[] }>;
+  }).champions;
+  const shapeOf = (team: string[]) => {
+    const roles = team.map((a) => shapeRole(tags[a]));
+    return {
+      frontline: Math.min(2, roles.filter((r) => r.front).length),
+      marksman: roles.some((r) => r.marksman),
+      controller: roles.some((r) => r.controller),
+    };
+  };
+  it("gives every listed shape five different champions that make exactly that shape", () => {
+    const { shapes } = teamShapes();
+    expect(shapes.length).toBeGreaterThan(0);
+    for (const s of shapes) {
+      expect(s.popular, JSON.stringify(s)).toHaveLength(5);
+      expect(new Set(s.popular).size).toBe(5);
+      expect(shapeOf(s.popular)).toEqual({ frontline: s.frontline, marksman: s.marksman, controller: s.controller });
+    }
+  });
+  const role = (front = false, marksman = false, controller = false) => ({ front, marksman, controller });
+  const pool = [
+    { alias: "M1", pick: 0.3, role: role(false, true) },
+    { alias: "C1", pick: 0.25, role: role(false, false, true) },
+    { alias: "D1", pick: 0.2, role: role() },
+    { alias: "F1", pick: 0.18, role: role(true) },
+    { alias: "D2", pick: 0.15, role: role() },
+    { alias: "D3", pick: 0.12, role: role() },
+    { alias: "FC", pick: 0.1, role: role(true, false, true) },
+    { alias: "F2", pick: 0.05, role: role(true) },
+    { alias: "D4", pick: 0.04, role: role() },
+  ];
+  it("takes the most picked champions that fit, keeping the frontline count exact", () => {
+    expect(popularFive({ frontline: 1, marksman: true, controller: true }, pool)).toEqual(["M1", "C1", "D1", "F1", "D2"]);
+    expect(popularFive({ frontline: 0, marksman: false, controller: false }, pool)).toEqual([]);
+    expect(popularFive({ frontline: 0, marksman: true, controller: true }, pool)).toEqual(["M1", "C1", "D1", "D2", "D3"]);
+    // Two or more frontliners: the two most picked, and a frontline Controller counts as both.
+    expect(popularFive({ frontline: 2, marksman: false, controller: true }, pool)).toEqual(["C1", "D1", "F1", "D2", "FC"]);
   });
 });

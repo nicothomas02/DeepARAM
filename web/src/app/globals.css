@@ -7528,7 +7528,7 @@ html[data-view="detailed"] .wr-ci {
 }
 /* Full teams > Team shapes (FullTeams.tsx TeamShapes): the shape's tag chips, then how teams like it did. */
 .ft-row.ts-row {
-  grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 14rem);
+  grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 14rem) auto;
 }
 .ts-order {
   display: inline-flex;
@@ -7559,10 +7559,15 @@ html[data-view="detailed"] .wr-ci {
 }
 @media (max-width: 700px) {
   .ft-row.ts-row {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
   .ft-row.ts-row .ts-won {
     grid-column: 1 / -1;
+  }
+  /* The shape's Simulate button stays at the end of its first line. */
+  .ft-row.ts-row .ft-sim {
+    grid-column: 3;
+    grid-row: 1;
   }
 }
 

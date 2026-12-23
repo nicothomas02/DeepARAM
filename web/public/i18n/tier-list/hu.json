@@ -130,5 +130,6 @@
  "No other item cuts shields.": "Más tárgy nem csökkenti a pajzsokat.",
  "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Csak AD hősök. A közelharci hősök jobban csökkentik a pajzsokat (50% a 35%-kal szemben); a Ránts kardot a távolsági hőst közelharcivá teszi.",
  "Augments are listed by how often players pick them.": "A bővítések aszerint vannak sorba rendezve, hogy a játékosok milyen gyakran választják őket.",
- "Simulate this team": "Csapat szimulálása"
+ "Simulate this team": "Csapat szimulálása",
+ "Simulate a popular team like this: {names}": "Egy népszerű ilyen csapat szimulálása: {names}"
 }
