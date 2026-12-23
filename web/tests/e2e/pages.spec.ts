@@ -267,6 +267,33 @@ test("Anti-heal & anti-shield: the Serpent's Fang heading says AD champions only
   await expect(page.locator("#build-who")).not.toContainText("AD champions only. Melee");
 });
 
+// Nico 2026-12-23: the Anti-heal & anti-shield search lives in the address (?q=) like the main Tier List search, so a
+// filtered view can be shared; it doesn't leak into the single-champion table.
+test("Anti-heal & anti-shield: the search is kept in the address and a shared link opens it filtered", async ({ page }) => {
+  await page.goto("/tier-list?cview=team&q=jinx");
+  const view = page.locator("#build-who");
+  const box = view.locator(".bw-search");
+  await expect(box).toHaveValue("jinx");
+  const steps = await page.evaluate(() => history.length);
+  const ah = view.locator(".data-table").first();
+  await expect(ah.locator("tbody tr")).toHaveCount(1);
+  await expect(ah.locator("tbody tr").first()).toContainText("Jinx");
+  await box.fill("mf");
+  await expect(page).toHaveURL(/[?&]q=mf(&|$)/);
+  await expect(ah.locator("tbody tr").first()).toContainText("Miss Fortune");
+  await box.fill("");
+  await expect(page).not.toHaveURL(/[?&]q=/);
+  // Typing doesn't add Back steps, as on the other tables.
+  expect(await page.evaluate(() => history.length)).toBe(steps);
+  await box.fill("lux");
+  // Another view drops the search, and the single-champion table never took it.
+  await page.locator(".champ-view button", { hasText: "Champions" }).click();
+  await expect(page).not.toHaveURL(/[?&]q=/);
+  await expect(page.locator("#panel-champions .data-table").first().locator("tbody tr").nth(5)).toBeVisible();
+  await page.locator(".champ-view button", { hasText: "Anti-heal & anti-shield" }).click();
+  await expect(box).toHaveValue("");
+});
+
 test("the Augments and Items tabs follow the Champions layout: filters folded above one sortable table", async ({ page }) => {
   await page.goto("/tier-list?tab=augments");
   const augs = page.locator(".atiers .data-table").first();

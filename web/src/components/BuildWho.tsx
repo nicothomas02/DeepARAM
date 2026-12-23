@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import DataTable, { type Column, type Row } from "./DataTable";
 import { useNames, useT } from "./I18n";
 import type { BuildWho as Data } from "@/lib/build-who";
 import { SERPENTS_FANG } from "@/lib/team-fit-score";
+import { getParam, setParams } from "@/lib/url-state";
 
 // Tier List > Champions > Anti-heal & anti-shield (ChampionsPanel, ?cview=team; it replaced Best pick, Nico
 // 2026-12-11): every champion with data, ranked by how often its damage reaches enemies before they die in real games
@@ -16,8 +17,34 @@ export default function BuildWho({ data }: { data: Data }) {
   const tt = useT("tables");
   const tc = useT("champions");
   const names = useNames();
-  // One search box for both tables (they list the same champions).
+  // One search box for both tables (they list the same champions), kept in the address as ?q= like the main Tier List
+  // search (Nico 2026-12-23), so a filtered view can be shared. Typing replaces the address (no Back step per letter,
+  // as on the other tables); the address leads: on load, on Back and Forward, and when switching views clears it.
   const [query, setQuery] = useState("");
+  const typed = useRef("");
+  useEffect(() => {
+    const sync = () => {
+      if (getParam("cview")?.toLowerCase() !== "team") return;
+      const q = getParam("q") ?? "";
+      // The address holds the trimmed search: "miss " being typed stays as typed.
+      if (q !== typed.current.trim()) {
+        typed.current = q;
+        setQuery(q);
+      }
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    window.addEventListener("deeparam-url", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("deeparam-url", sync);
+    };
+  }, []);
+  const search = (q: string) => {
+    typed.current = q;
+    setQuery(q);
+    setParams({ q: q.trim() || null });
+  };
   // Home links straight here (#build-who).
   useEffect(() => {
     if (location.hash === "#build-who") document.getElementById("build-who")?.scrollIntoView({ block: "start" });
@@ -87,11 +114,11 @@ export default function BuildWho({ data }: { data: Data }) {
         placeholder={tc("Search champions")}
         aria-label={tc("Search champions")}
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => search(e.target.value)}
       />
       <h3 className="bw-h">{t("Anti-heal")}</h3>
       <p className="bw-items">{listed(ahItems)}</p>
-      <DataTable columns={ahCols} rows={antiheal} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => setQuery("")} />
+      <DataTable columns={ahCols} rows={antiheal} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => search("")} />
       {/* Who the table lists, beside its name (Nico 2026-12-23): the rule and the count come from the data, so missing
           mages are explained before anyone searches for one. */}
       <h3 className="bw-h">
@@ -112,7 +139,7 @@ export default function BuildWho({ data }: { data: Data }) {
       <p className="patch-note">
         {t("Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.")}
       </p>
-      <DataTable columns={fangCols} rows={fang} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => setQuery("")} />
+      <DataTable columns={fangCols} rows={fang} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => search("")} />
     </div>
   );
 }
