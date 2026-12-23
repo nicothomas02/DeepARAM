@@ -106,7 +106,9 @@
 
     // 6. The public build (Riot's rules): no numbers on the augment cards and no chance to win or surrender call.
     if (isPublic(doc)) {
-      for (const c of doc.querySelectorAll("#augs .card")) if (visible(c) && /\d/.test(text(c))) add("public-number", "error", `Public app shows a number on an augment card: "${text(c).slice(0, 60)}"`, c);
+      // an augment's own name may hold a digit (Flash 2, 2026-12-23 Malphite replay): only the rest of the card counts
+      const unnamed = (/** @type {Element} */ c) => { const n = text(c.querySelector(".name")); return n ? text(c).split(n).join(" ") : text(c); };
+      for (const c of doc.querySelectorAll("#augs .card")) if (visible(c) && /\d/.test(unnamed(c))) add("public-number", "error", `Public app shows a number on an augment card: "${text(c).slice(0, 60)}"`, c);
       if (/chance to win|surrender/i.test(text(doc.querySelector("#ff")))) add("public-number", "error", "Public app shows the chance to win or a surrender call in game");
     }
 
