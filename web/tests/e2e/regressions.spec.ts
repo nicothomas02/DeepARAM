@@ -1,4 +1,5 @@
 import { devices, expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
 // Bugs that were fixed once and must stay fixed.
 
@@ -508,6 +509,29 @@ test("team shapes open on DeepScore and can switch to most played or win rate", 
   const games = await page.locator(".ts-row .ts-n").allInnerTexts();
   const n = games.map((g) => Number(g.replace(/\D/g, "")));
   expect([...n].sort((a, b) => b - a)).toEqual(n);
+});
+
+// Nico 2026-12-23: on phones Full teams cut long names ("Tahm K…"); they now wrap to two lines and every name shows
+// whole. Desktop is unchanged (one line).
+test("Full teams on phones: every champion name fits its tile", async ({ page }) => {
+  await page.goto("/tier-list?cview=teams");
+  await expect(page.locator(".ft-row").first()).toBeVisible();
+  if (test.info().project.name === "desktop") {
+    await expect(page.locator(".ft-champ small").first()).toHaveCSS("white-space", "nowrap");
+    return;
+  }
+  const names = Object.values(JSON.parse(readFileSync("src/data/champion-names.json", "utf8")) as Record<string, string>);
+  const cut = await page.locator(".ft-champ small").first().evaluate((s, names) => {
+    const out: string[] = [];
+    const was = s.textContent;
+    for (const n of names) {
+      s.textContent = n;
+      if (s.scrollWidth > s.clientWidth + 1 || s.scrollHeight > s.clientHeight + 1) out.push(n);
+    }
+    s.textContent = was;
+    return out;
+  }, names);
+  expect(cut).toEqual([]);
 });
 
 // Nico 2026-12-23: each projected full team opens in the Simulator's 5v5 as Your team (?allies=, an icon link).
