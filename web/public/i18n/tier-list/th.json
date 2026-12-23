@@ -128,7 +128,8 @@
  "Share of this champion's games this patch that finished the item.": "สัดส่วนเกมของแชมเปี้ยนนี้ในแพตช์นี้ที่ทำไอเทมนั้นเสร็จ",
  "Share of this champion's games this patch that finished {item}.": "สัดส่วนเกมของแชมเปี้ยนนี้ในแพตช์นี้ที่ทำ {item} เสร็จ",
  "No other item cuts shields.": "ไม่มีไอเทมอื่นที่ลดโล่",
- "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "เฉพาะแชมเปี้ยน AD แชมเปี้ยนระยะประชิดลดโล่ได้มากกว่า (50% เทียบกับ 35%) Draw Your Sword ทำให้แชมเปี้ยนระยะไกลนับเป็นแชมเปี้ยนระยะประชิด",
+ "AD champions only (at least {p}% of their damage physical) · {n} champions": "เฉพาะแชมเปี้ยน AD (ดาเมจกายภาพอย่างน้อย {p}%) · {n} แชมเปี้ยน",
+ "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "แชมเปี้ยนระยะประชิดลดโล่ได้มากกว่า (50% เทียบกับ 35%) Draw Your Sword ทำให้แชมเปี้ยนระยะไกลนับเป็นแชมเปี้ยนระยะประชิด",
  "Augments are listed by how often players pick them.": "Augments เรียงตามความถี่ที่ผู้เล่นเลือก",
  "Simulate this team": "จำลองทีมนี้"
 }

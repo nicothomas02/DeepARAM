@@ -7813,6 +7813,14 @@ html[data-view="detailed"] .wr-ci {
   margin: 1rem 0 0.4rem;
   font-size: 1rem;
 }
+/* Who the Serpent's Fang table lists, beside its name: quiet, and on its own line when the heading runs out of room. */
+.build-who .bw-h-note {
+  margin-inline-start: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: normal;
+}
 .bw-items {
   display: flex;
   flex-wrap: wrap;
