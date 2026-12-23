@@ -2,7 +2,8 @@
 
 Adds to web/src/data/card-slot-swaps.json, for card items that have no swap yet, the best replacement from
 research/rare-items (rare-items-all-judged.json): 1,000+ games and 2%+ of the champion's games (0.5% until Nico's 2026-12-11 card); real games clearly
-ahead of the card item bought within one slot of it (item-real-lead, selection offsets included: gap > 1 pt + 2 SE);
+ahead of the card item it replaces, bought earlier than it or at most one slot later (Nico 2026-12-23: an earlier
+buy may replace a later card item; item-real-lead, selection offsets included: gap > 1 pt + 2 SE);
 no simulator gate (Nico 2026-12-12: "Don't need simulator's ok since it can't match every variable yet"; it was +0.5 or
 more, then above -1 pt under his 2026-12-11 card "Data first"; the simulator's number stays in the log as information);
 and its buyers not
