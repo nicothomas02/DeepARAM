@@ -205,6 +205,14 @@ details.menu > summary:hover, details.menu[open] > summary { background: var(--a
 .sim-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .sim-head h2 { margin: 0 auto 0 0; }
 .sim-head .patch { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; }
+/* Narrow phones (373 px, the replay 333 px wide): the settings card's one column was as wide as its widest select
+   (Optimize for, item names), so the card's contents ran 15 px past its right edge. The column now takes the card's
+   width and the selects shrink into it. */
+@media (max-width: 700px) {
+  .sim { grid-template-columns: minmax(0, 1fr); }
+  .sim-head .patch { max-width: 100%; }
+  .sim-head .patch select { min-width: 0; flex: 1 1 auto; }
+}
 .sim-status { color: var(--muted); font-size: 13px; min-height: 20px; }
 .sim-status.err { color: var(--hp-low); }
 .linkish { background: none; border: 0; padding: 0; color: var(--accent, #8fd3ff); text-decoration: underline; cursor: pointer; font: inherit; }
