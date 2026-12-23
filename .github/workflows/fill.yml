@@ -90,6 +90,29 @@ jobs:
       - name: Analyses (patch-change impact, settling, playstyles, pre-patch forecast, item lift)
         if: steps.fresh.outputs.run == 'true'
         run: python3 data/analysis/build.py
+      # Weekly (Nico 2026-12-23, card "Re-check old card swaps against today's data rules?": "Re-check weekly"): every card
+      # slot swap goes through today's gates on today's data again and leaves when it no longer passes. Runs when the last
+      # re-check (research/card-slots/recheck-log.json) is 7+ days old, so a skipped day only delays it. Needs the web
+      # dependencies for the card before swaps (web/scripts/dump-cards.ts); the archive measures it reads (augment-led
+      # buyers, enemy answers, buy slots) are the last ones committed from the XPS.
+      - name: Weekly card slot swap re-check
+        if: steps.fresh.outputs.run == 'true'
+        id: swaps
+        run: |
+          last=$(python3 -c "import json; print(json.load(open('research/card-slots/recheck-log.json'))['date'])" 2>/dev/null || echo 2000-01-01)
+          if [ $(( ($(date -u +%s) - $(date -u -d "$last" +%s)) / 86400 )) -ge 7 ]; then echo "due=true" >> "$GITHUB_OUTPUT"; else echo "Last re-check $last"; fi
+      - uses: actions/setup-node@v7
+        if: steps.swaps.outputs.due == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Re-check the card slot swaps
+        if: steps.swaps.outputs.due == 'true'
+        run: |
+          (cd web && npm ci --no-audit --no-fund && npx vite-node --config vitest.config.ts scripts/dump-cards.ts "$RUNNER_TEMP/cards.json" none) \
+            && python3 research/card-slots/recheck_swaps.py "$RUNNER_TEMP/cards.json" \
+            || echo "::warning::Card slot swaps not re-checked"
       - name: Keep this patch's item numbers (Tier List set ranges combine them)
         if: steps.fresh.outputs.run == 'true'
         run: |
@@ -106,7 +129,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fill data/estimates data/checks data/analysis web/src/data/deepscore-fit.json
+          git add data/fill data/estimates data/checks data/analysis web/src/data/deepscore-fit.json web/src/data/card-slot-swaps.json research/card-slots/recheck-log.json
           if git diff --cached --quiet; then
             echo "No new data"
           else
