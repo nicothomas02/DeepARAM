@@ -1147,7 +1147,9 @@ describe("build engine", () => {
     // where today's path no longer plans it the opening changes nothing. (16.24's first day: Renata's 5th item became
     // Moonstone Renewer and Nami's Dawncore, so neither path has its vs item; on 16.23 both swapped. Since the 12-18
     // stats Senna's own path already plans her opening's item, Moonstone Renewer, beside its vs item Echoes of Helia, a
-    // heal and shield power item itself: nothing is left to swap in, so the path keeps the same six items.)
+    // heal and shield power item itself: nothing is left to swap in, so the path keeps the same six items. Since the
+    // 12-23 stats her path holds two of the opening's alternatives instead, Dawncore and Staff of Flowing Water, beside
+    // Echoes of Helia: the engine counts the opening as planned when its item or any alternative is on the path.)
     const opens = (AUGMENT_OPENS["3163"] ?? {}) as Record<string, { item: number; vs: number; alts: number[] }>;
     expect(Object.keys(opens).length).toBeGreaterThan(0);
     for (const [key, o] of Object.entries(opens)) {
@@ -1155,7 +1157,7 @@ describe("build engine", () => {
       const base = ids(c, []), held = ids(c, [3163]);
       expect(held, c).toHaveLength(6);
       const ownItems = [o.item, ...o.alts].map((x) => x % 10000);
-      if (base.includes(o.item % 10000) && hsp.has(o.vs % 10000)) expect([...held].sort(), c).toEqual([...base].sort());
+      if (ownItems.some((i) => base.includes(i)) && hsp.has(o.vs % 10000)) expect([...held].sort(), c).toEqual([...base].sort());
       else if (base.includes(o.vs % 10000)) {
         expect(held, c).not.toContain(o.vs % 10000);
         expect(held.some((i) => ownItems.includes(i)), c).toBe(true);
