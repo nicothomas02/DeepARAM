@@ -332,5 +332,8 @@
  "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: skillshot garis dan area membidik posisi musuh yang mengenai musuh terbanyak (target fokus jika seri), seperti pemain menjajarkan dua; 0: selalu ke target fokus",
  "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "Di luar 5v5: setiap musuh yang masuk sendirian dibuka dengan fase poke rata-rata selama ini detik (keduanya menjaga jarak poke, tanpa ultimate); 0: mati",
  "Share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0": "Bagian dari maksimum yang dimiliki di awal pertarungan oleh stack kemampuan yang bisa dibangun dari minion sebelum trade (stacks_from_minions: Snippy milik Gwen, Rampage milik Hecarim); 0: mulai dari 0",
- "{n} opponents, one after another": "{n} lawan, satu demi satu"
+ "{n} opponents, one after another": "{n} lawan, satu demi satu",
+ "Type a champion": "Ketik champion",
+ "No champion matches": "Tidak ada champion yang cocok",
+ "{name} is already in this fight": "{name} sudah ada di pertarungan ini"
 }

@@ -332,5 +332,8 @@
  "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: a vonalas és területi képességek arra az ellenfélre céloznak, amelyikkel a legtöbb ellenfelet találják (döntetlennél a célpontra), ahogy a játékosok kettőt egy vonalba vesznek; 0: mindig a célpontra",
  "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "Az 5v5-ön kívül: minden egyedül érkező ellenfél átlagosan ennyi másodperces piszkáló szakasszal kezd (mindkettő piszkáló távolságban marad, ultik nélkül); 0: ki",
  "Share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0": "A maximum hányada, amennyi a harc elején megvan a csatlósokon egy csere előtt felépíthető képességhalmokból (stacks_from_minions: Gwen Snippyje, Hecarim Rampage-e); 0: 0-ról indul",
- "{n} opponents, one after another": "{n} ellenfél, egymás után"
+ "{n} opponents, one after another": "{n} ellenfél, egymás után",
+ "Type a champion": "Írj be egy hőst",
+ "No champion matches": "Nincs ilyen hős",
+ "{name} is already in this fight": "{name} már részt vesz ebben a harcban"
 }

@@ -332,5 +332,8 @@
  "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: liniové a plošné skillshoty míří na pozici nepřítele, která zasáhne nejvíc nepřátel (při shodě na cíl), jak hráči řadí dva za sebe; 0: vždy na cíl",
  "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "Mimo 5v5: každý nepřítel, který přijde sám, začíná fází šťouchání v průměru tolik sekund (oba drží odstup na dostřel, bez ultimátek); 0: vypnuto",
  "Share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0": "Podíl maxima, který mají na začátku boje stacky schopností nasbírané na minionech před výměnou (stacks_from_minions: Snippy u Gwen, Rampage u Hecarima); 0: začít na 0",
- "{n} opponents, one after another": "{n} soupeřů, jeden po druhém"
+ "{n} opponents, one after another": "{n} soupeřů, jeden po druhém",
+ "Type a champion": "Napiš šampiona",
+ "No champion matches": "Žádný šampion neodpovídá",
+ "{name} is already in this fight": "{name} už v tomto boji je"
 }
