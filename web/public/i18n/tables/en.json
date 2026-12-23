@@ -215,5 +215,6 @@
  "Best case": "Best case",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.",
  "How much the best case adds over the most common build.": "How much the best case adds over the most common build.",
- "Seconds alive in a fight, averaged over the fights.": "Seconds alive in a fight, averaged over the fights."
+ "Seconds alive in a fight, averaged over the fights.": "Seconds alive in a fight, averaged over the fights.",
+ "{champion} isn't on this list.": "{champion} isn't on this list."
 }

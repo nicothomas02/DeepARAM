@@ -217,5 +217,6 @@
  "Best case": "Trường hợp tốt nhất",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "Lối lên đồ tốt nhất trong mọi lối đã thử cho chỉ số này: các lối tìm được, trang bị và lõi nâng cấp của chúng được trộn lẫn, và các lối lên đồ tối ưu.",
  "How much the best case adds over the most common build.": "Trường hợp tốt nhất hơn lối lên đồ phổ biến nhất bao nhiêu.",
- "Seconds alive in a fight, averaged over the fights.": "Số giây còn sống trong một trận, trung bình qua các trận."
+ "Seconds alive in a fight, averaged over the fights.": "Số giây còn sống trong một trận, trung bình qua các trận.",
+ "{champion} isn't on this list.": "{champion} không có trong danh sách này."
 }

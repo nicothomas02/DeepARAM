@@ -217,5 +217,6 @@
  "Best case": "Лучший случай",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "Лучшая из всех сборок, опробованных для этого показателя: найденные поиском сборки, их предметы и аугменты вперемешку и лучшие возможные сборки.",
  "How much the best case adds over the most common build.": "Насколько лучший случай превосходит самую частую сборку.",
- "Seconds alive in a fight, averaged over the fights.": "Секунды жизни в бою, в среднем по боям."
+ "Seconds alive in a fight, averaged over the fights.": "Секунды жизни в бою, в среднем по боям.",
+ "{champion} isn't on this list.": "{champion} нет в этом списке."
 }

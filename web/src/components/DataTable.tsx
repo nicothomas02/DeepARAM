@@ -2,6 +2,7 @@
 
 import RowLink from "./RowLink";
 import { textMatches } from "@/lib/fold";
+import { championForQuery } from "@/lib/champion-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { compareRows } from "@/lib/table-sort";
 import { KEPT, useKept } from "@/lib/kept";
@@ -516,18 +517,29 @@ export default function DataTable({
     },
     [columns, searchKey],
   );
+  // The champion a search names in full, nicknames included ("mf"), in a table searched by champion: its rows match
+  // too, and when there are none the empty list says the champion isn't on it rather than "Check the spelling".
+  const champSearch = !!searchKey && columns.some((c) => c.key === searchKey && c.format === "champion");
+  const named = useMemo(
+    () => (champSearch && query.trim() ? championForQuery(query.trim(), (id, en) => names("champions", id, en)) : null),
+    [champSearch, query, names],
+  );
   const sorted = useMemo(() => {
     const q = query.trim().toLowerCase();
     const local = (id: string, en: string) => names("champions", id, en);
     const filtered =
       q && searchKey
-        ? rows.filter((r) => textMatches(`${searchText(r[searchKey], local)} ${r.id === undefined ? "" : names("augments", String(r.id), "")}`.toLowerCase(), q))
+        ? rows.filter(
+            (r) =>
+              (named !== null && String(r[searchKey] ?? "").split(" ").includes(named)) ||
+              textMatches(`${searchText(r[searchKey], local)} ${r.id === undefined ? "" : names("augments", String(r.id), "")}`.toLowerCase(), q),
+          )
         : rows;
     // Ties on the chosen column fall to the shown number columns, left to right (lib/table-sort.ts).
     const ties = columns.filter((c) => c.sortable !== false && (c.sortKey || !NAME_FORMATS.includes(c.format ?? "text"))).map((c) => c.sortKey ?? c.key);
     const natural = sort.desc !== byName(sort.key);
     return [...filtered].sort((a, b) => compareRows(a, b, sort.key, sort.desc, ties, natural));
-  }, [rows, sort, query, searchKey, names, columns, byName]);
+  }, [rows, sort, query, searchKey, names, columns, byName, named]);
 
   // A stable key per row: its id, else its name column, with a counter for repeats (two duo rows can share a name).
   const rowKeys = useMemo(() => {
@@ -714,7 +726,11 @@ export default function DataTable({
       {sorted.length === 0 &&
         (query.trim() ? (
           <EmptyState
-            title={t("Nothing matches “{q}”.", { q: query.trim() })}
+            title={
+              named
+                ? t("{champion} isn't on this list.", { champion: names("champions", named, NAMES[named] ?? named) })
+                : t("Nothing matches “{q}”.", { q: query.trim() })
+            }
             action={
               <button
                 type="button"
@@ -729,7 +745,7 @@ export default function DataTable({
               </button>
             }
           >
-            {t("Check the spelling, or search for part of the name.")}
+            {!named && t("Check the spelling, or search for part of the name.")}
           </EmptyState>
         ) : (
           <EmptyState title={t("Nothing to show here yet.")}>{t("There's no data for this view on the chosen patches.")}</EmptyState>

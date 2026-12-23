@@ -217,5 +217,6 @@
  "Best case": "Kasus terbaik",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "Yang terbaik dari semua build yang dicoba untuk stat ini: build hasil pencarian, item dan augment-nya yang dicampur, serta build terbaik.",
  "How much the best case adds over the most common build.": "Seberapa besar kasus terbaik menambah dibanding build paling umum.",
- "Seconds alive in a fight, averaged over the fights.": "Detik hidup dalam satu pertarungan, rata-rata dari semua pertarungan."
+ "Seconds alive in a fight, averaged over the fights.": "Detik hidup dalam satu pertarungan, rata-rata dari semua pertarungan.",
+ "{champion} isn't on this list.": "{champion} tidak ada di daftar ini."
 }

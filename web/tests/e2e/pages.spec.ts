@@ -239,6 +239,23 @@ test("the Tier List shows every stat in one table, extra columns folded behind M
   await expect(main.locator("tbody").first()).not.toContainText("-0.0");
 });
 
+// Nico 2026-12-23: a search that names a real champion (nicknames too) who isn't on a list says so, not "Check the
+// spelling"; a nickname finds its champion.
+test("table search: a real champion missing from a list is named, and nicknames find champions", async ({ page }) => {
+  await page.goto("/tier-list?q=mf");
+  const main = page.locator("#panel-champions .data-table").first();
+  await expect(main.locator("tbody tr").first()).toContainText("Miss Fortune");
+  // Serpent's Fang lists AD champions only, so Lux isn't on it.
+  await page.goto("/tier-list?cview=team");
+  const view = page.locator("#build-who");
+  await view.locator(".table-search").last().fill("lux");
+  const fang = view.locator(".data-table").last();
+  await expect(fang.locator(".empty-state")).toContainText("Lux isn't on this list.");
+  await expect(fang.locator(".empty-state")).not.toContainText("Check the spelling");
+  await view.locator(".table-search").last().fill("luxx");
+  await expect(fang.locator(".empty-state")).toContainText("Check the spelling");
+});
+
 test("the Augments and Items tabs follow the Champions layout: filters folded above one sortable table", async ({ page }) => {
   await page.goto("/tier-list?tab=augments");
   const augs = page.locator(".atiers .data-table").first();
