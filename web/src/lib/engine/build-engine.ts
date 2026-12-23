@@ -31,6 +31,7 @@ import simKitShortData from "../../data/sim-kit-short.json";
 import augmentOpensData from "../../data/augment-opens.json";
 import converterBeatsData from "../../data/converter-beats.json";
 import styleAugShiftData from "../../data/style-aug-shift.json";
+import headlinerAnvilsData from "../../data/headliner-anvils.json";
 import augmentRoundsData from "../../data/augment-rounds.json";
 import gritStacksData from "../../data/grit-stacks.json";
 import critOvercapData from "../../data/crit-overcap.json";
@@ -161,6 +162,7 @@ export const RULES: Record<string, Rule> = {
   converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights scored by the role's fitted weights, so staying alive counts through damage per fight: Nico 2026-11-29 'pure dps isn't only consideration'; research/breakpoints/converter_timing.py with UT_SCORE=role). Double Tap's extra on-hit applies to basic attacks that crit, and to Runaan's and Dual Wield's bolts when they crit with their attack (Nico 2026-11-29: 'Assume double tap works on runaan since online consensus is that it does'; 'Dual wield should follow'): Runaan's gains +0.6 pts on average (2+ on 9 of 50 champions; it had been rushed first on 15 marksmen), Kraken Slayer +0.1 (4 of 50), Blade of the Ruined King +8.0 (43 of 50: its % current Health on-hit doubles on crits). Ethereal Weapon (1 s per target, Mayhem wiki): Blade of the Ruined King +6.7 (93 of 132), Nashor's Tooth +1.7 (57 of 132), Lich Bane and Dusk and Dawn -0.2 (0 of 132: Spellblade isn't on-hit). Every converter augment has rows since the rules audit (2026-11-29, simNoise bar): Jeweled Gauntlet, ADAPt, EscAPADe, Purist - Caster, No Mana No Problem, Big Shot and Juiced too; adding those seven changed no path, because the holders-build-it-earlier check (augmentItemsEarly) decides first (research/rule-audit/converter_paths.ts). Champions without a simulator row keep the rule as before. Estimated." },
   opensType: { source: "data", on: true, why: "A projected opening (simulator only, no real holders yet) of an item whose damage type the champion's build has none of (an AD item for an AP or tank build, an AP item for an AD one) counts only with a converter (ADAPt, escAPADe): Nico's rules, IE on mages only with ADAPt and Jeweled Gauntlet (2026-11-24) and Ethereal Weapon taking AP champions to Lich Bane, not on-hit (2026-11-29). 35 of the 218 wide openings broke them (BotRK on AP Ekko, Kassadin, Mordekaiser and Rumble with Ethereal Weapon; Infinity Edge on AP Malphite with Jeweled Gauntlet; Lich Bane on AD Trundle with Upgrade Sheen; Stormsurge on AD Ashe with Upgrade Stormsurge), found 2026-12-04 checking openings against the champion's own build lists." },
   opensLaterSlot: { source: "data", on: true, why: "An item a held augment opens in place of a planned 4th-6th item (augmentOpens) takes that item's slot, and the planned item becomes the slot's option, as critCap and stickToType already swap a later slot. Before, the opened item went in right after the core while the planned item kept its slot, so the path's last item fell off: Enchanting Butterflies' Dawncore for Nami's 5th item (Imperial Mandate) pushed out her 6th, Staff of Flowing Water (2026-12-07)." },
+  headlinerAnvils: { source: "data", on: true, why: "In a True Damage game (the headliner's takedowns and turrets drop Stat Anvils) each augment card adds what those anvils make it worth (Nico 2026-12-22: 'True Damage provides anvils making stat conversion augments more valuable including Protein Shake'). Match data never names the headliner, but Stats!, Stats on Stats! and Stats on Stats on Stats! hand out the same anvils (2, 3 and 4: AmountOfStatAnvils, kiwi.bin), so an augment's real-game lift next to them (win-rate points over the two added up, each champion centered on its own mean pair lift, champions pooled, patches 16.23 + 16.24) per anvil, shrunk toward 0 (empirical Bayes, prior fitted on all 208 augments), times the 2.28 extra anvils a True Damage game gave in the owner app's anvil log (19 True Damage games vs 91 with other headliners), is the card's shift (web/src/data/headliner-anvils.json, research/headliners/true_damage_anvils.py; values under 0.1 points dropped). Largest: Armored Impact +1.9, Enchanting Butterflies +0.7, Protein Shake +0.6; Tank Engine -0.7. Only once the app has read the headliner; holding a Stats augment is a pair, not this rule. Correlated, estimated." },
   styleAugShift: { source: "assumption", on: true, why: "An augment card's score follows the build style you are on (Nico 2026-12-11, enchanter Lux: Back To Basics over Mad Scientist since her R isn't needed and its buff grows the W shield; Nico approved it on the card 'Yes, by planned style', Projected). Real augment rows are champion-level, so they can't split by style; the simulator measures each modeled augment on each of the champion's played styles in 5v5 fights (the style's boots and six items from the champion page, 2 seeds x 800 fights, research/augment-interactions/style_aug.py), and when your plan follows another style than the champion's default (a switched build or Feeling lucky's style) the card adds that style's shift against the default: (value on your style - value on the default) x 0.30 real points per simulated point (the team-frame slope, aug-shift 2026-12-11), squashed toward +-3 points, only where it clears twice its seed noise and 0.3 points (web/src/data/style-aug-shift.json). Checked on Lux: Back To Basics minus Mad Scientist +2.5 simulated points as a mage, +4.6 as an enchanter; the style flips the order on Karma, Morgana, Sona and Lulu." },
   converterBeats: { source: "game data", on: true, why: "Boots or a legendary that a held augment's stat conversion makes strictly better than the planned one take its place in the path (Nico 2026-12-11, Sona with Purist - Caster: Berserker's Greaves turn into 19.5 ability haste against Ionian Boots' 10; he chose the general rule, 'make sure this isn't a specific but general rule... simple stat comparisons like this'). Every augment whose simulator effects convert or add stats (ADAPt, escAPADe, Purist - Caster, Big Shot, Tickle Monster, Gift of the Drowned, No Mana No Problem, Mind to Matter, Lich Brain, Eureka, Protein Shake, Warlock Juicebox) is applied to every item's stats as the simulator applies it; an item beats another of its kind when it has at least as much of every stat and effect after the conversion and more of one, it didn't already without the augment, and the other has no named passive or active it lacks (game text: Morellonomicon's and Chempunk Chainsword's anti-heal trigger on different damage, Actualizer's active isn't simulated, so those stay out). What the simulator doesn't value is said on the card: Ionian Boots' 10 summoner spell haste and the gold difference (research/augment-interactions/converter_beats.py, data/converter-beats.json: 1 pair on 16.24). Not an owned item (selling is the sell tips' call). Simulator tier (Nico 2026-12-11: 'for simple stat comparisons like this simulator can be helpful'; card 'Ship the 5'): boots that every stat-reading augment (Protein Shake, One Hit Wonder, Big Shot, Purist - Caster, With Haste, Armored Impact, Tap Dancer) might favor were tried in place of the champion's usual boots in 5v5 fights; a swap is kept for that champion when it wins by 1+ point past twice its seed noise (4 seeds), the augment brings most of it (its share past twice its noise and above what the boots do without it), and real holders in Nico's lobbies don't build those boots clearly less (z <= -2) or win clearly less with them: Armored Impact Leona and Braum Steelcaps over Mercury's, Big Shot Jhin Berserker's over Swiftness, Purist - Caster Shyvana and Sett Berserker's over Mercury's (Tap Dancer -> Gluttonous left out: holders build it less). Projected (research/augment-interactions/boots_swaps.py). Zeroed scaling (Nico 2026-12-13, Vayne with escAPADe was sent to Nashor's Tooth, whose on-hit ability power ratio the conversion zeroes; card 'Yes, by simulator'; 'if items have scalings zeroed by augment but are still stronger than other options stat-wise, then it's ok... we don't want exceptions'): after a converter switch (escAPADe zeroes ability power, ADAPt bonus attack damage), every item in the switched path whose simulator effects read the zeroed stat was tried against every legendary the champion's own players build (bought: 1,000+ games and 0.5%+ of its games; Nico 2026-12-13: 'make sure items are actually built and not just recommended by simulator. Liandry in Vayne is waste for her kit'), with the augment held, in 5v5 fights; the best swap is kept for that champion when it wins by 1+ point past twice its seed noise (4 seeds), one item at a time, and an item stays when nothing clearly beats it (research/augment-interactions/converter_waste.py: 11 rows on 9 champions, e.g. Vayne Lord Dominik's Regards over Nashor's Tooth). No real-data check yet: too few switched holders in the archive. Projected." },
   holderTiming: { source: "data", on: true, why: "An item a held augment opens (augmentOpens) is timed by the simulator's decision slot, but where the augment's real holders clearly buy that item later than other players do (early-buy z <= -2, augment-item-shift.json, pooled over real lobbies) the simulator can't move it inside the core: it comes right after the core instead (Nico 2026-12-13, data first: the simulator never overrides clear real data). Jeweled Gauntlet's Infinity Edge was opened at the 2nd-4th item on 18 champions while its holders build it far more (z 15.2) but later (z -3.1); in the archive, holders who bought it first won 36.4% (33 games) vs 44.2% buying it later (226), -7.9 +- 9.0 pts. Also Wit's End, Iceborn Gauntlet, Guinsoo's Rageblade and Liandry's on 14 champions with their augments (32 openings in all)." },
@@ -219,6 +221,7 @@ export const RULES: Record<string, Rule> = {
   rushBeatsParts: { source: "assumption", on: true, why: "An item an augment you hold rushes (augmentRush: its real holders build it far more and earlier) keeps Next over the item a held part builds into (heldPartSticky), even when that item answers this game (a lit counter), which then comes right after it. Nico approved (card 2026-12-13, 'Augment item first'; Irelia with Steel Your Heart: Next named Blade of the Ruined King from held Vampiric Scepter and Dagger, lit vs high health, before Heartsteel). Archive (13,270 player-games): 99% of Steel Your Heart holders build Heartsteel and 91% buy it as their first legendary; holders who bought it 2nd won 40% (35) vs 54.6% (427) as 1st, confounded by when the augment came. Stranding a held part costs only on the first legendary (research/next-list-rebuild, strand_archive2.py)." },
   heldPartSticky: { source: "data", on: true, why: "Once you hold a part of an unbought item in the path, Next keeps naming that item first (Nico 2026-12-13: 'Stop changing item recommended if different component'). Of several, the one Next would reach first (else the best DeepScore on the champion). It gives way only to an item with a strong reason this game, the full-build swap's bar: a lit counter or answer for this game (situational), the passed pen breakpoint (penSecond), or an augment that calls for it, and only when the held part's item doesn't answer this game itself. Parts of boots and Tear of the Goddess (bought to stack) don't hold Next." },
   fullBuildSwap: { source: "data", on: true, why: "With every path item bought (Nico 2026-12-13: 'See if app can recommend item changes even after full build'), a proven counter this game lights (provenCounters: MR vs magic-heavy teams, armor vs auto attackers) still takes an owned item's place, as the best answer to that threat that fits the build (Nico 2026-12-13: 'make sure items being recommended actually synergize/make sense with current build/items'): among the legendaries with the threat's stat (MR, armor), the one the champion's own real games score highest (itemScore) of the build's own damage type, switching from the card's answer only on a clear lead (clearLead) (a damage build takes no legendary answer of neither type; a build of neither type takes neither), never in place of an item that already has that stat, no mana on a manaless champion, never a role pair of an owned item; Xayah vs 73% magic gets Mercury's Treads for her Greaves: Mercurial Scimitar's 0.8-pt lead over Kaenic Rookern isn't a clear one. It replaces the owned item it can't be held with or substitutes for, else the enemy answer's card item, else boots for boots, else the owned legendary the champion's own players finish least (ownedDropLeast). Never an item that grows while held, a must-have core item, one a held augment or quest calls for, one that answers this game itself, or boots for a legendary (archive: selling boots late -2.6 +- 2.4). The champion's real games must not clearly favour the owned item (dataVeto). Next names it and the sell tip fires once its 70% sell value plus your gold buys it whole (no parts: that would drop the owned item's stats for a part). Replay of 12,917 archived full-build moments (3,252 players, research/full-build-swaps): it fires for 41% of players; the 16 who made that swap won +14 +- 12 pts vs their champion's average, other late swaps -6 +- 3 (the card's own answer instead: 15, +21 +- 12). A late swap to an item with a higher real lead alone, with no threat, is not supported: those swaps did -8.6 +- 6.2 vs -8.1 +- 4.6 for lower-lead ones (222 swaps), so the rule needs a lit proven threat even when gold is plentiful. Kit answers (anti-heal, Serpent's Fang) and augment items stay off once the build is done: their followers did -7 +- 25 and -15 +- 10." },
+  counterLast: { source: "data", on: true, why: "With one item to go, a proven counter that fullBuildSwap would sell that item for as soon as it's bought is named instead of it (Nico 2026-12-22, card: 'Name the counter directly'; his Akali game: Lich Bane, then at once 'sell Lich Bane for Zhonya's Hourglass'). 100 of 3,497 archived moments with five finished items; the resale loses 900 gold at the median, worth about 0.4 win-rate points per fight as Stat Bonuses against 1.7 for a finished item (simulator values, estimated). Nico the same day: 'sometimes early/mid game power is important': so in the shop with the gold to finish the planned item but not the counter, the planned item stays. In simulated timings of those 100 moments that is never worse than before (+0.2 points on average). Win rates can't tell (20 counter builders there, noise)." },
   shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
   partPick: { source: "data", on: true, why: "Short of the next item on death, which of its parts to buy (Nico 2026-12-05: 'Not sure if app tells what components to buy if full item can't be purchased on death ... data if possible, simulator, and utility (unique items often should be priority but not always)'; he chose the full rule). Before, the priciest affordable part: real players buy that one 80% of the time, the rest mostly a part with a passive or anti-heal first (archive timelines, 45,252 part buys: Sheen first toward Trinity Force 59%, Oblivion Orb toward Morellonomicon 85%, Executioner's Calling toward Mortal Reminder 74%), and the app said nothing in 27% of part buys, when no direct part was affordable. Now any part of the recipe you don't own (a part's own parts too, priced less what you hold of it): an anti-heal part first when 2+ enemies heal a lot and no ally applies anti-heal steadily (the counterInCore test); then the simulator's order for the champion (data/part-ranks.json, research/death-shopping/part_ranks.py: each part added to the card items before it, at the level players finish that many items, role-weighted five-enemy fights), parts within its noise keeping the order real players buy them in; else the price. Gold left after the first buys a second part. Estimated." },
   // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
@@ -483,6 +486,8 @@ export type RankedAugment = {
   held?: number;
   /** styleAugShift: real points your planned build style adds to (or takes from) this augment vs the default style (Projected). */
   styled?: number;
+  /** headlinerAnvils: real points a True Damage game's Stat Anvils add to this augment (estimated). */
+  anvils?: number;
   /** Transmute/Pandora's Box (transmuteDraw): points added (or taken) for what is left to draw and, for Pandora's,
    *  what you hold. Estimated. */
   draw?: number;
@@ -808,9 +813,10 @@ export function rankAugments(
         }
       }
       const styled = RULES.styleAugShift.on && opts.style ? STYLE_AUG_SHIFT[champKey(champ)]?.[opts.style]?.[String(id)] ?? 0 : 0;
-      const baseScore = score * 100 + bonus + (RULES.heartsteelStickers.on ? opts.stickers?.[id] ?? 0 : 0) + styled;
+      const anvils = RULES.headlinerAnvils.on && headlinerKey(opts.headliner) === "truedamage" ? TRUE_DAMAGE_ANVILS[String(id)] ?? 0 : 0;
+      const baseScore = score * 100 + bonus + (RULES.heartsteelStickers.on ? opts.stickers?.[id] ?? 0 : 0) + styled + anvils;
       const conflict = augmentConflict(picks, taken, id);
-      return { id, score: baseScore + potential, boost: est ? baseScore : null, potential, combo, mate, deep, ...(bonus ? { held: bonus } : {}), ...(styled ? { styled } : {}), ...(conflict ? { conflict } : {}) } as RankedAugment;
+      return { id, score: baseScore + potential, boost: est ? baseScore : null, potential, combo, mate, deep, ...(bonus ? { held: bonus } : {}), ...(styled ? { styled } : {}), ...(anvils ? { anvils } : {}), ...(conflict ? { conflict } : {}) } as RankedAugment;
     });
   // only pairs with an augment you hold move a draw
   if (RULES.transmuteDraw.on) transmuteDraw(picks, own, pairs.filter(([a, b]) => taken.includes(a) || taken.includes(b)), taken, gone, ranked);
@@ -1915,6 +1921,8 @@ export const CONVERTER_BEATS: ConverterBeat[] = (converterBeatsData as { pairs: 
 /** styleAugShift: champKey -> style -> augment id -> real points the style adds to the card vs the default style. */
 export const STYLE_AUG_SHIFT: Record<string, Record<string, Record<string, number>>> =
   (styleAugShiftData as { champions: Record<string, Record<string, Record<string, number>>> }).champions;
+/** headlinerAnvils: augment id -> real points a True Damage game's Stat Anvils add to the card. */
+export const TRUE_DAMAGE_ANVILS: Record<string, number> = (headlinerAnvilsData as { true_damage: Record<string, number> }).true_damage;
 export const AUGMENT_OPENS: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean }>> = Object.fromEntries(
   Object.entries((augmentOpensData as { augments: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean }>> }).augments)
     // as buyable base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430 (Annie's Rite of
@@ -4131,9 +4139,14 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
 
   // fullBuildSwap (rule text): every path item is bought, so a lit proven counter takes an owned item's place
   let fullSwap: { item: Named; sold: Named; refund: number } | null = null;
-  if (RULES.fullBuildSwap.on && k && !next.length && path.length && path.every(isOwned)) {
+  // counterLast (rule text): with one item to go, the same question as if you had it, so a counter that would take its
+  // place right away is named instead of it
+  const toGo = path.filter((p) => !isOwned(p));
+  const last = RULES.counterLast.on && toGo.length === 1 && next[0] === toGo[0] ? toGo[0] : null;
+  if (RULES.fullBuildSwap.on && k && path.length && (last || (!next.length && !toGo.length))) {
+    const have = last ? new OwnedItems([...owned, itemId(last.icon)]) : owned;
     const price = (i: number) => k.recipes[ownedId(i)]?.[1] ?? 0;
-    const ownedPath = path.filter((p) => owned.has(itemId(p.icon)) && price(itemId(p.icon)) > 0);
+    const ownedPath = path.filter((p) => have.has(itemId(p.icon)) && price(itemId(p.icon)) > 0);
     const legs = ownedPath.filter((p) => !bootIds.has(itemId(p.icon)) && price(itemId(p.icon)) >= 2000);
     // what you keep: items that grow while held, must-have core items, items a held augment or quest calls for, and an
     // item that answers this game itself (else two counters could trade places every death)
@@ -4164,10 +4177,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       let best = -1, top = itemScore(game.champ, id)?.score ?? -Infinity;
       for (const key of Object.keys(realRow)) {
         const x = Number(key);
-        if (x === id || owned.has(x) || (k.recipes[x]?.[1] ?? 0) < 2000 || bootIds.has(x) || !tg(x).includes(stat)) continue;
+        if (x === id || have.has(x) || (k.recipes[x]?.[1] ?? 0) < 2000 || bootIds.has(x) || !tg(x).includes(stat)) continue;
         if (pureOf(x) !== btype) continue;
         if (noMana && tg(x).includes("mana")) continue;
-        if ([...owned].some((o) => rolePair(game.champ, o, x, subs))) continue;
+        if ([...have].some((o) => rolePair(game.champ, o, x, subs))) continue;
         if (realRow[key][0] > top && clearLead(game.champ, x, id)) { top = realRow[key][0]; best = x; }
       }
       if (best < 0) return it;
@@ -4180,7 +4193,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       const stat = statOf(itemId(it0.icon), it0.when);
       const it = bestAnswer(it0, stat);
       const id = itemId(it.icon);
-      if (owned.has(id) || owned.has(ownedId(id))) continue;
+      if (have.has(id) || have.has(ownedId(id))) continue;
       // a damage build keeps its damage: a legendary answer of neither type (Knight's Vow for Sylas's Zhonya's) waits
       if (btype && !bootIds.has(id) && pureOf(id) !== btype) continue;
       // defensive boots that cost this champion damage even against their best case (bootsTradeoff)
@@ -4197,23 +4210,30 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       if (bootIds.has(t0) !== bootIds.has(id) || (tgt !== clashO && kept(tgt))) continue;
       // never trade an item that already answers the threat (MR for MR: Maw for Scimitar)
       if (stat && tg(ownedId(t0)).includes(stat)) continue;
-      if ([...owned].some((o) => o !== t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id)))) continue;
+      if ([...have].some((o) => o !== t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id)))) continue;
       // data first: the champion's real games mustn't clearly favour the item you'd sell
       if (dataVeto(game.champ, id, ownedId(t0))) { applied("dataVeto"); continue; }
+      if (last) {
+        if (tgt !== last) break; // it would sell another item: that waits for the full build
+        // in the shop with the gold for the planned item but not for the counter: a finished item now is worth more
+        // than what its sale loses later
+        const whole = (i: number) => !!buyNow(k, ownedId(i), owned, game.gold ?? 0, game.champ, false, game.items ?? [])?.whole;
+        if (game.dead && whole(t0) && !whole(id)) break;
+      }
       const item: Named = { name: it.name, icon: it.icon };
       const at = path.indexOf(tgt);
       path.splice(at, 1, item);
       coreItems = coreItems.map((x) => (x === tgt ? item : x));
       rest = rest.map((x) => (x === tgt ? item : x));
       next = [item];
-      fullSwap = { item, sold: tgt, refund: Math.round(price(t0) * 0.7) };
-      swapAt.set(item, `${it.why} Sell ${tgt.name} for it.`);
+      if (!last) fullSwap = { item, sold: tgt, refund: Math.round(price(t0) * 0.7) };
+      swapAt.set(item, last ? `${it.why} It takes ${tgt.name}'s place.` : `${it.why} Sell ${tgt.name} for it.`);
       const old = swaps.find((x) => itemId(x.item.icon) === id);
       if (old) Object.assign(old, { replaces: tgt, at });
       else swaps.push({ item: it, replaces: tgt, at, why: it.why, kind: "proven", label: situationLabel(it.when) });
       lit.splice(0, lit.length, ...path.map((x) => ({ item: x, why: swapAt.get(x) ?? (isPen(x) ? penWhy : reason(x)?.why ?? "") })).filter((x) => x.why));
       applied("provenCounters");
-      applied("fullBuildSwap");
+      applied(last ? "counterLast" : "fullBuildSwap");
       break;
     }
   }
@@ -4407,7 +4427,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (mid && itemTip && paid > gold - spent) {
       // the item no longer fits the gold, so nothing is sold for it either
       if (fullSell) tips.splice(tips.findIndex((t) => t.kind === "sell"), 1);
-      const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti, game.items ?? []);
+      // a Tear bought first (tearEarly) has its slot already
+      const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti, [...(game.items ?? []), ...(tearPaid ? [TEAR_OF_THE_GODDESS] : [])]);
       tips.splice(tips.indexOf(itemTip), 1, ...(b ? [buyTipOf(b)] : []));
     }
     for (const id of pick)

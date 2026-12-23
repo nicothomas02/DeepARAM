@@ -593,7 +593,11 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
     double styled = 0;
     if (rule("styleAugShift") && opts.get("style").truthy())
       styled = data("style-aug-shift").get("champions").get(champ_key(champ)).get(opts.get("style").str()).get(id).num_or(0);
-    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled;
+    // headlinerAnvils: what a True Damage game's Stat Anvils add to this augment (estimated)
+    const double anvils = rule("headlinerAnvils") && headliner_key(opts.get("headliner")) == "truedamage"
+                              ? data("headliner-anvils").get("true_damage").get(id).num_or(0)
+                              : 0;
+    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled + anvils;
     const Val conflict = augment_conflict(picks, taken, id);
     Val row = Val::obj({{"id", Val(id)},
                         {"score", Val(base_score + potential)},
@@ -604,6 +608,7 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
                         {"deep", o.deep}});
     if (bonus != 0 && !std::isnan(bonus)) row.set("held", Val(bonus));
     if (styled != 0 && !std::isnan(styled)) row.set("styled", Val(styled));
+    if (anvils != 0 && !std::isnan(anvils)) row.set("anvils", Val(anvils));
     if (conflict.truthy()) row.set("conflict", conflict);
     ranked.push_back(row);
   }

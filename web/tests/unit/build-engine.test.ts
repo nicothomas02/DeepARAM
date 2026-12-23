@@ -34,6 +34,7 @@ import {
   whyBest,
   plan,
   rankAugments,
+  TRUE_DAMAGE_ANVILS,
   rerollAdvice,
   RULES,
   CLEAR_LEAD_MARGIN,
@@ -396,6 +397,58 @@ describe("build engine", () => {
     expect(quiet.rules).not.toContain("fullBuildSwap");
     expect(quiet.next).toEqual([]);
   });
+
+  it("with one item to go, names the counter that would replace it right away (counterLast)", () => {
+    // Death's Dance is the last of the six and Mercurial Scimitar would take its place the moment it's bought (above)
+    const five = [3006, 3031, 3046, 3036, 3094];
+    const k2 = { ...kinds, items: { ...kinds.items, 3139: ["ad", "mr"] }, recipes: { ...kinds.recipes, 6333: ["#6333", 2800, []], 3139: ["#3139", 3200, []] } } as Kinds;
+    const lead = realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number]>> };
+    const row = lead.champions[lead.keys.ashe];
+    const saved = row["3139"];
+    const at = (items: number[], gold: number, foes = ["Lux", "Brand", "Annie"], dead = true) => plan({ champ, kinds: k2, picks, fit, game: { ...game(foes), items, gold, dead, level: 15 }, taken: [] });
+    RULES.enemyAnswers.on = false;
+    row["3139"] = [6.6, 0.1];
+    try {
+      const p = at(five, 0);
+      expect(ids(p.next)).toEqual([3139]);
+      expect(p.rules).toContain("counterLast");
+      expect(ids(p.path)).not.toContain(6333);
+      expect(p.why[ids(p.path).indexOf(3139)]).toMatch(/ It takes .+'s place\.$/);
+      expect(p.tips.filter((t) => t.kind === "sell")).toEqual([]);
+      expect(at(five, 3200).tips.filter((t) => t.kind === "buy").map((t) => t.item)).toEqual([3139]);
+      // in the shop with gold for Death's Dance but not for the counter: a finished item now
+      expect(ids(at(five, 2800).next)).toEqual([6333]);
+      // out of the shop that gold buys nothing yet
+      expect(ids(at(five, 2800, undefined, false).next)).toEqual([3139]);
+      // two items to go, or nothing to counter: as planned
+      expect(at(five.slice(0, 4), 0).rules).not.toContain("counterLast");
+      expect(ids(at(five, 0, ["Garen", "Darius", "Jax"]).next)).toEqual([6333]);
+      RULES.counterLast.on = false;
+      expect(ids(at(five, 0).next)).toEqual([6333]);
+    } finally { RULES.counterLast.on = true; RULES.enemyAnswers.on = true; row["3139"] = saved; }
+  });
+
+  it("a Tear bought first keeps its slot when an elixir changes the item tip (tearEarly, fullBuildShop)", async () => {
+    const k2 = (await kindsJSON()) as Kinds;
+    const ahri: OverlayChamp = { id: "Ahri", items: [item(6655), item(3003), item(3089)], laterSlots: [] };
+    // four slots taken, none of them parts: the Tear takes the fifth, so one part still fits, never two
+    const p = plan({ champ: ahri, kinds: k2, picks, fit, game: { champ: "Ahri", items: [1056, 1036, 1028, 1004], enemies: [], gold: 1550, level: 15, dead: true }, taken: [] });
+    const buys = p.tips.filter((t) => t.kind === "buy");
+    expect(buys[0]?.item).toBe(3070);
+    expect(p.tips.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(true);
+    const parts = buys.reduce((n, t) => n + 1 + ((t as { also?: unknown }).also ? 1 : 0) + (/ and /.test(t.text) ? 1 : 0), 0);
+    expect(4 + parts).toBeLessThanOrEqual(6);
+  });
+
+  it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const split = champs.filter((c) => c.skillSplit).map((c) => [c.id, c.skillSplit!.first, c.skillSplit!.points]);
+    expect(split.sort()).toEqual([["Katarina", "Q", 3], ["Kayn", "Q", 3]]);
+    // and the plan levels by it: Q again at 5 with Q, W, E and one more Q taken
+    const kat = champs.find((c) => c.id === "Katarina")!;
+    const p = plan({ champ: kat, kinds: (await kindsJSON()) as Kinds, picks, fit, game: { champ: "Katarina", items: [], enemies: [], level: 5 }, taken: [] });
+    expect(p.skillSplit).toMatchObject({ first: "Q", points: 3 });
+  }, 60_000);
 
   it("a part you hold keeps Next on the item it builds into, unless Next's item clearly leads it (heldPartSticky, clearLeadBar)", () => {
     // Last Whisper builds Lord Dominik's (2.6 +- 0.07 on Ashe's real games), Kircheis Shard Rapid Firecannon (0.2 +- 0.34);
@@ -963,6 +1016,27 @@ describe("build engine", () => {
     // the default style (the champion's first build) adds nothing
     const first = p0.builds?.[alias]?.[0]?.[0];
     if (first) expect(rankAugments(p0, alias, [], { style: first }).every((r) => !r.styled)).toBe(true);
+  }, 60_000);
+
+  it("True Damage's Stat Anvils shift augment cards once the headliner is known (headlinerAnvils)", async () => {
+    const p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-22: "True Damage provides anvils making stat conversion augments more valuable including protein shake"
+    const alias = Object.keys(p0.champions).find((a) => a === "Sona")!;
+    const base = rankAugments(p0, alias, []);
+    const td = rankAugments(p0, alias, [], { headliner: "True Damage" });
+    const other = rankAugments(p0, alias, [], { headliner: "K/DA" });
+    let checked = 0;
+    for (const a of base) {
+      const b = td.find((r) => r.id === a.id)!;
+      const pts = TRUE_DAMAGE_ANVILS[String(a.id)] ?? 0;
+      expect(b.score - a.score).toBeCloseTo(pts, 6);
+      expect(b.anvils ?? 0).toBe(pts);
+      if (pts) checked++;
+    }
+    expect(checked).toBeGreaterThan(3);
+    expect(TRUE_DAMAGE_ANVILS["1324"]).toBeGreaterThan(0); // Protein Shake
+    // other headliners add nothing
+    expect(other.every((r) => !r.anvils)).toBe(true);
   }, 60_000);
 
   it("the simulator tier of converterBeats swaps boots only for its champions (Projected)", async () => {
