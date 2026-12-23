@@ -393,6 +393,39 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("Command Line: Best augments keeps the screen's rarity and adds only the higher card a hacked reroll drew", async ({ page, baseURL }) => {
+    // Nico 2026-12-23: "for command line I'd rather augment rarity stay filtered and only show higher rarity augment with
+    // them rather than all the higher rarity ones"
+    const errors = await openCompanion(page, baseURL!, true);
+    const w = <T,>(fn: string, arg: T) => page.evaluate(([f, a]) => (window as unknown as Record<string, (x: unknown) => void>)[f as string](a), [fn, arg] as const);
+    const champ = "Jinx";
+    const of = (tier: string) => picks.champions[champ].map((r) => r[0]).filter((id) => picks.augments[id]?.[1] === tier);
+    const listed = () => page.locator("#bestRows .row").evaluateAll((rows) => rows.map((r) => (r as HTMLElement).dataset.r));
+    for (const [low, high] of [["silver", "gold"], ["gold", "prismatic"]]) {
+      const cards = of(low).slice(0, 3);
+      // the upgraded card in each place on the screen, the first one too
+      for (const at of [0, 1, 2]) {
+        await w("showOffer", []);
+        await w("showGame", { t: 3, champ: "Ornn", level: 1, items: [], dead: false, gold: 400, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] }); // a fresh game
+        await w("showGame", { t: 5, champ, level: 1, items: [], dead: false, gold: 400, skills: [1, 0, 0], kda: [0, 0, 0], headliner: "Command Line", enemies: [], allies: [] });
+        await w("showOffer", cards);
+        await settle(page);
+        const before = await listed();
+        expect(before.length, `${low} screen lists augments`).toBeGreaterThan(3);
+        expect(new Set(before), `${low} screen, nothing rerolled`).toEqual(new Set([low]));
+        const up = of(high)[at];
+        await w("showOffer", cards.map((id, i) => (i === at ? up : id)));
+        await settle(page);
+        const after = await listed();
+        expect(after.filter((r) => r !== low), `${low} screen, card ${at + 1} upgraded`).toEqual([high]);
+        await expect(page.locator("#bestRows .row.offered")).toHaveCount(3);
+        await expect(page.locator("#bestHead")).toContainText(`Best ${low} augments`, { ignoreCase: true });
+      }
+    }
+    expect((await check(page)).filter((f) => f.level === "error"), "screen checks").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("Weapon of Destiny: its options show while on offer, and once taken its Weapon pick leads the Next list", async ({ page, baseURL, request }) => {
     // Nico's Ekko game 2026-12-13, "Wod not indicating item options in app": with the augment taken, Nashor's Tooth's
     // real lead over Stormsurge (without the augment) put it first on the Next list and the path, so nothing said to

@@ -956,6 +956,15 @@
     await priceStickers();
     if (game) renderAugments();
   };
+  // The rarity of the screen: the one most of its cards have, the lower one when it's even. Under Command Line one card
+  // can be a tier higher (the hacked reroll), so the first card alone can't say.
+  /** @param {CompPicks} d @returns {string | undefined} */
+  const screenRarity = (d) => {
+    const on = offer.map((id) => d.augments[id]?.[1]);
+    /** @param {string} t */
+    const n = (t) => on.filter((x) => x === t).length;
+    return ["silver", "gold", "prismatic"].filter(n).sort((a, b) => n(b) - n(a))[0];
+  };
   /** @param {CompPicks} d @param {CompRanked[]} all @param {CompOffered[]} offered @param {number[]} taken @returns {{ html: string, card: number | null, why?: string, cards?: Record<number, string>, best?: number }} */
   function rerollAdvice(d, all, offered, taken) {
     const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], champ: game?.champ, ...kdaPicks() });
@@ -1060,7 +1069,7 @@
     const taken = getTaken(game);
     /** @param {number} id */
     const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? allNames[id] ?? `#${id}`;
-    const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
+    const tier = screenRarity(d);
     const ranked = rankAugments(d, ck, taken, tier);
     const kit = await loadKit();
     // Riot-friendly offer (Nico 2026-11-27; Riot: "Products cannot display win rates for Augments", apps may highlight
@@ -1162,7 +1171,7 @@
       box.innerHTML = `<div class="offer"><div class="cue gold" title="${esc(why)}">Empower, best first</div>${rows.map((r, j) => `<div class="row aug card${j ? "" : " best"}" title="${esc(why)}">${augIcon(r.id)}<div><div class="name">${esc(PENTA[r.id] ?? "Empower")}</div>${j ? "" : `<span class="badge green">${ico("check")} Take</span>`}</div>${r.o ? `<div class="num big ${tierCls(r.o.score)}">${r.o.score}</div>` : `<div class="num big" title="Too few Pentakill games with it">–</div>`}</div>`).join("")}</div>`;
       return;
     }
-    const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
+    const tier = screenRarity(d);
     const ranked = rankAugments(d, ck, taken, tier);
     // An offer on screen: its augments side by side in ranking order (highlighted, never picked for you). The rest of
     // the list stays below for when the reading misses a card.
@@ -1177,19 +1186,16 @@
     const tb = ties.length ? E.tieBreak(d, ck, [offered[0].id, ...ties], ranked) : null;
     // Best augments (Nico 2026-11-27): at the bottom, every augment of this round's rarity in rank order, so you see
     // where the cards on offer rank (highlighted in place). Cards already shown this game can't come back: left out.
-    // Command Line mixes rarities (a hacked reroll is a tier up): every rarity on the screen, and the next one up.
-    /** @type {Record<string, string>} */
-    const NEXT = { silver: "gold", gold: "prismatic" };
-    const tiers = new Set(/** @type {string[]} */ (offer.map((id) => d.augments[id]?.[1]).filter(Boolean)));
-    if (/command/i.test(game?.headliner ?? "")) for (const t of [...tiers]) if (NEXT[t]) tiers.add(NEXT[t]);
+    // Command Line (Nico 2026-12-23: "I'd rather augment rarity stay filtered and only show higher rarity augment with
+    // them"): the list keeps the screen's own rarity, and a hacked reroll's higher-rarity card joins it once it's drawn.
     // Filters: the rarity chips (auto = the screen's rarity, as before) and the round chips (that round's cards).
-    const want = bestRarity === "auto" ? tiers : bestRarity === "all" ? new Set() : new Set([bestRarity]);
+    const want = bestRarity === "auto" ? tier ?? "" : bestRarity === "all" ? "" : bestRarity;
     const inRound = bestRound ? roundCards[bestRound - 1] ?? new Set() : null;
     // By the number each row shows (Nico 2026-12-22): the ranking puts a rarer augment first when two are within noise,
     // which left a 77 above a 78 here. The cards on offer keep the ranking's order.
     /** @param {CompRanked} a */
     const numOf = (a) => (typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : a.deep);
-    const shown = ranked.filter((a) => !PENTA[a.id] && (!want.size || want.has(d.augments[a.id]?.[1] ?? "")) && (!inRound || inRound.has(a.id)))
+    const shown = ranked.filter((a) => !PENTA[a.id] && (!want || d.augments[a.id]?.[1] === want || (bestRarity === "auto" && onOffer.includes(a.id))) && (!inRound || inRound.has(a.id)))
       .sort((a, b) => Number(!!a.conflict) - Number(!!b.conflict) || numOf(b) - numOf(a));
     // Thin data is labelled, never hidden (project rule): no real games on this champion = projected; a wide
     // standard error (over 4 win-rate points, about 150 games or fewer) = low sample.
@@ -1335,8 +1341,7 @@
       ${offered.length ? `<div class="offer">${ties.length && !advice.cards ? `<div class="cue gold" title="The highlighted cards are within noise of each other.${tb ? " The star breaks the tie (hover it)." : ""}">${ico("approx")} Either${tb ? ` · ${augIco(tb.id)}${esc(name(tb.id))}` : ""}</div>` : ""}${offered.map(card).join("")}${advice.html}</div>` : ""}`;
     const rows = document.getElementById("bestRows"), head = document.getElementById("bestHead");
     if (rows) {
-      const tierName = tiers.size === 1 ? `${[...tiers][0]} ` : "";
-      const rTier = bestRarity === "auto" ? tierName : bestRarity === "all" ? "" : `${bestRarity} `;
+      const rTier = want ? `${want} ` : "";
       if (head) head.innerHTML = `Best ${esc(rTier)}augments${bestRound ? ` · round ${bestRound}` : ""} <span class="tag">${shown.length}</span>`;
       const fbox = document.getElementById("bestFilters");
       if (fbox) {
