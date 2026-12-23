@@ -499,8 +499,20 @@ export default function DataTable({
   useEffect(() => {
     if (urlTab === undefined) return;
     const p = new URLSearchParams(location.search);
-    // Duos sit inside the Champions tab (?cview=duos), which is also the page's first tab.
-    const tab = urlParam !== "tab" ? (p.get(urlParam) ?? "") : p.get("cview")?.toLowerCase() === "duos" ? "duos" : p.get("tab") === "champions" ? "" : (p.get("tab") ?? "");
+    // Duos sit inside the Champions tab (?cview=duos), which is also the page's first tab. Its other sub-views (Full
+    // teams, Anti-heal & anti-shield) keep their own ?q=, so the single-champion table doesn't take theirs.
+    const cview = p.get("cview")?.toLowerCase();
+    const first = !p.get("tab") || p.get("tab") === "champions";
+    const tab =
+      urlParam !== "tab"
+        ? (p.get(urlParam) ?? "")
+        : cview === "duos"
+          ? "duos"
+          : first
+            ? cview === "team" || cview === "teams"
+              ? `cview:${cview}`
+              : ""
+            : (p.get("tab") ?? "");
     if (tab !== urlTab) return;
     const q = p.get("q");
     if (q) setQuery(q);
