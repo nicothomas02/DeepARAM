@@ -129,5 +129,6 @@
  "Share of this champion's games this patch that finished {item}.": "Bu şampiyonun bu yamadaki maçlarından {item} tamamlandığı oran.",
  "No other item cuts shields.": "Kalkanları azaltan başka eşya yok.",
  "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Yalnızca AD şampiyonlar. Yakın dövüşçüler kalkanları daha çok azaltır (%35'e karşı %50); Çek Kılıcını!, menzilli bir şampiyonu yakın dövüşçü sayar.",
- "Augments are listed by how often players pick them.": "Güçlendirmeler, oyuncuların onları ne sıklıkla seçtiğine göre sıralanır."
+ "Augments are listed by how often players pick them.": "Güçlendirmeler, oyuncuların onları ne sıklıkla seçtiğine göre sıralanır.",
+ "Simulate this team": "Bu takımı simüle et"
 }

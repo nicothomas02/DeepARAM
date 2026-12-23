@@ -129,5 +129,6 @@
  "Share of this champion's games this patch that finished {item}.": "Anteil der Spiele dieses Champions in diesem Patch, in denen {item} fertiggestellt wurde.",
  "No other item cuts shields.": "Kein anderer Gegenstand schwächt Schilde.",
  "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Nur AD-Champions. Nahkämpfer schwächen Schilde stärker (50 % gegenüber 35 %); Zieh dein Schwert macht einen Fernkampf-Champion zum Nahkämpfer.",
- "Augments are listed by how often players pick them.": "Augments sind danach sortiert, wie oft Spieler sie wählen."
+ "Augments are listed by how often players pick them.": "Augments sind danach sortiert, wie oft Spieler sie wählen.",
+ "Simulate this team": "Dieses Team simulieren"
 }

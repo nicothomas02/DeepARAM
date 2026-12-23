@@ -94,7 +94,7 @@ export default function SimulatorPage() {
       {/* A link straight to Leaderboards starts fetching its data while the page's code is still loading. */}
       <script dangerouslySetInnerHTML={{ __html: PRELOAD_BOARDS }} />
       {tabs.length ? (
-        <SubTabs tabs={tabs} ns="simulator" clears={["stat", "builds"]} />
+        <SubTabs tabs={tabs} ns="simulator" clears={["stat", "builds", "allies"]} />
       ) : (
         <Pending pr={4}>
           The simulator is in the repo, but its results haven&apos;t been generated for the site yet. See

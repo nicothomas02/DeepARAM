@@ -122,11 +122,16 @@
   }
   /** @param {SimTeamSlot[]} list */
   const ids = (list) => new Set(list.map((s) => s.id.toLowerCase()));
-  // Both teams as the most commonly seen lineups; the champion named in the link joins yours.
+  // Both teams as the most commonly seen lineups; the champion named in the link joins yours. A link with
+  // ?allies=Jinx,Lux,... (the Tier List's Full teams, "Simulate this team") sets your whole team instead, the first
+  // time only: Most popular teams afterwards means the popular lineups again.
+  let linked = (new URLSearchParams(location.search).get("allies") || "").split(",").filter(Boolean);
   function popularTeams() {
     const want = new URLSearchParams(location.search).get("champ");
     const you = want ? champ(want) : undefined;
-    teams.allies = popularTeam(sizes.allies, you ? [you.id] : [], new Set());
+    const given = linked.filter((id) => champ(id));
+    linked = [];
+    teams.allies = popularTeam(sizes.allies, given.length ? given : you ? [you.id] : [], new Set());
     teams.foes = popularTeam(sizes.foes, [], ids(teams.allies));
   }
   // A side of random champions, none of them on the other team.
