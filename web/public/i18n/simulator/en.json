@@ -324,5 +324,8 @@
  "{n} s": "{n} s",
  "{pct}% {what} vs default": "{pct}% {what} vs default",
  "{pct}% {what} vs the Realistic default": "{pct}% {what} vs the Realistic default",
- "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it."
+ "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it.",
+ "Type a champion": "Type a champion",
+ "No champion matches": "No champion matches",
+ "{name} is already in this fight": "{name} is already in this fight"
 }

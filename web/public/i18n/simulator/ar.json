@@ -332,5 +332,8 @@
  "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: تُصوَّب المهارات الخطية والمساحية نحو موضع العدو الذي يصيب أكبر عدد من الأعداء (العدو المستهدف عند التعادل)، كما يصطف اللاعبون اثنين؛ 0: دائمًا نحو العدو المستهدف",
  "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "خارج 5v5: كل عدو يدخل وحده يبدأ بمرحلة مناوشة مدتها هذا العدد من الثواني في المتوسط (يبقى الطرفان على مدى المناوشة، بلا ضربات قاضية)؛ 0: متوقف",
  "Share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0": "نسبة الحد الأقصى التي تملكها عند بدء المعركة التكديسات من القدرات التي يمكن بناؤها على التوابع قبل المبادلة (stacks_from_minions: Snippy لدى Gwen، وRampage لدى Hecarim)؛ 0: البدء من 0",
- "{n} opponents, one after another": "{n} خصوم، واحدًا تلو الآخر"
+ "{n} opponents, one after another": "{n} خصوم، واحدًا تلو الآخر",
+ "Type a champion": "اكتب اسم بطل",
+ "No champion matches": "لا يوجد بطل مطابق",
+ "{name} is already in this fight": "{name} موجود بالفعل في هذه المعركة"
 }

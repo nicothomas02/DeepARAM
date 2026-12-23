@@ -332,5 +332,8 @@
  "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: çizgi ve alan yetenekleri en çok düşmana isabet eden düşman konumuna nişan alır (eşitlikte hedefe), oyuncuların ikisini hizalaması gibi; 0: her zaman hedefe",
  "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "5v5 dışında: tek başına gelen her düşman ortalama bu kadar saniyelik bir dürtme evresiyle başlar (ikisi de dürtme menzilinde kalır, ulti yok); 0: kapalı",
  "Share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0": "Bir takas öncesinde minyonlarda biriktirilebilen yetenek yüklerinin dövüş başında sahip olduğu en yüksek değer payı (stacks_from_minions: Gwen'in Snippy'si, Hecarim'in Rampage'i); 0: 0'dan başla",
- "{n} opponents, one after another": "{n} rakip, art arda"
+ "{n} opponents, one after another": "{n} rakip, art arda",
+ "Type a champion": "Bir şampiyon yaz",
+ "No champion matches": "Eşleşen şampiyon yok",
+ "{name} is already in this fight": "{name} zaten bu dövüşte"
 }

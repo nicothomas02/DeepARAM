@@ -332,5 +332,8 @@
  "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: 直線・範囲スキルショットは最も多くの敵に当たる敵の位置を狙う(同数ならフォーカス中の敵)。プレイヤーが2人を並べて狙うように。0: 常にフォーカス中の敵",
  "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "5v5以外: 単独で来た敵ごとに、平均この秒数のポーク段階から始まる(両者ポーク距離を保ち、アルティメットなし)。0: オフ",
  "Share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0": "トレード前にミニオンで溜められるスキルスタックが戦闘開始時に最大値の何割あるか（stacks_from_minions: グウェンのSnippy、ヘカリムのRampage）。0: 0から開始",
- "{n} opponents, one after another": "{n}体の相手が次々に登場"
+ "{n} opponents, one after another": "{n}体の相手が次々に登場",
+ "Type a champion": "チャンピオン名を入力",
+ "No champion matches": "一致するチャンピオンはいません",
+ "{name} is already in this fight": "{name}はすでにこの戦闘にいます"
 }

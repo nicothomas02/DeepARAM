@@ -332,5 +332,8 @@
  "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1:直線和範圍技能瞄準能命中最多敵人的那個敵人位置(相同時瞄準集火目標),如同玩家把兩人連成一線;0:總是瞄準集火目標",
  "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "5v5 之外:每個單獨上前的敵人都以平均這麼多秒的消耗階段開場(雙方保持消耗距離,不放大招);0:關閉",
  "Share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0": "可在換血前靠小兵疊起的技能層數在戰鬥開始時達到其上限的比例（stacks_from_minions：關的 Snippy、赫克林的 Rampage）；0：從 0 開始",
- "{n} opponents, one after another": "{n} 名對手，接連登場"
+ "{n} opponents, one after another": "{n} 名對手，接連登場",
+ "Type a champion": "輸入英雄名",
+ "No champion matches": "沒有符合的英雄",
+ "{name} is already in this fight": "{name} 已在這場戰鬥中"
 }

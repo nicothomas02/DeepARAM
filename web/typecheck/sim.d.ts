@@ -252,6 +252,8 @@ interface SimMetaChampion {
   /** The game's champion number. */
   key: number;
   name: string;
+  /** The English name, kept by team.js before names are translated, so type-to-pick finds "Kai'Sa" in any language. */
+  en?: string;
   role: string;
   ranged: boolean;
   combo: string;

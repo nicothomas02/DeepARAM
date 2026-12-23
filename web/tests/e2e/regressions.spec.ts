@@ -186,7 +186,8 @@ test("old 2v2 and Teamfight links open the Fight tab at that size", async ({ pag
   }
   const frame = page.frameLocator('iframe[src*="team.html"]');
   await expect(frame.locator("#randomBoth")).toBeEnabled({ timeout: 60_000 });
-  const lineup = () => frame.locator("#allies select, #foes select").evaluateAll((s) => s.map((x) => (x as HTMLSelectElement).value).join(","));
+  // Champion slots are type-to-pick boxes since 2026-12-23; each holds its champion's id.
+  const lineup = () => frame.locator("#allies .champ-pick input, #foes .champ-pick input").evaluateAll((s) => s.map((x) => (x as HTMLInputElement).dataset.id).join(","));
   const before = await lineup();
   // On the site the team page's own Random gives way to the top bar's.
   await expect(frame.locator("#randomBoth")).toBeHidden();
@@ -548,7 +549,7 @@ test("Full teams: Simulate this team opens the team as Your team in the 5v5", as
   await expect(page.locator(".sim-sizes [aria-checked=true]")).toHaveText("5v5");
   const frame = page.frameLocator('iframe[src*="team.html"]');
   await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
-  const allies = await frame.locator("#allies .slot .pick select").evaluateAll((s) => s.map((x) => (x as HTMLSelectElement).value.toLowerCase()));
+  const allies = await frame.locator("#allies .slot .pick input").evaluateAll((s) => s.map((x) => (x as HTMLInputElement).dataset.id!.toLowerCase()));
   expect(allies).toEqual(champs.map((c) => c.toLowerCase()));
 });
 
@@ -571,8 +572,71 @@ test("Team shapes: Simulate loads a popular team of that shape as Your team in t
   await expect(page.locator(".sim-sizes [aria-checked=true]")).toHaveText("5v5");
   const frame = page.frameLocator('iframe[src*="team.html"]');
   await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
-  const allies = await frame.locator("#allies .slot .pick select").evaluateAll((s) => s.map((x) => (x as HTMLSelectElement).value.toLowerCase()));
+  const allies = await frame.locator("#allies .slot .pick input").evaluateAll((s) => s.map((x) => (x as HTMLInputElement).dataset.id!.toLowerCase()));
   expect(allies).toEqual(champs.map((c) => c.toLowerCase()));
+});
+
+// Nico 2026-12-23: the team page's champion slots were plain dropdowns of 170 names. Now each is a box to type in: a
+// name or a nickname ("mf", "kaisa"), arrows or a tap to pick, Escape or leaving the box keeps the champion it had.
+test("Simulator team page: type a name or nickname to pick a champion", async ({ page }) => {
+  await page.goto("/simulator?size=5");
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
+  const boxes = frame.locator("#allies .champ-pick input, #foes .champ-pick input");
+  // Champions on the other slots (a champion can only be on the field once, so they aren't offered).
+  const others = async () => (await boxes.evaluateAll((s) => s.map((x) => (x as HTMLInputElement).dataset.id!.toLowerCase()))).slice(1);
+  const nicks = [
+    ["mf", "missfortune", "Miss Fortune"],
+    ["tk", "tahmkench", "Tahm Kench"],
+    ["j4", "jarvaniv", "Jarvan IV"],
+  ];
+  const busy = await others();
+  const [nick, id, name] = nicks.find(([, i]) => !busy.includes(i))!;
+  const you = boxes.first();
+  await expect(you).toHaveAttribute("role", "combobox");
+  await you.click();
+  await expect(frame.locator("#allies .champ-pick [role=listbox]").first()).toBeVisible();
+  await you.fill(nick);
+  await expect(frame.locator("#allies .champ-pick [role=option]").first()).toContainText(name);
+  await you.press("Enter");
+  await expect(boxes.first()).toHaveAttribute("data-id", new RegExp(`^${id}$`, "i"));
+  await expect(boxes.first()).toHaveValue(name);
+  // Kai'Sa typed without the apostrophe, picked with a tap on the match.
+  if (!(await others()).includes("kaisa")) {
+    const foe = frame.locator("#foes .champ-pick input").first();
+    await foe.click();
+    await foe.fill("kaisa");
+    await frame.locator("#foes .champ-pick [role=option]", { hasText: "Kai'Sa" }).first().click();
+    await expect(frame.locator("#foes .champ-pick input").first()).toHaveAttribute("data-id", /^kaisa$/i);
+  }
+  // Text matching nobody, then Escape, keeps the champion.
+  const ally = boxes.nth(1);
+  const had = (await ally.getAttribute("data-id"))!;
+  // A champion already on the other team is named, not just "No champion matches".
+  const enemy = await frame.locator("#foes .champ-pick input").last().inputValue();
+  await ally.click();
+  await ally.fill(enemy);
+  await expect(frame.locator("#allies .champ-pick li.none")).toHaveText(`${enemy} is already in this fight`);
+  await ally.fill("zzq");
+  await expect(frame.locator("#allies .champ-pick li.none")).toBeVisible();
+  await ally.press("Escape");
+  await expect(ally).toHaveAttribute("data-id", had);
+  await expect(ally).not.toHaveValue("zzq");
+  // Enter after Escape doesn't pick the dismissed match.
+  await ally.fill(nick);
+  await ally.press("Escape");
+  await ally.press("Enter");
+  await expect(ally).toHaveAttribute("data-id", had);
+  // An exact name typed, then a click on the next box: the pick is kept and the click lands.
+  const left = await others();
+  const [, id2, name2] = nicks.find(([, i]) => !left.includes(i) && i !== id) ?? ["", "", ""];
+  if (name2) {
+    await ally.click();
+    await ally.fill(name2);
+    await boxes.nth(2).click();
+    await expect(boxes.nth(1)).toHaveAttribute("data-id", new RegExp(`^${id2}$`, "i"));
+    await expect(boxes.nth(2)).toBeFocused();
+  }
 });
 
 // Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive": no section twice.
