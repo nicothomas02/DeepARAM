@@ -18,4 +18,7 @@ describe("championForQuery", () => {
 
   it("matches the name in the page's language", () =>
     expect(championForQuery("징크스", (id, en) => (id === "Jinx" ? "징크스" : en))).toBe("Jinx"));
+
+  it("matches a one-character name in the page's language", () =>
+    expect(championForQuery("慎", (id, en) => (id === "Shen" ? "慎" : en))).toBe("Shen"));
 });

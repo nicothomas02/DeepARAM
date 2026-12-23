@@ -14,7 +14,8 @@ const NICKNAMES = championNicknames as Record<string, string[]>;
  *  `local` gives a champion's name in the page's language. */
 export function championForQuery(q: string, local?: (id: string, en: string) => string): string | null {
   const want = foldName(q);
-  if (want.length < 2) return null;
+  // Any length: some names in other languages are one character (zh-TW Gwen 關, Shen 慎).
+  if (!want) return null;
   for (const [id, en] of Object.entries(NAMES)) {
     if (foldName(id) === want || foldName(en) === want) return id;
     if (local && foldName(local(id, en)) === want) return id;
