@@ -255,6 +255,9 @@ test.describe("companion screen, read by a pretend player", () => {
     type Shop = { findings: Finding[]; did: { do: string; id: number }[]; inv: number[]; gold: number };
     type W = { showGame: (g: unknown) => void; DeepUiChecks: { shop: (g: unknown, r: unknown) => Shop } };
     const problems: string[] = [];
+    // elixirs and Stat Bonuses go in the green box with the rest of the purchase (Nico's card, 2026-12-22)
+    const extras = new Set([2138, 2139, 2140, 6032, 220000]);
+    let boxed = 0;
     for (const champ of ["Jinx", "Ahri", "Riven", "Malphite", "Soraka", "Zeri", "Kayn", "Ryze"]) {
       let items: number[] = [], gold = 1400, bought = 0;
       for (let visit = 0; visit < 16; visit++) {
@@ -265,6 +268,12 @@ test.describe("companion screen, read by a pretend player", () => {
           await page.evaluate((x) => (window as unknown as W).showGame(x), g);
           if (!visit && !step) await settle(page);
           const s = await page.evaluate(([x, r]) => (window as unknown as W).DeepUiChecks.shop(x, r), [g, recipes] as const);
+          const green = await page.evaluate(() => {
+            const box = document.querySelector("#items .deadshop");
+            return box && { ids: (box.getAttribute("data-buy") ?? "").split(",").map(Number), loose: document.querySelectorAll("#items .cue[data-buy]").length };
+          });
+          if (green?.loose) problems.push(`${champ} ${t} s: a Buy line repeats beside the green box`);
+          if (green?.ids.some((id) => extras.has(id))) boxed++;
           for (const f of s.findings) problems.push(`${champ} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}: ${f.text}`);
           items = s.inv;
           gold = s.gold;
@@ -276,6 +285,7 @@ test.describe("companion screen, read by a pretend player", () => {
       expect(bought, `${champ}: purchases the screen named`).toBeGreaterThan(8);
     }
     expect(problems).toEqual([]);
+    expect(boxed, "green boxes with an elixir or Stat Bonus").toBeGreaterThan(0);
     expect(errors, "script errors").toEqual([]);
   });
 

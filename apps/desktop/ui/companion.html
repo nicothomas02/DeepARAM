@@ -1696,25 +1696,27 @@
     // Ornn alive with Living Forge ready: the same box, one item (one per forge)
     const forge = !shopNow && game.champ.toLowerCase() === "ornn" && (game.t ?? 0) >= 60 && (game.t ?? 0) - forgedAt >= 120;
     const deadShop = (() => {
-      if (!(shopNow || forge) || nextId < 0 || !k?.recipes || !p.next[0]?.icon || start) return "";
+      if (!(shopNow || forge) || !k?.recipes || start || (forge && (nextId < 0 || !p.next[0]?.icon))) return "";
       // a full-build swap is sold and bought in one visit: the Sell tip leads, and no part is bought before it
       if (fullSwap) return "";
-      const base = src(p.next[0].icon).replace(/\d+\.png$/, "");
+      // a finished build has no next item: any path icon gives the folder
+      const base = src(p.next[0]?.icon ?? p.path[0]?.icon ?? "").replace(/\d+\.png$/, "");
       /** @param {number} id */
       const cost = (id) => k.recipes[id]?.[1] ?? 0;
-      // The engine's own buy tips and nothing else: when it names no part, either none fits (six items) or the gold goes
-      // to an elixir or Stat Bonus first, shown as its own action. The box used to fill itself with all your gold then, so
+      // The engine's own buy tips and nothing else: when it names no part, none fits (six items) or the gold goes
+      // elsewhere. Elixirs and Stat Bonuses are in the box too (Nico 2026-12-22, card "In the box, whenever picked": as a
+      // line at the bottom he saw them in 340 shop visits and bought 5). The box used to fill itself with all your gold then, so
       // the screen spent the same gold twice (215 of 764 shop visits, 2026-12-22). The forge has no tip: same engine rule.
       const g = /** @type {CompGame} */ (game);
       const b = shopNow ? null : E.buyNow?.(k, nextId, owned, g.gold ?? 0, g.champ, undefined, g.items.map((i) => i % 10000));
-      const out = /** @type {number[]} */ ((shopNow ? p.tips.filter((t) => t.kind === "buy").flatMap((t) => [t.item, t.item2]) : [b?.id]).filter((i) => i != null));
+      const out = /** @type {number[]} */ ((shopNow ? p.tips.filter((t) => ACT[t.kind] === "Buy").flatMap((t) => [t.item, t.item2]) : [b?.id]).filter((i) => i != null));
       if (!out.length) return "";
       /** @param {number} i */
       const pic = (i) => { const fin = cost(i) >= 2000; if (exactIcon(i)) return `<img src="${exactIcon(i)}" alt="" data-drop>`; return `<img src="${base}${fin ? 220000 + i : i}.png" data-alt="${base}${fin ? i : 220000 + i}.png" alt="" data-drop>`; };
       if (!shopNow) return `<div class="deadshop" title="Living Forge ready: forge ${esc(String(k.recipes[out[0]]?.[0] ?? out[0]))} (4 s channel, one item per forge)">${pic(out[0])}</div>`;
       // labelled (Nico 2026-12-06: "Not sure if app was showing item components to go"): a green box with a word, so it
       // reads as what to buy now, not as items you hold or the start
-      return `<div class="deadshop" data-buy="${out.map((i) => i % 10000).join(",")}" title="${game.dead ? "Dead" : "Shop"}: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))})"><span class="lbl">${ico("up")} Buy now</span>${out.map(pic).join("")}</div>`;
+      return `<div class="deadshop" data-buy="${out.map((i) => i % 10000 || i).join(",")}" title="${game.dead ? "Dead" : "Shop"}: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? (i === 220000 ? "Stat Bonus" : i)).join(", "))})"><span class="lbl">${ico("up")} Buy now</span>${out.map(pic).join("")}</div>`;
     })();
     const pathShown = p.path.map((it, i) => {
       // engine 1.4.13 (swapsInPath): the swap is in the path itself, in the slot its buyers usually take it
@@ -1968,7 +1970,7 @@
     // the notes: two notes used to push half of "sell this, buy that" into "+N", so a player sold an item for nothing
     const trade = (/** @type {CompTip} */ t) => t.kind === "sell" || t.kind === "buy";
     /** @param {CompTip[]} list */
-    const actCues = (list) => list.filter((t) => t !== top && !(deadShop && t.kind === "buy")).map((t) => `<div class="cue ${tone(t)}"${actIds(t)} title="${esc(t.text)}">${tipHtml(t)}</div>`);
+    const actCues = (list) => list.filter((t) => t !== top && !(deadShop && ACT[t.kind] === "Buy" && t.item != null)).map((t) => `<div class="cue ${tone(t)}"${actIds(t)} title="${esc(t.text)}">${tipHtml(t)}</div>`);
     // what the screen told you to do, for the after-game checks (the tips were never logged)
     logShown("tips", { box: !!deadShop, start: !!start, do: acts.map((t) => [t.kind, t.item ?? t.label ?? null, t.item2 ?? null]) });
     box.innerHTML = `<div class="box${shop ? " now" : ""}">

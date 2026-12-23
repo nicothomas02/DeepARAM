@@ -38702,7 +38702,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.137";
+  var ENGINE_VERSION = "1.4.138";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -38844,6 +38844,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     rushBeatsParts: { source: "assumption", on: true, why: "An item an augment you hold rushes (augmentRush: its real holders build it far more and earlier) keeps Next over the item a held part builds into (heldPartSticky), even when that item answers this game (a lit counter), which then comes right after it. Nico approved (card 2026-12-13, 'Augment item first'; Irelia with Steel Your Heart: Next named Blade of the Ruined King from held Vampiric Scepter and Dagger, lit vs high health, before Heartsteel). Archive (13,270 player-games): 99% of Steel Your Heart holders build Heartsteel and 91% buy it as their first legendary; holders who bought it 2nd won 40% (35) vs 54.6% (427) as 1st, confounded by when the augment came. Stranding a held part costs only on the first legendary (research/next-list-rebuild, strand_archive2.py)." },
     heldPartSticky: { source: "data", on: true, why: "Once you hold a part of an unbought item in the path, Next keeps naming that item first (Nico 2026-12-13: 'Stop changing item recommended if different component'). Of several, the one Next would reach first (else the best DeepScore on the champion). It gives way only to an item with a strong reason this game, the full-build swap's bar: a lit counter or answer for this game (situational), the passed pen breakpoint (penSecond), or an augment that calls for it, and only when the held part's item doesn't answer this game itself. Parts of boots and Tear of the Goddess (bought to stack) don't hold Next." },
     fullBuildSwap: { source: "data", on: true, why: "With every path item bought (Nico 2026-12-13: 'See if app can recommend item changes even after full build'), a proven counter this game lights (provenCounters: MR vs magic-heavy teams, armor vs auto attackers) still takes an owned item's place, as the best answer to that threat that fits the build (Nico 2026-12-13: 'make sure items being recommended actually synergize/make sense with current build/items'): among the legendaries with the threat's stat (MR, armor), the one the champion's own real games score highest (itemScore) of the build's own damage type, switching from the card's answer only on a clear lead (clearLead) (a damage build takes no legendary answer of neither type; a build of neither type takes neither), never in place of an item that already has that stat, no mana on a manaless champion, never a role pair of an owned item; Xayah vs 73% magic gets Mercury's Treads for her Greaves: Mercurial Scimitar's 0.8-pt lead over Kaenic Rookern isn't a clear one. It replaces the owned item it can't be held with or substitutes for, else the enemy answer's card item, else boots for boots, else the owned legendary the champion's own players finish least (ownedDropLeast). Never an item that grows while held, a must-have core item, one a held augment or quest calls for, one that answers this game itself, or boots for a legendary (archive: selling boots late -2.6 +- 2.4). The champion's real games must not clearly favour the owned item (dataVeto). Next names it and the sell tip fires once its 70% sell value plus your gold buys it whole (no parts: that would drop the owned item's stats for a part). Replay of 12,917 archived full-build moments (3,252 players, research/full-build-swaps): it fires for 41% of players; the 16 who made that swap won +14 +- 12 pts vs their champion's average, other late swaps -6 +- 3 (the card's own answer instead: 15, +21 +- 12). A late swap to an item with a higher real lead alone, with no threat, is not supported: those swaps did -8.6 +- 6.2 vs -8.1 +- 4.6 for lower-lead ones (222 swaps), so the rule needs a lit proven threat even when gold is plentiful. Kit answers (anti-heal, Serpent's Fang) and augment items stay off once the build is done: their followers did -7 +- 25 and -15 +- 10." },
+    counterLast: { source: "data", on: true, why: "With one item to go, a proven counter that fullBuildSwap would sell that item for as soon as it's bought is named instead of it (Nico 2026-12-22, card: 'Name the counter directly'; his Akali game: Lich Bane, then at once 'sell Lich Bane for Zhonya's Hourglass'). 100 of 3,497 archived moments with five finished items; the resale loses 900 gold at the median, worth about 0.4 win-rate points per fight as Stat Bonuses against 1.7 for a finished item (simulator values, estimated). Nico the same day: 'sometimes early/mid game power is important': so in the shop with the gold to finish the planned item but not the counter, the planned item stays. In simulated timings of those 100 moments that is never worse than before (+0.2 points on average). Win rates can't tell (20 counter builders there, noise)." },
     shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
     partPick: { source: "data", on: true, why: "Short of the next item on death, which of its parts to buy (Nico 2026-12-05: 'Not sure if app tells what components to buy if full item can't be purchased on death ... data if possible, simulator, and utility (unique items often should be priority but not always)'; he chose the full rule). Before, the priciest affordable part: real players buy that one 80% of the time, the rest mostly a part with a passive or anti-heal first (archive timelines, 45,252 part buys: Sheen first toward Trinity Force 59%, Oblivion Orb toward Morellonomicon 85%, Executioner's Calling toward Mortal Reminder 74%), and the app said nothing in 27% of part buys, when no direct part was affordable. Now any part of the recipe you don't own (a part's own parts too, priced less what you hold of it): an anti-heal part first when 2+ enemies heal a lot and no ally applies anti-heal steadily (the counterInCore test); then the simulator's order for the champion (data/part-ranks.json, research/death-shopping/part_ranks.py: each part added to the card items before it, at the level players finish that many items, role-weighted five-enemy fights), parts within its noise keeping the order real players buy them in; else the price. Gold left after the first buys a second part. Estimated." },
     // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
@@ -41159,9 +41160,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
           if (drop === void 0) break;
           build.splice(drop, 1);
         }
-        const last = Math.max(...build.map((it2, j) => req.includes(idOf(it2)) ? j : -1));
+        const last2 = Math.max(...build.map((it2, j) => req.includes(idOf(it2)) ? j : -1));
         const it = { name: k.recipes[i][0], icon: `${prefix}${22e4 + i}.png` };
-        build.splice(Math.min(last + 1, build.length), 0, it);
+        build.splice(Math.min(last2 + 1, build.length), 0, it);
         questAt.set(it, `${augName0(a)} quest needs it`);
         applied("questItems");
       }
@@ -41681,8 +41682,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
           }
         }
         if (answers) {
-          const last = [...path.keys()].slice(0, Math.min(core0.size, path.length)).reverse().find((j) => !isOwned(path[j]) && !bootIds.has(itemId(path[j].icon)));
-          if (at >= core0.size && last !== void 0 && last >= Math.max(0, ...path.map((p, j) => isOwned(p) ? j + 1 : 0))) at = last;
+          const last2 = [...path.keys()].slice(0, Math.min(core0.size, path.length)).reverse().find((j) => !isOwned(path[j]) && !bootIds.has(itemId(path[j].icon)));
+          if (at >= core0.size && last2 !== void 0 && last2 >= Math.max(0, ...path.map((p, j) => isOwned(p) ? j + 1 : 0))) at = last2;
           if (at < core0.size) applied("counterInCore");
         }
         const penAt = penWhy ? path.findIndex((p) => ownedId(itemId(p.icon)) === penNow?.id) : -1;
@@ -41709,9 +41710,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       }
     }
     let fullSwap = null;
-    if (RULES.fullBuildSwap.on && k && !next.length && path.length && path.every(isOwned)) {
+    const toGo = path.filter((p) => !isOwned(p));
+    const last = RULES.counterLast.on && toGo.length === 1 && next[0] === toGo[0] ? toGo[0] : null;
+    if (RULES.fullBuildSwap.on && k && path.length && (last || !next.length && !toGo.length)) {
+      const have = last ? new OwnedItems([...owned, itemId(last.icon)]) : owned;
       const price = (i) => k.recipes[ownedId(i)]?.[1] ?? 0;
-      const ownedPath = path.filter((p) => owned.has(itemId(p.icon)) && price(itemId(p.icon)) > 0);
+      const ownedPath = path.filter((p) => have.has(itemId(p.icon)) && price(itemId(p.icon)) > 0);
       const legs = ownedPath.filter((p) => !bootIds.has(itemId(p.icon)) && price(itemId(p.icon)) >= 2e3);
       const kept = (p) => {
         const i = ownedId(itemId(p.icon));
@@ -41730,10 +41734,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         let best = -1, top = itemScore(game.champ, id)?.score ?? -Infinity;
         for (const key of Object.keys(realRow)) {
           const x = Number(key);
-          if (x === id || owned.has(x) || (k.recipes[x]?.[1] ?? 0) < 2e3 || bootIds.has(x) || !tg(x).includes(stat2)) continue;
+          if (x === id || have.has(x) || (k.recipes[x]?.[1] ?? 0) < 2e3 || bootIds.has(x) || !tg(x).includes(stat2)) continue;
           if (pureOf(x) !== btype) continue;
           if (noMana && tg(x).includes("mana")) continue;
-          if ([...owned].some((o) => rolePair(game.champ, o, x, subs))) continue;
+          if ([...have].some((o) => rolePair(game.champ, o, x, subs))) continue;
           if (realRow[key][0] > top && clearLead(game.champ, x, id)) {
             top = realRow[key][0];
             best = x;
@@ -41749,7 +41753,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         const stat2 = statOf(itemId(it0.icon), it0.when);
         const it = bestAnswer(it0, stat2);
         const id = itemId(it.icon);
-        if (owned.has(id) || owned.has(ownedId(id))) continue;
+        if (have.has(id) || have.has(ownedId(id))) continue;
         if (btype && !bootIds.has(id) && pureOf(id) !== btype) continue;
         if (RULES.bootsTradeoff.on && (id === MERCURY || id === STEELCAPS) && (bootsCost(game.champ, id) ?? 0) <= -1) continue;
         const clashO = ownedPath.find((p) => rules.clash(itemId(p.icon), id) && !TIER1_BOOTS.has(itemId(p.icon)));
@@ -41759,10 +41763,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         const t0 = itemId(tgt.icon);
         if (bootIds.has(t0) !== bootIds.has(id) || tgt !== clashO && kept(tgt)) continue;
         if (stat2 && tg(ownedId(t0)).includes(stat2)) continue;
-        if ([...owned].some((o) => o !== t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id)))) continue;
+        if ([...have].some((o) => o !== t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id)))) continue;
         if (dataVeto(game.champ, id, ownedId(t0))) {
           applied("dataVeto");
           continue;
+        }
+        if (last) {
+          if (tgt !== last) break;
+          const whole = (i) => !!buyNow(k, ownedId(i), owned, game.gold ?? 0, game.champ, false, game.items ?? [])?.whole;
+          if (game.dead && whole(t0) && !whole(id)) break;
         }
         const item = { name: it.name, icon: it.icon };
         const at = path.indexOf(tgt);
@@ -41770,14 +41779,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         coreItems = coreItems.map((x) => x === tgt ? item : x);
         rest = rest.map((x) => x === tgt ? item : x);
         next = [item];
-        fullSwap = { item, sold: tgt, refund: Math.round(price(t0) * 0.7) };
-        swapAt.set(item, `${it.why} Sell ${tgt.name} for it.`);
+        if (!last) fullSwap = { item, sold: tgt, refund: Math.round(price(t0) * 0.7) };
+        swapAt.set(item, last ? `${it.why} It takes ${tgt.name}'s place.` : `${it.why} Sell ${tgt.name} for it.`);
         const old = swaps.find((x) => itemId(x.item.icon) === id);
         if (old) Object.assign(old, { replaces: tgt, at });
         else swaps.push({ item: it, replaces: tgt, at, why: it.why, kind: "proven", label: situationLabel(it.when) });
         lit.splice(0, lit.length, ...path.map((x) => ({ item: x, why: swapAt.get(x) ?? (isPen(x) ? penWhy : reason(x)?.why ?? "") })).filter((x) => x.why));
         applied("provenCounters");
-        applied("fullBuildSwap");
+        applied(last ? "counterLast" : "fullBuildSwap");
         break;
       }
     }
@@ -41925,7 +41934,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const paid = pick.reduce((sum, id) => sum + (id === STAT_BONUS ? 750 : 500), 0);
       if (mid && itemTip && paid > gold - spent) {
         if (fullSell) tips.splice(tips.findIndex((t) => t.kind === "sell"), 1);
-        const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti, game.items ?? []);
+        const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti, [...game.items ?? [], ...tearPaid ? [TEAR_OF_THE_GODDESS] : []]);
         tips.splice(tips.indexOf(itemTip), 1, ...b ? [buyTipOf(b)] : []);
       }
       for (const id of pick)
@@ -42123,7 +42132,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "2c48233ee257";
+  var hash = "47e12933464e";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

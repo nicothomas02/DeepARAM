@@ -3158,11 +3158,18 @@ void PlanRun::held_part_sticky() {
 }
 
 void PlanRun::full_build_swap() {
-  if (!(rule("fullBuildSwap") && k.truthy() && next.empty() && !path.empty())) return;
-  for (const Val& p : path) if (!is_owned(p)) return;
+  if (!(rule("fullBuildSwap") && k.truthy() && !path.empty())) return;
+  // counterLast (rule text): with one item to go, the same question as if you had it
+  Arr toGo;
+  for (const Val& p : path) if (!is_owned(p)) toGo.push_back(p);
+  const bool atLast = rule("counterLast") && toGo.size() == 1 && !next.empty() && same(next[0], toGo[0]);
+  if (!atLast && !(next.empty() && toGo.empty())) return;
+  const Val last = atLast ? toGo[0] : Val();
+  ItemSet have = owned;
+  if (atLast) have.add(iid(last));
   auto price = [&](double i) { return cost(owned_id(i)); };
   Arr ownedPath, legs;
-  for (const Val& p : path) if (owned.has(iid(p)) && price(iid(p)) > 0) ownedPath.push_back(p);
+  for (const Val& p : path) if (have.has(iid(p)) && price(iid(p)) > 0) ownedPath.push_back(p);
   for (const Val& p : ownedPath) if (!bootIds.has(iid(p)) && price(iid(p)) >= 2000) legs.push_back(p);
   // what you keep: items that grow while held, must-have core items, items a held augment or quest calls for, and an
   // item that answers this game itself
@@ -3204,11 +3211,11 @@ void PlanRun::full_build_swap() {
     if (realRow.is_obj())
       for (const auto& key : realRow.keys()) {
         const double x = std::stod(key);
-        if (x == id || owned.has(x) || cost(x) < 2000 || bootIds.has(x) || !has_str(tags(x), stat)) continue;
+        if (x == id || have.has(x) || cost(x) < 2000 || bootIds.has(x) || !has_str(tags(x), stat)) continue;
         if (pure_of(x) != btype) continue;
         if (noMana && has_str(tags(x), "mana")) continue;
         bool pair = false;
-        for (double o : owned.list()) if (role_pair(gkey, o, x, subs)) { pair = true; break; }
+        for (double o : have.list()) if (role_pair(gkey, o, x, subs)) { pair = true; break; }
         if (pair) continue;
         const double sc = realRow.get(key).get(0).num();
         if (sc > top && clear_lead(gchamp, x, id)) { top = sc; best = x; }
@@ -3226,7 +3233,7 @@ void PlanRun::full_build_swap() {
     const std::string stat = stat_of(iid(it0), it0.get("when"));
     const Val it = best_answer(it0, stat);
     const double id = iid(it);
-    if (owned.has(id) || owned.has(owned_id(id))) continue;
+    if (have.has(id) || have.has(owned_id(id))) continue;
     // a damage build keeps its damage: a legendary answer of neither type waits
     if (!btype.empty() && !bootIds.has(id) && pure_of(id) != btype) continue;
     // defensive boots that cost this champion damage even against their best case (bootsTradeoff)
@@ -3262,22 +3269,30 @@ void PlanRun::full_build_swap() {
     if (!stat.empty() && has_str(tags(owned_id(t0)), stat)) continue;
     {
       bool c = false;
-      for (double o : owned.list()) if (o != t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id))) { c = true; break; }
+      for (double o : have.list()) if (o != t0 && rules.clash(o, id) && !(bootIds.has(o) && bootIds.has(id))) { c = true; break; }
       if (c) continue;
     }
     // data first: the champion's real games mustn't clearly favour the item you'd sell
     if (data_veto(gchamp, id, owned_id(t0))) { applied("dataVeto"); continue; }
+    if (atLast) {
+      if (!same(tgt, last)) break;  // it would sell another item: that waits for the full build
+      // in the shop with the gold for the planned item but not for the counter: the planned item now
+      auto whole = [&](double i) { return buy_now(k, owned_id(i), owned, game.get("gold").num_or(0), gchamp, false, &gitems).get("whole").truthy(); };
+      if (game.get("dead").truthy() && whole(t0) && !whole(id)) break;
+    }
     const Val item = Val::obj({{"name", it.get("name")}, {"icon", it.get("icon")}});
     const double at = ref_index(path, tgt);
     splice(path, at, 1, Arr{item});
     for (Val& x : coreItems) if (same(x, tgt)) x = item;
     for (Val& x : rest) if (same(x, tgt)) x = item;
     next = Arr{item};
-    fullSwap = true;
-    fullSwapItem = item;
-    fullSwapSold = tgt;
-    fullSwapRefund = js::math_round(price(t0) * 0.7);
-    swapAt.set(item, sv(it.get("why")) + " Sell " + sv(tgt.get("name")) + " for it.");
+    if (!atLast) {
+      fullSwap = true;
+      fullSwapItem = item;
+      fullSwapSold = tgt;
+      fullSwapRefund = js::math_round(price(t0) * 0.7);
+    }
+    swapAt.set(item, sv(it.get("why")) + (atLast ? " It takes " + sv(tgt.get("name")) + "'s place." : " Sell " + sv(tgt.get("name")) + " for it."));
     Val old;
     for (const Val& x : swaps) if (iid(x.get("item")) == id) { old = x; break; }
     if (old.truthy()) {
@@ -3298,7 +3313,7 @@ void PlanRun::full_build_swap() {
     }
     lit = std::move(lit2);
     applied("provenCounters");
-    applied("fullBuildSwap");
+    applied(atLast ? "counterLast" : "fullBuildSwap");
     break;
   }
 }
@@ -3501,7 +3516,10 @@ void PlanRun::tips_part() {
       if (fullSell)
         for (std::size_t i = 0; i < tips.size(); i++)
           if (tips[i].get("kind").is_str() && tips[i].get("kind").str() == "sell") { tips.erase(tips.begin() + static_cast<std::ptrdiff_t>(i)); break; }
-      const Val b = buy_now(k, n0, owned, gold - paid, gchamp, buy_anti, &gitems);
+      // a Tear bought first (tearEarly) has its slot already
+      Ids held = gitems;
+      if (tearPaid > 0) held.push_back(TEAR_OF_THE_GODDESS);
+      const Val b = buy_now(k, n0, owned, gold - paid, gchamp, buy_anti, &held);
       if (b.truthy()) tips[itemTip] = buy_tip_of(b);
       else tips.erase(tips.begin() + itemTip);
     }

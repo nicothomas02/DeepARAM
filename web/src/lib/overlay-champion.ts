@@ -6,7 +6,7 @@ import { critSellOrder } from "@/lib/crit-sell";
 import { pentakillForOverlay } from "@/lib/pentakill";
 
 export function overlayChampion(
-  { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, rareItems, coreScores, lateItems, lateSlots }: QuickBuild,
+  { id, name, skills, skillSplit, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, rareItems, coreScores, lateItems, lateSlots }: QuickBuild,
   { destiny, destinyReal, destinySim, destinyOptions }: { destiny: Named | null; destinyReal?: number; destinySim?: OverlayChamp["destinySim"]; destinyOptions?: { item: Named; score: number; games: number; patch?: string }[] },
 ) {
   return {
@@ -14,6 +14,8 @@ export function overlayChampion(
     name,
     icon: `/icons/champions/${id}.webp`,
     skills,
+    // Points in one ability before the max order (Katarina and Kayn: Q to 3 first; engine rule skillSplits).
+    ...(skillSplit ? { skillSplit } : {}),
     // Q, W, E, R max ranks when not 5/5/5/3 (Udyr's R ranks like a basic ability): the level-up reminder's caps.
     ...(ranks ? { ranks } : {}),
     spells,
