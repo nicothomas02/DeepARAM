@@ -601,6 +601,21 @@ def test_augment_perf_keeps_a_champion_the_backend_left_out_this_time():
     assert m.carry_missing({"version": "16.25", "champions": {}}, last) == []  # never across patches
 
 
+def test_augment_item_points_take_out_the_item_and_the_augment():
+    m = load_module("data/cn/augment_item_points.py", "deeparam_cn_augment_item_points")
+    perf = {"champions": {str(c): {"win_rate": 0.5, "augments": [[7, 9000, 0.04]]} for c in range(6)}}
+    raw = {"champions": {str(c): {"base": [[1, 0.5, 9000, 0.55], [2, 0.5, 9000, 0.45], [3, 0.5, 9000, 0.5]],
+                                  "augments": {"7": [[1, 0.5, 9000, 0.5895], [2, 0.5, 9000, 0.52], [3, 0.5, 200, 0.9]]}} for c in range(6)}}
+    lifts = m.lifts(raw, perf, {1, 2, 3})
+    got = m.points([lifts])
+    assert got["7"]["1"][0] == pytest.approx(0, abs=0.1)  # the item's lead plus the augment's: nothing left
+    assert got["7"]["2"][0] == pytest.approx(3, abs=0.2)  # 0.49 expected
+    assert "3" not in got["7"]  # too few games
+    assert m.points([lifts], min_champions=7) == {}
+    two = m.points([lifts, lifts])
+    assert two["7"]["2"][1] <= got["7"]["2"][1]  # a second patch narrows the error
+
+
 @pytest.mark.parametrize("folder", ["augment_pairs", "augment_items", "synergy_leads"])
 def test_augment_pair_and_item_files_stay_small(folder):
     for path in glob.glob(os.path.join(REPO, "data", "cn", folder, "*.json")):

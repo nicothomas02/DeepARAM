@@ -66,6 +66,29 @@ constexpr double CLEAR_LEAD_MARGIN = 1;
 bool clear_lead(const std::string& champ, double alt, double base) { return score_beats(champ, alt, base, CLEAR_LEAD_MARGIN); }
 /** dataVeto (TS dataVeto): the champion's own real games clearly favour `planned` over the swap `id`. */
 bool data_veto(const std::string& champ, double id, double planned) { return rule("dataVeto") && score_beats(champ, planned, id); }
+/** augmentCloseCall (TS AUGMENT_CLOSE_MARGIN): points by which an item's gain with the held augments must beat the
+ *  planned item's real lead, past twice the combined error. */
+constexpr double AUGMENT_CLOSE_MARGIN = 1;
+/** augmentCloseCall (TS): how far past the bar `alt` beats the planned `base` once the held augments count, and the
+ *  augment behind most of it; nothing without a row for both, or when no augment favours `alt`. */
+std::optional<std::pair<double, double>> augment_close_call(const std::string& champ, const Ids& taken, double alt, double base) {
+  static const Val v = data("augment-item-points");
+  const auto x = item_score(champ, alt), y = item_score(champ, base);
+  if (!x || !y) return std::nullopt;
+  double gain = 0, var = 0, by = -1, most = 0;
+  for (double a : taken) {
+    const Val t = js::coalesce(v.get("augments").get(a), v.get("augments").get(a + 1000));
+    const Val p = t.get(owned_id(alt)), q = t.get(owned_id(base));
+    if (!p.truthy() || !q.truthy()) continue;
+    const double d = p.get(0).num() - q.get(0).num();
+    gain += d;
+    var += p.get(1).num() * p.get(1).num() + q.get(1).num() * q.get(1).num();
+    if (d > most) { most = d; by = a; }
+  }
+  if (by < 0) return std::nullopt;
+  const double lead = js::max_of({0, y->first - x->first});
+  return std::make_pair(gain - lead - AUGMENT_CLOSE_MARGIN - 2 * std::sqrt(var + x->second * x->second + y->second * y->second), by);
+}
 /** augmentRealGate (TS): real games clearly favour item `a` over `b` (scoreBeats with no extra margin). */
 bool real_clearly_better(const std::string& champ, double a, double b) { return rule("augmentRealGate") && score_beats(champ, a, b, 0); }
 /** rolePairs (TS rolePair): items `a` and `b` fill one role for this champion (role-pairs.json + the role substitutes),
@@ -742,6 +765,7 @@ struct PlanRun {
   void destiny_core();
   void quests();
   void converter_beats();
+  void augment_close_calls();
   void drop_clashes();
   void next_order();
   void next_timing();
@@ -2098,6 +2122,78 @@ void PlanRun::converter_beats() {
     beatsWhy.set(it, p.get("augmentName").str() + ": " + p.get("now").str() + " instead of " + recipe(was).get(0).str() + "'s " +
                          p.get("was").str() + (cost.empty() ? "" : " (" + cost + ")") + ".");
     applied("converterBeats");
+  }
+}
+
+// augmentCloseCall: a planned item gives way to one that does clearly better with the augments you hold
+void PlanRun::augment_close_calls() {
+  if (!(rule("augmentCloseCall") && k.truthy() && !taken.empty() && !picked.get("style").truthy())) return;
+  auto crit = [&](double i) { return has_str(tags(i), "crit"); };
+  auto slotOf = [&](double i) {
+    const Val own = BUY_SLOT_OWN().get(gkey).get(i);
+    return !own.is_undef() ? own : BUY_SLOT().get(i);
+  };
+  NumSet rare;
+  for (const Val& i : each(champ0.get("rareItems"))) rare.add(owned_id(i.num()));
+  NumSet list;
+  if (champ0.get("itemScores").is_obj())
+    for (const auto& key : champ0.get("itemScores").keys()) {
+      const double i = owned_id(std::stod(key));
+      if (!rare.has(i)) list.add(i);
+    }
+  // a part (or a part's part) of the item worth 1,000+ gold that you hold
+  std::function<bool(double)> holdsPart = [&](double i) {
+    for (const Val& p : each(recipe(i).get(2)))
+      if ((owned.has(p.num()) && cost(p.num()) >= 1000) || holdsPart(p.num())) return true;
+    return false;
+  };
+  RefSet claimed = claimed_items();
+  if (destined.truthy()) claimed.add(destined);
+  for (const auto& it : build) if (questAt.has(it) || beatsWhy.has(it)) claimed.add(it);
+  const std::string prefix = prefix_of(build);
+  for (int round = 0; round < 6; round++) {
+    Ids idl;
+    for (const Val& it : slice(build, 0, 6)) idl.push_back(owned_id(iid(it)));
+    double crits = 0;
+    for (double i : idl) if (crit(i)) crits++;
+    struct Best { size_t j; double id, over, by; };
+    std::optional<Best> best;
+    for (size_t j = 0; j < idl.size(); ++j) {
+      const double p = idl[j];
+      if (owned.has(p) || bootIds.has(p) || must.has(p) || claimed.has(build[j]) || !(cost(p) >= 2000)) continue;
+      if (holdsPart(p)) continue;
+      for (double id : list.order) {
+        if (includes(idl, id) || owned.has(id) || bootIds.has(id) || !(cost(id) >= 2000) || pure(id) != pure(p)) continue;
+        const Val at = slotOf(id), was = slotOf(p);
+        if (at.is_undef() || was.is_undef() || std::fabs(at.num() - was.num()) > 1) continue;
+        const auto call = augment_close_call(gkey, taken, id, p);
+        if (!call || call->first <= 0 || (best && call->first <= best->over)) continue;
+        if (crit(id) && !crit(p) && crits >= 4) continue;
+        if (!kit_fit(id) || (sealed && dead_kind(tags(id)))) continue;
+        Ids with = owned.list();
+        for (double x : idl) if (x != p) with.push_back(x);
+        bool bad = false;
+        for (double x : with) if (rules.clash(x, id) || role_pair(gkey, x, id, Val())) { bad = true; break; }
+        if (bad) continue;
+        best = Best{j, id, call->first, call->second};
+      }
+    }
+    if (!best) break;
+    const Val was = build[best->j];
+    const Val it = named(recipe(best->id).get(0), prefix + js::num_str(220000 + best->id) + ".png");
+    for (const Val& r0 : each(slotRows)) {
+      Val r = r0;
+      if (!(same(r.get("it"), was) || owned_id(iid(r.get("it"))) == owned_id(iid(was)))) continue;
+      Arr al{was};
+      for (const Val& x : each(r.get("alts"))) if (owned_id(iid(x)) != best->id) al.push_back(x);
+      r.set("alts", Val(slice(al, 0, 2)));
+      r.set("it", it);
+      break;
+    }
+    build[best->j] = it;
+    claimed.add(it);
+    beatsWhy.set(it, aug_name(best->by) + ": this does better with it than " + was.get("name").str() + ".");
+    applied("augmentCloseCall");
   }
 }
 
@@ -3966,6 +4062,7 @@ Val plan(const Val& input) {
   p.destiny_core();
   p.quests();
   p.converter_beats();
+  p.augment_close_calls();
   p.drop_clashes();
   p.next_order();
   p.next_timing();

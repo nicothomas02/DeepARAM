@@ -678,21 +678,25 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
       const legs = out.path.map((x) => E.itemId(x.icon)).filter((i) => !k.boots.includes(i));
       return { at: legs.indexOf(THORNMAIL), out };
     };
-    const after = run(quiet);
-    expect(after.at).toBeGreaterThanOrEqual(3);
-    for (const [name, team] of [["marksmen", marks], ["healers", heals]] as const) {
-      const r = run(team);
-      // before the core's last item moves past it (vs a magic-heavy team a proven Spirit Visage can take a place first)
-      expect(r.at, name).toBeGreaterThanOrEqual(0);
-      expect(r.at, name).toBeLessThan(after.at);
-      expect(r.out.rules, name).toContain("counterInCore");
-    }
-    // an ally's Morellonomicon already cuts the healing
-    expect(run(heals, [{ champ: "Brand", level: 11, items: [3165] }]).at).toBeGreaterThanOrEqual(3);
-    // ...but an ally's Thornmail wounds only enemies who attack its holder, so it doesn't cover the team (Nico 2026-12-04)
-    expect(run(heals, [{ champ: "Rammus", level: 11, items: [3075] }]).at).toBeLessThan(after.at);
-    E.RULES.counterInCore.on = false;
-    try { expect(run(marks).at).toBeGreaterThanOrEqual(3); } finally { E.RULES.counterInCore.on = true; }
+    // counterInCore on its own: with Armored Impact held, augmentCloseCall already favours armor items in the core
+    E.RULES.augmentCloseCall.on = false;
+    try {
+      const after = run(quiet);
+      expect(after.at).toBeGreaterThanOrEqual(3);
+      for (const [name, team] of [["marksmen", marks], ["healers", heals]] as const) {
+        const r = run(team);
+        // before the core's last item moves past it (vs a magic-heavy team a proven Spirit Visage can take a place first)
+        expect(r.at, name).toBeGreaterThanOrEqual(0);
+        expect(r.at, name).toBeLessThan(after.at);
+        expect(r.out.rules, name).toContain("counterInCore");
+      }
+      // an ally's Morellonomicon already cuts the healing
+      expect(run(heals, [{ champ: "Brand", level: 11, items: [3165] }]).at).toBeGreaterThanOrEqual(3);
+      // ...but an ally's Thornmail wounds only enemies who attack its holder, so it doesn't cover the team (Nico 2026-12-04)
+      expect(run(heals, [{ champ: "Rammus", level: 11, items: [3075] }]).at).toBeLessThan(after.at);
+      E.RULES.counterInCore.on = false;
+      try { expect(run(marks).at).toBeGreaterThanOrEqual(3); } finally { E.RULES.counterInCore.on = true; }
+    } finally { E.RULES.augmentCloseCall.on = true; }
   });
   it("Mercury's Treads stays an option, not a swap, where it costs the champion damage even vs five mages (bootsTradeoff)", { timeout: 120000 }, async () => {
     const { champs, picks, k, fit } = await get();
