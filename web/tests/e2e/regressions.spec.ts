@@ -512,15 +512,12 @@ test("team shapes open on DeepScore and can switch to most played or win rate", 
   expect([...n].sort((a, b) => b - a)).toEqual(n);
 });
 
-// Nico 2026-12-23: on phones Full teams cut long names ("Tahm K…"); they now wrap to two lines and every name shows
-// whole. Desktop is unchanged (one line).
-test("Full teams on phones: every champion name fits its tile", async ({ page }) => {
+// Nico 2026-12-23: Full teams cut long names ("Tahm K…" on phones, "Tahm Ken…", "Twisted Fa…" at 1280px); they now
+// wrap to two lines and every name shows whole, on phones and desktops alike.
+test("Full teams: every champion name fits its tile", async ({ page }) => {
   await page.goto("/tier-list?cview=teams");
   await expect(page.locator(".ft-row").first()).toBeVisible();
-  if (test.info().project.name === "desktop") {
-    await expect(page.locator(".ft-champ small").first()).toHaveCSS("white-space", "nowrap");
-    return;
-  }
+  if (test.info().project.name === "desktop") await page.setViewportSize({ width: 1280, height: 900 });
   const names = Object.values(JSON.parse(readFileSync("src/data/champion-names.json", "utf8")) as Record<string, string>);
   const cut = await page.locator(".ft-champ small").first().evaluate((s, names) => {
     const out: string[] = [];
