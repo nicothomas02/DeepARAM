@@ -371,7 +371,8 @@ export default function TierListPage() {
         title={<T ns="tier-list">{text("page./tier-list.title", "Every Mayhem champion and augment, ranked.")}</T>}
       />
       <HowRankings />
-      <SubTabs tabs={tabs} ns="tier-list" />
+      {/* The Champions tab's sub-views (?cview=, Duos' ?dview=) don't follow to the other tabs (ChampionsPanel). */}
+      <SubTabs tabs={tabs} ns="tier-list" clears={["cview", "dview"]} />
     </AdvancedProvider>
   );
 }
