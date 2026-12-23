@@ -574,6 +574,7 @@ test("Team shapes: Simulate loads a popular team of that shape as Your team in t
   await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
   const allies = await frame.locator("#allies .slot .pick input").evaluateAll((s) => s.map((x) => (x as HTMLInputElement).dataset.id!.toLowerCase()));
   expect(allies).toEqual(champs.map((c) => c.toLowerCase()));
+});
 
 // Nico 2026-12-23: the team page's champion slots were plain dropdowns of 170 names. Now each is a box to type in: a
 // name or a nickname ("mf", "kaisa"), arrows or a tap to pick, Escape or leaving the box keeps the champion it had.
