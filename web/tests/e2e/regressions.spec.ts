@@ -621,6 +621,21 @@ test("Simulator team page: type a name or nickname to pick a champion", async ({
   await ally.press("Escape");
   await expect(ally).toHaveAttribute("data-id", had);
   await expect(ally).not.toHaveValue("zzq");
+  // Enter after Escape doesn't pick the dismissed match.
+  await ally.fill(nick);
+  await ally.press("Escape");
+  await ally.press("Enter");
+  await expect(ally).toHaveAttribute("data-id", had);
+  // An exact name typed, then a click on the next box: the pick is kept and the click lands.
+  const left = await others();
+  const [, id2, name2] = nicks.find(([, i]) => !left.includes(i) && i !== id) ?? ["", "", ""];
+  if (name2) {
+    await ally.click();
+    await ally.fill(name2);
+    await boxes.nth(2).click();
+    await expect(boxes.nth(1)).toHaveAttribute("data-id", new RegExp(`^${id2}$`, "i"));
+    await expect(boxes.nth(2)).toBeFocused();
+  }
 });
 
 // Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive": no section twice.

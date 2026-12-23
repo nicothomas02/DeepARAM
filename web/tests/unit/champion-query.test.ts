@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { championForQuery } from "@/lib/champion-query";
 
@@ -21,4 +23,14 @@ describe("championForQuery", () => {
 
   it("matches a one-character name in the page's language", () =>
     expect(championForQuery("慎", (id, en) => (id === "Shen" ? "慎" : en))).toBe("Shen"));
+});
+
+// The Simulator's team page (simulator/viewer/team.js) finds champions by the same nicknames. It keeps its own copy
+// beside the page so it also works when the viewer is served on its own (simulator/README.md); the two stay equal.
+describe("Simulator team page nicknames", () => {
+  it("are the site's nicknames", () => {
+    const site = JSON.parse(readFileSync(join(__dirname, "../../src/data/champion-nicknames.json"), "utf8"));
+    const sim = JSON.parse(readFileSync(join(__dirname, "../../../simulator/viewer/champion-nicknames.json"), "utf8"));
+    expect(sim).toEqual(site);
+  });
 });

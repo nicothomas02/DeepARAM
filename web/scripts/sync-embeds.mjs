@@ -52,12 +52,6 @@ for (const { name, from, exclude = [] } of embeds) {
   console.log(`sync-embeds: copied ${name}`);
 }
 
-// The Simulator's team page finds champions by the same nicknames as the site's table search ("mf", "j4";
-// src/data/champion-nicknames.json): one list, copied next to it.
-if (existsSync(join(out, "simulator"))) {
-  cpSync(join(web, "src", "data", "champion-nicknames.json"), join(out, "simulator", "champion-nicknames.json"));
-}
-
 // The 1v1 replay opens one champion at a time, so its traces are also published one file per champion
 // (replay-data/traces/<id>.json) and the page fetches only the one it shows. traces.json stays for local use.
 {

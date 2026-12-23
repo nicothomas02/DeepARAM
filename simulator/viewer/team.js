@@ -192,7 +192,8 @@
   }
   // ---------- type-to-pick ----------
   // A champion slot is a text box (Nico 2026-12-23): type a name, in the page's language or English, or a nickname
-  // ("mf", "kaisa", "j4"; the site's list, champion-nicknames.json, copied in by web/scripts/sync-embeds.mjs) and pick
+  // ("mf", "kaisa", "j4"; champion-nicknames.json beside this page, a copy of the site's
+  // web/src/data/champion-nicknames.json kept equal by a unit test, so the page has it when served on its own too) and pick
   // from the matches; arrows and Enter, or a tap. An exact name or nickname comes first, then names that start with the
   // text, then names that contain it. Leaving the box keeps an exact match, else the champion it had.
   // Folding like the site's search (web/src/lib/fold.ts foldName): case, accents, spaces and punctuation ignored.
@@ -219,7 +220,8 @@
     return list.map((c) => ({ c, r: rank(c, want) })).filter((x) => x.r < 3).sort((a, b) => a.r - b.r).map((x) => x.c);
   }
   let pickerId = 0;
-  /** @param {SimMetaChampion[]} list @param {string} value @param {string} label @param {(id: string) => void} onPick */
+  /** @param {() => SimMetaChampion[]} list the champions that can be picked, read when the list opens
+   *  @param {string} value @param {string} label @param {(id: string, quiet?: boolean) => void} onPick */
   function champPicker(list, value, label, onPick) {
     const wrap = document.createElement("div");
     wrap.className = "champ-pick";
@@ -254,7 +256,7 @@
       else input.removeAttribute("aria-activedescendant");
     };
     const open = (/** @type {string} */ q) => {
-      shown = matches(list, q);
+      shown = matches(list(), q);
       box.textContent = "";
       shown.forEach((c, k) => {
         const li = document.createElement("li");
@@ -280,15 +282,18 @@
       input.setAttribute("aria-expanded", "true");
       setActive(q && shown.length ? 0 : -1);
     };
-    const close = () => { box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
-    const choose = (/** @type {string} */ cid) => {
+    // Closing forgets the matches, so a later Enter can't pick a dismissed one.
+    const close = () => { box.hidden = true; shown = []; active = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
+    const choose = (/** @type {string} */ cid, quiet = false) => {
       close();
       if (cid.toLowerCase() === String(input.dataset.id).toLowerCase()) { input.value = shownName; return; }
-      onPick(cid);
+      onPick(cid, quiet);
     };
     input.addEventListener("focus", () => { input.select(); open(""); });
     input.addEventListener("input", () => open(input.value));
     input.addEventListener("keydown", (e) => {
+      // Enter and the arrows belong to the input method while a Japanese, Chinese or Korean name is being composed.
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
         if (box.hidden) open(input.value === shownName ? "" : input.value);
@@ -296,7 +301,7 @@
         if (n) setActive(e.key === "ArrowDown" ? (active < 0 ? 0 : (active + 1) % n) : active <= 0 ? n - 1 : active - 1);
       } else if (e.key === "Enter") {
         e.preventDefault();
-        const c = shown[active] || (input.value !== shownName ? shown[0] : undefined);
+        const c = box.hidden ? undefined : shown[active] || (input.value !== shownName ? shown[0] : undefined);
         if (c) choose(c.id); else { close(); input.value = shownName; }
       } else if (e.key === "Escape") {
         if (!box.hidden) e.stopPropagation();
@@ -309,8 +314,8 @@
       if (box.hidden) return;
       // An exact name or nickname typed counts as picked; anything else puts the champion back.
       const want = fold(input.value);
-      const exact = input.value !== shownName && want ? list.find((c) => rank(c, want) === 0) : undefined;
-      if (exact) choose(exact.id); else { close(); input.value = shownName; }
+      const exact = input.value !== shownName && want ? list().find((c) => rank(c, want) === 0) : undefined;
+      if (exact) choose(exact.id, true); else { close(); input.value = shownName; }
     });
     wrap.append(input, box);
     return wrap;
@@ -347,10 +352,18 @@
     row.className = "slot";
     const pick = document.createElement("div");
     pick.className = "pick";
-    const taken = new Set([...teams.allies, ...teams.foes].filter((s) => s !== slot).map((s) => s.id.toLowerCase()));
-    const opts = M().champions.filter((c) => !taken.has(c.id.toLowerCase()));
+    // Who's free is read when the list opens: a pick made in another slot on leaving it (no re-render) counts too.
+    const opts = () => {
+      const now = new Set([...teams.allies, ...teams.foes].filter((s) => s !== slot).map((s) => s.id.toLowerCase()));
+      return M().champions.filter((c) => !now.has(c.id.toLowerCase()));
+    };
     const label = side === "allies" ? (i ? T("Ally {n}", { n: i }) : T("Your champion")) : T("Enemy {n}", { n: i + 1 });
-    pick.append(champPicker(opts, slot.id, label, (id) => { teams[side][i] = slotFor(id); render(); }));
+    pick.append(champPicker(opts, slot.id, label, (id, quiet) => {
+      teams[side][i] = slotFor(id);
+      // Picked on leaving the box: only this row is redrawn, so the click or Tab that left it still lands.
+      if (quiet) row.replaceWith(slotRow(side, i, teams[side][i]));
+      else render();
+    }));
     if (side === "allies" && i === 0) {
       const tag = document.createElement("span");
       tag.className = "tag";
