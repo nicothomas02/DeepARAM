@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import DataTable, { type Column, type Row } from "./DataTable";
 import { useNames, useT } from "./I18n";
 import type { BuildWho as Data } from "@/lib/build-who";
@@ -16,6 +16,8 @@ export default function BuildWho({ data }: { data: Data }) {
   const tt = useT("tables");
   const tc = useT("champions");
   const names = useNames();
+  // One search box for both tables (they list the same champions).
+  const [query, setQuery] = useState("");
   // Home links straight here (#build-who).
   useEffect(() => {
     if (location.hash === "#build-who") document.getElementById("build-who")?.scrollIntoView({ block: "start" });
@@ -79,9 +81,17 @@ export default function BuildWho({ data }: { data: Data }) {
       <p className="patch-note subtab-note">
         {t("Who should build anti-heal and Serpent's Fang: every champion ranked by how often its damage reaches enemies before they die in real games.")}
       </p>
+      <input
+        className="table-search bw-search"
+        type="search"
+        placeholder={tc("Search champions")}
+        aria-label={tc("Search champions")}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
       <h3 className="bw-h">{t("Anti-heal")}</h3>
       <p className="bw-items">{listed(ahItems)}</p>
-      <DataTable columns={ahCols} rows={antiheal} initialSort={{ key: "score", desc: true }} searchKey="champion" searchLabel={tc("Search champions")} />
+      <DataTable columns={ahCols} rows={antiheal} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => setQuery("")} />
       <h3 className="bw-h">{fangName}</h3>
       <p className="bw-items">
         {listed([SERPENTS_FANG])}
@@ -90,7 +100,7 @@ export default function BuildWho({ data }: { data: Data }) {
       <p className="patch-note">
         {t("AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.")}
       </p>
-      <DataTable columns={fangCols} rows={fang} initialSort={{ key: "score", desc: true }} searchKey="champion" searchLabel={tc("Search champions")} />
+      <DataTable columns={fangCols} rows={fang} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => setQuery("")} />
     </div>
   );
 }

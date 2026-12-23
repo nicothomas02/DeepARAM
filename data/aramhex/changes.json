@@ -42,6 +42,6 @@
  {
   "date": "2026-12-23",
   "note": "No new AramHex release for 5 days (newest data 2026-12-18); 101 covers the live patch meanwhile",
-  "reported": false
+  "reported": true
  }
 ]

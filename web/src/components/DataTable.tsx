@@ -430,6 +430,8 @@ export default function DataTable({
   urlTab,
   urlParam = "tab",
   pageSize = PAGE,
+  query: sharedQuery,
+  onClearQuery,
 }: {
   /** Rows shown before "Show more"; a large number shows every row (the Tier List, Nico 2026-12-05: "default tier list to
    *  loading everything"). */
@@ -446,6 +448,10 @@ export default function DataTable({
   urlTab?: string;
   /** The address's key that names the open tab, when the table sits in tabs that keep their own (?stat=). */
   urlParam?: string;
+  /** A search typed in a box the page owns, shared by several tables (Anti-heal & anti-shield): the table filters by
+   *  it (on searchKey) and shows no box of its own. onClearQuery empties that box from the "Clear search" button. */
+  query?: string;
+  onClearQuery?: () => void;
 }) {
   // Every stat in one table: the advanced columns, when given, are the table's columns (Nico 2026-10-20).
   // On phones the extra ones drop out so the main numbers fit, unless Settings > Page detail is "Detailed".
@@ -480,7 +486,8 @@ export default function DataTable({
     return h && t(h);
   };
   const [sort, setSort] = useState(initialSort);
-  const [query, setQuery] = useState("");
+  const [ownQuery, setQuery] = useState("");
+  const query = sharedQuery ?? ownQuery;
   const box = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useKept(pageSize, box);
   // The column hints link to the "How rankings work" panel when the page has one (HowRankings.tsx).
@@ -567,7 +574,14 @@ export default function DataTable({
     if (!rowLink || target.closest("a, button") || !matchMedia("(max-width: 640px)").matches) return;
     target.closest("tr")?.querySelector<HTMLAnchorElement>("td.pin a")?.click();
   };
-  const search = searchKey && (
+  // A new shared search starts again from the first page (not on load, where a kept "Show more" comes back).
+  const lastShared = useRef(sharedQuery);
+  useEffect(() => {
+    if (sharedQuery === lastShared.current) return;
+    lastShared.current = sharedQuery;
+    setShown(pageSize);
+  }, [sharedQuery, pageSize, setShown]);
+  const search = searchKey && sharedQuery === undefined && (
     <input
       className="table-search"
       type="search"
@@ -592,7 +606,7 @@ export default function DataTable({
           </button>
         </div>
       ) : fit ? (
-        <div className="table-tools">{search}</div>
+        search && <div className="table-tools">{search}</div>
       ) : (
         search
       )}
@@ -723,6 +737,7 @@ export default function DataTable({
                 className="btn ghost"
                 onClick={() => {
                   setQuery("");
+                  onClearQuery?.();
                   share({ q: null });
                 }}
               >
