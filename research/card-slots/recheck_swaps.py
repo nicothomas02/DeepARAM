@@ -9,7 +9,8 @@ champion or item named anywhere:
   - pick: the replacement is bought in 2%+ of the champion's games (AramHex, the two patches item-real-lead pools);
     1-2% only with a real lead of 3+ SE and 2+ pts on augment-free games; under 1% never
   - lead: the champion's own players win more with the replacement than with the card item it replaces, in its own buy
-    slot (the two are bought within one slot of each other, item-buy-slot.json): gap > 1 pt + 2 SE, on today's real
+    slot (bought earlier than the card item, or at most one slot later: item-buy-slot.json; Nico 2026-12-23 "Allow a
+    swapped-in item that's usually bought earlier than the one it replaces?": yes): gap > 1 pt + 2 SE, on today's real
     leads (research/calibration/real_lead.py build(): AramHex latest two patches, selection offsets), and again on
     augment-free games (data/estimates/augment_free.json, daily in fill.yml)
   - augments: the replacement's buyers are not augment-led (40%+ of the role's buyers hold an augment that drives it)
@@ -126,8 +127,10 @@ def main(cards_path, dry=False):
         if pk < LOW_PICK:
             return "drop", "under 1% of the champion's games", num
         sf, sl = num["slots"]
-        if sf is not None and sl is not None and abs(sf - sl) > 1:
-            return "drop", f"not bought in the card item's slot (slot {sl} vs {sf})", num
+        # Nico 2026-12-23 ("Allow a swapped-in item that's usually bought earlier than the one it replaces?": yes): a
+        # replacement bought earlier than the card item passes however early; one bought later stays within one slot
+        if sf is not None and sl is not None and sl - sf > 1:
+            return "drop", f"bought later than the card item's slot (slot {sl} vs {sf})", num
         if gap - MARGIN - SES * se < 0:
             return "drop", "real lead under 1 pt + 2 SE", num
         if free_gap - MARGIN - SES * free_se < 0:

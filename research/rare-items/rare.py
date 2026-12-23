@@ -5,7 +5,7 @@ Real data: AramHex items held at game end, 16.22+16.23 pooled, as item-real-lead
 win rate, shrunk by games with prior 400, plus the measured counter-buy selection offset; se unshrunk).
 Rare = 0.5% to 8% of the champion's games and 1,000+ games (Nico's "own players build it" bar).
 Where it fits = the item's buy slot (median slot of the champion's archive buyers when 8+, else all champions'),
-compared with the site card's item in that slot (and its neighbours) - an item held only by players who reach five
+compared with the site card's item in that slot (its neighbours, and since Nico's 2026-12-23 call any later card item) - an item held only by players who reach five
 items is compared with other fifth items, not with first items (late-buy bias).
 Late-buy check: across all champions, lead of common items (5%+) regressed on their buy slot, within champion.
 
@@ -62,8 +62,10 @@ for c in order:
         if not legend(i) or i in path or g < 1000 or not (PICK_MIN <= pr < PICK_MAX): continue
         s, src = slot(c, i)
         if s is None: continue
-        # compare with the card items bought within one slot of it; the weakest of them is what it would replace
-        peers = [j for j in path if abs(psl[j] - s) <= 1] or [min(path, key=lambda j: abs(psl[j] - s))]
+        # compare with the card items it could replace: bought later than it (any slot later; Nico 2026-12-23 "Allow a
+        # swapped-in item that's usually bought earlier than the one it replaces?": yes) or at most one slot earlier;
+        # the weakest of them is what it would replace
+        peers = [j for j in path if psl[j] >= s - 1] or [min(path, key=lambda j: abs(psl[j] - s))]
         rep = min(peers, key=lambda j: L.get(str(j), [0, 0])[0])
         lr, ser = L.get(str(rep), [0, 0])
         gap = l - lr; z = gap / math.hypot(se, ser) if (se or ser) else 0
