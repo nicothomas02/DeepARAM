@@ -92,13 +92,25 @@ export default function BuildWho({ data }: { data: Data }) {
       <h3 className="bw-h">{t("Anti-heal")}</h3>
       <p className="bw-items">{listed(ahItems)}</p>
       <DataTable columns={ahCols} rows={antiheal} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => setQuery("")} />
-      <h3 className="bw-h">{fangName}</h3>
+      {/* Who the table lists, beside its name (Nico 2026-12-23): the rule and the count come from the data, so missing
+          mages are explained before anyone searches for one. */}
+      <h3 className="bw-h">
+        {fangName}
+        {data.fangMinPhysical !== null && (
+          <small className="bw-h-note">
+            {t("AD champions only (at least {p}% of their damage physical) · {n} champions", {
+              p: String(Math.round(data.fangMinPhysical * 100)),
+              n: data.fang.length.toLocaleString(),
+            })}
+          </small>
+        )}
+      </h3>
       <p className="bw-items">
         {listed([SERPENTS_FANG])}
         <span className="patch-note">{t("No other item cuts shields.")}</span>
       </p>
       <p className="patch-note">
-        {t("AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.")}
+        {t("Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.")}
       </p>
       <DataTable columns={fangCols} rows={fang} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => setQuery("")} />
     </div>

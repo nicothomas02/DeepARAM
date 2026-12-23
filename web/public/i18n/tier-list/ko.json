@@ -128,7 +128,8 @@
  "Share of this champion's games this patch that finished the item.": "이번 패치에서 이 챔피언의 게임 중 해당 아이템을 완성한 비율.",
  "Share of this champion's games this patch that finished {item}.": "이번 패치에서 이 챔피언의 게임 중 {item}을(를) 완성한 비율.",
  "No other item cuts shields.": "보호막을 줄이는 다른 아이템은 없습니다.",
- "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "AD 챔피언만. 근접 챔피언이 보호막을 더 많이 줄입니다(50% 대 35%). 검을 뽑아라를 고른 원거리 챔피언은 근접으로 취급됩니다.",
+ "AD champions only (at least {p}% of their damage physical) · {n} champions": "AD 챔피언만 (피해의 {p}% 이상이 물리) · 챔피언 {n}명",
+ "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "근접 챔피언이 보호막을 더 많이 줄입니다(50% 대 35%). 검을 뽑아라를 고른 원거리 챔피언은 근접으로 취급됩니다.",
  "Augments are listed by how often players pick them.": "증강은 플레이어가 고르는 빈도순으로 정렬됩니다.",
  "Simulate this team": "이 팀 시뮬레이션"
 }

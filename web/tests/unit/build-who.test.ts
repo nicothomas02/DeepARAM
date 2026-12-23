@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import { teamFitData } from "@/lib/team-fit";
@@ -45,5 +47,17 @@ describe("build-who", () => {
     expect(w.antiheal.find((r) => r.item === 3075)?.part).toBe(3076);
     expect(w.antiheal.find((r) => r.item === 3033)?.part).toBe(3123);
     expect(w.items[SERPENTS_FANG]).toBeDefined();
+  });
+  // Nico 2026-12-23: the Serpent's Fang heading says who the table lists ("AD champions only ... · N champions"), from
+  // the rule the research used (rank.py: at least half the damage physical), so mages missing from it are explained.
+  it("hands the page the Serpent's Fang table's rule, and it matches who the table lists", () => {
+    const w = buildWho();
+    expect(w.fangMinPhysical).toBe(0.5);
+    const rows = (JSON.parse(readFileSync(join(__dirname, "../../../research/antiheal/rankings.json"), "utf8")) as {
+      rows: { name: string; phys_share: number; fang_ad?: number | null }[];
+    }).rows;
+    const ad = rows.filter((r) => r.phys_share >= w.fangMinPhysical!);
+    expect(ad.length).toBe(w.fang.length);
+    for (const r of rows) expect(r.fang_ad != null, r.name).toBe(r.phys_share >= w.fangMinPhysical!);
   });
 });

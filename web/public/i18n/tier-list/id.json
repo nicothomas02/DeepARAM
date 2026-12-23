@@ -128,7 +128,8 @@
  "Share of this champion's games this patch that finished the item.": "Persentase game champion ini di patch ini yang menyelesaikan item tersebut.",
  "Share of this champion's games this patch that finished {item}.": "Persentase game champion ini di patch ini yang menyelesaikan {item}.",
  "No other item cuts shields.": "Tidak ada item lain yang mengurangi shield.",
- "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Hanya champion AD. Champion melee mengurangi shield lebih banyak (50% dibanding 35%); Draw Your Sword membuat champion ranged dihitung sebagai melee.",
+ "AD champions only (at least {p}% of their damage physical) · {n} champions": "Hanya champion AD (setidaknya {p}% damage-nya fisik) · {n} champion",
+ "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Champion melee mengurangi shield lebih banyak (50% dibanding 35%); Draw Your Sword membuat champion ranged dihitung sebagai melee.",
  "Augments are listed by how often players pick them.": "Augment diurutkan berdasarkan seberapa sering pemain memilihnya.",
  "Simulate this team": "Simulasikan tim ini"
 }

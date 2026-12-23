@@ -24,7 +24,14 @@ const ANTIHEAL = [3033, 6609, 3165, 3075, 3011];
 const ANTIHEAL_PARTS = [3123, 3916, 3076];
 
 type ItemsFile = Record<string, { all: [number, number]; items: Record<string, [number, number]> }>;
-const BW = buildWhoData as { antiheal: Record<string, number>; fang: Record<string, number>; games: Record<string, number> };
+const BW = buildWhoData as {
+  antiheal: Record<string, number>;
+  fang: Record<string, number>;
+  games: Record<string, number>;
+  /** The Serpent's Fang table's rule (research/antiheal/rank.py, export_site.py): AD champions, at least this share of
+   *  their damage physical. */
+  fang_min_physical?: number;
+};
 
 export type BuildWhoItem = { id: number; name: string; icon: string; href: string | null };
 export type AntihealRow = {
@@ -45,6 +52,9 @@ export type BuildWho = {
   items: Record<number, BuildWhoItem>;
   /** The items in the order the page lists them. */
   order: number[];
+  /** Who the Serpent's Fang table lists: champions with at least this share of their damage physical (0 to 1), so
+   *  the page can say up front why mages are missing. Null when the data doesn't say. */
+  fangMinPhysical: number | null;
 };
 
 const r4 = (n: number) => Math.round(n * 10000) / 10000;
@@ -119,7 +129,7 @@ export function buildWho(): BuildWho {
     items[id] = { id, name: it.name, icon: it.icon ?? "", href: slug.has(id) ? `/items/${slug.get(id)}` : null };
     order.push(id);
   }
-  cache = { patch, antiheal, fang, items, order };
+  cache = { patch, antiheal, fang, items, order, fangMinPhysical: BW.fang_min_physical ?? null };
   return cache;
 }
 

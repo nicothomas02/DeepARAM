@@ -128,7 +128,8 @@
  "Share of this champion's games this patch that finished the item.": "Quota delle partite di questo campione in questa patch che hanno completato l'oggetto.",
  "Share of this champion's games this patch that finished {item}.": "Quota delle partite di questo campione in questa patch che hanno completato {item}.",
  "No other item cuts shields.": "Nessun altro oggetto riduce gli scudi.",
- "AD champions only. Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Solo campioni AD. I campioni corpo a corpo riducono di più gli scudi (50% contro 35%); Sguaina la spada fa contare un campione a distanza come corpo a corpo.",
+ "AD champions only (at least {p}% of their damage physical) · {n} champions": "Solo campioni AD (almeno il {p}% dei loro danni fisici) · {n} campioni",
+ "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "I campioni corpo a corpo riducono di più gli scudi (50% contro 35%); Sguaina la spada fa contare un campione a distanza come corpo a corpo.",
  "Augments are listed by how often players pick them.": "I potenziamenti sono ordinati in base a quanto spesso i giocatori li scelgono.",
  "Simulate this team": "Simula questa squadra"
 }

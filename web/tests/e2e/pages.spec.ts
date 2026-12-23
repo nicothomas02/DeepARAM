@@ -256,6 +256,17 @@ test("table search: a real champion missing from a list is named, and nicknames 
   await expect(fang.locator(".empty-state")).toContainText("Check the spelling");
 });
 
+// Nico 2026-12-23: the Serpent's Fang heading says up front who the table lists, so a missing mage is explained.
+test("Anti-heal & anti-shield: the Serpent's Fang heading says AD champions only and how many", async ({ page }) => {
+  const fang = Object.keys((JSON.parse(readFileSync("src/data/build-who.json", "utf8")) as { fang: Record<string, number> }).fang).length;
+  await page.goto("/tier-list?cview=team");
+  const note = page.locator("#build-who .bw-h .bw-h-note");
+  await expect(note).toHaveText(`AD champions only (at least 50% of their damage physical) · ${fang} champions`);
+  await expect(note).toBeVisible();
+  // The paragraph under it no longer repeats the rule.
+  await expect(page.locator("#build-who")).not.toContainText("AD champions only. Melee");
+});
+
 test("the Augments and Items tabs follow the Champions layout: filters folded above one sortable table", async ({ page }) => {
   await page.goto("/tier-list?tab=augments");
   const augs = page.locator(".atiers .data-table").first();
