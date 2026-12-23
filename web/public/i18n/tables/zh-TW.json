@@ -217,5 +217,6 @@
  "Best case": "最佳情況",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "該項數據試過的所有出裝中最好的：搜尋找到的出裝、它們的裝備與強化符文混搭，以及最佳出裝。",
  "How much the best case adds over the most common build.": "最佳情況比最常見出裝多出多少。",
- "Seconds alive in a fight, averaged over the fights.": "每場戰鬥存活的秒數，取所有戰鬥的平均。"
+ "Seconds alive in a fight, averaged over the fights.": "每場戰鬥存活的秒數，取所有戰鬥的平均。",
+ "{champion} isn't on this list.": "{champion}不在此列表中。"
 }

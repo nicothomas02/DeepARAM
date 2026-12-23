@@ -217,5 +217,6 @@
  "Best case": "Cel mai bun caz",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "Cel mai bun dintre toate build-urile încercate pentru această statistică: build-urile găsite de căutare, obiectele și augmentările lor amestecate și build-urile ideale.",
  "How much the best case adds over the most common build.": "Cât adaugă cel mai bun caz față de build-ul cel mai comun.",
- "Seconds alive in a fight, averaged over the fights.": "Secunde în viață într-o luptă, în medie pe lupte."
+ "Seconds alive in a fight, averaged over the fights.": "Secunde în viață într-o luptă, în medie pe lupte.",
+ "{champion} isn't on this list.": "{champion} nu este pe această listă."
 }

@@ -217,5 +217,6 @@
  "Best case": "Nejlepší případ",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "Nejlepší ze všech buildů zkoušených pro tuto statistiku: nalezené buildy, jejich předměty a augmenty smíchané a nejlepší možné buildy.",
  "How much the best case adds over the most common build.": "O kolik nejlepší případ převyšuje nejčastější build.",
- "Seconds alive in a fight, averaged over the fights.": "Sekundy naživu v boji, průměr přes všechny boje."
+ "Seconds alive in a fight, averaged over the fights.": "Sekundy naživu v boji, průměr přes všechny boje.",
+ "{champion} isn't on this list.": "{champion} v tomto seznamu není."
 }

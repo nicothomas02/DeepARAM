@@ -217,5 +217,6 @@
  "Best case": "Καλύτερη περίπτωση",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "Το καλύτερο από κάθε build που δοκιμάστηκε για αυτό το στατιστικό: τα builds της αναζήτησης, τα αντικείμενα και τα augments τους ανακατεμένα, και τα καλύτερα δυνατά builds.",
  "How much the best case adds over the most common build.": "Πόσο προσθέτει η καλύτερη περίπτωση σε σχέση με το πιο συνηθισμένο build.",
- "Seconds alive in a fight, averaged over the fights.": "Δευτερόλεπτα ζωής σε μια μάχη, κατά μέσο όρο στις μάχες."
+ "Seconds alive in a fight, averaged over the fights.": "Δευτερόλεπτα ζωής σε μια μάχη, κατά μέσο όρο στις μάχες.",
+ "{champion} isn't on this list.": "{champion}: δεν είναι σε αυτή τη λίστα."
 }

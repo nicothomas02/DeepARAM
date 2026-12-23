@@ -217,5 +217,6 @@
  "Best case": "กรณีดีที่สุด",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "บิลด์ที่ดีที่สุดจากทุกบิลด์ที่ลองกับค่านี้: บิลด์จากการค้นหา ไอเทมและออคเมนต์ของบิลด์เหล่านั้นแบบผสมกัน และบิลด์ที่ดีที่สุด",
  "How much the best case adds over the most common build.": "กรณีดีที่สุดเพิ่มขึ้นจากบิลด์ที่พบบ่อยที่สุดเท่าไร",
- "Seconds alive in a fight, averaged over the fights.": "วินาทีที่มีชีวิตอยู่ในการต่อสู้ เฉลี่ยจากทุกการต่อสู้"
+ "Seconds alive in a fight, averaged over the fights.": "วินาทีที่มีชีวิตอยู่ในการต่อสู้ เฉลี่ยจากทุกการต่อสู้",
+ "{champion} isn't on this list.": "{champion} ไม่อยู่ในรายการนี้"
 }

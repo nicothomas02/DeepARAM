@@ -217,5 +217,6 @@
  "Best case": "ベストケース",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "このステータスで試したすべてのビルドの中で最良のもの：探索で見つかったビルド、そのアイテムとオーグメントの組み合わせ、そして最適ビルド。",
  "How much the best case adds over the most common build.": "ベストケースが最も一般的なビルドをどれだけ上回るか。",
- "Seconds alive in a fight, averaged over the fights.": "1回の戦闘で生存していた秒数（全戦闘の平均）。"
+ "Seconds alive in a fight, averaged over the fights.": "1回の戦闘で生存していた秒数（全戦闘の平均）。",
+ "{champion} isn't on this list.": "{champion}はこのリストにいません。"
 }

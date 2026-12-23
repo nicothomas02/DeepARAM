@@ -217,5 +217,6 @@
  "Best case": "Meilleur cas",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "Le meilleur de tous les builds testés pour cette stat : les builds trouvés par la recherche, leurs objets et augments mélangés, et les builds idéaux.",
  "How much the best case adds over the most common build.": "Ce que le meilleur cas ajoute par rapport au build le plus courant.",
- "Seconds alive in a fight, averaged over the fights.": "Secondes en vie par combat, en moyenne sur les combats."
+ "Seconds alive in a fight, averaged over the fights.": "Secondes en vie par combat, en moyenne sur les combats.",
+ "{champion} isn't on this list.": "{champion} ne figure pas dans cette liste."
 }

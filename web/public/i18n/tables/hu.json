@@ -217,5 +217,6 @@
  "Best case": "Legjobb eset",
  "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "Az erre a statisztikára kipróbált összes build közül a legjobb: a keresett buildek, tárgyaik és augmentjeik keverve, és a legjobb lehetséges buildek.",
  "How much the best case adds over the most common build.": "Mennyivel ad többet a legjobb eset a leggyakoribb buildnél.",
- "Seconds alive in a fight, averaged over the fights.": "Életben töltött másodpercek egy harcban, a harcok átlagában."
+ "Seconds alive in a fight, averaged over the fights.": "Életben töltött másodpercek egy harcban, a harcok átlagában.",
+ "{champion} isn't on this list.": "{champion} nem szerepel ezen a listán."
 }
