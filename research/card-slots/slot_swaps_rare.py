@@ -29,6 +29,12 @@ Common items too (2%+ of games, same gates; research/card-slots/common/: rare.py
 page card with swaps emptied, aug_led.py and agree.py on that list, no simulator run):
 
     python3 research/card-slots/slot_swaps_rare.py research/card-slots/common/common-items-judged.json,research/rare-items/rare-items-all-judged.json research/card-slots/common/aug-led-common.json,research/rare-items/aug-led.json research/rare-items/item-circumstances.json
+
+This script only adds from its candidate lists (made on AramHex 16.22+16.23 and the archive) and re-checks old swaps for
+augment-led buyers. Every swap, old or new, goes through all of these gates on today's data every week in
+research/card-slots/recheck_swaps.py (fill.yml; Nico's card 2026-12-23 "Re-check weekly"), which drops the ones that no
+longer pass: run it after this script, since an addition from older lists may not pass today (2026-12-23: Blitzcrank's
+Rod of Ages for Stormsurge, bought 1st vs 3rd and 1.97% of games).
 """
 import json, re, sys
 # 2%+ of the champion's games, or 1%+ with a clear augment-free lead (RARE_Z SEs and RARE_GAP pts)

@@ -326,8 +326,10 @@ describe("card slot swaps", () => {
     const { slotSwaps } = await import("@/lib/champion-page");
     const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
     expect(slotSwaps([row(3071), row(3053)], [row(6699)], 92).map((r) => r.items[0])).toEqual([6699, 3053]);
-    // Irelia: Wit's End answers magic damage, so the old Ravenous Hydra swap stays (Nico 2026-12-11)
-    expect(slotSwaps([row(3091), row(3053)], [row(3074)], 39).map((r) => r.items[0])).toEqual([3074, 3053]);
+    // Illaoi: Spirit Visage answers magic damage, so the old Unending Despair swap stays though its buyers are
+    // augment-led (Nico 2026-12-11). Irelia's Ravenous Hydra for Wit's End, the first such case, left in the weekly
+    // re-check of 2026-12-23 (research/card-slots/recheck_swaps.py): players buy it 4th, Wit's End 2nd
+    expect(slotSwaps([row(3065), row(3075)], [row(2502)], 420).map((r) => r.items[0])).toEqual([2502, 3075]);
     // Xayah keeps Bloodthirster: Endless Hunger (1.5% of her games) is under the 2% swap floor (Nico's card 2026-12-11,
     // "Raise the card swap minimum pick rate from 0.5% to 2%?"), though real games and the simulator put it ahead
     expect(slotSwaps([row(3072), row(3053)], [row(2517)], 498).map((r) => r.items[0])).toEqual([3072, 3053]);
@@ -341,23 +343,28 @@ describe("card slot swaps", () => {
     const { slotSwaps } = await import("@/lib/champion-page");
     const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
     expect(slotSwaps([row(3078), row(3091)], [row(3074)], 0)).toEqual([row(3078), row(3091)]);
+    // Irelia's Sterak's Gage -> Terminus swap: Terminus is already a pick, so Sterak's Gage stays
     const irelia = 39;
-    const out = slotSwaps([row(3091), row(3074)], [row(3074)], irelia).map((r) => r.items[0]);
-    expect(out).toEqual([3091, 3074]);
+    const out = slotSwaps([row(3053), row(3302)], [row(3302)], irelia).map((r) => r.items[0]);
+    expect(out).toEqual([3053, 3302]);
   });
 });
 
 describe("recommended card path (Nico 2026-12-04: popular but not good gives way, e.g. Collector to Yun Tal)", () => {
   it("leads with the best DeepScore core and keeps the usual path as Most popular", () => {
-    const p = championPage("Jinx")!;
+    // Caitlyn, not Jinx: since the weekly swap re-check of 2026-12-23 Jinx's card keeps The Collector (Yun Tal's lead
+    // over it is under 1 pt + 2 SE on augment-free games) and its Collector core is her best (DeepScore 63 vs 58), so
+    // Jinx has no separate Recommended path; Caitlyn's Yun Tal core clearly beats her players' Collector core
+    const p = championPage("Caitlyn")!;
     const rec = p.recommended!;
-    expect(rec, "Jinx has a recommended path").toBeTruthy();
+    expect(rec, "Caitlyn has a recommended path").toBeTruthy();
     expect(rec.core.items.map((i) => i % 10000)).toContain(3032); // Yun Tal Wildarrows
     expect((rec.core.deepScore ?? 0)).toBeGreaterThanOrEqual(p.core[0].deepScore ?? 0);
   });
   it("Most popular shows the core as players build it; Recommended the balanced one the apps use, or a better core", () => {
-    // Xayah (2026-12-04): players build The Collector, the card slot swaps put Yun Tal in its place (PR 1054)
-    const p = championPage("Xayah")!;
+    // Master Yi: players build The Collector, the card slot swap puts Yun Tal in its place (Xayah's swap, PR 1054, left
+    // in the weekly re-check of 2026-12-23: Yun Tal leads The Collector by 0.1 pts on her today)
+    const p = championPage("MasterYi")!;
     expect(p.popular?.items.map((i) => i % 10000)).toContain(6676); // The Collector
     const rec = p.recommended!.core.items.map((i) => i % 10000);
     expect(rec).not.toContain(6676);

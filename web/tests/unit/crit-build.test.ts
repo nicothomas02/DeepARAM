@@ -125,18 +125,23 @@ describe("crit path", () => {
 
   it("Caitlyn with It's Critical keeps her crit core past 100%; only a later crit item can give way, where the swap pays", () => {
     const d = championBuildData("Caitlyn")!;
-    const slots = critPath(d, null, card("Caitlyn"), [1047], 0, 0)!;
+    // the path her page opens on, its Recommended (DeepBuild) one: since the weekly card swap re-check of 2026-12-23 her
+    // card core keeps The Collector (Yun Tal's lead over it is -0.1 pts), and Recommended is the Yun Tal core, which
+    // clearly wins more as a core; the apps plan from that one too
+    const p = championPage("Caitlyn")!;
+    const cait = cardPath(p.recommended?.core ?? p.core[0]).map((id) => ({ id, name: "" }));
+    const slots = critPath(d, null, cait, [1047], 0, 0)!;
     // Since 16.24's first day her players also build Axiom Arc, and the simulator has it ahead of a Rapid Firecannon
     // past 100% crit (critOvercapWorth): that swap is the only one, a cap swap of a crit item past 100%.
     const swapped = slots.filter((s) => s.was);
     expect(swapped.every((s) => s.cap && s.was!.id === 3094 && s.id === 6696)).toBe(true);
-    expect(slots.map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(card("Caitlyn").map((c) => c.id));
+    expect(slots.map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(cait.map((c) => c.id));
     // every crit item that lands past 100% (50% + 25% for each crit item ahead of it) stays, Lord Dominik's among
     // them; which others land there follows the card's order (Hexoptics C44 ahead of Infinity Edge puts it there too)
     const isCrit = (id: number) => (d.kinds.items[String(id)] ?? []).includes("crit");
     let ahead = 0;
     const over: number[] = [];
-    for (const c of card("Caitlyn")) {
+    for (const c of cait) {
       if (!isCrit(c.id)) continue;
       if (0.5 + 0.25 * ahead >= 0.995) over.push(c.id);
       ahead++;
@@ -144,7 +149,7 @@ describe("crit path", () => {
     expect(over).toContain(3036);
     expect(slots.filter((s) => s.kept || s.cap).map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(over);
     // with two Gold shards more, Infinity Edge lands past 100% too and stays as well
-    const more = critPath(d, null, card("Caitlyn"), [1047], 0, 2)!;
+    const more = critPath(d, null, cait, [1047], 0, 2)!;
     expect(more.filter((s) => s.was).every((s) => s.cap && s.was!.id === 3094 && s.id === 6696)).toBe(true);
     expect(more.filter((s) => s.kept).map((s) => s.id % 10000)).toEqual(expect.arrayContaining([3031, 3036]));
   });
