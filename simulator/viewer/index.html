@@ -29,7 +29,8 @@
   --frost: var(--fg);
   --ice: var(--fg);
   --screen: #0b0f14;
-  --q: #4fc3f7; --w: #7bd88f; --e: #f4b860; --r: #e66ad2;
+  /* The ultimate's colour isn't --r: the site's frame look (web/src/components/Embed.tsx) sets --r as its corner radius. */
+  --q: #4fc3f7; --w: #7bd88f; --e: #f4b860; --ult: #e66ad2;
   --phys: #f08a4b; --magic: #7aa2ff; --true: #9ca3af;
   --hp: #3fb873; --hp-low: #e5534b; --cc: #b388ff;
   --display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
@@ -353,7 +354,7 @@ html.team-mode .results-grid { grid-template-columns: minmax(0, 1fr); }
     </div>
     <div class="legend solo-only">
       <span><i style="background:var(--q)"></i>Q</span><span><i style="background:var(--w)"></i>W</span>
-      <span><i style="background:var(--e)"></i>E</span><span><i style="background:var(--r)"></i>R</span>
+      <span><i style="background:var(--e)"></i>E</span><span><i style="background:var(--ult)"></i>R</span>
       <span><i style="background:var(--cc)"></i>Crowd control on you</span><span><i style="background:var(--hp-low)"></i>Your HP</span>
       <span><i style="background:#ededed;box-shadow:inset 0 0 0 1px var(--muted)"></i>Kill</span>
     </div>
