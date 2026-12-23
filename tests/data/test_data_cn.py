@@ -592,6 +592,15 @@ def test_pair_points_files_cover_the_roster():
         assert os.path.getsize(path) < 2_500_000, path  # read into the site build
 
 
+def test_augment_perf_keeps_a_champion_the_backend_left_out_this_time():
+    m = load_module("data/cn/augment_perf.py", "deeparam_cn_augment_perf")
+    last = {"version": "16.24", "champions": {"17": {"games": 5}, "2": {"games": 1}}}
+    out = {"version": "16.24", "champions": {"100": {"games": 9}, "2": {"games": 3}}}
+    assert m.carry_missing(out, last) == ["17"]
+    assert list(out["champions"]) == ["2", "17", "100"] and out["champions"]["2"] == {"games": 3}
+    assert m.carry_missing({"version": "16.25", "champions": {}}, last) == []  # never across patches
+
+
 @pytest.mark.parametrize("folder", ["augment_pairs", "augment_items", "synergy_leads"])
 def test_augment_pair_and_item_files_stay_small(folder):
     for path in glob.glob(os.path.join(REPO, "data", "cn", folder, "*.json")):

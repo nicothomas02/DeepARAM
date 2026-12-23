@@ -86,6 +86,18 @@ def augment_rows(version, champion_id, stage=255):
     return date, rows
 
 
+def carry_missing(out, last):
+    """Champions the backend left out this time (it now and then answers with no rows) keep the last copy of
+    the same patch, so one bad answer doesn't drop them. Adds them to out, returns their ids."""
+    if last.get("version") != out["version"]:
+        return []
+    lost = [c for c in last["champions"] if c not in out["champions"]]
+    for c in lost:
+        out["champions"][c] = last["champions"][c]
+    out["champions"] = dict(sorted(out["champions"].items(), key=lambda kv: int(kv[0])))
+    return lost
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default=None)
@@ -106,6 +118,11 @@ def main():
     out["date"] = date
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, f"{version}.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            kept = carry_missing(out, json.load(f))
+        if kept:
+            print(f"augment_perf: no rows this time for champions {', '.join(kept)}; kept their last copy")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
         f.write("\n")
