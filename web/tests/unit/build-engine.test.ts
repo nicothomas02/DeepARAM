@@ -40,6 +40,7 @@ import {
   CLEAR_LEAD_MARGIN,
   clearLead,
   augmentCloseCall,
+  nicheSignals,
   leadPick,
   situational,
   skillUp,
@@ -1790,6 +1791,32 @@ describe("build engine", () => {
     expect(augmentCloseCall("Vayne", [], 3072, 3046)).toBeNull();
     expect(augmentCloseCall("Vayne", [999999], 3072, 3046)).toBeNull();
     expect(augmentCloseCall("Vayne", [TF], 999999, 3046)).toBeNull();
+  }, 60_000);
+
+  it("a close item call never brings in an item that would switch the build once bought (nicheSignals)", async () => {
+    // Bard with Windspeaker's Blessing (2026-12-23 stats): Moonstone Renewer led his AP path, and buying it switched
+    // him to his enchanter build. Every champion, every augment one of its own niche styles answers to.
+    const o = (await overlayJSON()) as { champions: OverlayChamp[] }, K = (await kindsJSON()) as Kinds, P = (await picksJSON()) as Picks;
+    const ids = (p: { path: { icon: string | null }[] }) => p.path.map((it) => ownedId(itemId(it.icon)));
+    let checked = 0;
+    for (const c of o.champions) {
+      await new Promise((r) => setImmediate(r));
+      const ck = Object.keys(P.builds ?? {}).find((x) => x.toLowerCase() === c.id.toLowerCase());
+      const styles = ck ? P.builds![ck] : [];
+      for (const a of new Set(styles.flatMap((x) => x[5] ?? []))) {
+        const run = () => plan({ champ: c, kinds: K, picks: P, fit: null, game: { ...game([]), champ: c.id, items: [] }, taken: [a] });
+        RULES.augmentCloseCall.on = false;
+        let off: number[];
+        try { off = ids(run()); } finally { RULES.augmentCloseCall.on = true; }
+        const p = run();
+        if (p.switched) continue;
+        checked++;
+        const base = (c.builds ?? []).find((b) => b.items?.[0] && c.items?.[0] && itemId(b.items[0].icon) === itemId(c.items[0].icon))?.style ?? null;
+        const signals = nicheSignals(P, c.id, [a], base);
+        expect(ids(p).filter((i) => !off.includes(i) && signals.has(i)), `${c.id} ${a}`).toEqual([]);
+      }
+    }
+    expect(checked).toBeGreaterThan(20);
   }, 60_000);
 
   it("a counter swap gives way where the champion's own real games clearly favour the item it replaces (dataVeto, Nico 2026-12-10)", () => {

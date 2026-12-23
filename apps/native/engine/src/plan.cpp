@@ -329,6 +329,7 @@ struct PlanRun {
   bool lucky = false;
   std::string gchamp;  // game.champ
   std::string gkey;    // champKey(game.champ)
+  Val baseStyle;       // the style of the build the path comes from
   Ids gitems;          // game.items
 
   std::string penWhy;
@@ -1340,7 +1341,6 @@ void PlanRun::pick() {
     baseList = uniq_by_id(l);
   }
   // the style of the build the path comes from: the champion's build tab whose core leads the same way
-  Val baseStyle;
   for (const Val& b : each(champ.get("builds"))) {
     if (b.get("items").get(0).truthy() && champ.get("items").get(0).truthy() && iid(b.get("items").get(0)) == iid(champ.get("items").get(0))) {
       baseStyle = b.get("style");
@@ -2151,6 +2151,23 @@ void PlanRun::augment_close_calls() {
   if (destined.truthy()) claimed.add(destined);
   for (const auto& it : build) if (questAt.has(it) || beatsWhy.has(it)) claimed.add(it);
   const std::string prefix = prefix_of(build);
+  // items that would switch the build once bought (TS nicheSignals)
+  NumSet signals;
+  const auto ck = key_in(picks.get("builds"), gchamp);
+  if (rule("nicheBuilds") && rule("nicheIntent") && ck && !ck->empty() && picks.get("builds").get(*ck).size() > 0) {
+    const Val styles = picks.get("builds").get(*ck), s0 = styles.get(0);
+    NumSet mainItems;
+    for (int col : {3, 4}) for (const auto& i : s0.get(col).items()) mainItems.add(owned_id(i.num()));
+    const Val follow = js::coalesce(baseStyle, s0.get(0));
+    for (const auto& row : styles.items()) {
+      if (js::to_string(row.get(0)) == js::to_string(follow)) continue;
+      bool points = false;
+      for (double a : taken) for (const Val& t : each(row.get(5))) if (t.num() == a) points = true;
+      if (!points) continue;
+      for (int col : {3, 4})
+        for (const auto& i : row.get(col).items()) if (!mainItems.has(owned_id(i.num()))) signals.add(owned_id(i.num()));
+    }
+  }
   for (int round = 0; round < 6; round++) {
     Ids idl;
     for (const Val& it : slice(build, 0, 6)) idl.push_back(owned_id(iid(it)));
@@ -2163,7 +2180,7 @@ void PlanRun::augment_close_calls() {
       if (owned.has(p) || bootIds.has(p) || must.has(p) || claimed.has(build[j]) || !(cost(p) >= 2000)) continue;
       if (holdsPart(p)) continue;
       for (double id : list.order) {
-        if (includes(idl, id) || owned.has(id) || bootIds.has(id) || !(cost(id) >= 2000) || pure(id) != pure(p)) continue;
+        if (includes(idl, id) || owned.has(id) || bootIds.has(id) || signals.has(id) || !(cost(id) >= 2000) || pure(id) != pure(p)) continue;
         const Val at = slotOf(id), was = slotOf(p);
         if (at.is_undef() || was.is_undef() || std::fabs(at.num() - was.num()) > 1) continue;
         const auto call = augment_close_call(gkey, taken, id, p);
