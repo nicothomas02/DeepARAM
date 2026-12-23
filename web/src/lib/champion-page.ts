@@ -1089,7 +1089,13 @@ export function championPage(alias: string): ChampionPage | null {
     // rolePairs against the swapped core too: a swap can bring in a core item that fills a pick's role (Jhin's Endless
     // Hunger core swap with an Edge of Night pick; the app's engine checks the whole path the same way)
     const fullPaired = real.full ? rolePairPicks(alias, real.full, later, items) : real.full;
-    return { ...real, items, rest: restOfBuild(items, c0.boots, full, isBoots), later, ...(slots ? { slots } : {}), ...(fullPaired ? { full: fullPaired } : {}) };
+    // The swapped core reads its own numbers where it is one of the champion's real cores, not the unswapped core's
+    // (Jinx 2026-12-23: Yun Tal + Runaan's + Infinity Edge showed The Collector core's DeepScore 63, its own is 58);
+    // Most popular (popular) keeps the unswapped core and its numbers
+    const coreKey = (xs: number[]) => xs.filter((i) => !isBoots(i)).map(boughtForm).sort().join();
+    const own = scoredCore.find((r) => coreKey(r.items) === coreKey(items));
+    const nums = own ? { winRate: own.winRate, pickRate: own.pickRate, lift: own.lift, games: own.games, pooled: own.pooled, deepScore: own.deepScore, deepEdge: own.deepEdge, augmentFree: own.augmentFree } : {};
+    return { ...real, ...nums, items, rest: restOfBuild(items, c0.boots, full, isBoots), later, ...(slots ? { slots } : {}), ...(fullPaired ? { full: fullPaired } : {}) };
   });
   // Recommended (Nico 2026-12-04: "balance play rate with win rate, so if Collector is popular but not good show
   // alternatives like Yun Tal first"; "default page should be deep recommended"): the champion page's card leads with

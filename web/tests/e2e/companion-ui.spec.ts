@@ -51,9 +51,12 @@ async function openCompanion(page: Page, baseURL: string, owner: boolean) {
   // The page reads the site's data and icons from deeparam.com: served by this build instead.
   await page.route("https://deeparam.com/**", async (r) => {
     const u = new URL(r.request().url());
-    const res = await page.request.get(baseURL + u.pathname + u.search).catch(() => null);
-    if (!res) return r.fulfill({ status: 404, body: "" });
-    return r.fulfill({ status: res.status(), headers: res.headers(), body: await res.body() });
+    // A request still in flight when the test loads the page again (or ends) has its response disposed: nothing waits
+    // for it any more, so it must not fail the test (PR #1467, owner app Take test: "Response has been disposed")
+    const got = await page.request.get(baseURL + u.pathname + u.search)
+      .then(async (res) => ({ status: res.status(), headers: res.headers(), body: await res.body() }))
+      .catch(() => null);
+    await r.fulfill(got ?? { status: 404, body: "" }).catch(() => {});
   });
   await page.route(`${APP}/**`, (r) => {
     const p = decodeURIComponent(new URL(r.request().url()).pathname).replace(/^\/+/, "");
