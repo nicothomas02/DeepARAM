@@ -292,7 +292,7 @@
     input.addEventListener("focus", () => { input.select(); open(""); });
     input.addEventListener("input", () => open(input.value));
     input.addEventListener("keydown", (e) => {
-      // Enter and the arrows belong to the input method while a Japanese, Chinese or Korean name is being composed.
+      // Enter and the arrows belong to the input method (IME) while it is still composing a name.
       if (e.isComposing || e.keyCode === 229) return;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
