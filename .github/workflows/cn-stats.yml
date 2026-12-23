@@ -82,8 +82,12 @@ jobs:
         continue-on-error: true
         run: |
           python3 data/cn/augment_pairs.py --every 3 --raw "$RUNNER_TEMP/raw_pairs.json"
-          # synergies the app has no rule for, and rules real games contradict (leads.json, read by the Saturday review)
-          if [ -f "$RUNNER_TEMP/raw_pairs.json" ]; then python3 data/cn/synergy_leads.py "$RUNNER_TEMP/raw_pairs.json"; fi
+          # what one augment adds to another on each champion (the site's and the apps' pair points), then synergies the
+          # app has no rule for and rules real games contradict (leads.json, read by the Saturday review)
+          if [ -f "$RUNNER_TEMP/raw_pairs.json" ]; then
+            python3 data/cn/pair_points.py "$RUNNER_TEMP/raw_pairs.json"
+            python3 data/cn/synergy_leads.py "$RUNNER_TEMP/raw_pairs.json"
+          fi
       - name: Fetch what augment holders build per champion every 3 days (Build for your augments, ~7,000 calls)
         continue-on-error: true
         run: python3 data/cn/augment_items.py --every 3

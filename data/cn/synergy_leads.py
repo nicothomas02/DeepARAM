@@ -86,9 +86,11 @@ def pooled(table):
     return sorted(rows)
 
 
-def app_points(synergy, kept):
-    """{(a, b): champions where the app still adds points}: rule rows minus the ones that champion's own real pair vetoes."""
+def app_points(synergy, kept, real=None):
+    """{(a, b): champions where the app still adds a rule's points}: rule rows minus the ones that champion's own real
+    pair vetoes and the ones real games set (pair_points.py)."""
     veto = {(cid, a, b) for cid, rows in kept.items() for a, b, _n, _w, _e, lift in rows if lift < 0}
+    veto |= {(cid, a, b) for cid, rows in (real or {}).items() for a, b, _p in rows}
     out = collections.Counter()
     for cid, rows in synergy.items():
         for p in rows:
@@ -147,7 +149,9 @@ def main():
     ruled = {(min(p["a"], p["b"]), max(p["a"], p["b"])) for r in synergy.values() for p in r}
     names = {int(k): v for k, v in load(os.path.join(ROOT, "web/src/data/augment-names.json")).items()}
     kept = load(os.path.join(HERE, "augment_pairs", f"{version}.json"))["champions"]
-    leads = find_leads(rows, load(os.path.join(OUT, f"{old}.json"))["pairs"], app_points(synergy, kept), ruled,
+    points = os.path.join(HERE, "pair_points", f"{version}.json")
+    real = load(points)["champions"] if os.path.exists(points) else {}
+    leads = find_leads(rows, load(os.path.join(OUT, f"{old}.json"))["pairs"], app_points(synergy, kept, real), ruled,
                        load(os.path.join(OUT, "reviewed.json"))["pairs"], names)
     with open(os.path.join(OUT, "leads.json"), "w", encoding="utf-8") as f:
         json.dump({"version": version, "previous": old, "date": raw["date"], **leads}, f, indent=1, ensure_ascii=False)

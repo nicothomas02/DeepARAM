@@ -559,29 +559,36 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
   NumMap<std::pair<double, double>> info;
   for (const auto& o : own) info.set(o.id, {o.se, o.pick});
   const Val stickers = opts.get("stickers");
+  // each augment's own pairs, in the feed's order: (partner, points)
+  NumMap<std::vector<std::pair<double, double>>> pairs_of;
+  auto add_pair = [&](double id, double other, double p) {
+    if (auto* list = pairs_of.find(id)) list->push_back({other, p});
+    else pairs_of.set(id, {{other, p}});
+  };
+  for (const auto& q : pairs) {
+    add_pair(q.a, q.b, q.p);
+    add_pair(q.b, q.a, q.p);
+  }
   js::Arr ranked;
   for (const auto& o : own) {
     if (includes(taken, o.id)) continue;
     const double id = o.id;
     double bonus = 0, best = 0, potential = 0;
     Val mate = nullptr, combo = nullptr;
-    for (const auto& q : pairs) {
-      std::optional<double> other;
-      if (q.a == id) other = q.b;
-      else if (q.b == id) other = q.a;
-      if (!other) continue;
-      if (includes(taken, *other)) {
-        bonus += q.p;
-        if (q.p > best) { best = q.p; mate = Val(*other); }
-      } else if (!gone.has(*other)) {
-        Ids with = taken;
-        with.push_back(id);
-        if (!locked(*other, with, items) && q.p > 0 && q.p * odds(*other) > potential) {
-          potential = q.p * odds(*other);
-          combo = Val(*other);
+    if (const auto* mine = pairs_of.find(id))
+      for (const auto& [other, p] : *mine) {
+        if (includes(taken, other)) {
+          bonus += p;
+          if (p > best) { best = p; mate = Val(other); }
+        } else if (p > 0 && !gone.has(other) && p * odds(other) > potential) {
+          Ids with = taken;
+          with.push_back(id);
+          if (!locked(other, with, items)) {
+            potential = p * odds(other);
+            combo = Val(other);
+          }
         }
       }
-    }
     // styleAugShift: the planned build style's shift on this augment vs the champion's default style (Projected)
     double styled = 0;
     if (rule("styleAugShift") && opts.get("style").truthy())
@@ -606,7 +613,12 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
     ranked.push_back(row);
   }
   Val ranked_v(std::move(ranked));
-  if (rule("transmuteDraw")) transmute_draw(picks, own, pairs, taken, gone, ranked_v);
+  if (rule("transmuteDraw")) {
+    // only pairs with an augment you hold move a draw
+    std::vector<Pair3> near;
+    for (const auto& q : pairs) if (includes(taken, q.a) || includes(taken, q.b)) near.push_back(q);
+    transmute_draw(picks, own, near, taken, gone, ranked_v);
+  }
   // pentakillBuild: a switched build's max-first ability takes the top Empower place (plan().empower).
   const Val empower = opts.get("empower");
   if (rule("pentakillBuild") && empower.truthy()) {
