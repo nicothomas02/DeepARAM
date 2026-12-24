@@ -58,6 +58,8 @@ inline const NumSet CONSUMABLES{2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 
 inline constexpr double ADAPT = 1205;
 inline constexpr double NO_MANA_NO_PROBLEM = 3059;
 inline constexpr double TEAR_OF_THE_GODDESS = 3070;
+/** heldPartSticky: gold of held parts from which their item goes before boots that are Next (as plan HELD_OVER_BOOTS). */
+inline constexpr double HELD_OVER_BOOTS = 1600;
 
 /** keyIn: the key of `obj` equal to `champ` ignoring case; undefined (nullopt) when obj or champ is missing/empty. */
 std::optional<std::string> key_in(const Val& obj, std::string_view champ);
