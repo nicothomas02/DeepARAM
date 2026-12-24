@@ -462,6 +462,21 @@ describe("build engine", () => {
     expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));
   }, 60_000);
 
+  it("a skipped Legendary that would land 4th or later is scored again against that slot's options (skippedRescore)", async () => {
+    // Nico 2026-12-24, Zeri: Weapon of Destiny bound Blade of the Ruined King and Yun Tal moved to last
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds;
+    const zeri = champs.find((c) => c.id === "Zeri")!;
+    const at = (items: number[]) => plan({ champ: zeri, kinds: k2, picks, fit, game: { champ: "Zeri", items, enemies: [], gold: 500, level: 11, t: 600, dead: true }, taken: [] });
+    const path = (p: ReturnType<typeof at>) => p.path.map((it) => ownedId(itemId(it.icon)));
+    expect(path(at([]))).toContain(3032);
+    const p = at([3153, 3008]);
+    expect(path(p)).not.toContain(3032);
+    expect(p.rules).toContain("skippedRescore");
+    RULES.skippedRescore.on = false;
+    try { expect(path(at([3153, 3008]))).toContain(3032); } finally { RULES.skippedRescore.on = true; }
+  }, 60_000);
+
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const split = champs.filter((c) => c.skillSplit).map((c) => [c.id, c.skillSplit!.first, c.skillSplit!.points]);

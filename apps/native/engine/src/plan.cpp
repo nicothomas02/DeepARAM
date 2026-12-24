@@ -2529,6 +2529,45 @@ void PlanRun::next_order() {
       next = order0;
       applied("ownedReplan");
     }
+    // skippedRescore (rule text): the path's first Legendary, skipped, that would land 4th or later is scored again
+    // against that slot's options
+    if (rule("skippedRescore") && k.truthy() && champ.truthy()) {
+      auto ds = [&](const Val& it) { const auto r = item_score(gchamp, owned_id(iid(it))); return r ? r->first : -INF; };
+      for (const Val& it : skipped) {
+        if (bootIds.has(iid(it)) || ref_index(nonBoot, it) != 0 || aug_pulled(iid(it))) continue;
+        Arr nb;
+        for (const Val& x : next) if (!bootIds.has(iid(x))) nb.push_back(x);
+        const double slot = n + ref_index(nb, it) + 1;
+        if (slot < SKIPPED_RESCORE_SLOT) continue;
+        Val row;
+        double rowSlot = -INF;
+        for (const Val& r : each(js::coalesce(champ.get("laterSlots"), Val::arr()))) {
+          const double sl = r.get("slot").num_or(-INF);
+          if (sl <= slot && sl > rowSlot) { rowSlot = sl; row = r; }
+        }
+        Ids inBuild;
+        for (const Val& x : build) inBuild.push_back(owned_id(iid(x)));
+        const double self = owned_id(iid(it));
+        Val best;
+        double bestDs = -INF;
+        for (const Val& o : each(js::coalesce(row.get("items"), Val::arr()))) {
+          const double id = owned_id(iid(o));
+          if (owned.has(id) || std::find(inBuild.begin(), inBuild.end(), id) != inBuild.end() || bootIds.has(id) || cost(id) < 2000) continue;
+          bool cl = false;
+          for (double x : owned.list()) if (x != id && x != self && rules.clash(x, id)) cl = true;
+          for (double x : inBuild) if (x != id && x != self && rules.clash(x, id)) cl = true;
+          if (cl) continue;
+          const double d = ds(o);
+          if (best.is_null() || d > bestDs) { best = o; bestDs = d; }
+        }
+        if (!best.is_null() && bestDs > ds(it)) {
+          const double bi = ref_index(build, it), ni = ref_index(next, it);
+          if (bi >= 0) build[static_cast<size_t>(bi)] = best;
+          if (ni >= 0) next[static_cast<size_t>(ni)] = best;
+          applied("skippedRescore");
+        }
+      }
+    }
   }
 }
 
