@@ -675,6 +675,9 @@
   let respawnAt = -Infinity;
   /** @param {CompGame | null | undefined} g */
   const shopOpen = (g) => !!g && (!!g.dead || ((g.t ?? 0) >= respawnAt && (g.t ?? 0) - respawnAt <= SHOP_AFTER_RESPAWN));
+  // Weapon of Destiny's card says Take on the offer screen: the build is planned as if it's taken (wodPlan in
+  // renderItems), so Buy now and Next name the Weapon pick before the first Legendary is bought.
+  let wodTakeCall = false;
   let calls = /** @type {CompCall[]} */ ([]), appCall = /** @type {number | number[] | null} */ (null), lastNext = -1, reviewPoints = /** @type {[number, number][]} */ ([]);
   // The path's next two items by name (for the iPhone app's Live Activity, window.companionState).
   /** @type {string[]} */
@@ -1235,6 +1238,8 @@
     // the review's "Followed the app" compares with the card that says Take (PR #1430 review: a near tie's tie-break
     // card isn't always the top card); no card says Take: no call to follow
     if (offered.length) appCall = takeId ?? -1;
+    { const call = offered.length > 0 && takeId === (E.WEAPON_OF_DESTINY ?? 3081);
+      if (call !== wodTakeCall) { wodTakeCall = call; renderItems(); } }
     /** @param {CompOffered} a @param {number} [_i] */
     const takes = (a, _i) => a.id === takeId;
     // The near-even group (the top card and its near ties), when the card that says Take is one of them.
@@ -1585,8 +1590,17 @@
     // feeds only those)
     const shopNow = shopOpen(game);
     const planGame = shopNow && !game.dead ? { ...game, dead: true } : game;
+    // wodPlan: Weapon of Destiny's card says Take and no Legendary is finished, so the first one you finish becomes the
+    // Weapon. The plan takes it as held: Buy now and Next name the Weapon pick (destinyFirst), not the item the build
+    // had first (Nico's Zeri 2026-12-24: dead with 3,200 gold on Weapon of Destiny's screen, the app said take it and
+    // buy Yun Tal, while its own Weapon list put Endless Hunger first).
+    const bootSet0 = new Set(k?.boots ?? []);
+    const wodPlan = wodTakeCall && offer.includes(WOD) && !getTaken(game).includes(WOD)
+      && !game.items.some((i) => (k?.recipes?.[i % 10000]?.[1] ?? 0) >= 2000 && !bootSet0.has(i % 10000));
+    const planTaken = wodPlan ? [...held(getTaken(game)), WOD] : held(getTaken(game));
+    // the Weapon taken rides in planIn, so the advice-change line re-runs the plan with the same taken list
     /** @type {CompPlanInput} */
-    const planIn = { game: planGame, taken: held(getTaken(game)) };
+    const planIn = { game: planGame, taken: planTaken };
     const planOf = (/** @type {CompPlanInput} */ i) => E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (i.game), taken: i.taken, why: whyData, profiles: mechData }); // a null headliner reads as none
     const p = planOf(planIn);
     // styleAugShift: augment cards follow the style this plan builds (a switched build or Feeling lucky's)
@@ -2123,6 +2137,7 @@
     // the cues under the path, most important first (rankCues shows two)
     const cues = [
       changed,
+      wodPlan ? `<div class="cue gold" title="Weapon of Destiny's card says Take, and the first Legendary you finish becomes the Weapon: the build is planned as if you took it, so its Weapon pick comes first. If you take another card, the build goes back.">${ico("check")} Planned with Weapon of Destiny</div>` : "",
       p.switched ? `<div class="cue gold"${p.switched.because ? ` title="For ${esc(p.switched.because)}"` : ""}>${ico("swap")} ${esc(p.switched.style)}</div>` : "",
       ...bps,
       // slotFirst: Weapon of Destiny, King Me and Ornn upgrade the first Legendary in slots 1-6.
