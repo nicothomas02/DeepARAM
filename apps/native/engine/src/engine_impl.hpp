@@ -183,6 +183,7 @@ inline constexpr double TYPE_MIN = 0.03;
 // ownedTypeEvidence: what an owned item that fits both damage types (Guinsoo's, Nashor's) counts for the path
 inline constexpr double OWNED_NEUTRAL = 0.5;
 inline constexpr double HOLDER_MARGIN = 0.01;
+inline constexpr double HOLDER_KEEP = 0.02;  // holderKeeps: points the held augments must favor the current build by
 inline constexpr double KIT_PAIR_RATE = 0.5;
 inline constexpr double KIT_PAIR_LIFT = 0.2;
 inline constexpr double CONVERTER_GAIN = 2;
@@ -285,6 +286,8 @@ struct Want {
   bool magic = false;
 };
 Build2 own_build(const Val& bought, const Val& picks, const Val& k, const ItemRules& rules, const Want& want);
+/** holderKeeps: the held augments' own holders win clearly more with the build you're on (cur) than with the one it would switch to. */
+bool holder_keeps(const std::string& champ, const Ids& taken, const Val& cur, const std::string& to);
 /** pickBuild(): BuildPick as a JS object. `forced` is {style, because, magic, type?} or null; base_style a string or null. */
 Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::string& champ, const Ids& taken, const ItemSet& owned,
                const ItemRules& rules, const Val& forced = nullptr, const Val& base_style = nullptr, const Val& bought = Val());

@@ -1299,6 +1299,21 @@ Build2 own_build(const Val& bought, const Val& picks, const Val& k, const ItemRu
   return std::nullopt;
 }
 
+bool holder_keeps(const std::string& champ, const Ids& taken, const Val& cur0, const std::string& to) {
+  static const Val HS = data("holder-style").get("champions");
+  if (!rule("holderKeeps") || !cur0.is_str()) return false;
+  const auto hk = key_in(HS, champ);
+  const Val hs = HS.get(hk ? *hk : std::string());
+  const std::string cur = cur0.str();
+  if (!hs.truthy() || !hs.get("styles").get(cur).truthy() || !hs.get("styles").get(to).truthy()) return false;
+  double shift = 0;
+  for (double a : taken) {
+    const Val r = hs.get("augments").get(key(a));
+    if (r.truthy() && r.get(cur).truthy() && r.get(to).truthy()) shift = shift + r.get(cur).get(0).num() - r.get(to).get(0).num();
+  }
+  return shift >= HOLDER_KEEP && shift + hs.get("styles").get(cur).get(0).num() - hs.get("styles").get(to).get(0).num() >= HOLDER_MARGIN;
+}
+
 Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::string& champ, const Ids& taken, const ItemSet& owned,
                const ItemRules& rules, const Val& forced, const Val& base_style, const Val& bought) {
   auto none = [&]() { return Val::obj({{"list", base0}, {"style", nullptr}, {"core", nullptr}}); };

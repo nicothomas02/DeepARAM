@@ -3010,6 +3010,34 @@ describe("augment holders' builds (holderStyle, holderItems, ownedTypeEvidence)"
     expect(senna.path.map(id).filter((i) => !kinds.boots.includes(i)).indexOf(6665)).toBe(3);
     expect(senna.rules).toContain("holderItems");
   }, 120_000);
+
+  // Nico 2026-12-24 (Ezreal, 5703686339): one Lich Bane re-planned his whole build to AP, though holders of The Boom and
+  // the Bass, BEES!!! and Still Here win 2 to 5 points more with AD items.
+  it("one off-type item keeps the build the held augments' holders win more with; a second item, or no such augment, switches (holderKeeps)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    const at = (c: string, taken: number[], items: number[]) =>
+      plan({ champ: champs.find((x) => x.id === c)!, kinds, picks, fit: null, game: { champ: c, items, enemies: [], level: 9 }, taken } as never);
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => ownedId(itemId(x.icon ?? "")));
+    const held = [3078, 3086, 3131];
+    const kept = at("Ezreal", held, [3100]);
+    expect(ids(kept)).toContain(3004);
+    expect(ids(kept)).not.toContain(3089);
+    expect(kept.rules).toContain("holderKeeps");
+    expect(kept.rules).not.toContain("ownStyleBuild");
+    // your own switch stands: a second AP item, no augment that says otherwise, or an augment that moves the build itself
+    for (const p of [at("Ezreal", held, [3100, 3089]), at("Ezreal", [], [3100])]) {
+      expect(ids(p)).toContain(3118);
+      expect(p.rules).not.toContain("holderKeeps");
+    }
+    expect(ids(at("Kaisa", [1029], [3089]))).not.toContain(6672);
+    RULES.holderKeeps.on = false;
+    try {
+      expect(ids(at("Ezreal", held, [3100]))).toContain(3089);
+    } finally {
+      RULES.holderKeeps.on = true;
+    }
+  }, 120_000);
 });
 
 describe("augment items real games decide (opensRealGate, questItems vs Upgrade augments)", () => {

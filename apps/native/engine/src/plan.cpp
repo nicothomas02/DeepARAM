@@ -1245,6 +1245,7 @@ void PlanRun::owned_replan() {
   if (best) {
     forced = Val::obj({{"style", Val(best->st)}, {"magic", Val(magic)}, {"because", Val(join_vals(why0, " + "))}});
     if (ownOnly && !ownStyles.has(best->st)) forced.set("type", Val(want));
+    forced.set("one", Val(offTyped.size() == 1 && switches.empty()));
     if (!switches.empty()) applied("augmentTypeSwitch");
     if (ownOnly) applied("ownStyleBuild");
   }
@@ -1428,6 +1429,11 @@ void PlanRun::pick() {
     }
   }
   baseStyle = js::coalesce(baseStyle, Val(nullptr));
+  if (forced.get("one").truthy() && holder_keeps(gchamp, taken, baseStyle, js::to_string(forced.get("style")))) {
+    forced = Val(nullptr);
+    used.erase("ownStyleBuild");
+    applied("holderKeeps");
+  }
   picked = pick_build(Val(baseList), picks, k, gchamp, taken, owned, rules, forced, baseStyle, champ0.get("bought"));
   // the style key of the build the path follows (swapsInPath's style slot): the switched style, else the path's own
   if (picked.get("style").truthy()) {
