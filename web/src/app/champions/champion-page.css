@@ -2580,6 +2580,26 @@ button.cp-avoid-tag {
   left: 0;
   right: auto;
 }
+/* Popular where most players build the DeepBuild's own path: the same panel, with this line saying so. */
+.cp-path-same {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+/* A section further down the page that follows the open build tab (FollowBuild): one view per tab, the rest hidden. */
+.cp-follow[hidden] {
+  display: none;
+}
+.cp-panel > .cp-follow > .cp-empty-line,
+.cp-follow-note {
+  padding: 0.85rem 1rem;
+}
+.cp-follow-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
 /* The starter in a small box at the start of the full build. */
 .cp-build-row {
   display: flex;

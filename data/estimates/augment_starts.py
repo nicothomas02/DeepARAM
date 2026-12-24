@@ -15,7 +15,8 @@ harder to detect like ethereal/bees making Ekko want to rush dusk and dawn").
 Written here, per augment with at least MIN_FIRST first picks: first_share, the share of its picks made on the first
 screen, and starts, what its first-pickers bought in the first minute (consumables and trinkets left out) as
 [items, count, expected] (exact sets; merge.py sums the sets holding a row's items), expected being the count if each first-picker had started like the same champion's other
-players (who didn't take that augment first). Comparing within champions matters: Steel Your Heart's first-pickers
+players (who didn't take that augment first). buyers counts every player on each exact start, whatever their first
+augment, for the share of a start's buyers an augment explains. Comparing within champions matters: Steel Your Heart's first-pickers
 are mostly tanks, who start Giant's Belt anyway. merge.py then estimates, for each champion's starting
 row, the games the champion's first-screen picks of each augment add to it (data/aramhex/merge.py augment_starts).
 
@@ -95,7 +96,9 @@ def main(archive):
         starts = sorted(set(hit) | {s for s, v in expected.items() if v >= 0.2}, key=lambda s: -hit[s])
         out[str(aid)] = {"name": names.get(str(aid), ""), "first_share": round(n / picks[aid], 3), "first_pickers": n,
                          "starts": [[list(s), hit[s], round(expected[s], 2)] for s in starts]}
-    data = {"players": len(rows), "augments": out}
+    buyers = collections.Counter(s for _, _, s in rows if s)
+    data = {"players": len(rows), "buyers": [[list(s), n] for s, n in sorted(buyers.items(), key=lambda x: (-x[1], x[0]))],
+            "augments": out}
     with open(OUT, "w") as f:
         json.dump(data, f, separators=(",", ":"))
         f.write("\n")
