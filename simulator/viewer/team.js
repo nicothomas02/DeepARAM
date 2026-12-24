@@ -516,6 +516,7 @@
     const sideOf = (/** @type {"ally" | "enemy"} */ side) => (trace ? trace.units.filter((x) => x.side === side) : []);
     table($("allyTable"), T("Your team"), res.members, sideOf("ally"));
     table($("foeTable"), T("Enemy team"), res.enemies, sideOf("enemy"));
+    alignTables();
     // Who goes down when: in the fight shown, else in a median-length fight.
     /** @type {{t: number, side: "ally" | "enemy", champion: string}[]} */
     const timeline = trace
@@ -570,7 +571,12 @@
       const nm = document.createElement("span");
       nm.textContent = NAME("champions", m.champion, m.name);
       who.title = m.build.items.map((k) => itemName(k)).concat(m.build.augments.map((a) => augName(a))).join(", ");
-      who.append(icon(m.champion), nm);
+      // The icon and name sit in a box of their own: a flex cell stops being a table cell, and its row line stopped
+      // at the name.
+      const inner = document.createElement("span");
+      inner.className = "who-in";
+      inner.append(icon(m.champion), nm);
+      who.append(inner);
       const cell = (/** @type {string} */ text) => { tr.insertCell().textContent = text; };
       const x = units[i], tt = x && x.totals;
       if (tt) {
@@ -594,6 +600,35 @@
       cell(pct(m.survival));
     });
   }
+
+  // The two teams' tables line up column by column (2026-12-23 sweep: each table sized its own columns to its own names
+  // and numbers, so Your team's and Enemy team's columns sat apart): every column is as wide as its widest cell in
+  // either table. The tables are measured at their natural width, then both get the same column widths.
+  function alignTables() {
+    const tables = [$("allyTable"), $("foeTable")];
+    /** @type {number[]} */
+    const widest = [];
+    for (const t of tables) {
+      const head = t.rows[0];
+      if (head) for (const th of Array.from(head.cells)) th.style.width = "";
+      const was = t.style.width;
+      t.style.width = "auto";
+      t.style.minWidth = "";
+      for (const row of Array.from(t.rows)) Array.from(row.cells).forEach((c, i) => { widest[i] = Math.max(widest[i] || 0, c.getBoundingClientRect().width); });
+      t.style.width = was;
+    }
+    if (!widest.some((w) => w > 0)) return; // not on screen yet
+    const sum = widest.reduce((a, w) => a + Math.ceil(w), 0);
+    for (const t of tables) {
+      // On a phone the tables are wider than their box and scroll: the least width keeps every column its width.
+      t.style.minWidth = sum + "px";
+      if (t.rows[0]) Array.from(t.rows[0].cells).forEach((th, i) => { th.style.width = Math.ceil(widest[i] || 0) + "px"; });
+    }
+  }
+  // Late web fonts and the site's frame look change the text's width: measure again.
+  const shown = () => $("allyTable").rows.length > 0;
+  if (document.fonts) document.fonts.ready.then(() => { if (shown()) alignTables(); });
+  addEventListener("resize", () => { if (shown()) alignTables(); });
 
   // ---------- wiring ----------
   $("runTeam").addEventListener("click", () => run());
