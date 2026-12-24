@@ -76,9 +76,12 @@ std::optional<std::pair<double, double>> augment_close_call(const std::string& c
   const auto x = item_score(champ, alt), y = item_score(champ, base);
   if (!x || !y) return std::nullopt;
   double gain = 0, var = 0, by = -1, most = 0;
+  const Val own = v.get("champions").get(champ_key(champ));
   for (double a : taken) {
     const Val t = js::coalesce(v.get("augments").get(a), v.get("augments").get(a + 1000));
-    const Val p = t.get(owned_id(alt)), q = t.get(owned_id(base));
+    // this champion's own rows first, where its games say something else than all champions together
+    const Val o = js::coalesce(own.get(a), own.get(a + 1000));
+    const Val p = js::coalesce(o.get(owned_id(alt)), t.get(owned_id(alt))), q = js::coalesce(o.get(owned_id(base)), t.get(owned_id(base)));
     if (!p.truthy() || !q.truthy()) continue;
     const double d = p.get(0).num() - q.get(0).num();
     gain += d;

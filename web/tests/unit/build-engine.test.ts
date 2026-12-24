@@ -90,6 +90,7 @@ import {
   CONVERTER_TIMING,
   CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
+import augmentItemPoints from "@/data/augment-item-points.json";
 import buySlot from "@/data/item-buy-slot.json";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -1172,9 +1173,12 @@ describe("build engine", () => {
     // heal and shield power item itself: nothing is left to swap in, so the path keeps the same six items. Since the
     // 12-23 stats her path holds two of the opening's alternatives instead, Dawncore and Staff of Flowing Water, beside
     // Echoes of Helia: the engine counts the opening as planned when its item or any alternative is on the path.)
+    // augmentCloseCall is off here, to see the openings alone: since each champion's own results count there, it gives
+    // Yuumi Echoes of Helia for Ardent Censer (62.3% against 59.7% beside this augment on 16.24, the same on 16.23).
     const opens = (AUGMENT_OPENS["3163"] ?? {}) as Record<string, { item: number; vs: number; alts: number[] }>;
     expect(Object.keys(opens).length).toBeGreaterThan(0);
-    for (const [key, o] of Object.entries(opens)) {
+    RULES.augmentCloseCall.on = false;
+    try { for (const [key, o] of Object.entries(opens)) {
       const c = champs.find((x) => x.id.toLowerCase() === key)!.id;
       const base = ids(c, []), held = ids(c, [3163]);
       expect(held, c).toHaveLength(6);
@@ -1184,7 +1188,7 @@ describe("build engine", () => {
         expect(held, c).not.toContain(o.vs % 10000);
         expect(held.some((i) => ownItems.includes(i)), c).toBe(true);
       } else expect(held, c).toEqual(base);
-    }
+    } } finally { RULES.augmentCloseCall.on = true; }
   }, 60_000);
 
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
@@ -1814,6 +1818,29 @@ describe("build engine", () => {
     expect(augmentCloseCall("Vayne", [999999], 3072, 3046)).toBeNull();
     expect(augmentCloseCall("Vayne", [TF], 999999, 3046)).toBeNull();
   }, 60_000);
+
+  it("a close item call reads the champion's own result beside the augment first, then all champions' (augmentCloseCall)", () => {
+    type Rows = Record<string, Record<string, [number, number]>>;
+    const { augments, champions } = augmentItemPoints as unknown as { augments: Rows; champions: Record<string, Rows> };
+    let own = 0, mixed = 0;
+    for (const [champ, augs] of Object.entries(champions)) for (const [a, rows] of Object.entries(augs)) {
+      const all = augments[a];
+      for (const i of Object.keys(rows)) expect(all[i], `${champ} ${a} ${i}`).toBeDefined(); // it stands in for a row, never adds one
+      const row = (i: string) => rows[i] ?? all[i];
+      const items = Object.keys(all).filter((i) => itemScore(champ, Number(i)));
+      for (const i of items.filter((x) => rows[x])) for (const j of items) {
+        const [p, q] = [row(i), row(j)], gain = p[0] - q[0];
+        const call = augmentCloseCall(champ, [Number(a)], Number(i), Number(j));
+        if (gain <= 0) { expect(call, `${champ} ${a} ${i} ${j}`).toBeNull(); continue; }
+        const x = itemScore(champ, Number(i))!, y = itemScore(champ, Number(j))!;
+        const se = Math.sqrt(p[1] ** 2 + q[1] ** 2 + x.se ** 2 + y.se ** 2);
+        if (Math.abs(call!.over - (gain - Math.max(0, y.score - x.score) - 1 - 2 * se)) > 1e-9) throw new Error(`${champ} ${a} ${i} ${j}`);
+        if (rows[j]) own++; else mixed++;
+      }
+    }
+    expect(own).toBeGreaterThan(100);
+    expect(mixed).toBeGreaterThan(100);
+  });
 
   it("a close item call never brings in an item that would switch the build once bought (nicheSignals)", async () => {
     // Bard with Windspeaker's Blessing (2026-12-23 stats): Moonstone Renewer led his AP path, and buying it switched
