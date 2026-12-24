@@ -4,10 +4,14 @@ legendary completion order (timeline ITEM_PURCHASED minus ITEM_UNDO), game minut
 import json, gzip, os, sys
 A, DD, OUT = sys.argv[1:4]
 dd = json.load(open(DD))['data']
-b = lambda i: int(i) % 10000
+# held forms fold into the item bought (Seraph's Embrace -> Archangel's Staff, Fimbulwinter -> Winter's Approach), as the
+# site's boughtForm does (web/src/data/item-transforms.json); Mayhem copies (12xxxx) into the plain id
+TRANSFORMED = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'web', 'src', 'data', 'item-transforms.json'))).items()}
+b = lambda i: TRANSFORMED.get(int(i) % 10000, int(i) % 10000)
 def legend(i):
     v = dd.get(str(b(i)), {})
-    return v.get('gold', {}).get('total', 0) >= 2000 and 'Boots' not in v.get('tags', []) and not v.get('into')
+    # an item that only transforms (Archangel's Staff -> Seraph's Embrace) is finished too
+    return v.get('gold', {}).get('total', 0) >= 2000 and 'Boots' not in v.get('tags', []) and (not v.get('into') or b(i) in TRANSFORMED.values())
 owner = json.load(open(os.path.join(A, 'meta.json'))).get('puuid')
 rows = []
 for fn in sorted(os.listdir(os.path.join(A, 'games'))):

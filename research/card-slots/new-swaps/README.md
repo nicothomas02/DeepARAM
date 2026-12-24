@@ -7,6 +7,14 @@ narrowing with run.sh (needs the owner archive: REPO=<checkout> ARCH=<archive di
 Jayce Manamune -> Death's Dance (4.7%, +1.7, augment-free +1.3; Manamune joined his card that day), not added (not on
 Nico's card).
 
+## Held forms (review fix, 2026-12-24)
+build_archive.py first kept a finished Tear item under its held form (Seraph's Embrace 3040, Fimbulwinter 3121), so
+those players dropped out of the archive buyer comparisons and screens. It now folds held forms into the bought item
+(web/src/data/item-transforms.json, the site's boughtForm). Re-run on 2026-12-24's main: the same 79 survive (plus Jayce
+above). Survivors' archive before/after is +1.7 ± 4.2 (178 v 718), was +1.8 ± 4.3. Kassadin's Archangel's buyers go
+from 1 to 45 (Winter's Approach buyers: 0), so his swap still has no archive evidence either way. The tables in this
+folder are from the first run.
+
 ## Weekly re-check after adding them, with the item-circumstances lookup fixed
 recheck_swaps.py and slot_swaps_rare.py looked up research/rare-items/item-circumstances.json by Riot's class tag
 (Fighter, Mage...), but circumstances.py keys it by the champion's measured style (AP / AD / Tank, champion-styles.json),
