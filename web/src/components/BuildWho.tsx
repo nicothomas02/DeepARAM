@@ -157,6 +157,11 @@ export default function BuildWho({ data }: { data: Data }) {
                   n: fang.length.toLocaleString(),
                 })}
         </small>
+        {/* A muted note, not a recommendation (Nico 2026-12-24, "Show it as a note"): projected fights only lean toward
+            Serpent's Fang on AP builds against very heavy shields, and only slightly. The table stays AD only. */}
+        <small className="bw-h-note bw-ap-note">
+          {t("AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).")}
+        </small>
       </h3>
       <p className="bw-items">
         {listed([SERPENTS_FANG])}

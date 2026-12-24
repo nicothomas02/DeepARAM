@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "Symuluj popularną drużynę tego typu: {names}",
  "{n} champions": "{n} bohaterów",
  "{shown} of {n} shown": "pokazano {shown} z {n}",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Tylko bohaterowie AD (co najmniej {p}% ich obrażeń to obrażenia fizyczne) · pokazano {shown} z {n}"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Tylko bohaterowie AD (co najmniej {p}% ich obrażeń to obrażenia fizyczne) · pokazano {shown} z {n}",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "Buildy AP: warto rozważyć tylko przeciw 4+ wrogom z tarczami lub La Ilusión, gdy nikt z drużyny go nie ma (prognoza)."
 }

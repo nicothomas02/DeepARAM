@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "模拟一支这种阵容的热门队伍：{names}",
  "{n} champions": "{n} 位英雄",
  "{shown} of {n} shown": "显示 {shown}/{n}",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "仅限 AD 英雄（至少 {p}% 伤害为物理伤害）· 显示 {shown}/{n}"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "仅限 AD 英雄（至少 {p}% 伤害为物理伤害）· 显示 {shown}/{n}",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "AP 出装：仅在面对 4 名以上提供护盾的敌人或 La Ilusión、且没有队友出它时才值得一看（预估）。"
 }

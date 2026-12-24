@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "Simulează o echipă populară de acest fel: {names}",
  "{n} champions": "{n} campioni",
  "{shown} of {n} shown": "{shown} din {n} afișați",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Doar campioni AD (cel puțin {p}% din daunele lor sunt fizice) · {shown} din {n} afișați"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Doar campioni AD (cel puțin {p}% din daunele lor sunt fizice) · {shown} din {n} afișați",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "Builduri AP: merită luat în calcul doar contra a 4+ inamici cu scuturi sau La Ilusión, când niciun coechipier nu îl are (estimat)."
 }

@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "Προσομοίωση μιας δημοφιλούς ομάδας σαν αυτή: {names}",
  "{n} champions": "{n} πρωταθλητές",
  "{shown} of {n} shown": "εμφανίζονται {shown} από {n}",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Μόνο πρωταθλητές AD (τουλάχιστον {p}% της ζημιάς τους φυσική) · εμφανίζονται {shown} από {n}"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Μόνο πρωταθλητές AD (τουλάχιστον {p}% της ζημιάς τους φυσική) · εμφανίζονται {shown} από {n}",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "Builds AP: αξίζει μόνο μια ματιά απέναντι σε 4+ αντιπάλους με ασπίδες ή στο La Ilusión, όταν δεν το έχει κανένας συμπαίκτης (εκτίμηση)."
 }

@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "Simulasikan tim populer seperti ini: {names}",
  "{n} champions": "{n} champion",
  "{shown} of {n} shown": "{shown} dari {n} ditampilkan",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Hanya champion AD (setidaknya {p}% damage-nya fisik) · {shown} dari {n} ditampilkan"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Hanya champion AD (setidaknya {p}% damage-nya fisik) · {shown} dari {n} ditampilkan",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "Build AP: hanya layak dilirik melawan 4+ musuh pemberi shield atau La Ilusión, saat tidak ada rekan tim yang memilikinya (proyeksi)."
 }

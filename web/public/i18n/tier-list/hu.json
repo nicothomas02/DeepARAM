@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "Egy népszerű ilyen csapat szimulálása: {names}",
  "{n} champions": "{n} hős",
  "{shown} of {n} shown": "{shown} / {n} látható",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Csak AD hősök (sebzésük legalább {p}%-a fizikai) · {shown} / {n} látható"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Csak AD hősök (sebzésük legalább {p}%-a fizikai) · {shown} / {n} látható",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "AP buildek: csak 4+ pajzsot adó ellenfél vagy La Ilusión ellen érdemes megfontolni, ha egyik csapattárs sem viszi (becslés)."
 }

@@ -260,9 +260,13 @@ test("table search: a real champion missing from a list is named, and nicknames 
 test("Anti-heal & anti-shield: the Serpent's Fang heading says AD champions only and how many", async ({ page }) => {
   const fang = Object.keys((JSON.parse(readFileSync("src/data/build-who.json", "utf8")) as { fang: Record<string, number> }).fang).length;
   await page.goto("/tier-list?cview=team");
-  const note = page.locator("#build-who .bw-h").nth(1).locator(".bw-h-note");
+  const note = page.locator("#build-who .bw-h").nth(1).locator(".bw-h-note:not(.bw-ap-note)");
   await expect(note).toHaveText(`AD champions only (at least 50% of their damage physical) · ${fang} champions`);
   await expect(note).toBeVisible();
+  // Nico 2026-12-24: a muted, projected note on AP builds against heavy shields sits beside it; the table stays AD only.
+  const ap = page.locator("#build-who .bw-h").nth(1).locator(".bw-ap-note");
+  await expect(ap).toHaveText("AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).");
+  await expect(ap).toBeVisible();
   // The paragraph under it no longer repeats the rule.
   await expect(page.locator("#build-who")).not.toContainText("AD champions only. Melee");
 });
@@ -274,7 +278,7 @@ test("Anti-heal & anti-shield: both headings count their champions, and a search
   const [ah, fang] = [Object.keys(data.antiheal).length, Object.keys(data.fang).length];
   await page.goto("/tier-list?cview=team");
   const view = page.locator("#build-who");
-  const [ahNote, fangNote] = [view.locator(".bw-h").nth(0).locator(".bw-h-note"), view.locator(".bw-h").nth(1).locator(".bw-h-note")];
+  const [ahNote, fangNote] = [view.locator(".bw-h").nth(0).locator(".bw-h-note"), view.locator(".bw-h").nth(1).locator(".bw-h-note:not(.bw-ap-note)")];
   await expect(view.locator(".bw-h").first()).toContainText("Anti-heal");
   await expect(ahNote).toHaveText(`· ${ah} champions`);
   await expect(ahNote).toBeVisible();

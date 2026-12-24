@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "จำลองทีมยอดนิยมแบบนี้: {names}",
  "{n} champions": "{n} แชมเปี้ยน",
  "{shown} of {n} shown": "แสดง {shown} จาก {n}",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "เฉพาะแชมเปี้ยน AD (ดาเมจกายภาพอย่างน้อย {p}%) · แสดง {shown} จาก {n}"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "เฉพาะแชมเปี้ยน AD (ดาเมจกายภาพอย่างน้อย {p}%) · แสดง {shown} จาก {n}",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "บิลด์ AP: น่าพิจารณาเฉพาะเมื่อเจอศัตรูที่ให้โล่ 4 คนขึ้นไปหรือ La Ilusión และไม่มีเพื่อนร่วมทีมคนไหนมี (คาดการณ์)"
 }

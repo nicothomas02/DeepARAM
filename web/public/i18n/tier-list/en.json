@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "Simulate a popular team like this: {names}",
  "{n} champions": "{n} champions",
  "{shown} of {n} shown": "{shown} of {n} shown",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected)."
 }

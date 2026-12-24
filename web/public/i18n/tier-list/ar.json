@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "محاكاة فريق شائع من هذا النوع: {names}",
  "{n} champions": "{n} بطلًا",
  "{shown} of {n} shown": "{shown} من {n} معروض",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "لأبطال الضرر الجسدي فقط (ما لا يقل عن {p}% من ضررهم جسدي) · {shown} من {n} معروض"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "لأبطال الضرر الجسدي فقط (ما لا يقل عن {p}% من ضررهم جسدي) · {shown} من {n} معروض",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "بنيات القوة السحرية: تستحق النظر فقط أمام 4 أعداء أو أكثر يمنحون دروعًا أو أمام La Ilusión، عندما لا يملكه أي زميل (تقديري)."
 }

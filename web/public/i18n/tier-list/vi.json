@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "Mô phỏng một đội phổ biến kiểu này: {names}",
  "{n} champions": "{n} tướng",
  "{shown} of {n} shown": "hiển thị {shown}/{n}",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Chỉ tướng AD (ít nhất {p}% sát thương là vật lý) · hiển thị {shown}/{n}"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Chỉ tướng AD (ít nhất {p}% sát thương là vật lý) · hiển thị {shown}/{n}",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "Lối lên AP: chỉ đáng cân nhắc khi gặp 4+ kẻ địch tạo khiên hoặc La Ilusión, và không đồng đội nào có nó (dự đoán)."
 }

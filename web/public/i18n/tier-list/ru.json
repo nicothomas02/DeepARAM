@@ -135,5 +135,6 @@
  "Simulate a popular team like this: {names}": "Смоделировать популярную команду такого состава: {names}",
  "{n} champions": "чемпионов: {n}",
  "{shown} of {n} shown": "показано {shown} из {n}",
- "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Только AD-чемпионы (не менее {p}% их урона физический) · показано {shown} из {n}"
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Только AD-чемпионы (не менее {p}% их урона физический) · показано {shown} из {n}",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "AP-сборки: стоит присмотреться только против 4+ врагов со щитами или La Ilusión, если ни у кого из союзников его нет (прогноз)."
 }
