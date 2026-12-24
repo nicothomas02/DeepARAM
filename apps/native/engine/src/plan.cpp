@@ -2524,6 +2524,23 @@ void PlanRun::next_order() {
     Arr order0;
     for (const Val& it : skipped) if (!bootIds.has(iid(it))) order0.push_back(it);
     for (const Val& it : skipped) if (bootIds.has(iid(it))) order0.push_back(it);
+    // staleSkippedLast (TS rule text): a passed item now 2+ slots past its usual one goes behind the other passed items
+    if (rule("staleSkippedLast")) {
+      auto usual = [&](const Val& it) {
+        const double i = owned_id(iid(it));
+        const Val own = BUY_SLOT_OWN().get(gkey).get(i);
+        if (!own.is_undef() && !own.is_null()) return own.num();
+        const Val all = BUY_SLOT().get(i);
+        return !all.is_undef() && !all.is_null() ? all.num() : 9.0;
+      };
+      // passed boots stay behind every passed legendary: stale ones go last among the legendaries
+      Arr fresh, stale, boots;
+      for (const Val& it : order0) (bootIds.has(iid(it)) ? boots : n + 1 - usual(it) >= 2 ? stale : fresh).push_back(it);
+      Arr moved = fresh;
+      moved.insert(moved.end(), stale.begin(), stale.end());
+      moved.insert(moved.end(), boots.begin(), boots.end());
+      if (differs(moved, order0)) { order0 = std::move(moved); applied("staleSkippedLast"); }
+    }
     if (!skipped.empty() && skipped.size() < next.size()) {
       Arr n2;
       for (const Val& it : next) if (!ref_in(skipped, it)) n2.push_back(it);

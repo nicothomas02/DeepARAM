@@ -322,10 +322,12 @@ describe("Runaan's Hurricane is an on-hit item as well as a crit one (Nico 2026-
 describe("the path after a sell tip (practice game self-play 2026-11-29)", () => {
   // Azir at 13 with a stray Kraken Slayer and Ice Cold; Akali at 14 with a stray Serpent's Fang: the tip sells it.
   // (Azir's case was Wit's End until the 2026-12-12 archive refresh gave Azir an on-hit played style that builds it.)
+  // The tip waits until the sale buys Next (gold 2,500 since 2026-12-24: staleSkippedLast put Akali's Rabadon's ahead of
+  // the Shadowflame she passed three items ago, and 1,500 + the sale didn't reach Rabadon's 3,500)
   const sold = async (champ: string, items: string[], augs: string[], level: number) => {
     const { champs, picks, k, fit } = await get();
     const c = champs.find((x) => x.id === champ)!;
-    const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: items.map((n) => item(k, n)), level, t: level * 55, gold: 1500, dead: true }, taken: augs.map((a) => aug(picks, a)) });
+    const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: items.map((n) => item(k, n)), level, t: level * 55, gold: 2500, dead: true }, taken: augs.map((a) => aug(picks, a)) });
     return { out, k, owned: new Set(items) };
   };
   for (const [champ, items, augs, level, sell] of [
