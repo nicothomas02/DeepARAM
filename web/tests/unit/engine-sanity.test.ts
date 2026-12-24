@@ -176,5 +176,5 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
     if (process.env.ENGINE_SANITY_OUT) writeFileSync(process.env.ENGINE_SANITY_OUT, JSON.stringify({ plans: n, flags: summary }));
     expect(n).toBeGreaterThan(0);
     if (process.env.ENGINE_SANITY_STRICT) expect([...flags.keys()].filter((x) => x !== "reviewed fine")).toEqual([]);
-  }, 1_800_000);
+  }, 7_200_000);   // 2 h: on the XPS the run is suspended during League games and the clock keeps going
 });
