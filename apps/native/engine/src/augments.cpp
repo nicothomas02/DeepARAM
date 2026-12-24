@@ -135,22 +135,28 @@ double round_points(double id, double round) {
   return row.get(round - 1).num_or(0);
 }
 /** ownedItemPoints (TS, ownedItemAugments): points the finished items you own add to augment `id` (augment-item-points
- *  rows clear by two standard errors, each owned item once). */
-double owned_item_points(double id, const Ids& items) {
+ *  rows clear by two standard errors, or the champion's own row from augment-item-champ; each owned item once). */
+double owned_item_points(double id, const Ids& items, const std::string& champ) {
   if (!rule("ownedItemAugments") || items.empty()) return 0;
   static const Val v = data("augment-item-points").get("augments");
+  static const Val cv = data("augment-item-champ").get("champions");
   const Val t = js::coalesce(v.get(id), v.get(id + 1000));
-  if (!t.truthy()) return 0;
-  double sum = 0;
+  const Val c = cv.get(champ_key(champ));
+  const Val ct = c.truthy() ? js::coalesce(c.get(id), c.get(id + 1000)) : Val();
+  if (!t.truthy() && !ct.truthy()) return 0;
+  // several owned items are one piece of evidence about the build: their mean, not their sum
+  double sum = 0, n = 0;
   NumSet seen;
   for (double i : items) {
     const double k = owned_id(i);
     if (seen.has(k)) continue;
     seen.add(k);
-    const Val p = t.get(k);
-    if (p.truthy() && std::fabs(p.get(0).num()) >= 2 * p.get(1).num()) sum += p.get(0).num();
+    const Val own = ct.truthy() ? ct.get(k) : Val();
+    const Val p = t.truthy() ? t.get(k) : Val();
+    if (own.is_num()) { sum += own.num(); n++; }
+    else if (p.truthy() && std::fabs(p.get(0).num()) >= 2 * p.get(1).num()) { sum += p.get(0).num(); n++; }
   }
-  return js::math_round(sum * 100) / 100;
+  return n > 0 ? js::math_round((sum / n) * 100) / 100 : 0;
 }
 RoundGate round_gate(double regular, const Val& rounds) { return {rounds, AUGMENT_SCREENS - regular + 1}; }
 /** screenRound(taken, x): the regular round of the screen on offer, or null (-1) on an extra screen. */
@@ -626,7 +632,7 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
                               ? data("headliner-anvils").get("true_damage").get(id).num_or(0)
                               : 0;
     const double at_round = round_points(id, round_now);
-    const double owned = owned_item_points(id, items);
+    const double owned = owned_item_points(id, items, champ);
     const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled + anvils + at_round + owned;
     const Val conflict = augment_conflict(picks, taken, id);
     Val row = Val::obj({{"id", Val(id)},
