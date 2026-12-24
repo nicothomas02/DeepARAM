@@ -6330,7 +6330,9 @@ private:
                 for (Enemy* o : near(e->pos, 500, e)) {
                     if (more-- <= 0) break;
                     deal(o, magic, DamageType::Magic, SrcItems, false, FxStorm);
-                    if (get(f, "energize_bounce_onhit") > 0) onHitAgain(o, 1.0);
+                    // On-hit to the bounce targets carries an on-hit empowered attack's effect too, as Runaan's bolts
+                    // do (game text: "Applies On-Hit effects to secondary bounce targets", same as the bolts').
+                    if (get(f, "energize_bounce_onhit") > 0) { onHitAgain(o, 1.0); empowerBolt(o, 1.0); }
                 }
             }
             if (get(f, "energize_cur_hp") > 0) deal(e, get(f, "energize_cur_hp") * e->hp, DamageType::Physical, SrcItems, false, FxStorm);
