@@ -3,7 +3,7 @@
 Same backend as fetch_cn.py (the Mayhem station's champion item table, `hex_station_hero_equip_perf`, which takes an
 augment filter): for one champion and one augment, each finished item's share of those games, games and win rate.
 The same table with no augment (augmentid=255) is the champion's baseline. One call per champion and augment, so only
-each champion's common augments are asked (at least ASK_SHARE of its games, from augment_perf/<version>.json).
+each champion's common augments are asked (at least ASK_SHARE of its games or ASK_GAMES games, from augment_perf/<version>.json).
 
     python3 data/cn/augment_items.py                  # the live patch
     python3 data/cn/augment_items.py --version 16.23  # an earlier patch
@@ -26,10 +26,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from augment_perf import live_version, odp, records  # noqa: E402
+from augment_item_points import base_id, finished_items  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "augment_items")
 ASK_SHARE = 0.03
+ASK_GAMES = 100_000  # or this many games: Protein Shake on Senna is 2.8% of her games but 154k games
 MIN_SHARE = 0.02
 MIN_GAMES = 300
 RAW_FIELDS = ["item", "share", "games", "win_rate"]
@@ -73,6 +75,114 @@ def shifted(base, rows):
     return sorted(more, key=lambda r: r[2] - r[1])[:SHOWN]
 
 
+HOLDER_STYLE = os.path.join(HERE, "..", "..", "web", "src", "data", "holder-style.json")
+ARCHETYPES = os.path.join(HERE, "..", "estimates", "build_archetypes.json")
+CHAMPION_IDS = os.path.join(HERE, "..", "..", "web", "src", "data", "champion-ids.json")
+HOLDER_MIN = 0.003  # a style's win change from holding the augment under this (both ways) is left out
+
+
+def merged(rows):
+    """A list's rows by the engine's item id: a Mayhem copy (126697) and the plain item (6697) added up as one,
+    [item, share, games, win rate]."""
+    out = {}
+    for i, sh, g, wr in rows:
+        o = out.setdefault(base_id(i), [base_id(i), 0.0, 0, 0.0])
+        o[3] = (o[3] * o[2] + wr * g) / (o[2] + g) if o[2] + g else 0.0
+        o[1] += sh
+        o[2] += g
+    return list(out.values())
+
+
+def holder_styles(raw):
+    """How holding an augment changes each of a champion's build styles (the engine's holderStyle rule): for every
+    champion with two or more styles (build_archetypes.json) and every augment fetched, each style's core items' win rate
+    among holders minus without the augment (games-weighted over the core items both lists hold, at least two of three),
+    centred over the champion's styles so the augment's own lift drops out, and the share of holders who build the core
+    (mean over its items). Kai'Sa with Ethereal Weapon: AP core +1.4 pts and 61% of holders, on-hit core -1.4 and 5%.
+    Correlational, like every build table; the engine adds these to the styles' own win rates."""
+    with open(ARCHETYPES, encoding="utf-8") as f:
+        arch = json.load(f)["champions"]
+    with open(CHAMPION_IDS, encoding="utf-8") as f:
+        alias = {str(v): a for a, v in json.load(f).items()}
+    out = {"version": raw["version"], "date": raw["date"],
+           "fields": "styles: {style: [win rate, games]}; augments: {augment: {style: [win change, holder share]}}", "champions": {}}
+    for cid, c in raw["champions"].items():
+        styles = arch.get(cid) or []
+        if len(styles) < 2 or not c.get("base"):
+            continue
+        base = {r[0]: r for r in merged(c["base"])}
+
+        def core(rows, items):
+            got = [rows[i] for i in items if i in rows]
+            if len(got) < 2:
+                return None
+            games = sum(r[2] for r in got)
+            return sum(r[1] for r in got) / len(items), sum(r[3] * r[2] for r in got) / games
+
+        augs = {}
+        for a, rows in c["augments"].items():
+            held = {r[0]: r for r in merged(rows)}
+            got = {}
+            for s in styles:
+                b, h = core(base, s["core"]), core(held, s["core"])
+                if b and h:
+                    got[s["style"]] = (h[1] - b[1], h[0])
+            if len(got) < 2:
+                continue
+            mean = sum(v[0] for v in got.values()) / len(got)
+            if max(abs(v[0] - mean) for v in got.values()) < HOLDER_MIN:
+                continue
+            augs[a] = {st: [round(v[0] - mean, 4), round(v[1], 3)] for st, v in got.items()}
+        if augs and cid in alias:
+            out["champions"][alias[cid]] = {"styles": {s["style"]: [s["win_rate"], s["games"]] for s in styles}, "augments": augs}
+    with open(HOLDER_STYLE, "w", encoding="utf-8") as f:
+        json.dump(out, f, separators=(",", ":"))
+        f.write("\n")
+    return sum(len(c) for c in out["champions"].values())
+
+
+HOLDER_ITEMS = os.path.join(HERE, "..", "..", "web", "src", "data", "holder-items.json")
+ADOPT_SHARE, ADOPT_PULL, ADOPT_WIN = 0.30, 0.15, -0.005
+HOLDER_KEEP = 0.05  # holders building a path item that wins more than the adopted one keep it from this share up
+
+
+def holder_items(raw):
+    """Items a champion's holders of an augment adopt (the engine's holderItems rule): finished items at least
+    ADOPT_SHARE of holders build, ADOPT_PULL more than the champion's players without it, winning at least as often as
+    the holders' average finished item less half a point (Senna with Protein Shake: Jak'Sho 51% vs 3%, 57.7%). Each as
+    [item, holder share, usual share, holder win rate, the finished items that stay when it joins the path]."""
+    with open(CHAMPION_IDS, encoding="utf-8") as f:
+        alias = {str(v): a for a, v in json.load(f).items()}
+    finished = finished_items()
+    out = {"version": raw["version"], "date": raw["date"],
+           "fields": "[item, holder share, usual share, holder win rate, [finished items that stay: the other adopted ones, those holders "
+                     "build less than ADOPT_PULL under it, and those built by HOLDER_KEEP+ of holders that win more]]", "champions": {}}
+    for cid, c in raw["champions"].items():
+        if cid not in alias or not c.get("base"):
+            continue
+        base = {r[0]: r for r in merged(c["base"]) if r[0] in finished}
+        augs = {}
+        for a, rows in c["augments"].items():
+            fin = [r for r in merged(rows) if r[0] in finished]
+            if not fin:
+                continue
+            avg = sum(r[3] * r[2] for r in fin) / sum(r[2] for r in fin)
+            add = [r for r in fin if r[1] >= ADOPT_SHARE and r[1] - base.get(r[0], [0, 0])[1] >= ADOPT_PULL and r[3] - avg >= ADOPT_WIN]
+            if not add:
+                continue
+            # every other path item can make room for it (the engine's rule): one holders build ADOPT_PULL less, or that
+            # wins no more among them, or too few of them build to tell
+            stays = lambda r, x: x[0] != r[0] and (x[0] in {y[0] for y in add} or x[1] > r[1] - ADOPT_PULL or (x[1] >= HOLDER_KEEP and round(x[3], 3) > round(r[3], 3)))
+            augs[a] = [[r[0], round(r[1], 3), round(base.get(r[0], [0, 0])[1], 3), round(r[3], 3), sorted(x[0] for x in fin if stays(r, x))]
+                       for r in sorted(add, key=lambda r: -r[1])]
+        if augs:
+            out["champions"][alias[cid]] = augs
+    with open(HOLDER_ITEMS, "w", encoding="utf-8") as f:
+        json.dump(out, f, separators=(",", ":"))
+        f.write("\n")
+    return sum(len(c) for c in out["champions"].values())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default=None)
@@ -87,7 +197,7 @@ def main():
     with open(os.path.join(HERE, "augment_perf", f"{version}.json"), encoding="utf-8") as f:
         perf = json.load(f)["champions"]
     asks = [(cid, 255) for cid in perf] + [
-        (cid, a) for cid, c in perf.items() for a, games, *_ in c["augments"] if games / c["games"] >= ASK_SHARE
+        (cid, a) for cid, c in perf.items() for a, games, *_ in c["augments"] if games / c["games"] >= ASK_SHARE or games >= ASK_GAMES
     ]
     if args.from_raw:
         with open(args.from_raw, encoding="utf-8") as f:
@@ -110,6 +220,8 @@ def main():
         kept = {a: more for a, rows in c["augments"].items() if (more := shifted(c["base"], rows))}
         if kept:
             out["champions"][cid] = kept
+    print(f"holder items: {holder_items(raw)} champion-augment rows -> {os.path.relpath(HOLDER_ITEMS)}")
+    print(f"holder styles: {holder_styles(raw)} champion-augment rows -> {os.path.relpath(HOLDER_STYLE)}")
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, f"{version}.json")
     with open(path, "w", encoding="utf-8") as f:

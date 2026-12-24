@@ -362,6 +362,7 @@ struct PlanRun {
 
   std::vector<Rushed> rushed;
   std::vector<Converted> converted;
+  std::vector<Converted> adopted;  // holderItems: built, not rushed (kept apart from converted, which goes to the front of Next)
   // Weapon of Destiny's item when destiny_core added it to the path (kept in the path like a rush)
   Val destined;
   bool hasDestined = false;
@@ -763,6 +764,7 @@ struct PlanRun {
   void prep_rush();
   void augment_rush();
   void converters();
+  void holder_items();
   void destiny_core();
   void quests();
   void converter_beats();
@@ -1072,6 +1074,14 @@ void PlanRun::owned_replan() {
     return rule("destinyFirst") && includes(taken, WEAPON_OF_DESTINY) && champ0.get("destiny").truthy() && iid(champ0.get("destiny")) == id;
   };
   for (double i : off) if (pure(i) == want && (rule("pulledEvidence") && !converting ? !quest_pulled(i) : !aug_pulled(i))) offTyped.push_back(i);
+  // ownedTypeEvidence: an item of the other type the champion's lists hold outside the core is evidence too when you own
+  // it, and no longer counts for the path
+  NumSet coreIds;
+  for (const Val& it : each(champ.get("items"))) coreIds.add(owned_id(iid(it)));
+  Ids listedTyped;
+  if (rule("ownedTypeEvidence"))
+    for (double i : fin) if (listed.has(i) && !coreIds.has(i) && pure(i) == want && !quest_pulled(i)) listedTyped.push_back(i);
+  for (double i : listedTyped) offTyped.push_back(i);
   // the items a style's build must hold: an augment's own item needn't be in it (it fits any style of its type, `hit`)
   Ids offPlain;
   for (double i : offTyped) if (!aug_pulled(i)) offPlain.push_back(i);
@@ -1082,7 +1092,9 @@ void PlanRun::owned_replan() {
       if (to.is_str() && to.str() == want && (type_switch_alone(a) || !offTyped.empty())) switches.push_back(a);
     }
   double inPath0 = 0;
-  for (double i : fin) if (listed.has(i)) inPath0++;
+  // (ownedTypeEvidence: what counts for the path is a listed item of its own type; one that fits both types counts OWNED_NEUTRAL)
+  for (double i : fin)
+    if (listed.has(i) && !includes(listedTyped, i)) inPath0 += !rule("ownedTypeEvidence") || !pure(i).empty() ? 1.0 : OWNED_NEUTRAL;
   const Val ownShare = champ0.get("typeShare").get(want);
   const bool typeOk = ownShare.is_undef() || ownShare.num() >= TYPE_MIN;
   if (!(pathTyped && static_cast<double>(offTyped.size() + switches.size()) > inPath0)) return;
@@ -1361,6 +1373,7 @@ void PlanRun::pick() {
   if (picked.get("style").truthy()) {
     slotRows = Val(nullptr);
     applied(picked.get("niche").truthy()                                                         ? "nicheBuilds"
+            : picked.get("holder").truthy()                                                      ? "holderStyle"
             : forced.truthy() && same(picked.get("because"), forced.get("because")) ? "ownedReplan"
             : rule("augmentReplan")                                                              ? "augmentReplan"
                                                                                                  : "measuredReplan");
@@ -1959,6 +1972,81 @@ void PlanRun::converters() {
   }
 }
 
+// holderItems: an item this champion's holders of a held augment adopt (holder-items.json) that the path lacks takes the
+// place of a planned item it can't be owned with, else of the last still-to-buy item holders don't keep, and joins the
+// core at the latest when most of them build it (HOLDER_CORE).
+void PlanRun::holder_items() {
+  if (!(rule("holderItems") && k.truthy())) return;
+  static const Val HI = data("holder-items").get("champions");
+  const auto hk = key_in(HI, gchamp);
+  const Val h = HI.get(hk ? *hk : std::string());
+  if (!h.truthy()) return;
+  bool converting = false;
+  for (double a : taken) if (TO_AP.has(a) || TO_AD.has(a)) converting = true;
+  // kitFit's mana and ranged checks only: the holders' games are the rest of the evidence
+  auto kit_basic = [&](double i) {
+    const Val t = tags(i);
+    return !rule("kitFit") || ownIds.has(owned_id(i)) || (!(noMana && (needs_mana(i) || has_str(t, "mana"))) && !(melee && has_str(t, "ranged")));
+  };
+  for (double a : taken) {
+    // what another rule places is left to it: Weapon of Destiny's item, a converter's own items and a quest's
+    if (a == WEAPON_OF_DESTINY) continue;
+    const Val cv = CONVERTERS().get(a);
+    const Ids* q = quest_items(a);
+    auto own_item = [&](double i) {
+      if (rule("converterItems") && cv.get("on").truthy())
+        for (const Val& x : each(cv.get("items"))) if (x.num() == i) return true;
+      return q && includes(*q, i);
+    };
+    for (const Val& add : each(h.get(key(a)))) {
+      const double id = add.get(0).num(), share = add.get(1).num(), usual = add.get(2).num();
+      const Val stays = add.get(4);
+      Ids ids;
+      for (size_t x = 0; x < build.size() && x < 6; ++x) ids.push_back(owned_id(iid(build[x])));
+      // only an item that fits the kit and the path's damage type, unless a converter is held
+      const std::string pt = pure(id);
+      auto n = [&](const std::string& t) { double c = 0; for (double b : ids) if (pure(b) == t) c++; return c; };
+      if (own_item(id) || !kit_basic(id) || (!converting && !pt.empty() && n(pt == "ap" ? "ad" : "ap") > n(pt))) continue;
+      if (includes(ids, id) || owned.has(id) || !recipe(id).truthy() || clash_any(owned.list(), id) || (sealed && dead_kind(tags(id)))) continue;
+      RefSet claimed = claimed_items();
+      for (const auto& r : adopted) claimed.add(r.item);
+      if (destined.truthy()) claimed.add(destined);
+      for (const auto& it : build) if (questAt.has(it) || beatsWhy.has(it)) claimed.add(it);
+      auto open = [&](size_t x) { return !owned.has(ids[x]) && !bootIds.has(ids[x]) && !claimed.has(build[x]) && !must.has(ids[x]); };
+      long j = -1;
+      auto kept = [&](size_t x) {
+        for (const Val& v : each(stays)) if (v.num() == ids[x]) return true;
+        return false;
+      };
+      // a planned item it can't be owned with that holders don't keep, else the last still-to-buy one they don't keep
+      for (size_t x = 0; x < ids.size(); ++x) if (open(x) && rules.clash(ids[x], id) && !kept(x)) { j = static_cast<long>(x); break; }
+      if (j < 0)
+        for (size_t x = ids.size(); x-- > 0;) if (open(x) && !kept(x)) { j = static_cast<long>(x); break; }
+      if (j < 0) continue;
+      bool other = false;
+      for (size_t x = 0; x < ids.size(); ++x) if (static_cast<long>(x) != j && rules.clash(ids[x], id)) { other = true; break; }
+      if (other) continue;
+      const Val it = named(recipe(id).get(0), prefix_of(build) + js::num_str(220000 + id) + ".png");
+      const Val was = build[static_cast<size_t>(j)];
+      Val row;
+      for (const Val& x : each(slotRows)) if (iid(x.get("it")) == iid(was)) { row = x; break; }
+      if (row.truthy()) {
+        Arr al{was};
+        for (const Val& x : each(row.get("alts"))) if (iid(x) != id) al.push_back(x);
+        row.set("alts", Val(slice(al, 0, 2)));
+        row.set("it", it);
+      }
+      splice(build, static_cast<double>(j), 1, Arr{});
+      insert_at(build, share >= HOLDER_CORE ? std::min(static_cast<double>(j), std::max(0.0, coreLen - 1)) : static_cast<double>(j), it);
+      const Val nm = js::coalesce(picks.get("augments").get(a).get(0), Val("#" + js::num_str(a)));
+      const std::string does = js::num_str(js::math_round(share * 100)) + "% of players with " + js::to_string(nm) + " build it on this champion (" +
+                               js::num_str(js::math_round(usual * 100)) + "% without)";
+      adopted.push_back({it, a, Val(does), Val(), false, false, was});
+      applied("holderItems");
+    }
+  }
+}
+
 // Weapon of Destiny's best item that the path doesn't have joins it before any legendary is finished.
 void PlanRun::destiny_core() {
   if (!(rule("destinyFirst") && k.truthy() && champ.get("destiny").truthy() && taken_has(WEAPON_OF_DESTINY))) return;
@@ -2513,6 +2601,7 @@ void PlanRun::make_path() {
     append(l, champ.get("items"));
     for (const auto& r : rushed) l.push_back(r.item);
     for (const auto& r : converted) l.push_back(r.item);
+    for (const auto& r : adopted) l.push_back(r.item);
     if (hasDestined) l.push_back(destined);
     for (size_t i = 0; i < l.size(); ++i) {
       const double id = iid(l[i]);
@@ -3990,7 +4079,9 @@ Val PlanRun::result() {
   {
     Arr opened;
     std::vector<double> seen;
-    for (const auto& c : converted) {
+    std::vector<Converted> both(converted);
+    both.insert(both.end(), adopted.begin(), adopted.end());
+    for (const auto& c : both) {
       const double id = iid(c.item);
       bool inPath = false;
       for (const Val& x : path) if (iid(x) == id) { inPath = true; break; }
@@ -4038,8 +4129,12 @@ Val PlanRun::result() {
           }
         }
       }
-      for (const auto& c : converted)
-        if (iid(c.item) == id) { if (c.was.truthy()) list.push_back(c.was); break; }
+      {
+        const Converted* hit = nullptr;
+        for (const auto& c : converted) if (iid(c.item) == id) { hit = &c; break; }
+        if (!hit) for (const auto& c : adopted) if (iid(c.item) == id) { hit = &c; break; }
+        if (hit && hit->was.truthy()) list.push_back(hit->was);
+      }
       for (const Val& r : each(slotRows))
         if (iid(r.get("it")) == id) { for (const Val& x : each(r.get("alts"))) list.push_back(x); break; }
       std::vector<double> got;
@@ -4114,6 +4209,7 @@ Val plan(const Val& input) {
   p.quests();
   p.converter_beats();
   p.augment_close_calls();
+  p.holder_items();
   p.drop_clashes();
   p.next_order();
   p.next_timing();
