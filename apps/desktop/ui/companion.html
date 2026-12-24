@@ -131,6 +131,12 @@
   .chlog summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); }
   .chlog .cl { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; line-height: 1.3; }
   #bchgN { float: right; } .nchg { margin-left: 8px; font-size: 12px; font-weight: 700; line-height: 16px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); text-transform: none; letter-spacing: 0; cursor: help; }
+  /* the next item changed since you last had the shop open: new item, old item crossed out, the cause */
+  .chg { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 10px; margin: 2px 0 14px; border-radius: 10px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 14px; font-weight: 700; }
+  .box .chg img { width: 28px; height: 28px; border-radius: 6px; } .box .chg img.round { border-radius: 50%; } .box .chg img.to { width: 40px; height: 40px; box-shadow: 0 0 0 2px var(--gold); }
+  .chg .was { position: relative; display: inline-flex; width: 28px; height: 28px; border-radius: 6px; overflow: hidden; } .chg .was img { opacity: .45; } .chg .was::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent 45%, var(--bad) 45%, var(--bad) 55%, transparent 55%); }
+  .chg .by { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-left: 4px; padding-left: 12px; border-left: 1px solid var(--line); } .box .chg .by img { width: 32px; height: 32px; } .chg .and { font-style: normal; color: var(--muted); } .chg s { color: var(--muted); }
+  .deadshop .goal { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); } .box .deadshop .goal img, #augShop .deadshop .goal img { width: 36px; height: 36px; box-shadow: 0 0 0 2px var(--gold); }
   .slot.sw:not(.nx):not(.own) > img:not(.opaug) { outline: 1px dashed var(--muted); outline-offset: 1px; }
   /* Past 100% crit: the order to sell the crit items you own in (overlay feed critSell, Nico 2026-12-04), 1 = sell first. */
   .slot .csell { position: absolute; top: -6px; left: -6px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; border: 1px solid var(--muted, #888); background: var(--bg, #000); color: var(--fg, #eee); font: 700 10px/14px system-ui, sans-serif; text-align: center; }
@@ -274,6 +280,8 @@
   .startbox .lbl { color: var(--accent); }
   .startbox .st { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); max-width: 72px; text-align: center; }
   .startbox img { width: 44px; height: 44px; border-radius: 6px; }
+  .rank.starts { margin: 0 0 24px; } .starts .sti { display: flex; gap: 3px; flex: none; min-width: 62px; } .starts .sti .ii { margin: 0; } .starts .to { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .starts .to .ii { width: 22px; height: 22px; } .starts .rk.other .sti { opacity: .6; } .starts .rk .nm { white-space: normal; font-size: 13px; line-height: 1.25; }
   .ii { width: 18px; height: 18px; border-radius: 4px; vertical-align: -4px; margin-right: 3px; }
   .ii.round { border-radius: 50%; }
   .ii.fade { opacity: .45; filter: grayscale(.6); }
@@ -667,6 +675,9 @@
   let respawnAt = -Infinity;
   /** @param {CompGame | null | undefined} g */
   const shopOpen = (g) => !!g && (!!g.dead || ((g.t ?? 0) >= respawnAt && (g.t ?? 0) - respawnAt <= SHOP_AFTER_RESPAWN));
+  // Weapon of Destiny's card says Take on the offer screen: the build is planned as if it's taken (wodPlan in
+  // renderItems), so Buy now and Next name the Weapon pick before the first Legendary is bought.
+  let wodTakeCall = false;
   let calls = /** @type {CompCall[]} */ ([]), appCall = /** @type {number | number[] | null} */ (null), lastNext = -1, reviewPoints = /** @type {[number, number][]} */ ([]);
   // The path's next two items by name (for the iPhone app's Live Activity, window.companionState).
   /** @type {string[]} */
@@ -909,6 +920,7 @@
     check: '<path d="m4 12.5 5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
     approx: '<path d="M4 9.5c2.5-2.5 5.5 1.5 8 0s5.5-2.5 8 0M4 15.5c2.5-2.5 5.5 1.5 8 0s5.5-2.5 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
     star: '<path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5z" fill="currentColor"/>',
+    to: '<path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
     up: '<path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
     down: '<path d="M4 7h16l-8 11z" fill="currentColor"/>',
     plus: '<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
@@ -1272,6 +1284,8 @@
     // the review's "Followed the app" compares with the card that says Take (PR #1430 review: a near tie's tie-break
     // card isn't always the top card); no card says Take: no call to follow
     if (offered.length) appCall = takeId ?? -1;
+    { const call = offered.length > 0 && takeId === (E.WEAPON_OF_DESTINY ?? 3081);
+      if (call !== wodTakeCall) { wodTakeCall = call; renderItems(); } }
     /** @param {CompOffered} a @param {number} [_i] */
     const takes = (a, _i) => a.id === takeId;
     // The near-even group (the top card and its near ties), when the card that says Take is one of them.
@@ -1492,7 +1506,77 @@
   // champion opened with the last game's log: Malphite's 6 changes showed as 9 at 0:03 (the last game's final plan
   // against the new one counted 3 more), 4 slots marked New and a "Build changed" cue; 5 of 170 archived games came
   // right after a game on the same champion.
-  const resetBuildLog = () => { buildLog = { champ: "", list: [] }; planMemo = null; planBefore = ""; planAt = 0; };
+  const resetBuildLog = () => { buildLog = { champ: "", list: [] }; planMemo = null; planBefore = ""; planAt = 0; seenNext = null; nextChange = null; lastPlanIn = null; };
+
+  // The next item changed since you last had the shop open (Nico 2026-12-24, Katarina 5704571316: the app moved from
+  // Death's Dance to Blade of The Ruined King when Tahm Kench bought health; the screen said "buy Recurve Bow" and Nico
+  // kept building Death's Dance). The log above only saw items new to the path, so an item moving up went unsaid.
+  // seenNext is the next item you last had time to read in the shop. While the plan names another one and you haven't
+  // finished that first item, a line at the top of the box shows new item, old item and the cause, alive or dead, until
+  // a shop visit has shown it for SEEN_AFTER seconds. A change that goes back before then was never news: it's dropped.
+  const SEEN_AFTER = 10;
+  /** @type {{ champ: string, id: number, name: string, input: CompPlanInput, label: string } | null} */
+  let seenNext = null;
+  /** @type {{ to: number, toName: string, from: number, fromName: string, t: number, shop: number, input: CompPlanInput, causes: CompCause[], label: string, oldLabel: string } | null} */
+  let nextChange = null;
+  /** The last update's plan input, for what changed the later path. @type {CompPlanInput | null} */
+  let lastPlanIn = null;
+  // What can change the plan, the least telling first: whatCaused takes away each one that isn't needed in this order.
+  /** @type {[CompCause["kind"], (keyof CompGame)[]][]} */
+  const CAUSE_PARTS = [["gold", ["gold", "dead", "elixirs", "kda", "live"]], ["time", ["t"]], ["allies", ["allies"]],
+    ["stats", ["stats"]], ["level", ["level", "skills"]], ["headliner", ["headliner"]], ["enemies", ["enemies"]], ["items", ["items"]]];
+  /** The engine's breakpoint sentence without its workings: "Enemy health about 1545 (tanky from 1479, usual 1348)
+   *  (estimated, simulator math)" reads "Enemy HP 1,545, usual 1,348". @param {string} w */
+  const shortLit = (w) => w.replace(/^Enemy (health|armor|magic resist) about (\d+) \(\w+ from (\d+)(?:, usual (\d+))?\).*$/, (_m, s, a, from, usual) => `Enemy ${s === "health" ? "HP" : s === "armor" ? s : "MR"} ${Number(a).toLocaleString("en-US")}, ${usual ? `usual ${Number(usual).toLocaleString("en-US")}` : `high from ${Number(from).toLocaleString("en-US")}`}`).replace(/\.$/, "");
+  /** @param {CompGame} g */
+  const fullCrit = (g) => ((g.stats ?? [])[0] ?? 0) >= 0.995;
+  /** Which differences between two updates the new advice needs: the plan is run again with parts of the old update put
+   *  back, and only what brings the old advice back when it's taken away is a cause. Found by the engine itself, so it's
+   *  never a guess; empty when the advice doesn't come from the update (nothing is said then).
+   *  @param {CompPlanInput} was @param {CompPlanInput} now @param {(i: CompPlanInput) => boolean} isNew whether the advice on this input is the new one
+   *  @returns {CompCause[]} */
+  function whatCaused(was, now, isNew) {
+    if (!isNew(now) || isNew(was)) return [];
+    /** @param {string[]} keep the parts taken from the new update @param {(string)[] | null} [foes] only these enemies' new state */
+    const mix = (keep, foes = null) => {
+      const g = /** @type {any} */ ({ ...now.game });
+      for (const [kind, keys] of CAUSE_PARTS) if (!keep.includes(kind)) for (const key of keys) g[key] = /** @type {any} */ (was.game)[key];
+      if (foes && keep.includes("enemies")) g.enemies = (now.game.enemies ?? []).map((e) => (foes.includes(e.champ) ? e : (was.game.enemies ?? []).find((o) => o.champ === e.champ) ?? e));
+      return { game: g, taken: keep.includes("augments") ? now.taken : was.taken };
+    };
+    let keep = [...CAUSE_PARTS.map(([kind]) => /** @type {string} */ (kind)), "augments"];
+    for (const kind of [...keep]) { const less = keep.filter((x) => x !== kind); if (isNew(mix(less))) keep = less; }
+    /** @type {CompCause[]} */
+    const out = [];
+    for (const kind of keep.reverse()) {
+      if (kind === "augments") out.push({ kind, ids: now.taken.filter((a) => !was.taken.includes(a)) });
+      else if (kind === "items") {
+        const left = [...was.game.items], fresh = now.game.items.filter((i) => { const j = left.indexOf(i); if (j >= 0) left.splice(j, 1); return j < 0; });
+        out.push({ kind, ids: fresh, gone: left });
+      } else if (kind === "enemies") {
+        const names = (now.game.enemies ?? []).map((e) => e.champ);
+        let foes = names;
+        for (const n of names) { const less = foes.filter((x) => x !== n); if (less.length && isNew(mix(keep, less))) foes = less; }
+        // what each of them has now that they hadn't: the items, or else their level
+        const did = foes.map((n) => {
+          const e = (now.game.enemies ?? []).find((x) => x.champ === n), o = (was.game.enemies ?? []).find((x) => x.champ === n);
+          return { champ: n, items: (e?.items ?? []).filter((i) => !(o?.items ?? []).includes(i)), level: e?.level !== o?.level ? e?.level : undefined };
+        });
+        out.push({ kind, champs: foes, did });
+      } else if (kind === "stats") {
+        // which of your stats (whole list in CompGame.stats' order)
+        const at = (/** @type {CompGame} */ g, /** @type {number} */ i) => (g.stats ?? [])[i] ?? 0;
+        let which = (now.game.stats ?? []).map((_v, i) => i).filter((i) => at(now.game, i) !== at(was.game, i));
+        const only = (/** @type {number[]} */ on) => { const m = mix(keep); return { ...m, game: { ...m.game, stats: (now.game.stats ?? []).map((_v, i) => at(on.includes(i) ? now.game : was.game, i)) } }; };
+        for (const i of [...which]) { const less = which.filter((x) => x !== i); if (less.length && isNew(only(less))) which = less; }
+        out.push({ kind, ids: which });
+      } else out.push({ kind: /** @type {CompCause["kind"]} */ (kind) });
+    }
+    // an item brings its stats: one of the two is enough to say, crit reaching 100% first (that's the rule it sets off)
+    const st = out.find((c) => c.kind === "stats"), it = out.find((c) => c.kind === "items");
+    if (st && it) return out.filter((c) => c !== (st.ids?.includes(0) && fullCrit(now.game) && !fullCrit(was.game) ? it : st));
+    return out;
+  }
   /** @param {CompGame} g @param {{ id: number, name: string, slot: string, why: (prev: number[]) => { why: string, aug: number | undefined } }[]} plan @param {Set<number>} owned @param {Map<number, string>} names */
   function noteBuildChanges(g, plan, owned, names) {
     if (buildLog.champ !== g.champ) buildLog = { champ: g.champ, list: [] };
@@ -1562,7 +1646,19 @@
     // feeds only those)
     const shopNow = shopOpen(game);
     const planGame = shopNow && !game.dead ? { ...game, dead: true } : game;
-    let p = E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (planGame), taken: held(getTaken(game)), why: whyData, profiles: mechData }); // a null headliner reads as none
+    // wodPlan: Weapon of Destiny's card says Take and no Legendary is finished, so the first one you finish becomes the
+    // Weapon. The plan takes it as held: Buy now and Next name the Weapon pick (destinyFirst), not the item the build
+    // had first (Nico's Zeri 2026-12-24: dead with 3,200 gold on Weapon of Destiny's screen, the app said take it and
+    // buy Yun Tal, while its own Weapon list put Endless Hunger first).
+    const bootSet0 = new Set(k?.boots ?? []);
+    const wodPlan = wodTakeCall && offer.includes(WOD) && !getTaken(game).includes(WOD)
+      && !game.items.some((i) => (k?.recipes?.[i % 10000]?.[1] ?? 0) >= 2000 && !bootSet0.has(i % 10000));
+    const planTaken = wodPlan ? [...held(getTaken(game)), WOD] : held(getTaken(game));
+    // the Weapon taken rides in planIn, so the advice-change line re-runs the plan with the same taken list
+    /** @type {CompPlanInput} */
+    const planIn = { game: planGame, taken: planTaken };
+    const planOf = (/** @type {CompPlanInput} */ i) => E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (i.game), taken: i.taken, why: whyData, profiles: mechData }); // a null headliner reads as none
+    const p = planOf(planIn);
     // styleAugShift: augment cards follow the style this plan builds (a switched build or Feeling lucky's)
     planStyle = p.switched?.style ?? p.luckyStyle ?? null;
     // Engine 1.4.3 (site #733): the plan carries the skill order and split of the build it actually follows (a
@@ -1757,7 +1853,7 @@
     nextNames = p.next.slice(0, 2).map((x) => x.name).filter(Boolean);
     // The blue Start box is up: it already says what your first gold buys, so nothing else tells you to buy (all 60 of
     // the last recorded games opened with two lists that 1,400 gold can't both pay for, 2026-12-22).
-    const start = startBox(champ, k);
+    const start = startBox(champ, k, p.path, p.next);
     // Dead, shop open: exactly what to buy with your gold toward the next item, icons only. The whole item if your
     // parts make up the rest, else its missing parts.
     // Ornn alive with Living Forge ready: the same box, one item (one per forge)
@@ -1780,10 +1876,14 @@
       if (!out.length) return "";
       /** @param {number} i */
       const pic = (i) => { const fin = cost(i) >= 2000; if (exactIcon(i)) return `<img src="${exactIcon(i)}" alt="" data-drop>`; return `<img src="${base}${fin ? 220000 + i : i}.png" data-alt="${base}${fin ? i : 220000 + i}.png" alt="" data-drop>`; };
+      // the item the parts build into (Nico 2026-12-24: "buy Recurve Bow" alone hid that the item had changed)
+      /** @param {number} x @param {number} part @returns {boolean} */
+      const into = (x, part) => (k.recipes[x]?.[2] ?? []).some((c) => c === part || into(c, part));
+      const goal = (/** @type {number[]} */ ids) => (nextId >= 0 && !ids.some((i) => i % 10000 === nextId % 10000) && ids.some((i) => into(nextId % 10000, i % 10000)) ? `<span class="goal" data-goal="${nextId % 10000}">${ico("to")}${pic(nextId % 10000)}</span>` : "");
       if (!shopNow) return `<div class="deadshop" title="Living Forge ready: forge ${esc(String(k.recipes[out[0]]?.[0] ?? out[0]))} (4 s channel, one item per forge)">${pic(out[0])}</div>`;
       // labelled (Nico 2026-12-06: "Not sure if app was showing item components to go"): a green box with a word, so it
       // reads as what to buy now, not as items you hold or the start
-      return `<div class="deadshop" data-buy="${out.map((i) => i % 10000 || i).join(",")}" title="${game.dead ? "Dead" : "Shop"}: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? (i === 220000 ? "Stat Bonus" : i)).join(", "))})"><span class="lbl">${ico("up")} Buy now</span>${out.map(pic).join("")}</div>`;
+      return `<div class="deadshop" data-buy="${out.map((i) => i % 10000 || i).join(",")}" title="${game.dead ? "Dead" : "Shop"}: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? (i === 220000 ? "Stat Bonus" : i)).join(", "))})"><span class="lbl">${ico("up")} Buy now</span>${out.map(pic).join("")}${goal(out)}</div>`;
     })();
     const pathShown = p.path.map((it, i) => {
       // engine 1.4.13 (swapsInPath): the swap is in the path itself, in the slot its buyers usually take it
@@ -1871,6 +1971,64 @@
       const bcBadge = bc && it.icon ? `<img class="opaug becomes" src="${src(becomesIcon(it.icon, bc[0]))}" alt="" title="Becomes ${esc(bc[1])}" data-drop>` : "";
       return `<div class="slot${st}${sw ? " sw" : ""}${opCls}${mv ? " moved" : ""}" title="${esc([`${nx ? "Building: " : ""}${it.name}${bc ? ` (becomes ${bc[1]})` : ""} · ${why.replace(/^(\w+) item: players usually buy it \w+/, "Players usually buy it $1")}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${bcBadge}${sell}${mv ? `<b class="newb">New</b>` : ""}${bar}<span>${lbl}</span><em class="nm${Math.max(...it.name.split(/\s+/).map((w) => w.length)) >= 10 ? " long" : ""}">${esc(it.name)}</em></div>`;
     };
+    const vsLabel = (/** @type {CompBreakpoint} */ b) => `Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}`;
+    /** The situation that lit an item in a plan ("Vs HP", "Vs AP"), or "". @param {typeof p} pl @param {number} id */
+    function litLabel(pl, id) {
+      const is = (/** @type {CompNamed | null | undefined} */ x) => itemId(x?.icon ?? "") % 10000 === id;
+      const b = (pl.breakpoints ?? []).find((x) => x.passed && x.kind === "item" && x.id % 10000 === id);
+      return pl.swaps.find((x) => is(x.item))?.label || (pl.pointers ?? []).find((x) => is(x.item))?.label || (b ? vsLabel(b) : "") || "";
+    }
+    /** The stat that made the change, as you have it now. @param {CompCause} c @param {CompGame} g */
+    const statText = (c, g) => { const i = c.ids?.[0] ?? 0, v = (g.stats ?? [])[i] ?? 0; return i === 0 ? `${Math.round(v * 100)}% crit` : i === 1 ? `${v.toFixed(2)} attack speed` : `${Math.round(v)} ${["", "", "haste", "lethality", "magic pen"][i] ?? ""}`; };
+    /** A cause in words, for hovers and the log. @param {CompCause[]} causes @param {string} lit the new item's situation @param {string} gone the old item's, no longer there @param {CompPlanInput} now */
+    function causeText(causes, lit, gone, now) {
+      const names = (/** @type {number[]} */ ids) => ids.map((i) => String(k?.recipes?.[i % 10000]?.[0] ?? "")).filter(Boolean).join(", ");
+      return causes.map((c) => {
+        if (c.kind === "augments") return `you took ${(c.ids ?? []).map((a) => augName(picks, a)).join(", ")}`;
+        if (c.kind === "items") return [names(c.ids ?? []) && `you bought ${names(c.ids ?? [])}`, !names(c.ids ?? []) && names(c.gone ?? []) && `you sold ${names(c.gone ?? [])}`].filter(Boolean).join(", ");
+        if (c.kind === "enemies") return `${(c.did ?? []).map((d) => `${label(d.champ)}${names(d.items) ? ` bought ${names(d.items)}` : d.level ? ` reached level ${d.level}` : ""}`).join(", ")}${lit ? ` (${lit})` : gone ? ` (no longer ${gone})` : ""}`;
+        if (c.kind === "level") return `you reached level ${now.game.level}`;
+        if (c.kind === "stats") return `you have ${statText(c, now.game)}`;
+        if (c.kind === "gold") return `you have ${Math.round(now.game.gold ?? 0).toLocaleString("en-US")} gold`;
+        if (c.kind === "time") return `minute ${Math.floor((now.game.t ?? 0) / 60)}`;
+        if (c.kind === "headliner") return `${now.game.headliner ?? "the headliner"}`;
+        return "your team's items";
+      }).filter(Boolean).join("; ");
+    }
+    // The next item against the one you last saw in the shop (seenNext): keeps nextChange up to date
+    function noteNext() {
+      const g = /** @type {CompGame} */ (game), t = g.t ?? 0, id = nextId % 10000;
+      if (g.loading) return;
+      if (nextId < 0) { nextChange = null; return; } // the build is done: nothing is next, so no change to show
+      if (seenNext && seenNext.champ !== g.champ) { seenNext = null; nextChange = null; }
+      const seeNow = () => { seenNext = { champ: g.champ, id, name: p.next[0]?.name ?? "", input: planIn, label: litLabel(p, id) }; nextChange = null; };
+      // The change was up long enough to read: its item is the one you know now, and whatever the plan names after it is a
+      // change from that one (also when it goes back to the item before)
+      if (nextChange && nextChange.shop >= SEEN_AFTER && (nextChange.to !== id || !shopNow)) {
+        seenNext = { champ: g.champ, id: nextChange.to, name: nextChange.toName, input: nextChange.input, label: nextChange.label };
+        nextChange = null;
+      }
+      // the item you saw is made (or, for boots, others are): what comes after it is the plan going on, not a change
+      const done = seenNext && (owned.has(E.ownedId?.(seenNext.id) ?? seenNext.id) || (hasBoots && bootIds.has(seenNext.id)));
+      const unsaid = () => { if (nextChange) { const at = nextChange.t; buildLog.list = buildLog.list.filter((c) => c.t !== at || c.slot !== "Next"); } };
+      if (!seenNext || start || done) { seeNow(); return; }
+      if (seenNext.id === id) { unsaid(); seeNow(); return; }
+      if (nextChange && nextChange.to !== id) unsaid();
+      if (!nextChange || nextChange.to !== id) {
+        const causes = whatCaused(seenNext.input, planIn, (i) => itemId(planOf(i).next[0]?.icon ?? "") % 10000 === id);
+        nextChange = { to: id, toName: p.next[0]?.name ?? "", from: seenNext.id, fromName: seenNext.name, t, shop: 0, input: planIn, causes, label: litLabel(p, id), oldLabel: seenNext.label && !litLabel(p, seenNext.id) ? seenNext.label : "" };
+        // one line in the log, against the item you were building: the path's own entry names the item that fell off its end
+        buildLog.list = buildLog.list.filter((c) => c.t !== t || c.to !== id);
+        buildLog.list.push({ t, slot: "Next", to: id, toName: nextChange.toName, from: nextChange.from, fromName: nextChange.fromName, why: causeText(causes, nextChange.label, nextChange.oldLabel, planIn), aug: causes.find((c) => c.kind === "augments")?.ids?.[0] });
+        // You finished another item yourself and hold no part of the old one: the plan follows you, and the log is enough
+        // (most changes; a line for each would bury the ones you didn't make)
+        const mine = causes.length === 1 && causes[0].kind === "items" && (causes[0].ids ?? []).some((i) => (k?.recipes?.[i % 10000]?.[1] ?? 0) >= 2000 || (bootIds.has(i % 10000) && i % 10000 !== 1001));
+        const quiet = mine && !partsOwned(nextChange.from);
+        logShown("change", { to: id, from: seenNext.id, causes, label: nextChange.label, oldLabel: nextChange.oldLabel, quiet, t });
+        if (quiet) { seeNow(); return; }
+      }
+      nextChange.input = planIn;
+    }
     // "4th item" as the row shows it; the changes are found in the plan's own order, so a row that only reads in another
     // order after a buy isn't a change
     let bn = 0;
@@ -1885,13 +2043,16 @@
         why: (prevTaken) => {
           const fresh = getTaken(/** @type {CompGame} */ (game)).find((a) => !prevTaken.includes(a));
           if (op) return { why: `opened by ${augName(picks, op.by)}`, aug: op.by };
-          if (swp) return { why: String(swp.why ?? "swap").split("\n")[0].replace(/\.$/, ""), aug: fresh };
-          if (fresh != null) return { why: `after ${augName(picks, fresh)}`, aug: fresh };
-          if (p.switched) return { why: `switched to ${p.switched.style}`, aug: undefined };
-          return { why: "re-planned for this game", aug: undefined };
+          const causes = lastPlanIn && lastPlanIn.game.champ === planIn.game.champ ? whatCaused(lastPlanIn, planIn, (i) => planOf(i).path.some((x) => itemId(x.icon ?? "") % 10000 === id)) : [];
+          const text = causeText(causes, litLabel(p, id), "", planIn);
+          const aug = causes.find((c) => c.kind === "augments")?.ids?.[0];
+          if (swp && !causes.some((c) => c.kind === "augments")) return { why: shortLit(String(swp.why ?? "").split("\n")[0]) || text, aug };
+          return { why: text, aug };
         } };
     });
     noteBuildChanges(/** @type {CompGame} */ (game), plan, owned, pathNames);
+    lastPlanIn = planIn;
+    noteNext();
     const movedIds = new Set(buildLog.list.filter((c) => (game?.t ?? 0) - c.t < CHANGE_SHOW).map((c) => c.to));
     const tiles = shown.map(tile).join("");
     // Swaps already sit in the path (dashed ring, reason on hover). Other options: icons only, reason on hover.
@@ -1904,15 +2065,34 @@
     /** @param {CompBreakpoint} b */
     const bpIcon = (b) => b.kind === "augment" ? augIco(b.id) : itemImg(b.id);
     // Not for an item already in the path (penSecond moves pen there itself, labelled "Vs MR" or "Vs armor").
-    const vsLabel = (/** @type {CompBreakpoint} */ b) => `Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}`;
     // item breakpoints join the next-item list below with their "Vs" tag (Nico 2026-12-07: "move situational items
     // (vs) there rather than being separate list"); augment breakpoints stay cues
     const bps = (p.breakpoints ?? []).filter((b) => b.passed && b.kind === "augment").slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`);
     const changes = buildLog.list;
     const nowT = game.t ?? 0;
-    const recent = changes.filter((c) => nowT - c.t < CHANGE_SHOW && !owned.has(c.to));
+    const recent = changes.filter((c) => nowT - c.t < CHANGE_SHOW && !owned.has(c.to) && c.slot !== "Next" && c.to !== nextChange?.to); // the next item has its own line
     /** @param {typeof changes[number]} c */
-    const changeLine = (c) => `${clock(c.t)} ${c.slot}: ${c.toName}${c.fromName ? ` instead of ${c.fromName}` : ""} (${c.why})`;
+    const changeLine = (c) => `${clock(c.t)} ${c.slot}: ${c.toName}${c.fromName ? ` instead of ${c.fromName}` : ""}${c.why ? ` (${c.why})` : ""}`;
+    // The next item's change: new item, the one it took over from, and the cause as a picture and two or three words
+    const nextLine = (() => {
+      const c = nextChange;
+      if (!c) return "";
+      const face = (/** @type {string} */ a) => `<img class="ii round" src="${SITE}/icons/champions/${esc(siteAlias(a))}.webp" alt="${esc(label(a))}" data-drop>`;
+      const say = (/** @type {string} */ w) => `<span>${esc(w)}</span>`;
+      const big = (/** @type {number[]} */ ids) => ids.map((i) => i % 10000).filter((i) => k?.recipes?.[i]).sort((a, b) => (k?.recipes?.[b]?.[1] ?? 0) - (k?.recipes?.[a]?.[1] ?? 0));
+      const pics = c.causes.slice(0, 2).map((x) => {
+        if (x.kind === "augments") return (x.ids ?? []).slice(-2).map(augIco).join("");
+        if (x.kind === "items") { const ids = big(x.ids?.length ? x.ids : x.gone ?? []).slice(0, 1); return ids.length ? `${say(x.ids?.length ? "You bought" : "You sold")}${ids.map((i) => itemImg(i)).join("")}` : ""; }
+        // whose doing it is, then the situation it makes ("Vs HP"), else what the first of them bought
+        if (x.kind === "enemies") return (x.champs ?? []).slice(0, 3).map(face).join("") + (c.label ? say(c.label) : c.oldLabel ? `<s>${esc(c.oldLabel)}</s>` : big(x.did?.[0]?.items ?? []).slice(0, 1).map((i) => itemImg(i)).join(""));
+        if (x.kind === "level") return say(`Level ${game?.level ?? ""}`);
+        if (x.kind === "stats") return game ? say(statText(x, game)) : "";
+        if (x.kind === "gold") return say(`${Math.round(game?.gold ?? 0).toLocaleString("en-US")} gold`);
+        return "";
+      }).filter(Boolean);
+      const why = causeText(c.causes, c.label, c.oldLabel, planIn);
+      return `<div class="chg" data-chg="${c.to},${c.from}" title="${esc(`Next is now ${c.toName}, not ${c.fromName}${why ? `: ${why}` : ""}`)}"><b class="newb">New</b>${itemImg(c.to, "to")}<span class="was">${itemImg(c.from, "")}</span>${pics.length ? `<span class="by">${pics.join('<i class="and">+</i>')}</span>` : ""}</div>`;
+    })();
     const changed = recent.length ? `<div class="cue blue bchg" title="${esc(["Build changed:", ...recent.map(changeLine)].join("\n"))}"><b class="newb">New</b> ${recent.slice(-2).map((c) => `${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}${c.aug != null ? ` ${augIco(c.aug)}` : ""}`).join(" ")}</div>` : "";
     const head = document.getElementById("bchgN");
     // the slots' "New" chips hide while the card's "N changes" count shows (Nico 2026-12-19: about 10 after-game
@@ -1924,7 +2104,7 @@
     const logBox = document.getElementById("bchgL");
     if (logBox) {
       const open = !!logBox.querySelector("details[open]");
-      logBox.innerHTML = changes.length ? `<details class="chlog"${open ? " open" : ""}><summary>What changed in your build (${changes.length})</summary>${changes.map((c) => `<div class="cl"><span class="why">${clock(c.t)}</span> ${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}<span><b>${esc(c.slot)}: ${esc(c.toName)}</b>${c.fromName ? ` instead of ${esc(c.fromName)}` : ""}<br><span class="why">${esc(c.why)}</span></span></div>`).join("")}</details>` : "";
+      logBox.innerHTML = changes.length ? `<details class="chlog"${open ? " open" : ""}><summary>What changed in your build (${changes.length})</summary>${changes.map((c) => `<div class="cl"><span class="why">${clock(c.t)}</span> ${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}<span><b>${esc(c.slot)}: ${esc(c.toName)}</b>${c.fromName ? ` instead of ${esc(c.fromName)}` : ""}${c.why ? `<br><span class="why">${esc(c.why)}</span>` : ""}</span></div>`).join("")}</details>` : "";
     }
     // Every option for the next item, under the full projected path. The options: 1. the engine's next item; 2. its
     // own ranked alternatives (engine nextAlts); 3. items this game calls for (lit situational options and passed
@@ -1946,7 +2126,7 @@
     const itemWhy = (/** @type {CompNamed} */ x) => {
       const full = itemId(x.icon ?? "");
       const lit = tags.get(full % 10000)?.why;
-      if (lit) return lit;
+      if (lit) return shortLit(lit);
       const wb = E.whyBest ? E.whyBest(full, /** @type {CompGame} */ (game).champ, x.name, getTaken(/** @type {CompGame} */ (game)), whyData, mechData, /** @type {any} */ (champ)?.typeShare) : null;
       return String(wb?.text ?? pathWhy.get(full % 10000) ?? "").split("\n")[0]
         .replace(/^Core: the most played build here with the best DeepScore\.?\s*/, "Core of the best-scoring common build. ")
@@ -2013,6 +2193,7 @@
     // the cues under the path, most important first (rankCues shows two)
     const cues = [
       changed,
+      wodPlan ? `<div class="cue gold" title="Weapon of Destiny's card says Take, and the first Legendary you finish becomes the Weapon: the build is planned as if you took it, so its Weapon pick comes first. If you take another card, the build goes back.">${ico("check")} Planned with Weapon of Destiny</div>` : "",
       p.switched ? `<div class="cue gold"${p.switched.because ? ` title="For ${esc(p.switched.because)}"` : ""}>${ico("swap")} ${esc(p.switched.style)}</div>` : "",
       ...bps,
       // slotFirst: Weapon of Destiny, King Me and Ornn upgrade the first Legendary in slots 1-6.
@@ -2052,6 +2233,7 @@
     box.innerHTML = `<div class="box${shop ? " now" : ""}">
       ${start}
       ${doNow}
+      ${nextLine}
       <div class="path">${tiles}</div>
       ${nextRow}
       ${destinyRow}
@@ -2074,17 +2256,92 @@
   // "starting items were still too small and could be confused for components showing before purchased"): big icons
   // with their names in a blue box labelled Start, unlike the green Buy now box. The first augment can change the
   // start (Upgrade Stormsurge: Hextech Alternator), and extra gold goes on the first item's parts (engine goldFill).
-  /** @param {any} champ @param {any} k */
-  function startBox(champ, k) {
+  // The start leads into the item bought first: when this game's plan opens with another item than the build's usual one
+  // (Jinx: Yun Tal, not The Collector), its own start shows (feed startByFirst; Nico 2026-12-24, Ashe: "doesn't match with
+  // Yun Tal").
+  /** @param {any} champ @param {any} k @param {CompNamed[]} path @param {CompNamed[]} next */
+  function startBox(champ, k, path, next) {
     const g = /** @type {CompGame} */ (game);
     if (!champ || bought(g) || (g.t ?? 0) >= 180) return "";
-    const b = (champ.builds ?? []).length > 1 ? { ...champ, ...champ.builds[0] } : champ;
+    const usual = (champ.builds ?? []).length > 1 ? { ...champ, ...champ.builds[0] } : champ;
+    const ids = (/** @type {CompNamed[] | undefined} */ xs) => (xs ?? []).map((x) => itemId(x.icon ?? "") % 10000);
+    const opens = ids([...(next ?? []), ...path]).find((i) => !(k?.boots ?? []).includes(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000);
+    /** @type {{ first: number, start: CompNamed[] } | undefined} */
+    const led = ids(usual.start).join() === ids(champ.start).join() ? (champ.startByFirst ?? []).find((/** @type {{ first: number }} */ x) => x.first === opens) : undefined;
+    const b = led ? { ...usual, start: led.start } : usual;
     /** @type {{ start: CompNamed[], augment: number | null, rich?: boolean, filled?: boolean }} */
     const st = E.startFor ? E.startFor(b, getTaken(g), g.gold, k) : { start: b.start ?? [], augment: null };
     if (!st.start.length) return "";
     const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
     const why = st.filled ? "You have extra gold: spend it on these parts" : st.augment ? "Changed by your first augment" : st.rich ? "You have extra gold to start" : "Buy these first";
-    return `<div class="startbox" data-buy="${st.start.map((it) => itemId(it.icon ?? "") % 10000).join(",")}" title="${why}"><span class="lbl">Start</span>${st.start.map((it) => `<span class="st"><img src="${src(it.icon)}" alt="" data-drop><span>${esc(it.name)}</span></span>`).join("")}</div>`;
+    return `<div class="startbox" data-buy="${st.start.map((it) => itemId(it.icon ?? "") % 10000).join(",")}" title="${why}"><span class="lbl">Start</span>${st.start.map((it) => `<span class="st"><img src="${src(it.icon)}" alt="" data-drop><span>${esc(it.name)}</span></span>`).join("")}</div>` + startList(b, st.start, k, path);
+  }
+
+  // The champion's other starts, under the Start box until the first buy (Nico 2026-12-24: "can app show other starting
+  // item options in list before buying it in game?"): the ones your gold buys, each with the item of this game's build it
+  // leads into and its DeepScore, highest first like the item lists (Nico 2026-12-24: "should still sort by DeepScore
+  // like full items do"). A start whose parts the build doesn't use is marked "Other build" and only gets a row the
+  // build's own starts leave free: a start can win more (Kai'Sa's Ruby Crystal + Sheen) because the players buying it build other items.
+  // A start that wins because of an augment (Cloth Armor + Chain Vest: Armored Impact) is only listed when that augment
+  // is your first.
+  const START_ROWS = 5;
+  /** @param {any} champ @param {CompNamed[]} shown the Start box's items @param {any} k @param {CompNamed[]} path */
+  function startList(champ, shown, k, path) {
+    const g = /** @type {CompGame} */ (game);
+    /** @typedef {{ start: CompNamed[], deepScore: number | null, patch?: string, rare?: string, augment?: number, to?: CompNamed }} StartOption */
+    /** @type {{ start: CompNamed[], ahead: boolean, than: string } | undefined} */
+    const rare = champ.rareStart;
+    // one few players buy (Guardian's Hammer) has no DeepScore: listed only for a build its parts go into, next to the
+    // start it was compared with (Guardian's Blade): above it when its players win more, else below
+    /** @type {StartOption[]} */
+    const all = [...(champ.startOptions ?? []), ...(rare ? [{ start: rare.start, deepScore: null, rare: `Few players start it, so it has no DeepScore yet. Players who keep it win ${rare.ahead ? "more than" : "about as often as"} those who keep ${rare.than}` }] : [])];
+    if (!all.length || !k?.recipes) return "";
+    /** @type {Record<string, [string, number, number[]]>} */
+    const rec = k.recipes;
+    const base = (/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000;
+    // a potion on top is the same start
+    const POTIONS = [2003, 2031];
+    const key = (/** @type {CompNamed[]} */ xs) => xs.map(base).filter((i) => !POTIONS.includes(i)).sort((x, y) => x - y).join();
+    /** @param {number} x @param {number} part @returns {boolean} */
+    const uses = (x, part) => (rec[x]?.[2] ?? []).some((i) => i === part || uses(i, part));
+    // Guardian's and Doran's items build into nothing: they fit any build
+    const parts = new Set(Object.values(rec).flatMap((r) => r[2] ?? []));
+    // before the game hands out the starting gold it reads 0
+    const gold = Math.max(g.gold ?? 0, 1400);
+    const seen = new Set([key(shown)]);
+    const first = getTaken(g)[0];
+    const list = all.flatMap((o) => {
+      if (o.augment && o.augment !== first) return [];
+      const id = key(o.start);
+      if (seen.has(id) || o.start.reduce((t, x) => t + (rec[base(x)]?.[1] ?? Infinity), 0) > gold) return [];
+      seen.add(id);
+      const need = o.start.map(base).filter((i) => parts.has(i));
+      // nearly all its buyers finish one item first (feed `to`): the arrow names that one, not any item its parts could go
+      // into (Dagger + Vampiric Scepter pointed at Yun Tal and Bloodthirster; its buyers build Blade of the Ruined King)
+      const theirs = o.to && path.find((x) => base(x) === base(/** @type {CompNamed} */ (o.to)));
+      const into = o.to ? [theirs ?? o.to] : need.map((i) => path.find((x) => base(x) === i || uses(base(x), i)));
+      const fits = o.to ? !!theirs : into.every(Boolean);
+      return o.rare && !fits ? [] : [{ ...o, fits, into: [...new Set(into.filter((x) => x != null))] }];
+    }).sort((x, y) => Number(!!y.augment) - Number(!!x.augment) || Number(y.fits) - Number(x.fits) || (y.deepScore ?? -1) - (x.deepScore ?? -1));
+    const twin = rare && Math.max(-1, ...all.filter((o) => o.deepScore != null && !o.augment && o.start.some((x) => x.name === rare.than)).map((o) => o.deepScore ?? -1));
+    /** @param {StartOption} o */
+    const place = (o) => o.deepScore ?? (rare && twin != null && twin >= 0 ? twin + (rare.ahead ? 0.5 : -0.5) : -1);
+    // the rare one keeps a row when the list is full
+    const top = list.slice(0, START_ROWS), late = list.slice(START_ROWS).find((o) => o.rare);
+    const rows = (late ? [...top.slice(0, -1), late] : top).sort((x, y) => place(y) - place(x));
+    if (!rows.length) return "";
+    const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
+    const own = all.find((o) => key(o.start) === key(shown));
+    /** @param {typeof rows[number]} o */
+    const arrow = (o) => `<span class="to">→${o.into.map((x) => `<img class="ii" src="${src(x.icon)}" alt="" data-drop>`).join("")}</span>`;
+    /** @param {typeof rows[number]} o */
+    const line = (o) => {
+      const names = o.start.map((x) => x.name).join(" + ");
+      const to = o.into.map((x) => x.name).join(" and ");
+      const why = o.augment ? "Works with your first augment" : !o.fits ? (o.to ? `Nearly everyone who starts it builds ${to} first, which this build doesn't buy` : "Its parts go into items this build doesn't buy") : to ? `Builds into ${to}` : "Works with any build: sell it later";
+      return `<li class="rk${o.augment ? " aug" : o.fits ? "" : " other"}" title="${esc(`${names}: ${why}\n${o.deepScore == null ? o.rare : `DeepScore ${o.deepScore} (${deepTier(o.deepScore)}) as a start on ${champ.name ?? "this champion"} (50 is average)${o.patch ? `, from patch ${o.patch}` : ""}`}${own?.deepScore != null ? `. The start above: ${own.deepScore}` : ""}`)}"><span class="sti">${o.start.map((x) => `<img class="ii" src="${src(x.icon)}" alt="" data-drop>`).join("")}</span><span class="nm">${esc(names)}</span>${o.augment ? `<em class="tg">Your augment</em>` : !o.fits ? `${o.to ? arrow(o) : ""}<em class="tg old">Other build</em>` : to ? arrow(o) : ""}${o.deepScore == null ? `<em class="tg old">Rare</em>` : `<span class="ds ${tierCls(o.deepScore)}">${o.deepScore}</span>`}</li>`;
+    };
+    return `<div class="rank starts"><div class="rankh" title="Other ways to spend your starting gold. Best DeepScore first; the arrow shows the item of your build they go into.">Other starts</div><ol>${rows.map(line).join("")}</ol></div>`;
   }
 
   // The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the
@@ -2174,9 +2431,15 @@
     viewNow = "game";
     // the loading-screen view isn't a game read: nothing in it was bought or picked
     const prev = game?.loading ? null : game;
+    // The first read after a respawn can come with every stat at its base (crit, haste and pen 0, attack speed too): 28
+    // times in 27 of 182 recorded games, and back a few seconds later. The plan believed it, so Next changed for that one
+    // update, just as the shop opens (Zeri 5703303663 at 8:23, 75% crit read as 0). Stats don't go while the items stay.
+    if (prev?.dead && !g.dead && prev.champ === g.champ && Array.isArray(g.stats) && ![0, 2, 3, 4].some((i) => g.stats?.[i]) && [0, 2, 3, 4].some((i) => prev.stats?.[i]) && prev.items.every((i) => g.items.includes(i))) g.stats = prev.stats;
     game = g;
     if (!prev || prev.champ !== g.champ) respawnAt = -Infinity;
     else if (prev.dead && !g.dead) respawnAt = g.t ?? 0;
+    // Counted here, not where the items are drawn: they aren't redrawn while nothing changes, and you may still be reading
+    if (nextChange && prev && prev.champ === g.champ && shopOpen(g)) nextChange.shop += Math.max(0, Math.min(5, (g.t ?? 0) - (prev.t ?? 0)));
     if (!prev || prev.champ !== g.champ) { calls = []; appCall = null; forgedAt = -Infinity; }
     else if (!g.dead && !prev.dead && (g.t ?? 0) >= 60 && Array.isArray(prev.items) && (g.items ?? []).some((i) => !prev.items.includes(i))) forgedAt = g.t ?? 0;
     else if (Array.isArray(prev.items) && Array.isArray(g.items)) {
