@@ -212,6 +212,11 @@ inline const NumSet TO_AD{1206, 206};
 inline const NumSet HP_ITEMS{3153, 3036, 6653};
 /** Items with Shield Reaver (TS ANTI_SHIELD): Serpent's Fang. */
 inline const NumSet ANTI_SHIELD{6695};
+inline constexpr double SERPENTS_FANG = 6695;
+/** apShieldNote: shielding enemies from which an AP build sees Serpent's Fang as an option (TS AP_SHIELD_NOTE_MIN). */
+inline constexpr double AP_SHIELD_NOTE_MIN = 4;
+/** apShieldNote: enemies who shield a lot, own a shield item or hold a shield augment (TS plan()). */
+double shield_note_count(const Val& enemies, const Val& fit);
 /** TRANSMUTE[id] is set: Transmute Gold/Prismatic/Chaos or Pandora's Box (a random draw, not a choice). */
 bool is_transmute(double id);
 inline const NumSet CRIT_AUGMENTS{1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009};

@@ -511,6 +511,30 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("Next list: an AP build sees Serpent's Fang below the planned item against 4+ shielding enemies, not against 3", async ({ page, baseURL }) => {
+    // Nico 2026-12-23, card "Show it as a note" (engine apShieldNote). The list drops items of the other damage type,
+    // so the engine's note must be let through, and it must never lead the list.
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const LOCKET = 3190, FANG = 6695;
+    const rows = async (t: number, shields: number, ally: number[]) => {
+      const enemies = ["Ashe", "Jinx", "Zed", "Darius", "Garen"].map((champ, i) => ({ champ, level: 11, items: i < shields ? [LOCKET] : [] }));
+      const allies = ["Caitlyn", "Malphite", "Ornn", "Vayne"].map((champ, i) => ({ champ, level: 11, items: i ? [] : ally }));
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { champ: "Lux", t, level: 11, skills: [5, 3, 2], kda: [0, 0, 0], headliner: null, enemies, allies, items: [], dead: true, gold: 1800 });
+      await page.locator("#items .rk").first().waitFor({ timeout: 90_000 });
+      await settle(page);
+      return page.locator('#items .rank:has(.rankh:text-is("Next item")) .rk').evaluateAll((ls) => ls.map((l) => (l as HTMLElement).innerText.replace(/\s+/g, " ").trim()));
+    };
+    const four = await rows(600, 4, []);
+    expect(four.findIndex((r) => r.includes("Serpent's Fang")), four.join(" | ")).toBeGreaterThan(0);
+    expect(four.find((r) => r.includes("Serpent's Fang"))).toContain("Vs shields");
+    const three = await rows(610, 3, []);
+    expect(three.join(" | ")).not.toContain("Serpent's Fang");
+    expect(three[0], "the planned item doesn't move").toBe(four[0]);
+    expect((await rows(620, 4, [FANG])).join(" | "), "a teammate has it").not.toContain("Serpent's Fang");
+    expect(errors, "script errors").toEqual([]);
+  });
+
   // PR #1430 review: when a near tie's tie-break (or the per-card advice) puts Take on a card other than the top one,
   // the review logged the top card as the app's call, so following the Take badge read as ignoring the app. Offers
   // here are near ties whose tie-break is the second card; taking the card that says Take must count as followed.
