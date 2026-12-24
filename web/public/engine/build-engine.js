@@ -41747,6 +41747,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const swaps = [];
     const pointers = [];
     const claimed = new Set(path.filter((it) => questLive.has(ownedId(itemId(it.icon)))));
+    if (hItems) {
+      for (const it of path) if (!isOwned(it) && taken.some((a) => (hItems[String(a)] ?? []).some(([i]) => i === ownedId(itemId(it.icon))))) claimed.add(it);
+    }
     const resists = RULES.resistAugmentSwaps.on ? taken.flatMap((a) => RESIST_AUGMENTS[a] ?? []) : [];
     const boosted = (x) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));

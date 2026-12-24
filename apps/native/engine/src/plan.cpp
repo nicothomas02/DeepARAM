@@ -3027,6 +3027,20 @@ void PlanRun::swap_list() {
   // a quest's items (questItems) are never what a swap replaces
   RefSet claimed;
   for (const Val& it : path) if (questLive.has(owned_id(iid(it)))) claimed.add(it);
+  // ...nor an item the holders of an augment you took adopt (holderItems' data)
+  if (rule("holderItems") && k.truthy()) {
+    static const Val HI = data("holder-items").get("champions");
+    const auto hk = key_in(HI, gchamp);
+    const Val h = HI.get(hk ? *hk : std::string());
+    if (h.truthy())
+      for (const Val& it : path) {
+        if (is_owned(it)) continue;
+        const double o = owned_id(iid(it));
+        bool hit = false;
+        for (double a : taken) for (const Val& row : each(h.get(key(a)))) if (row.get(0).num() == o) hit = true;
+        if (hit) claimed.add(it);
+      }
+  }
   // a resist-multiplying augment you took puts lit swaps of that resist first (resistAugmentSwaps)
   std::vector<std::string> resists;
   if (rule("resistAugmentSwaps"))

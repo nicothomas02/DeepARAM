@@ -4160,6 +4160,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const pointers: Plan["pointers"] = [];
   // a quest's items (questItems) are never what a swap replaces (Ambessa's Ultra Hydra Ravenous gave way to Titanic)
   const claimed = new Set<Named>(path.filter((it) => questLive.has(ownedId(itemId(it.icon)))));
+  // ...nor an item the holders of an augment you took adopt (holderItems' data): Armored Impact's Randuin's Omen swap
+  // took Sejuani's Thornmail, which 71% of her holders build
+  if (hItems) for (const it of path) if (!isOwned(it) && taken.some((a) => (hItems[String(a)] ?? []).some(([i]) => i === ownedId(itemId(it.icon))))) claimed.add(it);
   // a resist-multiplying augment you took puts lit swaps of that resist first (resistAugmentSwaps)
   const resists = RULES.resistAugmentSwaps.on ? taken.flatMap((a) => RESIST_AUGMENTS[a] ?? []) : [];
   const boosted = (x: LitItem) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
