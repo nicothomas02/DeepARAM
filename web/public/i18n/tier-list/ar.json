@@ -132,5 +132,9 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "الأبطال القريبو المدى يقللون الدروع أكثر (50% مقابل 35%)؛ «استلَّ سيفك» يجعل البطل البعيد المدى يُحتسب بطلًا قريب المدى.",
  "Augments are listed by how often players pick them.": "التعزيزات مرتبة حسب عدد مرات اختيار اللاعبين لها.",
  "Simulate this team": "حاكِ هذا الفريق",
- "Simulate a popular team like this: {names}": "محاكاة فريق شائع من هذا النوع: {names}"
+ "Simulate a popular team like this: {names}": "محاكاة فريق شائع من هذا النوع: {names}",
+ "{n} champions": "{n} بطلًا",
+ "{shown} of {n} shown": "{shown} من {n} معروض",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "لأبطال الضرر الجسدي فقط (ما لا يقل عن {p}% من ضررهم جسدي) · {shown} من {n} معروض",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "بنيات القوة السحرية: تستحق النظر فقط أمام 4 أعداء أو أكثر يمنحون دروعًا أو أمام La Ilusión، عندما لا يملكه أي زميل (تقديري)."
 }

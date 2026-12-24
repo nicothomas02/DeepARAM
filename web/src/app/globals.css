@@ -7843,6 +7843,12 @@ html[data-view="detailed"] .wr-ci {
   color: var(--muted);
   white-space: normal;
 }
+/* Serpent's Fang on AP builds: a quiet note on its own line under the heading, never a recommendation. */
+.build-who .bw-ap-note {
+  display: block;
+  margin: 0.2rem 0 0;
+  font-style: italic;
+}
 .bw-items {
   display: flex;
   flex-wrap: wrap;

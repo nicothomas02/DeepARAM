@@ -132,5 +132,9 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Les champions de mêlée réduisent davantage les boucliers (50 % contre 35 %) ; Combat rapproché fait compter un champion à distance comme un champion de mêlée.",
  "Augments are listed by how often players pick them.": "Les augments sont classés selon la fréquence à laquelle les joueurs les choisissent.",
  "Simulate this team": "Simuler cette équipe",
- "Simulate a popular team like this: {names}": "Simuler une équipe populaire de ce type : {names}"
+ "Simulate a popular team like this: {names}": "Simuler une équipe populaire de ce type : {names}",
+ "{n} champions": "{n} champions",
+ "{shown} of {n} shown": "{shown} sur {n} affichés",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Champions AD uniquement (au moins {p} % de leurs dégâts physiques) · {shown} sur {n} affichés",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "Builds AP : à envisager seulement contre 4+ ennemis à boucliers ou La Ilusión, si aucun allié ne l'a (projeté)."
 }
