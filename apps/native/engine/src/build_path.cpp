@@ -1348,6 +1348,39 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
         if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num())) && !pulled(owned_id(i.num()))) return true;
     return false;
   };
+  // holderStyle (TS pickBuild): the champion's own holders of an augment (holder-style.json) decide between the styles
+  // their data covers; another style wins the vote when the held augments move it HOLDER_MARGIN+ over the path's style,
+  // its own win rate plus that still lead by HOLDER_MARGIN, and more holders of the augment that moves it most build it.
+  std::string holder_st;
+  static const Val HS = data("holder-style").get("champions");
+  Val hs;
+  if (rule("holderStyle")) { const auto hk = key_in(HS, champ); hs = HS.get(hk ? *hk : std::string()); }
+  const std::string cur = base_style.is_str() ? base_style.str() : styles.size() > 0 ? js::to_string(styles.get(0).get(0)) : std::string();
+  const bool hs_on = hs.truthy() && !cur.empty() && hs.get("styles").get(cur).truthy();
+  auto hs_row = [&](double a) { return hs_on ? hs.get("augments").get(key(a)) : Val(); };
+  auto covered = [&](double a, const std::string& st) { const Val r = hs_row(a); return r.truthy() && r.get(st).truthy() && r.get(cur).truthy(); };
+  if (hs_on) {
+    std::string best_st;
+    double best_net = 0, best_by = 0;
+    for (const auto& st : hs.get("styles").keys()) {
+      if (st == cur) continue;
+      bool own_style = false;
+      for (const auto& row : styles.items()) if (js::to_string(row.get(0)) == st) { own_style = true; break; }
+      if (!own_style) continue;
+      Ids held;
+      for (double a : taken) if (covered(a, st)) held.push_back(a);
+      if (held.empty()) continue;
+      auto moved = [&](double a) { const Val r = hs_row(a); return r.get(st).get(0).num() - r.get(cur).get(0).num(); };
+      double shift = 0;
+      for (double a : held) shift += moved(a);
+      const double net = shift + hs.get("styles").get(st).get(0).num() - hs.get("styles").get(cur).get(0).num();
+      double by = held[0];
+      for (double a : held) if (moved(a) > moved(by)) by = a;
+      if (shift >= HOLDER_MARGIN && net >= HOLDER_MARGIN && hs_row(by).get(st).get(1).num() > hs_row(by).get(cur).get(1).num() &&
+          (best_st.empty() || net > best_net)) { best_st = st; best_net = net; best_by = by; }
+    }
+    if (!best_st.empty()) { add_vote(best_st, 3); because.set(best_st, best_by); holder_st = best_st; }
+  }
   for (double id : taken) {
     // Niche builds (nicheBuilds): the champion's own niche style that this augment unlocks.
     if (rule("nicheBuilds"))
@@ -1370,6 +1403,8 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
     for (const auto& st : sts) {
       // converterSimFlip: a converter's own vote doesn't push a style the simulator scores clearly worse with it
       if (!converter_flip_ok(id, champ, st)) continue;
+      // holderStyle: the champion's own holders decide between the styles their data covers
+      if (covered(id, st)) continue;
       add_vote(st, strong ? 3 : 1);
       if (strong) because.set(st, id);
     }
@@ -1513,6 +1548,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
                       {"because", why},
                       {"classWide", !found.truthy() && !rule("ownStyleBuild")}});
   if (niche) out.set("niche", true);
+  if (!holder_st.empty() && holder_st == st && !by_items) out.set("holder", true);
   return out;
 }
 

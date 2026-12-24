@@ -2818,3 +2818,27 @@ describe("itemId", () => {
     expect(itemId("/assets/dd/16.23.1/img/item/223084.png")).toBe(3084);
   });
 });
+
+describe("augment holders' builds (holderStyle, holderItems, ownedTypeEvidence)", () => {
+  // Nico 2026-12-24: the app kept Kai'Sa's on-hit build with Ethereal Weapon and after AP items, and offered no Jak'Sho
+  // to Senna after Protein Shake. Real games: Kai'Sa's Ethereal holders build Deathcap 76% (33% without) and Kraken 5%;
+  // Senna's Protein Shake holders build Jak'Sho 51% (3% without).
+  it("Kai'Sa goes AP with Ethereal Weapon or owned AP items; Senna with Protein Shake builds Jak'Sho at its usual slot", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    const id = (x: { icon: string | null }) => ownedId(itemId(x.icon ?? ""));
+    const at = (c: string, taken: number[], items: number[] = []) =>
+      plan({ champ: champs.find((x) => x.id === c)!, kinds, picks, fit: null, game: { champ: c, items, enemies: [], level: 6 + 3 * items.length }, taken } as never);
+    const base = at("Kaisa", []);
+    const eth = at("Kaisa", [1029]);
+    expect(base.path.map(id)).toContain(6672);
+    expect(eth.path.map(id)).not.toContain(6672);
+    expect(eth.path.map(id)).toContain(3089);
+    expect(eth.rules).toContain("holderStyle");
+    expect(at("Kaisa", [], [3115, 3089]).path.map(id)).not.toContain(6672);
+    const senna = at("Senna", [1324]);
+    // at the legendary slot Jak'Sho's buyers usually buy it in (4th), not pulled forward by how many holders own it
+    expect(senna.path.map(id).filter((i) => !kinds.boots.includes(i)).indexOf(6665)).toBe(3);
+    expect(senna.rules).toContain("holderItems");
+  }, 120_000);
+});
