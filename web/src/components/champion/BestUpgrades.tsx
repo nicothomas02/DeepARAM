@@ -149,7 +149,8 @@ function DestinyItem({ item }: { item: { id: number; slug: string; name: string;
 // what most players pick, with the other options in a compact row under each pick, sorted the same way, their
 // details on hover, focus or tap.
 // `same`: the champion has build tabs; these picks are champion-wide (no split by build), and the box says so.
-export function Headliners({ h, same = false }: { h: ChampionHeadliners; same?: boolean }) {
+// `follow`: a line said while another build tab is open (FollowBuild SameForEveryBuild).
+export function Headliners({ h, same = false, follow }: { h: ChampionHeadliners; same?: boolean; follow?: React.ReactNode }) {
   const { destiny: d, pentakill: p } = h;
   const toggle = (d?.options.length ?? 0) > 1 || (p?.startOptions.length ?? 0) > 1;
   const rows = (pop: boolean) => (
@@ -160,6 +161,7 @@ export function Headliners({ h, same = false }: { h: ChampionHeadliners; same?: 
   );
   return (
     <Panel id="headliners" title="Special augment choices" note={same ? <Mark kind="same" parts={[{ t: "Same as the main build: the stats don't split this by build." }]} /> : undefined}>
+      {follow}
       {toggle ? <ChoiceToggle deep={rows(false)} popular={rows(true)} /> : rows(false)}
     </Panel>
   );

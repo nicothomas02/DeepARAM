@@ -363,3 +363,17 @@ def test_build_routes():
                 assert len(items) == 3 and 0 < n <= b["games"]
             for items, n in b["starters"]:
                 assert items and 0 < n <= b["games"]
+
+
+def test_start_leads_names_an_item_only_when_nearly_all_buyers_agree(monkeypatch):
+    """data/estimates/start_leads.py: 10+ buyers and 90%+ on one first Legendary; a bigger start counts for its parts."""
+    import importlib
+    import sys
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "data" / "estimates"))
+    for m in ("start_leads", "first_item_starts", "augment_starts"):
+        monkeypatch.delitem(sys.modules, m, raising=False)
+    sl = importlib.import_module("start_leads")
+    rows = [([1042, 1053], 3153)] * 9 + [([1042, 1053, 1036], 3153)] + [([1036, 1037], 6676)] * 8 + [([1036, 1037], 3031)] * 4
+    assert sl.leads(rows) == [[[1042, 1053], 3153, 10, 10]]
