@@ -263,17 +263,16 @@ describe("build engine", () => {
     expect(shop(800, 18, full, [2140])).toEqual([220000]);
     expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
-    // build not done (Nico 2026-12-06): each buy is charged what its gold would add later (the rest of the build, then Stat Bonuses).
-    // Ashe at 12: Wrath's 3 minutes still win; the parts tip then buys with the 300 gold left
-    expect(shop(800, 12, full.slice(0, 4))).toEqual([2140]);
+    // build not done: no elixir either (Nico's card 2026-12-24, "Only after full build"); Ashe at 12 had Elixir of Iron
+    // here while each buy was charged what its gold would add later
+    expect(shop(800, 12, full.slice(0, 4))).toEqual([]);
     // never a Stat Bonus before the build is done (Nico 2026-12-24: "App keeps recommending anvils instead of items"), also
     // where the simulator puts the next item at zero (Akali at 15)
     for (const who of ["Ashe", "Akali", "Ekko", "Qiyana"]) for (const lv of [9, 12, 15, 18]) for (const gold of [800, 1300, 2000])
       expect(shop(gold, lv, full.slice(0, 3), [], who), `${who} ${lv} ${gold}`).not.toContain(220000);
     expect(shop(800, 15, full.slice(0, 3), [], "Akali")).toEqual([]);
     const mid = plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items: full.slice(0, 4), gold: 800, level: 12, dead: true }, taken: [] }).tips;
-    expect(mid.find((t) => t.kind === "elixir")?.text).toMatch(/^Worth more now than its gold toward your build: buy Elixir of Wrath/);
-    expect(mid.filter((t) => t.kind === "buy").every((t) => !/\((\d+) gold\)/.test(t.text) || Number(/\((\d+) gold\)/.exec(t.text)![1]) <= 300)).toBe(true);
+    expect(mid.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(false);
     // Ahri at 12: her next item is worth more than any of them, so she saves
     expect(shop(1250, 12, full.slice(0, 4), [], "Ahri")).toEqual([]);
     // Soraka at 18 with her build done: the Stat Bonus, then Sorcery (her only elixir the simulator moves by 3% or more)
@@ -435,17 +434,34 @@ describe("build engine", () => {
     } finally { RULES.counterLast.on = true; RULES.enemyAnswers.on = true; row["3139"] = saved; }
   });
 
-  it("a Tear bought first keeps its slot when an elixir changes the item tip (tearEarly, fullBuildShop)", async () => {
+  it("a Tear bought first keeps its slot, and no elixir comes before the build is done (tearEarly, fullBuildShop)", async () => {
     const k2 = (await kindsJSON()) as Kinds;
     const ahri: OverlayChamp = { id: "Ahri", items: [item(6655), item(3003), item(3089)], laterSlots: [] };
     // four slots taken, none of them parts: the Tear takes the fifth, so one part still fits, never two
-    const p = plan({ champ: ahri, kinds: k2, picks, fit, game: { champ: "Ahri", items: [1056, 1036, 1028, 1004], enemies: [], gold: 1550, level: 18, dead: true }, taken: [] });
+    const p = plan({ champ: ahri, kinds: k2, picks, fit, game: { champ: "Ahri", items: [1056, 1036, 1028, 1004], enemies: [], gold: 1550, level: 15, dead: true }, taken: [] });
     const buys = p.tips.filter((t) => t.kind === "buy");
     expect(buys[0]?.item).toBe(3070);
-    expect(p.tips.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(true);
+    expect(p.tips.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(false);
     const parts = buys.reduce((n, t) => n + 1 + ((t as { also?: unknown }).also ? 1 : 0) + (/ and /.test(t.text) ? 1 : 0), 0);
     expect(4 + parts).toBeLessThanOrEqual(6);
   });
+
+  it("parts worth 1,600+ gold keep Next on their item even over boots (heldPartSticky, HELD_OVER_BOOTS)", async () => {
+    // Nico's Shaco game 2026-12-24: Haunting Guise and Fated Ashes (2,600 of Liandry's 3,000 gold) and Next said Sorcerer's Shoes
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds;
+    const shaco = champs.find((c) => c.id === "Shaco")!;
+    const enemies = ["Yorick", "Aurora", "Jinx", "Nami", "Blitzcrank"].map((e) => ({ champ: e, items: [], level: 10 }));
+    const at = (items: number[]) => plan({ champ: shaco, kinds: k2, picks, fit, game: { champ: "Shaco", items, enemies, gold: 900, level: 10, t: 540, dead: true }, taken: [] });
+    const bootsFirst = at([4005, 2503, 1001]);
+    expect(k2.boots).toContain(ownedId(itemId(bootsFirst.next[0].icon)));
+    const held = at([4005, 2503, 3147, 2508, 1001]);
+    expect(ownedId(itemId(held.next[0].icon))).toBe(6653);
+    expect(held.rules).toContain("heldPartSticky");
+    // a small part (Amplifying Tome, 400) leaves the boots first
+    const small = at([4005, 2503, 1052, 1001]);
+    expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));
+  }, 60_000);
 
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
@@ -1703,6 +1719,35 @@ describe("build engine", () => {
     expect(sells([2503, 6653, 3158, 3116, 3133, 6032], 11000)).toEqual([]);
     // parts of an item still on the path are never sold for room: buying that item uses them
     if (path.includes(3165)) expect(sells([2503, 6653, 3158, 3116, 3916, 3067], 11000)).toEqual([]);
+  }, 30_000);
+
+  it("a sell tip counts what the shop really pays back: Doran's items 40%, not 70% (sellValue)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    expect(k.sells?.["1056"]).toBe(160); // Doran's Ring: 400 gold, sells for 160
+    expect(k.sells?.["3177"]).toBeUndefined(); // Guardian's Blade: the usual 70% (665 of 950)
+    const brand = champs.find((x) => x.id === "Brand")!;
+    const at = (gold: number) => plan({ champ: brand, kinds: k, picks: p0, fit: null, game: { champ: "Brand", items: [2503, 6653, 3158, 3116, 3145, 1056], gold, t: 600 }, taken: [] });
+    const n0 = itemId(at(0).next[0].icon);
+    const cost = k.recipes[String(n0)][1];
+    const sells = (gold: number) => at(gold).tips.filter((t) => t.kind === "sell");
+    // 250 short: Doran's Ring pays 160, so no tip (at 70% it read as 280 and the tip promised the item)
+    expect(sells(cost - 250)).toEqual([]);
+    expect(sells(cost - 150)).toEqual([expect.objectContaining({ item: 1056 })]);
+  }, 30_000);
+
+  it("a full inventory keeps your only anti-heal part while an enemy heals a lot: a starter goes first", async () => {
+    // Nico's Morgana 2026-12-24: "sell Oblivion Orb" with Janna healing 38.7k; a part's Grievous Wounds is the full item's
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const morgana = champs.find((x) => x.id === "Morgana")!;
+    const items = [2503, 6653, 3089, 3916, 3112, 3020];
+    const sells = (enemies: { champ: string; items: number[] }[]) =>
+      plan({ champ: morgana, kinds: k, picks: p0, fit: null, game: { champ: "Morgana", items, gold: 2300, t: 1050, enemies }, taken: [] }).tips.filter((t) => t.kind === "sell").map((t) => t.item);
+    const foes = (healer: string) => [healer, "Garen", "Lux", "Ashe", "Malphite"].map((champ) => ({ champ, items: [] }));
+    expect(sells(foes("Janna"))).toEqual([3112]);
+    // with no healer the cheaper part goes, as before
+    expect(sells(foes("Annie"))).toEqual([3916]);
   }, 30_000);
 
   // Nico 2026-12-06 (Morgana): "only sell tear if it doesn't build into anything".
