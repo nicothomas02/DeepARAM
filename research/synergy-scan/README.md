@@ -44,3 +44,9 @@ With both patches pooled, 521 of 18,079 champion and augment plans change (3.5% 
 
 Limits: items are the ones held at game end and win rates are correlations. The same bias on both patches would repeat
 too; buying within one slot of each other is the guard against late items looking better.
+
+**Item ids fixed (2026-12-23).** Hubris and Sword of Blossoming Dawn were keyed by Mayhem's ids (126697, 124011) in the
+points file, so the rule never saw them. With base ids, on the 12-23 stats: 248 swaps scored, +2.73 [2.25, 3.20], better in
+92%, control +0.38. The 18 swaps with either item are all better (15 to Sword of Blossoming Dawn, +2.4; 3 away from Hubris,
++3.6). 548 of 18,080 plans change, up from 524. Rite of Ruin still has no rows, on
+purpose: only 4 champions build it in 2% or more of games without the augment, so there's no usual win rate to compare with.
