@@ -224,6 +224,18 @@ test("the Simulator's top Random fights a random champion, and Patch and Fight l
   await expect(frame.getByRole("button", { name: "Pause" }).or(frame.getByRole("button", { name: "Play" }))).toBeVisible();
 });
 
+// 2026-12-23 sweep: Your team's and Enemy team's tables under a team fight's result line up column by column (each
+// table used to size its own columns, so at 2v2 the two tables' columns sat apart).
+test("Simulator 2v2: both teams' tables have the same column widths", async ({ page }) => {
+  await page.goto("/simulator?size=2");
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#foeTable tr").nth(2)).toBeAttached({ timeout: 60_000 });
+  const widths = (id: string) => frame.locator(`#${id} tr:first-child th`).evaluateAll((ths) => ths.map((th) => Math.round(th.getBoundingClientRect().width)));
+  const same = async () => JSON.stringify(await widths("allyTable")) === JSON.stringify(await widths("foeTable"));
+  await expect.poll(same).toBe(true);
+  expect((await widths("allyTable")).length).toBeGreaterThan(4);
+});
+
 // 2026-12-23 sweep: the replay legend's R swatch was empty on the site, because the frame look (Embed.tsx) sets --r as
 // its corner radius, which replaced the page's own --r colour. Every Q/W/E/R swatch has a colour.
 test("the 1v1 replay legend colours every ability swatch, R included", async ({ page }) => {
@@ -591,6 +603,8 @@ test("Team shapes: Simulate loads a popular team of that shape as Your team in t
 // Nico 2026-12-23: the team page's champion slots were plain dropdowns of 170 names. Now each is a box to type in: a
 // name or a nickname ("mf", "kaisa"), arrows or a tap to pick, Escape or leaving the box keeps the champion it had.
 test("Simulator team page: type a name or nickname to pick a champion", async ({ page }) => {
+  // Three 5v5 fights run on the way (about 50 s alone): two parallel workers pushed it past the default 60 s.
+  test.setTimeout(120_000);
   await page.goto("/simulator?size=5");
   const frame = page.frameLocator('iframe[src*="team.html"]');
   await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
