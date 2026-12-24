@@ -2542,7 +2542,8 @@ void PlanRun::next_order() {
         if (bootIds.has(iid(it)) || ref_index(nonBoot, it) != 0 || aug_pulled(iid(it))) continue;
         Arr nb;
         for (const Val& x : next) if (!bootIds.has(iid(x))) nb.push_back(x);
-        const double slot = n + ref_index(nb, it) + 1;
+        // its slot counts every finished Legendary you own (a first buy or the Weapon of Destiny item still fills a slot)
+        const double slot = finished + ref_index(nb, it) + 1;
         if (slot < SKIPPED_RESCORE_SLOT) continue;
         Val row;
         double rowSlot = -INF;
@@ -2553,11 +2554,29 @@ void PlanRun::next_order() {
         Ids inBuild;
         for (const Val& x : build) inBuild.push_back(owned_id(iid(x)));
         const double self = owned_id(iid(it));
+        // never a crit item the crit rules swap out (critBlocked), never the other damage type once your finished items
+        // commit to one (stickToType's commitment)
+        std::string commit;
+        {
+          bool elig = rule("stickToType") && picks.truthy() && !picked.get("style").truthy();
+          for (double a : taken) if (TO_AP.has(a) || TO_AD.has(a) || is_transmute(a)) elig = false;
+          std::vector<std::string> types;
+          if (elig) for (double i : owned.list()) {
+            if (cost(i) < 2000 || bootIds.has(i)) continue;
+            const std::string p = pure(i);
+            if (!p.empty()) types.push_back(p);
+          }
+          bool all = types.size() >= 2;
+          for (const auto& x : types) if (x != types[0]) { all = false; break; }
+          if (all) commit = types[0];
+        }
         Val best;
         double bestDs = -INF;
         for (const Val& o : each(js::coalesce(row.get("items"), Val::arr()))) {
           const double id = owned_id(iid(o));
           if (owned.has(id) || std::find(inBuild.begin(), inBuild.end(), id) != inBuild.end() || bootIds.has(id) || cost(id) < 2000) continue;
+          if (crit_blocked(id)) continue;
+          if (!commit.empty() && !pure(id).empty() && pure(id) != commit) continue;
           bool cl = false;
           for (double x : owned.list()) if (x != id && x != self && rules.clash(x, id)) cl = true;
           for (double x : inBuild) if (x != id && x != self && rules.clash(x, id)) cl = true;
