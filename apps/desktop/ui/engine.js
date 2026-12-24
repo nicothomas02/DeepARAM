@@ -183,6 +183,7 @@ var DeepEngine = (() => {
     mustHave: () => mustHave,
     nearTies: () => nearTies,
     nicheSignals: () => nicheSignals,
+    noAttackers: () => noAttackers,
     offerWeightsFor: () => offerWeightsFor,
     ownBuild: () => ownBuild,
     ownedId: () => ownedId,
@@ -38746,6 +38747,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
     enemyAnswers: { source: "data", on: true, why: "A rare item whose real-game buyers face one kind of enemy team is a real swap for its card item when this game's enemies are that team (Nico 2026-12-11: rare high-win-rate items that pay off vs one kind of enemy go in game, not on the card). Per champion: web/src/data/enemy-answers.json, from research/rare-items/circumstances.py (same-role owner-archive buyers vs each champion's own players: enemy magic damage share z 3+ and +3 pts -> Vs magic damage, enemy marksmen z 3+ -> Vs auto attacks, enemy tanks z 3+ -> Vs high health), real games clearly ahead of the card item overall (1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages, marksmen or tanks; research/rare-items/cond_sim.py). 33 answers on 27 champions, e.g. Kai'Sa Banshee's Veil for Horizon Focus vs magic (simulator +2.2), Quinn Randuin's Omen for Rapid Firecannon vs marksmen (+5.8), Trundle Lord Dominik's for Spirit Visage vs tanks (+4.1). No per-champion picks (Nico: his notes are observations to test). dataVeto still stops a swap the champion's own real games clearly disfavour. The swap takes the card item's place." },
     rolePairs: { source: "data", on: true, why: "Two items one champion's players treat as either-or don't share a path (Nico 2026-12-10: 'items that are typically bought at certain slot or is mutually exclusive with another ... like stormrazor or yuntal on Zeri first, or Ahri starting blackfire or luden'; card 2026-12-10, 'Block unless clearly better'). Pairs: web/src/data/role-pairs.json (research/role-subs/flag.py: same stat kind, median buy slots within one, and built together by a champion's players under 35% as often as chance, pooled within champion over the archive's 12,490 players: 41 pairs, e.g. Mortal Reminder / Lord Dominik's 9 vs 124 expected, Moonstone / Luden's 16 vs 54) plus the role substitutes (item-substitutes.json, Blackfire / Luden's). A champion whose own players combine a pair (2+ holders, 80%+ of chance) is exempt, and so is an item a held augment quests for or upgrades (Wooglet's Witchcap's Rabadon's). With one item of a pair owned or earlier in the path, the later unbought one gives way to that slot's next option that fits (its slot row's alternatives, then the champion's later items), unless the champion's real games clearly favour it over that option (scoreBeats with dataVeto's margin: more than DATA_VETO_MARGIN points plus twice the combined standard error; the leads are over all the champion's games, not games that already hold the pair's other item, and with AramHex's sample sizes a 0.1-point gap already clears two standard errors, so the margin keeps small leads from undoing the pair rule). Replay of 56,730 archived moments on engine 1.4.99: 4.0% of paths held a pair; site cards Kayle (Guinsoo's + Shadowflame), Nunu and Rumble (Riftmaker + Stormsurge)." },
+    allyBuffUsers: { source: "data", on: true, why: "An item that gives you and the ally you heal or shield attack speed and on-hit damage (item text: Ardent Censer) comes after the one that gives ability power and haste (Staff of Flowing Water) while nobody on the team, you included, fights with attack speed or crit items (Nico 2026-12-24: 'Sometimes app recommends ardent censer over staff of flowing water even when no one in team benefits from attack speed/on-hits'); if only the attack one is planned, the other takes its place when the champion's own lists have it. Judged by what each teammate finished (attackerCount), never by champion: it waits until all of them have a finished legendary. Recorded games, first of the two bought, same champion, gold lead, minute and slot: Ardent minus Staff -14 +- 12 pts with no such teammate, -1 +- 7 with one, +15 +- 13 with two or more; following this rule +7 +- 5, same direction in even and odd games and on old and new patches. Simulator, one ally's gain: attack builds +46 damage per second from Ardent's buff against +18 from Staff's, AP builds +16 against +45. With one or more attackers the plan stays as the champion's data has it." },
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
@@ -40432,6 +40434,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     if (!x || !y) return false;
     return x.score - y.score > margin + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
   }
+  var ATTACK_BUFF = 3504;
+  var CASTER_BUFF = 6616;
+  function noAttackers(team, k) {
+    const legs = (e) => (e.items ?? []).some((i) => (k.recipes[ownedId(i)]?.[1] ?? 0) >= 2e3 && !k.boots.includes(base2(ownedId(i))));
+    return team.length > 1 && team.every(legs) && attackerCount(team, k, () => []) === 0;
+  }
   var ROLE_PAIRS = role_pairs_default;
   var pairKey = (a, b) => `${Math.min(base2(a), base2(b))}-${Math.max(base2(a), base2(b))}`;
   var ROLE_SET = new Set(ROLE_PAIRS.pairs.map(([a, b]) => pairKey(a, b)));
@@ -41747,6 +41755,38 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         rest = path.slice(coreItems.length);
         const at = (it) => order.get(itemId(it.icon)) ?? Infinity;
         next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
+      }
+    }
+    if (RULES.allyBuffUsers.on && k && noAttackers([{ champ: game.champ, items: game.items }, ...game.allies ?? []], k)) {
+      const at0 = (id) => path.findIndex((it) => !isOwned(it) && ownedId(itemId(it.icon)) === id);
+      const a = at0(ATTACK_BUFF), c = at0(CASTER_BUFF);
+      let changed = false;
+      if (a >= 0 && c > a) {
+        const x = path[a], y = path[c], ox = order.get(itemId(x.icon)), oy = order.get(itemId(y.icon));
+        path[a] = y;
+        path[c] = x;
+        if (ox !== void 0) order.set(itemId(y.icon), ox);
+        else order.delete(itemId(y.icon));
+        if (oy !== void 0) order.set(itemId(x.icon), oy);
+        else order.delete(itemId(x.icon));
+        changed = true;
+      } else if (a >= 0 && c < 0 && !owned.has(CASTER_BUFF)) {
+        const x = path[a];
+        const cands = [...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...champ?.rest ?? [], ...champ?.full ?? [], ...champ?.later ?? [], ...(champ?.laterSlots ?? []).flatMap((r) => r.items)];
+        const y = cands.find((it) => !!it?.icon && ownedId(itemId(it.icon)) === CASTER_BUFF);
+        if (y && !path.some((p, n) => n !== a && rules.clash(itemId(p.icon), itemId(y.icon)))) {
+          const ox = order.get(itemId(x.icon));
+          path[a] = y;
+          if (ox !== void 0) order.set(itemId(y.icon), ox);
+          changed = true;
+        }
+      }
+      if (changed) {
+        coreItems = path.slice(0, coreItems.length);
+        rest = path.slice(coreItems.length);
+        const at = (it) => order.get(itemId(it.icon)) ?? Infinity;
+        next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
+        applied("allyBuffUsers");
       }
     }
     if (RULES.firstBuys.on && !finished && !timing.length && next[0] && !FIRST_BUYS.has(ownedId(itemId(next[0].icon)))) {

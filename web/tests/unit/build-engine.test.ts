@@ -88,7 +88,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, noAttackers, enemyAnswers, shieldCount, enemyStats, hasFightStats } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 import buySlot from "@/data/item-buy-slot.json";
 
@@ -2377,6 +2377,37 @@ describe("build engine", () => {
     expect(ids(p.path).map((i) => i % 10000)).not.toContain(6655);
     RULES.rolePairs.on = false;
     try { expect(rolePair("Seraphine", 6617, 6655)).toBe(false); } finally { RULES.rolePairs.on = true; }
+  }, 60_000);
+
+  it("plans the ability power buff before the attack speed one while nobody on the team attacks (allyBuffUsers, Nico 2026-12-24)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds;
+    const pk = (await picksJSON()) as Picks;
+    const ARDENT = 3504, STAFF = 6616;
+    const casters = [{ champ: "Ahri", items: [3089, 3157] }, { champ: "Lux", items: [6655] }, { champ: "Leona", items: [3068] }, { champ: "Darius", items: [3053] }];
+    const withJinx = [...casters.slice(0, 3), { champ: "Jinx", items: [3031, 3094] }];
+    const noItemYet = [...casters.slice(0, 3), { champ: "Jinx", items: [] }];
+    expect(noAttackers([{ champ: "Nami", items: [6617] }, ...casters], k)).toBe(true);
+    expect(noAttackers([{ champ: "Nami", items: [6617] }, ...withJinx], k)).toBe(false);
+    expect(noAttackers([{ champ: "Nami", items: [6617] }, ...noItemYet], k)).toBe(false); // nobody is judged by class
+    expect(noAttackers([{ champ: "Nami", items: [] }, ...casters], k)).toBe(false);
+    expect(noAttackers([{ champ: "Nami", items: [6617] }], k)).toBe(false); // allies unknown
+    let changed = 0;
+    for (const c of champs) {
+      const path = (items: number[], allies: { champ: string; items: number[] }[]) => ids(plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items, level: 13, allies: allies.map((a) => ({ ...a, level: 13 })) }, taken: [] }).path);
+      const off = <T,>(f: () => T): T => { RULES.allyBuffUsers.on = false; try { return f(); } finally { RULES.allyBuffUsers.on = true; } };
+      const planned = off(() => path([], []));
+      if (!planned.includes(ARDENT)) continue;
+      const first = planned.find((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && i !== ARDENT && i !== STAFF)!;
+      const p = path([first], casters), a = p.indexOf(ARDENT), s = p.indexOf(STAFF);
+      if (a >= 0 && s >= 0) expect(s, c.id).toBeLessThan(a);
+      if (p.join() !== off(() => path([first], casters)).join()) changed++;
+      // with an attacker on the team, or a teammate not read yet, the plan is the champion's own
+      for (const team of [withJinx, noItemYet]) expect(path([first], team), c.id).toEqual(off(() => path([first], team)));
+      // an owned Ardent Censer stays
+      expect(path([first, ARDENT], casters), c.id).toContain(ARDENT);
+    }
+    expect(changed).toBeGreaterThan(5);
   }, 60_000);
 
   it("buying the Weapon of Destiny item the path put first doesn't count as skipping the path's first item (destinyFirst, ownedReplan: Akshan)", async () => {

@@ -811,6 +811,7 @@ struct PlanRun {
   void path_order();
   void owned_in_path();
   void role_pairs();
+  void ally_buffs();
   Arr give_way(const Arr& items);
   void first_buys();
   void tear_and_bought();
@@ -2957,6 +2958,72 @@ void PlanRun::role_pairs() {
   }
 }
 
+/** TS noAttackers: nobody on the team (you included) fights with attack speed or crit items; false while a teammate has
+ *  no finished legendary. */
+static bool no_attackers(const Arr& team, const Val& k) {
+  NumSet boots;
+  for (const Val& b : each(k.get("boots"))) boots.add(b.num());
+  for (const Val& e : team) {
+    bool leg = false;
+    for (double i : ids(e.get("items")))
+      if (js::coalesce(k.get("recipes").get(owned_id(i)).get(1), Val(0)).num() >= 2000 && !boots.has(base(owned_id(i)))) { leg = true; break; }
+    if (!leg) return false;
+  }
+  return team.size() > 1 && attacker_count(Val(team), k, Val()) == 0;
+}
+
+// Ally buffs (allyBuffUsers): with no attacker on the team, the attack-speed buff (Ardent Censer) goes behind the ability
+// power one (Staff of Flowing Water), or gives it its place.
+void PlanRun::ally_buffs() {
+  constexpr double ATTACK_BUFF = 3504, CASTER_BUFF = 6616;
+  if (!(rule("allyBuffUsers") && k.truthy())) return;
+  Arr team{Val::obj({{"champ", game.get("champ")}, {"items", game.get("items")}})};
+  append(team, game.get("allies"));
+  if (!no_attackers(team, k)) return;
+  auto at0 = [&](double id) {
+    for (size_t i = 0; i < path.size(); ++i) if (!is_owned(path[i]) && owned_id(iid(path[i])) == id) return static_cast<int>(i);
+    return -1;
+  };
+  const int a = at0(ATTACK_BUFF), c = at0(CASTER_BUFF);
+  bool changed = false;
+  auto slot_of = [&](const Val& it) {
+    const double* p = order.find(iid(it));
+    return p ? std::optional<double>(*p) : std::nullopt;
+  };
+  if (a >= 0 && c > a) {
+    const Val x = path[static_cast<size_t>(a)], y = path[static_cast<size_t>(c)];
+    const auto ox = slot_of(x), oy = slot_of(y);
+    path[static_cast<size_t>(a)] = y;
+    path[static_cast<size_t>(c)] = x;
+    if (ox) order.set(iid(y), *ox); else order.erase(iid(y));
+    if (oy) order.set(iid(x), *oy); else order.erase(iid(x));
+    changed = true;
+  } else if (a >= 0 && c < 0 && !owned.has(CASTER_BUFF)) {
+    const Val x = path[static_cast<size_t>(a)];
+    Arr cands;
+    for (const Val& r : each(slotRows)) { cands.push_back(r.get("it")); append(cands, r.get("alts")); }
+    append(cands, champ.get("rest"));
+    append(cands, champ.get("full"));
+    append(cands, champ.get("later"));
+    for (const Val& r : each(champ.get("laterSlots"))) append(cands, r.get("items"));
+    Val y;
+    for (const Val& it : cands) if (it.truthy() && it.get("icon").truthy() && owned_id(iid(it)) == CASTER_BUFF) { y = it; break; }
+    bool ok = y.truthy();
+    if (ok) for (size_t n = 0; n < path.size(); ++n) if (static_cast<int>(n) != a && rules.clash(iid(path[n]), iid(y))) { ok = false; break; }
+    if (ok) {
+      const auto ox = slot_of(x);
+      path[static_cast<size_t>(a)] = y;
+      if (ox) order.set(iid(y), *ox);
+      changed = true;
+    }
+  }
+  if (!changed) return;
+  coreItems = slice(path, 0, static_cast<double>(coreItems.size()));
+  rest = slice(path, static_cast<double>(coreItems.size()));
+  next = slice(open_sorted([this](const Val& it) { return order_at(it); }), 0, 2);
+  applied("allyBuffUsers");
+}
+
 // First buys (firstBuys): an item players buy as their first legendary 80%+ of the time is Next while you have none.
 void PlanRun::first_buys() {
   if (!(rule("firstBuys") && !finished && timing.empty() && !next.empty() && next[0].truthy() && !FIRST_BUYS.has(owned_id(iid(next[0]))))) return;
@@ -4428,6 +4495,7 @@ Val plan(const Val& input) {
   p.path_order();
   p.owned_in_path();
   p.role_pairs();
+  p.ally_buffs();
   p.first_buys();
   p.tear_and_bought();
   p.situ();
