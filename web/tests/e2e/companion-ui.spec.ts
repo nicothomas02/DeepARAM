@@ -251,6 +251,14 @@ test.describe("companion screen, read by a pretend player", () => {
     await expect(page.locator("#quick")).not.toContainText("Start");
     // and nothing else tells you to buy at the same time
     expect(await page.locator("#items .deadshop, #items .do.gold, #items .cue[data-buy], #items .parts").count(), "a second buy list beside the start").toBe(0);
+    // the start leads into this game's first item, which isn't always the build's usual one (Nico 2026-12-24: Jinx showed
+    // Serrated Dirk with Yun Tal next)
+    const jinx = (await (await page.request.get(`${baseURL}/data/overlay.json`)).json()).champions.find((c: { id: string }) => c.id === "Jinx");
+    const itemOf = (u: string | null) => Number(/(\d+)\.png/.exec(u ?? "")?.[1]) % 10000;
+    const next = itemOf(await page.locator("#items .slot.nx > img").first().getAttribute("src"));
+    const led = (jinx.startByFirst ?? []).find((x: { first: number }) => x.first === next)?.start ?? jinx.start;
+    expect(await start.locator("img").evaluateAll((els) => els.map((e) => e.getAttribute("src"))).then((l) => l.map(itemOf)), "start for the item bought first")
+      .toEqual(led.map((x: { icon: string }) => itemOf(x.icon)));
     // the other starts under it (Nico 2026-12-24): not the one above again, best score first like the
     // item lists ("should still sort by DeepScore like full items do"), and nothing in the list counts as something the screen says to buy
     const others = page.locator("#items .starts .rk");

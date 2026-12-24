@@ -1703,7 +1703,7 @@
     nextNames = p.next.slice(0, 2).map((x) => x.name).filter(Boolean);
     // The blue Start box is up: it already says what your first gold buys, so nothing else tells you to buy (all 60 of
     // the last recorded games opened with two lists that 1,400 gold can't both pay for, 2026-12-22).
-    const start = startBox(champ, k, p.path);
+    const start = startBox(champ, k, p.path, p.next);
     // Dead, shop open: exactly what to buy with your gold toward the next item, icons only. The whole item if your
     // parts make up the rest, else its missing parts.
     // Ornn alive with Living Forge ready: the same box, one item (one per forge)
@@ -2020,11 +2020,19 @@
   // "starting items were still too small and could be confused for components showing before purchased"): big icons
   // with their names in a blue box labelled Start, unlike the green Buy now box. The first augment can change the
   // start (Upgrade Stormsurge: Hextech Alternator), and extra gold goes on the first item's parts (engine goldFill).
-  /** @param {any} champ @param {any} k @param {CompNamed[]} path */
-  function startBox(champ, k, path) {
+  // The start leads into the item bought first: when this game's plan opens with another item than the build's usual one
+  // (Jinx: Yun Tal, not The Collector), its own start shows (feed startByFirst; Nico 2026-12-24, Ashe: "doesn't match with
+  // Yun Tal").
+  /** @param {any} champ @param {any} k @param {CompNamed[]} path @param {CompNamed[]} next */
+  function startBox(champ, k, path, next) {
     const g = /** @type {CompGame} */ (game);
     if (!champ || bought(g) || (g.t ?? 0) >= 180) return "";
-    const b = (champ.builds ?? []).length > 1 ? { ...champ, ...champ.builds[0] } : champ;
+    const usual = (champ.builds ?? []).length > 1 ? { ...champ, ...champ.builds[0] } : champ;
+    const ids = (/** @type {CompNamed[] | undefined} */ xs) => (xs ?? []).map((x) => itemId(x.icon ?? "") % 10000);
+    const opens = ids([...(next ?? []), ...path]).find((i) => !(k?.boots ?? []).includes(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000);
+    /** @type {{ first: number, start: CompNamed[] } | undefined} */
+    const led = ids(usual.start).join() === ids(champ.start).join() ? (champ.startByFirst ?? []).find((/** @type {{ first: number }} */ x) => x.first === opens) : undefined;
+    const b = led ? { ...usual, start: led.start } : usual;
     /** @type {{ start: CompNamed[], augment: number | null, rich?: boolean, filled?: boolean }} */
     const st = E.startFor ? E.startFor(b, getTaken(g), g.gold, k) : { start: b.start ?? [], augment: null };
     if (!st.start.length) return "";

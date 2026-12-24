@@ -117,6 +117,9 @@ export type QuickBuild = {
   augmentStarts?: { augment: number; start: Named[]; toward?: number }[];
   /** Starts above the starting gold, best first: the engine's startFor takes the first you can afford (Debonair). */
   richStarts?: { start: Named[]; cost: number }[];
+  /** The default build's start when the app opens it with another of its items (first = item id), where that start
+   *  differs: Jinx with Yun Tal first starts B. F. Sword, not The Collector's Serrated Dirk (Nico 2026-12-24). */
+  startByFirst?: { first: number; start: Named[] }[];
   /** The champion's starts from the page's Starter items list with their DeepScore, best first (Nico 2026-12-24: "can
    *  app show other starting item options in list before buying it in game?"). The apps list the ones you can afford
    *  under the Start box and say which build item each leads into. augment = its
@@ -346,6 +349,14 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
     ?? (rec ? { ...pieces(rec.core, rec.start, rec.situational, rec.rush, rec.augmentSwaps), augments: augsOf() } : undefined)
     ?? builds[0] ?? { ...pieces(p.core[0], p.cardStart, p.situational, p.rush, p.augmentSwaps), augments: augsOf() };
   const { start, items, rest, full, later, laterSlots, situational, rush, augments } = first;
+  // only for the start they were chosen against (a tab that isn't the card's own build has its own)
+  const mainStart = rec ? rec.start : p.cardStart;
+  const startByFirst = mainStart && mainStart.items.join() === start.map((x) => x.id).join()
+    ? (rec ? rec.startByFirst : p.startByFirst).flatMap((x) => {
+        const its = x.start.items.flatMap((i) => named(i) ?? []);
+        return its.length === x.start.items.length ? [{ first: x.first % 10000, start: its }] : [];
+      })
+    : [];
   return [
     {
       id,
@@ -382,6 +393,7 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
       ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),
       ...(augStarts.length ? { augmentStarts: augStarts } : {}),
       ...(rich.length ? { richStarts: rich } : {}),
+      ...(startByFirst.length ? { startByFirst } : {}),
       ...(startOptions.length ? { startOptions } : {}),
       ...(rareStart?.start.length === 2 ? { rareStart } : {}),
     },
