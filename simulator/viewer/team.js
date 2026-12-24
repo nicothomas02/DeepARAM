@@ -608,11 +608,17 @@
       if (head) for (const th of Array.from(head.cells)) th.style.width = "";
       const was = t.style.width;
       t.style.width = "auto";
+      t.style.minWidth = "";
       for (const row of Array.from(t.rows)) Array.from(row.cells).forEach((c, i) => { widest[i] = Math.max(widest[i] || 0, c.getBoundingClientRect().width); });
       t.style.width = was;
     }
     if (!widest.some((w) => w > 0)) return; // not on screen yet
-    for (const t of tables) if (t.rows[0]) Array.from(t.rows[0].cells).forEach((th, i) => { th.style.width = Math.ceil(widest[i] || 0) + "px"; });
+    const sum = widest.reduce((a, w) => a + Math.ceil(w), 0);
+    for (const t of tables) {
+      // On a phone the tables are wider than their box and scroll: the least width keeps every column its width.
+      t.style.minWidth = sum + "px";
+      if (t.rows[0]) Array.from(t.rows[0].cells).forEach((th, i) => { th.style.width = Math.ceil(widest[i] || 0) + "px"; });
+    }
   }
   // Late web fonts and the site's frame look change the text's width: measure again.
   const shown = () => $("allyTable").rows.length > 0;
