@@ -38709,7 +38709,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.143";
+  var ENGINE_VERSION = "1.4.144";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -38750,6 +38750,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
     sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
     jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
+    critCapPath: { source: "data", on: true, why: `critCap's swap for the card core's unbought crit items, which it never reached (critCap only walks the later slots). At 100%+ live crit (not ahead: a core Infinity Edge still pays when it would only land past 100%), each gives way to the champion's best non-crit later option the same way (augment pull, then kit match, then the data's order), never one the path holds or one that clashes. Not on a path a style switch re-planned: its later options are the card style's (Shaco's switch to crit got Nashor's Tooth), so it keeps its crit item. Champions in the simulator's overcap table keep critOvercapWorth (Mayhem turns crit past 100% into adaptive force, so their crit items there still pay in the simulator). All-player replay 2026-12-24 (102 16.24 games, 5,387 completed-item buys): 23 moments where the app's next was a crit item at 100%+ crit, 21 of them overcap-table champions; Draven's core Essence Reaver after Collector, Rapid Firecannon and Infinity Edge with Jeweled Bracelet now gives way to Bloodthirster (he bought Axiom Arc); 1 of 5,387 moments changes (Nico 2026-12-22: "Overcapped crit").` },
     critOvercapWorth: { source: "assumption", on: true, why: `Past 100% crit, every unbought crit item in the path (core included) competes for the swap: as many as would land past 100% give way, picking those whose non-crit swap gains most in the simulator; one whose swap loses stays (Nico approved 2026-11-28: "allow overcapping if it's worth it", "compare all crit items before making decision"). Simulator mean DPS of each crit build's path with It's Critical, each crit item vs each non-crit later option (research/crit-overcap/overcap_table.py); a swap must gain 2%+ and keep burst (short-fight DPS) and time alive within 1% (Nico 2026-11-29: items count for more than damage per second; range and move speed aren't valued, the simulator has no kiting): 93 of 121 crit items keep; Infinity Edge and Lord Dominik's keep, Navori stays on Xayah and Sivir, Runaan's gives way on Yunara and Zeri. Must-haves compete too (50%+ of players hold them, mostly without a crit augment). Estimated: kit math.` },
     critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not champions whose own passive also turns extra crit into AD (Yasuo, Yone: the wiki's conversion text, data/wiki/kit_lists.py). Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
     skillSplits: { source: "data", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). One bar for every split (Nico 2026-11-29, rules audit): a split ships only where it beats the champion's best standard order beyond luck (z >= 2) at both level 10 and level 15 in the regular ARAM cross-check (800+ games each); only these two pass. Azir, Soraka, Dr. Mundo, Ashe, Rumble, Kha'Zix, Sona, Vayne and Smolder were dropped (within luck or about even). Shown as estimated." },
@@ -40886,6 +40887,30 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       }
       if (over > done) applied("critOvercapWorth");
     }
+    if (!overcapTable && !picked.style && k && RULES.critCap.on && RULES.critCapPath.on && critNow >= 0.995 && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+      const isCrit = (it) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
+      const synergy = (it) => {
+        const w = RULES.whyBest.on ? whyBest(itemId(it.icon), game.champ, it.name, taken, whyData, profiles, champ?.typeShare)?.kind : void 0;
+        return (w === "augment" ? 4 : w === "kit" ? 2 : 0) + (isCrit(it) ? 0 : 1);
+      };
+      const ls = champ?.laterSlots ?? [];
+      const list = [...ls.flatMap((s) => s.items), ...champ?.later ?? []];
+      for (let j = 0; j < build.length; j++) {
+        const it = build[j];
+        if (!it?.icon || owned.has(itemId(it.icon)) || !isCrit(it)) continue;
+        const ids = build.map((x) => itemId(x.icon));
+        const others = ids.filter((_, x) => x !== j);
+        const better = list.filter((x, n) => x?.icon && !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n && !ids.includes(itemId(x.icon)) && !owned.has(itemId(x.icon)) && ![...owned, ...others].some((o) => rules.clash(o, itemId(x.icon)))).map((x, n) => ({ x, n })).sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n)[0]?.x;
+        if (!better) continue;
+        build[j] = better;
+        const row = slotRows?.find((r) => r.it === it || itemId(r.it.icon) === itemId(it.icon));
+        if (row) {
+          row.alts = [it, ...row.alts.filter((x) => itemId(x.icon) !== itemId(better.icon))].slice(0, 2);
+          row.it = better;
+        }
+        applied("critCapPath");
+      }
+    }
     const typeWhy = /* @__PURE__ */ new Map();
     if (RULES.stickToType.on && k && picks && !picked.style && !taken.some((a) => TO_AP.has(a) || TO_AD.has(a) || TRANSMUTE[a])) {
       const tg = (i) => k.items[String(i)] ?? [];
@@ -42243,7 +42268,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "c5c82eb6b96b";
+  var hash = "54b9d29c340e";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

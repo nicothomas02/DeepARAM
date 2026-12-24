@@ -2504,6 +2504,33 @@ describe("crit cap (critCap)", () => {
     expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
   });
 
+  it("swaps a card-core crit item too at 100% live crit, never only ahead (critCapPath)", async () => {
+    // All-player replay 2026-12-24: Draven at 100% crit (Collector, Rapid Firecannon, Infinity Edge, Jeweled Bracelet)
+    // was told to buy his core Essence Reaver; critCap only walks the later slots
+    const { plan } = await import("@/lib/engine/build-engine");
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "KogMaw",
+      skills: ["Q", "E", "W"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }, { name: "Infinity Edge", icon: icon(3031) }],
+      laterSlots: [{ slot: 1, items: [{ name: "Lord Dominik's Regards", icon: icon(3036), deepScore: 70 }, { name: "Bloodthirster", icon: icon(3072), deepScore: 66 }] }],
+    };
+    const kinds = {
+      champions: { KogMaw: 0.1 },
+      items: { "3031": ["ad", "crit"], "3036": ["ad"], "3072": ["ad"], "3032": ["ad", "crit", "as"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "3036": ["Lord Dominik's Regards", 3100, []], "3072": ["Bloodthirster", 3400, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    const at = (crit: number, taken: number[] = []) => plan({ champ, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006, 3032], stats: [crit, 1.5, 0], level: 13 }, taken } as never);
+    expect(at(0.6).path.map((x) => x.name)).toContain("Infinity Edge");
+    const capped = at(1);
+    expect(capped.path.map((x) => x.name)).not.toContain("Infinity Edge");
+    expect(capped.path.map((x) => x.name)).toEqual(expect.arrayContaining(["Lord Dominik's Regards", "Bloodthirster"]));
+    expect(capped.rules).toContain("critCapPath");
+    // only ahead (75% live with a crit augment): a core Infinity Edge still pays
+    expect(at(0.75, [1047]).path.map((x) => x.name)).toContain("Infinity Edge");
+  });
+
   it("looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)", async () => {
     const { plan } = await import("@/lib/engine/build-engine");
     const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;

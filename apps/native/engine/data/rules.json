@@ -149,6 +149,11 @@
   "on": true,
   "why": "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')."
  },
+ "critCapPath": {
+  "source": "data",
+  "on": true,
+  "why": "critCap's swap for the card core's unbought crit items, which it never reached (critCap only walks the later slots). At 100%+ live crit (not ahead: a core Infinity Edge still pays when it would only land past 100%), each gives way to the champion's best non-crit later option the same way (augment pull, then kit match, then the data's order), never one the path holds or one that clashes. Not on a path a style switch re-planned: its later options are the card style's (Shaco's switch to crit got Nashor's Tooth), so it keeps its crit item. Champions in the simulator's overcap table keep critOvercapWorth (Mayhem turns crit past 100% into adaptive force, so their crit items there still pay in the simulator). All-player replay 2026-12-24 (102 16.24 games, 5,387 completed-item buys): 23 moments where the app's next was a crit item at 100%+ crit, 21 of them overcap-table champions; Draven's core Essence Reaver after Collector, Rapid Firecannon and Infinity Edge with Jeweled Bracelet now gives way to Bloodthirster (he bought Axiom Arc); 1 of 5,387 moments changes (Nico 2026-12-22: \"Overcapped crit\")."
+ },
  "critOvercapWorth": {
   "source": "assumption",
   "on": true,
