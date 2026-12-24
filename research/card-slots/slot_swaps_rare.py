@@ -91,10 +91,12 @@ paired = []
 path = "web/src/data/card-slot-swaps.json"
 cur = json.load(open(path))
 aug_led = lambda role, i: ((led.get(f"{role}:{i}") or {}).get("led_share") or 0) >= 0.4
-DDC = json.load(open(sorted(glob.glob("web/public/assets/dd/*/data/en_US/champion.json"))[-1]))["data"]
-TAG = {int(v["key"]): v["tags"][0] for v in DDC.values()}
+# item-circumstances.json is keyed by the champion's measured build style (AP / AD / Tank: champion-styles.json, written
+# beside it by circumstances.py), not Riot's class tag; looked up by tag, non-tanks only ever got the All pool (fixed
+# 2026-12-24)
+STYLE = json.load(open("research/rare-items/champion-styles.json"))
 def circ(cid, i):
-    return CIRC.get(f"{TAG.get(int(cid), '')}:{i % 10000}") or CIRC.get(f"All:{i % 10000}")
+    return CIRC.get(f"{STYLE.get(str(int(cid)), '')}:{i % 10000}") or CIRC.get(f"All:{i % 10000}")
 def aug_driven(cid, i):
     p = circ(cid, i)
     # Nico 2026-12-12 "Lower to 14%" (was 15%): Sona's Sword of Blossoming Dawn, Upgrade Sword of Blossoming Dawn held by

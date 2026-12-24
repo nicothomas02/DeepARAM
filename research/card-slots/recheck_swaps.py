@@ -75,9 +75,11 @@ def main(cards_path, dry=False):
         led.update(load(*f.split("/")))
     circ_all = load("research", "rare-items", "item-circumstances.json")
     dd_dir = sorted(d for d in os.listdir(P("web", "public", "assets", "dd")) if d[0].isdigit())[-1]
-    ddc = load("web", "public", "assets", "dd", dd_dir, "data", "en_US", "champion.json")["data"]
     ddi = load("web", "public", "assets", "dd", dd_dir, "data", "en_US", "item.json")["data"]
-    tag = {v["key"]: v["tags"][0] for v in ddc.values()}
+    # item-circumstances.json is keyed by the champion's measured build style (AP / AD / Tank, circumstances.py writes
+    # champion-styles.json beside it), not Riot's class tag: looked up by tag (Fighter, Mage...), every non-tank
+    # champion only ever got the All pool (fixed 2026-12-24)
+    style = load("research", "rare-items", "champion-styles.json")
     name = lambda i: ddi.get(str(b(i)), {}).get("name", str(i))
     role = load("web", "src", "data", "role-pairs.json")
     pairs = {frozenset((b(x), b(y))) for x, y in role["pairs"] + load("web", "src", "data", "item-substitutes.json")["pairs"]}
@@ -85,7 +87,7 @@ def main(cards_path, dry=False):
     limits = [{b(i) for i in g["items"]} for g in load("web", "src", "data", "item-limits.json") if g.get("max", 1) == 1]
 
     def circ(cid, i):
-        return circ_all.get(f"{tag.get(cid, '')}:{b(i)}") or circ_all.get(f"All:{b(i)}")
+        return circ_all.get(f"{style.get(cid, '')}:{b(i)}") or circ_all.get(f"All:{b(i)}")
 
     def aug_driven(cid, i):
         p = circ(cid, i)

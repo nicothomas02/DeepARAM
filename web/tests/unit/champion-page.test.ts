@@ -326,10 +326,13 @@ describe("card slot swaps", () => {
     const { slotSwaps } = await import("@/lib/champion-page");
     const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
     expect(slotSwaps([row(3071), row(3053)], [row(6699)], 92).map((r) => r.items[0])).toEqual([6699, 3053]);
-    // Illaoi: Spirit Visage answers magic damage, so the old Unending Despair swap stays though its buyers are
-    // augment-led (Nico 2026-12-11). Irelia's Ravenous Hydra for Wit's End, the first such case, left in the weekly
-    // re-check of 2026-12-23 (research/card-slots/recheck_swaps.py): players buy it 4th, Wit's End 2nd
-    expect(slotSwaps([row(3065), row(3075)], [row(2502)], 420).map((r) => r.items[0])).toEqual([2502, 3075]);
+    // Shyvana: Liandry's Torment answers enemy tanks, so the old Overlord's Bloodmail swap stays though an augment
+    // drives it (Nico 2026-12-11). Irelia's Ravenous Hydra for Wit's End, the first such case, left in the weekly
+    // re-check of 2026-12-23 (research/card-slots/recheck_swaps.py): players buy it 4th, Wit's End 2nd; Illaoi's
+    // Unending Despair for Spirit Visage left on 2026-12-24, once the enemy-team screen was read by her measured style
+    // (Tank) rather than Riot's class tag: Spirit Visage no longer counts as a magic-damage answer there
+    expect(slotSwaps([row(6653), row(3075)], [row(2501)], 102).map((r) => r.items[0])).toEqual([2501, 3075]);
+    expect(slotSwaps([row(3065), row(3075)], [row(2502)], 420).map((r) => r.items[0])).toEqual([3065, 3075]);
     // Xayah keeps Bloodthirster: Endless Hunger (1.5% of her games) is under the 2% swap floor (Nico's card 2026-12-11,
     // "Raise the card swap minimum pick rate from 0.5% to 2%?"), though real games and the simulator put it ahead
     expect(slotSwaps([row(3072), row(3053)], [row(2517)], 498).map((r) => r.items[0])).toEqual([3072, 3053]);
@@ -354,11 +357,14 @@ describe("recommended card path (Nico 2026-12-04: popular but not good gives way
   it("leads with the best DeepScore core and keeps the usual path as Most popular", () => {
     // Caitlyn, not Jinx: since the weekly swap re-check of 2026-12-23 Jinx's card keeps The Collector (Yun Tal's lead
     // over it is under 1 pt + 2 SE on augment-free games) and its Collector core is her best (DeepScore 63 vs 58), so
-    // Jinx has no separate Recommended path; Caitlyn's Yun Tal core clearly beats her players' Collector core
-    const p = championPage("Caitlyn")!;
+    // Jinx has no separate Recommended path. Caitlyn neither since the 2026-12-24 card swaps (research/card-slots/new-swaps:
+    // Voltaic Cyclosword for Infinity Edge, Edge of Night for Lord Dominik's): her swapped card core is one of her
+    // players' real cores and scores at least as high as the Yun Tal core. Lucian: his players' Collector + Infinity
+    // Edge core clearly beats his card's Yun Tal core
+    const p = championPage("Lucian")!;
     const rec = p.recommended!;
-    expect(rec, "Caitlyn has a recommended path").toBeTruthy();
-    expect(rec.core.items.map((i) => i % 10000)).toContain(3032); // Yun Tal Wildarrows
+    expect(rec, "Lucian has a recommended path").toBeTruthy();
+    expect(rec.core.items.map((i) => i % 10000).sort()).not.toEqual(p.core[0].items.map((i) => i % 10000).sort());
     expect((rec.core.deepScore ?? 0)).toBeGreaterThanOrEqual(p.core[0].deepScore ?? 0);
   });
   it("Most popular shows the core as players build it; Recommended the balanced one the apps use, or a better core", () => {
@@ -411,7 +417,11 @@ describe("items that transform (best-items sweep 2026-12-07: Tear items were on 
   });
 
   it("lists a Tear item the champion's players build heavily: Kassadin's (85% of games) and Veigar's (45%) Archangel's", () => {
-    for (const a of ["Kassadin", "Veigar"]) expect(listed(championPage(a)!).has(3003)).toBe(true);
+    // Veigar keeps Archangel's Staff; Kassadin's card swaps it for Winter's Approach, also a Tear item, since 2026-12-24
+    // (research/card-slots/new-swaps: 10.9% of his games, +1.9 pts in the same buy slot)
+    expect(listed(championPage("Veigar")!).has(3003)).toBe(true);
+    const kassadin = listed(championPage("Kassadin")!);
+    expect(kassadin.has(3003) || kassadin.has(3119)).toBe(true);
   });
 
   it("never lists one under the own-item bar (1,000 games and 0.5% of the champion's games)", () => {
