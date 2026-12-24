@@ -1952,8 +1952,8 @@ export const STYLE_AUG_SHIFT: Record<string, Record<string, Record<string, numbe
   (styleAugShiftData as { champions: Record<string, Record<string, Record<string, number>>> }).champions;
 /** headlinerAnvils: augment id -> real points a True Damage game's Stat Anvils add to the card. */
 export const TRUE_DAMAGE_ANVILS: Record<string, number> = (headlinerAnvilsData as { true_damage: Record<string, number> }).true_damage;
-export const AUGMENT_OPENS: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean }>> = Object.fromEntries(
-  Object.entries((augmentOpensData as { augments: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean }>> }).augments)
+export const AUGMENT_OPENS: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean; nico?: boolean }>> = Object.fromEntries(
+  Object.entries((augmentOpensData as { augments: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean; nico?: boolean }>> }).augments)
     // as buyable base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430 (Annie's Rite of
     // Ruin never matched, so its listed alternative went in instead), and a turned form by the item you buy (ownedId:
     // Muramana is Manamune, Seraph's Embrace Archangel's Staff, Fimbulwinter Winter's Approach); 144 openings named the
