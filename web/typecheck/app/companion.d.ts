@@ -55,6 +55,21 @@ interface CompGame {
   skins?: { mine: string; others: string[] } | null;
 }
 
+/** What the engine plans on: one game update and the augments held then. */
+interface CompPlanInput {
+  game: CompGame;
+  taken: number[];
+}
+
+/** One thing that made the advice change (companion.html whatCaused). ids: augments or items new to you, or places in CompGame.stats; did: what each of champs has now that it hadn't; gone: items you no longer hold. */
+interface CompCause {
+  kind: "augments" | "items" | "enemies" | "headliner" | "level" | "stats" | "allies" | "time" | "gold";
+  ids?: number[];
+  gone?: number[];
+  champs?: string[];
+  did?: { champ: string; items: number[]; level?: number }[];
+}
+
 /** The game's last update kept for the review, with what you took. */
 type CompLastGame = CompGame & { taken: number[] };
 
