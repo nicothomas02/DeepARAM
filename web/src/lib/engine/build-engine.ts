@@ -68,7 +68,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.149";
+export const ENGINE_VERSION = "1.4.150";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -245,7 +245,7 @@ export const RULES: Record<string, Rule> = {
   upgradeNext: { source: "assumption", on: false, why: "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them." },
   augmentItemLead: { source: "data", on: true, why: "An augment's item is chosen by the champion's real games, not by how often holders build it (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; 2026-12-14 Next-list rebuild). Where an augment has several measured items (augmentItems: Ethereal Weapon -> Nashor's Tooth, Lich Bane, Blade of the Ruined King, Dusk and Dawn; Dual Wield, Double Tap, Overflow, Armored Impact, Steel Your Heart) or a converter several passing items (converterItems), the most-built one (or the list's first) gives way to another that passes the same checks when it has a clear real lead over it on this champion (clearLead: CLEAR_LEAD_MARGIN plus twice the combined error, 300+ games each); the best-scored of those. No lead or too few games: as before." },
   augmentItemsOwn: { source: "data", on: true, why: "An item an augment brings in (augmentItems, augmentShift) must be one this champion's own players build (bought: 1,000+ games and 0.5%+ of its games, the ownStyleBuild bar). The augment -> item patterns are measured over all champions, so First-Aid Kit put Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) and Windspeaker's Blessing put Moonstone and Dawncore into Mordekaiser (31 and 63). Nico 2026-11-30: 'The tag-only flips don't look right either.' Upgrade augments and the owner's picks are unaffected." },
-  augmentCloseCall: { source: "data", on: true, why: "With an augment held, a close call between two items goes to the one that does better with that augment in real games (Nico 2026-12-22 on Tooth Fairy: survival items 'sounds right'; built as one general rule, no augment or item named). augment-item-points.json: per augment and item, the points the item wins above or below its usual on the same champion, the augment's own lift taken out, pooled over champions (data/cn/augment_item_points.py). A planned legendary you haven't bought gives way when another item's gain over it with the held augments beats its real lead (itemScore) by more than AUGMENT_CLOSE_MARGIN points plus twice the combined standard error, the clearLead form. The other item must be on the champion's own list in 2%+ of its games, fit the kit, be of the same damage type and usually be bought within one slot of the planned one. Must-have items, items an augment or quest put in the path, an item you hold a part of, and a build an augment switched to another style stay. An item that would itself switch the build once bought (nicheIntent: it is on the list of another style of the champion's own that a held augment points to) is left out: Bard with Windspeaker's Blessing was told Moonstone Renewer first on his AP path, and buying it turned the build into his enchanter one (interaction sweep 2026-12-23). Held-out (points from 16.23, the engine's own swaps scored on 16.24): +2.9 [2.5, 3.5] points, better on 91% of 232 swaps; the same on champions left out of the points; 35 augments pass, 9 unclear, 0 fail (research/synergy-scan/README.md)." },
+  augmentCloseCall: { source: "data", on: true, why: "With an augment held, a close call between two items goes to the one that does better with that augment in real games (Nico 2026-12-22 on Tooth Fairy: survival items 'sounds right'; built as one general rule, no augment or item named). augment-item-points.json: per augment and item, the points the item wins above or below its usual on the same champion, the augment's own lift taken out, pooled over champions, and the champion's own row first where its games say something else (since 2026-12-24: about half of what an augment does to an item is the champion's own, and it repeats on the next patch; held-out 463 swaps scored instead of 277, +2.2 points a swap, better in 87%) (data/cn/augment_item_points.py). A planned legendary you haven't bought gives way when another item's gain over it with the held augments beats its real lead (itemScore) by more than AUGMENT_CLOSE_MARGIN points plus twice the combined standard error, the clearLead form. The other item must be on the champion's own list in 2%+ of its games, fit the kit, be of the same damage type and usually be bought within one slot of the planned one. Must-have items, items an augment or quest put in the path, an item you hold a part of, and a build an augment switched to another style stay. An item that would itself switch the build once bought (nicheIntent: it is on the list of another style of the champion's own that a held augment points to) is left out: Bard with Windspeaker's Blessing was told Moonstone Renewer first on his AP path, and buying it turned the build into his enchanter one (interaction sweep 2026-12-23). Held-out (points from 16.23, the engine's own swaps scored on 16.24): +2.9 [2.5, 3.5] points, better on 91% of 232 swaps; the same on champions left out of the points; 35 augments pass, 9 unclear, 0 fail (research/synergy-scan/README.md)." },
   augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
   augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
   shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield: champions that shield a lot (simulator shield per fight on their usual build, top fifth; match data has no shield stat; Riot's Enchanter class only for a champion not measured yet or whose kit shield the simulator doesn't produce yet; archive: Serpent's Fang buyers lose nothing where this fires (49.3 vs 49.3) and 4.9 pts where it doesn't, the class count split them the other way; Nico 2026-12-11, no class generalizations) or owners of shield items. Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
@@ -365,6 +365,8 @@ export type Kinds = {
   items: Record<string, string[]>;
   boots: number[];
   recipes: Record<string, [string, number, number[]]>;
+  /** The shop's sell price where it isn't 70% of the cost (Doran's items, Dark Seal, Guardian Angel: 40%). */
+  sells?: Record<string, number>;
   limits?: number[][];
   /** Limit groups an augment lifts (Icathia's Fall: two Immolate items; Ultra Hydra: the Hydras): enforced unless taken. */
   liftedLimits?: { items: number[]; by: number[]; lift?: number[] }[];
@@ -2583,8 +2585,10 @@ export function dataVeto(champ: string, id: number, planned: number): boolean {
   return RULES.dataVeto.on && scoreBeats(champ, planned, id);
 }
 
-/** augmentCloseCall: [points, standard error] an item gains next to an augment (augment-item-points.json). */
-const AUGMENT_ITEM_POINTS = (augmentItemPointsData as unknown as { augments: Record<string, Record<string, [number, number]>> }).augments;
+/** augmentCloseCall: [points, standard error] an item gains next to an augment (augment-item-points.json): on this
+ *  champion where its own games say something else, else over all champions. */
+type AugmentItemRows = Record<string, Record<string, [number, number]>>;
+const { augments: AUGMENT_ITEM_POINTS, champions: AUGMENT_ITEM_OWN } = augmentItemPointsData as unknown as { augments: AugmentItemRows; champions: Record<string, AugmentItemRows> };
 /** Points by which an item's gain with the held augments must beat the planned item's real lead, past twice the combined error. */
 export const AUGMENT_CLOSE_MARGIN = 1;
 /** augmentCloseCall: how clearly item `alt` beats the planned `base` once the held augments count: the points past the
@@ -2596,7 +2600,9 @@ export function augmentCloseCall(champ: string, taken: number[], alt: number, ba
   let gain = 0, v = 0, by = -1, most = 0;
   for (const a of taken) {
     const t = AUGMENT_ITEM_POINTS[String(a)] ?? AUGMENT_ITEM_POINTS[String(a + 1000)];
-    const p = t?.[String(ownedId(alt))], q = t?.[String(ownedId(base))];
+    const own = AUGMENT_ITEM_OWN[champKey(champ)], o = own?.[String(a)] ?? own?.[String(a + 1000)];
+    const row = (i: number) => o?.[String(ownedId(i))] ?? t?.[String(ownedId(i))];
+    const p = row(alt), q = row(base);
     if (!p || !q) continue;
     gain += p[0] - q[0];
     v += p[1] * p[1] + q[1] * q[1];
@@ -2801,6 +2807,14 @@ export function startFor(
 }
 
 type Part = { id: number; own: number; kids: Part[]; have?: boolean };
+/** What selling an item pays back: the shop's price where the feed lists one (Doran's items, Dark Seal, Guardian Angel
+ *  and Seeker's Armguard pay 40%, Rite of Ruin 50%), else 70% of its cost. Before, every sale counted 70%, so a sell
+ *  tip could promise gold a Doran's or Guardian Angel sale doesn't pay. */
+export function sellValue(k: Kinds | null | undefined, id: number): number {
+  const v = k?.sells?.[String(id)];
+  return typeof v === "number" ? v : Math.round((k?.recipes[String(id)]?.[1] ?? 0) * 0.7);
+}
+
 /** Spends the gold left after a start on the targets' parts (recipes: id -> [name, total cost, parts]): the biggest
  *  part that fits first, owned parts counted; on to the next target once nothing more fits. null when nothing is
  *  bought. */
@@ -4553,7 +4567,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       coreItems = coreItems.map((x) => (x === tgt ? item : x));
       rest = rest.map((x) => (x === tgt ? item : x));
       next = [item];
-      if (!last) fullSwap = { item, sold: tgt, refund: Math.round(price(t0) * 0.7) };
+      if (!last) fullSwap = { item, sold: tgt, refund: sellValue(k, ownedId(t0)) };
       swapAt.set(item, last ? `${it.why} It takes ${tgt.name}'s place.` : `${it.why} Sell ${tgt.name} for it.`);
       const old = swaps.find((x) => itemId(x.item.icon) === id);
       if (old) Object.assign(old, { replaces: tgt, at });
@@ -4680,13 +4694,19 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       // sell what loses least first: a starter or a stray part (a third of its price lost) before a finished item off
       // the path (archive, full inventories: starters and parts are 1,458 of the 3,457 sells; 2026-11-27 replay: 1,529
       // full-inventory moments had one and gold for the next item, and no tip because only 2,000+ gold items counted)
+      // your only anti-heal goes last while an enemy heals a lot and no ally applies it (Nico 2026-12-24, Morgana sold
+      // Oblivion Orb with Janna healing 38.7k: "Full antiheal items don't provide more antiheal strength compared to
+      // component"); a starter goes first instead (Guardian's Orb loses 285 gold, Oblivion Orb 240). Archive: 49
+      // players sold their only anti-heal part, too few to measure either way.
+      const healerNear = healerCount((game.enemies ?? []).filter((e) => e.champ)) >= 1 && !allyAntiHeal(game.allies);
+      const lastAnti = (i: number) => (healerNear && ANTI_HEAL.has(i) && ![...owned].some((o) => o !== i && ANTI_HEAL.has(o)) ? 1 : 0);
       const junk = [...owned]
         .filter((i) => (k.recipes[i]?.[1] ?? 0) > 0 && !inBuild.has(i) && !keep.has(i) && !bootIds.has(i) && !STAT_BONUS_IDS.has(i) && !CONSUMABLES.has(i))
-        .sort((a, b) => ((k.recipes[a]?.[1] ?? 0) >= 2000 ? 1 : 0) - ((k.recipes[b]?.[1] ?? 0) >= 2000 ? 1 : 0) || (k.recipes[a]?.[1] ?? 0) - (k.recipes[b]?.[1] ?? 0));
+        .sort((a, b) => ((k.recipes[a]?.[1] ?? 0) >= 2000 ? 1 : 0) - ((k.recipes[b]?.[1] ?? 0) >= 2000 ? 1 : 0) || lastAnti(a) - lastAnti(b) || (k.recipes[a]?.[1] ?? 0) - (k.recipes[b]?.[1] ?? 0));
       // never a finished item for boots (keeping boots isn't proven better than a legendary: never bought +0.6 +- 1.7 pts)
       const sell = junk.find((i) => !bootIds.has(n0) || (k.recipes[i]?.[1] ?? 0) < 2000);
       const cost = k.recipes[n0]?.[1] ?? Infinity;
-      const refund = Math.round((k.recipes[sell ?? -1]?.[1] ?? 0) * 0.7);
+      const refund = sell === undefined ? 0 : sellValue(k, sell);
       if (sell !== undefined && (game.gold ?? 0) + refund >= cost) fullSell = { id: sell, refund };
     }
   }
@@ -4834,7 +4854,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // inventory tip has the same rule): boots don't replace the item's damage
     if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
       applied("sellMismatch");
-      if (!sellTipBefore && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+      if (!sellTipBefore && (game.gold ?? 0) + sellValue(k, off[0]) >= cost) {
         tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
         applied("sellMismatch");
       }

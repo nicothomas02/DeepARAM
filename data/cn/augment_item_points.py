@@ -4,13 +4,19 @@ For each champion and augment, an item's win rate among the augment's holders ag
 the champion and the augment's own lift add up to (on the logit scale). Pooled over champions per augment and item, so a
 row says "with this augment, this item does better or worse than usual", with the champion spread in its error.
 
-    python3 data/cn/augment_items.py --raw raw.json                      # ~7,000 calls, half an hour
+    python3 data/cn/augment_items.py --raw raw.json --ask-games 50000    # ~12,000 calls, an hour
     python3 data/cn/augment_item_points.py raw.json                      # the live patch
     python3 data/cn/augment_item_points.py old.json:16.23 new.json:16.24  # patches pooled
 
-Writes web/src/data/augment-item-points.json: {"about", "patches", "augments": {augment: {item: [points, se]}}}, finished
-items only, on MIN_CHAMPIONS or more champions. The engine reads both items' rows, so small ones stay in. Item keys are
-the engine's base ids (its ownedId): Mayhem's own copies fold in (Hubris 126697 -> 6697).
+Writes web/src/data/augment-item-points.json: {"about", "patches", "augments": {augment: {item: [points, se]}},
+"champions": {champion: {augment: {item: [points, se]}}}}, finished items only, on MIN_CHAMPIONS or more champions. The
+engine reads both items' rows, so small ones stay in. Item keys are the engine's base ids (its ownedId): Mayhem's own
+copies fold in (Hubris 126697 -> 6697).
+
+"champions" holds the rows a champion's own list moves OWN_MOVE+ points off the pooled one; the engine reads those first.
+About half of what an augment does to an item is the champion's own (sd 0.63 points beside 0.63 pooled) and it repeats on
+the next patch (correlation 0.67 at 3-10k item games, 0.87 at 10-100k), so a champion's row is its own result pulled
+toward the pooled one by how few games it has (OWN_SD).
 """
 import json
 import math
@@ -26,6 +32,9 @@ OUT = os.path.join(REPO, "web", "src", "data", "augment-item-points.json")
 MIN_GAMES = 300
 MIN_CHAMPIONS = 5
 MIN_COST = 2000
+OWN_SD = 0.63  # points a champion's own effect strays from the pooled one (16.23, research/synergy-scan/README.md)
+OWN_MOVE = 1  # a champion's row closer than this to the pooled one is left out: half the rows for 93% of the gain at 0.7
+CHAMPION_IDS = os.path.join(REPO, "web", "src", "data", "champion-ids.json")
 
 
 def base_id(item):
@@ -39,7 +48,7 @@ def finished_items():
 
 
 def lifts(raw, perf, items):
-    """augment -> item -> [(points above the two added up, variance, games)], one entry per champion."""
+    """augment -> item -> [(points above the two added up, variance, games, champion id)], one entry per champion."""
     out = defaultdict(lambda: defaultdict(list))
     for cid, c in raw["champions"].items():
         if cid not in perf["champions"]:
@@ -56,7 +65,7 @@ def lifts(raw, perf, items):
                 if item not in items or item not in usual or games < MIN_GAMES or not 0 < wr < 1:
                     continue
                 expected = 1 / (1 + math.exp(logit(base) - logit(own[a]) - logit(usual[item])))
-                out[a][item].append((100 * (wr - expected), 1e4 * wr * (1 - wr) / games, games))
+                out[a][item].append((100 * (wr - expected), 1e4 * wr * (1 - wr) / games, games, cid))
     return out
 
 
@@ -66,7 +75,7 @@ def points(tables, min_champions=MIN_CHAMPIONS):
     for a in sorted({a for t in tables for a in t}, key=int):
         rows = {}
         for item in sorted({i for t in tables for i in t.get(a, {})}):
-            got = [pool(t[a][item])[:2] for t in tables if len(t.get(a, {}).get(item, [])) >= min_champions]
+            got = [pool([r[:3] for r in t[a][item]])[:2] for t in tables if len(t.get(a, {}).get(item, [])) >= min_champions]
             if not got:
                 continue
             w = [1 / max(se * se, 1e-6) for _, se in got]
@@ -74,6 +83,36 @@ def points(tables, min_champions=MIN_CHAMPIONS):
             rows[str(item)] = [round(m, 2) + 0.0, round(max(math.sqrt(1 / sum(w)), 0.01), 2)]
         if len(rows) > 1:
             out[a] = rows
+    return out
+
+
+def own_points(tables, pooled, names):
+    """champion -> augment -> item -> [points, se] where the champion's own list moves OWN_MOVE+ points off `pooled`.
+    The list's own level (its holders winning more or less than the augment's lift says, on every item) is taken out."""
+    lists = defaultdict(lambda: defaultdict(list))
+    for t in tables:
+        for a, items in t.items():
+            for item, rows in items.items():
+                if str(item) in pooled.get(a, {}):
+                    for y, v, _games, cid in rows:
+                        lists[cid, a][str(item)].append((y, v))
+    out, t2 = {}, OWN_SD**2
+    for (cid, a), items in sorted(lists.items(), key=lambda x: (names.get(x[0][0], ""), int(x[0][1]))):
+        if cid not in names or len(items) < 3:
+            continue
+        rows = {}
+        for item, got in items.items():
+            var = 1 / sum(1 / v for _, v in got)
+            rows[item] = (var * sum(y / v for y, v in got) - pooled[a][item][0], var)
+        level = sum(d / (t2 + v) for d, v in rows.values()) / sum(1 / (t2 + v) for _, v in rows.values())
+        kept = {}
+        for item, (d, v) in sorted(rows.items(), key=lambda x: int(x[0])):
+            move = (d - level) * t2 / (t2 + v)
+            if abs(move) > OWN_MOVE:
+                m, se = pooled[a][item]
+                kept[item] = [round(m + move, 1) + 0.0, round(math.sqrt(t2 * v / (t2 + v) + se * se), 1)]
+        if kept:
+            out.setdefault(names[cid], {})[a] = kept
     return out
 
 
@@ -85,12 +124,15 @@ def main():
         version = version or raw["version"]
         tables.append(lifts(raw, load(os.path.join(REPO, "data", "cn", "augment_perf", f"{version}.json")), items))
         patches.append(version)
-    out = {"about": "Win-rate points an item gains or loses next to an augment, pooled over champions, [points, se] (data/cn/augment_item_points.py)",
-           "patches": "+".join(patches), "augments": points(tables)}
+    # the engine's champKey: lower-case letters only
+    names = {str(v): "".join(c for c in a.lower() if "a" <= c <= "z") for a, v in load(CHAMPION_IDS).items()}
+    pooled = points(tables)
+    out = {"about": "Win-rate points an item gains or loses next to an augment, pooled over champions and, where they differ, on the champion's own, [points, se] (data/cn/augment_item_points.py)",
+           "patches": "+".join(patches), "augments": pooled, "champions": own_points(tables, pooled, names)}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
         f.write("\n")
-    print(f"augment_item_points {out['patches']}: {len(out['augments'])} augments, {sum(map(len, out['augments'].values()))} rows, {os.path.getsize(OUT)} bytes")
+    print(f"augment_item_points {out['patches']}: {len(out['augments'])} augments, {sum(map(len, out['augments'].values()))} rows, {sum(len(r) for c in out['champions'].values() for r in c.values())} of champions' own, {os.path.getsize(OUT)} bytes")
 
 
 if __name__ == "__main__":
