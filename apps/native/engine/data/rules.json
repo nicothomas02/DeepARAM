@@ -614,6 +614,11 @@
   "on": true,
   "why": "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question."
  },
+ "opensRealGate": {
+  "source": "data",
+  "on": true,
+  "why": "An item a held augment opens (augmentOpens: the simulator's flip from a clear loss to a clear win) gives way where the champion's own real games clearly favour the item it was measured against: that item's real lead over it past twice their combined standard error (item-real-lead.json, the augmentRealGate bar). Nico 2026-12-11: the simulator never overrides clear real data without his OK; his 2026-12-10 'Real-games gate' card already holds augment adds to this bar, but openings were outside it (Ryze 12-11: the opened Malignance and Heartsteel lost in the simulator's five-enemy frame and in real leads; Zeri 12-24: Juiced's Projected Muramana replaced Runaan's Hurricane at the 2nd item, Runaan's +1.6 +- 0.14 vs Manamune -1.2 +- 1.06 on Zeri's real games). Only Projected openings (simulator only, no real holders) are gated; openings real holders back (Critical Healing's Rite of Ruin) and Nico's own calls stay, and a %-health item vs a team past its health breakpoint still opens (hpCounters: the champion's real lead averages over all teams). Of 999 openings, 479 drop. Estimated where the simulator is the only evidence."
+ },
  "augmentRealGate": {
   "source": "data",
   "on": true,

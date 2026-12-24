@@ -557,20 +557,28 @@ struct PlanRun {
   }
   Val open_of(double a) {
     const Val o = rule("augmentOpens") ? AUGMENT_OPENS().get(a).get(gkey) : Val();
-    if (!o.truthy() || !rule("opensType") || !o.get("projected").truthy() || TO_AP.has(a) || TO_AD.has(a)) return o;
-    const std::string p = pure_type(tags(o.get("item").num()));
-    if (p.empty()) return o;
-    Arr l;
-    append(l, champ0.get("items"));
-    append(l, champ0.get("rest"));
-    append(l, champ0.get("full"));
-    for (const Val& it : l)
-      if (it.get("icon").truthy() && pure_type(tags(iid(it))) == p) return o;
+    if (!o.truthy()) return o;
     // not restrictive (Nico 2026-12-04): a %-health item still opens when this game's enemy team passes its health
     // breakpoint (hpCounters' cut), the case the simulator's opening is about
-    if (rule("hpCounters") && HP_ITEMS.has(o.get("item").num()) && tanky()) return o;
-    applied("opensType");
-    return Val();
+    auto hp_case = [&]() { return rule("hpCounters") && HP_ITEMS.has(o.get("item").num()) && tanky(); };
+    if (rule("opensType") && o.get("projected").truthy() && !TO_AP.has(a) && !TO_AD.has(a)) {
+      const std::string p = pure_type(tags(o.get("item").num()));
+      if (!p.empty()) {
+        Arr l;
+        append(l, champ0.get("items"));
+        append(l, champ0.get("rest"));
+        append(l, champ0.get("full"));
+        bool fits = false;
+        for (const Val& it : l)
+          if (it.get("icon").truthy() && pure_type(tags(iid(it))) == p) { fits = true; break; }
+        if (!fits && !hp_case()) { applied("opensType"); return Val(); }
+      }
+    }
+    // opensRealGate: a simulator-only opening gives way where the champion's real games clearly favour the item it was
+    // measured against; Nico's own calls stay
+    if (rule("opensRealGate") && o.get("projected").truthy() && !o.get("nico").truthy() && !hp_case()
+        && score_beats(gchamp, o.get("vs").num(), o.get("item").num(), 0)) { applied("opensRealGate"); return Val(); }
+    return o;
   }
   int tankyMemo = -1;
   bool tanky() {
