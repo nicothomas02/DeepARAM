@@ -41846,7 +41846,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       if (!RULES.swapLastSlot.on) return null;
       const slots = open.length || !RULES.swapCoreFallback.on ? open : path.filter((p) => !isOwned(p) && p !== next[0]);
       if (!open.length && slots.length) applied("swapCoreFallback");
-      const free = (open.length ? [...slots].reverse() : giveWay(slots)).filter((p) => !taken0.has(p)).filter((p) => !(RULES.swapKeepsMust.on && must.has(ownedId(itemId(p.icon)))));
+      const free0 = (open.length ? [...slots].reverse() : giveWay(slots)).filter((p) => !taken0.has(p));
+      const free = free0.filter((p) => !(RULES.swapKeepsMust.on && must.has(ownedId(itemId(p.icon)))));
+      if (free.length < free0.length) applied("swapKeepsMust");
       if (RULES.swapKeepsPulled.on && aug) {
         const own = RULES.swapOwnAugment.on && RULES.augmentItems.on ? by : [];
         const pairOf = (i) => Math.max(0, ...AUGMENT_ITEMS.filter((x) => own.some((a) => x.augment === a || x.augment === a + 1e3 || x.augment === a - 1e3) && ownedId(x.item) === ownedId(i)).map((x) => x.rate));

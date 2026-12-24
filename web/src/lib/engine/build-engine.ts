@@ -4271,8 +4271,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const slots = open.length || !RULES.swapCoreFallback.on ? open : path.filter((p) => !isOwned(p) && p !== next[0]);
     if (!open.length && slots.length) applied("swapCoreFallback");
     // swapKeepsMust (rule text): never a must-have core item's place
-    const free = (open.length ? [...slots].reverse() : giveWay(slots)).filter((p) => !taken0.has(p))
-      .filter((p) => !(RULES.swapKeepsMust.on && must.has(ownedId(itemId(p.icon)))));
+    const free0 = (open.length ? [...slots].reverse() : giveWay(slots)).filter((p) => !taken0.has(p));
+    const free = free0.filter((p) => !(RULES.swapKeepsMust.on && must.has(ownedId(itemId(p.icon)))));
+    if (free.length < free0.length) applied("swapKeepsMust");
     // the last open slot is a display rule, so an augment's swap doesn't push out an item another augment you took
     // calls for (swapKeepsPulled): Shen with Armored Impact (Thornmail, 64% of holders) and Tank Engine lost Thornmail
     // to an estimated Jak'Sho swap while holding Bramble Vest (real replay 2026-11-28); that swap stays an option
