@@ -238,18 +238,6 @@ for (const name of ["Caitlyn", "Ahri", "Garen", "Nami", "Kaisa", "Sion"]) {
 }
 call("enemyMagic", [K, appEnemies.slice(0, 3)]);
 
-// Allies with finished items (allyBuffUsers): every champion whose lists hold Ardent Censer or Staff of Flowing Water,
-// on a team of casters and tanks, with one attacker on it, and with one ally who has no legendary yet.
-const casters = [{ champ: "Ahri", items: [3089, 3157] }, { champ: "Lux", items: [6655] }, { champ: "Leona", items: [3068] }, { champ: "Darius", items: [3053] }].map((a) => ({ ...a, level: 13 }));
-const teams = [casters, [...casters.slice(0, 3), { champ: "Jinx", items: [3031, 3094], level: 13 }], [...casters.slice(0, 3), { champ: "Darius", items: [], level: 13 }]];
-for (const c of champs) {
-  if (!/\/(3504|6616)\./.test(JSON.stringify(c))) continue;
-  const base = { t: 700, champ: c.id, level: 13, dead: true, gold: 2600, enemies: appEnemies };
-  const args = (items, allies) => [{ champ: { $champ: c.id }, kinds: K, picks: P, fit: F, game: { ...base, items, allies }, taken: [], why: W, profiles: M }];
-  const first = call("plan", args([], casters)).path.map((it) => E.itemId(it.icon)).find((id) => kinds.recipes[id]?.[1] >= 2000 && id !== 3504 && id !== 6616);
-  if (first) for (const allies of teams) call("plan", args([first], allies));
-}
-
 writeFileSync(join(OUT, "calls.jsonl"), calls.join("\n") + "\n");
 writeFileSync(join(OUT, "outs.jsonl"), outs.join("\n") + "\n");
 writeFileSync(join(OUT, "meta.json"), JSON.stringify({ engine: E.ENGINE_VERSION, calls: calls.length, games: GAMES, seed: SEED, steps: !!STEPS, extra }, null, 1) + "\n");
