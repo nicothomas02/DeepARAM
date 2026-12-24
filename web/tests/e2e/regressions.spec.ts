@@ -236,6 +236,18 @@ test("Simulator 2v2: both teams' tables have the same column widths", async ({ p
   expect((await widths("allyTable")).length).toBeGreaterThan(4);
 });
 
+// 2026-12-23 sweep: the replay legend's R swatch was empty on the site, because the frame look (Embed.tsx) sets --r as
+// its corner radius, which replaced the page's own --r colour. Every Q/W/E/R swatch has a colour.
+test("the 1v1 replay legend colours every ability swatch, R included", async ({ page }) => {
+  await page.goto("/simulator");
+  const frame = page.frameLocator('iframe[src*="index.html"], iframe[src*="full.html"]');
+  await expect(frame.locator("#champ option").first()).toBeAttached({ timeout: 60_000 });
+  await expect(frame.locator("#deeparam-look")).toBeAttached();
+  const swatches = await frame.locator(".legend.solo-only i").evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
+  expect(swatches.length).toBeGreaterThanOrEqual(4);
+  for (const c of swatches) expect(c).not.toBe("rgba(0, 0, 0, 0)");
+});
+
 // 2026-12-05 (Nico: "compact icon grid + search"): /champions has a search box and a class filter, and on phones the
 // tiles are icons with the tier on the corner instead of 173 full-width rows. Every champion link stays in the page.
 test("champions A to Z: search and class filter, icon grid on phones", async ({ page }) => {
