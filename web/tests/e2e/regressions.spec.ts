@@ -373,7 +373,8 @@ test("champion build tabs: DeepBuild | Popular toggle where the paths differ", a
   for (const c of ["Jinx", "Caitlyn", "Jhin", "Sivir", "Tristana"]) {
     await page.goto(`/champions/${c}`);
     await expect(page.locator("[role=tabpanel]:visible").first()).toBeVisible();
-    if ((await toggle.count()) === 1) { champ = c; break; }
+    // every player tab has the switch now; this one needs a Popular path of its own (two paths, not the same one)
+    if ((await toggle.count()) === 1 && (await page.locator("[role=tabpanel]:visible > .cp-path").count()) === 2) { champ = c; break; }
   }
   expect(champ, "a champion with a DeepBuild | Popular toggle").not.toBe("");
   await expect(toggle).toHaveCount(1);
@@ -388,6 +389,94 @@ test("champion build tabs: DeepBuild | Popular toggle where the paths differ", a
   await expect(page).toHaveURL(/build=popular/);
   await page.goto(`/champions/${champ}?build=popular`);
   await expect(page.locator("[role=tabpanel]:visible > .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
+});
+
+// 2026-12-24 (Nico, iPhone: "can't toggle best and most picked builds on site champ pages"): the switch only showed
+// where the two paths differed (#1216), so most tabs (Zeri's crit, Lux, Garen...) had none. Every player tab has it now;
+// where most players build the DeepBuild's own path, Popular shows that path and says so. Tapped, on the phone size.
+test("champion build tabs: every player tab can switch DeepBuild | Popular", async ({ page }) => {
+  const tap = (l: import("@playwright/test").Locator) => (test.info().project.name === "phone" ? l.tap() : l.click());
+  await page.goto("/champions/Zeri");
+  const tabs = page.locator(".cp-style-tablist .cp-tab:not(.projected) [role=tab]");
+  const keys = (await tabs.evaluateAll((els) => els.map((e) => e.id.replace("build-tab-", "")))).slice(0, 3);
+  expect(keys.length).toBeGreaterThan(0);
+  let same = false;
+  for (const key of keys) {
+    const tab = page.locator(`#build-tab-${key}`);
+    if (!(await tab.isVisible())) await tap(page.locator(".cp-style-tablist .cp-tab-more-btn"));
+    await tap(tab);
+    const panel = page.locator(`#build-panel-${key}`);
+    await expect(panel).toBeVisible();
+    const toggle = panel.locator(":scope > .cp-path-toggle");
+    await expect(toggle, key).toHaveCount(1);
+    const deep = toggle.getByRole("button", { name: "DeepBuild" });
+    const popular = toggle.getByRole("button", { name: "Popular" });
+    await tap(popular);
+    await expect(popular).toHaveAttribute("aria-pressed", "true");
+    await expect(panel.locator(".cp-buy-order:visible").first()).toBeVisible();
+    if (await panel.locator(".cp-path-same").count()) {
+      same = true;
+      await expect(panel.locator(".cp-path-same")).toHaveText("Most players build this same path.");
+    }
+    await tap(deep);
+    await expect(deep).toHaveAttribute("aria-pressed", "true");
+    await expect(panel.locator(".cp-path-same")).toHaveCount(0);
+  }
+  expect(same, "a tab whose players build the DeepBuild's own path").toBe(true);
+});
+
+// 2026-12-24 (Nico: "changing champ build on page should change rest of page. For example AP Zeri still shows regular
+// items when scrolling down"): Starter items, Full builds, All items' legendaries, Items with your augments and Skill
+// order follow the open build tab; a list with nothing for that build says so plainly instead of showing the default
+// build's rows, and champion-wide sections say they don't split by build.
+test("champion build tabs: the sections below follow the open build", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const full = page.locator("#core");
+  await expect(full.locator('div[data-follow="default"]')).toBeVisible();
+  // a player tab with no full builds of its own today (Zeri's AP, by the data; whichever it is)
+  const keys = await page.locator(".cp-style-tablist .cp-tab:not(.projected) [role=tab]").evaluateAll((els) => els.map((e) => e.id.replace("build-tab-", "")));
+  let key = "";
+  for (const k of keys.slice(1)) if (await full.locator(`div[data-follow="${k}"] [data-no-build-data]`).count()) { key = k; break; }
+  expect(key, "a build tab without full builds of its own").not.toBe("");
+  const defaultRows = await full.locator(".cp-items:visible").count();
+  expect(defaultRows).toBeGreaterThan(0);
+  await page.goto(`/champions/Zeri?build=${key}`);
+  await expect(page.locator(`#build-tab-${key}`)).toHaveAttribute("aria-selected", "true");
+  // Full builds: the plain message, none of the default build's rows, and the count says 0
+  await expect(full.locator('div[data-follow="default"]').first()).toBeHidden();
+  await expect(full.locator(`div[data-follow="${key}"] [data-no-build-data]`)).toBeVisible();
+  await expect(full.locator(`div[data-follow="${key}"] [data-no-build-data]`)).toHaveText("Not enough games with this build for this list yet.");
+  await expect(full.locator(".cp-items:visible")).toHaveCount(0);
+  await expect(full.locator(".cp-count .cp-follow:visible")).toHaveText("0");
+  // Starter items: the build's own start, starred, or the message
+  const starters = page.locator(".cp-panel").filter({ has: page.getByRole("heading", { name: "Starter items" }) });
+  await expect(starters.locator('div[data-follow="default"]').first()).toBeHidden();
+  await expect(starters.locator(`div[data-follow="${key}"]`).first()).toBeVisible();
+  // Special augment choices are champion-wide and say so in words
+  const special = page.locator("#headliners");
+  if (await special.count()) await expect(special.locator("[data-same-build]")).toBeVisible();
+  // back on the default tab the default lists return
+  await page.locator(".cp-style-tablist [role=tab]").first().click();
+  await expect(full.locator('div[data-follow="default"]')).toBeVisible();
+  await expect(full.locator(".cp-items:visible")).toHaveCount(defaultRows);
+  if (await special.count()) await expect(special.locator("[data-same-build]")).toHaveCount(0);
+});
+
+// All items: while another build tab is open, the Legendary tier keeps that build's style's items.
+test("champion All items: legendaries follow the open build", async ({ page }) => {
+  await page.goto("/champions/Zeri#all-items");
+  const panel = page.locator("#all-items");
+  await panel.scrollIntoViewIfNeeded();
+  const legendary = panel.locator('.cp-itier[aria-label="Legendary"] .cp-tile');
+  await expect(legendary.first()).toBeVisible();
+  const before = await legendary.locator("img").evaluateAll((els) => els.map((e) => e.getAttribute("src")).join());
+  const keys = await page.locator(".cp-style-tablist .cp-tab:not(.projected) [role=tab]").evaluateAll((els) => els.map((e) => e.id.replace("build-tab-", "")));
+  expect(keys.length).toBeGreaterThan(1);
+  const tab = page.locator(`#build-tab-${keys[keys.length - 1]}`);
+  if (!(await tab.isVisible())) await page.locator(".cp-style-tablist .cp-tab-more-btn").click();
+  await tab.click();
+  await panel.scrollIntoViewIfNeeded();
+  await expect.poll(() => legendary.locator("img").evaluateAll((els) => els.map((e) => e.getAttribute("src")).join())).not.toEqual(before);
 });
 
 // 2026-12-14 (Nico: his archived games stay off the public site): All items shows every item by tier with no By buying

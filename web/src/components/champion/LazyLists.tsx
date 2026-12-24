@@ -11,6 +11,7 @@ import { Cell, ItemIcon, ItemName, pct, Row, signed, tone } from "@/components/c
 import type { ChampionLists, LazyTile } from "@/lib/champion-lists";
 import TipButton from "@/components/TipButton";
 import type { ItemTier } from "@/lib/items";
+import { NoBuildData, useBuildTab } from "@/components/champion/FollowBuild";
 
 // The champion page's longest lists, fetched from /data/champion-lists/<Alias> only when a visitor opens them
 // (lib/champion-lists.ts): the teammates past the first rows ("Show all") and the "All items" fold. Until the
@@ -115,8 +116,10 @@ const TIER_LABEL: Record<ItemTier, string> = {
   reward: "From augments",
 };
 
-/** The "All items" tiles, fetched once the panel comes near the screen (an open fold, or Detailed view). */
-export function LazyItems({ alias, help, earlierHelp }: { alias: string; help: string; earlierHelp: string }) {
+/** The "All items" tiles, fetched once the panel comes near the screen (an open fold, or Detailed view).
+ *  `legendaryFor`: per build tab other than the default (StyleTabs keys), the legendaries of its style; while one is
+ *  open the Legendary tier keeps only those, and says so plainly when it has none (Nico 2026-12-24, AP Zeri). */
+export function LazyItems({ alias, help, earlierHelp, legendaryFor }: { alias: string; help: string; earlierHelp: string; legendaryFor?: Record<string, number[]> }) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
@@ -135,16 +138,23 @@ export function LazyItems({ alias, help, earlierHelp }: { alias: string; help: s
     any ? rows.map(view).sort((x, y) => (x.deepScore === undefined ? 1 : 0) - (y.deepScore === undefined ? 1 : 0) || (y.deepScore ?? 0) - (x.deepScore ?? 0)) : rows;
   // The augments that lead players to an item show in the Any augments view, where those players count.
   const shown = (r: LazyTile) => r.notes?.filter((n) => any || !("augment" in n && n.driver));
+  const tab = useBuildTab();
+  const keep = tab !== null && legendaryFor?.[tab] ? new Set(legendaryFor[tab]) : null;
+  const tierRows = <R extends { id: number }>(tier: ItemTier, list: R[]) => (keep && tier === "legendary" ? list.filter((r) => keep.has(r.id)) : list);
   return (
     <div ref={box}>
       {!data ? (
         <Waiting failed={failed} retry={retry} />
       ) : (
-        data.items.map(({ tier, rows, older }) => (
+        data.items.map(({ tier, rows: all, older: allOlder }) => {
+          const rows = tierRows(tier, all);
+          const older = tierRows(tier, allOlder);
+          return (
           <section key={tier} className="cp-itier" aria-label={TIER_LABEL[tier]}>
             <h4 className="cp-itier-h">
               <T ns={NS}>{TIER_LABEL[tier]}</T> <span>{rows.length + older.length}</span>
             </h4>
+            {keep && tier === "legendary" && rows.length + older.length === 0 && <NoBuildData />}
             <div className="cp-strip-x" role="list">
               {order(rows).map((r) => (
                 <div key={r.id} className="cp-tile" role="listitem">
@@ -174,7 +184,8 @@ export function LazyItems({ alias, help, earlierHelp }: { alias: string; help: s
               ))}
             </div>
           </section>
-        ))
+          );
+        })
       )}
     </div>
   );

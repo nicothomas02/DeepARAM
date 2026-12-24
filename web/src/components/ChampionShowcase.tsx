@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { loadSettings, SETTINGS_EVENT } from "@/lib/settings";
-import { adminFlag } from "@/lib/admin-flag";
+import { adminFlag, OWNER_EVENT } from "@/lib/admin-flag";
 
 // A rotatable 3D model of the champion, idling, in the champion page's hero. Drag to turn it.
 // Admins only (the models are admin-only files). Off on Low graphics or without WebGL; reduced motion keeps it still. The renderer (lib/showcase3d.ts)
@@ -29,7 +29,11 @@ export default function ChampionShowcase({ alias, name }: { alias: string; name:
   useEffect(() => {
     const bump = () => setKey((k) => k + 1);
     addEventListener(SETTINGS_EVENT, bump);
-    return () => removeEventListener(SETTINGS_EVENT, bump);
+    addEventListener(OWNER_EVENT, bump);
+    return () => {
+      removeEventListener(SETTINGS_EVENT, bump);
+      removeEventListener(OWNER_EVENT, bump);
+    };
   }, []);
 
   useEffect(() => {
