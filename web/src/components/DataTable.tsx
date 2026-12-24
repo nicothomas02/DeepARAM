@@ -432,6 +432,7 @@ export default function DataTable({
   pageSize = PAGE,
   query: sharedQuery,
   onClearQuery,
+  onShown,
 }: {
   /** Rows shown before "Show more"; a large number shows every row (the Tier List, Nico 2026-12-05: "default tier list to
    *  loading everything"). */
@@ -452,6 +453,8 @@ export default function DataTable({
    *  it (on searchKey) and shows no box of its own. onClearQuery empties that box from the "Clear search" button. */
   query?: string;
   onClearQuery?: () => void;
+  /** Told how many rows match the search (all of them with none), for a count the page shows beside the table. */
+  onShown?: (n: number) => void;
 }) {
   // Every stat in one table: the advanced columns, when given, are the table's columns (Nico 2026-10-20).
   // On phones the extra ones drop out so the main numbers fit, unless Settings > Page detail is "Detailed".
@@ -552,6 +555,8 @@ export default function DataTable({
     const natural = sort.desc !== byName(sort.key);
     return [...filtered].sort((a, b) => compareRows(a, b, sort.key, sort.desc, ties, natural));
   }, [rows, sort, query, searchKey, names, columns, byName, named]);
+
+  useEffect(() => onShown?.(sorted.length), [sorted.length, onShown]);
 
   // A stable key per row: its id, else its name column, with a counter for repeats (two duo rows can share a name).
   const rowKeys = useMemo(() => {

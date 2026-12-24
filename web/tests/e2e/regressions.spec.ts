@@ -224,6 +224,18 @@ test("the Simulator's top Random fights a random champion, and Patch and Fight l
   await expect(frame.getByRole("button", { name: "Pause" }).or(frame.getByRole("button", { name: "Play" }))).toBeVisible();
 });
 
+// 2026-12-23 sweep: Your team's and Enemy team's tables under a team fight's result line up column by column (each
+// table used to size its own columns, so at 2v2 the two tables' columns sat apart).
+test("Simulator 2v2: both teams' tables have the same column widths", async ({ page }) => {
+  await page.goto("/simulator?size=2");
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#foeTable tr").nth(2)).toBeAttached({ timeout: 60_000 });
+  const widths = (id: string) => frame.locator(`#${id} tr:first-child th`).evaluateAll((ths) => ths.map((th) => Math.round(th.getBoundingClientRect().width)));
+  const same = async () => JSON.stringify(await widths("allyTable")) === JSON.stringify(await widths("foeTable"));
+  await expect.poll(same).toBe(true);
+  expect((await widths("allyTable")).length).toBeGreaterThan(4);
+});
+
 // 2026-12-23 sweep: the replay legend's R swatch was empty on the site, because the frame look (Embed.tsx) sets --r as
 // its corner radius, which replaced the page's own --r colour. Every Q/W/E/R swatch has a colour.
 test("the 1v1 replay legend colours every ability swatch, R included", async ({ page }) => {
@@ -524,15 +536,12 @@ test("team shapes open on DeepScore and can switch to most played or win rate", 
   expect([...n].sort((a, b) => b - a)).toEqual(n);
 });
 
-// Nico 2026-12-23: on phones Full teams cut long names ("Tahm K…"); they now wrap to two lines and every name shows
-// whole. Desktop is unchanged (one line).
-test("Full teams on phones: every champion name fits its tile", async ({ page }) => {
+// Nico 2026-12-23: Full teams cut long names ("Tahm K…" on phones, "Tahm Ken…", "Twisted Fa…" at 1280px); they now
+// wrap to two lines and every name shows whole, on phones and desktops alike.
+test("Full teams: every champion name fits its tile", async ({ page }) => {
   await page.goto("/tier-list?cview=teams");
   await expect(page.locator(".ft-row").first()).toBeVisible();
-  if (test.info().project.name === "desktop") {
-    await expect(page.locator(".ft-champ small").first()).toHaveCSS("white-space", "nowrap");
-    return;
-  }
+  if (test.info().project.name === "desktop") await page.setViewportSize({ width: 1280, height: 900 });
   const names = Object.values(JSON.parse(readFileSync("src/data/champion-names.json", "utf8")) as Record<string, string>);
   const cut = await page.locator(".ft-champ small").first().evaluate((s, names) => {
     const out: string[] = [];
@@ -545,6 +554,27 @@ test("Full teams on phones: every champion name fits its tile", async ({ page })
     return out;
   }, names);
   expect(cut).toEqual([]);
+});
+
+// Nico 2026-12-23: on desktops "Teams like this won 54.4%" wrapped onto two lines beside the games count. At 1280 and
+// 1440 it now sits on one line with the count.
+test("Team shapes: the won line fits on one line on desktops", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop");
+  for (const width of [1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/tier-list?cview=teams");
+    await page.locator(".ft-lists button", { hasText: "Team shapes" }).click();
+    await expect(page.locator(".ts-row").first()).toBeVisible();
+    const lines = await page.locator(".ts-won").evaluateAll((els) =>
+      els.map((e) => {
+        const [won, n] = [...e.querySelectorAll("small")].map((s) => s.getBoundingClientRect());
+        // One line each, side by side.
+        return won.height <= n.height + 1 && Math.abs(won.top - n.top) < 2;
+      }),
+    );
+    expect(lines.length).toBeGreaterThan(0);
+    expect(lines.every(Boolean), String(width)).toBe(true);
+  }
 });
 
 // Nico 2026-12-23: each projected full team opens in the Simulator's 5v5 as Your team (?allies=, an icon link).
@@ -591,6 +621,8 @@ test("Team shapes: Simulate loads a popular team of that shape as Your team in t
 // Nico 2026-12-23: the team page's champion slots were plain dropdowns of 170 names. Now each is a box to type in: a
 // name or a nickname ("mf", "kaisa"), arrows or a tap to pick, Escape or leaving the box keeps the champion it had.
 test("Simulator team page: type a name or nickname to pick a champion", async ({ page }) => {
+  // Three 5v5 fights run on the way (about 50 s alone): two parallel workers pushed it past the default 60 s.
+  test.setTimeout(120_000);
   await page.goto("/simulator?size=5");
   const frame = page.frameLocator('iframe[src*="team.html"]');
   await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });

@@ -78,7 +78,36 @@ describe("popularFive", () => {
     expect(popularFive({ frontline: 1, marksman: true, controller: true }, pool)).toEqual(["M1", "C1", "D1", "F1", "D2"]);
     expect(popularFive({ frontline: 0, marksman: false, controller: false }, pool)).toEqual([]);
     expect(popularFive({ frontline: 0, marksman: true, controller: true }, pool)).toEqual(["M1", "C1", "D1", "D2", "D3"]);
-    // Two or more frontliners: the two most picked, and a frontline Controller counts as both.
-    expect(popularFive({ frontline: 2, marksman: false, controller: true }, pool)).toEqual(["C1", "D1", "F1", "D2", "FC"]);
+    // Two or more frontliners: exactly two, and a frontline Controller counts as both, so it can't join C1 (one
+    // Controller per team).
+    expect(popularFive({ frontline: 2, marksman: false, controller: true }, pool)).toEqual(["C1", "D1", "F1", "D2", "F2"]);
+  });
+  // Nico 2026-12-23: the Simulate button could load three marksmen. Each class is capped at the shape's own count.
+  it("never takes more than one Marksman or Controller, or more frontliners than the shape", () => {
+    const stacked = [
+      { alias: "M1", pick: 0.4, role: role(false, true) },
+      { alias: "M2", pick: 0.35, role: role(false, true) },
+      { alias: "M3", pick: 0.3, role: role(false, true) },
+      { alias: "C1", pick: 0.28, role: role(false, false, true) },
+      { alias: "C2", pick: 0.27, role: role(false, false, true) },
+      { alias: "F1", pick: 0.26, role: role(true) },
+      { alias: "F2", pick: 0.25, role: role(true) },
+      { alias: "F3", pick: 0.24, role: role(true) },
+      { alias: "D1", pick: 0.1, role: role() },
+      { alias: "D2", pick: 0.09, role: role() },
+      { alias: "D3", pick: 0.08, role: role() },
+      { alias: "D4", pick: 0.07, role: role() },
+    ];
+    expect(popularFive({ frontline: 0, marksman: true, controller: false }, stacked)).toEqual(["M1", "D1", "D2", "D3", "D4"]);
+    expect(popularFive({ frontline: 1, marksman: true, controller: true }, stacked)).toEqual(["M1", "C1", "F1", "D1", "D2"]);
+    expect(popularFive({ frontline: 2, marksman: true, controller: true }, stacked)).toEqual(["M1", "C1", "F1", "F2", "D1"]);
+  });
+  it("loads no listed shape with two marksmen, two controllers or three frontliners", () => {
+    for (const s of teamShapes().shapes) {
+      const roles = s.popular.map((a) => shapeRole(tags[a]));
+      expect(roles.filter((r) => r.marksman).length, s.popular.join()).toBe(+s.marksman);
+      expect(roles.filter((r) => r.controller).length, s.popular.join()).toBe(+s.controller);
+      expect(roles.filter((r) => r.front).length, s.popular.join()).toBe(s.frontline);
+    }
   });
 });

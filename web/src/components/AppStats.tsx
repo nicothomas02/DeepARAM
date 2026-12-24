@@ -11,6 +11,7 @@ import { patchName } from "@/lib/patch-name";
 import { setOf } from "@/lib/sets";
 import type { TagInfo } from "@/lib/tag-info";
 import { DEEPSCORE_ONE_LINE } from "@/lib/deepscore-scale";
+import { fitText } from "@/lib/canvas-text";
 import DataTable, { type Column, type Row } from "./DataTable";
 import { LocalDate, useLang, useNames, useT } from "./I18n";
 
@@ -509,11 +510,9 @@ async function recapImage(d: { title: string; who: string; tiles: [string, strin
   d.tiles.forEach(([v, l], i) => {
     const x = 60 + i * colW;
     g.fillStyle = i === 1 ? (d.good ? "#4cc38a" : "#e5484d") : "#e9edf3";
-    g.font = `700 56px ${font}`;
-    g.fillText(v, x, 250);
+    fitText(g, v, x, 250, colW - 16, { weight: 700, size: 56, font, two: false });
     g.fillStyle = "#9aa4b2";
-    g.font = `500 24px ${font}`;
-    g.fillText(l, x, 285);
+    fitText(g, l, x, 285, colW - 16, { weight: 500, size: 24, font });
   });
   const icons = await Promise.all(
     d.champs.map(
@@ -830,11 +829,9 @@ async function gameImage(d: { win: boolean; result: string; champion: string; ti
   d.tiles.forEach(([v, l], i) => {
     const x = 60 + i * colW;
     g.fillStyle = "#e9edf3";
-    g.font = `700 44px ${font}`;
-    g.fillText(v, x, 300);
+    fitText(g, v, x, 300, colW - 16, { weight: 700, size: 44, font, two: false });
     g.fillStyle = "#9aa4b2";
-    g.font = `500 22px ${font}`;
-    g.fillText(l, x, 332);
+    fitText(g, l, x, 332, colW - 16, { weight: 500, size: 22, font });
   });
   const row = (list: (HTMLImageElement | null)[], y: number, size: number) =>
     list.forEach((im, i) => {

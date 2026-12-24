@@ -132,5 +132,9 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "근접 챔피언이 보호막을 더 많이 줄입니다(50% 대 35%). 검을 뽑아라를 고른 원거리 챔피언은 근접으로 취급됩니다.",
  "Augments are listed by how often players pick them.": "증강은 플레이어가 고르는 빈도순으로 정렬됩니다.",
  "Simulate this team": "이 팀 시뮬레이션",
- "Simulate a popular team like this: {names}": "이런 구성의 인기 팀 시뮬레이션: {names}"
+ "Simulate a popular team like this: {names}": "이런 구성의 인기 팀 시뮬레이션: {names}",
+ "{n} champions": "챔피언 {n}명",
+ "{shown} of {n} shown": "{n}명 중 {shown}명 표시",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "AD 챔피언만 (피해의 {p}% 이상이 물리) · {n}명 중 {shown}명 표시",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "AP 빌드: 보호막을 쓰는 적이 4명 이상이거나 La Ilusión 상대이고, 아군 누구도 갖고 있지 않을 때만 고려할 만함 (예상)."
 }

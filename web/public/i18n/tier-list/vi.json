@@ -132,5 +132,9 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Tướng cận chiến giảm lá chắn nhiều hơn (50% so với 35%); Rút Kiếm Ra khiến tướng đánh xa được tính là cận chiến.",
  "Augments are listed by how often players pick them.": "Lõi Nâng Cấp được sắp xếp theo tần suất người chơi chọn.",
  "Simulate this team": "Mô phỏng đội này",
- "Simulate a popular team like this: {names}": "Mô phỏng một đội phổ biến kiểu này: {names}"
+ "Simulate a popular team like this: {names}": "Mô phỏng một đội phổ biến kiểu này: {names}",
+ "{n} champions": "{n} tướng",
+ "{shown} of {n} shown": "hiển thị {shown}/{n}",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Chỉ tướng AD (ít nhất {p}% sát thương là vật lý) · hiển thị {shown}/{n}",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "Lối lên AP: chỉ đáng cân nhắc khi gặp 4+ kẻ địch tạo khiên hoặc La Ilusión, và không đồng đội nào có nó (dự đoán)."
 }

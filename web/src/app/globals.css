@@ -7420,14 +7420,24 @@ html[data-view="detailed"] .wr-ci {
   height: 40px;
   border-radius: 8px;
 }
+/* Long names ("Tahm Kench", "Renata Glasc", "Heimerdinger") take two lines, broken at spaces, else hyphenated, else
+   anywhere, instead of being cut to "Tahm Ken…" (phones Nico 2026-12-23, desktop the same day). The full name stays
+   on the link's title. word-break first: older Safari has no overflow-wrap: anywhere. */
 .ft-champ small {
   font-size: 12px;
   text-align: center;
   line-height: 1.2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 .ft-split {
   display: grid;
@@ -7498,21 +7508,9 @@ html[data-view="detailed"] .wr-ci {
     flex: 1;
     min-width: 0;
   }
-  /* Five names share a phone's width (about 51px each at 390px): long ones ("Tahm Kench", "Heimerdinger") take two
-     lines, broken at spaces, else hyphenated, else anywhere, instead of being cut to "Tahm …" (Nico 2026-12-23). The
-     full name stays on the link's title. word-break first: older Safari has no overflow-wrap: anywhere. */
+  /* Five names share a phone's width (about 51px each at 390px); they wrap as above, a size smaller. */
   .ft-champ small {
     font-size: 11px;
-    white-space: normal;
-    text-overflow: clip;
-    word-break: break-word;
-    overflow-wrap: anywhere;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
   }
   .ft-split {
     grid-column: 2;
@@ -7543,8 +7541,11 @@ html[data-view="detailed"] .wr-ci {
   margin-bottom: 0.4rem;
 }
 /* Full teams > Team shapes (FullTeams.tsx TeamShapes): the shape's tag chips, then how teams like it did. */
+/* The won column fits "Teams like this won 54.4%" and "546 games" on one line in every language (Nico 2026-12-23: at
+   14rem it wrapped; French needs the most, about 23rem). Every row keeps the same width so the bars line up; a
+   narrower screen gives it less and the line wraps. */
 .ft-row.ts-row {
-  grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 14rem) auto;
+  grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 23rem) auto;
 }
 .ts-order {
   display: inline-flex;
@@ -7841,6 +7842,12 @@ html[data-view="detailed"] .wr-ci {
   font-weight: 400;
   color: var(--muted);
   white-space: normal;
+}
+/* Serpent's Fang on AP builds: a quiet note on its own line under the heading, never a recommendation. */
+.build-who .bw-ap-note {
+  display: block;
+  margin: 0.2rem 0 0;
+  font-style: italic;
 }
 .bw-items {
   display: flex;

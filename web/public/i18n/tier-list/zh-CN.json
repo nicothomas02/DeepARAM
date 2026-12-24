@@ -132,5 +132,9 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "近战英雄削弱护盾更多（50% 对 35%）；亮出你的剑会让远程英雄算作近战。",
  "Augments are listed by how often players pick them.": "强化符文按玩家选择的频率排序。",
  "Simulate this team": "模拟这支队伍",
- "Simulate a popular team like this: {names}": "模拟一支这种阵容的热门队伍：{names}"
+ "Simulate a popular team like this: {names}": "模拟一支这种阵容的热门队伍：{names}",
+ "{n} champions": "{n} 位英雄",
+ "{shown} of {n} shown": "显示 {shown}/{n}",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "仅限 AD 英雄（至少 {p}% 伤害为物理伤害）· 显示 {shown}/{n}",
+ "AP builds: only worth a look against 4+ shielding enemies or La Ilusión, when no teammate has it (projected).": "AP 出装：仅在面对 4 名以上提供护盾的敌人或 La Ilusión、且没有队友出它时才值得一看（预估）。"
 }
