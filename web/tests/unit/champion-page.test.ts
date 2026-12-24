@@ -119,6 +119,16 @@ describe("DeepScore ranking of build lists", () => {
     expect(starts.filter((x, i) => i > 0 && x > starts[i - 1]).length).toBeLessThanOrEqual(5);
   });
 
+  it("starts Ashe's Yun Tal build with a start that builds Yun Tal, not one that only goes into later items (startLeadsIn)", () => {
+    // Nico 2026-12-24: Dagger + Vampiric Scepter "doesn't match with Yun Tal" (the Scepter only goes into Blade of the
+    // Ruined King); B. F. Sword wins as much and is what Yun Tal-first players start with
+    const p = championPage("Ashe")!;
+    const rec = p.recommended!;
+    expect(rec.core.items[0] % 10000).toBe(3032);
+    expect(rec.start?.items.map((i) => i % 10000)).not.toContain(1053);
+    expect(rec.start?.items.map((i) => i % 10000)).toContain(1038);
+  });
+
   it("takes Yasuo's core from his best real build holding his must-haves, in a real buying order, with a start that builds into it", () => {
     const p = championPage("Yasuo")!;
     // build first (2026-11-28): the core comes from his best real six-item build holding every must-have, as the most

@@ -935,6 +935,19 @@ export function championPage(alias: string): ChampionPage | null {
   const fits = (c: ItemRow) => (r: ItemRow) => starterFits(r.items, pathOf(c), itemParts, standaloneOn(c));
   const fitsFirst = (c: ItemRow) => (r: ItemRow) => starterFits(r.items, withBootsOf(c, c.items.slice(0, 1)), itemParts, standaloneOn(c));
   const isBoots = (i: number) => itemTier(i) === "boots";
+  // The start leads into the build's first item (startLeadsIn, Nico 2026-12-24: Ashe's Dagger + Vampiric Scepter start
+  // "doesn't match with Yun Tal"): a start whose parts only go into later items (the Scepter into Blade of the Ruined
+  // King) gives way to a followed start that builds the first item, unless it clearly wins more (two standard
+  // errors). Archive: of 525 players who finished Yun Tal first, 331 started B. F. Sword and none Dagger + Scepter;
+  // players whose start builds their first item won +1.6 +- 1.4 pts more than same-champion players with the same first
+  // item whose start didn't (archive check, 2026-12-24).
+  const leadIn = (c: ItemRow, pick: ItemRow | null, pool: ItemRow[], ok: (r: ItemRow) => boolean = () => true): ItemRow | null => {
+    if (!pick || fitsFirst(c)(pick)) return pick;
+    const alt = pool.find((r) => r !== pick && startFollowed(r) && fitsFirst(c)(r) && ok(r));
+    if (!alt) return pick;
+    const clearlyBetter = !!pick.games && !!alt.games && pick.winRate > alt.winRate && !tiedWith(pick, alt);
+    return clearlyBetter ? pick : alt;
+  };
   // The items after the core, one by one, and split by the slot players buy them in (data/estimates/item_slots.json,
   // purchase order from the owner's archived games, all ten players: the feeds list six-item builds as sets).
   const itemSlots = readRepoJson<{ all: SlotCounts; champions: Record<string, SlotCounts> }>("data/estimates/item_slots.json");
@@ -1072,7 +1085,7 @@ export function championPage(alias: string): ChampionPage | null {
         ).filter((sw) => tipFits(sw) && ownSwap(sw)).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
   const finish = (c: ItemRow, need: number[] = [], minPick = 0) => {
-    const st = scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r));
+    const st = leadIn(c, scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r)) ?? null, scoredStart);
     const { items } = buyingOrder(st ? startFirst(c.items, st.items, itemParts, starterTier) : c.items, buyRows);
     const row: ItemRow = { ...c, items, rest: restOfBuild(items, c.boots, full, isBoots) };
     return withLater(row, need, minPick);
@@ -1162,7 +1175,7 @@ export function championPage(alias: string): ChampionPage | null {
     : scoredStart;
   const starting = startingRows;
   const cardStarts = starting.filter((r) => !offDefault(r));
-  const page0Start = (core[0] ? cardStarts.find(fits(core[0])) : cardStarts[0]) ?? null;
+  const page0Start = (core[0] ? leadIn(core[0], cardStarts.find(fits(core[0])) ?? null, cardStarts) : cardStarts[0]) ?? null;
   // Builds by style (Nico, 2026-11-21: crit vs AP Ashe, everything on the card follows the build). The card's own
   // best core stands for the style it belongs to; the other styles take their summary from build_archetypes.json.
   const base10k = (i: number) => i % 10000;
@@ -1356,7 +1369,7 @@ export function championPage(alias: string): ChampionPage | null {
           // ... and a niche style that begins like the card leaves the card's Tear out when it makes nothing of it.
           const nicheStart = (r: ItemRow | null): ItemRow | null =>
             !r || tearOk(r) ? r : r.items.some((i) => i % 10000 !== TEAR) ? { ...r, items: r.items.filter((i) => i % 10000 !== TEAR) } : null;
-          const st = scoredStart.find((r) => startFollowed(r) && fits(row)(r) && tearOk(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(row)(r) && tearOk(r)) ?? null;
+          const st = leadIn(row, scoredStart.find((r) => startFollowed(r) && fits(row)(r) && tearOk(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(row)(r) && tearOk(r)) ?? null, scoredStart, tearOk);
           const ordered = buyingOrder(st ? startFirst(coreIds, st.items, itemParts, starterTier) : coreIds, buyRows).items;
           // The style's later items fill the path to six (core, boots and rest), then the champion's six-item builds holding
           // that core (restOfBuild) when the style names too few (champion audit 2026-11-28: crit Bel'Veth showed seven
@@ -1467,7 +1480,7 @@ export function championPage(alias: string): ChampionPage | null {
     get recommended() {
       const r = recommendedOf();
       const value = r
-        ? { core: r, start: cardStarts.find(fits(r)) ?? null, situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(tabPath(r), labelRoles) }
+        ? { core: r, start: leadIn(r, cardStarts.find(fits(r)) ?? null, cardStarts), situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(tabPath(r), labelRoles) }
         : null;
       Object.defineProperty(this, "recommended", { value, enumerable: true });
       return value;
