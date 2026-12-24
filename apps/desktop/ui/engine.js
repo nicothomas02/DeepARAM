@@ -204,6 +204,7 @@ var DeepEngine = (() => {
     rushBars: () => rushBars,
     scoreBeats: () => scoreBeats,
     screenRound: () => screenRound,
+    sellValue: () => sellValue,
     shieldAugment: () => shieldAugment,
     shieldCount: () => shieldCount,
     shiftOf: () => shiftOf,
@@ -40576,6 +40577,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const known = new Map(start.map((it) => [itemId(it.icon), it]));
     return { ...out, filled: true, start: ids.map((i) => known.get(i) ?? { name: kinds.recipes[i]?.[0] ?? `#${i}`, icon: prefix ? `${prefix}${i}.png` : null }) };
   }
+  function sellValue(k, id) {
+    const v = k?.sells?.[String(id)];
+    return typeof v === "number" ? v : Math.round((k?.recipes[String(id)]?.[1] ?? 0) * 0.7);
+  }
   function fillStart(start, targets, gold, recipes) {
     const cost = (i) => recipes[i]?.[1];
     if (start.some((i) => cost(i) === void 0)) return null;
@@ -42078,7 +42083,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         coreItems = coreItems.map((x) => x === tgt ? item : x);
         rest = rest.map((x) => x === tgt ? item : x);
         next = [item];
-        if (!last) fullSwap = { item, sold: tgt, refund: Math.round(price(t0) * 0.7) };
+        if (!last) fullSwap = { item, sold: tgt, refund: sellValue(k, ownedId(t0)) };
         swapAt.set(item, last ? `${it.why} It takes ${tgt.name}'s place.` : `${it.why} Sell ${tgt.name} for it.`);
         const old = swaps.find((x) => itemId(x.item.icon) === id);
         if (old) Object.assign(old, { replaces: tgt, at });
@@ -42172,7 +42177,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         const junk = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) > 0 && !inBuild.has(i) && !keep.has(i) && !bootIds.has(i) && !STAT_BONUS_IDS.has(i) && !CONSUMABLES.has(i)).sort((a, b) => ((k.recipes[a]?.[1] ?? 0) >= 2e3 ? 1 : 0) - ((k.recipes[b]?.[1] ?? 0) >= 2e3 ? 1 : 0) || (k.recipes[a]?.[1] ?? 0) - (k.recipes[b]?.[1] ?? 0));
         const sell = junk.find((i) => !bootIds.has(n0) || (k.recipes[i]?.[1] ?? 0) < 2e3);
         const cost = k.recipes[n0]?.[1] ?? Infinity;
-        const refund = Math.round((k.recipes[sell ?? -1]?.[1] ?? 0) * 0.7);
+        const refund = sell === void 0 ? 0 : sellValue(k, sell);
         if (sell !== void 0 && (game.gold ?? 0) + refund >= cost) fullSell = { id: sell, refund };
       }
     }
@@ -42278,7 +42283,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
-        if (!sellTipBefore && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+        if (!sellTipBefore && (game.gold ?? 0) + sellValue(k, off[0]) >= cost) {
           tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
           applied("sellMismatch");
         }

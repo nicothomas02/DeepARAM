@@ -441,6 +441,11 @@ struct PlanRun {
   Val recipe(double id) const { return k.get("recipes").get(id); }
   /** k?.recipes[id]?.[1] ?? 0 */
   double cost(double id) const { return recipe(id).get(1).num_or(0); }
+  /** sellValue: the shop's sell price where k.sells lists one, else 70% of the cost */
+  double sell_value(double id) const {
+    const Val v = k.get("sells").get(id);
+    return v.is_num() ? v.num() : js::math_round(cost(id) * 0.7);
+  }
   /** k.items[String(id)] ?? [] */
   Val tags(double id) const { return js::coalesce(k.get("items").get(id), Val::arr()); }
   bool tag(double i, std::string_view t) const { return has_str(tags(i), t); }
@@ -3714,7 +3719,7 @@ void PlanRun::full_build_swap() {
       fullSwap = true;
       fullSwapItem = item;
       fullSwapSold = tgt;
-      fullSwapRefund = js::math_round(price(t0) * 0.7);
+      fullSwapRefund = sell_value(owned_id(t0));
     }
     swapAt.set(item, sv(it.get("why")) + (atLast ? " It takes " + sv(tgt.get("name")) + "'s place." : " Sell " + sv(tgt.get("name")) + " for it."));
     Val old;
@@ -4043,7 +4048,7 @@ void PlanRun::shop_tips() {
   std::optional<double> sell;
   for (double i : junk) if (!bootIds.has(n0) || cost(i) < 2000) { sell = i; break; }
   const double costN = recipe(n0).get(1).num_or(INF);
-  const double refund = sell ? js::math_round(cost(*sell) * 0.7) : 0;
+  const double refund = sell ? sell_value(*sell) : 0;
   if (!(sell && game.get("gold").num_or(0) + refund >= costN)) return;
   fullSell = sell;
   sellRefund = refund;
@@ -4129,7 +4134,7 @@ void PlanRun::sell_mismatch() {
   const double costN = recipe(iid(next[0])).get(1).num_or(INF);
   if (!(!type.empty() && !converts && off.size() == 1 && pure(iid(next[0])) != pure(off[0]) && !bootIds.has(iid(next[0])))) return;
   applied("sellMismatch");
-  if (!sellTipBefore && game.get("gold").num_or(0) + js::math_round(cost(off[0]) * 0.7) >= costN) {
+  if (!sellTipBefore && game.get("gold").num_or(0) + sell_value(off[0]) >= costN) {
     tips.push_back(Val::obj({{"rank", Val(2)},
                              {"kind", Val("sell")},
                              {"item", Val(off[0])},
