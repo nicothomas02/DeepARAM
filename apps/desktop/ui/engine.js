@@ -42174,7 +42174,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       if (slots >= 6 && !bootUpgrade && !holdsPart) {
         const inBuild = new Set([...build, ...path].map((it) => ownedId(itemId(it.icon))));
         const keep = new Set([...path.filter((it) => !isOwned(it)), ...all.filter((x) => x.why)].flatMap((it) => [itemId(it.icon), ...parts(itemId(it.icon))]));
-        const junk = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) > 0 && !inBuild.has(i) && !keep.has(i) && !bootIds.has(i) && !STAT_BONUS_IDS.has(i) && !CONSUMABLES.has(i)).sort((a, b) => ((k.recipes[a]?.[1] ?? 0) >= 2e3 ? 1 : 0) - ((k.recipes[b]?.[1] ?? 0) >= 2e3 ? 1 : 0) || (k.recipes[a]?.[1] ?? 0) - (k.recipes[b]?.[1] ?? 0));
+        const healerNear = healerCount((game.enemies ?? []).filter((e) => e.champ)) >= 1 && !allyAntiHeal(game.allies);
+        const lastAnti = (i) => healerNear && ANTI_HEAL.has(i) && ![...owned].some((o) => o !== i && ANTI_HEAL.has(o)) ? 1 : 0;
+        const junk = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) > 0 && !inBuild.has(i) && !keep.has(i) && !bootIds.has(i) && !STAT_BONUS_IDS.has(i) && !CONSUMABLES.has(i)).sort((a, b) => ((k.recipes[a]?.[1] ?? 0) >= 2e3 ? 1 : 0) - ((k.recipes[b]?.[1] ?? 0) >= 2e3 ? 1 : 0) || lastAnti(a) - lastAnti(b) || (k.recipes[a]?.[1] ?? 0) - (k.recipes[b]?.[1] ?? 0));
         const sell = junk.find((i) => !bootIds.has(n0) || (k.recipes[i]?.[1] ?? 0) < 2e3);
         const cost = k.recipes[n0]?.[1] ?? Infinity;
         const refund = sell === void 0 ? 0 : sellValue(k, sell);

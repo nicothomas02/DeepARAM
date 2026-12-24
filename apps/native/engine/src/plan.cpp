@@ -4043,7 +4043,14 @@ void PlanRun::shop_tips() {
   Ids junk;
   for (double i : owned.list())
     if (cost(i) > 0 && !inBuild.has(i) && !keep.has(i) && !bootIds.has(i) && !STAT_BONUS_IDS.has(i) && !CONSUMABLES.has(i)) junk.push_back(i);
-  js::sort_by(junk, [&](double a, double b) { return or_num((cost(a) >= 2000 ? 1 : 0) - (cost(b) >= 2000 ? 1 : 0), cost(a) - cost(b)); });
+  // your only anti-heal goes last while an enemy heals a lot and no ally applies it
+  const bool healerNear = healer_count(js::coalesce(game.get("enemies"), Val::arr())) >= 1 && !ally_anti_heal(game.get("allies"));
+  auto lastAnti = [&](double i) {
+    if (!healerNear || !ANTI_HEAL.has(i)) return 0;
+    for (double o : owned.list()) if (o != i && ANTI_HEAL.has(o)) return 0;
+    return 1;
+  };
+  js::sort_by(junk, [&](double a, double b) { return or_num(or_num((cost(a) >= 2000 ? 1 : 0) - (cost(b) >= 2000 ? 1 : 0), lastAnti(a) - lastAnti(b)), cost(a) - cost(b)); });
   // never a finished item for boots
   std::optional<double> sell;
   for (double i : junk) if (!bootIds.has(n0) || cost(i) < 2000) { sell = i; break; }

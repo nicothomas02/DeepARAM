@@ -1719,6 +1719,20 @@ describe("build engine", () => {
     expect(sells(cost - 150)).toEqual([expect.objectContaining({ item: 1056 })]);
   }, 30_000);
 
+  it("a full inventory keeps your only anti-heal part while an enemy heals a lot: a starter goes first", async () => {
+    // Nico's Morgana 2026-12-24: "sell Oblivion Orb" with Janna healing 38.7k; a part's Grievous Wounds is the full item's
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const morgana = champs.find((x) => x.id === "Morgana")!;
+    const items = [2503, 6653, 3089, 3916, 3112, 3020];
+    const sells = (enemies: { champ: string; items: number[] }[]) =>
+      plan({ champ: morgana, kinds: k, picks: p0, fit: null, game: { champ: "Morgana", items, gold: 2300, t: 1050, enemies }, taken: [] }).tips.filter((t) => t.kind === "sell").map((t) => t.item);
+    const foes = (healer: string) => [healer, "Garen", "Lux", "Ashe", "Malphite"].map((champ) => ({ champ, items: [] }));
+    expect(sells(foes("Janna"))).toEqual([3112]);
+    // with no healer the cheaper part goes, as before
+    expect(sells(foes("Annie"))).toEqual([3916]);
+  }, 30_000);
+
   // Nico 2026-12-06 (Morgana): "only sell tear if it doesn't build into anything".
   it("a full inventory sells Tear only when no item left to buy is made from it (shopTips)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;

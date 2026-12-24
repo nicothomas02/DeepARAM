@@ -4680,9 +4680,15 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       // sell what loses least first: a starter or a stray part (a third of its price lost) before a finished item off
       // the path (archive, full inventories: starters and parts are 1,458 of the 3,457 sells; 2026-11-27 replay: 1,529
       // full-inventory moments had one and gold for the next item, and no tip because only 2,000+ gold items counted)
+      // your only anti-heal goes last while an enemy heals a lot and no ally applies it (Nico 2026-12-24, Morgana sold
+      // Oblivion Orb with Janna healing 38.7k: "Full antiheal items don't provide more antiheal strength compared to
+      // component"); a starter goes first instead (Guardian's Orb loses 285 gold, Oblivion Orb 240). Archive: 49
+      // players sold their only anti-heal part, too few to measure either way.
+      const healerNear = healerCount((game.enemies ?? []).filter((e) => e.champ)) >= 1 && !allyAntiHeal(game.allies);
+      const lastAnti = (i: number) => (healerNear && ANTI_HEAL.has(i) && ![...owned].some((o) => o !== i && ANTI_HEAL.has(o)) ? 1 : 0);
       const junk = [...owned]
         .filter((i) => (k.recipes[i]?.[1] ?? 0) > 0 && !inBuild.has(i) && !keep.has(i) && !bootIds.has(i) && !STAT_BONUS_IDS.has(i) && !CONSUMABLES.has(i))
-        .sort((a, b) => ((k.recipes[a]?.[1] ?? 0) >= 2000 ? 1 : 0) - ((k.recipes[b]?.[1] ?? 0) >= 2000 ? 1 : 0) || (k.recipes[a]?.[1] ?? 0) - (k.recipes[b]?.[1] ?? 0));
+        .sort((a, b) => ((k.recipes[a]?.[1] ?? 0) >= 2000 ? 1 : 0) - ((k.recipes[b]?.[1] ?? 0) >= 2000 ? 1 : 0) || lastAnti(a) - lastAnti(b) || (k.recipes[a]?.[1] ?? 0) - (k.recipes[b]?.[1] ?? 0));
       // never a finished item for boots (keeping boots isn't proven better than a legendary: never bought +0.6 +- 1.7 pts)
       const sell = junk.find((i) => !bootIds.has(n0) || (k.recipes[i]?.[1] ?? 0) < 2000);
       const cost = k.recipes[n0]?.[1] ?? Infinity;
