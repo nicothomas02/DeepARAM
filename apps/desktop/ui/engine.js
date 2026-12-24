@@ -38709,7 +38709,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.144";
+  var ENGINE_VERSION = "1.4.145";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -38750,7 +38750,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
     sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
     jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
-    critCapPath: { source: "data", on: true, why: `critCap's swap for the card core's unbought crit items, which it never reached (critCap only walks the later slots). At 100%+ live crit (not ahead: a core Infinity Edge still pays when it would only land past 100%), each gives way to the champion's best non-crit later option the same way (augment pull, then kit match, then the data's order), never one the path holds or one that clashes. Not on a path a style switch re-planned: its later options are the card style's (Shaco's switch to crit got Nashor's Tooth), so it keeps its crit item. Champions in the simulator's overcap table keep critOvercapWorth (Mayhem turns crit past 100% into adaptive force, so their crit items there still pay in the simulator). All-player replay 2026-12-24 (102 16.24 games, 5,387 completed-item buys): 23 moments where the app's next was a crit item at 100%+ crit, 21 of them overcap-table champions; Draven's core Essence Reaver after Collector, Rapid Firecannon and Infinity Edge with Jeweled Bracelet now gives way to Bloodthirster (he bought Axiom Arc); 1 of 5,387 moments changes (Nico 2026-12-22: "Overcapped crit").` },
+    critCapPath: { source: "data", on: true, why: `critCap's swap for the card core's unbought crit items, which it never reached (critCap only walks the later slots). At 100%+ live crit (not ahead: a core Infinity Edge still pays when it would only land past 100%), each gives way to the champion's best non-crit later option the same way (augment pull, then kit match, then the data's order), never one the path holds or one that clashes. Not on a path a style switch re-planned: its later options are the card style's (Shaco's switch to crit got Nashor's Tooth), so it keeps its crit item. Champions in the simulator's overcap table keep critOvercapWorth (Mayhem turns crit past 100% into adaptive force, so their crit items there still pay in the simulator). All-player replay 2026-12-24 (102 16.24 games, 5,387 completed-item buys): 23 moments where the app's next was a crit item at 100%+ crit, 21 of them overcap-table champions; Draven's core Essence Reaver after Collector, Rapid Firecannon and Infinity Edge with Jeweled Bracelet now gives way to Bloodthirster (he bought Axiom Arc); 1 of 5,387 moments changes (Nico 2026-12-22: "Overcapped crit"). Like critOvercapData, the replacement keeps the crit item's damage type.` },
+    critOvercapData: { source: "data", on: true, why: "Data first over critOvercapWorth (Nico 2026-12-10/12-13: the simulator never overrides clear real data): past 100% live crit, a crit item the simulator's overcap table keeps (its one tested swap gained nothing) still gives way to the champion's later non-crit option its own real games clearly favour (clearLead: 1 pt plus twice the combined error, item-real-lead.json), the best-scored one, as many as land past 100%; the last unbought crit item goes first. The table tests one swap per crit item (Zeri's Lord Dominik's only against Blade of the Ruined King). All-player replay 2026-12-24: 21 of 23 moments with a crit next at 100%+ crit were overcap-table champions (Lucian, Jhin, Corki, Aphelios, Master Yi, Smolder, Vayne), and players bought a non-crit item in 19 of the 26 moments this rule changes; in AramHex 16.24 full builds, their 3-crit builds beat their 4-crit builds (Lucian about 60% vs 56%, Corki 58% vs 51%), and their non-crit later items lead the crit one (Lucian: Voltaic +6.4, Edge of Night +6.5, Endless Hunger +6.5 vs Collector +0.7). A crit item's replacement keeps its damage type: an AP item from the champion's other style never takes an AD crit item's slot (Nico's Ashe 2026-12-24: Lich Bane replaced Infinity Edge, then stickToType put Infinity Edge back)." },
     critOvercapWorth: { source: "assumption", on: true, why: `Past 100% crit, every unbought crit item in the path (core included) competes for the swap: as many as would land past 100% give way, picking those whose non-crit swap gains most in the simulator; one whose swap loses stays (Nico approved 2026-11-28: "allow overcapping if it's worth it", "compare all crit items before making decision"). Simulator mean DPS of each crit build's path with It's Critical, each crit item vs each non-crit later option (research/crit-overcap/overcap_table.py); a swap must gain 2%+ and keep burst (short-fight DPS) and time alive within 1% (Nico 2026-11-29: items count for more than damage per second; range and move speed aren't valued, the simulator has no kiting): 93 of 121 crit items keep; Infinity Edge and Lord Dominik's keep, Navori stays on Xayah and Sivir, Runaan's gives way on Yunara and Zeri. Must-haves compete too (50%+ of players hold them, mostly without a crit augment). Estimated: kit math.` },
     critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not champions whose own passive also turns extra crit into AD (Yasuo, Yone: the wiki's conversion text, data/wiki/kit_lists.py). Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
     skillSplits: { source: "data", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). One bar for every split (Nico 2026-11-29, rules audit): a split ships only where it beats the champion's best standard order beyond luck (z >= 2) at both level 10 and level 15 in the regular ARAM cross-check (800+ games each); only these two pass. Azir, Soraka, Dr. Mundo, Ashe, Rumble, Kha'Zix, Sona, Vayne and Smolder were dropped (within luck or about even). Shown as estimated." },
@@ -38783,7 +38784,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
     ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
     ownedDropLeast: { source: "data", on: true, why: "When a finished item bought off the path needs a place and clashes with nothing, the unbought item that gives way is the one the champion's own players finish least (its legendaries with 1,000+ games), not simply the last one; items under that bar are in the path by a rule and stay. Replay of 224 archived games (every finished legendary): 13.7% had been dropped from the path right before they were bought (Rabadon's Deathcap, Shadowflame, Lord Dominik's most), e.g. Nico's Lux and Morgana games lost Rabadon's from the path and then bought it." },
-    stickToType: { source: "data", on: true, why: `Once two or more finished items you own are of one damage type and none of the other, the path's unbought items of the other type give way to the champion's own items of that type (its players' buys, at least TYPE_MIN of them; never a pooled build). Nico 2026-11-30 (flag review 24-31): "should stick to one path", with exceptions for ADAPt and escAPADe (they convert one type into the other) and for random items (Pandora's Box, Transmutes). Replay 2026-11-30, every 4th minute of 1,268 archived games: 319 moments in 189 games mixed types this way (AP Miss Fortune told to finish Infinity Edge, AP Graves The Collector, AP Kog'Maw Blade of the Ruined King).` },
+    stickToType: { source: "data", on: true, why: `Once two or more finished items you own are of one damage type and none of the other, the path's unbought items of the other type give way to the champion's own items of that type (its players' buys, at least TYPE_MIN of them; never a pooled build). Nico 2026-11-30 (flag review 24-31): "should stick to one path", with exceptions for ADAPt and escAPADe (they convert one type into the other) and for random items (Pandora's Box, Transmutes). Replay 2026-11-30, every 4th minute of 1,268 archived games: 319 moments in 189 games mixed types this way (AP Miss Fortune told to finish Infinity Edge, AP Graves The Collector, AP Kog'Maw Blade of the Ruined King). Past 100% live crit (no crit converter), its fill never brings back a crit item the crit rules would swap out (any crit item off the overcap table, or one the table swaps): Nico's Ashe 2026-12-24 got Infinity Edge back this way.` },
     pulledEvidence: { source: "data", on: true, why: `An item of the other damage type you bought off the path counts as evidence for ownedReplan even when a taken augment called for it (augPulled: Big Shot's Yun Tal on AP Shaco, an augment's build shift toward Kraken Slayer on AP Kai'Sa); the path never listed it, so it was your pivot, not the path's advice. Nico 2026-12-21: the app "usually keeps pushing original build rather than adjusting"; no augment- or champion-specific rule ("see what data supports"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise).` },
     styleOneHit: { source: "data", on: true, why: `ownedReplan switches to a style of your evidence's damage type when its build holds at least one of your off-path items (was two): Kraken Slayer + The Collector on Kai'Sa matched neither her on-hit nor her crit build in full and kept the AP path. Nico 2026-12-21: the app "usually keeps pushing original build rather than adjusting"; no augment- or champion-specific rule ("see what data supports"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise).` },
     votesFitOwned: { source: "data", on: true, why: `An augment's style vote (measuredReplan, augmentReplan, nicheBuilds) is dropped once the finished items you own of the other damage type outnumber those of the style's type: Ethereal Weapon's on-hit build kept AP Kai'Sa on Kraken Slayer and Guinsoo's after Dusk and Dawn and Rabadon's. Nico 2026-12-21: the app "usually keeps pushing original build rather than adjusting"; no augment- or champion-specific rule ("see what data supports"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise).` },
@@ -40863,6 +40864,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       else build.splice(j, 1);
       appliedDead();
     }
+    const critPure = (i) => {
+      const t = k?.items[String(i)] ?? [];
+      return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+    };
+    const critTypeOff = (alt2, critItem) => !!critPure(alt2) && !!critPure(critItem) && critPure(alt2) !== critPure(critItem);
+    const critFull = critNow >= 0.995 && RULES.critCap.on && !CRIT_CONVERTERS.has(champKey(game.champ));
+    const critBlocked = (i) => critFull && (k?.items[String(i)] ?? []).includes("crit") && !(overcapTable && (overcapTable[String(i)]?.[1] ?? 1) <= 0);
     if (overcapTable && k && RULES.critCap.on && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
       const isCrit = (it) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
       const open2 = [...build.keys()].filter((j) => !owned.has(itemId(build[j].icon)) && isCrit(build[j]));
@@ -40885,6 +40893,37 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         done++;
         applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
       }
+      if (RULES.critOvercapData.on && critNow >= 0.995) {
+        const list = [...(champ?.laterSlots ?? []).flatMap((s) => s.items), ...champ?.later ?? []];
+        for (const j of [...open2].reverse()) {
+          if (done >= over) break;
+          const was = build[j];
+          if (!isCrit(was)) continue;
+          const ids = build.map((it) => itemId(it.icon));
+          const others = ids.filter((_, x) => x !== j);
+          let best, top = -Infinity;
+          for (const x of list) {
+            const xid = itemId(x?.icon ?? "");
+            if (!x?.icon || isCrit(x) || ids.includes(xid) || owned.has(xid) || [...owned, ...others].some((o) => rules.clash(o, xid))) continue;
+            if (critTypeOff(xid, itemId(was.icon))) continue;
+            if (!clearLead(game.champ, xid, itemId(was.icon))) continue;
+            const sc = itemScore(game.champ, xid).score;
+            if (sc > top) {
+              top = sc;
+              best = x;
+            }
+          }
+          if (!best) continue;
+          build[j] = best;
+          const row = slotRows?.find((r) => r.it === was || itemId(r.it.icon) === itemId(was.icon));
+          if (row) {
+            row.alts = [was, ...row.alts.filter((x) => itemId(x.icon) !== itemId(best.icon))].slice(0, 2);
+            row.it = best;
+          }
+          done++;
+          applied("critOvercapData");
+        }
+      }
       if (over > done) applied("critOvercapWorth");
     }
     if (!overcapTable && !picked.style && k && RULES.critCap.on && RULES.critCapPath.on && critNow >= 0.995 && !CRIT_CONVERTERS.has(champKey(game.champ))) {
@@ -40900,7 +40939,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         if (!it?.icon || owned.has(itemId(it.icon)) || !isCrit(it)) continue;
         const ids = build.map((x) => itemId(x.icon));
         const others = ids.filter((_, x) => x !== j);
-        const better = list.filter((x, n) => x?.icon && !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n && !ids.includes(itemId(x.icon)) && !owned.has(itemId(x.icon)) && ![...owned, ...others].some((o) => rules.clash(o, itemId(x.icon)))).map((x, n) => ({ x, n })).sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n)[0]?.x;
+        const better = list.filter((x, n) => x?.icon && !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n && !ids.includes(itemId(x.icon)) && !owned.has(itemId(x.icon)) && ![...owned, ...others].some((o) => rules.clash(o, itemId(x.icon))) && !critTypeOff(itemId(x.icon), itemId(it.icon))).map((x, n) => ({ x, n })).sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n)[0]?.x;
         if (!better) continue;
         build[j] = better;
         const row = slotRows?.find((r) => r.it === it || itemId(r.it.icon) === itemId(it.icon));
@@ -40927,7 +40966,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         const ck = keyIn(picks.builds, game.champ);
         const lists = (ck ? picks.builds[ck] : []).map((x) => [...x[3], ...x[4]].map(base2)).map((l) => ({ l, hit: l.filter((i) => owned.has(i)).length })).filter((x) => x.hit > 0).sort((x, y) => y.hit - x.hit).flatMap((x) => x.l);
         const critOwned = [...owned].some((i) => tg(i).includes("crit"));
-        const cands = lists.filter((c) => legend(c) && pureOf(c) === commit && (critOwned || !tg(c).includes("crit")));
+        const cands = lists.filter((c) => legend(c) && pureOf(c) === commit && (critOwned || !tg(c).includes("crit")) && !critBlocked(c));
         const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
         const name = commit === "ap" ? "AP" : "AD";
         for (const j of wrong) {

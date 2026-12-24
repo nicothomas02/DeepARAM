@@ -449,6 +449,21 @@ struct PlanRun {
     const bool ap = has_str(t, "ap"), ad = has_str(t, "ad");
     return ap && !ad ? "ap" : ad && !ap ? "ad" : "";
   }
+  /** critTypeOff: a crit item's replacement of the other damage type (both typed, different) */
+  bool crit_type_off(double alt, double critItem) const {
+    const std::string a = pure(alt), c = pure(critItem);
+    return !a.empty() && !c.empty() && a != c;
+  }
+  /** critBlocked: past 100% live crit, a crit item the crit passes would swap out (off the overcap table, or one the
+   *  table swaps on it) */
+  bool crit_blocked(double i) const {
+    if (!(critNow >= 0.995 && rule("critCap") && !CRIT_CONVERTERS().has(gkey)) || !tag(i, "crit")) return false;
+    if (overcapTable.truthy()) {
+      const Val v = overcapTable.get(i);
+      if (v.truthy() && v.get(1).num() <= 0) return false;
+    }
+    return true;
+  }
   /** (Object.entries(k.champions).find(([a]) => champKey(a) === champKey(game.champ))?.[1] ?? 0.5) > 0.5 */
   bool champ_magic() const {
     Val v;
@@ -1440,6 +1455,48 @@ void PlanRun::crit_overcap() {
     done++;
     applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
   }
+  // critOvercapData: where the simulator keeps a crit item past 100% live crit, the champion's own real games still swap
+  // it for a later non-crit option they clearly favour (clearLead), the best-scored one
+  if (rule("critOvercapData") && critNow >= 0.995) {
+    Arr list;
+    flat_key(list, js::coalesce(champ.get("laterSlots"), Val::arr()), "items");
+    append(list, champ.get("later"));
+    for (size_t q = open0.size(); q-- > 0;) {
+      if (done >= over) break;
+      const size_t j = open0[q];
+      const Val was = build[j];
+      if (!isCrit(was)) continue;
+      Ids ids, with = owned.list();
+      for (size_t x = 0; x < build.size(); ++x) {
+        ids.push_back(iid(build[x]));
+        if (x != j) with.push_back(iid(build[x]));
+      }
+      Val best;
+      double top = -INF;
+      for (const Val& x : list) {
+        if (!x.get("icon").truthy() || isCrit(x)) continue;
+        const double xid = iid(x);
+        if (includes(ids, xid) || owned.has(xid) || clash_any(with, xid)) continue;
+        if (crit_type_off(xid, iid(was))) continue;
+        if (!clear_lead(gchamp, xid, iid(was))) continue;
+        const double sc = item_score(gchamp, xid)->first;
+        if (sc > top) { top = sc; best = x; }
+      }
+      if (!best.truthy()) continue;
+      build[j] = best;
+      Val row;
+      for (const Val& r : each(slotRows))
+        if (same(r.get("it"), was) || iid(r.get("it")) == iid(was)) { row = r; break; }
+      if (row.truthy()) {
+        Arr a{was};
+        for (const Val& x : each(row.get("alts"))) if (iid(x) != iid(best)) a.push_back(x);
+        row.set("alts", Val(slice(a, 0, 2)));
+        row.set("it", best);
+      }
+      done++;
+      applied("critOvercapData");
+    }
+  }
   if (over > done) applied("critOvercapWorth");
 }
 
@@ -1478,7 +1535,7 @@ void PlanRun::crit_cap_path() {
       const double xid = iid(x);
       size_t first0 = 0;
       for (; first0 < list.size(); ++first0) if (iid(list[first0]) == xid) break;
-      if (first0 != m || includes(ids, xid) || owned.has(xid) || clash_any(with, xid)) continue;
+      if (first0 != m || includes(ids, xid) || owned.has(xid) || clash_any(with, xid) || crit_type_off(xid, iid(it))) continue;
       ranked.push_back({x, static_cast<double>(ranked.size())});
     }
     js::sort_by(ranked, [&](const Ranked& a, const Ranked& b) { return or_num(synergy(b.x) - synergy(a.x), a.n - b.n); });
@@ -1549,7 +1606,7 @@ void PlanRun::stick_to_type() {
   for (double i : owned.list()) if (tag(i, "crit")) { critOwned = true; break; }
   Ids cands;
   for (const List& e : lists)
-    for (double c : e.l) if (legend(c) && pure(c) == commit && (critOwned || !tag(c, "crit"))) cands.push_back(c);
+    for (double c : e.l) if (legend(c) && pure(c) == commit && (critOwned || !tag(c, "crit")) && !crit_blocked(c)) cands.push_back(c);
   const std::string prefix = prefix_of(build);
   const std::string name = commit == "ap" ? "AP" : "AD";
   for (size_t j : wrong) {
