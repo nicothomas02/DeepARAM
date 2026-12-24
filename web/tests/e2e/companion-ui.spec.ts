@@ -235,6 +235,90 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  /** Steers the engine's plan in the page, for tests that must not depend on what today's data picks. The bundle's exports
+   *  can't be reassigned, so its global is wrapped as it loads. Call it before openCompanion. */
+  type Plan = { next: unknown[]; path: unknown[] };
+  type PlanIn = { game: { gold?: number; stats?: number[]; enemies?: { items: number[] }[] } };
+  const steerPlan = (page: Page, steer: (plan: Plan, a: PlanIn) => Plan) => page.addInitScript(`{
+    const steer = ${steer.toString()};
+    let engine;
+    Object.defineProperty(window, "DeepEngine", { configurable: true, get: () => engine,
+      set: (e) => { engine = { ...e, plan: (a) => steer(e.plan(a), a) }; } });
+  }`);
+
+  /** The first plan's build all game, with its first two open items swapped while an enemy holds Warmog's Armor (3083). */
+  const swapOnWarmogs = (p: Plan, a: PlanIn): Plan => {
+    const first = ((window as { firstPlan?: Plan }).firstPlan ??= p);
+    const [x, y] = first.next;
+    return { ...p, path: first.path, next: (a.game.enemies ?? []).some((e) => e.items.includes(3083)) ? [y, x] : [x, y] };
+  };
+
+  test("a changed next item says what it took over from and what caused it", async ({ page, baseURL }) => {
+    // Nico's Katarina game 5704571316 (2026-12-24): Next moved from Death's Dance to Blade of The Ruined King because Tahm
+    // Kench bought health, the screen said only "buy Recurve Bow", and Nico kept building Death's Dance. The engine's own
+    // choices change with the data, so its plan is steered here.
+    await steerPlan(page, swapOnWarmogs);
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const foe = (champ: string, items: number[]) => ({ champ, items, level: 9 });
+    const g = { champ: "Katarina", level: 9, skills: [3, 1, 3], kda: [2, 2, 2], headliner: null, allies: [], items: [6672, 3111], stats: [0, 0.9, 25, 0, 0] };
+    const calm = [foe("Syndra", [6655]), foe("TahmKench", [3801])], tanky = [foe("Syndra", [6655, 1052]), foe("TahmKench", [3801, 3083])];
+    const show = async (x: object) => { await page.evaluate((y) => (window as unknown as W).showGame(y), { ...g, ...x }); await settle(page); };
+    const line = page.locator("#items .chg");
+    await show({ t: 400, dead: true, gold: 100, enemies: calm });
+    await expect(line).toHaveCount(0);
+    const before = (await read(page)).next;
+    // alive when it changes: the line is there at once, with the enemy who did it and nobody else
+    await show({ t: 440, dead: false, gold: 300, enemies: tanky });
+    await expect(line).toBeVisible();
+    const after = (await read(page)).next;
+    expect(after).not.toBe(before);
+    expect(await line.getAttribute("data-chg")).toBe(`${Number(after) % 10000},${Number(before) % 10000}`);
+    await expect(line.locator(".by img.round")).toHaveCount(1);
+    await expect(line.locator(".by img.round")).toHaveAttribute("src", /TahmKench/i);
+    await expect(line).toHaveAttribute("title", /Tahm Kench bought Warmog's Armor/);
+    // still there minutes later at the next shop, and gone once that visit has shown it
+    await show({ t: 700, dead: true, gold: 900, enemies: tanky });
+    await expect(line).toBeVisible();
+    expect((await read(page)).confused).toEqual([]);
+    for (const t of [704, 708, 712]) await show({ t, dead: true, gold: 900, enemies: tanky });
+    await show({ t: 716, dead: false, gold: 900, enemies: tanky }); // respawned on the fountain: the shop is still open
+    await expect(line).toBeVisible();
+    await show({ t: 760, dead: false, gold: 900, enemies: tanky });
+    await expect(line).toHaveCount(0);
+    await expect(page.locator("#bchgL")).toContainText("Tahm Kench bought Warmog's Armor");
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  test("a next item that goes back before you could shop isn't announced", async ({ page, baseURL }) => {
+    await steerPlan(page, swapOnWarmogs);
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const g = { champ: "Katarina", level: 9, skills: [3, 1, 3], kda: [2, 2, 2], headliner: null, allies: [], items: [6672, 3111], stats: [0, 0.9, 25, 0, 0], dead: false, gold: 300 };
+    const tahm = (items: number[]) => ({ enemies: [{ champ: "TahmKench", items, level: 9 }] });
+    const show = async (x: object) => { await page.evaluate((y) => (window as unknown as W).showGame(y), { ...g, ...x }); await settle(page); };
+    await show({ t: 400, ...tahm([3801]) });
+    await show({ t: 420, ...tahm([3801, 3083]) });
+    await expect(page.locator("#items .chg")).toHaveCount(1);
+    await show({ t: 440, ...tahm([3801]) });
+    await expect(page.locator("#items .chg")).toHaveCount(0);
+    await expect(page.locator("#bchgL")).not.toContainText("Next:");
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  test("the first read after a respawn with every stat at zero doesn't change the plan's stats", async ({ page, baseURL }) => {
+    // Zeri 5703303663 at 8:23: 75% crit read as 0 for one update, and Next moved with it
+    await steerPlan(page, (p, a) => { ((window as { seenCrit?: number[] }).seenCrit ??= []).push(a.game.stats?.[0] ?? -1); return p; });
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void; seenCrit?: number[] };
+    const g = { champ: "Zeri", level: 10, skills: [5, 1, 3], kda: [2, 2, 2], headliner: null, allies: [], enemies: [], items: [3032, 3085, 3111], gold: 200 };
+    const show = async (x: object) => { await page.evaluate((y) => (window as unknown as W).showGame(y), { ...g, ...x }); await settle(page); };
+    await show({ t: 490, dead: true, stats: [0.75, 1.3, 15, 0, 0] });
+    await show({ t: 503, dead: false, stats: [0, 0.66, 0, 0, 0] });
+    expect(new Set(await page.evaluate(() => (window as unknown as W).seenCrit))).toEqual(new Set([0.75]));
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("start items in a big labelled box, and what to buy when dead in a labelled green box", async ({ page, baseURL }) => {
     // Nico 2026-12-06: "Not sure if app was showing item components to go. Also starting items were still too small and
     // could be confused for components showing before purchased"
