@@ -1426,7 +1426,8 @@ void PlanRun::crit_overcap() {
     Val v;
   };
   std::vector<Sw> sws;
-  for (size_t j : open0) {
+  // critFourthData: where the champion's own full builds back a 4th crit item, the simulator's swaps wait too
+  for (size_t j : fourthOk == 1 ? std::vector<size_t>{} : open0) {
     Sw s{j, overcapTable.get(iid(build[j]))};
     if (s.v.truthy() && s.v.get(1).num() > 0) sws.push_back(s);
   }

@@ -2603,6 +2603,9 @@ describe("crit cap (critCap)", () => {
     expect(on.path.map((x) => x.name)).toContain("Blade of The Ruined King");
     expect(on.path.map((x) => x.name)).not.toContain("Infinity Edge");
     expect(on.rules).toContain("critFourthData");
+    // Zeri's full builds back a 4th crit item: the simulator table's own Infinity Edge swap waits too
+    const zeri = plan({ champ: { ...champ, id: "Zeri" }, kinds: { ...(kinds as object), champions: { Zeri: 0.1 } } as never, picks: null, fit: null, game: { champ: "Zeri", items: [3006, 3032, 3085], stats: [1, 1.5, 0], level: 16 }, taken: [] } as never);
+    expect(zeri.path.map((x) => x.name)).toContain("Infinity Edge");
     RULES.critFourthData.on = false;
     try {
       expect(at().path.map((x) => x.name)).toContain("Infinity Edge");
