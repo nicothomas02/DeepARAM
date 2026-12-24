@@ -1454,7 +1454,7 @@
   const SEEN_AFTER = 10;
   /** @type {{ champ: string, id: number, name: string, input: CompPlanInput, label: string } | null} */
   let seenNext = null;
-  /** @type {{ to: number, toName: string, from: number, fromName: string, t: number, shop: number, causes: CompCause[], label: string, oldLabel: string } | null} */
+  /** @type {{ to: number, toName: string, from: number, fromName: string, t: number, shop: number, input: CompPlanInput, causes: CompCause[], label: string, oldLabel: string } | null} */
   let nextChange = null;
   /** The last update's plan input, for what changed the later path. @type {CompPlanInput | null} */
   let lastPlanIn = null;
@@ -1930,16 +1930,21 @@
       if (nextId < 0) { nextChange = null; return; } // the build is done: nothing is next, so no change to show
       if (seenNext && seenNext.champ !== g.champ) { seenNext = null; nextChange = null; }
       const seeNow = () => { seenNext = { champ: g.champ, id, name: p.next[0]?.name ?? "", input: planIn, label: litLabel(p, id) }; nextChange = null; };
+      // The change was up long enough to read: its item is the one you know now, and whatever the plan names after it is a
+      // change from that one (also when it goes back to the item before)
+      if (nextChange && nextChange.shop >= SEEN_AFTER && (nextChange.to !== id || !shopNow)) {
+        seenNext = { champ: g.champ, id: nextChange.to, name: nextChange.toName, input: nextChange.input, label: nextChange.label };
+        nextChange = null;
+      }
       // the item you saw is made (or, for boots, others are): what comes after it is the plan going on, not a change
       const done = seenNext && (owned.has(E.ownedId?.(seenNext.id) ?? seenNext.id) || (hasBoots && bootIds.has(seenNext.id)));
       const unsaid = () => { if (nextChange) { const at = nextChange.t; buildLog.list = buildLog.list.filter((c) => c.t !== at || c.slot !== "Next"); } };
       if (!seenNext || start || done) { seeNow(); return; }
       if (seenNext.id === id) { unsaid(); seeNow(); return; }
-      if (nextChange && !shopNow && nextChange.shop >= SEEN_AFTER) { seeNow(); return; }
       if (nextChange && nextChange.to !== id) unsaid();
       if (!nextChange || nextChange.to !== id) {
         const causes = whatCaused(seenNext.input, planIn, (i) => itemId(planOf(i).next[0]?.icon ?? "") % 10000 === id);
-        nextChange = { to: id, toName: p.next[0]?.name ?? "", from: seenNext.id, fromName: seenNext.name, t, shop: 0, causes, label: litLabel(p, id), oldLabel: seenNext.label && !litLabel(p, seenNext.id) ? seenNext.label : "" };
+        nextChange = { to: id, toName: p.next[0]?.name ?? "", from: seenNext.id, fromName: seenNext.name, t, shop: 0, input: planIn, causes, label: litLabel(p, id), oldLabel: seenNext.label && !litLabel(p, seenNext.id) ? seenNext.label : "" };
         // one line in the log, against the item you were building: the path's own entry names the item that fell off its end
         buildLog.list = buildLog.list.filter((c) => c.t !== t || c.to !== id);
         buildLog.list.push({ t, slot: "Next", to: id, toName: nextChange.toName, from: nextChange.from, fromName: nextChange.fromName, why: causeText(causes, nextChange.label, nextChange.oldLabel, planIn), aug: causes.find((c) => c.kind === "augments")?.ids?.[0] });
@@ -1950,6 +1955,7 @@
         logShown("change", { to: id, from: seenNext.id, causes, label: nextChange.label, oldLabel: nextChange.oldLabel, quiet, t });
         if (quiet) { seeNow(); return; }
       }
+      nextChange.input = planIn;
     }
     // "4th item" as the row shows it; the changes are found in the plan's own order, so a row that only reads in another
     // order after a buy isn't a change

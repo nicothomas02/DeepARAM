@@ -327,6 +327,24 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("a plan that moves again after you read the first change is a change of its own", async ({ page, baseURL }) => {
+    await steerPlan(page, swapOnWarmogs);
+    const errors = await openCompanion(page, baseURL!, true);
+    const show = async (t: number, dead: boolean, items: number[]) => {
+      await page.evaluate((y) => (window as unknown as { showGame: (g: unknown) => void }).showGame(y), { t, dead, champ: "Katarina", level: 9, skills: [3, 1, 3], kda: [2, 2, 2], headliner: null, allies: [], enemies: [{ champ: "TahmKench", items, level: 9 }], items: [6672, 3111], stats: [0, 0.9, 25, 0, 0], gold: 300 });
+      await settle(page);
+    };
+    const line = page.locator("#items .chg");
+    await show(400, false, [3801]);
+    for (const t of [420, 424, 428, 432]) await show(t, true, [3801, 3083]);
+    const [to, from] = (await line.getAttribute("data-chg"))!.split(",");
+    // read for 12 seconds in the shop; out of it, the enemy sells the item and the first plan is back
+    await show(436, false, [3801, 3083]);
+    await show(480, false, [3801]);
+    await expect(line).toHaveAttribute("data-chg", `${from},${to}`);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("the first read after a respawn with every stat at zero doesn't change the plan's stats", async ({ page, baseURL }) => {
     // Zeri 5703303663 at 8:23: 75% crit read as 0 for one update, and Next moved with it
     await steerPlan(page, (p, a) => { ((window as { seenCrit?: number[] }).seenCrit ??= []).push(a.game.stats?.[0] ?? -1); return p; });
