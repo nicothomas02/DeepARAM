@@ -112,7 +112,7 @@
  "destinyBound": {
   "source": "data",
   "on": true,
-  "why": "Weapon of Destiny binds the first Legendary in slots 1-6, and the bound item can't be sold before you take the augment (Nico 2026-12-24: 'it will automatically choose that item or first slot which should adjust how it ranks; some items might be a lot worse'). With a Legendary finished when the card is offered, its score moves by that item's real lift as this champion's Weapon: its win rate over the champion's Weapon of Destiny average in AramHex's Weapon of Destiny games, shrunk by sample size (destinyLift, the lifts behind the Weapon DeepScores). An item the champion's table doesn't list moves nothing (no data). Recorded games: offered with a Legendary finished 2 of 15 times (Kayn's Hubris; Zeri's Yun Tal on K/DA's extra screen, 31 as her Weapon against Endless Hunger's 79)."
+  "why": "Weapon of Destiny binds the first Legendary in slots 1-6, and the bound item can't be sold before you take the augment (Nico 2026-12-24: 'it will automatically choose that item or first slot which should adjust how it ranks; some items might be a lot worse'). With a Legendary finished when the card is offered, its score moves by that item's real lift as this champion's Weapon: its win rate over the champion's Weapon of Destiny average in AramHex's Weapon of Destiny games, shrunk by sample size (destinyLift, the lifts behind the Weapon DeepScores). An item the champion's table doesn't list moves nothing (no data). Recorded games: offered with a Legendary finished 2 of 15 times (Kayn's Hubris; Zeri's Yun Tal on K/DA's extra screen; lifts run from -2.9 to +10.1 points)."
  },
  "destinyEnemy": {
   "source": "data",
