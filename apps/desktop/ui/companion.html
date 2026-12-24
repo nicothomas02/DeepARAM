@@ -2410,13 +2410,16 @@
   } })
     .observe(document.body, { childList: true, subtree: true });
   // a picture that fails tries its data-alt once (finished items: Mayhem art id vs plain id); an item picture then
-  // tries the other art ids the site has for that item (22xxxx Mayhem, plain, 32xxxx, 77xxxx: some items only have one,
-  // e.g. Imperial Mandate is only 324005, Ionian Boots only 223158), and only goes once none loads
+  // tries the other art ids the site has for that item (22xxxx Mayhem, plain, 32xxxx, 77xxxx, 66xxxx, 12xxxx: some items only
+  // have one, e.g. Imperial Mandate is only 324005, Sword of Blossoming Dawn 664011, Rite of Ruin 123430), and only goes once none loads
+  // Items whose art has an unrelated number (the engine's ICON_ID the other way round), e.g. Overlord's Bloodmail, The Collector
+  /** @type {Record<number, number>} */
+  const ODD_ART = { 6676: 667666, 2501: 447111, 3131: 663060, 6035: 667109, 4402: 447104, 3364: 773348 };
   document.addEventListener("error", (e) => { const im = /** @type {HTMLImageElement} */ (e.target); if (!im.matches?.("img[data-drop]")) return;
     if (im.dataset.alt) { const a = im.dataset.alt; im.dataset.alt = ""; im.dataset.tried = (im.src.match(/(\d+)\.png$/) ?? [])[1] ?? ""; im.src = a; return; }
     const m = im.src.match(/^(.*\/img\/item\/)(\d+)\.png$/);
     if (m) { const b = Number(m[2]) % 10000, tried = (im.dataset.tried ?? "").split(",").concat(m[2]);
-      const next = [220000 + b, b, 320000 + b, 770000 + b].map(String).find((v) => !tried.includes(v));
+      const next = [220000 + b, b, 320000 + b, 770000 + b, 660000 + b, 120000 + b, ODD_ART[b] ?? b].map(String).find((v) => !tried.includes(v));
       if (next) { im.dataset.tried = tried.join(","); im.src = `${m[1]}${next}.png`; return; } }
     im.remove(); }, true);
   // Esc leaves full screen, F11 flips it.
