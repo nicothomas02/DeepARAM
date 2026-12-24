@@ -25,6 +25,7 @@ var DeepEngine = (() => {
     ALLY_AUGMENTS: () => ALLY_AUGMENTS,
     ANTI_HEAL: () => ANTI_HEAL,
     ANTI_SHIELD: () => ANTI_SHIELD,
+    AP_SHIELD_NOTE_MIN: () => AP_SHIELD_NOTE_MIN,
     AUGMENT_CLOSE_MARGIN: () => AUGMENT_CLOSE_MARGIN,
     AUGMENT_ITEMS: () => AUGMENT_ITEMS,
     AUGMENT_OPENS: () => AUGMENT_OPENS,
@@ -38708,7 +38709,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.141";
+  var ENGINE_VERSION = "1.4.142";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -38861,6 +38862,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
     augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
     shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield: champions that shield a lot (simulator shield per fight on their usual build, top fifth; match data has no shield stat; Riot's Enchanter class only for a champion not measured yet or whose kit shield the simulator doesn't produce yet; archive: Serpent's Fang buyers lose nothing where this fires (49.3 vs 49.3) and 4.9 pts where it doesn't, the class count split them the other way; Nico 2026-12-11, no class generalizations) or owners of shield items. Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
+    apShieldNote: { source: "assumption", on: true, why: "An AP build sees Serpent's Fang as an option, never a swap, when 4+ enemies shield (champions that shield a lot, a shield item, or a shield augment, the shieldReaver count) or the headliner is La Ilusion, and no teammate has it (Nico 2026-12-23: 'Serpents fang might still be useful on ap champs against heavy shielding that no teammates can/will build serpents'; Nico approved on the card 'Show it as a note'). The planned item stays Next. The build is judged by its items (2+ AP legendaries and more AP than AD ones on the path), not the champion's class. Projected: in 5v5 simulations on 40 AP champions, Serpent's Fang instead of the 4th legendary is worth -0.9 +- 0.3 win-rate points against typical teams, -0.4 +- 0.4 against three enemies who shield their allies and +0.3 +- 0.3 against four or five shielding enemies, for about 20% of the buyer's own damage. Real games lean the same way but are too few (3+ shielding enemies and no teammate with it: 9 of 11 AP builds with it won). La Ilusion wasn't simulated: estimated from its candles (headlinerSwap)." },
     headlinerSwap: { source: "assumption", on: true, why: "La Ilusion's anti-shield item (shieldReaver) is the first swap of the game, past dataVeto and clearLeadBar (Nico 2026-12-13: 'Serpent not recommended la illusion'; 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain ... or la ilusion'). Those two bars read the champion's real games, and real games carry no trace of the headliner (no augment id or mutator in match data, checked 2026-12-13 on 1,355 archive games), so they can't speak for a La Ilusion game. Estimated from the headliner's own numbers (research/headliners #13): about 7,500 candle shield a minute per team at 14:00, of which Serpent's Fang cuts about 1,470 a minute (melee; 35% instead of 50% ranged) against a median 1,840 damage a minute per player. Only champions whose own players build a Shield Reaver item (2%+ of games, the build's damage type: dataCounters). Estimated; Nico decides (he asked for it)." },
     shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain, Don't Change the Channel or Escape Plan (Nico 2026-12-07: 'Escape plan on enemy (or multiple) should also consider serpents fang'; 5v5 simulator: an enemy's Escape Plan is worth +6 to +11 pts to their team, Serpent's Fang wins back about +1, a second holder adds nothing; the archive is neutral, -2.1 vs -2.4 pts, n 50; the reason line counts the holders) lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
     counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who heal a lot (healerCount: a sustain item, or with kitHealers a champion whose kit heals a lot) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
@@ -39473,6 +39475,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BURSTY = /* @__PURE__ */ new Set(["Burst", "Assassin"]);
   var CATCH = /* @__PURE__ */ new Set(["Catcher", "Vanguard"]);
   var ANTI_SHIELD = /* @__PURE__ */ new Set([6695]);
+  var AP_SHIELD_NOTE_MIN = 4;
+  var SERPENTS_FANG = 6695;
   var ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075, 3033, 3123, 3165, 3916, 6609]);
   var REACTIVE_ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075]);
   var SUSTAIN_ITEMS = /* @__PURE__ */ new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
@@ -41724,6 +41728,22 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         pointers.push({ item: it, why: it.why, replaces: target(id, claimed), label: situationLabel(it.when) });
       }
     }
+    if (RULES.apShieldNote.on && k?.recipes[SERPENTS_FANG] && !owned.has(SERPENTS_FANG) && !(game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_SHIELD.has(base2(i)))) && ![...path, ...swaps.map((x) => x.item), ...pointers.map((x) => x.item)].some((it) => ANTI_SHIELD.has(ownedId(itemId(it.icon))))) {
+      const typed = path.map((it) => k.items[String(ownedId(itemId(it.icon)))] ?? []);
+      const nAp = typed.filter((t) => t.includes("ap") && !t.includes("ad")).length, nAd = typed.filter((t) => t.includes("ad") && !t.includes("ap")).length;
+      const arch2 = (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
+      const shielders = (game.enemies ?? []).filter((e) => e.champ && (shieldCount([e], arch2, (x) => (x.items ?? []).some((i) => SHIELD_ITEMS.has(base2(i)))) > 0 || (e.augments ?? []).some((a) => !!shieldAugment(e.champ, a)))).length;
+      const candles = headlinerKey(game.headliner) === "lailusion";
+      if (nAp >= 2 && nAp > nAd && (candles || shielders >= AP_SHIELD_NOTE_MIN) && ![...owned].some((o) => rules.clash(o, SERPENTS_FANG))) {
+        const r = target(SERPENTS_FANG, claimed);
+        if (r && !isOwned(r)) {
+          const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+          const why2 = `${candles ? "La Ilusion: candles shield the enemy team" : `${shielders} enemies shield themselves or allies`}, and no teammate has Serpent's Fang (projected).`;
+          pointers.push({ item: { name: k.recipes[SERPENTS_FANG][0], icon: `${prefix}${22e4 + SERPENTS_FANG}.png` }, why: why2, replaces: r, label: situationLabel("Vs shields"), offType: true });
+          applied("apShieldNote");
+        }
+      }
+    }
     if (penWhy && !path.some((it) => ownedId(itemId(it.icon)) === penNow?.id)) {
       used.delete("penSecond");
       penWhy = "";
@@ -42223,7 +42243,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "b0b6e9537437";
+  var hash = "fe8e75a2e86e";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

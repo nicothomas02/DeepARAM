@@ -1885,6 +1885,38 @@ describe("build engine", () => {
     } finally { RULES.dataVeto.on = true; RULES.clearLeadBar.on = true; }
   });
 
+  it("an AP build sees Serpent's Fang as an option, never a swap, against 4+ shielding enemies or La Ilusion with no teammate holding it (apShieldNote, Nico 2026-12-23)", () => {
+    const ap = { ...champ, items: [item(3020), item(3089), item(4645), item(3135)], rest: [item(3157), item(3116)], full: [], situational: [] };
+    const five = (n: number) => ["Garen", "Darius", "Ashe", "Jinx", "Zed"].map((c, i) => ({ champ: c, items: i < n ? [3190] : [] }));
+    const apIds = [3089, 4645, 3135, 3157, 3116];
+    const k = { ...kinds, items: { ...kinds.items, ...Object.fromEntries(apIds.map((id) => [String(id), ["ap"]])), 6695: ["ad"] },
+      recipes: { ...kinds.recipes, ...Object.fromEntries([3020, ...apIds, 6695].map((id) => [String(id), [`#${id}`, id === 3020 ? 1100 : 3000, []]])) } } as Kinds;
+    const run = (c: typeof ap, n: number, extra: object = {}) => plan({ champ: c as never, kinds: k, picks, fit, game: { ...game([]), enemies: five(n), ...extra } as never, taken: [] });
+    const fang = (p: ReturnType<typeof run>) => p.pointers.filter((x) => itemId(x.item.icon) === 6695);
+    const on = run(ap, 4), off = run(ap, 3);
+    expect(fang(on)).toHaveLength(1);
+    expect(fang(on)[0].why).toMatch(/^4 enemies shield themselves or allies, and no teammate has Serpent's Fang \(projected\)/);
+    expect(fang(on)[0].offType).toBe(true);
+    expect(on.rules).toContain("apShieldNote");
+    // a note only: the path, Next and the swaps don't move
+    RULES.apShieldNote.on = false;
+    try {
+      const without = run(ap, 4);
+      expect(fang(without)).toHaveLength(0);
+      expect([on.path, on.next, on.swaps].map((l) => JSON.stringify(l))).toEqual([without.path, without.next, without.swaps].map((l) => JSON.stringify(l)));
+    } finally { RULES.apShieldNote.on = true; }
+    // three shielding enemies: still behind in the simulator, so nothing
+    expect(fang(off)).toHaveLength(0);
+    // a shield augment counts its holder; La Ilusion's candles need no count
+    expect(fang(run(ap, 3, { enemies: five(3).map((e) => (e.champ === "Zed" ? { ...e, augments: [1333] } : e)) }))).toHaveLength(1);
+    expect(fang(run(ap, 0, { headliner: "La Ilusion" }))[0].why).toMatch(/La Ilusion/);
+    // a teammate has it, or you do
+    expect(fang(run(ap, 4, { allies: [{ champ: "Talon", items: [6695] }] }))).toHaveLength(0);
+    expect(fang(run(ap, 4, { items: [6695] }))).toHaveLength(0);
+    // an AD build gets no note (its own shield swap is shieldReaver's)
+    expect(fang(run(champ as never, 4))).toHaveLength(0);
+  });
+
   it("reads the enemy damage lean from the champions, not their items; haste is math only", () => {
     const apItems = { champ: "Garen", items: [3003, 3003, 3003, 3003] };
     expect(triggers(kinds, fit, [apItems, apItems, apItems])["Vs magic damage"]).toBe("");
