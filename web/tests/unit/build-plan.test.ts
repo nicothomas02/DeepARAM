@@ -58,6 +58,18 @@ describe("build plan", () => {
     expect(buyingOrder([31, 32, 30], rows)).toEqual({ items: [30, 31, 32], known: true });
     expect(buyingOrder([31, 32], [{ items: [60, 61], weight: 1 }])).toEqual({ items: [31, 32], known: false });
   });
+  it("lets the live patch's ordered cores settle the pairs they hold, and older rows only the rest", () => {
+    // Akali 2026-12-24: October's rows never held Lich Bane, so Shadowflame led her Lich Bane core by the given order;
+    // the live patch's core lists Lich Bane, Shadowflame, Rabadon's in the order bought.
+    const october = [{ items: [3146, 4645, 3089], weight: 0.07 }, { items: [3152, 4645, 3089], weight: 0.03 }];
+    expect(buyingOrder([4645, 3100, 3089], october).items).toEqual([4645, 3100, 3089]);
+    const live = [{ items: [3100, 4645, 3089], weight: 2212, tier: 1 }];
+    expect(buyingOrder([4645, 3100, 3089], [...live, ...october]).items).toEqual([3100, 4645, 3089]);
+    // a pair both hold goes the live patch's way however heavy the older vote
+    const old = [{ items: [31, 30], weight: 100 }, { items: [30, 32], weight: 1 }];
+    expect(buyingOrder([30, 31, 32], [{ items: [30, 31], weight: 1, tier: 1 }, ...old]).items).toEqual([30, 31, 32]);
+    expect(buyingOrder([30, 31, 32], old).items).toEqual([31, 30, 32]);
+  });
   it("fills the rest of a six-item build with what's bought with the core, without boots", () => {
     const full = [
       { items: [30, 31, 32, 1001, 41, 42], pickRate: 0.05 },
