@@ -462,6 +462,22 @@ describe("build engine", () => {
     expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));
   }, 60_000);
 
+  it("a lit swap never takes a must-have core item's place (swapKeepsMust: Aurora's Rabadon's)", async () => {
+    // Nico's Aurora game 2026-12-24, 15.4 min: Zhonya's (Vs autos, one Vayne) took Rabadon's Deathcap's place
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const e = (champ: string, items: number[]) => ({ champ, items, level: 16 });
+    const game = { champ: "Aurora", items: [6655, 4645, 3135, 3112, 3008], level: 16, gold: 3840, t: 924, dead: true,
+      enemies: [e("Shaco", [126697, 3006, 6676, 3031, 3123]), e("Vayne", [6672, 1037, 3111, 2512, 3031, 1053]), e("Sylas", [6657, 4633, 3111, 3089, 3065]),
+        e("Volibear", [3146, 3087, 4645, 2510]), e("Zac", [3084, 3111, 6660, 3065, 3083, 1033])] };
+    const at = () => plan({ champ: champs.find((c) => c.id === "Aurora")!, kinds: k2, picks: p0, fit: null, game, taken: [] });
+    expect(mustHave("Aurora").has(3089)).toBe(true);
+    const ids = (p: ReturnType<typeof at>) => p.path.map((x) => itemId(x.icon) % 10000);
+    expect(ids(at())).toContain(3089);
+    RULES.swapKeepsMust.on = false;
+    try { expect(ids(at())).not.toContain(3089); } finally { RULES.swapKeepsMust.on = true; }
+  }, 60_000);
+
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const split = champs.filter((c) => c.skillSplit).map((c) => [c.id, c.skillSplit!.first, c.skillSplit!.points]);

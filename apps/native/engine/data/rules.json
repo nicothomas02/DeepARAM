@@ -654,6 +654,11 @@
   "on": true,
   "why": "An augment's swap that would replace a planned item of its own limit group (both Spellblade, say) is left out when your augments pull the planned item up too (EB-shrunk build pull >= 0.05) and pull the swap less than SHIFT_SWAP_MIN more: Ethereal Weapon raises both Lich Bane (+12.1 pts, z 15.9) and Dusk and Dawn (+8.7, z 10.7), so Gwen, Ekko and Teemo keep their own Dusk and Dawn. Only an item the champion's own builds list: an item a simulator opening put there (Xerath's projected Dusk and Dawn) still gives way (team frame: Lich Bane +3.0 on Xerath, +2.0 on Vladimir). Five-enemy fights agree (2026-12-07, team frame, 4 seeds x 1,000): with Ethereal, Dusk and Dawn over Lich Bane Kayle +2.7, Gwen +2.5, Teemo +1.4, Ekko +0.6 pts. Nico 2026-12-07 asked whether Dusk and Dawn beats Lich Bane with Ethereal Weapon, then chose 'Keep Dusk and Dawn on those 6' (card 'With Ethereal Weapon, keep Dusk and Dawn on on-hit champions instead of Lich Bane?', 2026-12-07 18:57Z), refining his 2026-11-29 verdict 'AP champions go Lich Bane' for champions whose own builds hold Dusk and Dawn."
  },
+ "swapKeepsMust": {
+  "source": "data",
+  "on": true,
+  "why": "A lit swap that takes the last open slot (swapLastSlot, swapCoreFallback) never takes a must-have core item's place (mustCore: 50%+ of the champion's players still hold it at game end); it takes the next free slot, else it has none and stays an option. Nico's Aurora game 2026-12-24: a Zhonya's Hourglass armor swap (one auto-attacking Vayne) took Rabadon's Deathcap's place at 15.4 min, and 75% of Aurora players hold Rabadon's at game end (Nico bought it 3 minutes later). The coordinator and the game review thread agreed: a counter never replaces a core damage item. Archive (1,194 Zhonya's buyers vs same-champion non-buyers at the same gold lead): buyers -3.5 +- 1.4, no burst or physical-share split clearly better."
+ },
  "swapCoreFallback": {
   "source": "assumption",
   "on": true,
