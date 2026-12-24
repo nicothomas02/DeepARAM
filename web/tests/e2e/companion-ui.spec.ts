@@ -219,6 +219,22 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("a second game on the same champion starts with no build changes from the last one", async ({ page, baseURL }) => {
+    // The change log was kept by champion only: a Malphite game right after a Malphite game opened with "9 changes"
+    // (the last game's 6 plus 3 from its final plan against the new one), 4 slots marked New and a "Build changed" cue.
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void; showOver: () => void };
+    await playGame(page, picks, "Malphite", 1001, true);
+    await page.evaluate(() => (window as unknown as W).showOver());
+    await settle(page);
+    await page.evaluate((g) => (window as unknown as W).showGame(g), { t: 3, champ: "Malphite", level: 1, items: [], dead: false, gold: 500, skills: [0, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] });
+    await settle(page);
+    await expect(page.locator("#bchgN")).toHaveText("");
+    await expect(page.locator("#bchgL")).toHaveText("");
+    expect(await page.locator("#items .slot.moved, #items .bchg").count(), "slots or cues marked as just changed").toBe(0);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("start items in a big labelled box, and what to buy when dead in a labelled green box", async ({ page, baseURL }) => {
     // Nico 2026-12-06: "Not sure if app was showing item components to go. Also starting items were still too small and
     // could be confused for components showing before purchased"
