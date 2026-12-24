@@ -25,6 +25,9 @@ export type DamageTypes = {
   boots: number[];
   /** item id (last four digits) -> [name, total cost, the components it's built from (ids)], for "buy now" */
   recipes: Record<string, [string, number, number[]]>;
+  /** What the shop pays back for an item, where that isn't 70% of its cost (Doran's items, Dark Seal, Guardian Angel,
+   *  Seeker's Armguard: 40%; Rite of Ruin 50%): item id (last four digits) -> gold. */
+  sells?: Record<string, number>;
   /** Items the shop never sells but you can end up holding (a free upgrade such as Diadem of Songs, Ornn's
    *  Masterworks): item id (last four digits) -> [name, value in gold], so the after-game build lists them too. */
   upgrades?: Record<string, [string, number]>;
@@ -114,6 +117,7 @@ export function damageTypes(): DamageTypes {
     items: {},
     boots: [],
     recipes: {},
+    sells: {},
     upgrades: {},
     limits: (limits as { group: string; items: number[] }[])
       .filter((g) => !LIFTED_BY[g.group])
@@ -180,13 +184,16 @@ export function damageTypes(): DamageTypes {
       it.gold?.purchasable &&
       it.gold.total > 0 &&
       !out.recipes[short(id)]
-    )
+    ) {
       out.recipes[short(id)] = [
         it.name ?? "",
         it.gold.total,
         (it.from ?? []).map(short),
       ];
-    else if (it.maps?.["12"] && it.gold && !it.gold.purchasable && it.gold.total >= 1000 && !out.upgrades![short(id)])
+      // the shop's sell price, only where it isn't the usual 70% (the engine assumes 70% elsewhere)
+      const sell = (it.gold as { sell?: number }).sell;
+      if (typeof sell === "number" && Math.abs(sell - Math.round(it.gold.total * 0.7)) > 2) out.sells![short(id)] = sell;
+    } else if (it.maps?.["12"] && it.gold && !it.gold.purchasable && it.gold.total >= 1000 && !out.upgrades![short(id)])
       out.upgrades![short(id)] = [it.name ?? "", it.gold.total];
     // flat pen from its own stat lines, components too (Serrated Dirk), the Mayhem copy first
     // (read in place: markup around the number and the stat name is skipped, never stripped, so nothing here is HTML)
