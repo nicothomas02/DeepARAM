@@ -616,6 +616,19 @@ def test_augment_item_points_take_out_the_item_and_the_augment():
     assert two["7"]["2"][1] <= got["7"]["2"][1]  # a second patch narrows the error
 
 
+def test_augment_item_points_use_the_engines_item_ids():
+    # Hubris (126697) and Sword of Blossoming Dawn (124011) had rows under Mayhem's ids, which the engine never looks up
+    m = load_module("data/cn/augment_item_points.py", "deeparam_cn_augment_item_points")
+    assert {6697, 4011, 3430} <= m.finished_items()
+    perf = {"champions": {str(c): {"win_rate": 0.5, "augments": [[7, 9000, 0.0]]} for c in range(6)}}
+    raw = {"champions": {str(c): {"base": [[126697, 0.5, 9000, 0.5], [2, 0.5, 9000, 0.5]],
+                                  "augments": {"7": [[126697, 0.5, 9000, 0.53], [2, 0.5, 9000, 0.5]]}} for c in range(6)}}
+    assert m.points([m.lifts(raw, perf, {6697, 2})])["7"]["6697"][0] == pytest.approx(3, abs=0.1)
+    with open(os.path.join(REPO, "web", "src", "data", "augment-item-points.json"), encoding="utf-8") as f:
+        rows = json.load(f)["augments"]
+    assert not {i for t in rows.values() for i in t if int(i) >= 10000}
+
+
 @pytest.mark.parametrize("folder", ["augment_pairs", "augment_items", "synergy_leads"])
 def test_augment_pair_and_item_files_stay_small(folder):
     for path in glob.glob(os.path.join(REPO, "data", "cn", folder, "*.json")):
