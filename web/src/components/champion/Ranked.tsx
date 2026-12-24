@@ -25,7 +25,8 @@ export function Panel({
 }: {
   id?: string;
   title: string;
-  count?: number;
+  /** A number, or one that follows the open build tab (FollowBuild inline). */
+  count?: React.ReactNode;
   note?: React.ReactNode;
   detailed?: boolean;
   children: React.ReactNode;

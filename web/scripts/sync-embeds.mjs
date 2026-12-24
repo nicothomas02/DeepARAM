@@ -5,6 +5,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { publicCookData } from "./public-strip.mjs";
 
 const web = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = join(web, "..");
@@ -50,6 +51,15 @@ for (const { name, from, exclude = [] } of embeds) {
   const tooling = (src) => /\.(py|md)$/.test(src) || src.includes("/__pycache__");
   cpSync(from, join(out, name), { recursive: true, filter: (src) => !tooling(src) && !skip.some((d) => src === d || src.startsWith(d + "/")) });
   console.log(`sync-embeds: copied ${name}`);
+}
+
+// The public copy of the Chef Specials data has no augment win rates (scripts/public-strip.mjs).
+{
+  const file = join(out, "fun", "cook-builds", "data.js");
+  if (existsSync(file)) {
+    writeFileSync(file, publicCookData(readFileSync(file, "utf8")));
+    console.log("sync-embeds: cook-builds data without augment win rates");
+  }
 }
 
 // The 1v1 replay opens one champion at a time, so its traces are also published one file per champion
