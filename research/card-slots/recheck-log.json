@@ -2,7 +2,7 @@
  "date": "2026-12-24",
  "patch": "16.23+16.24",
  "kept": 198,
- "dropped": 7,
+ "dropped": 2,
  "swaps": [
   {
    "champion": "Akshan",
@@ -672,8 +672,8 @@
    "swap": "Winter's Approach",
    "swap_id": 3119,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "63% of 528 of all champions' buyers also own Heartsteel: bought next to it, not in its place",
    "pick": 3.39,
    "gap": 2.4,
    "se": 0.3,
@@ -682,6 +682,10 @@
    "slots": [
     1,
     2
+   ],
+   "co_own": [
+    0.63,
+    528
    ]
   },
   {
@@ -702,6 +706,27 @@
    "slots": [
     3,
     3
+   ]
+  },
+  {
+   "champion": "KSante",
+   "id": 897,
+   "card_item": "Iceborn Gauntlet",
+   "card_id": 6662,
+   "swap": "Winter's Approach",
+   "swap_id": 3119,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "moved from Heartsteel (63% of 528 of all champions' buyers also own Heartsteel: bought next to it, not in its place)",
+   "moved_from": 3084,
+   "pick": 3.39,
+   "gap": 2.1,
+   "se": 0.3,
+   "z": 6.9,
+   "free_gap": 3.4,
+   "slots": [
+    2,
+    2
    ]
   },
   {
@@ -842,30 +867,6 @@
    "slots": [
     4,
     4
-   ]
-  },
-  {
-   "champion": "Lucian",
-   "id": 236,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "72% of 216 of all champions' buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 1.67,
-   "gap": 4.1,
-   "se": 0.16,
-   "z": 25.4,
-   "free_gap": 4.1,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.72,
-    216
    ]
   },
   {
@@ -1889,30 +1890,6 @@
    ]
   },
   {
-   "champion": "Yasuo",
-   "id": 157,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "79% of 14 of its buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 16.88,
-   "gap": 2.1,
-   "se": 0.06,
-   "z": 36.0,
-   "free_gap": 1.9,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.79,
-    14
-   ]
-  },
-  {
    "champion": "Yorick",
    "id": 83,
    "card_item": "Spirit Visage",
@@ -2633,30 +2610,6 @@
    ]
   },
   {
-   "champion": "Senna",
-   "id": 235,
-   "card_item": "Sword of Blossoming Dawn",
-   "card_id": 4011,
-   "swap": "Echoes of Helia",
-   "swap_id": 6620,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "93% of 15 of its buyers also own Sword of Blossoming Dawn: bought next to it, not in its place",
-   "pick": 3.02,
-   "gap": 2.0,
-   "se": 0.14,
-   "z": 14.0,
-   "free_gap": 2.6,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.93,
-    15
-   ]
-  },
-  {
    "champion": "Qiyana",
    "id": 246,
    "card_item": "Serylda's Grudge",
@@ -2799,6 +2752,26 @@
   {
    "champion": "Samira",
    "id": 360,
+   "card_item": "Immortal Shieldbow",
+   "card_id": 6673,
+   "swap": "Phantom Dancer",
+   "swap_id": 3046,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.55,
+   "gap": 2.7,
+   "se": 0.31,
+   "z": 8.8,
+   "free_gap": 4.2,
+   "slots": [
+    3,
+    3
+   ]
+  },
+  {
+   "champion": "Samira",
+   "id": 360,
    "card_item": "Lord Dominik's Regards",
    "card_id": 3036,
    "swap": "Endless Hunger",
@@ -2814,51 +2787,6 @@
    "slots": [
     3,
     4
-   ]
-  },
-  {
-   "champion": "Samira",
-   "id": 360,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "72% of 216 of all champions' buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 1.55,
-   "gap": 2.4,
-   "se": 0.3,
-   "z": 7.9,
-   "free_gap": 2.3,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.72,
-    216
-   ]
-  },
-  {
-   "champion": "Samira",
-   "id": 360,
-   "card_item": "Immortal Shieldbow",
-   "card_id": 6673,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "keep",
-   "why": "moved from Infinity Edge (72% of 216 of all champions' buyers also own Infinity Edge: bought next to it, not in its place)",
-   "moved_from": 3031,
-   "pick": 1.55,
-   "gap": 2.7,
-   "se": 0.31,
-   "z": 8.8,
-   "free_gap": 4.2,
-   "slots": [
-    3,
-    3
    ]
   },
   {
@@ -3029,8 +2957,8 @@
    "swap": "Winter's Approach",
    "swap_id": 3119,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "63% of 528 of all champions' buyers also own Heartsteel: bought next to it, not in its place",
    "pick": 29.62,
    "gap": 1.4,
    "se": 0.12,
@@ -3038,6 +2966,31 @@
    "free_gap": 1.8,
    "slots": [
     1,
+    2
+   ],
+   "co_own": [
+    0.63,
+    528
+   ]
+  },
+  {
+   "champion": "Skarner",
+   "id": 72,
+   "card_item": "Thornmail",
+   "card_id": 3075,
+   "swap": "Winter's Approach",
+   "swap_id": 3119,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "moved from Heartsteel (63% of 528 of all champions' buyers also own Heartsteel: bought next to it, not in its place)",
+   "moved_from": 3084,
+   "pick": 29.62,
+   "gap": 3.2,
+   "se": 0.15,
+   "z": 21.5,
+   "free_gap": 3.6,
+   "slots": [
+    4,
     2
    ]
   },
@@ -3159,30 +3112,6 @@
    "slots": [
     4,
     4
-   ]
-  },
-  {
-   "champion": "Yunara",
-   "id": 804,
-   "card_item": "Runaan's Hurricane",
-   "card_id": 3085,
-   "swap": "Hexoptics C44",
-   "swap_id": 2523,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "89% of 9 of its buyers also own Runaan's Hurricane: bought next to it, not in its place",
-   "pick": 3.35,
-   "gap": 1.8,
-   "se": 0.19,
-   "z": 9.3,
-   "free_gap": 1.9,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.89,
-    9
    ]
   },
   {
@@ -3726,30 +3655,6 @@
    ]
   },
   {
-   "champion": "Jinx",
-   "id": 222,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Hexoptics C44",
-   "swap_id": 2523,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "81% of 27 of its buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 8.55,
-   "gap": 1.4,
-   "se": 0.09,
-   "z": 14.8,
-   "free_gap": 1.4,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.81,
-    27
-   ]
-  },
-  {
    "champion": "Viego",
    "id": 234,
    "card_item": "Immortal Shieldbow",
@@ -4072,38 +3977,13 @@
   {
    "champion": "Smolder",
    "id": 901,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Hexoptics C44",
-   "swap_id": 2523,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "87% of 203 of all champions' buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 1.64,
-   "gap": 2.4,
-   "se": 0.17,
-   "z": 13.9,
-   "free_gap": 2.8,
-   "slots": [
-    3,
-    3
-   ],
-   "co_own": [
-    0.87,
-    203
-   ]
-  },
-  {
-   "champion": "Smolder",
-   "id": 901,
    "card_item": "Spear of Shojin",
    "card_id": 3161,
    "swap": "Hexoptics C44",
    "swap_id": 2523,
    "on_card": true,
    "verdict": "keep",
-   "why": "moved from Infinity Edge (87% of 203 of all champions' buyers also own Infinity Edge: bought next to it, not in its place)",
-   "moved_from": 3031,
+   "why": "passes",
    "pick": 1.64,
    "gap": 2.6,
    "se": 0.17,

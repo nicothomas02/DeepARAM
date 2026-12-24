@@ -5,6 +5,7 @@ pooled within swap like min_pick_sweep.py.  python3 co_own_heldout.py <archive d
 import gzip, json, math, os, sys
 from collections import defaultdict
 A, LOG = sys.argv[1:3]
+BOUGHT = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "web", "src", "data", "item-transforms.json"))).items()}
 rows = json.load(open(LOG))["swaps"]
 dropped = [(r["id"], r["card_id"] % 10000, r["swap_id"] % 10000) for r in rows if "also own" in (r.get("why") or "") and r["verdict"] == "drop"]
 kept = [(r["id"], r["card_id"] % 10000, r["swap_id"] % 10000) for r in rows if r["verdict"] == "keep" and not r.get("moved_from")]
@@ -14,7 +15,7 @@ for fn in sorted(os.listdir(os.path.join(A, "games"))):
     except Exception: continue
     for p in g["participants"]:
         st = p.get("stats", {})
-        P[p["championId"]].append((1 if st.get("win") else 0, {st.get(f"item{k}", 0) % 10000 for k in range(7)}))
+        P[p["championId"]].append((1 if st.get("win") else 0, {BOUGHT.get(i, i) for i in (st.get(f"item{k}", 0) % 10000 for k in range(7))}))
 def pooled(sw, a_sel, b_sel):
     num = den = var = 0; na = nb = 0
     for c, f, l in sw:
