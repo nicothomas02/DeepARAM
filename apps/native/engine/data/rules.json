@@ -677,7 +677,7 @@
  "heldPartMost": {
   "source": "data",
   "on": true,
-  "why": "Of the unbought path items your held parts build into, Next names the one you hold the most gold of, even when Next already names another item one of your parts builds into (heldPartSticky picked the first such item and stopped once Next used any held part). Nico's Ashe game 2026-12-24: holding B.F. Sword, Next said Infinity Edge; buying Cloak of Agility (also an Infinity Edge part, 1,900 of its gold held) flipped Next to Runaan's Hurricane (600 held through the Cloak). Archive timelines (all players, 25,751 finishes where held parts fed 2+ of the player's later legendaries with different gold): 96.3% finished the one they held the most gold of first. Ties keep heldPartSticky's order."
+  "why": "Of the unbought path items your held parts build into, Next names the one you hold the most gold of (the gold the shop would take off its price: each held item once, at the highest recipe level it fits, as the Buy now box counts it), even when Next already names another item one of your parts builds into (heldPartSticky picked the first such item and stopped once Next used any held part). Nico's Ashe game 2026-12-24: holding B.F. Sword, Next said Infinity Edge; buying Cloak of Agility (also an Infinity Edge part, 1,900 of its gold held) flipped Next to Runaan's Hurricane (600 held through the Cloak). Archive timelines (all players, 25,751 finishes where held parts fed 2+ of the player's later legendaries with different gold): 96.3% finished the one they held the most gold of first. Ties keep heldPartSticky's order."
  },
  "heldPartSticky": {
   "source": "data",

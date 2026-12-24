@@ -3550,7 +3550,28 @@ void PlanRun::held_part_sticky() {
   // boots as Next give way only to parts worth HELD_OVER_BOOTS gold or more (as plan: Shaco's Liandry's parts)
   const bool bootsNext = bootIds.has(iid(n0));
   if (held.empty()) return;
-  auto heldGold = [&](const Val& it) { const NumSet& ps = parts_of(iid(it)); double g = 0; for (double h : held) if (ps.has(h)) g += cost(h); return g; };
+  // the gold the shop would take off its price: each held item once, at the highest recipe level it fits (as buyNow), so
+  // a part inside a held intermediate isn't counted again
+  auto heldGold = [&](const Val& it) {
+    std::vector<double> pool(held.begin(), held.end());
+    auto take = [&](double c) {
+      const auto f = std::find(pool.begin(), pool.end(), c);
+      if (f == pool.end()) return false;
+      pool.erase(f);
+      return true;
+    };
+    std::function<double(double)> grow = [&](double i) -> double {
+      std::vector<double> kids;
+      for (const Val& c : each(recipe(i).get(2))) kids.push_back(owned_id(c.num()));
+      std::vector<char> got;
+      for (double c : kids) got.push_back(take(c) ? 1 : 0);
+      double sum = 0;
+      for (size_t j = 0; j < kids.size(); ++j) if (got[j]) sum += cost(kids[j]);
+      for (size_t j = 0; j < kids.size(); ++j) if (!got[j]) sum += grow(kids[j]);
+      return sum;
+    };
+    return grow(owned_id(iid(it)));
+  };
   // heldPartMost (rule text): the item you hold the most gold of first
   const bool most = rule("heldPartMost");
   auto ds = [&](const Val& it) { const auto r = item_score(gchamp, owned_id(iid(it))); return r ? r->first : -INF; };
