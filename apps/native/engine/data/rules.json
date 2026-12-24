@@ -482,7 +482,7 @@
  "questItems": {
   "source": "game data",
   "on": true,
-  "why": "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated."
+  "why": "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated. The set must fit in six beside the finished items and boots you own (ones the path doesn't list yet included) without pushing out boots, an owned item, another augment's rush or converter item, or an item another held augment upgrades; otherwise no quest item is planned (hidden-bugs review 2026-12-24: Jinx holding boots, two Hydras, Rapid Firecannon and Phantom Dancer with Upgrade Infinity Edge was shown Profane Hydra and lost Infinity Edge)."
  },
  "augmentItemsEarly": {
   "source": "data",
@@ -618,6 +618,11 @@
   "source": "data",
   "on": true,
   "why": "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question."
+ },
+ "opensRealGate": {
+  "source": "data",
+  "on": true,
+  "why": "Real games decide an item a held augment opens (augmentOpens: the simulator's flip from a clear loss to a clear win). Nico 2026-12-11: the simulator never overrides clear real data without his OK; 2026-12-24 again: 'remember to prioritize data over simulator'. Where this patch's champion x augment list exists (web/src/data/holder-opens.json, data/cn/augment_items.py holder_opens()), its holders decide: the opening stays when they build the item 5+ points more than the champion's players without the augment and it wins no more than half a point under the item it replaces among them (both with 300+ games); it goes when they build it no more than a point over usual, or it wins a point under that item; in between, or without a list, a Projected opening (simulator only) gives way where the champion's real games clearly favour the item it was measured against (real lead past twice the combined standard error, the augmentRealGate bar). Lists name the item you buy, so a turned form is read as it (Muramana as Manamune). Of 999 openings, 510 have a list: holders back 216, contradict 213 (Corki with Juiced: Manamune 49% of holders vs 21% usual, so his Muramana opening stays). Zeri 12-24: Juiced's Projected Muramana replaced Runaan's Hurricane at the 2nd item (no Zeri x Juiced list; Runaan's +1.6 +- 0.14 vs Manamune -1.2 +- 1.06 on Zeri's real games). Nico's own calls stay, and a %-health item vs a team past its health breakpoint still opens (hpCounters: the champion's real lead averages over all teams). Estimated where the simulator is the only evidence."
  },
  "augmentRealGate": {
   "source": "data",

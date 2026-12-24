@@ -2880,3 +2880,33 @@ describe("augment holders' builds (holderStyle, holderItems, ownedTypeEvidence)"
     expect(senna.rules).toContain("holderItems");
   }, 120_000);
 });
+
+describe("augment items real games decide (opensRealGate, questItems vs Upgrade augments)", () => {
+  it("Zeri with Juiced keeps Runaan's Hurricane: the simulator-only Muramana opening loses to her real games", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    const id = (x: { icon: string | null }) => ownedId(itemId(x.icon ?? ""));
+    const at = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds, picks, fit: null, game: { champ: c, items: [], level: 9 }, taken } as never);
+    const zeri = at("Zeri", [2016]);
+    expect(zeri.path.map(id)).not.toContain(3004);
+    expect(zeri.rules).toContain("opensRealGate");
+    RULES.opensRealGate.on = false;
+    try {
+      expect(at("Zeri", [2016]).path.map(id)).toContain(3004);
+    } finally {
+      RULES.opensRealGate.on = true;
+    }
+  }, 120_000);
+
+  it("a quest's set never pushes out the item another held augment upgrades (Jinx: Ultra Hydra and Upgrade Infinity Edge)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    const id = (x: { icon: string | null }) => ownedId(itemId(x.icon ?? ""));
+    const at = (items: number[]) => plan({ champ: champs.find((x) => x.id === "Jinx")!, kinds, picks, fit: null, game: { champ: "Jinx", items, level: 12 }, taken: [1336, 2141] } as never);
+    expect(at([]).path.map(id)).toContain(3031);
+    // boots, two Hydras, Rapid Firecannon and Phantom Dancer held: the third Hydra no longer fits beside Infinity Edge
+    const full = at([3006, 3074, 3748, 3085, 3046]);
+    expect(full.path.map(id)).toContain(3031);
+    expect(full.path.map(id)).not.toContain(6698);
+  }, 120_000);
+});
