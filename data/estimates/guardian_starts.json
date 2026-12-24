@@ -1,0 +1,139 @@
+{
+ "note": "Champions whose Guardian's Hammer holders win about as much as or more than their Guardian's Blade holders (points, 95% margin, Hammer games). Built by guardian_starts.py.",
+ "patches": [
+  "16.23",
+  "16.24"
+ ],
+ "champions": {
+  "5": {
+   "lead": -0.9,
+   "margin": 1.5,
+   "games": 4421
+  },
+  "10": {
+   "lead": -0.6,
+   "margin": 1.3,
+   "games": 5914
+  },
+  "11": {
+   "lead": -1.0,
+   "margin": 1.0,
+   "games": 9081
+  },
+  "15": {
+   "lead": -0.3,
+   "margin": 0.8,
+   "games": 14621
+  },
+  "18": {
+   "lead": 0.2,
+   "margin": 0.7,
+   "games": 22152
+  },
+  "21": {
+   "lead": -0.4,
+   "margin": 1.8,
+   "games": 3170
+  },
+  "22": {
+   "lead": 2.3,
+   "margin": 0.8,
+   "games": 14545
+  },
+  "48": {
+   "lead": -0.8,
+   "margin": 1.5,
+   "games": 4353
+  },
+  "51": {
+   "lead": 0.1,
+   "margin": 0.6,
+   "games": 30288
+  },
+  "55": {
+   "lead": -1.0,
+   "margin": 1.5,
+   "games": 4529
+  },
+  "67": {
+   "lead": -0.3,
+   "margin": 0.6,
+   "games": 35816
+  },
+  "81": {
+   "lead": 0.1,
+   "margin": 1.4,
+   "games": 4959
+  },
+  "96": {
+   "lead": -0.0,
+   "margin": 1.4,
+   "games": 5528
+  },
+  "104": {
+   "lead": -0.4,
+   "margin": 0.7,
+   "games": 21131
+  },
+  "110": {
+   "lead": 0.7,
+   "margin": 1.2,
+   "games": 6847
+  },
+  "119": {
+   "lead": -0.5,
+   "margin": 0.6,
+   "games": 28580
+  },
+  "133": {
+   "lead": 0.1,
+   "margin": 1.6,
+   "games": 3960
+  },
+  "166": {
+   "lead": -0.1,
+   "margin": 1.3,
+   "games": 6486
+  },
+  "203": {
+   "lead": -0.9,
+   "margin": 1.0,
+   "games": 11525
+  },
+  "221": {
+   "lead": 0.8,
+   "margin": 1.0,
+   "games": 10158
+  },
+  "222": {
+   "lead": 3.4,
+   "margin": 0.7,
+   "games": 24789
+  },
+  "360": {
+   "lead": 0.4,
+   "margin": 0.8,
+   "games": 17824
+  },
+  "429": {
+   "lead": 3.2,
+   "margin": 1.0,
+   "games": 11561
+  },
+  "523": {
+   "lead": -0.5,
+   "margin": 0.7,
+   "games": 21919
+  },
+  "804": {
+   "lead": -0.4,
+   "margin": 0.5,
+   "games": 50134
+  },
+  "895": {
+   "lead": 1.5,
+   "margin": 1.6,
+   "games": 3754
+  }
+ }
+}

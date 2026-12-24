@@ -251,10 +251,27 @@ test.describe("companion screen, read by a pretend player", () => {
     await expect(page.locator("#quick")).not.toContainText("Start");
     // and nothing else tells you to buy at the same time
     expect(await page.locator("#items .deadshop, #items .do.gold, #items .cue[data-buy], #items .parts").count(), "a second buy list beside the start").toBe(0);
+    // the other starts under it (Nico 2026-12-24): not the one above again, the ones that go into the build first with the
+    // item they build into, best score first, and nothing in the list counts as something the screen says to buy
+    const others = page.locator("#items .starts .rk");
+    expect(await others.count(), "other starts").toBeGreaterThan(0);
+    expect(await others.count()).toBeLessThanOrEqual(5);
+    expect(await page.locator("#items .starts [data-buy]").count()).toBe(0);
+    const rows = await others.evaluateAll((els) => els.map((e) => ({
+      imgs: [...e.querySelectorAll(".sti img")].map((i) => (i as HTMLImageElement).src.replace(/.*\//, "")).sort().join(),
+      other: e.classList.contains("other"), ds: Number(e.querySelector(".ds")?.textContent ?? -1) })));
+    const main = await start.locator("img").evaluateAll((els) => els.map((i) => (i as HTMLImageElement).src.replace(/.*\//, "")).sort().join());
+    expect(rows.map((r) => r.imgs)).not.toContain(main);
+    expect(new Set(rows.map((r) => r.imgs)).size, "each start once").toBe(rows.length);
+    expect(rows.map((r) => r.other), "starts for this build first").toEqual([...rows.map((r) => r.other)].sort((a, b) => Number(a) - Number(b)));
+    for (const g2 of [false, true]) {
+      const ds = rows.filter((r) => r.other === g2).map((r) => r.ds);
+      expect(ds, "best score first").toEqual([...ds].sort((a, b) => b - a));
+    }
     // after the first buy the start is gone; dead with gold for a part, the green box says Buy now with the part
     await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300, level: 6, items: [1055, 1036], dead: true, gold: 900 });
     await settle(page);
-    await expect(page.locator("#items .startbox")).toHaveCount(0);
+    await expect(page.locator("#items .startbox, #items .starts")).toHaveCount(0);
     const shop = page.locator("#items .deadshop");
     await expect(shop).toBeVisible();
     await expect(shop.locator(".lbl")).toContainText("Buy now");

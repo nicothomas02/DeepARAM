@@ -15,6 +15,8 @@ import { FIT } from "@/lib/deepscore";
 import { buildTabScores, champList } from "@/lib/champions";
 import { fillSpells } from "@/lib/fill";
 import { liveTiers } from "@/lib/highlights";
+import { inMayhem, item } from "@/lib/items";
+import { patchName } from "@/lib/patch-name";
 import { SITUATIONS } from "@/lib/situations";
 
 /** A rare leading spell pair's reason, as the champion page's "Few players" tag (components/champion/FewPlayers.tsx). */
@@ -115,6 +117,16 @@ export type QuickBuild = {
   augmentStarts?: { augment: number; start: Named[]; toward?: number }[];
   /** Starts above the starting gold, best first: the engine's startFor takes the first you can afford (Debonair). */
   richStarts?: { start: Named[]; cost: number }[];
+  /** The champion's starts from the page's Starter items list with their DeepScore, best first (Nico 2026-12-24: "can
+   *  app show other starting item options in list before buying it in game?"). The apps list the ones you can afford
+   *  under the Start box and say which build item each leads into. Not the starts an Upgrade augment drives
+   *  (augmentStarts has those), nor the estimated boot starts (a few archived players each). patch = the earlier patch
+   *  its numbers are from, when this patch's list doesn't have it. */
+  startOptions?: { start: Named[]; deepScore: number; patch?: string }[];
+  /** A start too few players buy for a DeepScore, on the champions where it holds up (Nico 2026-12-24: "some low pr high
+   *  wr items like guardian's hammer should be considered"): Long Sword + Guardian's Hammer where Hammer's holders win
+   *  about as much as Guardian's Blade's or more (data/estimates/guardian_starts.py). ahead = more, beyond noise. */
+  rareStart?: { start: Named[]; ahead: boolean; than: string };
   builds: (Pick<QuickBuild, "skills" | "start" | "items" | "rest" | "full" | "later" | "laterSlots" | "situational" | "rush" | "augments"> & { style: string; share: number; deepScore: number; nearBest: boolean })[];
   /** Share of the champion's typed legendary buys that are AP and AD (a build-mix share, not a win or pick rate). */
   typeShare?: { ap: number; ad: number };
@@ -178,6 +190,13 @@ function slotTie(best: ItemRow, r: ItemRow): boolean {
   const se = Math.sqrt((best.winRate * (1 - best.winRate)) / n1 + (r.winRate * (1 - r.winRate)) / n2);
   return Math.abs(best.winRate - r.winRate) <= 1.96 * se;
 }
+
+const LONG_SWORD = 1036, GUARDIANS_BLADE = 3177, GUARDIANS_HAMMER = 3184;
+/** A shop item by id, whether or not the champion's own lists have it. */
+const rareItem = (id: number): Named | null => {
+  const x = inMayhem(id) ? item(id) : undefined;
+  return x ? { name: x.name, icon: x.icon ?? null } : null;
+};
 
 export function quickBuilds(): QuickBuild[] {
   const tiers = new Map(liveTiers().map((t) => [t.id, t]));
@@ -303,6 +322,18 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
     const start = r.items.flatMap((i) => named(i) ?? []);
     return start.length === r.items.length ? [{ start, cost: r.cost }] : [];
   });
+  const startOptions = p.starting
+    .filter((r) => !r.augment && !r.estimated && typeof r.deepScore === "number")
+    .flatMap((r) => {
+      const start = r.items.flatMap((i) => named(i) ?? []);
+      return start.length === r.items.length ? [{ start, deepScore: Math.round(r.deepScore!), ...(r.earlier ? { patch: patchName(r.earlier) } : {}) }] : [];
+    })
+    .sort((a, b) => b.deepScore - a.deepScore);
+  const hammer = readRepoJson<{ champions: Record<string, { lead: number; margin: number }> }>("data/estimates/guardian_starts.json")
+    ?.champions[String((championIds as Record<string, number>)[id])];
+  const rareStart = hammer
+    ? { start: [LONG_SWORD, GUARDIANS_HAMMER].flatMap((i) => rareItem(i) ?? []), ahead: hammer.lead > hammer.margin, than: rareItem(GUARDIANS_BLADE)?.name ?? "" }
+    : null;
   // One default build with the site (Nico 2026-12-14, card "Yes, one build (test first)"): the apps start from the
   // champion page's Recommended path (a core that beats the card core by 2+ SE with and without augment-led buyers, or
   // the balanced card core with its swaps), in its style's tab when the champion has one. It was core[0] / the first tab,
@@ -350,6 +381,8 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
       ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),
       ...(augStarts.length ? { augmentStarts: augStarts } : {}),
       ...(rich.length ? { richStarts: rich } : {}),
+      ...(startOptions.length ? { startOptions } : {}),
+      ...(rareStart?.start.length === 2 ? { rareStart } : {}),
     },
   ];
 }

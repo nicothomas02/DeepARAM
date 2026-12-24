@@ -274,6 +274,8 @@
   .startbox .lbl { color: var(--accent); }
   .startbox .st { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); max-width: 72px; text-align: center; }
   .startbox img { width: 44px; height: 44px; border-radius: 6px; }
+  .rank.starts { margin: 0 0 24px; } .starts .sti { display: flex; gap: 3px; flex: none; min-width: 62px; } .starts .sti .ii { margin: 0; } .starts .to { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .starts .to .ii { width: 22px; height: 22px; } .starts .rk.other .sti { opacity: .6; } .starts .rk .nm { white-space: normal; font-size: 13px; line-height: 1.25; }
   .ii { width: 18px; height: 18px; border-radius: 4px; vertical-align: -4px; margin-right: 3px; }
   .ii.round { border-radius: 50%; }
   .ii.fade { opacity: .45; filter: grayscale(.6); }
@@ -1701,7 +1703,7 @@
     nextNames = p.next.slice(0, 2).map((x) => x.name).filter(Boolean);
     // The blue Start box is up: it already says what your first gold buys, so nothing else tells you to buy (all 60 of
     // the last recorded games opened with two lists that 1,400 gold can't both pay for, 2026-12-22).
-    const start = startBox(champ, k);
+    const start = startBox(champ, k, p.path);
     // Dead, shop open: exactly what to buy with your gold toward the next item, icons only. The whole item if your
     // parts make up the rest, else its missing parts.
     // Ornn alive with Living Forge ready: the same box, one item (one per forge)
@@ -2018,8 +2020,8 @@
   // "starting items were still too small and could be confused for components showing before purchased"): big icons
   // with their names in a blue box labelled Start, unlike the green Buy now box. The first augment can change the
   // start (Upgrade Stormsurge: Hextech Alternator), and extra gold goes on the first item's parts (engine goldFill).
-  /** @param {any} champ @param {any} k */
-  function startBox(champ, k) {
+  /** @param {any} champ @param {any} k @param {CompNamed[]} path */
+  function startBox(champ, k, path) {
     const g = /** @type {CompGame} */ (game);
     if (!champ || bought(g) || (g.t ?? 0) >= 180) return "";
     const b = (champ.builds ?? []).length > 1 ? { ...champ, ...champ.builds[0] } : champ;
@@ -2028,7 +2030,61 @@
     if (!st.start.length) return "";
     const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
     const why = st.filled ? "You have extra gold: spend it on these parts" : st.augment ? "Changed by your first augment" : st.rich ? "You have extra gold to start" : "Buy these first";
-    return `<div class="startbox" data-buy="${st.start.map((it) => itemId(it.icon ?? "") % 10000).join(",")}" title="${why}"><span class="lbl">Start</span>${st.start.map((it) => `<span class="st"><img src="${src(it.icon)}" alt="" data-drop><span>${esc(it.name)}</span></span>`).join("")}</div>`;
+    return `<div class="startbox" data-buy="${st.start.map((it) => itemId(it.icon ?? "") % 10000).join(",")}" title="${why}"><span class="lbl">Start</span>${st.start.map((it) => `<span class="st"><img src="${src(it.icon)}" alt="" data-drop><span>${esc(it.name)}</span></span>`).join("")}</div>` + startList(b, st.start, k, path);
+  }
+
+  // The champion's other starts, under the Start box until the first buy (Nico 2026-12-24: "can app show other starting
+  // item options in list before buying it in game?"): the ones your gold buys, each with the item of this game's build it
+  // leads into and its DeepScore. The starts that go into the build come first, best score first; the rest are marked
+  // "Other build": a start can win more (Kai'Sa's Ruby Crystal + Sheen) because the players buying it build other items.
+  const START_ROWS = 5;
+  /** @param {any} champ @param {CompNamed[]} shown the Start box's items @param {any} k @param {CompNamed[]} path */
+  function startList(champ, shown, k, path) {
+    const g = /** @type {CompGame} */ (game);
+    /** @typedef {{ start: CompNamed[], deepScore: number | null, patch?: string, rare?: string }} StartOption */
+    /** @type {{ start: CompNamed[], ahead: boolean, than: string } | undefined} */
+    const rare = champ.rareStart;
+    // one few players buy (Guardian's Hammer) has no DeepScore: listed only for a build its parts go into, after the
+    // scored ones that do
+    /** @type {StartOption[]} */
+    const all = [...(champ.startOptions ?? []), ...(rare ? [{ start: rare.start, deepScore: null, rare: `Few players start it, so it has no DeepScore yet. Players who keep it win ${rare.ahead ? "more than" : "about as often as"} those who keep ${rare.than}` }] : [])];
+    if (!all.length || !k?.recipes) return "";
+    /** @type {Record<string, [string, number, number[]]>} */
+    const rec = k.recipes;
+    const base = (/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000;
+    // a potion on top is the same start
+    const POTIONS = [2003, 2031];
+    const key = (/** @type {CompNamed[]} */ xs) => xs.map(base).filter((i) => !POTIONS.includes(i)).sort((x, y) => x - y).join();
+    /** @param {number} x @param {number} part @returns {boolean} */
+    const uses = (x, part) => (rec[x]?.[2] ?? []).some((i) => i === part || uses(i, part));
+    // Guardian's and Doran's items build into nothing: they fit any build
+    const parts = new Set(Object.values(rec).flatMap((r) => r[2] ?? []));
+    // before the game hands out the starting gold it reads 0
+    const gold = Math.max(g.gold ?? 0, 1400);
+    const seen = new Set([key(shown)]);
+    const list = all.flatMap((o) => {
+      const id = key(o.start);
+      if (seen.has(id) || o.start.reduce((t, x) => t + (rec[base(x)]?.[1] ?? Infinity), 0) > gold) return [];
+      seen.add(id);
+      const need = o.start.map(base).filter((i) => parts.has(i));
+      const into = need.map((i) => path.find((x) => base(x) === i || uses(base(x), i)));
+      const fits = into.every(Boolean);
+      return o.rare && !fits ? [] : [{ ...o, fits, into: [...new Set(into.filter((x) => x != null))] }];
+    }).sort((x, y) => Number(y.fits) - Number(x.fits) || (y.deepScore ?? -1) - (x.deepScore ?? -1));
+    // the rare one keeps a row when the list is full
+    const top = list.slice(0, START_ROWS), late = list.slice(START_ROWS).find((o) => o.rare);
+    const rows = late ? [...top.slice(0, -1), late] : top;
+    if (!rows.length) return "";
+    const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
+    const own = all.find((o) => key(o.start) === key(shown));
+    /** @param {typeof rows[number]} o */
+    const line = (o) => {
+      const names = o.start.map((x) => x.name).join(" + ");
+      const to = o.into.map((x) => x.name).join(" and ");
+      const why = !o.fits ? "Its parts go into items this build doesn't buy" : to ? `Builds into ${to}` : "Works with any build: sell it later";
+      return `<li class="rk${o.fits ? "" : " other"}" title="${esc(`${names}: ${why}\n${o.deepScore == null ? o.rare : `DeepScore ${o.deepScore} (${deepTier(o.deepScore)}) as a start on ${champ.name ?? "this champion"} (50 is average)${o.patch ? `, from patch ${o.patch}` : ""}`}${own?.deepScore != null ? `. The start above: ${own.deepScore}` : ""}`)}"><span class="sti">${o.start.map((x) => `<img class="ii" src="${src(x.icon)}" alt="" data-drop>`).join("")}</span><span class="nm">${esc(names)}</span>${!o.fits ? `<em class="tg old">Other build</em>` : to ? `<span class="to">→${o.into.map((x) => `<img class="ii" src="${src(x.icon)}" alt="" data-drop>`).join("")}</span>` : ""}${o.deepScore == null ? `<em class="tg old">Rare</em>` : `<span class="ds ${tierCls(o.deepScore)}">${o.deepScore}</span>`}</li>`;
+    };
+    return `<div class="rank starts"><div class="rankh" title="Other ways to spend your starting gold. First the ones whose parts go into your build, best DeepScore first; the arrow shows the item they build into.">Other starts</div><ol>${rows.map(line).join("")}</ol></div>`;
   }
 
   // The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the

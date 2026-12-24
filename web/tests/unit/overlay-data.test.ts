@@ -42,6 +42,31 @@ describe("overlay.json", async () => {
     expect(n).toBeGreaterThan(0);
   });
 
+  it("lists the champion's other starts, best DeepScore first, without win rates", () => {
+    // Nico 2026-12-24: "can app show other starting item options in list before buying it in game?"
+    const all = body.champions as (Champ & { startOptions?: { start: { name: string; icon: string | null }[]; deepScore: number; patch?: string }[] })[];
+    expect(all.filter((c) => (c.startOptions?.length ?? 0) > 1).length, "champions with a choice of starts").toBeGreaterThan(130);
+    for (const c of all) {
+      const ds = (c.startOptions ?? []).map((o) => o.deepScore);
+      expect(ds, c.id).toEqual([...ds].sort((a, b) => b - a));
+      for (const o of c.startOptions ?? []) {
+        expect(Object.keys(o).filter((k) => !["start", "deepScore", "patch"].includes(k)), c.id).toEqual([]);
+        expect(o.start.length, c.id).toBeGreaterThan(0);
+        for (const x of o.start) expect(x.icon, `${c.id} ${x.name}`).toBeTruthy();
+      }
+    }
+    // Guardian's Hammer, too rarely bought for a DeepScore, only where its holders keep up with Guardian's Blade's
+    // ("Think some low pr high wr items like guardian's hammer should be considered"), and without the numbers
+    const rare = (body.champions as (Champ & { rareStart?: { start: { name: string; icon: string | null }[]; ahead: boolean; than: string } })[]).filter((c) => c.rareStart);
+    expect(rare.map((c) => c.id)).toContain("Zeri");
+    expect(rare.map((c) => c.id)).not.toContain("Irelia");
+    for (const c of rare) {
+      expect(c.rareStart!.start.map((x) => x.name), c.id).toEqual(["Long Sword", "Guardian's Hammer"]);
+      expect(Object.keys(c.rareStart!).sort(), c.id).toEqual(["ahead", "start", "than"]);
+      for (const x of c.rareStart!.start) expect(x.icon, c.id).toBeTruthy();
+    }
+  });
+
   it("names the patch the way players do", () => {
     expect(body.patch).toMatch(/^2\d\.\d{1,2}$/);
   });
