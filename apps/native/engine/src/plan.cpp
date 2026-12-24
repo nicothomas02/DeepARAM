@@ -576,8 +576,12 @@ struct PlanRun {
     }
     // opensRealGate: a simulator-only opening gives way where the champion's real games clearly favour the item it was
     // measured against; Nico's own calls stay
-    if (rule("opensRealGate") && o.get("projected").truthy() && !o.get("nico").truthy() && !hp_case()
-        && score_beats(gchamp, o.get("vs").num(), o.get("item").num(), 0)) { applied("opensRealGate"); return Val(); }
+    if (rule("opensRealGate") && !o.get("nico").truthy() && !hp_case()) {
+      static const Val HO = data("holder-opens").get("augments");
+      const Val said = HO.get(a).get(gkey);
+      const double v = said.is_undef() ? 0 : said.num();
+      if (v == -1 || (v != 1 && o.get("projected").truthy() && score_beats(gchamp, o.get("vs").num(), o.get("item").num(), 0))) { applied("opensRealGate"); return Val(); }
+    }
     return o;
   }
   int tankyMemo = -1;
@@ -2258,32 +2262,52 @@ void PlanRun::quests() {
       if (bad) continue;
     }
     const RefSet claimed = claimed_items();
-    // the quest outranks must-have core items, never boots, an owned item or another augment's rush or converter item
+    // the quest outranks must-have core items, never boots, an owned item, another augment's rush or converter item, or
+    // the item another held augment upgrades
+    auto upgraded = [&](double id) {
+      for (double b : taken) {
+        if (b == a) continue;
+        const Ids* u1 = UPGRADES().find(b);
+        const Ids* u2 = UPGRADES().find(std::fmod(b, 1000) + 1000);
+        if ((u1 && includes(*u1, id)) || (u2 && includes(*u2, id))) return true;
+      }
+      return false;
+    };
     auto free = [&](double j) {
       const Val bj = j >= 0 && j < static_cast<double>(build.size()) ? build[static_cast<size_t>(j)] : Val();
       const double id = idOf(bj);
-      return !owned.has(id) && !bootIds.has(id) && !includes(req, id) && !claimed.has(bj);
+      return !owned.has(id) && !bootIds.has(id) && !includes(req, id) && !claimed.has(bj) && !upgraded(id);
     };
     auto loose = [&](double j) {
       const Val bj = j >= 0 && j < static_cast<double>(build.size()) ? build[static_cast<size_t>(j)] : Val();
       return free(j) && !must.has(idOf(bj));
     };
-    // all of them or none: a quest left one item short pays nothing
+    // all of them or none: a quest left one item short pays nothing. Finished items and boots you own that the path
+    // doesn't list yet take their slots later (ownedOffPath), so the set has to fit beside them
     Arr head;
     for (const Val& it : slice(build, 0, 6)) if (!includes(missing, idOf(it))) head.push_back(it);
-    if (head.size() + missing.size() > 6) {
+    double off = 0;
+    for (double o : owned.list()) {
+      if (!(bootIds.has(o) || cost(o) >= 2000) || includes(missing, o)) continue;
+      bool inHead = false;
+      for (const Val& it : head) if (idOf(it) == o) { inHead = true; break; }
+      if (!inHead) off++;
+    }
+    const double room = std::max(6 - off, 0.0);
+    const size_t roomN = static_cast<size_t>(room);
+    if (static_cast<double>(head.size() + missing.size()) > room) {
       double nfree = 0;
       for (const Val& it : head) if (free(ref_index(build, it))) nfree++;
-      if (nfree < static_cast<double>(head.size() + missing.size()) - 6) continue;
+      if (nfree < static_cast<double>(head.size() + missing.size()) - room) continue;
     }
     const std::string prefix = prefix_of(build);
     for (double i : missing) {
       double at0 = -1;
       for (size_t j = 0; j < build.size(); ++j) if (idOf(build[j]) == i) { at0 = static_cast<double>(j); break; }
       if (at0 >= 0) splice(build, at0, 1);
-      if (slice(build, 0, 6).size() >= 6) {
+      if (slice(build, 0, room).size() >= roomN) {
         std::vector<double> back;
-        for (size_t j = std::min<size_t>(6, build.size()); j-- > 0;) back.push_back(static_cast<double>(j));
+        for (size_t j = std::min<size_t>(roomN, build.size()); j-- > 0;) back.push_back(static_cast<double>(j));
         std::optional<double> drop;
         for (double j : back) if (j >= coreLen && loose(j)) { drop = j; break; }
         if (!drop) for (double j : back) if (loose(j)) { drop = j; break; }

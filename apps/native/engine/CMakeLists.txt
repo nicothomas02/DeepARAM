@@ -58,6 +58,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/headliner-anvils.json
   ${ENGINE_WEB_DATA}/holder-style.json
   ${ENGINE_WEB_DATA}/holder-items.json
+  ${ENGINE_WEB_DATA}/holder-opens.json
   ${ENGINE_WEB_DATA}/augment-rounds.json
   ${ENGINE_WEB_DATA}/grit-stacks.json
   ${ENGINE_WEB_DATA}/crit-overcap.json

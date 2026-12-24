@@ -184,6 +184,54 @@ def holder_items(raw):
     return sum(len(c) for c in out["champions"].values())
 
 
+
+HOLDER_OPENS = os.path.join(HERE, "..", "..", "web", "src", "data", "holder-opens.json")
+AUGMENT_OPENS = os.path.join(HERE, "..", "..", "web", "src", "data", "augment-opens.json")
+OPEN_PULL, OPEN_DROP = HOLDER_KEEP, 0.01
+
+
+# a turned form -> the item you buy (build-engine.ts TRANSFORMED_FROM): holders' lists name the bought item
+TRANSFORMED_FROM = {3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154}
+
+
+def holder_opens(raw):
+    """What the champion's holders of an augment say about each item the simulator has it open (augment-opens.json, the
+    engine's opensRealGate): 1 = they back it (built OPEN_PULL more than by the champion's players without the augment,
+    and among holders winning no more than half a point under the item it replaces, where both have 300+ games); -1 = they
+    contradict it (built no more than OPEN_DROP over usual, or winning a point under the item it replaces); left out =
+    no list for the pair, or in between (the champion's real lead decides then)."""
+    with open(CHAMPION_IDS, encoding="utf-8") as f:
+        cid = {a.lower(): str(v) for a, v in json.load(f).items()}
+    with open(AUGMENT_OPENS, encoding="utf-8") as f:
+        opens = json.load(f)["augments"]
+    out = {"version": raw["version"], "date": raw["date"], "fields": "augments: {augment: {champion: 1 backs | -1 contradicts}}", "augments": {}}
+    for a, cs in opens.items():
+        for c, o in cs.items():
+            ch = raw["champions"].get(cid.get(c.lower(), ""), {})
+            rows = next((ch.get("augments", {}).get(k) for k in (a, str(int(a) + 1000), str(int(a) - 1000)) if ch.get("augments", {}).get(k)), None)
+            if not rows or not ch.get("base"):
+                continue
+            h = {r[0]: r for r in merged(rows)}
+            b = {r[0]: r for r in merged(ch["base"])}
+            it, vs = (TRANSFORMED_FROM.get(base_id(o[x]), base_id(o[x])) for x in ("item", "vs"))
+            share = h[it][1] if it in h else 0.0
+            usual = b[it][1] if it in b else 0.0
+            win = h[it][3] if it in h and h[it][2] >= 300 else None
+            win_vs = h[vs][3] if vs in h and h[vs][2] >= 300 else None
+            both = win is not None and win_vs is not None
+            if share - usual >= OPEN_PULL and (not both or win - win_vs >= ADOPT_WIN):
+                v = 1
+            elif share - usual <= OPEN_DROP or (both and win - win_vs < -OPEN_DROP):
+                v = -1
+            else:
+                continue
+            out["augments"].setdefault(a, {})[c] = v
+    with open(HOLDER_OPENS, "w", encoding="utf-8") as f:
+        json.dump(out, f, separators=(",", ":"))
+        f.write("\n")
+    return sum(len(c) for c in out["augments"].values())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default=None)
@@ -223,6 +271,7 @@ def main():
             out["champions"][cid] = kept
     print(f"holder items: {holder_items(raw)} champion-augment rows -> {os.path.relpath(HOLDER_ITEMS)}")
     print(f"holder styles: {holder_styles(raw)} champion-augment rows -> {os.path.relpath(HOLDER_STYLE)}")
+    print(f"holder opens: {holder_opens(raw)} champion-augment openings -> {os.path.relpath(HOLDER_OPENS)}")
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, f"{version}.json")
     with open(path, "w", encoding="utf-8") as f:
