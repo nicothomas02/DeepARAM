@@ -3547,7 +3547,9 @@ void PlanRun::held_part_sticky() {
     return false;
   };
   const Val n0 = next[0];
-  if (held.empty() || bootIds.has(iid(n0)) || uses(n0)) return;
+  // boots as Next give way only to parts worth HELD_OVER_BOOTS gold or more (as plan: Shaco's Liandry's parts)
+  const bool bootsNext = bootIds.has(iid(n0));
+  if (held.empty() || uses(n0)) return;
   auto ds = [&](const Val& it) { const auto r = item_score(gchamp, owned_id(iid(it))); return r ? r->first : -INF; };
   Arr cands;
   for (const Val& it : path) if (!is_owned(it) && !bootIds.has(iid(it)) && uses(it)) cands.push_back(it);
@@ -3561,6 +3563,12 @@ void PlanRun::held_part_sticky() {
     return pathIdx(x) - pathIdx(y);
   });
   const Val cand = cands[0];
+  if (bootsNext) {
+    const NumSet& ps = parts_of(iid(cand));
+    double gold = 0;
+    for (double h : held) if (ps.has(h)) gold += cost(h);
+    if (gold < HELD_OVER_BOOTS) return;
+  }
   auto strong = [&](const Val& it) { return reason(it).truthy() || is_pen(it) || aug_pulled(owned_id(iid(it))); };
   if (strong(n0) && !reason(cand).truthy()) return;
   // ...or to one the champion's real games clearly favour over it (clearLeadBar)
@@ -3935,9 +3943,8 @@ void PlanRun::tips_part() {
     const double perGold = (std::max((vals.size() > 4 ? vals[4] : 0.0) / 1000, anvilRate) * std::min(toBuild, spend) +
                             anvilRate * std::max(0.0, spend - toBuild)) / gpm;
     const bool done = toBuild <= gold;
-    const std::vector<double> pick = done ? consumable_pick(vals, left, gold - spent, running, perGold, 0)
-                                     : vals.size() > 4 ? consumable_pick(vals, left, gold, running, perGold, perGold)
-                                                       : std::vector<double>{};
+    // elixirs wait for the build too (as plan: Nico's card "Only after full build")
+    const std::vector<double> pick = done ? consumable_pick(vals, left, gold - spent, running, perGold, 0) : std::vector<double>{};
     const std::string why = done ? (n0 ? "That finishes your build" : "Build done") : "Worth more now than its gold toward your build";
     const bool mid = !done;
     double paid = 0;
