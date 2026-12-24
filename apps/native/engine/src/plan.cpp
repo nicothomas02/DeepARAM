@@ -3938,9 +3938,8 @@ void PlanRun::tips_part() {
     const double perGold = (std::max((vals.size() > 4 ? vals[4] : 0.0) / 1000, anvilRate) * std::min(toBuild, spend) +
                             anvilRate * std::max(0.0, spend - toBuild)) / gpm;
     const bool done = toBuild <= gold;
-    const std::vector<double> pick = done ? consumable_pick(vals, left, gold - spent, running, perGold, 0)
-                                     : vals.size() > 4 ? consumable_pick(vals, left, gold, running, perGold, perGold)
-                                                       : std::vector<double>{};
+    // elixirs wait for the build too (as plan: Nico's card "Only after full build")
+    const std::vector<double> pick = done ? consumable_pick(vals, left, gold - spent, running, perGold, 0) : std::vector<double>{};
     const std::string why = done ? (n0 ? "That finishes your build" : "Build done") : "Worth more now than its gold toward your build";
     const bool mid = !done;
     double paid = 0;

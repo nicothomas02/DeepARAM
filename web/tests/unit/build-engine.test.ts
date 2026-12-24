@@ -262,17 +262,16 @@ describe("build engine", () => {
     expect(shop(800, 18, full, [2140])).toEqual([2138]);
     expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
-    // build not done (Nico 2026-12-06): each buy is charged what its gold would add later (the rest of the build, then Stat Bonuses).
-    // Ashe at 12: Iron's 3 minutes still win; the parts tip then buys with the 300 gold left
-    expect(shop(800, 12, full.slice(0, 4))).toEqual([2138]);
+    // build not done: no elixir either (Nico's card 2026-12-24, "Only after full build"); Ashe at 12 had Elixir of Iron
+    // here while each buy was charged what its gold would add later
+    expect(shop(800, 12, full.slice(0, 4))).toEqual([]);
     // never a Stat Bonus before the build is done (Nico 2026-12-24: "App keeps recommending anvils instead of items"), also
     // where the simulator puts the next item at zero (Akali at 15)
     for (const who of ["Ashe", "Akali", "Ekko", "Qiyana"]) for (const lv of [9, 12, 15, 18]) for (const gold of [800, 1300, 2000])
       expect(shop(gold, lv, full.slice(0, 3), [], who), `${who} ${lv} ${gold}`).not.toContain(220000);
     expect(shop(800, 15, full.slice(0, 3), [], "Akali")).toEqual([]);
     const mid = plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items: full.slice(0, 4), gold: 800, level: 12, dead: true }, taken: [] }).tips;
-    expect(mid.find((t) => t.kind === "elixir")?.text).toMatch(/^Worth more now than its gold toward your build: buy Elixir of Iron/);
-    expect(mid.filter((t) => t.kind === "buy").every((t) => !/\((\d+) gold\)/.test(t.text) || Number(/\((\d+) gold\)/.exec(t.text)![1]) <= 300)).toBe(true);
+    expect(mid.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(false);
     // Ahri at 12: her next item is worth more than any of them, so she saves
     expect(shop(1250, 12, full.slice(0, 4), [], "Ahri")).toEqual([]);
     // Soraka (ally buffs unmodeled) reads negative on every elixir: none, only the Stat Bonus once her build is done
@@ -434,14 +433,14 @@ describe("build engine", () => {
     } finally { RULES.counterLast.on = true; RULES.enemyAnswers.on = true; row["3139"] = saved; }
   });
 
-  it("a Tear bought first keeps its slot when an elixir changes the item tip (tearEarly, fullBuildShop)", async () => {
+  it("a Tear bought first keeps its slot, and no elixir comes before the build is done (tearEarly, fullBuildShop)", async () => {
     const k2 = (await kindsJSON()) as Kinds;
     const ahri: OverlayChamp = { id: "Ahri", items: [item(6655), item(3003), item(3089)], laterSlots: [] };
     // four slots taken, none of them parts: the Tear takes the fifth, so one part still fits, never two
     const p = plan({ champ: ahri, kinds: k2, picks, fit, game: { champ: "Ahri", items: [1056, 1036, 1028, 1004], enemies: [], gold: 1550, level: 15, dead: true }, taken: [] });
     const buys = p.tips.filter((t) => t.kind === "buy");
     expect(buys[0]?.item).toBe(3070);
-    expect(p.tips.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(true);
+    expect(p.tips.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(false);
     const parts = buys.reduce((n, t) => n + 1 + ((t as { also?: unknown }).also ? 1 : 0) + (/ and /.test(t.text) ? 1 : 0), 0);
     expect(4 + parts).toBeLessThanOrEqual(6);
   });
