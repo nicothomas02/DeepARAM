@@ -3424,6 +3424,8 @@ void PlanRun::swap_list() {
           bool clash = false;
           for (double o : owned.list()) if (rules.clash(o, i)) clash = true;
           if (clash) continue;
+          // never an item a held augment switches off (sealedUlt, meleeOnly) or one the crit rules swap out (critBlocked)
+          if ((sealed && dead_kind(tags(i))) || crit_blocked(i)) continue;
           pick = i;
           break;
         }
