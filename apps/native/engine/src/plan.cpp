@@ -3435,7 +3435,7 @@ void PlanRun::swaps_in_path() {
     };
     for (const Val& p : path) count(owned_id(iid(p)));
     for (double i : owned.list()) count(i);
-    pathType = nAp > nAd ? 1 : nAd > nAp ? 2 : 0;
+    pathType = nAp >= 2 && nAp > 2 * nAd ? 1 : nAd >= 2 && nAd > 2 * nAp ? 2 : 0;  // a clear type only
   }
   bool converts = false;
   for (double a : taken) if (SWAP_TYPE_CONVERTERS.has(a)) converts = true;
@@ -3452,7 +3452,7 @@ void PlanRun::swaps_in_path() {
       const int t = pureType(owned_id(id));
       if (t && t != pathType) {
         Val sm = s;
-        sm.set("replaces", Val());
+        sm.set("replaces", Val::null());
         applied("augmentSwapType");
         continue;
       }
