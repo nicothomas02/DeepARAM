@@ -666,15 +666,16 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   });
   it("Thornmail joins the core when it answers this game (counterInCore, Nico 2026-11-30 flag 34)", { timeout: 120000 }, async () => {
     const { champs, picks, k, fit } = await get();
-    // Braum since the 2026-12-12 archive refresh (Leona's card now plans Thornmail as its last core item already)
-    const c = champs.find((x) => x.id === "Braum")!;
+    // Nautilus since the 2026-12-24 stats: Braum's (and Leona's) card now holds Randuin's Omen and Unending Despair
+    // before Thornmail, so against marksmen it is Randuin's that moves up
+    const c = champs.find((x) => x.id === "Nautilus")!;
     const foe = (champ: string, items: number[] = []) => ({ champ, items, level: 11 });
     const quiet = [foe("Lux"), foe("Annie"), foe("Malphite"), foe("Zed"), foe("Ahri")];
     const mk = Object.keys(fit!.champions).filter((x) => fit!.champions[x][1].includes("Marksman")).slice(0, 2);
     const marks = [...mk.map((x) => foe(x)), foe("Lux"), foe("Malphite"), foe("Ahri")];
     const heals = [foe("Soraka", [6673]), foe("Vladimir", [3153]), foe("Lux"), foe("Malphite"), foe("Zed")];  // two own a sustain item
     const run = (enemies: ReturnType<typeof foe>[], allies?: { champ: string; level: number; items?: number[] }[]) => {
-      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Braum", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
+      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Nautilus", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
       const legs = out.path.map((x) => E.itemId(x.icon)).filter((i) => !k.boots.includes(i));
       return { at: legs.indexOf(THORNMAIL), out };
     };
