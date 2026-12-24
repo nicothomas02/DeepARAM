@@ -445,6 +445,17 @@ describe("a well-played style whose items clearly win more takes the default (st
     expect(p.builds[0].style).toBe("ap");
     expect(p.builds.some((b) => b.contends)).toBe(false);
   });
+  it("a style whose tab scores below the card style's never contends, however its single items lead (Aatrox's tank build)", () => {
+    // Nico's card 2026-12-24 "Add the guard"
+    const p = championPage("Aatrox")!;
+    expect(p.builds.some((b) => b.contends)).toBe(false);
+    for (const alias of ["Aatrox", "Gnar", "Karma", "Shaco"]) {
+      const q = championPage(alias)!;
+      const c = q.builds.find((b) => b.contends);
+      const main = q.builds.find((b) => b.main);
+      if (c && main) expect(c.deepScore, alias).toBeGreaterThanOrEqual(main.deepScore);
+    }
+  });
   it("a style whose items its players buy late isn't a style to open with (Zeri: Bloodthirster and Mercurial come 5th in her crit builds)", () => {
     const p = championPage("Zeri")!;
     expect(p.builds.some((b) => b.contends)).toBe(false);

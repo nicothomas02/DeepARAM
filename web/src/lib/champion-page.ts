@@ -1245,6 +1245,12 @@ export function championPage(alias: string): ChampionPage | null {
   // win rates without augment-driven players, augmentFree): mean lead 1+ point and 2+ standard errors (the card's
   // clear bar). Comparing at the same slot keeps late items' longer-game win rates out of it. Research:
   // research/style-gaps/contenders.py (Rakan enchanter +3.4, Nasus fighter +2.5, Nunu tank +2.1, Tahm Kench AP +1.9).
+  // each style tab's DeepScore (the tabs' sort below; the contender guard)
+  const tabScores = (() => {
+    const others = archetypes.map((a) => ({ style: a.style, items: [] as number[], winRate: a.win_rate, pickRate: a.share, lift: a.win_rate - base, games: a.games }));
+    const scored = scoreRows([...core.map((c) => ({ ...c, style: "" })), ...others], FIT.items, { bound: true });
+    return new Map(archetypes.map((a) => [a.style, scored.find((r) => r.style === a.style)?.deepScore]));
+  })();
   const contender = (() => {
     if (!core[0]) return null;
     const legendary = (i: number) => itemTier(i) === "legendary";
@@ -1285,15 +1291,17 @@ export function championPage(alias: string): ChampionPage | null {
       // contended with his lethality card, though its tab scored 66 to 41; Nico: "Fix all these")
       // the share the tab shows (buyShare), not the archetype feed's share among its top cores
       .filter((a) => !a.variant && buyShare(a) >= STYLE_CONTEND_SHARE && a.style !== mainArch?.style)
+      // ... and never a style whose tab scores below the card's own (Nico's card 2026-12-24 "Stop Aatrox's tank build from
+      // beating his stronger lethality build?": "Add the guard"): single items can lead at their slots while the whole
+      // build wins less (Aatrox's tank tab 44 vs lethality 65, 47.9% vs 51.4%; Warmog's +3.3 vs Endless Hunger alone)
+      .filter((a) => !mainArch || (tabScores.get(a.style) ?? 0) >= (tabScores.get(mainArch.style) ?? 0))
       .map((a) => ({ style: a.style, lead: lead(a) }))
       .filter((x): x is { style: string; lead: number } => x.lead !== null)
       .sort((x, y) => y.lead - x.lead)[0]?.style ?? null;
   })();
   const archScores = (() => {
-    const others = archetypes.map((a) => ({ style: a.style, items: [] as number[], winRate: a.win_rate, pickRate: a.share, lift: a.win_rate - base, games: a.games }));
-    const scored = scoreRows([...core.map((c) => ({ ...c, style: "" })), ...others], FIT.items, { bound: true });
     return archetypes
-      .map((a) => ({ style: a.style, deepScore: scored.find((r) => r.style === a.style)?.deepScore }))
+      .map((a) => ({ style: a.style, deepScore: tabScores.get(a.style) }))
       .sort((x, y) => {
         // usual styles, then niche builds, then played styles (page tabs only, last so the apps' tab numbers hold)
         // ... except a contending style (styleContender), which leads.
