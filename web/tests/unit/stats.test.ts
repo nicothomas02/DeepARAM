@@ -92,7 +92,10 @@ describe("estimated games behind the stats", () => {
     const raw = readRepoJson<{ aramhex_patch?: string; core_patch?: string; items_patch?: string }>(`data/cn/builds/${cid}.json`);
     const heroGames = (patch: string) => readRepoJson<Record<string, [number, number]>>(`data/aramhex/patches/${patch}/heroes.json`)![String(cid)][0];
     const carried = raw?.aramhex_patch && raw.aramhex_patch !== livePatch() ? raw.aramhex_patch : null;
-    const sample = carried ? heroGames(carried) : live[0].sample!;
+    // AramHex rows count AramHex's own games, so on the live patch they are bounded by the champion's AramHex games
+    // there, which can top the site's effective sample (pooled patches weigh less; Yasuo 2026-12-24: boots on 7.53M
+    // AramHex games against a 6.93M effective sample).
+    const sample = carried ? heroGames(carried) : Math.max(live[0].sample!, raw?.aramhex_patch ? heroGames(raw.aramhex_patch) : 0);
     // A table AramHex itself carried over from an earlier patch (16.24 seq 26: 16.23's items, boots and cores) keeps
     // that patch's own counts and pick rates (merge.py core_patch, items_patch), so its rows are bounded by the
     // champion's games on that patch, not one day of the live one.
