@@ -398,8 +398,9 @@ fn match_ids(body: &Value) -> Vec<u64> {
 
 /// The recording files sent per game: small text logs only (no pictures). screens.jsonl is what the companion was
 /// told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub. shadow.jsonl is the native
-/// overlay's own line for the game (written at the game's end, #1018), for its shadow-game gate. inputs.jsonl is the
-/// tracker's raw input (reads, clicks in the game window, HUD checks), so a missed or wrong augment pick can be
+/// overlay's own line for the game (written at the game's end, #1018), only while that reader is on (off since
+/// 2026-12-24, procs.rs). inputs.jsonl is the tracker's raw input (reads, clicks in the game window, HUD checks) and
+/// the game's stat sheets, so a missed or wrong augment pick can be
 /// replayed through crates/augtrack (examples/trace.rs) from the private archive (2026-12-10: 49 games had to be
 /// fetched from the PC by hand). It holds OCR lines too, so it goes to the private archive only, like the rest.
 const LOG_FILES: [&str; 5] = ["offers.jsonl", "shown.jsonl", "screens.jsonl", SHADOW, "inputs.jsonl"];
