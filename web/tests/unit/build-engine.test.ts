@@ -2553,6 +2553,29 @@ describe("crit cap (critCap)", () => {
     expect(capped.rules).toContain("critOvercapData");
   });
 
+  it("past 100% live crit, a crit item's data swap keeps its damage type (critOvercapData: Nico's Ashe 2026-12-24)", async () => {
+    // Ashe's real leads put Lich Bane (her AP style's item, 6.2) clearly ahead of Infinity Edge (2.0); on her AD path it
+    // took Infinity Edge's slot and stickToType turned it back into Infinity Edge. Now an AP item never replaces a crit item.
+    const { plan, clearLead } = await import("@/lib/engine/build-engine");
+    expect(clearLead("Ashe", 3100, 3031)).toBe(true);
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "Ashe",
+      skills: ["Q", "W", "E"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }, { name: "Runaan's Hurricane", icon: icon(3085) }],
+      laterSlots: [{ slot: 1, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70 }, { name: "Lich Bane", icon: icon(3100), deepScore: 66 }] }],
+    };
+    const kinds = {
+      champions: { Ashe: 0.1 },
+      items: { "3031": ["ad", "crit"], "3032": ["ad", "crit", "as"], "3085": ["ad", "crit", "as", "onhit"], "3100": ["ap"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3085": ["Runaan's Hurricane", 2650, []], "3100": ["Lich Bane", 3200, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    const capped = plan({ champ, kinds, picks: null, fit: null, game: { champ: "Ashe", items: [3006, 3032, 3085], stats: [1, 1.5, 0], level: 16 }, taken: [] } as never);
+    expect(capped.path.map((x) => x.name)).not.toContain("Lich Bane");
+    expect(capped.rules).not.toContain("critOvercapData");
+  });
+
   it("looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)", async () => {
     const { plan } = await import("@/lib/engine/build-engine");
     const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
