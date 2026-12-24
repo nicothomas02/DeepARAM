@@ -89,7 +89,7 @@ import {
   fillSpells,
   type SpellRow,
 } from "@/lib/fill";
-import { itemRecipe, itemRoles, itemTier, rewardItems } from "@/lib/items";
+import { itemRecipe, itemTier, labelRoles, rewardItems } from "@/lib/items";
 import { itemFitsStyle, rowsOfStyle, startsOfBuild } from "@/lib/build-sections";
 import FollowBuild, { NoBuildData, SameForEveryBuild } from "@/components/champion/FollowBuild";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
@@ -1032,6 +1032,12 @@ export default async function ChampionPage({
       ))}
     </ShowMore>
   );
+  // Skill order's note: how many recorded players the orders shown come from.
+  const skillNote = (list: typeof p.skills) => (
+    <T ns={NS} v={{ n: list.reduce((t, s) => t + (s.games ?? 0), 0).toLocaleString("en-US") }}>
+      {"Max order, then the most common level-by-level order. From {n} players in recorded games."}
+    </T>
+  );
   // Skill order rows, `mark`: the max order the card shows (starred).
   const skillList = (list: typeof p.skills, mark: string[] | null) => (
     <>
@@ -1266,15 +1272,16 @@ export default async function ChampionPage({
   ];
   const followKeys = followTabs.map((t) => t.key);
   const follow = <V,>(view: (t: (typeof followTabs)[number]) => V) => Object.fromEntries(followTabs.map((t) => [t.key, view(t)])) as Record<string, V>;
+  // Items read by the same roles that name the tabs (labelRoles: Mayhem-only items included, Wit's End not AP).
   // Starter items: the build's own start; Full builds: the rows its items read as; All items: its style's legendaries;
   // Items with your augments: the items of its style; Skill order: its players' own orders where it has them.
   const fullList = p.full.length ? p.full : p.core;
   const startsFor = follow((t) => (t.build ? startsOfBuild(startsByScore, t.build.start) : []));
-  const fullFor = follow((t) => rowsOfStyle(fullList, t.style, itemRoles));
+  const fullFor = follow((t) => rowsOfStyle(fullList, t.style, labelRoles));
   const legendaryFor = follow((t) =>
-    [...p.items, ...p.earlierItems].flatMap((r) => ((r.tier ?? "legendary") === "legendary" && itemFitsStyle(r.items[0], t.style, itemRoles) ? [r.items[0]] : [])),
+    [...p.items, ...p.earlierItems].flatMap((r) => ((r.tier ?? "legendary") === "legendary" && itemFitsStyle(r.items[0], t.style, labelRoles) ? [r.items[0]] : [])),
   );
-  const augItemsFor = follow((t) => augItems.map((a) => ({ ...a, items: a.items.filter((it) => itemFitsStyle(it.id, t.style, itemRoles)) })).filter((a) => a.items.length > 0));
+  const augItemsFor = follow((t) => augItems.map((a) => ({ ...a, items: a.items.filter((it) => itemFitsStyle(it.id, t.style, labelRoles)) })).filter((a) => a.items.length > 0));
   const skillsFor = follow((t) => (t.build && t.build.skills !== p.skills && t.build.skills.length ? t.build.skills : null));
   const sameSkillKeys = followKeys.filter((k) => !skillsFor[k]);
   // The card's augment box (Nico 2026-12-05: the full box in place of "Best augments", compact, filters folded): one for
@@ -1701,9 +1708,12 @@ export default async function ChampionPage({
                 <>
                   {/* The orders come from the players in recorded lobbies (lib/skill-orders.ts), not the champion's
                       whole game count: say how many, so a 92% pick rate beside "Few games" reads right (sweep 2026-12-06). */}
-                  <T ns={NS} v={{ n: p.skills.reduce((t, s) => t + (s.games ?? 0), 0).toLocaleString("en-US") }}>
-                    {"Max order, then the most common level-by-level order. From {n} players in recorded games."}
-                  </T>
+                  {/* the players behind the list showing: the open build's own orders where it has them */}
+                  <FollowBuild
+                    inline
+                    fallback={skillNote(p.skills)}
+                    views={Object.fromEntries(followTabs.flatMap((t) => (skillsFor[t.key] ? [[t.key, skillNote(skillsFor[t.key]!)]] : [])))}
+                  />
                   {" "}
                   <EstMark />
                 </>

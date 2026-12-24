@@ -65,3 +65,17 @@ describe("startsOfBuild", () => {
     expect(startsOfBuild([a, b], { items: [] })).toEqual([]);
   });
 });
+
+// With the roles that name the tabs (items.ts labelRoles, as the page passes): Mayhem-only items count, and an item whose
+// damage isn't mostly ability power (Wit's End) isn't AP, so a section and its tab read items the same way.
+describe("with the tab-naming roles", async () => {
+  const { labelRoles } = await import("@/lib/items");
+  it("counts Mayhem-only items toward their style", () => {
+    expect(itemFitsStyle(126697, "lethality", labelRoles)).toBe(true); // Hubris
+    expect(itemFitsStyle(123430, "ap", labelRoles)).toBe(true); // Rite of Ruin
+  });
+  it("keeps Wit's End out of AP and Nashor's Tooth in", () => {
+    expect(itemFitsStyle(3091, "ap", labelRoles)).toBe(false);
+    expect(itemFitsStyle(3115, "ap", labelRoles)).toBe(true);
+  });
+});
