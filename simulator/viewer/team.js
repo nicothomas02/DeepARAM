@@ -571,7 +571,12 @@
       const nm = document.createElement("span");
       nm.textContent = NAME("champions", m.champion, m.name);
       who.title = m.build.items.map((k) => itemName(k)).concat(m.build.augments.map((a) => augName(a))).join(", ");
-      who.append(icon(m.champion), nm);
+      // The icon and name sit in a box of their own: a flex cell stops being a table cell, and its row line stopped
+      // at the name.
+      const inner = document.createElement("span");
+      inner.className = "who-in";
+      inner.append(icon(m.champion), nm);
+      who.append(inner);
       const cell = (/** @type {string} */ text) => { tr.insertCell().textContent = text; };
       const x = units[i], tt = x && x.totals;
       if (tt) {
