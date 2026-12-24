@@ -2619,9 +2619,21 @@ private:
         healAmp_ = (1.0 + FX("heal_shield_amp")) * (1.0 + FX("heal_shield_crit") * crit_) * (1.0 + overflow);
         hsp_ = (1.0 + hspStat_) * healAmp_;
         // Sword of Blossoming Dawn's Effervescence: bonus attack speed per heal and shield power (1.2% per 1%).
+        // With Purist - Caster it is ability haste instead, like all bonus attack speed (its conversion above runs
+        // before heal and shield power is known).
         if (FX("as_per_hsp") > 0) {
-            bonusAs_ += FX("as_per_hsp") * hspStat_;
-            updateAs();
+            if (FX("as_to_ah") > 0) {
+                const double add = FX("as_to_ah") * 100.0 * FX("as_per_hsp") * hspStat_;
+                ah_ += add;
+                if (FX("ms_per_ah") > 0) {  // move speed read haste above: keep its share bonuses on the new part
+                    const double f = moveSpeed_ / msFlat_;
+                    msFlat_ += FX("ms_per_ah") * add;
+                    moveSpeed_ = msFlat_ * f;
+                }
+            } else {
+                bonusAs_ += FX("as_per_hsp") * hspStat_;
+                updateAs();
+            }
         }
         cdr_ = FX("cdr");
         incomingMult_ = 1.0 - FX("crit_defend") * std::min(crit_, FXOR("crit_defend_cap", 1.0));
