@@ -4302,6 +4302,18 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
   if (resists.length && candidates.some(boosted)) applied("resistAugmentSwaps");
   let bootsHeld = 0;
+  // augmentSwapType (rule text): the build's damage type from its finished items, owned and planned. Checked before a
+  // swap takes a slot or claims its target, so a rejected one frees both for the counters after it (Codex review: two
+  // AD augment items on an AP path left Spirit Visage vs a magic-heavy team as an option only).
+  const swapPure = (i: number) => { const t = k?.items[String(i)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : ""; };
+  const legIds = [...new Set([...path.map((p) => ownedId(itemId(p.icon))), ...owned])].filter((i) => (k?.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
+  const nAp = legIds.filter((i) => swapPure(i) === "ap").length, nAd = legIds.filter((i) => swapPure(i) === "ad").length;
+  // a clear type only: two or more of one type and more than twice the other (a tank build with one Blackfire Torch or
+  // Overlord's Bloodmail has none)
+  const pathType = nAp >= 2 && nAp > 2 * nAd ? "ap" : nAd >= 2 && nAd > 2 * nAp ? "ad" : "";
+  const converts = taken.some((a) => SWAP_TYPE_CONVERTERS.has(a));
+  const typeOff = (id: number) => RULES.augmentSwapType.on && !!k && !converts && !!pathType && !!swapPure(ownedId(id)) && swapPure(ownedId(id)) !== pathType;
+  let offType = 0;
   const hlForced = (x: LitItem) => hlSwap.has(itemId(x.icon));
   if (candidates.some(hlForced)) applied("headlinerSwap");
   for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x) && hlForced(x)), ...candidates.filter((x) => !boosted(x) && !hlForced(x))]) {
@@ -4346,7 +4358,14 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // the boots keep their swap slot: a freed slot would let a second defensive item replace a damage legendary,
     // which costs more damage than the boots did (archive 12-04: Kaenic for Shadowflame on Brand)
     if (bootsLoss) { applied("bootsTradeoff"); bootsHeld = 1; }
-    if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
+    // an augment's item of the other damage type stays an option with no slot, taking neither a swap slot nor a target
+    if (!bootsLoss && it.aug && typeOff(id) && swaps.length - offType + bootsHeld < 2) {
+      swaps.push({ item: it, replaces: null, at: -1, why: it.why, kind: "augment", label: situationLabel(it.when) });
+      offType++;
+      applied("augmentSwapType");
+      continue;
+    }
+    if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length - offType + bootsHeld < 2) {
       const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, (it as Situational).augments ?? []);
       // dataVeto: a counter or kit swap gives way where the champion's own real games clearly favour what it replaces
       // (headlinerSwap: real games carry no headliner, so their scores don't speak for this game's)
@@ -4413,22 +4432,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   };
   if (RULES.swapsInPath.on) {
     const core0 = new Set(coreItems);
-    // augmentSwapType (rule text): the build's damage type from its finished items, owned and planned
-    const pureType = (i: number) => { const t = k?.items[String(i)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : ""; };
-    const legIds = [...new Set([...path.map((p) => ownedId(itemId(p.icon))), ...owned])].filter((i) => (k?.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
-    const nAp = legIds.filter((i) => pureType(i) === "ap").length, nAd = legIds.filter((i) => pureType(i) === "ad").length;
-    // a clear type only: two or more of one type and more than twice the other (a tank build with one Blackfire Torch or
-    // Overlord's Bloodmail has none)
-    const pathType = nAp >= 2 && nAp > 2 * nAd ? "ap" : nAd >= 2 && nAd > 2 * nAp ? "ad" : "";
-    const converts = taken.some((a) => SWAP_TYPE_CONVERTERS.has(a));
     for (const s of swaps) {
       const id = itemId(s.item.icon);
       if (!s.replaces || isOwned(s.replaces) || path.some((p) => itemId(p.icon) === id)) continue;
-      if (RULES.augmentSwapType.on && k && s.kind === "augment" && !converts && pathType && pureType(ownedId(id)) && pureType(ownedId(id)) !== pathType) {
-        s.replaces = null;
-        applied("augmentSwapType");
-        continue;
-      }
       const r = path.indexOf(s.replaces);
       if (r < 0) continue;
       const item: Named = { name: s.item.name, icon: s.item.icon };

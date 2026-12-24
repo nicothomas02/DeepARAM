@@ -41310,8 +41310,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         const t = k.items[String(i)] ?? [];
         return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
       };
-      const nAp = build.filter((x) => pureOf(itemId(x.icon)) === "ap").length, nAd = build.filter((x) => pureOf(itemId(x.icon)) === "ad").length;
-      const wrongType = did !== null && (pureOf(did) === "ap" && nAd > nAp || pureOf(did) === "ad" && nAp > nAd) && !taken.includes(ADAPT);
+      const nAp2 = build.filter((x) => pureOf(itemId(x.icon)) === "ap").length, nAd2 = build.filter((x) => pureOf(itemId(x.icon)) === "ad").length;
+      const wrongType = did !== null && (pureOf(did) === "ap" && nAd2 > nAp2 || pureOf(did) === "ad" && nAp2 > nAd2) && !taken.includes(ADAPT);
       if (!fin0 && did !== null && !wrongType && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
         const prefix = (build.find((it2) => it2.icon)?.icon ?? "").replace(/\d+\.png$/, "");
         const it = { name: k.recipes[did][0], icon: `${prefix}${22e4 + did}.png` };
@@ -41871,6 +41871,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
     if (resists.length && candidates.some(boosted)) applied("resistAugmentSwaps");
     let bootsHeld = 0;
+    const swapPure = (i) => {
+      const t = k?.items[String(i)] ?? [];
+      return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+    };
+    const legIds = [.../* @__PURE__ */ new Set([...path.map((p) => ownedId(itemId(p.icon))), ...owned])].filter((i) => (k?.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i));
+    const nAp = legIds.filter((i) => swapPure(i) === "ap").length, nAd = legIds.filter((i) => swapPure(i) === "ad").length;
+    const pathType = nAp >= 2 && nAp > 2 * nAd ? "ap" : nAd >= 2 && nAd > 2 * nAp ? "ad" : "";
+    const converts = taken.some((a) => SWAP_TYPE_CONVERTERS.has(a));
+    const typeOff = (id) => RULES.augmentSwapType.on && !!k && !converts && !!pathType && !!swapPure(ownedId(id)) && swapPure(ownedId(id)) !== pathType;
+    let offType = 0;
     const hlForced = (x) => hlSwap.has(itemId(x.icon));
     if (candidates.some(hlForced)) applied("headlinerSwap");
     for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x) && hlForced(x)), ...candidates.filter((x) => !boosted(x) && !hlForced(x))]) {
@@ -41908,7 +41918,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         applied("bootsTradeoff");
         bootsHeld = 1;
       }
-      if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
+      if (!bootsLoss && it.aug && typeOff(id) && swaps.length - offType + bootsHeld < 2) {
+        swaps.push({ item: it, replaces: null, at: -1, why: it.why, kind: "augment", label: situationLabel(it.when) });
+        offType++;
+        applied("augmentSwapType");
+        continue;
+      }
+      if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length - offType + bootsHeld < 2) {
         const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, it.augments ?? []);
         if (!it.aug && r && !hlForced(it) && dataVeto(game.champ, id, itemId(r.icon))) {
           applied("dataVeto");
@@ -41929,11 +41945,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     }
     if (RULES.apShieldNote.on && k?.recipes[SERPENTS_FANG] && !owned.has(SERPENTS_FANG) && !(game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_SHIELD.has(base2(i)))) && ![...path, ...swaps.map((x) => x.item), ...pointers.map((x) => x.item)].some((it) => ANTI_SHIELD.has(ownedId(itemId(it.icon))))) {
       const typed = path.map((it) => k.items[String(ownedId(itemId(it.icon)))] ?? []);
-      const nAp = typed.filter((t) => t.includes("ap") && !t.includes("ad")).length, nAd = typed.filter((t) => t.includes("ad") && !t.includes("ap")).length;
+      const nAp2 = typed.filter((t) => t.includes("ap") && !t.includes("ad")).length, nAd2 = typed.filter((t) => t.includes("ad") && !t.includes("ap")).length;
       const arch2 = (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
       const shielders = (game.enemies ?? []).filter((e) => e.champ && (shieldCount([e], arch2, (x) => (x.items ?? []).some((i) => SHIELD_ITEMS.has(base2(i)))) > 0 || (e.augments ?? []).some((a) => !!shieldAugment(e.champ, a)))).length;
       const candles = headlinerKey(game.headliner) === "lailusion";
-      if (nAp >= 2 && nAp > nAd && (candles || shielders >= AP_SHIELD_NOTE_MIN) && ![...owned].some((o) => rules.clash(o, SERPENTS_FANG))) {
+      if (nAp2 >= 2 && nAp2 > nAd2 && (candles || shielders >= AP_SHIELD_NOTE_MIN) && ![...owned].some((o) => rules.clash(o, SERPENTS_FANG))) {
         const r = target(SERPENTS_FANG, claimed);
         if (r && !isOwned(r)) {
           const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -41961,22 +41977,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     };
     if (RULES.swapsInPath.on) {
       const core0 = new Set(coreItems);
-      const pureType2 = (i) => {
-        const t = k?.items[String(i)] ?? [];
-        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
-      };
-      const legIds = [.../* @__PURE__ */ new Set([...path.map((p) => ownedId(itemId(p.icon))), ...owned])].filter((i) => (k?.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i));
-      const nAp = legIds.filter((i) => pureType2(i) === "ap").length, nAd = legIds.filter((i) => pureType2(i) === "ad").length;
-      const pathType = nAp >= 2 && nAp > 2 * nAd ? "ap" : nAd >= 2 && nAd > 2 * nAp ? "ad" : "";
-      const converts = taken.some((a) => SWAP_TYPE_CONVERTERS.has(a));
       for (const s of swaps) {
         const id = itemId(s.item.icon);
         if (!s.replaces || isOwned(s.replaces) || path.some((p) => itemId(p.icon) === id)) continue;
-        if (RULES.augmentSwapType.on && k && s.kind === "augment" && !converts && pathType && pureType2(ownedId(id)) && pureType2(ownedId(id)) !== pathType) {
-          s.replaces = null;
-          applied("augmentSwapType");
-          continue;
-        }
         const r = path.indexOf(s.replaces);
         if (r < 0) continue;
         const item = { name: s.item.name, icon: s.item.icon };
@@ -42300,14 +42303,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const type = ts && ts.ap !== void 0 && ts.ad !== void 0 ? ts.ad < TYPE_MIN ? "ap" : ts.ap < TYPE_MIN ? "ad" : "" : own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
-      const converts = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
+      const converts2 = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
       const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
       const sk = keyIn(picks?.builds, game.champ);
       const mineSt = new Set((sk ? picks.builds[sk] : []).map((x) => x[0]));
       const styleItems2 = new Set(Object.values(picks?.builds ?? {}).flatMap((b) => b.filter(([st]) => st === "enchanter" && mineSt.has(st)).flatMap(([, , , c3, rest2]) => [...c3, ...rest2].map(base2))));
       const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !styleItems2.has(base2(i)) && !(augPulled(i) && kitFit(i)) && !opens(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
-      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
+      if (type && !converts2 && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
         if (!sellTipBefore && (game.gold ?? 0) + sellValue(k, off[0]) >= cost) {
           tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
