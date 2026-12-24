@@ -1480,7 +1480,7 @@ export function championPage(alias: string): ChampionPage | null {
     get recommended() {
       const r = recommendedOf();
       const value = r
-        ? { core: r, start: leadIn(r, cardStarts.find(fits(r)) ?? null, cardStarts), situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(tabPath(r), labelRoles) }
+        ? { core: r, start: leadIn(r, cardStarts.find(fits(r)) ?? null, cardStarts) ?? estimatedStart(r), situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(tabPath(r), labelRoles) }
         : null;
       Object.defineProperty(this, "recommended", { value, enumerable: true });
       return value;
