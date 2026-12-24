@@ -666,37 +666,54 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   });
   it("Thornmail joins the core when it answers this game (counterInCore, Nico 2026-11-30 flag 34)", { timeout: 120000 }, async () => {
     const { champs, picks, k, fit } = await get();
-    // Ornn since the 2026-12-24 stats: Braum's (and Leona's) card now holds Randuin's Omen and Unending Despair before
-    // Thornmail, so against marksmen it is Randuin's that moves up
-    const c = champs.find((x) => x.id === "Ornn")!;
+    // Every champion offered Armored Impact, not one by name: a data update can give the core place on a single champion
+    // to another armor item that answers the same enemies (Leona 2026-12-12, Braum 2026-12-24: Randuin's Omen).
+    const holders = champs.filter((x) => (picks.champions[E.keyIn(picks.champions, x.id) ?? ""] ?? []).some(([id]) => id === ARMORED));
     const foe = (champ: string, items: number[] = []) => ({ champ, items, level: 11 });
     const quiet = [foe("Lux"), foe("Annie"), foe("Malphite"), foe("Zed"), foe("Ahri")];
     const mk = Object.keys(fit!.champions).filter((x) => fit!.champions[x][1].includes("Marksman")).slice(0, 2);
     const marks = [...mk.map((x) => foe(x)), foe("Lux"), foe("Malphite"), foe("Ahri")];
-    const heals = [foe("Soraka"), foe("Vladimir"), foe("Lux"), foe("Malphite"), foe("Ahri")];  // two heal a lot, none fights with auto attacks (that alone would call for armor)
-    const run = (enemies: ReturnType<typeof foe>[], allies?: { champ: string; level: number; items?: number[] }[]) => {
-      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Ornn", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
+    // two whose kits heal a lot (kitHealers), without attack items: those would light the armor half of the rule too
+    const heals = [foe("Soraka"), foe("Vladimir"), foe("Lux"), foe("Malphite"), foe("Zed")];
+    const run = (c: OverlayChamp, enemies: ReturnType<typeof foe>[], allies?: { champ: string; level: number; items?: number[] }[]) => {
+      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
       const legs = out.path.map((x) => E.itemId(x.icon)).filter((i) => !k.boots.includes(i));
       return { at: legs.indexOf(THORNMAIL), out };
     };
     // counterInCore on its own: with Armored Impact held, augmentCloseCall already favours armor items in the core
     E.RULES.augmentCloseCall.on = false;
     try {
-      const after = run(quiet);
-      expect(after.at).toBeGreaterThanOrEqual(3);
+      const late = holders.map((c) => ({ c, at: run(c, quiet).at })).filter((x) => x.at >= 3);
+      expect(late.length).toBeGreaterThan(5);
+      const early = new Map<string, OverlayChamp[]>();
       for (const [name, team] of [["marksmen", marks], ["healers", heals]] as const) {
-        const r = run(team);
-        // before the core's last item moves past it (vs a magic-heavy team a proven Spirit Visage can take a place first)
-        expect(r.at, name).toBeGreaterThanOrEqual(0);
-        expect(r.at, name).toBeLessThan(after.at);
-        expect(r.out.rules, name).toContain("counterInCore");
+        const now = late.map(({ c, at }) => ({ c, was: at, r: run(c, team) }));
+        const sooner = now.filter((x) => x.r.at < x.was);
+        for (const { c, was, r } of now) {
+          expect(r.at, `${c.id} vs ${name}`).toBeGreaterThanOrEqual(0);
+          expect(r.at, `${c.id} vs ${name}: never later than in a quiet game`).toBeLessThanOrEqual(was);
+        }
+        for (const { c, r } of sooner) expect(r.out.rules, `${c.id} vs ${name}`).toContain("counterInCore");
+        // earlier on most of them (on the rest their own path already holds Thornmail, or another answer has the place)
+        early.set(name, sooner.map((x) => x.c));
+        expect(early.get(name)!.length, name).toBeGreaterThan(late.length / 2);
       }
-      // an ally's Morellonomicon already cuts the healing
-      expect(run(heals, [{ champ: "Brand", level: 11, items: [3165] }]).at).toBe(after.at);
-      // ...but an ally's Thornmail wounds only enemies who attack its holder, so it doesn't cover the team (Nico 2026-12-04)
-      expect(run(heals, [{ champ: "Rammus", level: 11, items: [3075] }]).at).toBeLessThan(after.at);
-      E.RULES.counterInCore.on = false;
-      try { expect(run(marks).at).toBeGreaterThanOrEqual(3); } finally { E.RULES.counterInCore.on = true; }
+      // the rule itself does it: without it Thornmail sits later vs the same team, on every champion it moved
+      const off = (c: OverlayChamp, team: ReturnType<typeof foe>[]) => {
+        E.RULES.counterInCore.on = false;
+        try { return run(c, team).at; } finally { E.RULES.counterInCore.on = true; }
+      };
+      const moved = early.get("healers")!.filter((c) => run(c, heals).at < off(c, heals));
+      expect(moved.length).toBeGreaterThan(late.length / 2);
+      expect(early.get("marksmen")!.filter((c) => run(c, marks).at < off(c, marks)).length).toBeGreaterThan(late.length / 2);
+      for (const c of moved) {
+        // an ally's Morellonomicon already cuts the healing: the same place as without the rule
+        const covered = run(c, heals, [{ champ: "Brand", level: 11, items: [3165] }]);
+        expect(covered.out.rules, c.id).not.toContain("counterInCore");
+        expect(covered.at, c.id).toBe(off(c, heals));
+        // ...but an ally's Thornmail wounds only enemies who attack its holder, so it doesn't cover the team (Nico 2026-12-04)
+        expect(run(c, heals, [{ champ: "Rammus", level: 11, items: [3075] }]).at, c.id).toBe(run(c, heals).at);
+      }
     } finally { E.RULES.augmentCloseCall.on = true; }
   });
   it("Mercury's Treads stays an option, not a swap, where it costs the champion damage even vs five mages (bootsTradeoff)", { timeout: 120000 }, async () => {
