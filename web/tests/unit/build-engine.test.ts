@@ -2478,11 +2478,13 @@ describe("crit cap (critCap)", () => {
     const capped = at("KogMaw", 1);
     expect(capped.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
     expect(capped.rules).toContain("critCap");
-    // critOvercapWorth (Nico 2026-11-28: "allow overcapping if it's worth it"): Tristana keeps Infinity Edge past 100%,
-    // its passive beats the non-crit swap in the simulator table (crit-overcap.json)
-    const tris = at("Tristana", 1);
-    expect(tris.path.map((x) => x.name)).toContain("Infinity Edge");
-    expect(tris.rules).toContain("critOvercapWorth");
+    // critOvercapWorth (Nico 2026-11-28: "allow overcapping if it's worth it"): Kindred keeps Infinity Edge past 100%,
+    // it beats the non-crit swap in the simulator table (crit-overcap.json) and her full builds back a 4th crit item
+    // (critFourthData); Tristana's full builds don't (too few 4-crit games), so her Infinity Edge gives way
+    const kin = plan({ champ: { ...champ0, id: "Kindred" }, kinds: { ...(kinds as object), champions: { Kindred: 0.1 } } as never, picks: null, fit: null, game: g("Kindred", 1), taken: [] } as never);
+    expect(kin.path.map((x) => x.name)).toContain("Infinity Edge");
+    expect(kin.rules).toContain("critOvercapWorth");
+    expect(at("Tristana", 1).path.map((x) => x.name)).not.toContain("Infinity Edge");
     expect(CRIT_CONVERTERS.has("yasuo")).toBe(true);
     expect(at("Yasuo", 1).path.map((x) => x.name)).toContain("Infinity Edge");
     // Nico 2026-11-27: a firm swap, also when the non-crit option is clearly behind (no near tie)

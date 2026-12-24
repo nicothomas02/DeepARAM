@@ -148,10 +148,14 @@ describe("crit path", () => {
     }
     expect(over).toContain(3036);
     expect(slots.filter((s) => s.kept || s.cap).map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(over);
-    // with two Gold shards more, Infinity Edge lands past 100% too and stays as well
+    // with two Gold shards more she starts at 100% live crit, where her own full builds decide (critFourthData, Nico's
+    // data-first rule 2026-12-24): her 4-crit builds trail her 3-crit ones, so the crit items the simulator kept give way,
+    // Lord Dominik's among them, each to a non-crit item
     const more = critPath(d, null, cait, [1047], 0, 2)!;
-    expect(more.filter((s) => s.was).every((s) => s.cap && s.was!.id === 3094 && s.id === 6696)).toBe(true);
-    expect(more.filter((s) => s.kept).map((s) => s.id % 10000)).toEqual(expect.arrayContaining([3031, 3036]));
+    const gave = more.filter((s) => s.was);
+    expect(gave.length).toBeGreaterThan(0);
+    expect(gave.every((s) => s.cap && isCrit(s.was!.id) && !isCrit(s.id))).toBe(true);
+    expect(gave.map((s) => s.was!.id % 10000)).toContain(3036);
   });
 
   it("Yunara's Runaan's Hurricane gives way past 100% crit, with It's Critical or with Stat Anvil shards", () => {
