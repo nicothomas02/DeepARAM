@@ -595,6 +595,19 @@ test("Full teams: Simulate this team opens the team as Your team in the 5v5", as
   expect(allies).toEqual(champs.map((c) => c.toLowerCase()));
 });
 
+// 2026-12-23 sweep: a Simulator link naming a champion twice (?allies=Jinx,Jinx,Lux) put Jinx twice on Your team.
+// Each champion fights once: the repeat is dropped and the team is filled as usual.
+test("Simulator ?allies= with a champion named twice keeps one of it", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop");
+  await page.goto("/simulator?size=5&allies=Jinx,jinx,Lux");
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
+  const ids = await frame.locator("#allies .champ-pick input, #foes .champ-pick input").evaluateAll((s) => s.map((x) => (x as HTMLInputElement).dataset.id!.toLowerCase()));
+  expect(ids).toHaveLength(10);
+  expect(ids.slice(0, 2)).toEqual(["jinx", "lux"]);
+  expect(new Set(ids).size).toBe(10);
+});
+
 // Nico 2026-12-23: each team shape has the same Simulate button, loading the most popular five champions that fit it.
 test("Team shapes: Simulate loads a popular team of that shape as Your team in the 5v5", async ({ page }) => {
   await page.goto("/tier-list?cview=teams");
