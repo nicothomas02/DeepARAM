@@ -561,6 +561,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
         s.champ = crate::sharing::take_champion();
     }
+    augscan::give_way(true);
     if game_time >= RESUME_AFTER {
         resume(app, game_time);
     }
@@ -742,6 +743,7 @@ pub fn stop(app: &AppHandle) {
         )
     };
     if was {
+        augscan::give_way(false);
         crate::sharing::keep_offers(app, crate::sharing::GameOffers { start: started, champ, reads });
     }
     if was && samples.last().is_some_and(|s| s.t >= REVIEW_MIN_SECONDS) {
@@ -988,6 +990,11 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         // to test a "Tear when short on mana" rule on real fights later; logged only, nothing reads it in game
         if let Some(res) = active.as_ref().and_then(resource_of) {
             line["res"] = res;
+        }
+        // the screen copies since the last tick: [how many, total ms, longest ms], to see what reading costs in game
+        let (n, total, longest) = augscan::copies();
+        if n > 0 {
+            line["copies"] = serde_json::json!([n, total as f64 / 1000.0, longest as f64 / 1000.0]);
         }
         input_log(app, line);
     }
@@ -1269,6 +1276,7 @@ fn scan(app: &AppHandle) {
 /// where the pointer is and whether the button is down, as any app can; nothing is hooked, moved or sent to the game.
 fn watch_clicks(app: AppHandle) {
     thread::spawn(move || {
+        augscan::keep_pace();
         let mut button = augtrack::Button::default();
         loop {
             let (watching, dead) = {

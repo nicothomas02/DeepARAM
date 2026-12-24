@@ -285,6 +285,26 @@ pub fn read_tooltip() -> Option<Vec<Line>> {
     None
 }
 
+/// The app gives way to a running game (below-normal priority), or stops doing so.
+pub fn give_way(_on: bool) {
+    #[cfg(windows)]
+    win::give_way(_on);
+}
+
+/// The calling thread keeps normal priority while the app gives way: the click watcher.
+pub fn keep_pace() {
+    #[cfg(windows)]
+    win::keep_pace();
+}
+
+/// Screen copies since last asked: how many, their total and longest time in microseconds, for the owner's input log.
+pub fn copies() -> (u32, u64, u64) {
+    #[cfg(windows)]
+    return win::copies();
+    #[cfg(not(windows))]
+    (0, 0, 0)
+}
+
 /// The Tab key is down (the scoreboard is up). Only that key's state is asked for.
 pub fn tab_held() -> bool {
     #[cfg(windows)]
@@ -444,7 +464,9 @@ mod win {
     use std::cell::RefCell;
     use std::mem::size_of;
     use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
-    use std::sync::Once;
+    use std::sync::mpsc::{sync_channel, SyncSender};
+    use std::sync::{Mutex, Once, OnceLock};
+    use std::time::Instant;
 
     use windows::{
         core::w,
@@ -460,6 +482,10 @@ mod win {
                 BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HALFTONE, HDC, SRCCOPY,
             },
             Storage::Xps::{PrintWindow, PRINT_WINDOW_FLAGS, PW_CLIENTONLY},
+            System::Threading::{
+                GetCurrentProcess, GetCurrentThread, SetPriorityClass, SetThreadPriority, BELOW_NORMAL_PRIORITY_CLASS,
+                NORMAL_PRIORITY_CLASS, THREAD_MODE_BACKGROUND_BEGIN, THREAD_PRIORITY_HIGHEST,
+            },
             System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED},
             UI::{
                 Input::{
@@ -535,6 +561,7 @@ mod win {
     /// counts left-button presses. Reads only: nothing is hooked, blocked or sent. If any step fails the watcher keeps
     /// working on GetAsyncKeyState alone, as before.
     fn raw_clicks() {
+        keep_pace();
         unsafe {
             let Ok(hwnd) = CreateWindowExW(
                 WINDOW_EX_STYLE::default(),
@@ -640,7 +667,7 @@ mod win {
         Some((dc, bmp, at.x, at.y))
     }
 
-    fn capture(x: i32, y: i32, sw: i32, sh: i32, w: i32, h: i32) -> Option<Vec<u8>> {
+    fn copy(x: i32, y: i32, sw: i32, sh: i32, w: i32, h: i32) -> Option<Vec<u8>> {
         unsafe {
             let screen = GetDC(None);
             if screen.is_invalid() {
@@ -711,13 +738,73 @@ mod win {
 
     fn save_area(path: &std::path::Path, (x, y, w, h): (i32, i32, i32, i32)) -> bool {
         let Some(px) = capture(x, y, w, h, w, h) else { return false };
-        let rgb: Vec<u8> = px.as_chunks::<4>().0.iter().flat_map(|p| [p[2], p[1], p[0]]).collect();
-        let Ok(file) = std::fs::File::create(path) else { return false };
-        let mut enc = png::Encoder::new(std::io::BufWriter::new(file), w as u32, h as u32);
-        enc.set_color(png::ColorType::Rgb);
-        enc.set_depth(png::BitDepth::Eight);
-        enc.set_compression(png::Compression::Fast);
-        enc.write_header().and_then(|mut wr| wr.write_image_data(&rgb)).is_ok()
+        saver().try_send(Picture { path: path.to_owned(), px, w: w as u32, h: h as u32 }).is_ok()
+    }
+
+    /// A copied picture on its way to disk.
+    struct Picture {
+        path: std::path::PathBuf,
+        px: Vec<u8>,
+        w: u32,
+        h: u32,
+    }
+
+    /// The thread that writes the owner's recordings, at Windows' background priority (processor, disk and memory), so
+    /// packing a full-screen PNG never competes with the game or holds up the reader that asked for it. At most four
+    /// wait; one more is dropped, and its log line says no picture.
+    fn saver() -> &'static SyncSender<Picture> {
+        static SAVER: OnceLock<SyncSender<Picture>> = OnceLock::new();
+        SAVER.get_or_init(|| {
+            let (tx, rx) = sync_channel::<Picture>(4);
+            std::thread::spawn(move || {
+                unsafe {
+                    let _ = SetThreadPriority(GetCurrentThread(), THREAD_MODE_BACKGROUND_BEGIN);
+                }
+                for p in rx {
+                    let rgb: Vec<u8> = p.px.as_chunks::<4>().0.iter().flat_map(|c| [c[2], c[1], c[0]]).collect();
+                    let Ok(file) = std::fs::File::create(&p.path) else { continue };
+                    let mut enc = png::Encoder::new(std::io::BufWriter::new(file), p.w, p.h);
+                    enc.set_color(png::ColorType::Rgb);
+                    enc.set_depth(png::BitDepth::Eight);
+                    enc.set_compression(png::Compression::Fast);
+                    let _ = enc.write_header().and_then(|mut wr| wr.write_image_data(&rgb));
+                }
+            });
+            tx
+        })
+    }
+
+    /// While a game runs the whole app gives way to it (below-normal priority: the text recognition runs on Windows' own
+    /// threads, so a thread's priority wouldn't cover it). The click watcher keeps normal priority (keep_pace).
+    pub fn give_way(on: bool) {
+        unsafe {
+            let class = if on { BELOW_NORMAL_PRIORITY_CLASS } else { NORMAL_PRIORITY_CLASS };
+            let _ = SetPriorityClass(GetCurrentProcess(), class);
+        }
+    }
+
+    /// For a thread that samples the mouse: two steps up, which is normal while the app is below normal, so no click
+    /// is missed when the processor is busy.
+    pub fn keep_pace() {
+        unsafe {
+            let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
+        }
+    }
+
+    /// Screen copies since last asked: how many, their total and longest time in microseconds.
+    static COPIES: Mutex<(u32, u64, u64)> = Mutex::new((0, 0, 0));
+
+    pub fn copies() -> (u32, u64, u64) {
+        std::mem::take(&mut *COPIES.lock().unwrap_or_else(|e| e.into_inner()))
+    }
+
+    fn capture(x: i32, y: i32, sw: i32, sh: i32, w: i32, h: i32) -> Option<Vec<u8>> {
+        let from = Instant::now();
+        let px = copy(x, y, sw, sh, w, h);
+        let us = from.elapsed().as_micros() as u64;
+        let mut c = COPIES.lock().unwrap_or_else(|e| e.into_inner());
+        *c = (c.0 + 1, c.1 + us, c.2.max(us));
+        px
     }
 
     fn engine() -> Option<OcrEngine> {
@@ -758,13 +845,17 @@ mod win {
         if gw < 640 {
             return None;
         }
-        (0..6)
-            .map(|k| {
-                let (l, t, s) = crate::hud::slot_square(gw, gh, k);
-                // an all-dark copy (exclusive Fullscreen) just reads as empty slots
-                capture(gx + l, gy + t, s, s, s, s).map(|px| crate::hud::thumb(&px, s as usize))
-            })
-            .collect()
+        // One copy around all six slots, cut up afterwards. It was a copy per slot, and each copy waits for the graphics
+        // card (with League covered, each one made League draw itself again), every 6 s for 90 s after a round.
+        let (bl, bt, bw, bh) = crate::hud::slots_box(gw, gh);
+        // an all-dark copy (exclusive Fullscreen) just reads as empty slots
+        let px = capture(gx + bl, gy + bt, bw, bh, bw, bh)?;
+        let thumb = |k| {
+            let (l, t, s) = crate::hud::slot_square(gw, gh, k);
+            let slot = crate::hud::cut(&px, bw as usize, (l - bl) as usize, (t - bt) as usize, s as usize);
+            crate::hud::thumb(&slot, s as usize)
+        };
+        Some((0..6).map(thumb).collect())
     }
 
     pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {

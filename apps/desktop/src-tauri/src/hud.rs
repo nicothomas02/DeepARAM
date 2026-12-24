@@ -34,6 +34,19 @@ pub fn slot_square(w: i32, h: i32, k: usize) -> (i32, i32, i32) {
     ((cx - side / 2.0).round() as i32, (cy - side / 2.0).round() as i32, (side.round() as i32).max(N as i32))
 }
 
+/// (left, top, width, height) in window pixels of the box around all six slots, so one screen copy covers them.
+pub fn slots_box(w: i32, h: i32) -> (i32, i32, i32, i32) {
+    let all: Vec<_> = (0..SLOTS.len()).map(|k| slot_square(w, h, k)).collect();
+    let (l, t) = (all.iter().map(|s| s.0).min().unwrap_or(0), all.iter().map(|s| s.1).min().unwrap_or(0));
+    let (r, b) = (all.iter().map(|s| s.0 + s.2).max().unwrap_or(0), all.iter().map(|s| s.1 + s.2).max().unwrap_or(0));
+    (l, t, r - l, b - t)
+}
+
+/// The square `side` wide at (x, y) of a BGRA picture `width` pixels across.
+pub fn cut(bgra: &[u8], width: usize, x: usize, y: usize, side: usize) -> Vec<u8> {
+    (y..y + side).flat_map(|row| &bgra[(row * width + x) * 4..][..side * 4]).copied().collect()
+}
+
 /// Which of your HUD augment slots is under a point (window pixels), if any: a tooltip read with the pointer there names
 /// that slot's augment (Pandora's Box and Transmute turn slots into random augments the card screen never showed).
 pub fn slot_at(w: i32, h: i32, x: i32, y: i32) -> Option<usize> {
@@ -296,6 +309,24 @@ mod tests {
         }
         eprintln!("wrongly named {named}/{total}");
         assert!(named * 25 <= total, "{named}/{total}");
+    }
+
+    #[test]
+    fn one_copy_holds_every_slot_exactly() {
+        for (w, h) in [(1920, 1200), (1920, 1080), (2560, 1440), (3440, 1440), (1280, 720)] {
+            let (l, t, bw, bh) = slots_box(w, h);
+            // each pixel says where it is in the window
+            let px: Vec<u8> = (t..t + bh)
+                .flat_map(|y| (l..l + bw).flat_map(move |x| [x as u8, (x >> 8) as u8, y as u8, (y >> 8) as u8]))
+                .collect();
+            for k in 0..SLOTS.len() {
+                let (sl, st, s) = slot_square(w, h, k);
+                let own: Vec<u8> = (st..st + s)
+                    .flat_map(|y| (sl..sl + s).flat_map(move |x| [x as u8, (x >> 8) as u8, y as u8, (y >> 8) as u8]))
+                    .collect();
+                assert_eq!(cut(&px, bw as usize, (sl - l) as usize, (st - t) as usize, s as usize), own);
+            }
+        }
     }
 
     #[test]
