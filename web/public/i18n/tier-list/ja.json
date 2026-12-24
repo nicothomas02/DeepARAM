@@ -132,5 +132,8 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "近接チャンピオンの方がシールドを大きく減らします（50%対35%）。「剣を構えよ」を取った遠隔チャンピオンは近接として扱われます。",
  "Augments are listed by how often players pick them.": "オーグメントはプレイヤーが選ぶ頻度の順に並んでいます。",
  "Simulate this team": "このチームをシミュレーション",
- "Simulate a popular team like this: {names}": "この形の人気チームをシミュレーション：{names}"
+ "Simulate a popular team like this: {names}": "この形の人気チームをシミュレーション：{names}",
+ "{n} champions": "{n}体",
+ "{shown} of {n} shown": "{n}体中{shown}体を表示",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "ADチャンピオンのみ（与ダメージの{p}%以上が物理） · {n}体中{shown}体を表示"
 }

@@ -40,6 +40,13 @@ export default function BuildWho({ data }: { data: Data }) {
       window.removeEventListener("deeparam-url", sync);
     };
   }, []);
+  // How many rows each table shows for the search (DataTable onShown), for the counts beside the headings.
+  const [ahShown, setAhShown] = useState<number | null>(null);
+  const [fangShown, setFangShown] = useState<number | null>(null);
+  const filtering = !!query.trim();
+  // "· 148 champions", or "· 1 of 148 shown" while a search narrows the table (Nico 2026-12-23).
+  const count = (shown: number | null, n: number) =>
+    filtering && shown !== null ? t("{shown} of {n} shown", { shown: shown.toLocaleString(), n: n.toLocaleString() }) : t("{n} champions", { n: n.toLocaleString() });
   const search = (q: string) => {
     typed.current = q;
     setQuery(q);
@@ -116,21 +123,40 @@ export default function BuildWho({ data }: { data: Data }) {
         value={query}
         onChange={(e) => search(e.target.value)}
       />
-      <h3 className="bw-h">{t("Anti-heal")}</h3>
+      {/* How many champions the table lists, like the Serpent's Fang heading (Nico 2026-12-23); a search says how many
+          of them it shows. */}
+      <h3 className="bw-h">
+        {t("Anti-heal")}
+        <small className="bw-h-note">· {count(ahShown, antiheal.length)}</small>
+      </h3>
       <p className="bw-items">{listed(ahItems)}</p>
-      <DataTable columns={ahCols} rows={antiheal} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => search("")} />
+      <DataTable
+        columns={ahCols}
+        rows={antiheal}
+        initialSort={{ key: "score", desc: true }}
+        searchKey="champion"
+        query={query}
+        onClearQuery={() => search("")}
+        onShown={setAhShown}
+      />
       {/* Who the table lists, beside its name (Nico 2026-12-23): the rule and the count come from the data, so missing
           mages are explained before anyone searches for one. */}
       <h3 className="bw-h">
         {fangName}
-        {data.fangMinPhysical !== null && (
-          <small className="bw-h-note">
-            {t("AD champions only (at least {p}% of their damage physical) · {n} champions", {
-              p: String(Math.round(data.fangMinPhysical * 100)),
-              n: data.fang.length.toLocaleString(),
-            })}
-          </small>
-        )}
+        <small className="bw-h-note">
+          {data.fangMinPhysical === null
+            ? `· ${count(fangShown, fang.length)}`
+            : filtering && fangShown !== null
+              ? t("AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown", {
+                  p: String(Math.round(data.fangMinPhysical * 100)),
+                  shown: fangShown.toLocaleString(),
+                  n: fang.length.toLocaleString(),
+                })
+              : t("AD champions only (at least {p}% of their damage physical) · {n} champions", {
+                  p: String(Math.round(data.fangMinPhysical * 100)),
+                  n: fang.length.toLocaleString(),
+                })}
+        </small>
       </h3>
       <p className="bw-items">
         {listed([SERPENTS_FANG])}
@@ -139,7 +165,15 @@ export default function BuildWho({ data }: { data: Data }) {
       <p className="patch-note">
         {t("Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.")}
       </p>
-      <DataTable columns={fangCols} rows={fang} initialSort={{ key: "score", desc: true }} searchKey="champion" query={query} onClearQuery={() => search("")} />
+      <DataTable
+        columns={fangCols}
+        rows={fang}
+        initialSort={{ key: "score", desc: true }}
+        searchKey="champion"
+        query={query}
+        onClearQuery={() => search("")}
+        onShown={setFangShown}
+      />
     </div>
   );
 }

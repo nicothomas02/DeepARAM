@@ -132,5 +132,8 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "I campioni corpo a corpo riducono di più gli scudi (50% contro 35%); Sguaina la spada fa contare un campione a distanza come corpo a corpo.",
  "Augments are listed by how often players pick them.": "I potenziamenti sono ordinati in base a quanto spesso i giocatori li scelgono.",
  "Simulate this team": "Simula questa squadra",
- "Simulate a popular team like this: {names}": "Simula una squadra popolare di questo tipo: {names}"
+ "Simulate a popular team like this: {names}": "Simula una squadra popolare di questo tipo: {names}",
+ "{n} champions": "{n} campioni",
+ "{shown} of {n} shown": "{shown} di {n} mostrati",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Solo campioni AD (almeno il {p}% dei loro danni fisici) · {shown} di {n} mostrati"
 }

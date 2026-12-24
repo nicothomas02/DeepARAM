@@ -132,5 +132,8 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Champion melee mengurangi shield lebih banyak (50% dibanding 35%); Draw Your Sword membuat champion ranged dihitung sebagai melee.",
  "Augments are listed by how often players pick them.": "Augment diurutkan berdasarkan seberapa sering pemain memilihnya.",
  "Simulate this team": "Simulasikan tim ini",
- "Simulate a popular team like this: {names}": "Simulasikan tim populer seperti ini: {names}"
+ "Simulate a popular team like this: {names}": "Simulasikan tim populer seperti ini: {names}",
+ "{n} champions": "{n} champion",
+ "{shown} of {n} shown": "{shown} dari {n} ditampilkan",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Hanya champion AD (setidaknya {p}% damage-nya fisik) · {shown} dari {n} ditampilkan"
 }

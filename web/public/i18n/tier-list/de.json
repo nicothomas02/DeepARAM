@@ -132,5 +132,8 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Nahkämpfer schwächen Schilde stärker (50 % gegenüber 35 %); Zieh dein Schwert macht einen Fernkampf-Champion zum Nahkämpfer.",
  "Augments are listed by how often players pick them.": "Augments sind danach sortiert, wie oft Spieler sie wählen.",
  "Simulate this team": "Dieses Team simulieren",
- "Simulate a popular team like this: {names}": "Ein beliebtes Team dieser Art simulieren: {names}"
+ "Simulate a popular team like this: {names}": "Ein beliebtes Team dieser Art simulieren: {names}",
+ "{n} champions": "{n} Champions",
+ "{shown} of {n} shown": "{shown} von {n} angezeigt",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Nur AD-Champions (mindestens {p} % ihres Schadens physisch) · {shown} von {n} angezeigt"
 }

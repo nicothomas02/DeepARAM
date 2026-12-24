@@ -132,5 +132,8 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.",
  "Augments are listed by how often players pick them.": "Augments are listed by how often players pick them.",
  "Simulate this team": "Simulate this team",
- "Simulate a popular team like this: {names}": "Simulate a popular team like this: {names}"
+ "Simulate a popular team like this: {names}": "Simulate a popular team like this: {names}",
+ "{n} champions": "{n} champions",
+ "{shown} of {n} shown": "{shown} of {n} shown",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown"
 }

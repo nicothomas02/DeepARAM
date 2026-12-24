@@ -132,5 +132,8 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Bohaterowie walczący wręcz osłabiają tarcze bardziej (50% wobec 35%); Dobądź Miecza sprawia, że bohater dystansowy liczy się jako walczący wręcz.",
  "Augments are listed by how often players pick them.": "Wzmocnienia są uporządkowane według tego, jak często gracze je wybierają.",
  "Simulate this team": "Symuluj tę drużynę",
- "Simulate a popular team like this: {names}": "Symuluj popularną drużynę tego typu: {names}"
+ "Simulate a popular team like this: {names}": "Symuluj popularną drużynę tego typu: {names}",
+ "{n} champions": "{n} bohaterów",
+ "{shown} of {n} shown": "pokazano {shown} z {n}",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Tylko bohaterowie AD (co najmniej {p}% ich obrażeń to obrażenia fizyczne) · pokazano {shown} z {n}"
 }

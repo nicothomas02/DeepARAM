@@ -132,5 +132,8 @@
  "Melee champions cut shields more (50% against 35%); Draw Your Sword makes a ranged champion count as melee.": "Campionii corp la corp reduc mai mult scuturile (50% față de 35%); Scoate-ți sabia face ca un campion la distanță să conteze ca unul corp la corp.",
  "Augments are listed by how often players pick them.": "Augmentările sunt ordonate după cât de des le aleg jucătorii.",
  "Simulate this team": "Simulează această echipă",
- "Simulate a popular team like this: {names}": "Simulează o echipă populară de acest fel: {names}"
+ "Simulate a popular team like this: {names}": "Simulează o echipă populară de acest fel: {names}",
+ "{n} champions": "{n} campioni",
+ "{shown} of {n} shown": "{shown} din {n} afișați",
+ "AD champions only (at least {p}% of their damage physical) · {shown} of {n} shown": "Doar campioni AD (cel puțin {p}% din daunele lor sunt fizice) · {shown} din {n} afișați"
 }
