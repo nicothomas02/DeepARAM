@@ -30,7 +30,7 @@ import { championAliases, championSummary, champList, buildTabScores, projectedS
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
-import { closeCall, fewPlayersSpell, FLASH, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
+import { closeCall, fewPlayersSpell, FLASH, spellOrder } from "@/lib/card-score";
 import { rareSpellWhy } from "@/lib/rare-spells";
 import { ANVIL_ICON, ARCH_LABEL } from "@/lib/build-labels";
 import { buildTrap } from "@/lib/build-traps";
@@ -669,9 +669,9 @@ export default async function ChampionPage({
   const spellsEstimated = rawSpells.some((r) => r.estimated);
   // Spell pairs rank by DeepScore like the build lists. Estimated spells have no win rate, so they keep
   // their most-picked-first order.
-  // Real spell pairs (AramHex) lead only with a real following, the same 1/4 rule as builds, so a pair a few percent
-  // of players take can't top the card on win rate alone (Ghost + Barrier over Flash on Ahri).
-  const spells = spellsEstimated ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
+  // A pair goes above the most-played one only when enough real games put it clearly ahead (spellOrder), so a pair a
+  // handful of players take can't top the card on a lucky win rate (Ghost + Clarity over Flash + Ghost on Ashe).
+  const spells = spellsEstimated ? rawSpells : spellOrder(scoreRows(rawSpells, FIT.items, { bound: true }));
   const bestSpells = spells[0];
   // The champion's own reason for its rare leading pair (lib/rare-spells.ts); other rows keep the generic line.
   const spellWhyOf = (r: (typeof spells)[number]) =>
