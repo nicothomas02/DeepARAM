@@ -99,10 +99,22 @@ export async function startSession(res: NextResponse, account: { id: string }, m
     d.prepare("INSERT INTO sessions (id, account, method, created, expires) VALUES (?, ?, ?, ?, ?)").bind(await sha256(token), account.id, method, now, expires),
     d.prepare("DELETE FROM sessions WHERE expires < ?").bind(now),
   ]);
-  const opts = { path: "/", maxAge: SESSION_DAYS * 86_400, sameSite: "lax" as const, secure };
+  const opts = flagOptions(secure);
   res.cookies.set(SESSION_COOKIE, token, { ...opts, httpOnly: true });
   res.cookies.set(SIGNED_IN_FLAG, "1", opts);
-  if (owner) res.cookies.set(OWNER_FLAG, "1", opts);
+  setOwnerFlag(res, owner, secure);
+}
+
+const flagOptions = (secure: boolean) => ({ path: "/", maxAge: SESSION_DAYS * 86_400, sameSite: "lax" as const, secure });
+
+/**
+ * The readable owner flag (account-cookies.ts OWNER_FLAG) that tells pages to load the owner's numbers. Set at sign-in
+ * and again on each visit's account check (GET /api/account), so a browser whose flag went missing or stale while the
+ * session lived on (Nico 2026-12-24: no owner numbers while signed in) gets it back. It only says "try": the owner-only
+ * routes check the session themselves (lib/admin-session.ts).
+ */
+export function setOwnerFlag(res: NextResponse, owner: boolean, secure: boolean) {
+  if (owner) res.cookies.set(OWNER_FLAG, "1", flagOptions(secure));
   else res.cookies.delete(OWNER_FLAG);
 }
 
