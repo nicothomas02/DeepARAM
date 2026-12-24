@@ -725,7 +725,12 @@ def main():
     stale = stale_days(live) if live and ah.has(live, "heroes") else 0
     keep101 = stale >= STALE_DAYS
     done = merge_history(a.check, skip={live} if keep101 else set())
-    merge_games(a.check, done)
+    # The live patch's match count stays AramHex's real one even when its snapshot is stale: the augment, item, boots
+    # and core tables below still come from that snapshot, so their games are shares of its matches. Leaving games.py's
+    # typical rate there (16.24 on 2026-12-24: 59.6M vs AramHex's 64.5M) put fewer games on a champion than on its own
+    # boots and items (Yasuo: Berserker's 3.18M at 42% pick = 7.5M games vs 6.9M). AramHex's count covers fewer days
+    # than 101's champion rates, so it is a lower bound for them: intervals come out a little wide, never too narrow.
+    merge_games(a.check, done | ({live} if live and ah.matches(live) else set()))
     if live and ah.has(live, "heroes"):
         if keep101:
             print(f"live patch {live}: AramHex snapshot is {stale} days behind 101, champion win/pick rates stay on 101")
