@@ -69,3 +69,28 @@ Held-out as above (points from 16.23, swaps scored on 16.24):
 Control, the same items without the augment: 0.0. Where a champion has no list of its own, borrowing from champions with
 overlapping builds did no better than the pooled row (2,212 rare pairs), so it isn't done. The simulator's own estimate of
 how an augment moves an item explains about 2% of the real effect and adds nothing to any of these.
+
+## Boots with an augment (2026-12-24, rule `augmentBoots`)
+
+`augmentCloseCall` never looked at boots. The same test between boots, with `close_call_swaps.mjs ... augmentBoots <leads>`
+(points and leads from 16.23, the engine's own swaps scored on 16.24):
+
+| Rule | Swaps scored | Gain | Better |
+|---|---|---|---|
+| Final | 97 | +2.21 [1.77, 2.59] | 94% |
+| Same swaps without the augment (control) | 97 | 0.00 | |
+
+By augment: 23 pass, 14 unclear, 0 fail. With both patches pooled, 133 of 21,004 champion and augment plans change, on 45
+champions; half of them trade Mercury's Treads and Plated Steelcaps.
+
+**Trap: boots results mix every way a champion is built.** Without a gate the gain looked larger, because it was another
+build's: Malphite, Diana and Nunu buy Mercury's Treads when a tank augment turns them into tanks (swaps the gate throws
+out: +5.7), Ashe's Ionian Boots come from her caster build and Karma's Gluttonous Greaves from her AP build while the plan
+is enchanter. AP champions' style shares don't show a tank build, so the gate also reads the kind of all legendary buys
+(`kinds`) and the second-largest build. Rows pooled over champions carry the same mix, so only Mercury's Treads against
+Plated Steelcaps reads them.
+
+**Recorded games can't settle it.** 11,047 first boots buys in recorded games, matched on champion, the rest of the build,
+gold lead, minute, items and deaths: a listed point is worth +0.0 +- 1.4 real points, which fits both nothing and the full
+gain. The finished rule's own cases are only 80 buys (+4 +- 21). What they do rule out is that buyers of the favoured pair
+simply had better other items: those explain -0.1 +- 0.1 of each point. So the case rests on the held-out patch.

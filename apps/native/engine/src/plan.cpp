@@ -52,6 +52,15 @@ std::optional<std::pair<double, double>> item_score(const std::string& champ, do
   if (!r.truthy()) return std::nullopt;
   return std::make_pair(r.get(0).num(), r.get(1).num());
 }
+/** augmentBoots (TS bootsScore): finished boots' real lead on the champion, nothing when under 2% of its games buy them. */
+std::optional<std::pair<double, double>> boots_score(const std::string& champ, double id) {
+  static const Val v = data("item-real-lead");
+  const Val& cid = v.get("keys").get(champ_key(champ));
+  if (!cid.is_str()) return std::nullopt;
+  const Val& r = v.get("boots").get(cid.str()).get(js::num_str(owned_id(id)));
+  if (!r.truthy()) return std::nullopt;
+  return std::make_pair(r.get(0).num(), r.get(1).num());
+}
 /** scoreBeats (TS): `a` beats `b` by more than `margin` (default DATA_VETO_MARGIN) plus twice their combined error. */
 bool score_beats(const std::string& champ, double a, double b, double margin = DATA_VETO_MARGIN) {
   const auto x = item_score(champ, a), y = item_score(champ, b);
@@ -69,16 +78,18 @@ bool data_veto(const std::string& champ, double id, double planned) { return rul
 /** augmentCloseCall (TS AUGMENT_CLOSE_MARGIN): points by which an item's gain with the held augments must beat the
  *  planned item's real lead, past twice the combined error. */
 constexpr double AUGMENT_CLOSE_MARGIN = 1;
-/** augmentCloseCall (TS): how far past the bar `alt` beats the planned `base` once the held augments count, and the
- *  augment behind most of it; nothing without a row for both, or when no augment favours `alt`. */
-std::optional<std::pair<double, double>> augment_close_call(const std::string& champ, const Ids& taken, double alt, double base) {
+/** The call augmentCloseCall and augmentBoots share (TS closeCall): how far past the bar `alt` beats the planned `base`
+ *  once the held augments count, and the augment behind most of it; nothing without a row for both, or when no augment
+ *  favours `alt`. x and y are their real leads; `pooled` and `owned` name the points tables. */
+std::optional<std::pair<double, double>> close_call(const std::string& champ, const Ids& taken, double alt, double base,
+                                                    const std::optional<std::pair<double, double>>& x, const std::optional<std::pair<double, double>>& y,
+                                                    const char* pooled, const char* owned, double margin) {
   static const Val v = data("augment-item-points");
-  const auto x = item_score(champ, alt), y = item_score(champ, base);
   if (!x || !y) return std::nullopt;
   double gain = 0, var = 0, by = -1, most = 0;
-  const Val own = v.get("champions").get(champ_key(champ));
+  const Val own = v.get(owned).get(champ_key(champ));
   for (double a : taken) {
-    const Val t = js::coalesce(v.get("augments").get(a), v.get("augments").get(a + 1000));
+    const Val t = js::coalesce(v.get(pooled).get(a), v.get(pooled).get(a + 1000));
     // this champion's own rows first, where its games say something else than all champions together
     const Val o = js::coalesce(own.get(a), own.get(a + 1000));
     const Val p = js::coalesce(o.get(owned_id(alt)), t.get(owned_id(alt))), q = js::coalesce(o.get(owned_id(base)), t.get(owned_id(base)));
@@ -90,8 +101,20 @@ std::optional<std::pair<double, double>> augment_close_call(const std::string& c
   }
   if (by < 0) return std::nullopt;
   const double lead = js::max_of({0, y->first - x->first});
-  return std::make_pair(gain - lead - AUGMENT_CLOSE_MARGIN - 2 * std::sqrt(var + x->second * x->second + y->second * y->second), by);
+  return std::make_pair(gain - lead - margin - 2 * std::sqrt(var + x->second * x->second + y->second * y->second), by);
 }
+/** augmentCloseCall (TS): between two legendaries. */
+std::optional<std::pair<double, double>> augment_close_call(const std::string& champ, const Ids& taken, double alt, double base) {
+  return close_call(champ, taken, alt, base, item_score(champ, alt), item_score(champ, base), "augments", "champions", AUGMENT_CLOSE_MARGIN);
+}
+/** augmentBoots (TS augmentBootsCall): between two finished boots, on the boots' own points and real leads, past twice the
+ *  error with no points on top. `pooled`: read all champions' rows too ("" names no table). */
+std::optional<std::pair<double, double>> augment_boots_call(const std::string& champ, const Ids& taken, double alt, double base, bool pooled) {
+  return close_call(champ, taken, alt, base, boots_score(champ, alt), boots_score(champ, base), pooled ? "boots" : "", "bootsOwn", 0);
+}
+/** augmentBoots (TS ONE_BUILD_SHARE): the share one kind of item and one build style must reach before a champion's boots
+ *  results speak for the build being played. */
+constexpr double ONE_BUILD_SHARE = 0.85;
 /** augmentRealGate (TS): real games clearly favour item `a` over `b` (scoreBeats with no extra margin). */
 bool real_clearly_better(const std::string& champ, double a, double b) { return rule("augmentRealGate") && score_beats(champ, a, b, 0); }
 /** rolePairs (TS rolePair): items `a` and `b` fill one role for this champion (role-pairs.json + the role substitutes),
@@ -305,6 +328,9 @@ struct RefMap {
     for (auto& p : order) if (same(p.first, x)) { p.second = std::move(v); return; }
     order.emplace_back(x, std::move(v));
   }
+  void erase(const Val& x) {
+    for (size_t i = 0; i < order.size(); ++i) if (same(order[i].first, x)) { order.erase(order.begin() + static_cast<std::ptrdiff_t>(i)); return; }
+  }
   size_t size() const { return order.size(); }
 };
 
@@ -386,6 +412,7 @@ struct PlanRun {
   RefSet softTimed;  // timing from augmentShift alone: pen timing (lateBuys, penSecond) overrides it
   RefMap<double> convSlot;
   RefMap<std::string> beatsWhy;
+  Val bootsNow, bootsWas;  // augmentBoots: the pair it planned and the one it replaced
   RefMap<std::string> convWhy;
   RefMap<std::string> typeWhy;
   NumMap<std::string> upgraded;
@@ -805,7 +832,9 @@ struct PlanRun {
   void destiny_core();
   void quests();
   void converter_beats();
+  NumSet niche_signals();
   void augment_close_calls();
+  void augment_boots();
   void drop_clashes();
   void next_order();
   void next_timing();
@@ -2393,6 +2422,27 @@ void PlanRun::converter_beats() {
   }
 }
 
+// items, boots included, that would switch the build once bought (TS nicheSignals)
+NumSet PlanRun::niche_signals() {
+  NumSet signals;
+  const auto ck = key_in(picks.get("builds"), gchamp);
+  if (rule("nicheBuilds") && rule("nicheIntent") && ck && !ck->empty() && picks.get("builds").get(*ck).size() > 0) {
+    const Val styles = picks.get("builds").get(*ck), s0 = styles.get(0);
+    NumSet mainItems;
+    for (int col : {2, 3, 4}) for (const auto& i : s0.get(col).items()) mainItems.add(owned_id(i.num()));
+    const Val follow = js::coalesce(baseStyle, s0.get(0));
+    for (const auto& row : styles.items()) {
+      if (js::to_string(row.get(0)) == js::to_string(follow)) continue;
+      bool points = false;
+      for (double a : taken) for (const Val& t : each(row.get(5))) if (t.num() == a) points = true;
+      if (!points) continue;
+      for (int col : {2, 3, 4})
+        for (const auto& i : row.get(col).items()) if (!mainItems.has(owned_id(i.num()))) signals.add(owned_id(i.num()));
+    }
+  }
+  return signals;
+}
+
 // augmentCloseCall: a planned item gives way to one that does clearly better with the augments you hold
 void PlanRun::augment_close_calls() {
   if (!(rule("augmentCloseCall") && k.truthy() && !taken.empty() && !picked.get("style").truthy())) return;
@@ -2419,23 +2469,7 @@ void PlanRun::augment_close_calls() {
   if (destined.truthy()) claimed.add(destined);
   for (const auto& it : build) if (questAt.has(it) || beatsWhy.has(it)) claimed.add(it);
   const std::string prefix = prefix_of(build);
-  // items that would switch the build once bought (TS nicheSignals)
-  NumSet signals;
-  const auto ck = key_in(picks.get("builds"), gchamp);
-  if (rule("nicheBuilds") && rule("nicheIntent") && ck && !ck->empty() && picks.get("builds").get(*ck).size() > 0) {
-    const Val styles = picks.get("builds").get(*ck), s0 = styles.get(0);
-    NumSet mainItems;
-    for (int col : {3, 4}) for (const auto& i : s0.get(col).items()) mainItems.add(owned_id(i.num()));
-    const Val follow = js::coalesce(baseStyle, s0.get(0));
-    for (const auto& row : styles.items()) {
-      if (js::to_string(row.get(0)) == js::to_string(follow)) continue;
-      bool points = false;
-      for (double a : taken) for (const Val& t : each(row.get(5))) if (t.num() == a) points = true;
-      if (!points) continue;
-      for (int col : {3, 4})
-        for (const auto& i : row.get(col).items()) if (!mainItems.has(owned_id(i.num()))) signals.add(owned_id(i.num()));
-    }
-  }
+  const NumSet signals = niche_signals();
   // a held quest's set comes whole or not at all (questItems): never one of its items out or in here
   NumSet questSet;
   if (rule("questItems"))
@@ -2484,6 +2518,54 @@ void PlanRun::augment_close_calls() {
     beatsWhy.set(it, aug_name(best->by) + ": this does better with it than " + was.get("name").str() + ".");
     applied("augmentCloseCall");
   }
+}
+
+// augmentBoots: the planned boots give way to a pair that does clearly better with the augments you hold
+void PlanRun::augment_boots() {
+  if (!(rule("augmentBoots") && k.truthy() && !taken.empty() && !picked.get("style").truthy())) return;
+  for (double i : owned.list()) if (bootIds.has(i) && !TIER1_BOOTS.has(i)) return;
+  size_t j = 0;
+  auto finished = [&](double i) { return bootIds.has(i) && !TIER1_BOOTS.has(i); };
+  while (j < build.size() && !finished(owned_id(iid(build[j])))) ++j;
+  if (j == build.size()) return;
+  const double p = owned_id(iid(build[j]));
+  if (must.has(p) || beatsWhy.has(build[j])) return;
+  const NumSet signals = niche_signals();
+  // oneBuild (TS): the champion's players build one way
+  static const Val lead = data("item-real-lead");
+  const Val cid = lead.get("keys").get(gkey);
+  const Val kind = cid.is_str() ? lead.get("kinds").get(cid.str()) : Val();
+  double most = 0;
+  if (champ0.get("styleShare").is_obj())
+    for (const auto& key : champ0.get("styleShare").keys()) most = std::max(most, champ0.get("styleShare").get(key).num_or(0));
+  double top = 0, second = 0;
+  for (const Val& b : each(champ0.get("builds"))) {
+    const double x = b.get("share").num_or(0);
+    if (x > top) { second = top; top = x; } else second = std::max(second, x);
+  }
+  const bool one = !(second > 1 - ONE_BUILD_SHARE) && kind.truthy() && kind.get(1).num() >= ONE_BUILD_SHARE && (kind.get(0).str() == "none" || most >= ONE_BUILD_SHARE);
+  // resistBoots (TS): boots that only add a resist
+  auto resist = [&](double i) {
+    const Val t = tags(i);
+    if (t.size() == 0) return false;
+    for (const Val& x : each(t)) if (x.str() != "armor" && x.str() != "mr") return false;
+    return true;
+  };
+  double best = -1, over = 0, by = -1;
+  for (double id : bootIds.order) {
+    if (!finished(id) || id == p || signals.has(id) || !recipe(id).truthy()) continue;
+    const bool both = resist(id) && resist(p);
+    if (!(both || one)) continue;
+    const auto call = augment_boots_call(gkey, taken, id, p, both);
+    if (call && call->first > over) { best = id; over = call->first; by = call->second; }
+  }
+  if (best < 0) return;
+  const Val was = build[j];
+  build[j] = named(recipe(best).get(0), prefix_of(build) + js::num_str(220000 + best) + ".png");
+  bootsNow = build[j];
+  bootsWas = was;
+  beatsWhy.set(build[j], aug_name(by) + ": these do better with it than " + was.get("name").str() + ".");
+  applied("augmentBoots");
 }
 
 // An unbought build item that can't be owned with something you have leaves.
@@ -3060,6 +3142,18 @@ void PlanRun::situ() {
     const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems, game.get("allies"), game.get("headliner")) : Val::arr();
     all.clear();
     for (const Val& x : each(s)) if (!ult_gated(x)) all.push_back(x);
+  }
+  // augmentBoots gives way to the enemy team: when what they build lights the boots it replaced, those stay planned
+  bool planned = false;
+  for (const Val& it : path) if (bootsNow.truthy() && same(it, bootsNow)) { planned = true; break; }
+  for (const Val& x : all) {
+    if (!planned || !x.get("why").truthy() || x.get("aug").truthy() || !(x.get("proven").truthy() || x.get("kit").truthy()) || iid(x) != iid(bootsWas)) continue;
+    inPath.erase(iid(bootsNow));
+    inPath.add(iid(bootsWas));
+    beatsWhy.erase(bootsNow);
+    bootsNow.set("name", bootsWas.get("name"));
+    bootsNow.set("icon", bootsWas.get("icon"));
+    break;
   }
   // Headliners that feed one situation (headlinerItems)
   if (rule("headlinerItems")) {
@@ -4426,6 +4520,7 @@ Val plan(const Val& input) {
   p.quests();
   p.converter_beats();
   p.augment_close_calls();
+  p.augment_boots();
   p.holder_items();
   p.drop_clashes();
   p.next_order();

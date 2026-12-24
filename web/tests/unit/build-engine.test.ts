@@ -40,6 +40,8 @@ import {
   CLEAR_LEAD_MARGIN,
   clearLead,
   augmentCloseCall,
+  augmentBootsCall,
+  oneBuild,
   nicheSignals,
   leadPick,
   situational,
@@ -1084,7 +1086,11 @@ describe("build engine", () => {
       // another champion planning the same boots keeps them
       const other = champs.find((c) => !row.champions!.includes(c.id.toLowerCase().replace(/[^a-z]/g, ""))
         && ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] })).includes(row.replaces));
-      if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
+      // (with augmentBoots off: real games may still change them, Darius with Armored Impact)
+      RULES.augmentBoots.on = false;
+      try {
+        if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
+      } finally { RULES.augmentBoots.on = true; }
     }
     expect(checked).toBeGreaterThan(0);
   }, 60_000);
@@ -1855,6 +1861,40 @@ describe("build engine", () => {
     expect(augmentCloseCall("Vayne", [], 3072, 3046)).toBeNull();
     expect(augmentCloseCall("Vayne", [999999], 3072, 3046)).toBeNull();
     expect(augmentCloseCall("Vayne", [TF], 999999, 3046)).toBeNull();
+  }, 60_000);
+
+  it("the boots follow a held augment only where they fit the build being played (augmentBoots)", async () => {
+    const o = (await overlayJSON()) as { champions: OverlayChamp[] }, K = (await kindsJSON()) as Kinds, P = (await picksJSON()) as Picks;
+    const pairs = new Set(K.boots ?? []), TIER1 = [1001, 2422], RESIST = [3047, 3111];
+    const boots = (p: { path: { icon: string | null }[] }) => p.path.map((it) => ownedId(itemId(it.icon))).filter((i) => pairs.has(i));
+    const run = (c: OverlayChamp, taken: number[], items: number[] = [], enemies: string[] = [], on = true) => {
+      RULES.augmentBoots.on = on;
+      try {
+        return plan({ champ: c, kinds: K, picks: P, fit: null, game: { ...game([]), champ: c.id, items, enemies: enemies.map((champ) => ({ ...game([]).enemies?.[0], champ, level: 6, items: [] })) } as never, taken });
+      } finally { RULES.augmentBoots.on = true; }
+    };
+    let resist = 0, other = 0;
+    for (const a of [3049, 3265, 2083, 1098]) for (const c of o.champions) { // Armored Impact, Fortified, Tooth Fairy, With Haste
+      const [was] = boots(run(c, [a], [], [], false)), [now] = boots(run(c, [a]));
+      if (was === now) continue;
+      const both = RESIST.includes(was) && RESIST.includes(now);
+      if (both) resist++; else { other++; expect(oneBuild(c.id, c.styleShare, c.builds), `${c.id} ${a}`).toBe(true); }
+      expect(augmentBootsCall(c.id, [a], now, was, both)!.over, `${c.id} ${a}`).toBeGreaterThan(0);
+      // finished boots stay, plain Boots don't stop the change
+      expect(boots(run(c, [a], [was])), `${c.id} ${a} owned`).toEqual([was]);
+      for (const t of TIER1.slice(0, 1)) expect(boots(run(c, [a], [t])), `${c.id} ${a} with Boots`).toContain(now);
+    }
+    expect(resist).toBeGreaterThan(5);
+    expect(other).toBeGreaterThan(5);
+    // Ashe's caster players buy Ionian Boots with ADAPt, Karma has an enchanter build and an AP one, Diana a tank one
+    for (const id of ["Ashe", "Karma", "Diana", "Malphite"]) { const c = o.champions.find((x) => x.id === id)!; expect(oneBuild(id, c.styleShare, c.builds), id).toBe(false); }
+    // Dr. Mundo with Armored Impact: Steelcaps, but Mercury's Treads stay against five magic damage champions, and
+    // take no swap place from the other answers
+    const mundo = o.champions.find((c) => c.id === "DrMundo")!, ap = ["Syndra", "Lux", "Brand", "Karthus", "Veigar"];
+    expect(boots(run(mundo, [3049]))).toEqual([3047]);
+    const on = run(mundo, [3049], [], ap), off = run(mundo, [3049], [], ap, false);
+    expect(boots(on)).toEqual([3111]);
+    expect(on.swaps.map((s) => s.item.name)).toEqual(off.swaps.map((s) => s.item.name));
   }, 60_000);
 
   it("a close item call never breaks up a held quest's set (Sett's own Titanic Hydra with Ultra Hydra)", async () => {
