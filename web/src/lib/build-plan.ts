@@ -113,24 +113,36 @@ export function startFirst(core: number[], starter: number[], partsOf: (id: numb
   return holds.length === 1 ? [holds[0], ...core.filter((i) => i !== holds[0])] : core;
 }
 
-/** A row that lists items in the order players bought them, weighted by how often it's played. */
-export type OrderedRow = { items: number[]; weight: number };
+/** A row that lists items in the order players bought them, weighted by how often it's played. `tier`: rows of a higher
+ *  tier settle every pair they hold a vote on, and lower tiers only the pairs they leave open (default 0). */
+export type OrderedRow = { items: number[]; weight: number; tier?: number };
 
 /**
  * The core in the order players buy it (Nico, 2026-11-20: items in order of purchase), from rows that list a core in
  * buying order. Each pair of items goes the way most rows holding both put it, and items are sorted by how many
  * others they come before; pairs no row holds count for neither, and ties keep the given order (the caller passes the
- * core already opened by its starting items). `known`: whether any pair had a vote.
+ * core already opened by its starting items). A pair goes by the highest tier with a vote on it: the live patch's
+ * ordered cores before October's (champion-page.ts). `known`: whether any pair had a vote.
  */
 export function buyingOrder(core: number[], ordered: OrderedRow[]): { items: number[]; known: boolean } {
-  const before = new Map<string, number>();
+  const before = new Map<string, Map<number, number>>();
   for (const r of ordered)
     for (let a = 0; a < r.items.length; a++)
       for (let b = a + 1; b < r.items.length; b++) {
         const k = `${r.items[a]},${r.items[b]}`;
-        before.set(k, (before.get(k) ?? 0) + r.weight);
+        const m = before.get(k) ?? new Map<number, number>();
+        m.set(r.tier ?? 0, (m.get(r.tier ?? 0) ?? 0) + r.weight);
+        before.set(k, m);
       }
-  const vote = (x: number, y: number) => (before.get(`${x},${y}`) ?? 0) - (before.get(`${y},${x}`) ?? 0);
+  const vote = (x: number, y: number) => {
+    const xy = before.get(`${x},${y}`), yx = before.get(`${y},${x}`);
+    const tiers = [...new Set([...(xy?.keys() ?? []), ...(yx?.keys() ?? [])])].sort((p, q) => q - p);
+    for (const t of tiers) {
+      const v = (xy?.get(t) ?? 0) - (yx?.get(t) ?? 0);
+      if (v) return v;
+    }
+    return 0;
+  };
   const pairs = core.flatMap((x, i) => core.slice(i + 1).map((y) => [x, y] as const));
   if (!pairs.some(([x, y]) => before.has(`${x},${y}`) || before.has(`${y},${x}`))) return { items: core, known: false };
   const wins = new Map(core.map((x) => [x, core.reduce((s, y) => s + (x !== y ? Math.sign(vote(x, y)) : 0), 0)]));

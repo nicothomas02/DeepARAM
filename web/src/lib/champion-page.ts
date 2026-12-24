@@ -17,7 +17,7 @@ export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
 import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
-import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, tiedWith, upgradeSwaps } from "./build-plan";
+import { buyingOrder, type OrderedRow, restOfBuild, rushParts, startFirst, starterFits, styleCores, tiedWith, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
 import { mustHave, rolePair, scoreBeats, STACKING, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
 import itemSubstitutes from "@/data/item-substitutes.json";
@@ -94,7 +94,7 @@ export { MIN_PAIR_PICK };
 /** games: real games behind the row when the source has them (AramHex rows, data/aramhex/merge.py). */
 /** augment: on a starting row, the augment whose first-screen picks explain most of its games (augment_share, at least
  *  half; data/aramhex/merge.py mark_augment_starts); such a start never leads the card. */
-type Raw = { items: number[]; pick_rate: number; win_rate?: number; games?: number; pooled?: { win_rate: number; games: number; patches: number }; augment?: number; augment_share?: number; earlier?: string };
+type Raw = { items: number[]; pick_rate: number; win_rate?: number; games?: number; pooled?: { win_rate: number; games: number; patches: number }; augment?: number; augment_share?: number; earlier?: string; ordered?: boolean };
 type Builds = {
   /** The AramHex patch the real counts come from (data/aramhex/merge.py). */
   aramhex_patch?: string;
@@ -759,6 +759,14 @@ export function championPage(alias: string): ChampionPage | null {
   const noBootsFile = readRepoJson<{ skip: number[] }>("data/estimates/no_boots.json");
   const noBoots = skipsBoots(bootsRows, full, (i) => itemTier(i) === "boots", !!noBootsFile?.skip.includes(Number(id)));
   const orderRows = orderedCores(id);
+  // Buying order: the live patch's own cores from AramHex list their three items in the order bought (ordered); they
+  // settle each pair they hold, and October's ordered cores (orderRows) only the rest. Before, only October's counted,
+  // so an item missing there kept its place by chance: Akali's Lich Bane, Shadowflame, Rabadon's core (the live order,
+  // 2,212 games; all three of her top cores buy Shadowflame second) opened with Shadowflame (Nico 2026-12-24).
+  const buyRows: OrderedRow[] = [
+    ...(b?.items?.core ?? []).filter((r) => r.ordered && r.games).map((r) => ({ items: r.items, weight: r.games ?? 0, tier: 1 })),
+    ...orderRows,
+  ];
   // Cores rebuilt from six-item builds take the three items most often finished, which favours late items (Lord
   // Dominik's) over the one bought first (Yunara's Yun Tal, Nico 2026-11-21). So an earlier core from the feed itself, in
   // buying order, stays when today's six-item builds still back every one of its items.
@@ -833,7 +841,7 @@ export function championPage(alias: string): ChampionPage | null {
     };
     // in the form players buy (Archangel's, not the Seraph's Embrace it turns into)
     const three = buildPick.items.filter(legendary).map((i) => (boughtForm(i) !== i % 10000 ? boughtForm(i) : i)).sort((a, b) => meanSlot(a) - meanSlot(b)).slice(0, 3);
-    const row: ItemRow = { ...buildPick, items: buyingOrder(three, orderRows).items };
+    const row: ItemRow = { ...buildPick, items: buyingOrder(three, buyRows).items };
     return [row, ...scoredCore];
   };
   // Boots the simulator says clearly do less than the champion's most played pair stay off the card (boots-veto.json,
@@ -1060,7 +1068,7 @@ export function championPage(alias: string): ChampionPage | null {
       : [];
   const finish = (c: ItemRow, need: number[] = [], minPick = 0) => {
     const st = scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r));
-    const { items } = buyingOrder(st ? startFirst(c.items, st.items, itemParts, starterTier) : c.items, orderRows);
+    const { items } = buyingOrder(st ? startFirst(c.items, st.items, itemParts, starterTier) : c.items, buyRows);
     const row: ItemRow = { ...c, items, rest: restOfBuild(items, c.boots, full, isBoots) };
     return withLater(row, need, minPick);
   };
@@ -1321,7 +1329,7 @@ export function championPage(alias: string): ChampionPage | null {
           const nicheStart = (r: ItemRow | null): ItemRow | null =>
             !r || tearOk(r) ? r : r.items.some((i) => i % 10000 !== TEAR) ? { ...r, items: r.items.filter((i) => i % 10000 !== TEAR) } : null;
           const st = scoredStart.find((r) => startFollowed(r) && fits(row)(r) && tearOk(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(row)(r) && tearOk(r)) ?? null;
-          const ordered = buyingOrder(st ? startFirst(coreIds, st.items, itemParts, starterTier) : coreIds, orderRows).items;
+          const ordered = buyingOrder(st ? startFirst(coreIds, st.items, itemParts, starterTier) : coreIds, buyRows).items;
           // The style's later items fill the path to six (core, boots and rest), then the champion's six-item builds holding
           // that core (restOfBuild) when the style names too few (champion audit 2026-11-28: crit Bel'Veth showed seven
           // items, its 3-item core + boots + 3 later; fighter Ezreal four, no later items).
