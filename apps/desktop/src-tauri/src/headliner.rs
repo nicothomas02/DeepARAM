@@ -21,9 +21,29 @@ const HEADLINERS: &[(&str, &str, &[&str])] = &[
     ("commandline", "Command Line", &["commandline"]),
     ("maestro", "Maestro", &["maestro"]),
     ("heartsteel", "HEARTSTEEL", &["heartsteel"]),
-    // no plain "kda": players carry it as a name tag ("KDA nico", NicoPC 2026-11-28); K/DA is found by its panel
-    ("kda", "K/DA", &[]),
-    ("superfans", "Superfans", &["superfans"]),
+    // no plain "kda": players carry it as a name tag ("KDA nico", NicoPC 2026-11-28). The OCR reads the banner's
+    // "K/DA" as "KIDA" (alone mid-screen at ~5 s, then "KIDA Akali" top left: 6 of 6 K/DA games 12-10..12-23 found it
+    // only by its panel, 4-6 min in), so "kida" alone or the band's own members after it
+    (
+        "kda",
+        "K/DA",
+        &[
+            "kida",
+            "kidaahri",
+            "kidaakali",
+            "kidaevelynn",
+            "kidakaisa",
+            "kidaseraphine",
+            "kdaahri",
+            "kdaakali",
+            "kdaevelynn",
+            "kdakaisa",
+            "kdaseraphine",
+        ],
+    ),
+    // Superfans' title names a fan, not the band ("Esports Fan Trundle", "Cosplayer Neeko": 4 games found it by levels
+    // at ~13.5 min instead)
+    ("superfans", "Superfans", &["superfans", "esportsfan", "cosplayer"]),
     ("pentakill", "Pentakill", &["pentakill"]),
     ("truedamage", "True Damage", &["truedamage"]),
     ("spacegroove", "Space Groove", &["spacegroove", "disco"]),
@@ -207,6 +227,20 @@ mod tests {
         assert_eq!(from_line("La Ilusión Sivir"), Some("La Ilusion"));
         assert_eq!(from_line("La Ilusion"), Some("La Ilusion"));
         assert_eq!(from_line("La Ilusi6n Cassiopeia"), Some("La Ilusion"));
+    }
+
+    #[test]
+    fn kda_and_superfans_from_their_titles() {
+        // read as logged (12-10..12-23)
+        assert_eq!(from_line("KIDA"), Some("K/DA"));
+        assert_eq!(from_line("KIDA Akali"), Some("K/DA"));
+        assert_eq!(from_line("KIDA Kai'Sa"), Some("K/DA"));
+        assert_eq!(from_line("K/DA Evelynn"), Some("K/DA"));
+        // the name tag stays out, misread too (La Ilusion game, 387 s)
+        assert_eq!(from_line("KIDA n,"), None);
+        assert_eq!(from_line("KIDA nico"), None);
+        assert_eq!(from_line("Esports Fan Trundle"), Some("Superfans"));
+        assert_eq!(from_line("Cosplayer Neeko"), Some("Superfans"));
     }
 
     #[test]

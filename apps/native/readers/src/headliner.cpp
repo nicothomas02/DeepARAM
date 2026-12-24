@@ -21,9 +21,13 @@ const std::vector<Hl>& headliners() {
       {"commandline", "Command Line", {"commandline"}},
       {"maestro", "Maestro", {"maestro"}},
       {"heartsteel", "HEARTSTEEL", {"heartsteel"}},
-      // no plain "kda": players carry it as a name tag ("KDA nico"); K/DA is found by its panel
-      {"kda", "K/DA", {}},
-      {"superfans", "Superfans", {"superfans"}},
+      // no plain "kda": players carry it as a name tag ("KDA nico"); the OCR reads the banner's "K/DA" as "KIDA"
+      {"kda",
+       "K/DA",
+       {"kida", "kidaahri", "kidaakali", "kidaevelynn", "kidakaisa", "kidaseraphine", "kdaahri", "kdaakali", "kdaevelynn",
+        "kdakaisa", "kdaseraphine"}},
+      // Superfans' title names a fan, not the band ("Esports Fan Trundle", "Cosplayer Neeko")
+      {"superfans", "Superfans", {"superfans", "esportsfan", "cosplayer"}},
       {"pentakill", "Pentakill", {"pentakill"}},
       {"truedamage", "True Damage", {"truedamage"}},
       {"spacegroove", "Space Groove", {"spacegroove", "disco"}},
