@@ -38,6 +38,7 @@ import holderOpensData from "../../data/holder-opens.json";
 import augmentRoundsData from "../../data/augment-rounds.json";
 import gritStacksData from "../../data/grit-stacks.json";
 import critOvercapData from "../../data/crit-overcap.json";
+import critFourthData from "../../data/crit-fourth.json";
 import kitListsData from "../../data/kit-lists.json";
 import masterworkValueData from "../../data/masterwork-value.json";
 import statSkillsData from "../../data/stat-skills.json";
@@ -125,7 +126,8 @@ export const RULES: Record<string, Rule> = {
   sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
   jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
   critCapPath: { source: "data", on: true, why: "critCap's swap for the card core's unbought crit items, which it never reached (critCap only walks the later slots). At 100%+ live crit (not ahead: a core Infinity Edge still pays when it would only land past 100%), each gives way to the champion's best non-crit later option the same way (augment pull, then kit match, then the data's order), never one the path holds or one that clashes. Not on a path a style switch re-planned: its later options are the card style's (Shaco's switch to crit got Nashor's Tooth), so it keeps its crit item. Champions in the simulator's overcap table keep critOvercapWorth (Mayhem turns crit past 100% into adaptive force, so their crit items there still pay in the simulator). All-player replay 2026-12-24 (102 16.24 games, 5,387 completed-item buys): 23 moments where the app's next was a crit item at 100%+ crit, 21 of them overcap-table champions; Draven's core Essence Reaver after Collector, Rapid Firecannon and Infinity Edge with Jeweled Bracelet now gives way to Bloodthirster (he bought Axiom Arc); 1 of 5,387 moments changes (Nico 2026-12-22: \"Overcapped crit\"). Like critOvercapData, the replacement keeps the crit item's damage type." },
-  critOvercapData: { source: "data", on: true, why: "Data first over critOvercapWorth (Nico 2026-12-10/12-13: the simulator never overrides clear real data): past 100% live crit, a crit item the simulator's overcap table keeps (its one tested swap gained nothing) still gives way to the champion's later non-crit option its own real games clearly favour (clearLead: 1 pt plus twice the combined error, item-real-lead.json), the best-scored one, as many as land past 100%; the last unbought crit item goes first. The table tests one swap per crit item (Zeri's Lord Dominik's only against Blade of the Ruined King). All-player replay 2026-12-24: 21 of 23 moments with a crit next at 100%+ crit were overcap-table champions (Lucian, Jhin, Corki, Aphelios, Master Yi, Smolder, Vayne), and players bought a non-crit item in 19 of the 26 moments this rule changes; in AramHex 16.24 full builds, their 3-crit builds beat their 4-crit builds (Lucian about 60% vs 56%, Corki 58% vs 51%), and their non-crit later items lead the crit one (Lucian: Voltaic +6.4, Edge of Night +6.5, Endless Hunger +6.5 vs Collector +0.7). A crit item's replacement keeps its damage type: an AP item from the champion's other style never takes an AD crit item's slot (Nico's Ashe 2026-12-24: Lich Bane replaced Infinity Edge, then stickToType put Infinity Edge back)." },
+  critFourthData: { source: "data", on: true, why: "Data first over critOvercapWorth (coordinator for Nico's standing data-first rule, 2026-12-24, after his Ashe at 100% crit kept Infinity Edge): at 100%+ live crit the champion's own full builds decide whether crit past the cap still pays. Where its 4+ crit full builds are not ahead of its 3-crit ones by more than twice the error and in 3 of the last 4 patches (the full-build feed has pick rates only, so its games, and the error, are estimates; the repeat needs no count), or a side has under 300 estimated games, a crit item the simulator's overcap table keeps past 100% gives way to the best-scored later non-crit option of its damage type (critOvercapData without the clear-lead bar), as many as land past 100%; where the data backs a 4th crit item, the crit items stay (no swap from the simulator's overcap table, critCap, critCapPath or critOvercapData). Full builds 16.24 (research/crit-overcap/crit_fourth.py, web/src/data/crit-fourth.json): backed for Zeri (+3.0), Tryndamere (+2.2), Kindred (+1.6) and Shaco (+0.9); 4-crit behind for 20 champions (Corki -8.0, Draven -6.7, Caitlyn -5.8, Nilah -5.1, Master Yi -4.6, Lucian -3.4); too few games for Ashe, Jinx, Vayne, Twitch and others. Correlated, not causal." },
+  critOvercapData: { source: "data", on: true, why: "Data first over critOvercapWorth (Nico 2026-12-10/12-13: the simulator never overrides clear real data): past 100% live crit, a crit item the simulator's overcap table keeps (its one tested swap gained nothing) still gives way to the champion's later non-crit option its own real games clearly favour (clearLead: 1 pt plus twice the combined error, item-real-lead.json), the best-scored one, as many as land past 100%; the last unbought crit item goes first. The table tests one swap per crit item (Zeri's Lord Dominik's only against Blade of the Ruined King). All-player replay 2026-12-24: 21 of 23 moments with a crit next at 100%+ crit were overcap-table champions (Lucian, Jhin, Corki, Aphelios, Master Yi, Smolder, Vayne), and players bought a non-crit item in 19 of the 26 moments this rule changes; in AramHex 16.24 full builds, their 3-crit builds beat their 4-crit builds (Lucian about 60% vs 56%, Corki 58% vs 51%), and their non-crit later items lead the crit one (Lucian: Voltaic +6.4, Edge of Night +6.5, Endless Hunger +6.5 vs Collector +0.7). A crit item's replacement keeps its damage type: an AP item from the champion's other style never takes an AD crit item's slot (Nico's Ashe 2026-12-24: Lich Bane replaced Infinity Edge, then stickToType put Infinity Edge back). Never an item the champion files as situational: its real lead comes from the games that called for it, and this game's counters come through provenCounters (Smolder's Maw of Malmortius took Lord Dominik's slot, then an augment swap pushed it out)." },
   critOvercapWorth: { source: "assumption", on: true, why: "Past 100% crit, every unbought crit item in the path (core included) competes for the swap: as many as would land past 100% give way, picking those whose non-crit swap gains most in the simulator; one whose swap loses stays (Nico approved 2026-11-28: \"allow overcapping if it's worth it\", \"compare all crit items before making decision\"). Simulator mean DPS of each crit build's path with It's Critical, each crit item vs each non-crit later option (research/crit-overcap/overcap_table.py); a swap must gain 2%+ and keep burst (short-fight DPS) and time alive within 1% (Nico 2026-11-29: items count for more than damage per second; range and move speed aren't valued, the simulator has no kiting): 93 of 121 crit items keep; Infinity Edge and Lord Dominik's keep, Navori stays on Xayah and Sivir, Runaan's gives way on Yunara and Zeri. Must-haves compete too (50%+ of players hold them, mostly without a crit augment). Estimated: kit math." },
   critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not champions whose own passive also turns extra crit into AD (Yasuo, Yone: the wiki's conversion text, data/wiki/kit_lists.py). Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
   skillSplits: { source: "data", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). One bar for every split (Nico 2026-11-29, rules audit): a split ships only where it beats the champion's best standard order beyond luck (z >= 2) at both level 10 and level 15 in the regular ARAM cross-check (800+ games each); only these two pass. Azir, Soraka, Dr. Mundo, Ashe, Rumble, Kha'Zix, Sona, Vayne and Smolder were dropped (within luck or about even). Shown as estimated." },
@@ -2871,6 +2873,13 @@ export function splitFor(order: string[] | undefined, split: OverlayChamp["skill
 export const CRIT_CONVERTERS = new Set((kitListsData as { critToAd: string[] }).critToAd);
 /** Augments that give crit chance (simulator/data/augments.json stats.crit, 25% or more): critCapAhead looks ahead with one. */
 /** Crit item at overcap vs its best non-crit swap, simulator (research/crit-overcap): champKey -> item -> [swap, gain %]. */
+// A champion's full builds with 4+ crit items vs exactly 3 (research/crit-overcap/crit_fourth.py): [gap in points, error,
+// games, games (estimated), patches with 4+ crit ahead, patches checked]
+export const CRIT_FOURTH = (critFourthData as unknown as { champions: Record<string, [number, number, number, number, number, number]> }).champions;
+// Its own data backs a 4th crit item (critFourthData): 4+ crit builds ahead of 3-crit builds by more than twice the error,
+// and ahead in 3+ of the last saved patches (the feed has no game counts, so the error rests on estimated games)
+export const CRIT_FOURTH_REPEAT = 3;
+export const critFourthBacked = (champ: string) => { const r = CRIT_FOURTH[champKey(champ)]; return !!r && r[0] - 2 * r[1] > 0 && (r[4] ?? 0) >= CRIT_FOURTH_REPEAT; };
 export const CRIT_OVERCAP = (critOvercapData as unknown as { champions: Record<string, Record<string, [number, number]>> }).champions;
 export const CRIT_AUGMENTS = new Set([1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009]);
 
@@ -3149,8 +3158,12 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const ahead = RULES.critCapAhead.on && (taken.some((a) => CRIT_AUGMENTS.has(a)) || (game.anvilCrit ?? 0) > 0);
   // A champion in the simulator's overcap table (critOvercapWorth) is handled over the whole path below, where every
   // unbought crit item competes for the swap, not only the one that lands past 100%.
+  // critFourthData (rule text): at 100%+ live crit the champion's own full builds decide; where they don't back a 4th
+  // crit item, critOvercapData swaps a crit item the overcap table keeps without needing a clear lead; where they do, the
+  // crit items stay (no critCap, critCapPath or critOvercapData swap)
+  const fourthOk = RULES.critFourthData.on && critNow >= 0.995 ? critFourthBacked(game.champ) : undefined;
   const overcapTable = RULES.critOvercapWorth.on ? CRIT_OVERCAP[champKey(game.champ)] : undefined;
-  if (slotRows && k && RULES.critCap.on && !overcapTable && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+  if (slotRows && k && RULES.critCap.on && !overcapTable && fourthOk !== true && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
     const isCrit = (it: Named) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
     const coreCrit = (champ?.items ?? []).filter((it) => isCrit(it) && !owned.has(itemId(it.icon))).length;
     const synergy = (it: Named) => {
@@ -3236,8 +3249,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const critTypeOff = (alt: number, critItem: number) => !!critPure(alt) && !!critPure(critItem) && critPure(alt) !== critPure(critItem);
   // Past 100% live crit, an item the crit passes would swap out (any crit item off the overcap table, a crit item the
   // table swaps on it) never comes back in through a later pass (stickToType's fill put Infinity Edge back for Ashe).
-  const critFull = critNow >= 0.995 && RULES.critCap.on && !CRIT_CONVERTERS.has(champKey(game.champ));
-  const critBlocked = (i: number) => critFull && (k?.items[String(i)] ?? []).includes("crit") && !(overcapTable && (overcapTable[String(i)]?.[1] ?? 1) <= 0);
+  const critFull = critNow >= 0.995 && fourthOk !== true && RULES.critCap.on && !CRIT_CONVERTERS.has(champKey(game.champ));
+  const critBlocked = (i: number) => critFull && (k?.items[String(i)] ?? []).includes("crit") && !(overcapTable && fourthOk !== false && (overcapTable[String(i)]?.[1] ?? 1) <= 0);
   if (overcapTable && k && RULES.critCap.on && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
     const isCrit = (it: Named) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
     const open = [...build.keys()].filter((j) => !owned.has(itemId(build[j].icon)) && isCrit(build[j]));
@@ -3248,7 +3261,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       .filter((x) => x.v && x.v[1] > 0)
       .sort((a, b) => b.v![1] - a.v![1]);
     let done = 0;
-    for (const { j, v } of swaps) {
+    // critFourthData: where the champion's own full builds back a 4th crit item, the simulator's swaps wait too
+    for (const { j, v } of fourthOk === true ? [] : swaps) {
       if (done >= over) break;
       const id = v![0];
       const ids = build.map((it) => itemId(it.icon));
@@ -3263,7 +3277,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     }
     // critOvercapData (rule text): where the simulator keeps a crit item past 100% live crit, the champion's own real games
     // still swap it for a later non-crit option they clearly favour (clearLead), the best-scored one
-    if (RULES.critOvercapData.on && critNow >= 0.995) {
+    if (RULES.critOvercapData.on && critNow >= 0.995 && fourthOk !== true) {
       const list = [...(champ?.laterSlots ?? []).flatMap((s) => s.items), ...(champ?.later ?? [])];
       for (const j of [...open].reverse()) {
         if (done >= over) break;
@@ -3277,9 +3291,13 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
           if (!x?.icon || isCrit(x) || ids.includes(xid) || owned.has(xid) || [...owned, ...others].some((o) => rules.clash(o, xid))) continue;
           // the crit item's own damage type or none: the later list holds every style's items (Ashe's Lich Bane on her AD path)
           if (critTypeOff(xid, itemId(was.icon))) continue;
-          if (!clearLead(game.champ, xid, itemId(was.icon))) continue;
-          const sc = itemScore(game.champ, xid)!.score;
-          if (sc > top) { top = sc; best = x; }
+          // never an item the champion files as situational: its real lead comes from the games that called for it, and
+          // this game's counters come through provenCounters (Smolder's Maw of Malmortius took Lord Dominik's slot, then an
+          // augment swap pushed it out, and his Kaenic Rookern counter vs 78% magic damage showed nowhere)
+          if ((champ?.situational ?? []).some((s) => itemId(s.icon) === xid)) continue;
+          if (fourthOk !== false && !clearLead(game.champ, xid, itemId(was.icon))) continue;
+          const sc = itemScore(game.champ, xid)?.score;
+          if (sc != null && sc > top) { top = sc; best = x; }
         }
         if (!best) continue;
         build[j] = best;
@@ -3287,6 +3305,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
         if (row) { row.alts = [was, ...row.alts.filter((x) => itemId(x.icon) !== itemId(best!.icon))].slice(0, 2); row.it = best; }
         done++;
         applied("critOvercapData");
+        if (fourthOk === false) applied("critFourthData");
       }
     }
     if (over > done) applied("critOvercapWorth");
@@ -3294,7 +3313,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // critCapPath (rule text above): the same swap for the card core's crit items, which critCap never reached; live
   // crit only (ahead, a core Infinity Edge still pays: Draven bought his at 75% with Jeweled Bracelet), and not on a
   // re-planned style's path, whose later options are the card style's (Shaco's crit switch got Nashor's Tooth)
-  if (!overcapTable && !picked.style && k && RULES.critCap.on && RULES.critCapPath.on && critNow >= 0.995 && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+  if (!overcapTable && fourthOk !== true && !picked.style && k && RULES.critCap.on && RULES.critCapPath.on && critNow >= 0.995 && !CRIT_CONVERTERS.has(champKey(game.champ))) {
     const isCrit = (it: Named) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
     const synergy = (it: Named) => {
       const w = RULES.whyBest.on ? whyBest(itemId(it.icon), game.champ, it.name, taken, whyData, profiles, champ?.typeShare)?.kind : undefined;
@@ -4301,6 +4320,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // the opened item beats it with that augment (archive replay 2026-12-07: Seraphine's opened Malignance in her 5th
     // slot was swapped straight back to the Rabadon's Deathcap it had replaced)
     if (it.aug && !it.proven && !it.kit && RULES.opensLaterSlot.on && converted.some((c) => c.was && itemId(c.was.icon) === id)) continue;
+    // ...and past 100% live crit never brings back a crit item the crit passes would swap out (critBlocked; a crit augment's
+    // Lord Dominik's came back on Smolder, taking the swap place his Kaenic Rookern vs a magic-heavy team needed)
+    if (it.aug && !it.proven && !it.kit && critBlocked(id)) continue;
     // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
     const bootsLoss = RULES.bootsTradeoff.on && !it.aug && (id === MERCURY || id === STEELCAPS) && (bootsCost(game.champ, id) ?? 0) <= -1;
     // the boots keep their swap slot: a freed slot would let a second defensive item replace a damage legendary,

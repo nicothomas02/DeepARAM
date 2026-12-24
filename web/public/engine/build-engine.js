@@ -48,6 +48,8 @@ var DeepEngine = (() => {
     CORE_STRICTNESS: () => CORE_STRICTNESS,
     CRIT_AUGMENTS: () => CRIT_AUGMENTS,
     CRIT_CONVERTERS: () => CRIT_CONVERTERS,
+    CRIT_FOURTH: () => CRIT_FOURTH,
+    CRIT_FOURTH_REPEAT: () => CRIT_FOURTH_REPEAT,
     CRIT_OVERCAP: () => CRIT_OVERCAP,
     DATA_VETO_MARGIN: () => DATA_VETO_MARGIN,
     DISABLES: () => DISABLES,
@@ -147,6 +149,7 @@ var DeepEngine = (() => {
     clearLead: () => clearLead,
     consumablePick: () => consumablePick,
     converterFlipOk: () => converterFlipOk,
+    critFourthBacked: () => critFourthBacked,
     dataVeto: () => dataVeto,
     deadKinds: () => deadKinds,
     defensiveBuild: () => defensiveBuild,
@@ -30636,6 +30639,9 @@ var DeepEngine = (() => {
   // src/data/crit-overcap.json
   var crit_overcap_default = { about: "Crit item at overcap (It's Critical, +50% crit) vs its best non-crit swap that keeps burst (short-fight DPS) and time alive within 1%: [swap item, simulator mean DPS gain %, under 2 = keep]. Estimated; research/crit-overcap/overcap_table.py.", champions: { akshan: { "6676": [3302, 6.7], "3031": [3302, 0], "3036": [3814, -16.5] }, aphelios: { "6676": [3153, 5.4], "3031": [3153, 0], "3036": [3153, -10.7], "3085": [3153, 12.9] }, ashe: { "3032": [3153, 3.1], "3036": [3153, -6.2], "3031": [3153, -1.2], "3085": [3153, 17.7], "2512": [3153, 0] }, belveth: { "3031": [3072, -1.5], "3032": [3072, -3.5], "3036": [3072, -8.4] }, caitlyn: { "6676": [6696, 0], "2523": [3142, 0], "3031": [6696, -5.4], "3036": [3142, -15.9], "3094": [6696, 7.2] }, corki: { "6676": [6696, -0.8], "3031": [6694, -5.3], "3036": [6694, -9.2], "3508": [6696, 0] }, gangplank: { "3508": [3142, 0], "6676": [3142, 0], "3031": [3142, -3.8], "3036": [3142, -14.6] }, garen: { "3046": [2517, 2.6], "3031": [2517, -7.6], "3036": [2517, -8.8] }, jhin: { "6676": [3142, 0], "3031": [3142, -5.5], "3036": [3142, -16.1], "3094": [3142, 13.7] }, jinx: { "6676": [3072, -1.6], "3085": [3072, -0.7], "3031": [3072, -7.1], "3036": [3072, -16.6] }, kindred: { "6676": [3302, 0], "3031": [3302, -0.2], "3036": [6672, -8.4], "3085": [6672, 12.2] }, lucian: { "6676": [6695, -1.4], "3031": [6695, -5.2], "3036": [6695, -17.3] }, masteryi: { "6676": [3124, 9.8], "3031": [3124, 0], "3036": [3124, -0.2] }, missfortune: { "3031": [2517, -10.3], "3036": [2517, -17.7], "6676": [2517, -3], "3094": [2517, 2.1] }, nilah: { "6676": [6695, -0.5], "3031": [6695, -6.7], "3036": [3153, 0], "6673": [3153, 23.5], "6675": [6695, -0.7] }, olaf: { "2512": [3153, 9.6], "3031": [3153, 3.5], "3046": [3153, 8.2], "3036": [3153, 0], "6675": [3153, 9.9] }, quinn: { "6676": [6672, 9.8], "3031": [6672, 5], "3036": [6672, -6.7] }, samira: { "6676": [3814, -1.3], "3031": [3814, -4.4], "3036": [3814, -15.7] }, senna: { "6676": [6694, 15.4], "3031": [6694, 11.8], "3036": [3814, -16.8], "3094": [3814, 4.9] }, sivir: { "3032": [6672, -2.5], "3031": [6672, 2], "3036": [6672, -7.6], "6675": [6672, 13.1] }, smolder: { "3508": [3072, -4], "3031": [3072, -7.2], "3036": [3072, -12.3], "3094": [3072, 8.8] }, tristana: { "6676": [6696, -5.4], "3031": [6696, -10.2], "3036": [3814, -15.7], "6675": [3814, -4.5] }, trundle: { "2523": [3302, 3.8], "3508": [3302, 2.5], "3032": [3302, -4.1], "3031": [3302, -1.9], "3036": [3302, -6.7] }, tryndamere: { "6675": [3074, 2.9], "3031": [3074, -5.2], "3046": [2517, -2.2], "3036": [3074, -14.4] }, twitch: { "6676": [6696, 0], "3085": [6696, 0], "3031": [6696, -5.7], "3036": [6696, -15.6] }, varus: { "6676": [6699, -1.4], "3031": [6699, -5], "3085": [6699, 0], "3036": [6699, -15.3] }, vayne: { "2512": [3072, -9.5], "3031": [3072, -6.4], "6676": [3072, -3.7], "3036": [3072, -12.3] }, viego: { "6676": [6696, 0], "3031": [6696, -1.1], "3036": [6696, -12.1] }, xayah: { "6676": [3072, -4.6], "3031": [6695, -10], "3036": [3072, -17.5], "6675": [6699, -6] }, yunara: { "3032": [6672, -1.4], "3085": [6672, 12.1], "3031": [6672, 0], "3036": [6672, -5.6] }, zeri: { "3032": [3153, 0], "3085": [3153, 14.9], "3031": [3153, 3.7], "3036": [3153, -3.5] } } };
 
+  // src/data/crit-fourth.json
+  var crit_fourth_default = { about: "Full builds (16.24) with 4+ crit items vs exactly 3: [4-crit minus 3-crit win rate in points, standard error, games with 3 crit, games with 4+ crit (estimated: the feed has pick rates only), patches of the last 4 with 4+ crit ahead, patches checked]; 300+ estimated games on both sides; backed needs the gap above twice the error and 4+ crit ahead in 3+ patches. Correlated, not causal. research/crit-overcap/crit_fourth.py.", patch: "16.24", champions: { graves: [-5.06, 0.15, 442898, 141430, 0, 4], masteryi: [-4.6, 0.18, 167334, 124002, 0, 4], draven: [-6.73, 0.17, 521333, 102936, 0, 4], quinn: [-0.42, 0.26, 74805, 68673, 1, 4], yasuo: [-3.64, 0.28, 274701, 36979, 0, 4], akshan: [-1.03, 0.25, 107463, 65672, 1, 4], jhin: [-2.02, 0.18, 85988, 628706, 0, 4], kindred: [1.61, 0.43, 14698, 201518, 3, 4], zeri: [3.04, 0.64, 6571, 101633, 3, 4], tryndamere: [2.2, 0.28, 43449, 105109, 4, 4], viego: [-0.78, 0.16, 362832, 138552, 0, 4], senna: [-1.29, 0.27, 51038, 102775, 1, 4], lucian: [-3.39, 0.11, 488430, 340489, 0, 4], shaco: [0.89, 0.18, 464905, 87610, 4, 4], samira: [-2.99, 0.18, 141004, 182788, 0, 4], corki: [-7.99, 0.17, 115586, 308228, 0, 4], caitlyn: [-5.83, 0.21, 61354, 548130, 0, 4], aphelios: [-2.46, 0.34, 23062, 236e3, 1, 4], monkeyking: [-2.31, 0.4, 36856, 25681, 0, 4], yone: [-2.45, 0.2, 244751, 78787, 0, 4], yunara: [-0.65, 0.38, 18305, 248091, 0, 4], garen: [-0.79, 0.23, 167122, 65646, 2, 4], nilah: [-5.07, 0.54, 11030, 34425, 0, 4], smolder: [-2.69, 0.13, 203621, 556841, 0, 4] } };
+
   // src/data/kit-lists.json
   var kit_lists_default = { about: "Champion lists derived from game text (data/wiki/kit_lists.py): critToAd = innate turns crit past 100% into attack damage (wiki); rPassive = the ultimate has a passive (Riot's R tooltip).", dd: "16.23.1", critToAd: ["yasuo", "yone"], rPassive: ["ambessa", "annie", "belveth", "blitzcrank", "fiora", "gnar", "jax", "kayn", "khazix", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "syndra", "xinzhao", "zaahen"] };
 
@@ -38723,7 +38729,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.146";
+  var ENGINE_VERSION = "1.4.147";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -38765,7 +38771,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
     jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
     critCapPath: { source: "data", on: true, why: `critCap's swap for the card core's unbought crit items, which it never reached (critCap only walks the later slots). At 100%+ live crit (not ahead: a core Infinity Edge still pays when it would only land past 100%), each gives way to the champion's best non-crit later option the same way (augment pull, then kit match, then the data's order), never one the path holds or one that clashes. Not on a path a style switch re-planned: its later options are the card style's (Shaco's switch to crit got Nashor's Tooth), so it keeps its crit item. Champions in the simulator's overcap table keep critOvercapWorth (Mayhem turns crit past 100% into adaptive force, so their crit items there still pay in the simulator). All-player replay 2026-12-24 (102 16.24 games, 5,387 completed-item buys): 23 moments where the app's next was a crit item at 100%+ crit, 21 of them overcap-table champions; Draven's core Essence Reaver after Collector, Rapid Firecannon and Infinity Edge with Jeweled Bracelet now gives way to Bloodthirster (he bought Axiom Arc); 1 of 5,387 moments changes (Nico 2026-12-22: "Overcapped crit"). Like critOvercapData, the replacement keeps the crit item's damage type.` },
-    critOvercapData: { source: "data", on: true, why: "Data first over critOvercapWorth (Nico 2026-12-10/12-13: the simulator never overrides clear real data): past 100% live crit, a crit item the simulator's overcap table keeps (its one tested swap gained nothing) still gives way to the champion's later non-crit option its own real games clearly favour (clearLead: 1 pt plus twice the combined error, item-real-lead.json), the best-scored one, as many as land past 100%; the last unbought crit item goes first. The table tests one swap per crit item (Zeri's Lord Dominik's only against Blade of the Ruined King). All-player replay 2026-12-24: 21 of 23 moments with a crit next at 100%+ crit were overcap-table champions (Lucian, Jhin, Corki, Aphelios, Master Yi, Smolder, Vayne), and players bought a non-crit item in 19 of the 26 moments this rule changes; in AramHex 16.24 full builds, their 3-crit builds beat their 4-crit builds (Lucian about 60% vs 56%, Corki 58% vs 51%), and their non-crit later items lead the crit one (Lucian: Voltaic +6.4, Edge of Night +6.5, Endless Hunger +6.5 vs Collector +0.7). A crit item's replacement keeps its damage type: an AP item from the champion's other style never takes an AD crit item's slot (Nico's Ashe 2026-12-24: Lich Bane replaced Infinity Edge, then stickToType put Infinity Edge back)." },
+    critFourthData: { source: "data", on: true, why: "Data first over critOvercapWorth (coordinator for Nico's standing data-first rule, 2026-12-24, after his Ashe at 100% crit kept Infinity Edge): at 100%+ live crit the champion's own full builds decide whether crit past the cap still pays. Where its 4+ crit full builds are not ahead of its 3-crit ones by more than twice the error and in 3 of the last 4 patches (the full-build feed has pick rates only, so its games, and the error, are estimates; the repeat needs no count), or a side has under 300 estimated games, a crit item the simulator's overcap table keeps past 100% gives way to the best-scored later non-crit option of its damage type (critOvercapData without the clear-lead bar), as many as land past 100%; where the data backs a 4th crit item, the crit items stay (no swap from the simulator's overcap table, critCap, critCapPath or critOvercapData). Full builds 16.24 (research/crit-overcap/crit_fourth.py, web/src/data/crit-fourth.json): backed for Zeri (+3.0), Tryndamere (+2.2), Kindred (+1.6) and Shaco (+0.9); 4-crit behind for 20 champions (Corki -8.0, Draven -6.7, Caitlyn -5.8, Nilah -5.1, Master Yi -4.6, Lucian -3.4); too few games for Ashe, Jinx, Vayne, Twitch and others. Correlated, not causal." },
+    critOvercapData: { source: "data", on: true, why: "Data first over critOvercapWorth (Nico 2026-12-10/12-13: the simulator never overrides clear real data): past 100% live crit, a crit item the simulator's overcap table keeps (its one tested swap gained nothing) still gives way to the champion's later non-crit option its own real games clearly favour (clearLead: 1 pt plus twice the combined error, item-real-lead.json), the best-scored one, as many as land past 100%; the last unbought crit item goes first. The table tests one swap per crit item (Zeri's Lord Dominik's only against Blade of the Ruined King). All-player replay 2026-12-24: 21 of 23 moments with a crit next at 100%+ crit were overcap-table champions (Lucian, Jhin, Corki, Aphelios, Master Yi, Smolder, Vayne), and players bought a non-crit item in 19 of the 26 moments this rule changes; in AramHex 16.24 full builds, their 3-crit builds beat their 4-crit builds (Lucian about 60% vs 56%, Corki 58% vs 51%), and their non-crit later items lead the crit one (Lucian: Voltaic +6.4, Edge of Night +6.5, Endless Hunger +6.5 vs Collector +0.7). A crit item's replacement keeps its damage type: an AP item from the champion's other style never takes an AD crit item's slot (Nico's Ashe 2026-12-24: Lich Bane replaced Infinity Edge, then stickToType put Infinity Edge back). Never an item the champion files as situational: its real lead comes from the games that called for it, and this game's counters come through provenCounters (Smolder's Maw of Malmortius took Lord Dominik's slot, then an augment swap pushed it out)." },
     critOvercapWorth: { source: "assumption", on: true, why: `Past 100% crit, every unbought crit item in the path (core included) competes for the swap: as many as would land past 100% give way, picking those whose non-crit swap gains most in the simulator; one whose swap loses stays (Nico approved 2026-11-28: "allow overcapping if it's worth it", "compare all crit items before making decision"). Simulator mean DPS of each crit build's path with It's Critical, each crit item vs each non-crit later option (research/crit-overcap/overcap_table.py); a swap must gain 2%+ and keep burst (short-fight DPS) and time alive within 1% (Nico 2026-11-29: items count for more than damage per second; range and move speed aren't valued, the simulator has no kiting): 93 of 121 crit items keep; Infinity Edge and Lord Dominik's keep, Navori stays on Xayah and Sivir, Runaan's gives way on Yunara and Zeri. Must-haves compete too (50%+ of players hold them, mostly without a crit augment). Estimated: kit math.` },
     critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not champions whose own passive also turns extra crit into AD (Yasuo, Yone: the wiki's conversion text, data/wiki/kit_lists.py). Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
     skillSplits: { source: "data", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). One bar for every split (Nico 2026-11-29, rules audit): a split ships only where it beats the champion's best standard order beyond luck (z >= 2) at both level 10 and level 15 in the regular ARAM cross-check (800+ games each); only these two pass. Azir, Soraka, Dr. Mundo, Ashe, Rumble, Kha'Zix, Sona, Vayne and Smolder were dropped (within luck or about even). Shown as estimated." },
@@ -40625,6 +40632,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     return { order: onFirst ? [split.first, ...order.filter((x) => x !== split.first)] : order, split: void 0, tipped: true };
   }
   var CRIT_CONVERTERS = new Set(kit_lists_default.critToAd);
+  var CRIT_FOURTH = crit_fourth_default.champions;
+  var CRIT_FOURTH_REPEAT = 3;
+  var critFourthBacked = (champ) => {
+    const r = CRIT_FOURTH[champKey(champ)];
+    return !!r && r[0] - 2 * r[1] > 0 && (r[4] ?? 0) >= CRIT_FOURTH_REPEAT;
+  };
   var CRIT_OVERCAP = crit_overcap_default.champions;
   var CRIT_AUGMENTS = /* @__PURE__ */ new Set([1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009]);
   function withoutGated(champ, gated, rules) {
@@ -40855,8 +40868,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const critRaw = (game.stats ?? [])[0] ?? 0;
     const critNow = critRaw > 2 ? critRaw / 100 : critRaw;
     const ahead = RULES.critCapAhead.on && (taken.some((a) => CRIT_AUGMENTS.has(a)) || (game.anvilCrit ?? 0) > 0);
+    const fourthOk = RULES.critFourthData.on && critNow >= 0.995 ? critFourthBacked(game.champ) : void 0;
     const overcapTable = RULES.critOvercapWorth.on ? CRIT_OVERCAP[champKey(game.champ)] : void 0;
-    if (slotRows && k && RULES.critCap.on && !overcapTable && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+    if (slotRows && k && RULES.critCap.on && !overcapTable && fourthOk !== true && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
       const isCrit = (it) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
       const coreCrit = (champ?.items ?? []).filter((it) => isCrit(it) && !owned.has(itemId(it.icon))).length;
       const synergy = (it) => {
@@ -40928,8 +40942,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
     };
     const critTypeOff = (alt2, critItem) => !!critPure(alt2) && !!critPure(critItem) && critPure(alt2) !== critPure(critItem);
-    const critFull = critNow >= 0.995 && RULES.critCap.on && !CRIT_CONVERTERS.has(champKey(game.champ));
-    const critBlocked = (i) => critFull && (k?.items[String(i)] ?? []).includes("crit") && !(overcapTable && (overcapTable[String(i)]?.[1] ?? 1) <= 0);
+    const critFull = critNow >= 0.995 && fourthOk !== true && RULES.critCap.on && !CRIT_CONVERTERS.has(champKey(game.champ));
+    const critBlocked = (i) => critFull && (k?.items[String(i)] ?? []).includes("crit") && !(overcapTable && fourthOk !== false && (overcapTable[String(i)]?.[1] ?? 1) <= 0);
     if (overcapTable && k && RULES.critCap.on && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
       const isCrit = (it) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
       const open2 = [...build.keys()].filter((j) => !owned.has(itemId(build[j].icon)) && isCrit(build[j]));
@@ -40937,7 +40951,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       const swaps2 = open2.map((j) => ({ j, v: overcapTable[String(itemId(build[j].icon))] })).filter((x) => x.v && x.v[1] > 0).sort((a, b) => b.v[1] - a.v[1]);
       let done = 0;
-      for (const { j, v } of swaps2) {
+      for (const { j, v } of fourthOk === true ? [] : swaps2) {
         if (done >= over) break;
         const id = v[0];
         const ids = build.map((it2) => itemId(it2.icon));
@@ -40952,7 +40966,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         done++;
         applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
       }
-      if (RULES.critOvercapData.on && critNow >= 0.995) {
+      if (RULES.critOvercapData.on && critNow >= 0.995 && fourthOk !== true) {
         const list = [...(champ?.laterSlots ?? []).flatMap((s) => s.items), ...champ?.later ?? []];
         for (const j of [...open2].reverse()) {
           if (done >= over) break;
@@ -40965,9 +40979,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
             const xid = itemId(x?.icon ?? "");
             if (!x?.icon || isCrit(x) || ids.includes(xid) || owned.has(xid) || [...owned, ...others].some((o) => rules.clash(o, xid))) continue;
             if (critTypeOff(xid, itemId(was.icon))) continue;
-            if (!clearLead(game.champ, xid, itemId(was.icon))) continue;
-            const sc = itemScore(game.champ, xid).score;
-            if (sc > top) {
+            if ((champ?.situational ?? []).some((s) => itemId(s.icon) === xid)) continue;
+            if (fourthOk !== false && !clearLead(game.champ, xid, itemId(was.icon))) continue;
+            const sc = itemScore(game.champ, xid)?.score;
+            if (sc != null && sc > top) {
               top = sc;
               best = x;
             }
@@ -40981,11 +40996,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
           }
           done++;
           applied("critOvercapData");
+          if (fourthOk === false) applied("critFourthData");
         }
       }
       if (over > done) applied("critOvercapWorth");
     }
-    if (!overcapTable && !picked.style && k && RULES.critCap.on && RULES.critCapPath.on && critNow >= 0.995 && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+    if (!overcapTable && fourthOk !== true && !picked.style && k && RULES.critCap.on && RULES.critCapPath.on && critNow >= 0.995 && !CRIT_CONVERTERS.has(champKey(game.champ))) {
       const isCrit = (it) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
       const synergy = (it) => {
         const w = RULES.whyBest.on ? whyBest(itemId(it.icon), game.champ, it.name, taken, whyData, profiles, champ?.typeShare)?.kind : void 0;
@@ -41876,6 +41892,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         }
       }
       if (it.aug && !it.proven && !it.kit && RULES.opensLaterSlot.on && converted.some((c) => c.was && itemId(c.was.icon) === id)) continue;
+      if (it.aug && !it.proven && !it.kit && critBlocked(id)) continue;
       const bootsLoss = RULES.bootsTradeoff.on && !it.aug && (id === MERCURY || id === STEELCAPS) && (bootsCost(game.champ, id) ?? 0) <= -1;
       if (bootsLoss) {
         applied("bootsTradeoff");
@@ -42415,7 +42432,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "6980fc3cf2b0";
+  var hash = "e05b3f7f3dba";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

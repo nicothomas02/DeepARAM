@@ -62,6 +62,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/augment-rounds.json
   ${ENGINE_WEB_DATA}/grit-stacks.json
   ${ENGINE_WEB_DATA}/crit-overcap.json
+  ${ENGINE_WEB_DATA}/crit-fourth.json
   ${ENGINE_WEB_DATA}/kit-lists.json
   ${ENGINE_WEB_DATA}/masterwork-value.json
   ${ENGINE_WEB_DATA}/stat-skills.json

@@ -2324,6 +2324,13 @@ const Val& CRIT_OVERCAP() {
   return v;
 }
 
+bool crit_fourth_backed(const std::string& key) {
+  static const Val v = data("crit-fourth").get("champions");
+  const Val r = v.get(key);
+  // gap above twice its error and 4+ crit ahead in 3+ of the last saved patches (TS: critFourthBacked)
+  return r.truthy() && r.get(0).num() - 2 * r.get(1).num() > 0 && r.get(4).num() >= 3;
+}
+
 const Val& BUY_SLOT() {
   static const Val v = data("item-buy-slot").get("items");
   return v;

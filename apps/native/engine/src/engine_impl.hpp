@@ -254,6 +254,7 @@ const Val& GRIT_STACKS();        // grit-stacks.json .champions
 const Val& CONVERTERS();         // augment-converters.json .pairs
 const Val& CONVERTER_BEATS();    // converter-beats.json .pairs (converterBeats)
 const Val& CRIT_OVERCAP();       // crit-overcap.json .champions
+bool crit_fourth_backed(const std::string& key);  // crit-fourth.json: the champion's 4+ crit full builds lead 3-crit by 2+ errors
 const Val& CORE_STRICTNESS();    // core-strictness.json .champions
 const Val& BUY_SLOT();           // item-buy-slot.json .items
 const Val& BUY_SLOT_OWN();       // item-buy-slot.json .champions (champion's own median where it differs)

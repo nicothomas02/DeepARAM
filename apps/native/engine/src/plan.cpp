@@ -352,6 +352,7 @@ struct PlanRun {
   // crit cap
   double critNow = 0;
   bool ahead = false;
+  int fourthOk = -1;  // critFourthData: -1 not at 100% crit or rule off, 0 data doesn't back a 4th crit item, 1 it does
   Val overcapTable;
 
   Arr baseList;
@@ -458,8 +459,8 @@ struct PlanRun {
   /** critBlocked: past 100% live crit, a crit item the crit passes would swap out (off the overcap table, or one the
    *  table swaps on it) */
   bool crit_blocked(double i) const {
-    if (!(critNow >= 0.995 && rule("critCap") && !CRIT_CONVERTERS().has(gkey)) || !tag(i, "crit")) return false;
-    if (overcapTable.truthy()) {
+    if (!(critNow >= 0.995 && fourthOk != 1 && rule("critCap") && !CRIT_CONVERTERS().has(gkey)) || !tag(i, "crit")) return false;
+    if (overcapTable.truthy() && fourthOk != 0) {
       const Val v = overcapTable.get(i);
       if (v.truthy() && v.get(1).num() <= 0) return false;
     }
@@ -1255,8 +1256,10 @@ void PlanRun::crit_cap() {
   const double critRaw = js::coalesce(game.get("stats"), Val::arr()).get(0).num_or(0);
   critNow = critRaw > 2 ? critRaw / 100 : critRaw;
   ahead = rule("critCapAhead") && (any_taken(CRIT_AUGMENTS) || game.get("anvilCrit").num_or(0) > 0);
+  // critFourthData: at 100%+ live crit the champion's own full builds decide (see the rule text)
+  fourthOk = rule("critFourthData") && critNow >= 0.995 ? (crit_fourth_backed(gkey) ? 1 : 0) : -1;
   overcapTable = rule("critOvercapWorth") ? CRIT_OVERCAP().get(gkey) : Val();
-  if (!(slotRows.truthy() && k.truthy() && rule("critCap") && !overcapTable.truthy() && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS().has(gkey)))
+  if (!(slotRows.truthy() && k.truthy() && rule("critCap") && !overcapTable.truthy() && fourthOk != 1 && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS().has(gkey)))
     return;
   auto isCrit = [&](const Val& it) { return has_str(tags(iid(it)), "crit"); };
   double coreCrit = 0;
@@ -1448,7 +1451,8 @@ void PlanRun::crit_overcap() {
     Val v;
   };
   std::vector<Sw> sws;
-  for (size_t j : open0) {
+  // critFourthData: where the champion's own full builds back a 4th crit item, the simulator's swaps wait too
+  for (size_t j : fourthOk == 1 ? std::vector<size_t>{} : open0) {
     Sw s{j, overcapTable.get(iid(build[j]))};
     if (s.v.truthy() && s.v.get(1).num() > 0) sws.push_back(s);
   }
@@ -1482,7 +1486,7 @@ void PlanRun::crit_overcap() {
   }
   // critOvercapData: where the simulator keeps a crit item past 100% live crit, the champion's own real games still swap
   // it for a later non-crit option they clearly favour (clearLead), the best-scored one
-  if (rule("critOvercapData") && critNow >= 0.995) {
+  if (rule("critOvercapData") && critNow >= 0.995 && fourthOk != 1) {
     Arr list;
     flat_key(list, js::coalesce(champ.get("laterSlots"), Val::arr()), "items");
     append(list, champ.get("later"));
@@ -1503,9 +1507,15 @@ void PlanRun::crit_overcap() {
         const double xid = iid(x);
         if (includes(ids, xid) || owned.has(xid) || clash_any(with, xid)) continue;
         if (crit_type_off(xid, iid(was))) continue;
-        if (!clear_lead(gchamp, xid, iid(was))) continue;
-        const double sc = item_score(gchamp, xid)->first;
-        if (sc > top) { top = sc; best = x; }
+        // never an item the champion files as situational (its lead comes from the games that called for it)
+        {
+          bool sit = false;
+          for (const Val& s : each(champ.get("situational"))) if (iid(s) == xid) { sit = true; break; }
+          if (sit) continue;
+        }
+        if (fourthOk != 0 && !clear_lead(gchamp, xid, iid(was))) continue;
+        const auto sc = item_score(gchamp, xid);
+        if (sc && sc->first > top) { top = sc->first; best = x; }
       }
       if (!best.truthy()) continue;
       build[j] = best;
@@ -1520,6 +1530,7 @@ void PlanRun::crit_overcap() {
       }
       done++;
       applied("critOvercapData");
+      if (fourthOk == 0) applied("critFourthData");
     }
   }
   if (over > done) applied("critOvercapWorth");
@@ -1528,7 +1539,7 @@ void PlanRun::crit_overcap() {
 // critCapPath: the same swap for the card core's crit items, which critCap never reached; live crit only, and not on a
 // re-planned style's path, whose later options are the card style's.
 void PlanRun::crit_cap_path() {
-  if (overcapTable.truthy() || picked.get("style").truthy() || !k.truthy() || !rule("critCap") || !rule("critCapPath") || critNow < 0.995 ||
+  if (overcapTable.truthy() || fourthOk == 1 || picked.get("style").truthy() || !k.truthy() || !rule("critCap") || !rule("critCapPath") || critNow < 0.995 ||
       CRIT_CONVERTERS().has(gkey))
     return;
   auto isCrit = [&](const Val& it) { return has_str(tags(iid(it)), "crit"); };
@@ -3289,6 +3300,8 @@ void PlanRun::swap_list() {
       for (const Converted& c : converted) if (c.was.truthy() && iid(c.was) == id) { back = true; break; }
       if (back) continue;
     }
+    // ...and past 100% live crit never brings back a crit item the crit passes would swap out (crit_blocked)
+    if (isAug && !proven && !kit && crit_blocked(id)) continue;
     // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
     bool bootsLoss = false;
     if (rule("bootsTradeoff") && !isAug && (id == MERCURY || id == STEELCAPS)) {
