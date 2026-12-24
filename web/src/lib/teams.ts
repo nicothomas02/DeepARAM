@@ -126,35 +126,41 @@ export function shapeRole(c: { classes?: string[]; subclasses?: string[] }): Rol
 }
 
 /** The five most popular champions that make a team of this shape (Nico 2026-12-23, the shapes' Simulate button): the
- *  five whose live pick rates (the Tier List's own) add up highest among the teams that fit it exactly: that many
- *  frontliners (2 means 2 or more), and a Marksman and a Controller only when the shape has one. Real data, no hand
- *  list: no game records which five-champion teams of a shape are played most, so the five most picked that fit
- *  stand in for it. Most picked first; empty when no five fit. */
+ *  five whose live pick rates (the Tier List's own) add up highest among the teams that fit it exactly. Real data, no
+ *  hand list: no game records which five-champion teams of a shape are played most, so the five most picked that fit
+ *  stand in for it. Most picked first; empty when no five fit.
+ *  Each class is capped at the shape's own count (Nico 2026-12-23: it could pick three marksmen): one Marksman and one
+ *  Controller when the shape has one, none when it doesn't, and exactly that many frontliners (2 for "2 or more").
+ *  team_shapes.json has no class counts, so the caps are the shape's own; a count over the same game archive agrees:
+ *  1 Marksman is the usual number in every shape with one (59-73% of those teams), 1 Controller (66-88%), and 2
+ *  frontliners in "2 or more" teams (77-94%). */
 export function popularFive(
   shape: { frontline: number; marksman: boolean; controller: boolean },
   pool?: { alias: string; pick: number; role: Role }[],
 ): string[] {
   const list = pool ?? shapePool();
-  // Best sum of pick rates for each state: champions taken (0-5), frontliners (0, 1, 2+), Marksman, Controller.
+  const cap = { f: shape.frontline, m: +shape.marksman, c: +shape.controller };
+  // Best sum of pick rates for each state: champions taken (0-5), frontliners, marksmen, controllers taken so far.
   type Best = { sum: number; picks: number[] };
-  const key = (n: number, f: number, m: boolean, c: boolean) => `${n}${f}${+m}${+c}`;
-  let best = new Map<string, Best>([[key(0, 0, false, false), { sum: 0, picks: [] }]]);
+  const key = (n: number, f: number, m: number, c: number) => `${n}${f}${m}${c}`;
+  let best = new Map<string, Best>([[key(0, 0, 0, 0), { sum: 0, picks: [] }]]);
   list.forEach((ch, i) => {
-    if ((ch.role.marksman && !shape.marksman) || (ch.role.controller && !shape.controller)) return;
     const next = new Map(best);
     for (const [k, b] of best) {
-      const n = Number(k[0]);
+      const [n, f, m, c] = [...k].map(Number);
       if (n >= 5) continue;
-      const f = Math.min(2, Number(k[1]) + +ch.role.front);
-      if (f > shape.frontline && shape.frontline < 2) continue;
-      const nk = key(n + 1, f, k[2] === "1" || ch.role.marksman, k[3] === "1" || ch.role.controller);
+      const nf = f + +ch.role.front;
+      const nm = m + +ch.role.marksman;
+      const nc = c + +ch.role.controller;
+      if (nf > cap.f || nm > cap.m || nc > cap.c) continue;
+      const nk = key(n + 1, nf, nm, nc);
       const sum = b.sum + ch.pick;
       // Ties keep the earlier (more picked) champions.
       if (!next.has(nk) || sum > next.get(nk)!.sum) next.set(nk, { sum, picks: [...b.picks, i] });
     }
     best = next;
   });
-  const done = best.get(key(5, shape.frontline, shape.marksman, shape.controller));
+  const done = best.get(key(5, cap.f, cap.m, cap.c));
   return done ? done.picks.map((i) => list[i].alias) : [];
 }
 
