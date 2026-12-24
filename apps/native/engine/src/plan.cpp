@@ -755,6 +755,7 @@ struct PlanRun {
   void owned_replan();
   void owned_off_path();
   void crit_cap();
+  void crit_cap_path();
   void path_once();
   void pick();
   void sealed_build();
@@ -1440,6 +1441,62 @@ void PlanRun::crit_overcap() {
     applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
   }
   if (over > done) applied("critOvercapWorth");
+}
+
+// critCapPath: the same swap for the card core's crit items, which critCap never reached; live crit only, and not on a
+// re-planned style's path, whose later options are the card style's.
+void PlanRun::crit_cap_path() {
+  if (overcapTable.truthy() || picked.get("style").truthy() || !k.truthy() || !rule("critCap") || !rule("critCapPath") || critNow < 0.995 ||
+      CRIT_CONVERTERS().has(gkey))
+    return;
+  auto isCrit = [&](const Val& it) { return has_str(tags(iid(it)), "crit"); };
+  auto synergy = [&](const Val& it) {
+    Val w;
+    if (rule("whyBest")) w = why_best(iid(it), gchamp, sv(it.get("name")), taken, whyData, profiles, champ.get("typeShare")).get("kind");
+    const std::string ws = w.is_str() ? w.str() : std::string();
+    return (ws == "augment" ? 4 : ws == "kit" ? 2 : 0) + (isCrit(it) ? 0 : 1);
+  };
+  Arr list;
+  flat_key(list, js::coalesce(champ.get("laterSlots"), Val::arr()), "items");
+  append(list, champ.get("later"));
+  for (size_t j = 0; j < build.size(); ++j) {
+    const Val it = build[j];
+    if (!it.get("icon").truthy() || owned.has(iid(it)) || !isCrit(it)) continue;
+    Ids ids, with = owned.list();
+    for (size_t x = 0; x < build.size(); ++x) {
+      ids.push_back(iid(build[x]));
+      if (x != j) with.push_back(iid(build[x]));
+    }
+    struct Ranked {
+      Val x;
+      double n;
+    };
+    std::vector<Ranked> ranked;
+    for (size_t m = 0; m < list.size(); ++m) {
+      const Val& x = list[m];
+      if (!x.get("icon").truthy() || isCrit(x)) continue;
+      const double xid = iid(x);
+      size_t first0 = 0;
+      for (; first0 < list.size(); ++first0) if (iid(list[first0]) == xid) break;
+      if (first0 != m || includes(ids, xid) || owned.has(xid) || clash_any(with, xid)) continue;
+      ranked.push_back({x, static_cast<double>(ranked.size())});
+    }
+    js::sort_by(ranked, [&](const Ranked& a, const Ranked& b) { return or_num(synergy(b.x) - synergy(a.x), a.n - b.n); });
+    if (ranked.empty()) continue;
+    const Val better = ranked[0].x;
+    build[j] = better;
+    // a later slot's pick swaps the same way, keeping the crit item as its option
+    Val row;
+    for (const Val& r : each(slotRows))
+      if (same(r.get("it"), it) || iid(r.get("it")) == iid(it)) { row = r; break; }
+    if (row.truthy()) {
+      Arr a{it};
+      for (const Val& x : each(row.get("alts"))) if (iid(x) != iid(better)) a.push_back(x);
+      row.set("alts", Val(slice(a, 0, 2)));
+      row.set("it", better);
+    }
+    applied("critCapPath");
+  }
 }
 
 // stickToType (Nico 2026-11-30, flag review 24-31: "should stick to one path"): once two or more finished items you own
@@ -4106,6 +4163,7 @@ Val plan(const Val& input) {
   p.pick();
   p.sealed_build();
   p.crit_overcap();
+  p.crit_cap_path();
   p.stick_to_type();
   p.prep_rush();
   p.augment_rush();
