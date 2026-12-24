@@ -3419,6 +3419,26 @@ void PlanRun::swaps_in_path() {
   };
   RefSet core0;
   for (const Val& it : coreItems) core0.add(it);
+  // augmentSwapType (TS rule text): the build's damage type from its finished items, owned and planned
+  auto pureType = [&](double i) -> int { const bool ap = tag(i, "ap"), ad = tag(i, "ad"); return ap && !ad ? 1 : ad && !ap ? 2 : 0; };
+  int pathType = 0;
+  {
+    NumSet seen;
+    double nAp = 0, nAd = 0;
+    auto count = [&](double i) {
+      if (seen.has(i)) return;
+      seen.add(i);
+      if (!(cost(i) >= 2000 && !bootIds.has(i))) return;
+      const int t = pureType(i);
+      if (t == 1) nAp++;
+      if (t == 2) nAd++;
+    };
+    for (const Val& p : path) count(owned_id(iid(p)));
+    for (double i : owned.list()) count(i);
+    pathType = nAp > nAd ? 1 : nAd > nAp ? 2 : 0;
+  }
+  bool converts = false;
+  for (double a : taken) if (SWAP_TYPE_CONVERTERS.has(a)) converts = true;
   for (const Val& s : swaps) {
     const double id = iid(s.get("item"));
     const Val rep = s.get("replaces");
@@ -3427,6 +3447,15 @@ void PlanRun::swaps_in_path() {
       bool inP = false;
       for (const Val& p : path) if (iid(p) == id) { inP = true; break; }
       if (inP) continue;
+    }
+    if (rule("augmentSwapType") && k.truthy() && sv(s.get("kind")) == "augment" && !converts && pathType) {
+      const int t = pureType(owned_id(id));
+      if (t && t != pathType) {
+        Val sm = s;
+        sm.set("replaces", Val());
+        applied("augmentSwapType");
+        continue;
+      }
     }
     const double r = ref_index(path, rep);
     if (r < 0) continue;

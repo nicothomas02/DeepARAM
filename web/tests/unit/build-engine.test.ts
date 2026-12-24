@@ -462,6 +462,21 @@ describe("build engine", () => {
     expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));
   }, 60_000);
 
+  it("an augment's item swap must fit the build's damage type (augmentSwapType: Ashe Archmage + Dual Wield)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const at = (taken: number[]) => plan({ champ: champs.find((c) => c.id === "Ashe")!, kinds: k2, picks: p0, fit: null,
+      game: { champ: "Ashe", items: [], level: 9, t: 600, augments: taken }, taken });
+    const ids = (p: ReturnType<typeof at>) => p.path.map((x) => itemId(x.icon) % 10000);
+    const both = at([2087, 1225]);
+    expect(ids(both)).not.toContain(6672);
+    expect(ids(both)).not.toContain(3153);
+    expect(both.rules).toContain("augmentSwapType");
+    expect(ids(at([1225]))).toContain(6672); // Dual Wield alone on the AD build keeps Kraken Slayer
+    RULES.augmentSwapType.on = false;
+    try { expect(ids(at([2087, 1225]))).toContain(6672); } finally { RULES.augmentSwapType.on = true; }
+  }, 60_000);
+
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const split = champs.filter((c) => c.skillSplit).map((c) => [c.id, c.skillSplit!.first, c.skillSplit!.points]);
