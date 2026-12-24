@@ -1,8 +1,8 @@
 {
  "date": "2026-12-24",
  "patch": "16.23+16.24",
- "kept": 203,
- "dropped": 9,
+ "kept": 198,
+ "dropped": 7,
  "swaps": [
   {
    "champion": "Akshan",
@@ -525,26 +525,6 @@
    ]
   },
   {
-   "champion": "Illaoi",
-   "id": 420,
-   "card_item": "Spirit Visage",
-   "card_id": 3065,
-   "swap": "Unending Despair",
-   "swap_id": 2502,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "augment-led buyers (40%+)",
-   "pick": 21.2,
-   "gap": 2.0,
-   "se": 0.12,
-   "z": 17.1,
-   "free_gap": 1.8,
-   "slots": [
-    3,
-    3
-   ]
-  },
-  {
    "champion": "Irelia",
    "id": 39,
    "card_item": "Wit's End",
@@ -872,8 +852,8 @@
    "swap": "Phantom Dancer",
    "swap_id": 3046,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "72% of 216 of all champions' buyers also own Infinity Edge: bought next to it, not in its place",
    "pick": 1.67,
    "gap": 4.1,
    "se": 0.16,
@@ -882,6 +862,10 @@
    "slots": [
     2,
     3
+   ],
+   "co_own": [
+    0.72,
+    216
    ]
   },
   {
@@ -1025,26 +1009,6 @@
    ]
   },
   {
-   "champion": "Nasus",
-   "id": 75,
-   "card_item": "Jak'Sho, The Protean",
-   "card_id": 6665,
-   "swap": "Death's Dance",
-   "swap_id": 6333,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 10.65,
-   "gap": 4.6,
-   "se": 0.16,
-   "z": 29.4,
-   "free_gap": 5.3,
-   "slots": [
-    4,
-    3
-   ]
-  },
-  {
    "champion": "Nilah",
    "id": 895,
    "card_item": "Infinity Edge",
@@ -1162,26 +1126,6 @@
    "slots": [
     3,
     3
-   ]
-  },
-  {
-   "champion": "Nunu",
-   "id": 20,
-   "card_item": "Luden's Echo",
-   "card_id": 6655,
-   "swap": "Heartsteel",
-   "swap_id": 3084,
-   "on_card": false,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 23.17,
-   "gap": 3.6,
-   "se": 0.12,
-   "z": 29.5,
-   "free_gap": 3.2,
-   "slots": [
-    1,
-    1
    ]
   },
   {
@@ -1442,26 +1386,6 @@
    "slots": [
     3,
     2
-   ]
-  },
-  {
-   "champion": "Seraphine",
-   "id": 147,
-   "card_item": "Rylai's Crystal Scepter",
-   "card_id": 3116,
-   "swap": "Blackfire Torch",
-   "swap_id": 2503,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "same role or limit group as Luden's Echo on the card",
-   "pick": 42.14,
-   "gap": 1.5,
-   "se": 0.06,
-   "z": 26.5,
-   "free_gap": 1.4,
-   "slots": [
-    2,
-    1
    ]
   },
   {
@@ -1927,26 +1851,6 @@
   {
    "champion": "Warwick",
    "id": 19,
-   "card_item": "Thornmail",
-   "card_id": 3075,
-   "swap": "Overlord's Bloodmail",
-   "swap_id": 2501,
-   "on_card": false,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 6.63,
-   "gap": 3.3,
-   "se": 0.21,
-   "z": 15.9,
-   "free_gap": 3.5,
-   "slots": [
-    4,
-    3
-   ]
-  },
-  {
-   "champion": "Warwick",
-   "id": 19,
    "card_item": "Spirit Visage",
    "card_id": 3065,
    "swap": "Terminus",
@@ -1992,8 +1896,8 @@
    "swap": "Phantom Dancer",
    "swap_id": 3046,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "79% of 14 of its buyers also own Infinity Edge: bought next to it, not in its place",
    "pick": 16.88,
    "gap": 2.1,
    "se": 0.06,
@@ -2002,26 +1906,10 @@
    "slots": [
     2,
     3
-   ]
-  },
-  {
-   "champion": "Yorick",
-   "id": 83,
-   "card_item": "Thornmail",
-   "card_id": 3075,
-   "swap": "Unending Despair",
-   "swap_id": 2502,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "augment-led buyers (40%+)",
-   "pick": 13.29,
-   "gap": 3.7,
-   "se": 0.29,
-   "z": 12.7,
-   "free_gap": 3.7,
-   "slots": [
-    4,
-    3
+   ],
+   "co_own": [
+    0.79,
+    14
    ]
   },
   {
@@ -2242,26 +2130,6 @@
    "slots": [
     3,
     4
-   ]
-  },
-  {
-   "champion": "Gnar",
-   "id": 150,
-   "card_item": "Trinity Force",
-   "card_id": 3078,
-   "swap": "Heartsteel",
-   "swap_id": 3084,
-   "on_card": false,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 49.61,
-   "gap": 2.5,
-   "se": 0.11,
-   "z": 23.5,
-   "free_gap": 1.9,
-   "slots": [
-    1,
-    1
    ]
   },
   {
@@ -2772,8 +2640,8 @@
    "swap": "Echoes of Helia",
    "swap_id": 6620,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "93% of 15 of its buyers also own Sword of Blossoming Dawn: bought next to it, not in its place",
    "pick": 3.02,
    "gap": 2.0,
    "se": 0.14,
@@ -2782,6 +2650,10 @@
    "slots": [
     2,
     3
+   ],
+   "co_own": [
+    0.93,
+    15
    ]
   },
   {
@@ -2802,26 +2674,6 @@
    "slots": [
     4,
     4
-   ]
-  },
-  {
-   "champion": "Vi",
-   "id": 254,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Overlord's Bloodmail",
-   "swap_id": 2501,
-   "on_card": false,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 5.74,
-   "gap": 3.1,
-   "se": 0.18,
-   "z": 16.9,
-   "free_gap": 2.7,
-   "slots": [
-    3,
-    3
    ]
   },
   {
@@ -2927,26 +2779,6 @@
   {
    "champion": "Shaco",
    "id": 35,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Essence Reaver",
-   "swap_id": 3508,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 6.1,
-   "gap": 2.4,
-   "se": 0.1,
-   "z": 24.4,
-   "free_gap": 2.1,
-   "slots": [
-    3,
-    1
-   ]
-  },
-  {
-   "champion": "Shaco",
-   "id": 35,
    "card_item": "Lord Dominik's Regards",
    "card_id": 3036,
    "swap": "Youmuu's Ghostblade",
@@ -2992,8 +2824,8 @@
    "swap": "Phantom Dancer",
    "swap_id": 3046,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "72% of 216 of all champions' buyers also own Infinity Edge: bought next to it, not in its place",
    "pick": 1.55,
    "gap": 2.4,
    "se": 0.3,
@@ -3001,6 +2833,31 @@
    "free_gap": 2.3,
    "slots": [
     2,
+    3
+   ],
+   "co_own": [
+    0.72,
+    216
+   ]
+  },
+  {
+   "champion": "Samira",
+   "id": 360,
+   "card_item": "Immortal Shieldbow",
+   "card_id": 6673,
+   "swap": "Phantom Dancer",
+   "swap_id": 3046,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "moved from Infinity Edge (72% of 216 of all champions' buyers also own Infinity Edge: bought next to it, not in its place)",
+   "moved_from": 3031,
+   "pick": 1.55,
+   "gap": 2.7,
+   "se": 0.31,
+   "z": 8.8,
+   "free_gap": 4.2,
+   "slots": [
+    3,
     3
    ]
   },
@@ -3312,8 +3169,8 @@
    "swap": "Hexoptics C44",
    "swap_id": 2523,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "89% of 9 of its buyers also own Runaan's Hurricane: bought next to it, not in its place",
    "pick": 3.35,
    "gap": 1.8,
    "se": 0.19,
@@ -3322,6 +3179,10 @@
    "slots": [
     2,
     3
+   ],
+   "co_own": [
+    0.89,
+    9
    ]
   },
   {
@@ -3872,8 +3733,8 @@
    "swap": "Hexoptics C44",
    "swap_id": 2523,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "81% of 27 of its buyers also own Infinity Edge: bought next to it, not in its place",
    "pick": 8.55,
    "gap": 1.4,
    "se": 0.09,
@@ -3882,6 +3743,10 @@
    "slots": [
     2,
     3
+   ],
+   "co_own": [
+    0.81,
+    27
    ]
   },
   {
@@ -4212,13 +4077,38 @@
    "swap": "Hexoptics C44",
    "swap_id": 2523,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "87% of 203 of all champions' buyers also own Infinity Edge: bought next to it, not in its place",
    "pick": 1.64,
    "gap": 2.4,
    "se": 0.17,
    "z": 13.9,
    "free_gap": 2.8,
+   "slots": [
+    3,
+    3
+   ],
+   "co_own": [
+    0.87,
+    203
+   ]
+  },
+  {
+   "champion": "Smolder",
+   "id": 901,
+   "card_item": "Spear of Shojin",
+   "card_id": 3161,
+   "swap": "Hexoptics C44",
+   "swap_id": 2523,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "moved from Infinity Edge (87% of 203 of all champions' buyers also own Infinity Edge: bought next to it, not in its place)",
+   "moved_from": 3031,
+   "pick": 1.64,
+   "gap": 2.6,
+   "se": 0.17,
+   "z": 14.9,
+   "free_gap": 2.7,
    "slots": [
     3,
     3
