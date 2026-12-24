@@ -672,11 +672,13 @@
   /** @type {string[]} */
   let nextNames = [];
   /** @returns {Promise<CompKinds | null>} */
-  const loadKinds = () => kinds ?? (kinds = fetch(`${SITE}/data/damage-types.json`).then((r) => r.json()).catch(() => null));
+  // the feeds once loaded, for the synchronous augment ranking (destinyBound reads the bound Legendary's Weapon lift)
+  /** @type {any} */ let kindsNow = null, buildsNow = /** @type {any} */ (null);
+  const loadKinds = () => kinds ?? (kinds = fetch(`${SITE}/data/damage-types.json`).then((r) => r.json()).then((j) => (kindsNow = j)).catch(() => null));
   /** @returns {Promise<CompPicks | null>} */
   const loadPicks = () => picks ?? (picks = fetch(`${SITE}/data/augment-picks.json`).then((r) => r.json()).catch(() => null));
   /** @returns {Promise<CompBuilds | null>} */
-  const loadBuilds = () => builds ?? (builds = fetch(`${SITE}/data/overlay.json`).then((r) => r.json()).catch(() => null));
+  const loadBuilds = () => builds ?? (builds = fetch(`${SITE}/data/overlay.json`).then((r) => r.json()).then((j) => (buildsNow = j)).catch(() => null));
   /** @param {number} id */
   const augIcon = (id) => `<img src="${SITE}/icons/augments/${id}.webp" alt="">`;
   // "What it does (estimated)": the same rule as the site's lib/mechanisms.ts whatItDoes (|z| >= 3, at least 8% a
@@ -933,7 +935,13 @@
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
   // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
   /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}) });
+  // destinyBound: with a Legendary finished, Weapon of Destiny's card is scored for the item it would bind (slot order)
+  const destinyBound = () => {
+    if (!E.destinyBoundPoints || !game || !buildsNow) return 0;
+    const ch = buildsNow.champions?.find((/** @type {{ id: string }} */ c) => c.id.toLowerCase() === String(game?.champ ?? "").toLowerCase());
+    return E.destinyBoundPoints(ch, game.items ?? [], kindsNow);
+  };
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}), destinyBound: destinyBound() });
   // HEARTSTEEL stickers on the cards on offer, read off the screen ({augment id: band member}, Nico 2026-12-11: the app
   // had never read them), and their estimated value in points for the ranking (engine heartsteelStickers, stickerValue).
   /** @type {Record<string, string>} */
@@ -1293,7 +1301,10 @@
       const [tag, tone, why] = reason(a);
       const pick = tb && tb.id === a.id ? `Can't decide? This one: ${tb.why}` : "";
       const aw = augWhy(a);
-      const hover = [aw && `Why: ${aw}`, why, evenSet.has(a.id) ? tieWhy : pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
+      // destinyBound: Weapon of Destiny binds the Legendary you already finished (the first one in slots 1-6)
+      const bnd = /** @type {{ bound?: number }} */ (a).bound;
+      const boundWhy = typeof bnd === "number" && bnd ? `Binds your first Legendary in slots 1-6 (it can't be sold before you take it): ${bnd > 0 ? "+" : ""}${bnd.toFixed(1)} points for how that item does as this champion's Weapon in real games` : "";
+      const hover = [aw && `Why: ${aw}`, why, boundWhy, evenSet.has(a.id) ? tieWhy : pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
       // One clear call per card (Nico 2026-12-03: the reroll UI must say what to do): with the engine's per-card
       // advice, the card to take says Take and every card worth rerolling says Reroll, near ties included.
       const per = advice.cards?.[a.id];
