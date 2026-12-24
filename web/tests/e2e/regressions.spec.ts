@@ -236,6 +236,19 @@ test("the 1v1 replay legend colours every ability swatch, R included", async ({ 
   for (const c of swatches) expect(c).not.toBe("rgba(0, 0, 0, 0)");
 });
 
+// 2026-12-23 sweep: a Simulator link naming a champion twice (?allies=Jinx,Jinx,Lux) put Jinx twice on Your team.
+// Each champion fights once: the repeat is dropped and the team is filled as usual.
+test("Simulator ?allies= with a champion named twice keeps one of it", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop");
+  await page.goto("/simulator?size=5&allies=Jinx,jinx,Lux");
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
+  const ids = await frame.locator("#allies .champ-pick input, #foes .champ-pick input").evaluateAll((s) => s.map((x) => (x as HTMLInputElement).dataset.id!.toLowerCase()));
+  expect(ids).toHaveLength(10);
+  expect(ids.slice(0, 2)).toEqual(["jinx", "lux"]);
+  expect(new Set(ids).size).toBe(10);
+});
+
 // 2026-12-05 (Nico: "compact icon grid + search"): /champions has a search box and a class filter, and on phones the
 // tiles are icons with the tier on the corner instead of 173 full-width rows. Every champion link stays in the page.
 test("champions A to Z: search and class filter, icon grid on phones", async ({ page }) => {

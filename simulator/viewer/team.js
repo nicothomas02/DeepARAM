@@ -129,7 +129,8 @@
   function popularTeams() {
     const want = new URLSearchParams(location.search).get("champ");
     const you = want ? champ(want) : undefined;
-    const given = linked.filter((id) => champ(id));
+    // Each champion fights once: a link naming one twice (allies=Jinx,Jinx,Lux) keeps the first.
+    const given = linked.filter((id, i) => champ(id) && linked.findIndex((x) => x.toLowerCase() === id.toLowerCase()) === i);
     linked = [];
     teams.allies = popularTeam(sizes.allies, given.length ? given : you ? [you.id] : [], new Set());
     teams.foes = popularTeam(sizes.foes, [], ids(teams.allies));
