@@ -252,31 +252,32 @@ describe("build engine", () => {
     const full = [3006, 3031, 3046, 3036, 3094, 6333];
     const shop = (gold: number, level: number, items = full, elixirs: number[] = [], who = "Ashe") => plan({ champ, kinds: k2, picks, fit, game: { champ: who, items, gold, level, dead: true, elixirs }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
     // Ashe at 12 with her build done (about 8 minutes left): the Stat Bonus is the plan; an elixir's 3 minutes are
-    // charged the Stat Bonuses its gold pushes back (Nico 2026-12-06), so Iron only comes with gold to spare
+    // charged the Stat Bonuses its gold pushes back (Nico 2026-12-06), so Wrath only comes with gold to spare
     expect(shop(800, 12)).toEqual([220000]);
-    expect(shop(1250, 12)).toEqual([220000, 2138]);
+    expect(shop(1250, 12)).toEqual([220000, 2140]);
     expect(shop(1000, 12)).toEqual([220000]);
-    // at 18 (under 2 minutes left) Wrath beats the anvil, and two elixirs beat both; one already running isn't offered again
-    expect(shop(2000, 18)).toEqual([2138, 2140]);
+    // at 18 (under 2 minutes left) Wrath beats the anvil, and with 1,000 gold two elixirs beat both; one already running
+    // isn't offered again
+    expect(shop(1000, 18)).toEqual([2138, 2140]);
     expect(shop(800, 18)).toEqual([2140]);
-    expect(shop(800, 18, full, [2140])).toEqual([2138]);
+    expect(shop(800, 18, full, [2140])).toEqual([220000]);
     expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
     // build not done (Nico 2026-12-06): each buy is charged what its gold would add later (the rest of the build, then Stat Bonuses).
-    // Ashe at 12: Iron's 3 minutes still win; the parts tip then buys with the 300 gold left
-    expect(shop(800, 12, full.slice(0, 4))).toEqual([2138]);
+    // Ashe at 12: Wrath's 3 minutes still win; the parts tip then buys with the 300 gold left
+    expect(shop(800, 12, full.slice(0, 4))).toEqual([2140]);
     // never a Stat Bonus before the build is done (Nico 2026-12-24: "App keeps recommending anvils instead of items"), also
     // where the simulator puts the next item at zero (Akali at 15)
     for (const who of ["Ashe", "Akali", "Ekko", "Qiyana"]) for (const lv of [9, 12, 15, 18]) for (const gold of [800, 1300, 2000])
       expect(shop(gold, lv, full.slice(0, 3), [], who), `${who} ${lv} ${gold}`).not.toContain(220000);
     expect(shop(800, 15, full.slice(0, 3), [], "Akali")).toEqual([]);
     const mid = plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items: full.slice(0, 4), gold: 800, level: 12, dead: true }, taken: [] }).tips;
-    expect(mid.find((t) => t.kind === "elixir")?.text).toMatch(/^Worth more now than its gold toward your build: buy Elixir of Iron/);
+    expect(mid.find((t) => t.kind === "elixir")?.text).toMatch(/^Worth more now than its gold toward your build: buy Elixir of Wrath/);
     expect(mid.filter((t) => t.kind === "buy").every((t) => !/\((\d+) gold\)/.test(t.text) || Number(/\((\d+) gold\)/.exec(t.text)![1]) <= 300)).toBe(true);
     // Ahri at 12: her next item is worth more than any of them, so she saves
     expect(shop(1250, 12, full.slice(0, 4), [], "Ahri")).toEqual([]);
-    // Soraka (ally buffs unmodeled) reads negative on every elixir: none, only the Stat Bonus once her build is done
-    expect(shop(1500, 18, full, [], "Soraka")).toEqual([220000]);
+    // Soraka at 18 with her build done: the Stat Bonus, then Sorcery (her only elixir the simulator moves by 3% or more)
+    expect(shop(1500, 18, full, [], "Soraka")).toEqual([220000, 2139]);
     expect(minutesLeft(9)).toBeGreaterThan(minutesLeft(15));
     expect(consumablePick([1, 1, 1, 1], 10, 1250)).toEqual([220000, 2138]);
     expect(consumablePick([1, 1, 1, 0.5], 2, 1250)).toEqual([2138, 2139]);
@@ -438,7 +439,7 @@ describe("build engine", () => {
     const k2 = (await kindsJSON()) as Kinds;
     const ahri: OverlayChamp = { id: "Ahri", items: [item(6655), item(3003), item(3089)], laterSlots: [] };
     // four slots taken, none of them parts: the Tear takes the fifth, so one part still fits, never two
-    const p = plan({ champ: ahri, kinds: k2, picks, fit, game: { champ: "Ahri", items: [1056, 1036, 1028, 1004], enemies: [], gold: 1550, level: 15, dead: true }, taken: [] });
+    const p = plan({ champ: ahri, kinds: k2, picks, fit, game: { champ: "Ahri", items: [1056, 1036, 1028, 1004], enemies: [], gold: 1550, level: 18, dead: true }, taken: [] });
     const buys = p.tips.filter((t) => t.kind === "buy");
     expect(buys[0]?.item).toBe(3070);
     expect(p.tips.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(true);
