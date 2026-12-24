@@ -1973,8 +1973,8 @@ void PlanRun::converters() {
 }
 
 // holderItems: an item this champion's holders of a held augment adopt (holder-items.json) that the path lacks takes the
-// place of a planned item it can't be owned with, else of the last still-to-buy item holders don't keep, and joins the
-// core at the latest when most of them build it (HOLDER_CORE).
+// place of a planned item it can't be owned with, else of the last still-to-buy item holders don't keep, at the slot its
+// buyers usually buy it in.
 void PlanRun::holder_items() {
   if (!(rule("holderItems") && k.truthy())) return;
   static const Val HI = data("holder-items").get("champions");
@@ -2037,7 +2037,22 @@ void PlanRun::holder_items() {
         row.set("it", it);
       }
       splice(build, static_cast<double>(j), 1, Arr{});
-      insert_at(build, share >= HOLDER_CORE ? std::min(static_cast<double>(j), std::max(0.0, coreLen - 1)) : static_cast<double>(j), it);
+      // the legendary slot its buyers usually buy it in (as swapsInPath; else the place it takes), after the core when the
+      // augment's holders clearly buy it later, never before an item you own
+      const Val own = BUY_SLOT_OWN().get(gkey).get(id);
+      const Val byStyle = followStyle.empty() ? Val() : BUY_SLOT_STYLE().get(followStyle).get(id);
+      const Val slot = !own.is_undef() ? own : !byStyle.is_undef() ? byStyle : BUY_SLOT().get(id);
+      double at = static_cast<double>(j);
+      if (slot.truthy()) {
+        std::vector<double> legs;
+        for (size_t x = 0; x < build.size(); ++x) if (!bootIds.has(owned_id(iid(build[x])))) legs.push_back(static_cast<double>(x));
+        const double ix = slot.num() - 1;
+        at = ix >= 0 && ix == std::floor(ix) && ix < static_cast<double>(legs.size()) ? legs[static_cast<size_t>(ix)] : static_cast<double>(build.size());
+      }
+      const Val late = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj()).get(id);
+      if (late.truthy() && late.get(5).num() <= -RUSH_Z_EARLY) at = std::max(at, coreLen);
+      for (size_t x = 0; x < build.size(); ++x) if (owned.has(owned_id(iid(build[x])))) at = std::max(at, static_cast<double>(x + 1));
+      insert_at(build, std::min(at, static_cast<double>(build.size())), it);
       const Val nm = js::coalesce(picks.get("augments").get(a).get(0), Val("#" + js::num_str(a)));
       const std::string does = js::num_str(js::math_round(share * 100)) + "% of players with " + js::to_string(nm) + " build it on this champion (" +
                                js::num_str(js::math_round(usual * 100)) + "% without)";

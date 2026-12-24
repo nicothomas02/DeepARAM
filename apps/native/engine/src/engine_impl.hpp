@@ -181,7 +181,6 @@ inline constexpr double TYPE_MIN = 0.03;
 // ownedTypeEvidence: what an owned item that fits both damage types (Guinsoo's, Nashor's) counts for the path
 inline constexpr double OWNED_NEUTRAL = 0.5;
 inline constexpr double HOLDER_MARGIN = 0.01;
-inline constexpr double HOLDER_CORE = 0.5;
 inline constexpr double KIT_PAIR_RATE = 0.5;
 inline constexpr double KIT_PAIR_LIFT = 0.2;
 inline constexpr double CONVERTER_GAIN = 2;
