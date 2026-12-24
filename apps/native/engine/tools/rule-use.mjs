@@ -82,7 +82,8 @@ if (isMainThread) {
     if (c.fn !== "plan" || !r?.path) { const s = digest(r); return [s, s]; }
     const { rules: _tags, ...rest } = r;
     return [digest(rest), digest([r.path.map(icon), r.next.map(icon), (r.start ?? []).map?.(icon) ?? r.start, r.skills, (r.swaps ?? []).map((/** @type {any} */ s) => icon(s.item)),
-      r.tips.map((/** @type {any} */ t) => [t.kind, t.item])])];
+      // a skill tip names its ability in the text
+      r.tips.map((/** @type {any} */ t) => [t.kind, t.item, t.item2, t.kind === "skill" ? t.text : null])])];
   };
   /** plan() carries state between calls, so each pass runs in order on its own fresh engine. @type {any[]} */
   const want = [];

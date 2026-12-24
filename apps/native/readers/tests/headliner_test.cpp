@@ -28,6 +28,16 @@ int main() {
   CHECK(is(headliner_from_line("La Ilusi\xC3\xB3n Sivir"), "La Ilusion"));
   CHECK(is(headliner_from_line("La Ilusion"), "La Ilusion"));
   CHECK(is(headliner_from_line("La Ilusi6n Cassiopeia"), "La Ilusion"));
+  CHECK(is(headliner_from_line("KIDA"), "K/DA"));
+  CHECK(is(headliner_from_line("KIDA Akali"), "K/DA"));
+  CHECK(is(headliner_from_line("KIDA Kai'Sa"), "K/DA"));
+  CHECK(is(headliner_from_line("K/DA Evelynn"), "K/DA"));
+  CHECK(is(headliner_from_line("KIDA n,"), nullptr));
+  CHECK(is(headliner_from_line("KIDA nico"), nullptr));
+  CHECK(is(headliner_from_line("Esports Fan Trundle"), "Superfans"));
+  CHECK(is(headliner_from_line("Cosplayer Neeko"), "Superfans"));
+  CHECK(is(headliner_from_line("PROJECT: Master Yi"), "Command Line"));
+  CHECK(is(headliner_from_line("Psy-Ops Sona"), "Command Line"));
   {
     HeadlinerDetector d;
     d.lines({"45 vs 42", "COLLECT ALL CARDS", "REWARD"});
