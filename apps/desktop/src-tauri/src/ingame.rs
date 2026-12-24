@@ -84,6 +84,8 @@ pub struct State {
     elixirs: Vec<(&'static str, f64)>,
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
     hud_seen: Option<(usize, i64)>,
+    /// Owner recording: what the last logged stat sheet was for (level, items, augments), so each is logged once.
+    sheet_for: Option<(u64, Vec<i64>, Vec<i64>)>,
     /// The last augment tooltip read (tooltip.rs) and the scoreboard cell under the pointer, so each is logged once.
     tip_seen: Option<crate::tooltip::Read>,
     /// HUD slots named by a tooltip read on them after a random-draw augment (Pandora's Box, Transmute), sent once each.
@@ -544,6 +546,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.stats_until = f64::NEG_INFINITY;
         s.elixirs.clear();
         s.hud_seen = None;
+        s.sheet_for = None;
         s.tip_seen = None;
         s.slot_named = [None; 6];
         s.tab_saved = (f64::NEG_INFINITY, 0);
@@ -926,7 +929,7 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
             s.stat_picks = stat_picks;
             let round = now < s.stats_until;
             let open = now < s.anvil_until || s.anvil_owed > 0 || s.anvil_queued > 0;
-            for seen in s.anvil.tick(gold, items, lvl, crate::anvil::stats_of(a), open) {
+            for seen in s.anvil.tick(gold, items.clone(), lvl, crate::anvil::stats_of(a), open) {
                 match seen {
                     crate::anvil::Seen::Bought(n) => {
                         s.anvils += n;
@@ -984,7 +987,19 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         let width = augscan::game_window().map_or(1920.0, |(_, _, w, _)| f64::from(w));
         let hl = s.headliner.for_tracker();
         s.track.game(now, game_time, level as u32, dead, hl, width);
+        // the game's own stat sheet each time the level, items or augments change, for the after-game check of the
+        // Simulator's stats (DeepARAM-PC stat_sheets.py); the answer is one this tick already has
+        let sheet_for = (level, items.clone(), s.track.picked.clone());
+        let sheet = (s.sheet_for.as_ref() != Some(&sheet_for))
+            .then(|| sheet(active.as_ref()?, row?, &sheet_for, game_time))
+            .flatten();
+        if sheet.is_some() {
+            s.sheet_for = Some(sheet_for);
+        }
         drop(s);
+        if let Some(sheet) = sheet {
+            input_log(app, serde_json::json!({"now": now, "sheet": sheet}));
+        }
         let mut line = serde_json::json!({"now": now, "game": [game_time, level, dead, width]});
         // the player's mana (or energy, fury...) at this moment, from the /activeplayer answer this tick already has,
         // to test a "Tear when short on mana" rule on real fights later; logged only, nothing reads it in game
@@ -1010,6 +1025,24 @@ fn resource_of(active: &Value) -> Option<Value> {
     let (value, max) = (tenth("resourceValue")?, tenth("resourceMax")?);
     let kind = cs.get("resourceType").and_then(Value::as_str).unwrap_or("");
     Some(serde_json::json!([value, max, kind]))
+}
+
+/// The game's own stat sheet for the owner's input log: every championStats field as the game reports it, with what it
+/// depends on (champion, level, items, augments taken, skill points), as simulator/tools/stat_check.py reads it. None
+/// while the game sends no stats, level or champion.
+fn sheet(active: &Value, row: &Value, held: &(u64, Vec<i64>, Vec<i64>), game_time: f64) -> Option<Value> {
+    let stats = active.get("championStats").filter(|s| s.as_object().is_some_and(|o| !o.is_empty()))?;
+    let champ = row_alias(row)?;
+    let (level, items, augments) = held;
+    if *level == 0 {
+        return None;
+    }
+    let skill = |k: &str| active.get("abilities")?.get(k)?.get("abilityLevel")?.as_u64();
+    let skills = ["Q", "W", "E", "R"].map(|k| skill(k).unwrap_or(0));
+    Some(serde_json::json!({
+        "t": game_time, "champ": champ, "level": level, "items": items, "augments": augments, "skills": skills,
+        "stats": stats,
+    }))
 }
 
 /// A tooltip read (tick, or watch_tips between ticks): logged once, and one on a Tab scoreboard cell names that
@@ -1536,6 +1569,36 @@ mod tests {
         assert_eq!(resource_of(&untyped), Some(json!([5.0, 10.0, ""])));
         assert_eq!(resource_of(&json!({"championStats": {"resourceType": "MANA"}})), None);
         assert_eq!(resource_of(&json!({})), None);
+    }
+
+    #[test]
+    fn the_stat_sheet_line_for_the_after_game_check() {
+        let row = json!({"rawChampionName": "game_character_displayname_Senna"});
+        let active = json!({
+            "abilities": {"Q": {"abilityLevel": 5}, "W": {"abilityLevel": 5}, "E": {"abilityLevel": 4}, "R": {"abilityLevel": 3}},
+            "championStats": {"attackDamage": 213.25, "critChance": 0.5, "resourceType": "MANA"},
+        });
+        let held = (18, vec![3087, 6620], vec![2133, 3051]);
+        let line = sheet(&active, &row, &held, 1040.5).expect("a sheet");
+        assert_eq!(
+            line,
+            json!({
+                "t": 1040.5, "champ": "Senna", "level": 18, "items": [3087, 6620], "augments": [2133, 3051],
+                "skills": [5, 5, 4, 3],
+                "stats": {"attackDamage": 213.25, "critChance": 0.5, "resourceType": "MANA"},
+            })
+        );
+        // before the game sends stats or a level, nothing is logged
+        assert_eq!(sheet(&json!({"championStats": {}}), &row, &held, 0.0), None);
+        assert_eq!(sheet(&active, &row, &(0, vec![], vec![]), 0.0), None);
+        // a sheet line in the log doesn't disturb a restart's replay
+        let log = [
+            json!({"now": 1.0, "game": [1.0, 3, false, 1920.0]}).to_string(),
+            json!({"now": 1.0, "sheet": line}).to_string(),
+            json!({"now": 3.0, "game": [3.0, 3, false, 1920.0]}).to_string(),
+        ]
+        .join("\n");
+        assert_eq!(replay_inputs(&log).expect("replayed").last_game_time, 3.0);
     }
 
     #[test]
