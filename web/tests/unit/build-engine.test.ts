@@ -446,6 +446,23 @@ describe("build engine", () => {
     expect(4 + parts).toBeLessThanOrEqual(6);
   });
 
+  it("parts worth 1,600+ gold keep Next on their item even over boots (heldPartSticky, HELD_OVER_BOOTS)", async () => {
+    // Nico's Shaco game 2026-12-24: Haunting Guise and Fated Ashes (2,600 of Liandry's 3,000 gold) and Next said Sorcerer's Shoes
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds;
+    const shaco = champs.find((c) => c.id === "Shaco")!;
+    const enemies = ["Yorick", "Aurora", "Jinx", "Nami", "Blitzcrank"].map((e) => ({ champ: e, items: [], level: 10 }));
+    const at = (items: number[]) => plan({ champ: shaco, kinds: k2, picks, fit, game: { champ: "Shaco", items, enemies, gold: 900, level: 10, t: 540, dead: true }, taken: [] });
+    const bootsFirst = at([4005, 2503, 1001]);
+    expect(k2.boots).toContain(ownedId(itemId(bootsFirst.next[0].icon)));
+    const held = at([4005, 2503, 3147, 2508, 1001]);
+    expect(ownedId(itemId(held.next[0].icon))).toBe(6653);
+    expect(held.rules).toContain("heldPartSticky");
+    // a small part (Amplifying Tome, 400) leaves the boots first
+    const small = at([4005, 2503, 1052, 1001]);
+    expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));
+  }, 60_000);
+
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const split = champs.filter((c) => c.skillSplit).map((c) => [c.id, c.skillSplit!.first, c.skillSplit!.points]);
