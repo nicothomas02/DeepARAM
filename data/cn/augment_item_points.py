@@ -9,7 +9,8 @@ row says "with this augment, this item does better or worse than usual", with th
     python3 data/cn/augment_item_points.py old.json:16.23 new.json:16.24  # patches pooled
 
 Writes web/src/data/augment-item-points.json: {"about", "patches", "augments": {augment: {item: [points, se]}}}, finished
-items only, on MIN_CHAMPIONS or more champions. The engine reads both items' rows, so small ones stay in.
+items only, on MIN_CHAMPIONS or more champions. The engine reads both items' rows, so small ones stay in. Item keys are
+the engine's base ids (its ownedId): Mayhem's own copies fold in (Hubris 126697 -> 6697).
 """
 import json
 import math
@@ -27,9 +28,14 @@ MIN_CHAMPIONS = 5
 MIN_COST = 2000
 
 
+def base_id(item):
+    """The id the engine knows an item by: Mayhem copies (126697) as the plain item (6697)."""
+    return int(item) % 10000
+
+
 def finished_items():
     items = load(os.path.join(REPO, "simulator", "data", "items.json"))["items"].values()
-    return {int(i["id"]) for i in items if str(i.get("id", "")).isdigit() and i.get("slot") == "legendary" and (i.get("cost") or 0) >= MIN_COST}
+    return {base_id(i["id"]) for i in items if str(i.get("id", "")).isdigit() and i.get("slot") == "legendary" and (i.get("cost") or 0) >= MIN_COST}
 
 
 def lifts(raw, perf, items):
@@ -41,11 +47,12 @@ def lifts(raw, perf, items):
         p = perf["champions"][cid]
         base = p["win_rate"]
         own = {str(a): base + lift for a, _games, lift, *_ in p["augments"]}
-        usual = {r[0]: r[3] for r in c["base"]}
+        usual = {base_id(r[0]): r[3] for r in c["base"]}
         for a, rows in c["augments"].items():
             if a not in own:
                 continue
-            for item, _share, games, wr in rows:
+            for raw_id, _share, games, wr in rows:
+                item = base_id(raw_id)
                 if item not in items or item not in usual or games < MIN_GAMES or not 0 < wr < 1:
                     continue
                 expected = 1 / (1 + math.exp(logit(base) - logit(own[a]) - logit(usual[item])))
