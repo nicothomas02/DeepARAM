@@ -265,7 +265,11 @@ describe("build engine", () => {
     // build not done (Nico 2026-12-06): each buy is charged what its gold would add later (the rest of the build, then Stat Bonuses).
     // Ashe at 12: Iron's 3 minutes still win; the parts tip then buys with the 300 gold left
     expect(shop(800, 12, full.slice(0, 4))).toEqual([2138]);
-    expect(shop(800, 9, full.slice(0, 3))).toEqual([220000]); // at 9, with most of the game left, the permanent stat wins
+    // never a Stat Bonus before the build is done (Nico 2026-12-24: "App keeps recommending anvils instead of items"), also
+    // where the simulator puts the next item at zero (Akali at 15)
+    for (const who of ["Ashe", "Akali", "Ekko", "Qiyana"]) for (const lv of [9, 12, 15, 18]) for (const gold of [800, 1300, 2000])
+      expect(shop(gold, lv, full.slice(0, 3), [], who), `${who} ${lv} ${gold}`).not.toContain(220000);
+    expect(shop(800, 15, full.slice(0, 3), [], "Akali")).toEqual([]);
     const mid = plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items: full.slice(0, 4), gold: 800, level: 12, dead: true }, taken: [] }).tips;
     expect(mid.find((t) => t.kind === "elixir")?.text).toMatch(/^Worth more now than its gold toward your build: buy Elixir of Iron/);
     expect(mid.filter((t) => t.kind === "buy").every((t) => !/\((\d+) gold\)/.test(t.text) || Number(/\((\d+) gold\)/.exec(t.text)![1]) <= 300)).toBe(true);

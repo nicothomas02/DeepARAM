@@ -18,12 +18,17 @@ struct Hl {
 const std::vector<Hl>& headliners() {
   static const std::vector<Hl> h = {
       {"debonair", "Debonair", {"debonair"}},
-      {"commandline", "Command Line", {"commandline"}},
+      // its title names the member's skin line ("PROJECT: Master Yi", "Psy-Ops Sona")
+      {"commandline", "Command Line", {"commandline", "project", "psyops"}},
       {"maestro", "Maestro", {"maestro"}},
       {"heartsteel", "HEARTSTEEL", {"heartsteel"}},
-      // no plain "kda": players carry it as a name tag ("KDA nico"); K/DA is found by its panel
-      {"kda", "K/DA", {}},
-      {"superfans", "Superfans", {"superfans"}},
+      // no plain "kda": players carry it as a name tag ("KDA nico"); the OCR reads the banner's "K/DA" as "KIDA"
+      {"kda",
+       "K/DA",
+       {"kida", "kidaahri", "kidaakali", "kidaevelynn", "kidakaisa", "kidaseraphine", "kdaahri", "kdaakali", "kdaevelynn",
+        "kdakaisa", "kdaseraphine"}},
+      // Superfans' title names a fan, not the band ("Esports Fan Trundle", "Cosplayer Neeko")
+      {"superfans", "Superfans", {"superfans", "esportsfan", "cosplayer"}},
       {"pentakill", "Pentakill", {"pentakill"}},
       {"truedamage", "True Damage", {"truedamage"}},
       {"spacegroove", "Space Groove", {"spacegroove", "disco"}},
@@ -89,7 +94,7 @@ const char* headliner_from_line(std::string_view text) {
   if (starts_with(n, "collectcoins")) return "Arcade";
   for (const Hl& h : headliners())
     for (const auto& a : h.aliases)
-      if (a.size() >= 7 && starts_like(n, a) && n.size() <= a.size() + 14) return h.name;
+      if (a.size() >= 6 && starts_like(n, a) && n.size() <= a.size() + 14) return h.name;
   if (n.size() < 3 || n.size() > 16) return nullptr;
   for (const Hl& h : headliners())
     for (const auto& a : h.aliases)

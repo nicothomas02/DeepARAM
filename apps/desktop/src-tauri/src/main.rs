@@ -762,7 +762,7 @@ fn main() {
             let relaunched = std::env::args().any(|a| a == RELAUNCH_ARG);
             build_window(&handle, hidden, !relaunched)?;
             build_tray(&handle)?;
-            // the background screen reader starts with the app, not from a startup shortcut of its own
+            // the second screen reader left from the cancelled overlay: off unless its `reader-on` file is there
             procs::start_reader();
             ingame::watch(handle.clone());
             companion::watch(handle.clone());
