@@ -577,5 +577,7 @@
  "Lost on the slot-by-slot item picks": "Écarté lors du choix objet par objet",
  "The build at the top, with other boots": "Le build en haut, avec d'autres bottes",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Piège : {share} des joueurs font ce build, mais il gagne {pts} points de moins que le build {main}.",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Depuis le patch 26.24, {1} convertit l'accélération de sa propre compétence en dégâts : l'accélération de celui-ci l'alimente quand les deux sont sur la même compétence."
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Depuis le patch 26.24, {1} convertit l'accélération de sa propre compétence en dégâts : l'accélération de celui-ci l'alimente quand les deux sont sur la même compétence.",
+ "Most players build this same path.": "La plupart des joueurs construisent ce même chemin.",
+ "Not enough games with this build for this list yet.": "Pas encore assez de parties avec ce build pour cette liste."
 }

@@ -11,8 +11,9 @@ import { shownTabs } from "@/lib/tab-shares";
 // Build style tabs on the champion card (lib/champion-page.ts builds). The server renders every panel; this only picks
 // which one shows. Every tab shows in the bar, highest DeepScore first, projected (simulator-only) ones too (Nico
 // 2026-12-06: no fold); `open` is the tab the card opens on (Recommended's). Each tab reads [style icon] [style name] [DeepScore ring] [share of games], with small focusable
-// markers for Recommended, niche and estimated (Nico 2026-12-05). A tab with two paths has a DeepBuild | Popular
-// toggle: DeepBuild (the default) is the best path by DeepScore, Popular the one most players build. Where the
+// markers for Recommended, niche and estimated (Nico 2026-12-05). Every player tab has a DeepBuild | Popular toggle
+// (Nico 2026-12-24): DeepBuild (the default) is the best path by DeepScore, Popular the one most players build, the same
+// path with a line saying so where they match. Where the
 // simulator's path is only projected (real games too few to test it), the toggle reads DeepBuild | Projected instead.
 // `param`: a link's ?<param>=<tab key> opens that tab (the Tier List's build rows link ?build=ap); a tab's `keys` open it
 // too, and its popular key opens it on Popular (the old Recommended / Most popular tabs' ?build=recommended|popular).
@@ -39,8 +40,9 @@ export type BuildTab = {
   projected?: boolean;
   panel: ReactNode;
   /** The Popular side of the tab's DeepBuild | Popular toggle; no toggle without it. `projected`: the other side is the
-   *  simulator's untested path, so the button reads Projected with the estimated icon. */
-  popular?: { panel: ReactNode; key?: string; projected?: boolean };
+   *  simulator's untested path, so the button reads Projected with the estimated icon. No `panel`: most players build
+   *  the DeepBuild's own path, so Popular shows the same panel and says so (the switch stays on every tab). */
+  popular?: { panel?: ReactNode; key?: string; projected?: boolean };
 };
 
 export const BUILD_TAB_EVENT = "cp-build-tab";
@@ -164,7 +166,16 @@ export default function StyleTabs({ tabs, param, open, other }: { tabs: BuildTab
                 )}
               </div>
             )}
-            {t.popular ? (
+            {t.popular && t.popular.panel === undefined ? (
+              <>
+                {pop && (
+                  <p className="cp-path-same" role="status">
+                    <T ns="champions">Most players build this same path.</T>
+                  </p>
+                )}
+                <div className="cp-path">{t.panel}</div>
+              </>
+            ) : t.popular ? (
               <>
                 <div className="cp-path" hidden={pop}>
                   {t.panel}

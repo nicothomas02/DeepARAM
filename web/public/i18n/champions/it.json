@@ -522,5 +522,7 @@
  "Lost on the slot-by-slot item picks": "Scartata nella scelta slot per slot",
  "The build at the top, with other boots": "La build in alto, con altri stivali",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Trappola: il {share} dei giocatori fa questa build, ma vince {pts} punti in meno della build {main}.",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Dalla patch 26.24 {1} trasforma la velocità della propria abilità in danni, quindi la velocità di questo lo alimenta quando entrambi sono sulla stessa abilità."
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Dalla patch 26.24 {1} trasforma la velocità della propria abilità in danni, quindi la velocità di questo lo alimenta quando entrambi sono sulla stessa abilità.",
+ "Most players build this same path.": "La maggior parte dei giocatori costruisce proprio questo percorso.",
+ "Not enough games with this build for this list yet.": "Non ci sono ancora abbastanza partite con questa build per questa lista."
 }
