@@ -3549,13 +3549,17 @@ void PlanRun::held_part_sticky() {
   const Val n0 = next[0];
   // boots as Next give way only to parts worth HELD_OVER_BOOTS gold or more (as plan: Shaco's Liandry's parts)
   const bool bootsNext = bootIds.has(iid(n0));
-  if (held.empty() || uses(n0)) return;
+  if (held.empty()) return;
+  auto heldGold = [&](const Val& it) { const NumSet& ps = parts_of(iid(it)); double g = 0; for (double h : held) if (ps.has(h)) g += cost(h); return g; };
+  // heldPartMost (rule text): the item you hold the most gold of first
+  const bool most = rule("heldPartMost");
   auto ds = [&](const Val& it) { const auto r = item_score(gchamp, owned_id(iid(it))); return r ? r->first : -INF; };
   Arr cands;
   for (const Val& it : path) if (!is_owned(it) && !bootIds.has(iid(it)) && uses(it)) cands.push_back(it);
   if (cands.empty()) return;
   auto pathIdx = [&](const Val& x) { return ref_index(path, x); };
   js::sort_by(cands, [&](const Val& x, const Val& y) {
+    if (most) { const double g = heldGold(y) - heldGold(x); if (g != 0) return g; }
     const double d = order_at(x) - order_at(y);
     if (d != 0 && !std::isnan(d)) return d;
     const double e = ds(y) - ds(x);
@@ -3563,12 +3567,9 @@ void PlanRun::held_part_sticky() {
     return pathIdx(x) - pathIdx(y);
   });
   const Val cand = cands[0];
-  if (bootsNext) {
-    const NumSet& ps = parts_of(iid(cand));
-    double gold = 0;
-    for (double h : held) if (ps.has(h)) gold += cost(h);
-    if (gold < HELD_OVER_BOOTS) return;
-  }
+  const bool moreHeld = most && uses(n0) && !same(cand, n0) && heldGold(cand) > heldGold(n0);
+  if (uses(n0) && !moreHeld) return;
+  if (bootsNext && heldGold(cand) < HELD_OVER_BOOTS) return;
   auto strong = [&](const Val& it) { return reason(it).truthy() || is_pen(it) || aug_pulled(owned_id(iid(it))); };
   if (strong(n0) && !reason(cand).truthy()) return;
   // ...or to one the champion's real games clearly favour over it (clearLeadBar)
@@ -3591,7 +3592,7 @@ void PlanRun::held_part_sticky() {
   for (const Val& x : next) if (iid(x) != iid(cand)) nx.push_back(x);
   if (nx.size() > 2) nx.resize(2);
   next = nx;
-  applied("heldPartSticky");
+  applied(moreHeld ? "heldPartMost" : "heldPartSticky");
 }
 
 void PlanRun::full_build_swap() {

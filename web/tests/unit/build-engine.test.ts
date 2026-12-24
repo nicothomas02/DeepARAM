@@ -462,6 +462,21 @@ describe("build engine", () => {
     expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));
   }, 60_000);
 
+  it("Next names the item you hold the most parts of (heldPartMost: Ashe's B.F. Sword + Cloak keep Infinity Edge)", async () => {
+    // Nico's Ashe game 2026-12-24: buying Cloak of Agility (a part of Infinity Edge and Runaan's) flipped Next to Runaan's
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const at = (items: number[]) => plan({ champ: champs.find((c) => c.id === "Ashe")!, kinds: k2, picks: p0, fit: null,
+      game: { champ: "Ashe", items, level: 11, gold: 212, t: 714 }, taken: [] });
+    const first = (items: number[]) => itemId(at(items).next[0].icon) % 10000;
+    expect(first([126697, 3032, 1038, 3008])).toBe(3031);
+    const p = at([126697, 3032, 1038, 1018, 3008]);
+    expect(itemId(p.next[0].icon) % 10000).toBe(3031);
+    expect(p.rules).toContain("heldPartMost");
+    RULES.heldPartMost.on = false;
+    try { expect(first([126697, 3032, 1038, 1018, 3008])).not.toBe(3031); } finally { RULES.heldPartMost.on = true; }
+  }, 60_000);
+
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const split = champs.filter((c) => c.skillSplit).map((c) => [c.id, c.skillSplit!.first, c.skillSplit!.points]);

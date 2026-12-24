@@ -674,6 +674,11 @@
   "on": true,
   "why": "An item an augment you hold rushes (augmentRush: its real holders build it far more and earlier) keeps Next over the item a held part builds into (heldPartSticky), even when that item answers this game (a lit counter), which then comes right after it. Nico approved (card 2026-12-13, 'Augment item first'; Irelia with Steel Your Heart: Next named Blade of the Ruined King from held Vampiric Scepter and Dagger, lit vs high health, before Heartsteel). Archive (13,270 player-games): 99% of Steel Your Heart holders build Heartsteel and 91% buy it as their first legendary; holders who bought it 2nd won 40% (35) vs 54.6% (427) as 1st, confounded by when the augment came. Stranding a held part costs only on the first legendary (research/next-list-rebuild, strand_archive2.py)."
  },
+ "heldPartMost": {
+  "source": "data",
+  "on": true,
+  "why": "Of the unbought path items your held parts build into, Next names the one you hold the most gold of, even when Next already names another item one of your parts builds into (heldPartSticky picked the first such item and stopped once Next used any held part). Nico's Ashe game 2026-12-24: holding B.F. Sword, Next said Infinity Edge; buying Cloak of Agility (also an Infinity Edge part, 1,900 of its gold held) flipped Next to Runaan's Hurricane (600 held through the Cloak). Archive timelines (all players, 25,751 finishes where held parts fed 2+ of the player's later legendaries with different gold): 96.3% finished the one they held the most gold of first. Ties keep heldPartSticky's order."
+ },
  "heldPartSticky": {
   "source": "data",
   "on": true,
