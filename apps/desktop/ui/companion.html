@@ -1926,7 +1926,8 @@
     // The next item against the one you last saw in the shop (seenNext): keeps nextChange up to date
     function noteNext() {
       const g = /** @type {CompGame} */ (game), t = g.t ?? 0, id = nextId % 10000;
-      if (nextId < 0 || g.loading) return;
+      if (g.loading) return;
+      if (nextId < 0) { nextChange = null; return; } // the build is done: nothing is next, so no change to show
       if (seenNext && seenNext.champ !== g.champ) { seenNext = null; nextChange = null; }
       const seeNow = () => { seenNext = { champ: g.champ, id, name: p.next[0]?.name ?? "", input: planIn, label: litLabel(p, id) }; nextChange = null; };
       // the item you saw is made (or, for boots, others are): what comes after it is the plan going on, not a change

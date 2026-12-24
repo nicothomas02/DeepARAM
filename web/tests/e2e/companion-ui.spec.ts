@@ -238,7 +238,7 @@ test.describe("companion screen, read by a pretend player", () => {
   /** Steers the engine's plan in the page, for tests that must not depend on what today's data picks. The bundle's exports
    *  can't be reassigned, so its global is wrapped as it loads. Call it before openCompanion. */
   type Plan = { next: unknown[]; path: unknown[] };
-  type PlanIn = { game: { gold?: number; stats?: number[]; enemies?: { items: number[] }[] } };
+  type PlanIn = { game: { level?: number; stats?: number[]; enemies?: { items: number[] }[] } };
   const steerPlan = (page: Page, steer: (plan: Plan, a: PlanIn) => Plan) => page.addInitScript(`{
     const steer = ${steer.toString()};
     let engine;
@@ -303,6 +303,27 @@ test.describe("companion screen, read by a pretend player", () => {
     await show({ t: 440, ...tahm([3801]) });
     await expect(page.locator("#items .chg")).toHaveCount(0);
     await expect(page.locator("#bchgL")).not.toContainText("Next:");
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  test("a finished build has no change line left over", async ({ page, baseURL }) => {
+    // the build is done (nothing next) while a change is still waiting to be seen: level 18 stands for that here
+    await steerPlan(page, (p, a) => {
+      const w = window as { firstPlan?: Plan };
+      const first = (w.firstPlan ??= p);
+      const [x, y] = first.next;
+      return { ...p, path: first.path, next: a.game.level === 18 ? [] : a.game.level === 10 ? [y, x] : [x, y] };
+    });
+    const errors = await openCompanion(page, baseURL!, true);
+    const show = async (x: object) => {
+      await page.evaluate((y) => (window as unknown as { showGame: (g: unknown) => void }).showGame(y), { champ: "Katarina", skills: [3, 1, 3], kda: [2, 2, 2], headliner: null, allies: [], enemies: [], items: [6672, 3111], stats: [0, 0.9, 25, 0, 0], dead: false, gold: 300, ...x });
+      await settle(page);
+    };
+    await show({ t: 400, level: 9 });
+    await show({ t: 420, level: 10 });
+    await expect(page.locator("#items .chg")).toHaveCount(1);
+    await show({ t: 440, level: 18 });
+    await expect(page.locator("#items .chg")).toHaveCount(0);
     expect(errors, "script errors").toEqual([]);
   });
 
