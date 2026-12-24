@@ -556,6 +556,27 @@ test("Full teams: every champion name fits its tile", async ({ page }) => {
   expect(cut).toEqual([]);
 });
 
+// Nico 2026-12-23: on desktops "Teams like this won 54.4%" wrapped onto two lines beside the games count. At 1280 and
+// 1440 it now sits on one line with the count.
+test("Team shapes: the won line fits on one line on desktops", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop");
+  for (const width of [1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/tier-list?cview=teams");
+    await page.locator(".ft-lists button", { hasText: "Team shapes" }).click();
+    await expect(page.locator(".ts-row").first()).toBeVisible();
+    const lines = await page.locator(".ts-won").evaluateAll((els) =>
+      els.map((e) => {
+        const [won, n] = [...e.querySelectorAll("small")].map((s) => s.getBoundingClientRect());
+        // One line each, side by side.
+        return won.height <= n.height + 1 && Math.abs(won.top - n.top) < 2;
+      }),
+    );
+    expect(lines.length).toBeGreaterThan(0);
+    expect(lines.every(Boolean), String(width)).toBe(true);
+  }
+});
+
 // Nico 2026-12-23: each projected full team opens in the Simulator's 5v5 as Your team (?allies=, an icon link).
 test("Full teams: Simulate this team opens the team as Your team in the 5v5", async ({ page }) => {
   await page.goto("/tier-list?cview=teams");
