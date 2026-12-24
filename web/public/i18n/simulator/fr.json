@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} adversaires, l'un après l'autre",
  "Type a champion": "Tapez un champion",
  "No champion matches": "Aucun champion ne correspond",
- "{name} is already in this fight": "{name} est déjà dans ce combat"
+ "{name} is already in this fight": "{name} est déjà dans ce combat",
+ "Type an item": "Tapez un objet",
+ "Type an augment": "Tapez un augment",
+ "No item matches": "Aucun objet ne correspond",
+ "No augment matches": "Aucun augment ne correspond"
 }

@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} خصوم، واحدًا تلو الآخر",
  "Type a champion": "اكتب اسم بطل",
  "No champion matches": "لا يوجد بطل مطابق",
- "{name} is already in this fight": "{name} موجود بالفعل في هذه المعركة"
+ "{name} is already in this fight": "{name} موجود بالفعل في هذه المعركة",
+ "Type an item": "اكتب اسم عنصر",
+ "Type an augment": "اكتب اسم تعزيز",
+ "No item matches": "لا يوجد عنصر مطابق",
+ "No augment matches": "لا يوجد تعزيز مطابق"
 }

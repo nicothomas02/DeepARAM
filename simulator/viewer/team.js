@@ -163,8 +163,8 @@
       meta = m;
       showFight();
       // Official names in the page's language (the English one kept for type-to-pick).
-      for (const i of m.items) i.name = NAME("items", i.id, i.name);
-      for (const a of m.augments) a.name = NAME("augments", a.id, a.name);
+      for (const i of m.items) { i.en = i.en || i.name; i.name = NAME("items", i.id, i.name); }
+      for (const a of m.augments) { a.en = a.en || a.name; a.name = NAME("augments", a.id, a.name); }
       for (const c of m.champions) { c.en = c.en || c.name; c.name = NAME("champions", c.id, c.name); }
       m.champions.sort((a, b) => a.name.localeCompare(b.name));
       popular.clear();
@@ -180,18 +180,8 @@
     });
   }
 
-  // ---------- picking ----------
-  /** @param {{key: string, name: string}[]} options @param {string | undefined} value @param {string} label @param {boolean} empty */
-  function select(options, value, label, empty) {
-    const s = document.createElement("select");
-    s.setAttribute("aria-label", label);
-    if (empty) s.add(new Option("(empty)", ""));
-    for (const o of options) s.add(new Option(o.name, o.key));
-    s.value = value || "";
-    return s;
-  }
   // ---------- type-to-pick ----------
-  // A champion slot is a text box (Nico 2026-12-23): type a name, in the page's language or English, or a nickname
+  // A champion slot is a text box (Nico 2026-12-23; the change-build panel's items and augments too, below): type a name, in the page's language or English, or a nickname
   // ("mf", "kaisa", "j4"; champion-nicknames.json beside this page, a copy of the site's
   // web/src/data/champion-nicknames.json kept equal by a unit test, so the page has it when served on its own too) and pick
   // from the matches; arrows and Enter, or a tap. An exact name or nickname comes first, then names that start with the
@@ -213,39 +203,48 @@
     if (w.some((x) => x.startsWith(want))) return 1;
     return w.some((x) => x.includes(want)) ? 2 : 3;
   }
-  /** The champions matching what was typed, best first (A to Z within each kind). @param {SimMetaChampion[]} list @param {string} q */
-  function matches(list, q) {
-    const want = fold(q);
-    if (!want) return list.slice();
-    return list.map((c) => ({ c, r: rank(c, want) })).filter((x) => x.r < 3).sort((a, b) => a.r - b.r).map((x) => x.c);
-  }
   let pickerId = 0;
-  /** @param {() => SimMetaChampion[]} list the champions that can be picked, read when the list opens
-   *  @param {string} value @param {string} label @param {(id: string, quiet?: boolean) => void} onPick */
-  function champPicker(list, value, label, onPick) {
+  /** @typedef {{ id: string, name: string, img?: () => HTMLElement }} PickOption */
+  /**
+   * @typedef {object} PickerSetup
+   * @property {() => PickOption[]} list the options, read when the list opens
+   * @property {string} value the picked option's id ("" for none)
+   * @property {string} label
+   * @property {string} placeholder
+   * @property {string} className
+   * @property {(o: PickOption, want: string) => number} rank 0 exact, 1 starts with it, 2 contains it, 3 no match (want
+   *   is folded)
+   * @property {(q: string) => string} none the line shown when nothing matches
+   * @property {string} [empty] an option that empties the slot, offered first while nothing is typed
+   * @property {(id: string, quiet: boolean) => void} onPick quiet: picked on leaving the box
+   */
+  /** A type-to-pick box (role=combobox) and its list of matches: the champion slots, and the items and augments of the
+   *  change-build panel (Nico 2026-12-23, its ten dropdowns). @param {PickerSetup} o */
+  function typePicker(o) {
     const wrap = document.createElement("div");
-    wrap.className = "champ-pick";
+    wrap.className = o.className;
     const input = document.createElement("input");
     const box = document.createElement("ul");
-    const id = "champ-list-" + ++pickerId;
-    const current = champ(value);
-    const shownName = current ? current.name : value;
+    const id = "pick-list-" + ++pickerId;
+    const nameOf = (/** @type {string} */ v) => (v ? (o.list().find((x) => x.id.toLowerCase() === v.toLowerCase()) || { name: v }).name : "");
+    let value = o.value;
+    let shownName = nameOf(value);
     input.type = "text";
     input.value = shownName;
-    input.dataset.id = current ? current.id : value;
+    input.dataset.id = value;
     input.setAttribute("role", "combobox");
-    input.setAttribute("aria-label", label);
+    input.setAttribute("aria-label", o.label);
     input.setAttribute("aria-autocomplete", "list");
     input.setAttribute("aria-expanded", "false");
     input.setAttribute("aria-controls", id);
-    input.setAttribute("placeholder", T("Type a champion"));
+    input.setAttribute("placeholder", o.placeholder);
     input.autocomplete = "off";
     input.spellcheck = false;
     box.id = id;
     box.setAttribute("role", "listbox");
-    box.setAttribute("aria-label", label);
+    box.setAttribute("aria-label", o.label);
     box.hidden = true;
-    /** @type {SimMetaChampion[]} */
+    /** @type {PickOption[]} */
     let shown = [];
     let active = -1;
     const setActive = (/** @type {number} */ n) => {
@@ -255,15 +254,24 @@
       if (li) { input.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({ block: "nearest" }); }
       else input.removeAttribute("aria-activedescendant");
     };
+    /** The options matching what was typed, best first (in list order within each kind). @param {string} q */
+    const matches = (q) => {
+      const want = fold(q);
+      const all = o.list();
+      if (!want) return o.empty && value ? [{ id: "", name: o.empty }, ...all] : all;
+      return all.map((x) => ({ x, r: o.rank(x, want) })).filter((m) => m.r < 3).sort((a, b) => a.r - b.r).map((m) => m.x);
+    };
     const open = (/** @type {string} */ q) => {
-      shown = matches(list(), q);
+      shown = matches(q);
       box.textContent = "";
       shown.forEach((c, k) => {
         const li = document.createElement("li");
         li.id = id + "-" + k;
         li.setAttribute("role", "option");
         li.dataset.id = c.id;
-        li.append(icon(c.id), c.name);
+        if (!c.id) li.className = "clear";
+        if (c.img) li.append(c.img());
+        li.append(c.name);
         // pointerdown keeps the focus in the box, so the tap picks instead of closing the list first.
         li.addEventListener("pointerdown", (e) => e.preventDefault());
         li.addEventListener("click", () => choose(c.id));
@@ -272,10 +280,7 @@
       if (!shown.length) {
         const li = document.createElement("li");
         li.className = "none";
-        // A champion named exactly who plays in another slot: say so (each champion fights once).
-        const want = fold(q);
-        const there = want ? M().champions.find((c) => rank(c, want) === 0) : undefined;
-        li.textContent = there ? T("{name} is already in this fight", { name: there.name }) : T("No champion matches");
+        li.textContent = o.none(q);
         box.append(li);
       }
       box.hidden = false;
@@ -284,12 +289,18 @@
     };
     // Closing forgets the matches, so a later Enter can't pick a dismissed one.
     const close = () => { box.hidden = true; shown = []; active = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
-    const choose = (/** @type {string} */ cid, quiet = false) => {
+    const choose = (/** @type {string} */ pid, quiet = false) => {
       close();
-      if (cid.toLowerCase() === String(input.dataset.id).toLowerCase()) { input.value = shownName; return; }
-      onPick(cid, quiet);
+      if (pid.toLowerCase() === value.toLowerCase()) { input.value = shownName; return; }
+      value = pid;
+      shownName = nameOf(pid);
+      input.value = shownName;
+      input.dataset.id = pid;
+      o.onPick(pid, quiet);
     };
     input.addEventListener("focus", () => { input.select(); open(""); });
+    // A click on the box it already has the focus of (after Escape, or a pick) opens the list again.
+    input.addEventListener("click", () => { if (box.hidden) open(""); });
     input.addEventListener("input", () => open(input.value));
     input.addEventListener("keydown", (e) => {
       // Enter and the arrows belong to the input method (IME) while it is still composing a name.
@@ -312,13 +323,62 @@
     });
     input.addEventListener("blur", () => {
       if (box.hidden) return;
-      // An exact name or nickname typed counts as picked; anything else puts the champion back.
+      // An exact name typed counts as picked; anything else puts the old pick back.
       const want = fold(input.value);
-      const exact = input.value !== shownName && want ? list().find((c) => rank(c, want) === 0) : undefined;
+      const exact = input.value !== shownName && want ? o.list().find((x) => o.rank(x, want) === 0) : undefined;
       if (exact) choose(exact.id, true); else { close(); input.value = shownName; }
     });
     wrap.append(input, box);
     return wrap;
+  }
+  /** A champion slot's box. @param {() => SimMetaChampion[]} list the champions that can be picked, read when the list
+   *  opens @param {string} value @param {string} label @param {(id: string, quiet?: boolean) => void} onPick */
+  function champPicker(list, value, label, onPick) {
+    const current = champ(value);
+    /** @param {SimMetaChampion} c @returns {PickOption} */
+    const opt = (c) => ({ id: c.id, name: c.name, img: () => icon(c.id) });
+    const byId = new Map(M().champions.map((c) => [c.id.toLowerCase(), c]));
+    return typePicker({
+      list: () => list().map(opt),
+      value: current ? current.id : value,
+      label,
+      placeholder: T("Type a champion"),
+      className: "champ-pick",
+      rank: (x, want) => { const c = byId.get(x.id.toLowerCase()); return c ? rank(c, want) : 3; },
+      // A champion named exactly who plays in another slot: say so (each champion fights once).
+      none: (q) => {
+        const want = fold(q);
+        const there = want ? M().champions.find((c) => rank(c, want) === 0) : undefined;
+        return there ? T("{name} is already in this fight", { name: there.name }) : T("No champion matches");
+      },
+      onPick: (id, quiet) => onPick(id, quiet),
+    });
+  }
+  // Items in the change-build panel match by name (the page's language or English) and by the site's item search words
+  // ("bf", "dcap"; item-keywords.json beside this page, a copy of web/src/data/item-keywords.json kept equal by a unit
+  // test); augments by name.
+  // On the site the page's language adds its own words (/i18n/item-keywords/<code>.json, like the site's search).
+  /** @type {Record<string, string>[]} */
+  const itemWords = [];
+  /** @param {string} url */
+  const loadWords = (url) => fetch(url)
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((/** @type {Record<string, string>} */ d) => { if (d) itemWords.push(d); })
+    .catch(() => {});
+  loadWords("item-keywords.json?v=" + (window.REPLAY_VERSION || "0"));
+  if (window.I18N.lang !== "en") loadWords("/i18n/item-keywords/" + window.I18N.lang + ".json");
+  /** An item's search words in every loaded list; Mayhem copies (223031) share the base item's (3031).
+   *  @param {number} id */
+  const wordsOf = (id) => {
+    const k = String(id >= 220000 && id < 230000 ? id - 220000 : id);
+    return itemWords.flatMap((d) => String(d[k] || "").split(";"));
+  };
+  /** @param {string[]} names @param {string[]} words @param {string} want */
+  function rankText(names, words, want) {
+    const n = names.map(fold), w = words.map(fold).filter(Boolean);
+    if (n.includes(want) || w.includes(want)) return 0;
+    if (n.some((x) => x.startsWith(want))) return 1;
+    return n.some((x) => x.includes(want)) || w.some((x) => x.startsWith(want)) ? 2 : 3;
   }
   /** @param {string} id */
   function icon(id) {
@@ -382,33 +442,55 @@
   function gear(side, i, slot, sum) {
     const box = document.createElement("div");
     box.className = "gear";
-    const items = M().items.slice().sort((a, b) => a.name.localeCompare(b.name));
+    const byKey = new Map(M().items.map((x) => [x.key, x]));
+    /** @type {PickOption[]} */
+    const items = M().items.slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => ({ id: x.key, name: x.name }));
     const c = champ(slot.id), pool = new Set((c && c.augments) || []);
     for (const k of slot.augs) pool.add(k);
+    const augByKey = new Map(M().augments.map((x) => [x.key, x]));
+    /** @type {PickOption[]} */
     const augs = M().augments.filter((a) => pool.has(a.key))
-      .map((a) => (a.modeled === false ? { ...a, name: a.name + " " + T("(no effect yet)") } : a))
+      .map((a) => ({ id: a.key, name: a.modeled === false ? a.name + " " + T("(no effect yet)") : a.name }))
       .sort((a, b) => a.name.localeCompare(b.name));
+    // Each box's pick, in order; the slot keeps the filled ones.
+    const itemPicks = slot.items.slice(), augPicks = slot.augs.slice();
     const changed = () => {
-      slot.items = [...box.querySelectorAll("select[data-kind=item]")].map((s) => /** @type {HTMLSelectElement} */ (s).value).filter(Boolean);
-      slot.augs = [...box.querySelectorAll("select[data-kind=aug]")].map((s) => /** @type {HTMLSelectElement} */ (s).value).filter(Boolean);
+      slot.items = itemPicks.filter(Boolean);
+      slot.augs = augPicks.filter(Boolean);
       slot.custom = true;
       summaryText(sum, true);
     };
+    /** @param {PickOption[]} list @param {string[]} picks @param {number} k @param {string} label @param {string} placeholder
+     *  @param {(o: PickOption, want: string) => number} rankOf @param {string} none */
+    const box1 = (list, picks, k, label, placeholder, rankOf, none) =>
+      typePicker({
+        list: () => list,
+        value: picks[k] || "",
+        label,
+        placeholder,
+        className: "type-pick",
+        rank: rankOf,
+        none: () => none,
+        empty: T("(empty)"),
+        onPick: (id) => { picks[k] = id; changed(); },
+      });
     const head = (/** @type {string} */ t) => { const s = document.createElement("span"); s.textContent = t; box.append(s); };
     head(T("Items"));
-    for (let k = 0; k < Math.max(6, slot.items.length); k++) {
-      const s = select(items, slot.items[k], T("Item {n}", { n: k + 1 }), true);
-      s.dataset.kind = "item";
-      s.addEventListener("change", changed);
-      box.append(s);
-    }
+    /** @param {PickOption} o @param {string} want */
+    const itemRank = (o, want) => {
+      const x = byKey.get(o.id);
+      return rankText([o.name, (x && x.en) || o.name], x ? wordsOf(x.id) : [], want);
+    };
+    for (let k = 0; k < Math.max(6, slot.items.length); k++)
+      box.append(box1(items, itemPicks, k, T("Item {n}", { n: k + 1 }), T("Type an item"), itemRank, T("No item matches")));
     head(T("Augments"));
-    for (let k = 0; k < 4; k++) {
-      const s = select(augs, slot.augs[k], T("Augment {n}", { n: k + 1 }), true);
-      s.dataset.kind = "aug";
-      s.addEventListener("change", changed);
-      box.append(s);
-    }
+    /** @param {PickOption} o @param {string} want */
+    const augRank = (o, want) => {
+      const x = augByKey.get(o.id);
+      return rankText([x ? x.name : o.name, (x && x.en) || o.name], [], want);
+    };
+    for (let k = 0; k < 4; k++)
+      box.append(box1(augs, augPicks, k, T("Augment {n}", { n: k + 1 }), T("Type an augment"), augRank, T("No augment matches")));
     const reset = document.createElement("button");
     reset.type = "button";
     reset.textContent = T("Most popular build");

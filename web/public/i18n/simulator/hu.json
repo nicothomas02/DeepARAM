@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} ellenfél, egymás után",
  "Type a champion": "Írj be egy hőst",
  "No champion matches": "Nincs ilyen hős",
- "{name} is already in this fight": "{name} már részt vesz ebben a harcban"
+ "{name} is already in this fight": "{name} már részt vesz ebben a harcban",
+ "Type an item": "Írj be egy tárgyat",
+ "Type an augment": "Írj be egy bővítést",
+ "No item matches": "Nincs ilyen tárgy",
+ "No augment matches": "Nincs ilyen bővítés"
 }

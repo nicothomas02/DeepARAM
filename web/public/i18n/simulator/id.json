@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} lawan, satu demi satu",
  "Type a champion": "Ketik champion",
  "No champion matches": "Tidak ada champion yang cocok",
- "{name} is already in this fight": "{name} sudah ada di pertarungan ini"
+ "{name} is already in this fight": "{name} sudah ada di pertarungan ini",
+ "Type an item": "Ketik item",
+ "Type an augment": "Ketik augment",
+ "No item matches": "Tidak ada item yang cocok",
+ "No augment matches": "Tidak ada augment yang cocok"
 }

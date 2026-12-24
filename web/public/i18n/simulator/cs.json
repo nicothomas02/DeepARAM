@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} soupeřů, jeden po druhém",
  "Type a champion": "Napiš šampiona",
  "No champion matches": "Žádný šampion neodpovídá",
- "{name} is already in this fight": "{name} už v tomto boji je"
+ "{name} is already in this fight": "{name} už v tomto boji je",
+ "Type an item": "Napiš předmět",
+ "Type an augment": "Napiš augment",
+ "No item matches": "Žádný předmět neodpovídá",
+ "No augment matches": "Žádný augment neodpovídá"
 }
