@@ -56,6 +56,8 @@ inline const NumSet STAT_BONUS_IDS{6032};
 inline const NumSet TEAR_ITEMS{3003, 3004, 3119, 2526};
 inline const NumSet CONSUMABLES{2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001};
 inline constexpr double ADAPT = 1205;
+/** holderOptions: at most this many such options at once (TS HOLDER_OPTIONS_MAX). */
+inline constexpr int HOLDER_OPTIONS_MAX = 2;
 inline constexpr double NO_MANA_NO_PROBLEM = 3059;
 inline constexpr double TEAR_OF_THE_GODDESS = 3070;
 /** heldPartSticky: gold of held parts from which their item goes before boots that are Next (as plan HELD_OVER_BOOTS). */
