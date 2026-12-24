@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} Gegner, einer nach dem anderen",
  "Type a champion": "Champion eingeben",
  "No champion matches": "Kein Champion passt",
- "{name} is already in this fight": "{name} ist schon in diesem Kampf"
+ "{name} is already in this fight": "{name} ist schon in diesem Kampf",
+ "Type an item": "Gegenstand eingeben",
+ "Type an augment": "Augment eingeben",
+ "No item matches": "Kein Gegenstand passt",
+ "No augment matches": "Kein Augment passt"
 }

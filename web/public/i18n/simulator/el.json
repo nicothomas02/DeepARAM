@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} αντίπαλοι, ο ένας μετά τον άλλον",
  "Type a champion": "Πληκτρολόγησε έναν πρωταθλητή",
  "No champion matches": "Κανένας πρωταθλητής δεν ταιριάζει",
- "{name} is already in this fight": "Ο/Η {name} είναι ήδη σε αυτή τη μάχη"
+ "{name} is already in this fight": "Ο/Η {name} είναι ήδη σε αυτή τη μάχη",
+ "Type an item": "Πληκτρολόγησε ένα αντικείμενο",
+ "Type an augment": "Πληκτρολόγησε μια βελτίωση",
+ "No item matches": "Κανένα αντικείμενο δεν ταιριάζει",
+ "No augment matches": "Καμία βελτίωση δεν ταιριάζει"
 }

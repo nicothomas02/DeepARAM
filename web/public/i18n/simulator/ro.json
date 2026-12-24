@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} adversari, unul după altul",
  "Type a champion": "Scrie un campion",
  "No champion matches": "Niciun campion nu se potrivește",
- "{name} is already in this fight": "{name} este deja în această luptă"
+ "{name} is already in this fight": "{name} este deja în această luptă",
+ "Type an item": "Scrie un obiect",
+ "Type an augment": "Scrie o augmentare",
+ "No item matches": "Niciun obiect nu se potrivește",
+ "No augment matches": "Nicio augmentare nu se potrivește"
 }

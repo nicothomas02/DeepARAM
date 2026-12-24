@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} đối thủ, lần lượt từng người",
  "Type a champion": "Nhập tên tướng",
  "No champion matches": "Không có tướng nào khớp",
- "{name} is already in this fight": "{name} đã có trong trận này"
+ "{name} is already in this fight": "{name} đã có trong trận này",
+ "Type an item": "Nhập tên trang bị",
+ "Type an augment": "Nhập tên lõi nâng cấp",
+ "No item matches": "Không có trang bị nào khớp",
+ "No augment matches": "Không có lõi nâng cấp nào khớp"
 }

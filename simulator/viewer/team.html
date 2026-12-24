@@ -72,16 +72,16 @@ button:disabled { opacity: .5; cursor: progress; }
 .slot .pick { display: flex; gap: 8px; align-items: center; min-width: 0; }
 .slot .pick select { flex: 1; min-width: 0; }
 /* Type-to-pick champion box (team.js champPicker): looks like the other fields, its matches in a list under it. */
-.champ-pick { position: relative; flex: 1; min-width: 0; }
-.champ-pick input { box-sizing: border-box; width: 100%; font: 500 14px var(--body); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; background: var(--surface); }
-.champ-pick input:hover { background: var(--accent-soft); border-color: var(--accent-line); }
-.champ-pick input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.champ-pick ul { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 16rem; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); }
-.champ-pick li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
-.champ-pick li img { width: 24px; height: 24px; border-radius: 6px; }
-.champ-pick li:hover, .champ-pick li[aria-selected="true"] { background: var(--accent-soft); }
-.champ-pick li.none { color: var(--muted); cursor: default; }
-@media (pointer: coarse) { .champ-pick li { padding: 9px 8px; } }
+.champ-pick, .type-pick { position: relative; flex: 1; min-width: 0; }
+.champ-pick input, .type-pick input { box-sizing: border-box; width: 100%; font: 500 14px var(--body); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; background: var(--surface); }
+.champ-pick input:hover, .type-pick input:hover { background: var(--accent-soft); border-color: var(--accent-line); }
+.champ-pick input:focus, .type-pick input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.champ-pick ul, .type-pick ul { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 16rem; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); }
+.champ-pick li, .type-pick li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
+.champ-pick li img, .type-pick li img { width: 24px; height: 24px; border-radius: 6px; }
+.champ-pick li:hover, .champ-pick li[aria-selected="true"], .type-pick li:hover, .type-pick li[aria-selected="true"] { background: var(--accent-soft); }
+.champ-pick li.none, .type-pick li.none { color: var(--muted); cursor: default; }
+@media (pointer: coarse) { .champ-pick li, .type-pick li { padding: 9px 8px; } }
 .slot .tag { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); flex: none; }
 .slot details { grid-column: 2; font-size: 13px; }
 .slot summary { cursor: pointer; color: var(--muted); font-size: 12.5px; width: fit-content; }
@@ -89,7 +89,10 @@ button:disabled { opacity: .5; cursor: progress; }
 .slot summary b { color: var(--fg); font-weight: 500; }
 .gear { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
 .gear span { grid-column: 1 / -1; font: 500 10.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
-.gear select { font-size: 12px; padding: 4px 6px; min-width: 0; }
+/* The change-build panel's item and augment boxes (team.js typePicker): smaller, "(empty)" first in the list muted. */
+.type-pick input { font-size: 12px; padding: 4px 8px; border-radius: 8px; }
+.type-pick li { font-size: 13px; }
+.type-pick li.clear { color: var(--muted); }
 .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .row .patch { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; }
 /* Icon buttons (2026-12-07, Nico: "less buttons"): the name is in aria-label and the tooltip. */

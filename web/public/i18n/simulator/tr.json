@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} rakip, art arda",
  "Type a champion": "Bir şampiyon yaz",
  "No champion matches": "Eşleşen şampiyon yok",
- "{name} is already in this fight": "{name} zaten bu dövüşte"
+ "{name} is already in this fight": "{name} zaten bu dövüşte",
+ "Type an item": "Bir eşya yaz",
+ "Type an augment": "Bir güçlendirme yaz",
+ "No item matches": "Eşleşen eşya yok",
+ "No augment matches": "Eşleşen güçlendirme yok"
 }

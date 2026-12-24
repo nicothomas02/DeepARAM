@@ -429,11 +429,12 @@ describe("items that transform (best-items sweep 2026-12-07: Tear items were on 
 // Nico 2026-12-11 (card "Let well-played styles (5%+ of games) compete for the page default?": "Yes, if items clearly
 // lead"): a niche or played style with 5%+ of games whose items win clearly more at the same buy slot takes the default.
 describe("a well-played style whose items clearly win more takes the default (styleContender)", () => {
-  // Rakan's enchanter style stopped contending after the 2026-12-12 buy-slot refresh
-  // (Zeke's median slot moved to 2), so this case now follows Galio's AP style.
-  it("Galio's AP style (Riftmaker, Shadowflame, Rabadon's; ~21% of games) is his first tab and Recommended", () => {
-    const p = championPage("Galio")!;
-    expect(p.builds[0].style).toBe("ap");
+  // Rakan's enchanter style stopped contending after the 2026-12-12 buy-slot refresh (Zeke's median slot moved to 2),
+  // and Galio's AP style once his tank card took the live patch's buying order (2026-12-24: Unending Despair before
+  // Warmog's, so his AP items meet other items at the same slot), so this case follows Gnar's tank style.
+  it("Gnar's tank style is his first tab and Recommended", () => {
+    const p = championPage("Gnar")!;
+    expect(p.builds[0].style).toBe("tank");
     expect(p.builds[0].contends).toBe(true);
     expect(p.recommended?.core.items).toEqual(p.builds[0].core.items);
     const t = buildTabStyles(p);
@@ -443,6 +444,17 @@ describe("a well-played style whose items clearly win more takes the default (st
     const p = championPage("Lux")!;
     expect(p.builds[0].style).toBe("ap");
     expect(p.builds.some((b) => b.contends)).toBe(false);
+  });
+  it("a style whose tab scores below the card style's never contends, however its single items lead (Aatrox's tank build)", () => {
+    // Nico's card 2026-12-24 "Add the guard"
+    const p = championPage("Aatrox")!;
+    expect(p.builds.some((b) => b.contends)).toBe(false);
+    for (const alias of ["Aatrox", "Gnar", "Karma", "Shaco"]) {
+      const q = championPage(alias)!;
+      const c = q.builds.find((b) => b.contends);
+      const main = q.builds.find((b) => b.main);
+      if (c && main) expect(c.deepScore, alias).toBeGreaterThanOrEqual(main.deepScore);
+    }
   });
   it("a style whose items its players buy late isn't a style to open with (Zeri: Bloodthirster and Mercurial come 5th in her crit builds)", () => {
     const p = championPage("Zeri")!;

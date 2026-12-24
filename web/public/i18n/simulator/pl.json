@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} przeciwników, jeden po drugim",
  "Type a champion": "Wpisz bohatera",
  "No champion matches": "Żaden bohater nie pasuje",
- "{name} is already in this fight": "{name} już jest w tej walce"
+ "{name} is already in this fight": "{name} już jest w tej walce",
+ "Type an item": "Wpisz przedmiot",
+ "Type an augment": "Wpisz wzmocnienie",
+ "No item matches": "Żaden przedmiot nie pasuje",
+ "No augment matches": "Żadne wzmocnienie nie pasuje"
 }

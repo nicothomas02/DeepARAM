@@ -327,5 +327,9 @@
  "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it.",
  "Type a champion": "Type a champion",
  "No champion matches": "No champion matches",
- "{name} is already in this fight": "{name} is already in this fight"
+ "{name} is already in this fight": "{name} is already in this fight",
+ "Type an item": "Type an item",
+ "Type an augment": "Type an augment",
+ "No item matches": "No item matches",
+ "No augment matches": "No augment matches"
 }
