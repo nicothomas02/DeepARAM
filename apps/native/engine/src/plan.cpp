@@ -2535,7 +2535,7 @@ void PlanRun::next_order() {
       };
       // passed boots stay behind every passed legendary: stale ones go last among the legendaries
       Arr fresh, stale, boots;
-      for (const Val& it : order0) (bootIds.has(iid(it)) ? boots : n + 1 - usual(it) >= 2 ? stale : fresh).push_back(it);
+      for (const Val& it : order0) (bootIds.has(iid(it)) ? boots : finished + 1 - usual(it) >= 2 ? stale : fresh).push_back(it);
       Arr moved = fresh;
       moved.insert(moved.end(), stale.begin(), stale.end());
       moved.insert(moved.end(), boots.begin(), boots.end());

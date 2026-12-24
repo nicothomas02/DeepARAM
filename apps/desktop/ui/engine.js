@@ -41503,7 +41503,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
           const i = String(ownedId(itemId(it.icon)));
           return BUY_SLOT_OWN[champKey(game.champ)]?.[i] ?? BUY_SLOT[i] ?? 9;
         };
-        const stale = order0.filter((it) => !bootIds.has(itemId(it.icon)) && n + 1 - usual(it) >= 2);
+        const stale = order0.filter((it) => !bootIds.has(itemId(it.icon)) && finished + 1 - usual(it) >= 2);
         const moved = [...order0.filter((it) => !stale.includes(it) && !bootIds.has(itemId(it.icon))), ...stale, ...order0.filter((it) => bootIds.has(itemId(it.icon)))];
         if (moved.some((it, i) => it !== order0[i])) {
           order0 = moved;

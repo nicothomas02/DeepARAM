@@ -3903,7 +3903,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // staleSkippedLast (rule text): a passed item now 2+ slots past its usual one goes behind the other passed items
     if (RULES.staleSkippedLast.on) {
       const usual = (it: Named) => { const i = String(ownedId(itemId(it.icon))); return BUY_SLOT_OWN[champKey(game.champ)]?.[i] ?? BUY_SLOT[i] ?? 9; };
-      const stale = order0.filter((it) => !bootIds.has(itemId(it.icon)) && n + 1 - usual(it) >= 2);
+      // the next buy's slot counts every finished Legendary you own (a first buy or the Weapon of Destiny item fills one)
+      const stale = order0.filter((it) => !bootIds.has(itemId(it.icon)) && finished + 1 - usual(it) >= 2);
       // passed boots stay behind every passed legendary (the rule above): stale ones go last among the legendaries
       const moved = [...order0.filter((it) => !stale.includes(it) && !bootIds.has(itemId(it.icon))), ...stale, ...order0.filter((it) => bootIds.has(itemId(it.icon)))];
       if (moved.some((it, i) => it !== order0[i])) { order0 = moved; applied("staleSkippedLast"); }
