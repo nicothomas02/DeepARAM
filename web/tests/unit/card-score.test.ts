@@ -99,6 +99,17 @@ describe("realFullPicks", () => {
     const slots = [{ slot: 4, items: [row([7], 0.1, 50)] }, { slot: 5, items: [row([6], 0.1, 50)] }];
     expect(realFullPicks(core, builds, single, slots, isBoots)?.map((r) => r.items[0])).toEqual([7, 6]);
   });
+  it("orders items bought in the same slot by DeepScore, not by item id (Ardent Censer 3504 and Staff of Flowing Water 6616)", () => {
+    const [ardent, staff] = [row([3504], 0.4, 64), row([6616], 0.3, 70)];
+    const builds = [row([1, 2, 3, 9, 3504, 6616], 0.04, 60)];
+    const ids = (slots: { slot: number; items: ItemRow[] }[] | undefined, one = [ardent, staff]) => realFullPicks(core, builds, one, slots, isBoots)?.map((r) => r.items[0]);
+    expect(ids([{ slot: 5, items: [ardent, staff] }])).toEqual([6616, 3504]);
+    expect(ids(undefined)).toEqual([6616, 3504]);
+    // the better score decides, so the lower id still leads when it earns it
+    expect(ids(undefined, [row([3504], 0.4, 72), staff])).toEqual([3504, 6616]);
+    // the slot still comes before the score
+    expect(ids([{ slot: 5, items: [ardent] }, { slot: 6, items: [staff] }])).toEqual([3504, 6616]);
+  });
   it("returns null when no followed build holds the core", () => {
     expect(realFullPicks(core, [row([1, 2, 8, 9, 4, 5], 0.05, 90)], single, undefined, isBoots)).toBeNull();
   });
