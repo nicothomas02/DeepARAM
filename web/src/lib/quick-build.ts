@@ -119,10 +119,11 @@ export type QuickBuild = {
   richStarts?: { start: Named[]; cost: number }[];
   /** The champion's starts from the page's Starter items list with their DeepScore, best first (Nico 2026-12-24: "can
    *  app show other starting item options in list before buying it in game?"). The apps list the ones you can afford
-   *  under the Start box and say which build item each leads into. Not the starts an Upgrade augment drives
-   *  (augmentStarts has those), nor the estimated boot starts (a few archived players each). patch = the earlier patch
-   *  its numbers are from, when this patch's list doesn't have it. */
-  startOptions?: { start: Named[]; deepScore: number; patch?: string }[];
+   *  under the Start box and say which build item each leads into. augment = its
+   *  buyers mostly took that augment first (Cloth Armor + Chain Vest: Armored Impact), so it's only listed when you did
+   *  too. Not the estimated boot starts (a few archived players each). patch = the earlier patch its numbers are from,
+   *  when this patch's list doesn't have it. */
+  startOptions?: { start: Named[]; deepScore: number; patch?: string; augment?: number }[];
   /** A start too few players buy for a DeepScore, on the champions where it holds up (Nico 2026-12-24: "some low pr high
    *  wr items like guardian's hammer should be considered"): Long Sword + Guardian's Hammer where Hammer's holders win
    *  about as much as Guardian's Blade's or more (data/estimates/guardian_starts.py). ahead = more, beyond noise. */
@@ -323,10 +324,10 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
     return start.length === r.items.length ? [{ start, cost: r.cost }] : [];
   });
   const startOptions = p.starting
-    .filter((r) => !r.augment && !r.estimated && typeof r.deepScore === "number")
+    .filter((r) => !r.estimated && typeof r.deepScore === "number")
     .flatMap((r) => {
       const start = r.items.flatMap((i) => named(i) ?? []);
-      return start.length === r.items.length ? [{ start, deepScore: Math.round(r.deepScore!), ...(r.earlier ? { patch: patchName(r.earlier) } : {}) }] : [];
+      return start.length === r.items.length ? [{ start, deepScore: Math.round(r.deepScore!), ...(r.earlier ? { patch: patchName(r.earlier) } : {}), ...(r.augment ? { augment: r.augment } : {}) }] : [];
     })
     .sort((a, b) => b.deepScore - a.deepScore);
   const hammer = readRepoJson<{ champions: Record<string, { lead: number; margin: number }> }>("data/estimates/guardian_starts.json")

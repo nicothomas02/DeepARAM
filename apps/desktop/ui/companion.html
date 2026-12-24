@@ -2035,17 +2035,20 @@
 
   // The champion's other starts, under the Start box until the first buy (Nico 2026-12-24: "can app show other starting
   // item options in list before buying it in game?"): the ones your gold buys, each with the item of this game's build it
-  // leads into and its DeepScore. The starts that go into the build come first, best score first; the rest are marked
-  // "Other build": a start can win more (Kai'Sa's Ruby Crystal + Sheen) because the players buying it build other items.
+  // leads into and its DeepScore, highest first like the item lists (Nico 2026-12-24: "should still sort by DeepScore
+  // like full items do"). A start whose parts the build doesn't use is marked "Other build" and only gets a row the
+  // build's own starts leave free: a start can win more (Kai'Sa's Ruby Crystal + Sheen) because the players buying it build other items.
+  // A start that wins because of an augment (Cloth Armor + Chain Vest: Armored Impact) is only listed when that augment
+  // is your first.
   const START_ROWS = 5;
   /** @param {any} champ @param {CompNamed[]} shown the Start box's items @param {any} k @param {CompNamed[]} path */
   function startList(champ, shown, k, path) {
     const g = /** @type {CompGame} */ (game);
-    /** @typedef {{ start: CompNamed[], deepScore: number | null, patch?: string, rare?: string }} StartOption */
+    /** @typedef {{ start: CompNamed[], deepScore: number | null, patch?: string, rare?: string, augment?: number }} StartOption */
     /** @type {{ start: CompNamed[], ahead: boolean, than: string } | undefined} */
     const rare = champ.rareStart;
-    // one few players buy (Guardian's Hammer) has no DeepScore: listed only for a build its parts go into, after the
-    // scored ones that do
+    // one few players buy (Guardian's Hammer) has no DeepScore: listed only for a build its parts go into, next to the
+    // start it was compared with (Guardian's Blade): above it when its players win more, else below
     /** @type {StartOption[]} */
     const all = [...(champ.startOptions ?? []), ...(rare ? [{ start: rare.start, deepScore: null, rare: `Few players start it, so it has no DeepScore yet. Players who keep it win ${rare.ahead ? "more than" : "about as often as"} those who keep ${rare.than}` }] : [])];
     if (!all.length || !k?.recipes) return "";
@@ -2062,7 +2065,9 @@
     // before the game hands out the starting gold it reads 0
     const gold = Math.max(g.gold ?? 0, 1400);
     const seen = new Set([key(shown)]);
+    const first = getTaken(g)[0];
     const list = all.flatMap((o) => {
+      if (o.augment && o.augment !== first) return [];
       const id = key(o.start);
       if (seen.has(id) || o.start.reduce((t, x) => t + (rec[base(x)]?.[1] ?? Infinity), 0) > gold) return [];
       seen.add(id);
@@ -2070,10 +2075,13 @@
       const into = need.map((i) => path.find((x) => base(x) === i || uses(base(x), i)));
       const fits = into.every(Boolean);
       return o.rare && !fits ? [] : [{ ...o, fits, into: [...new Set(into.filter((x) => x != null))] }];
-    }).sort((x, y) => Number(y.fits) - Number(x.fits) || (y.deepScore ?? -1) - (x.deepScore ?? -1));
+    }).sort((x, y) => Number(!!y.augment) - Number(!!x.augment) || Number(y.fits) - Number(x.fits) || (y.deepScore ?? -1) - (x.deepScore ?? -1));
+    const twin = rare && Math.max(-1, ...all.filter((o) => o.deepScore != null && !o.augment && o.start.some((x) => x.name === rare.than)).map((o) => o.deepScore ?? -1));
+    /** @param {StartOption} o */
+    const place = (o) => o.deepScore ?? (rare && twin != null && twin >= 0 ? twin + (rare.ahead ? 0.5 : -0.5) : -1);
     // the rare one keeps a row when the list is full
     const top = list.slice(0, START_ROWS), late = list.slice(START_ROWS).find((o) => o.rare);
-    const rows = late ? [...top.slice(0, -1), late] : top;
+    const rows = (late ? [...top.slice(0, -1), late] : top).sort((x, y) => place(y) - place(x));
     if (!rows.length) return "";
     const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
     const own = all.find((o) => key(o.start) === key(shown));
@@ -2081,10 +2089,10 @@
     const line = (o) => {
       const names = o.start.map((x) => x.name).join(" + ");
       const to = o.into.map((x) => x.name).join(" and ");
-      const why = !o.fits ? "Its parts go into items this build doesn't buy" : to ? `Builds into ${to}` : "Works with any build: sell it later";
-      return `<li class="rk${o.fits ? "" : " other"}" title="${esc(`${names}: ${why}\n${o.deepScore == null ? o.rare : `DeepScore ${o.deepScore} (${deepTier(o.deepScore)}) as a start on ${champ.name ?? "this champion"} (50 is average)${o.patch ? `, from patch ${o.patch}` : ""}`}${own?.deepScore != null ? `. The start above: ${own.deepScore}` : ""}`)}"><span class="sti">${o.start.map((x) => `<img class="ii" src="${src(x.icon)}" alt="" data-drop>`).join("")}</span><span class="nm">${esc(names)}</span>${!o.fits ? `<em class="tg old">Other build</em>` : to ? `<span class="to">→${o.into.map((x) => `<img class="ii" src="${src(x.icon)}" alt="" data-drop>`).join("")}</span>` : ""}${o.deepScore == null ? `<em class="tg old">Rare</em>` : `<span class="ds ${tierCls(o.deepScore)}">${o.deepScore}</span>`}</li>`;
+      const why = o.augment ? "Works with your first augment" : !o.fits ? "Its parts go into items this build doesn't buy" : to ? `Builds into ${to}` : "Works with any build: sell it later";
+      return `<li class="rk${o.augment ? " aug" : o.fits ? "" : " other"}" title="${esc(`${names}: ${why}\n${o.deepScore == null ? o.rare : `DeepScore ${o.deepScore} (${deepTier(o.deepScore)}) as a start on ${champ.name ?? "this champion"} (50 is average)${o.patch ? `, from patch ${o.patch}` : ""}`}${own?.deepScore != null ? `. The start above: ${own.deepScore}` : ""}`)}"><span class="sti">${o.start.map((x) => `<img class="ii" src="${src(x.icon)}" alt="" data-drop>`).join("")}</span><span class="nm">${esc(names)}</span>${o.augment ? `<em class="tg">Your augment</em>` : !o.fits ? `<em class="tg old">Other build</em>` : to ? `<span class="to">→${o.into.map((x) => `<img class="ii" src="${src(x.icon)}" alt="" data-drop>`).join("")}</span>` : ""}${o.deepScore == null ? `<em class="tg old">Rare</em>` : `<span class="ds ${tierCls(o.deepScore)}">${o.deepScore}</span>`}</li>`;
     };
-    return `<div class="rank starts"><div class="rankh" title="Other ways to spend your starting gold. First the ones whose parts go into your build, best DeepScore first; the arrow shows the item they build into.">Other starts</div><ol>${rows.map(line).join("")}</ol></div>`;
+    return `<div class="rank starts"><div class="rankh" title="Other ways to spend your starting gold. Best DeepScore first; the arrow shows the item of your build they go into.">Other starts</div><ol>${rows.map(line).join("")}</ol></div>`;
   }
 
   // The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the

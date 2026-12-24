@@ -44,17 +44,22 @@ describe("overlay.json", async () => {
 
   it("lists the champion's other starts, best DeepScore first, without win rates", () => {
     // Nico 2026-12-24: "can app show other starting item options in list before buying it in game?"
-    const all = body.champions as (Champ & { startOptions?: { start: { name: string; icon: string | null }[]; deepScore: number; patch?: string }[] })[];
+    const all = body.champions as (Champ & { startOptions?: { start: { name: string; icon: string | null }[]; deepScore: number; patch?: string; augment?: number }[] })[];
     expect(all.filter((c) => (c.startOptions?.length ?? 0) > 1).length, "champions with a choice of starts").toBeGreaterThan(130);
     for (const c of all) {
       const ds = (c.startOptions ?? []).map((o) => o.deepScore);
       expect(ds, c.id).toEqual([...ds].sort((a, b) => b - a));
       for (const o of c.startOptions ?? []) {
-        expect(Object.keys(o).filter((k) => !["start", "deepScore", "patch"].includes(k)), c.id).toEqual([]);
+        expect(Object.keys(o).filter((k) => !["start", "deepScore", "patch", "augment"].includes(k)), c.id).toEqual([]);
         expect(o.start.length, c.id).toBeGreaterThan(0);
         for (const x of o.start) expect(x.icon, `${c.id} ${x.name}`).toBeTruthy();
       }
     }
+    // A start that wins because of an augment says which, so the app can keep it out until you hold it: Cloth Armor +
+    // Chain Vest is Armored Impact's (research/starts-2026-12-24)
+    const armor = all.flatMap((c) => (c.startOptions ?? []).filter((o) => o.start.map((x) => x.name).sort().join() === "Chain Vest,Cloth Armor").map((o) => o.augment));
+    expect(armor.length).toBeGreaterThan(10);
+    expect(armor.filter((a) => a === 3049).length / armor.length, "armor starts marked as Armored Impact's").toBeGreaterThan(0.9);
     // Guardian's Hammer, too rarely bought for a DeepScore, only where its holders keep up with Guardian's Blade's
     // ("Think some low pr high wr items like guardian's hammer should be considered"), and without the numbers
     const rare = (body.champions as (Champ & { rareStart?: { start: { name: string; icon: string | null }[]; ahead: boolean; than: string } })[]).filter((c) => c.rareStart);
