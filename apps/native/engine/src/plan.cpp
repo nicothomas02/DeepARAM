@@ -3073,6 +3073,40 @@ void PlanRun::swap_list() {
       pointers.push_back(Val::obj({{"item", it}, {"why", it.get("why")}, {"replaces", r}, {"label", Val(situation_label(it.get("when")))}}));
     }
   }
+  // apShieldNote: Serpent's Fang as an option on an AP build against very heavy shields nobody else cuts (rule text).
+  // Next to any other option, since it answers its own case; the planned item stays Next.
+  if (rule("apShieldNote") && recipe(SERPENTS_FANG).truthy() && !owned.has(SERPENTS_FANG)) {
+    bool held = false;
+    for (const Val& a : each(game.get("allies")))
+      for (const Val& i : each(a.get("items"))) if (ANTI_SHIELD.has(base(i.num()))) held = true;
+    for (const Val& it : path) if (ANTI_SHIELD.has(owned_id(iid(it)))) held = true;
+    for (const Val& x : swaps) if (ANTI_SHIELD.has(owned_id(iid(x.get("item"))))) held = true;
+    for (const Val& x : pointers) if (ANTI_SHIELD.has(owned_id(iid(x.get("item"))))) held = true;
+    double nAp = 0, nAd = 0;
+    for (const Val& it : path) {
+      bool ap = false, ad = false;
+      for (const Val& t : each(k.get("items").get(js::num_str(owned_id(iid(it)))))) {
+        if (t.is_str() && t.str() == "ap") ap = true;
+        if (t.is_str() && t.str() == "ad") ad = true;
+      }
+      if (ap && !ad) nAp += 1;
+      if (ad && !ap) nAd += 1;
+    }
+    const double shielders = shield_note_count(game.get("enemies"), fit);
+    const bool candles = headliner_key(game.get("headliner")) == "lailusion";
+    bool clash = false;
+    for (double o : owned.list()) if (rules.clash(o, SERPENTS_FANG)) clash = true;
+    if (!held && !clash && nAp >= 2 && nAp > nAd && (candles || shielders >= AP_SHIELD_NOTE_MIN)) {
+      const Val r = target(SERPENTS_FANG, claimed);
+      if (r.truthy() && !is_owned(r)) {
+        const std::string whyv = (candles ? std::string("La Ilusion: candles shield the enemy team") : js::num_str(shielders) + " enemies shield themselves or allies")
+          + ", and no teammate has Serpent's Fang (projected).";
+        const Val item = Val::obj({{"name", recipe(SERPENTS_FANG).get(0)}, {"icon", Val(prefix_of(path) + js::num_str(220000 + SERPENTS_FANG) + ".png")}});
+        pointers.push_back(Val::obj({{"item", item}, {"why", Val(whyv)}, {"replaces", r}, {"label", Val(situation_label(Val("Vs shields")))}, {"offType", Val(true)}}));
+        applied("apShieldNote");
+      }
+    }
+  }
   swapClaimed = claimed;
   swapOrdered = ordered;
   // the rule only counts when the moved pen item is in the path the player sees

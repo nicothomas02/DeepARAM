@@ -1540,9 +1540,9 @@
     const buildType = nAp >= nAd + 2 ? "ap" : nAd >= nAp + 2 ? "ad" : "";
     const manaless = (k?.manaless ?? []).some((c) => String(c).toLowerCase() === String(game?.champ ?? "").toLowerCase());
     const subs = /** @type {number[][]} */ (k?.substitutes ?? []);
-    /** @param {number} id */
-    const fitsBuild = (id) => {
-      if (buildType && pureOf(id) && pureOf(id) !== buildType) return false;
+    /** @param {number} id @param {boolean} [offType] */
+    const fitsBuild = (id, offType = false) => {
+      if (!offType && buildType && pureOf(id) && pureOf(id) !== buildType) return false;
       if (manaless && tagsOf(id).includes("mana")) return false;
       const others = planned.filter((o) => o !== optNext && o !== id);
       if (ruleSet && others.some((o) => ruleSet.clash(o, id) || ruleSet.substitute(o, id))) return false;
@@ -1558,14 +1558,14 @@
     const buildRow = !planStyle || (styleBuild && styleBuild === champBuilds[0]) ? champ : styleBuild;
     /** @type {CompNamed[]} */
     const nextRanked = [];
-    /** @param {CompNamed | null | undefined} x */
-    const addOpt = (x) => {
+    /** @param {CompNamed | null | undefined} x @param {boolean} [offType] an option of the other damage type on purpose (engine apShieldNote) */
+    const addOpt = (x, offType = false) => {
       if (!x?.icon || nextRanked.length >= 6) return;
       const id = itemId(x.icon) % 10000;
       if (nextRanked.some((o) => itemId(o.icon ?? "") % 10000 === id)) return;
       if (nextRanked.length && (pathIds.has(id) || owned.has(id) || (hasBoots && bootIds.has(id)))) return;
       if (nextRanked.length && ruleSet && [...owned].some((o) => ruleSet.clash(o, id))) return;
-      if (nextRanked.length && !fitsBuild(id)) return;
+      if (nextRanked.length && !fitsBuild(id, offType)) return;
       nextRanked.push(x);
     };
     // After a full build (engine fullBuildSwap, Nico 2026-12-13: "recommend item changes even after full build"), Next
@@ -1578,7 +1578,7 @@
     else if (p.next[0]?.icon) {
       addOpt(p.next[0]);
       for (const x of p.nextAlts ?? []) addOpt(x);
-      for (const x of p.pointers ?? []) addOpt(x.item);
+      for (const x of p.pointers ?? []) addOpt(x.item, !!x.offType);
       for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item" && k?.recipes?.[b.id % 10000]) addOpt({ name: k.recipes[b.id % 10000][0], icon: `${iconPrefix ?? ""}${b.id < 10000 ? 220000 + b.id : b.id}.png` });
       // in the site's own order for this champion (its later items), not raw DeepScore: a rare item's high score
       // on a few games would otherwise jump ahead (Infinity Edge on AP Akali in the preview).
