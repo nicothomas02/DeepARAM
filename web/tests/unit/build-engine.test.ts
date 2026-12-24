@@ -2576,6 +2576,39 @@ describe("crit cap (critCap)", () => {
     expect(capped.rules).not.toContain("critOvercapData");
   });
 
+  it("past 100% live crit, a 4th crit item needs the champion's own full builds (critFourthData: Ashe gives way, Zeri keeps)", async () => {
+    // Ashe's 4-crit full builds are too few to back a 4th crit item, and her real games tie Infinity Edge with Blade of the
+    // Ruined King (no clear lead), so only critFourthData swaps the Infinity Edge the overcap table keeps
+    const { plan, clearLead, critFourthBacked, RULES } = await import("@/lib/engine/build-engine");
+    expect(clearLead("Ashe", 3153, 3031)).toBe(false);
+    expect(critFourthBacked("Ashe")).toBe(false);
+    expect(critFourthBacked("Zeri")).toBe(true);
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "Ashe",
+      skills: ["Q", "W", "E"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }, { name: "Runaan's Hurricane", icon: icon(3085) }],
+      laterSlots: [{ slot: 1, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70 }, { name: "Blade of The Ruined King", icon: icon(3153), deepScore: 68 }] }],
+    };
+    const kinds = {
+      champions: { Ashe: 0.1 },
+      items: { "3031": ["ad", "crit"], "3032": ["ad", "crit", "as"], "3085": ["ad", "crit", "as", "onhit"], "3153": ["ad", "as", "onhit"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3085": ["Runaan's Hurricane", 2650, []], "3153": ["Blade of The Ruined King", 3200, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    const at = () => plan({ champ, kinds, picks: null, fit: null, game: { champ: "Ashe", items: [3006, 3032, 3085], stats: [1, 1.5, 0], level: 16 }, taken: [] } as never);
+    const on = at();
+    expect(on.path.map((x) => x.name)).toContain("Blade of The Ruined King");
+    expect(on.path.map((x) => x.name)).not.toContain("Infinity Edge");
+    expect(on.rules).toContain("critFourthData");
+    RULES.critFourthData.on = false;
+    try {
+      expect(at().path.map((x) => x.name)).toContain("Infinity Edge");
+    } finally {
+      RULES.critFourthData.on = true;
+    }
+  });
+
   it("looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)", async () => {
     const { plan } = await import("@/lib/engine/build-engine");
     const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
