@@ -3151,6 +3151,8 @@ void PlanRun::situ() {
     inPath.erase(iid(bootsNow));
     inPath.add(iid(bootsWas));
     beatsWhy.erase(bootsNow);
+    // they keep the turn in the buy order that the replacement had
+    if (const double* turn = order.find(iid(bootsNow))) { const double at = *turn; order.set(iid(bootsWas), at); }
     bootsNow.set("name", bootsWas.get("name"));
     bootsNow.set("icon", bootsWas.get("icon"));
     break;

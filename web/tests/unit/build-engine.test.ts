@@ -1895,6 +1895,7 @@ describe("build engine", () => {
     const on = run(mundo, [3049], [], ap), off = run(mundo, [3049], [], ap, false);
     expect(boots(on)).toEqual([3111]);
     expect(on.swaps.map((s) => s.item.name)).toEqual(off.swaps.map((s) => s.item.name));
+    expect(on.next.map((x) => x.name)).toEqual(off.next.map((x) => x.name)); // and keep their turn in the buy order
   }, 60_000);
 
   it("a close item call never breaks up a held quest's set (Sett's own Titanic Hydra with Ultra Hydra)", async () => {

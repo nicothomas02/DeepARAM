@@ -4273,6 +4273,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     inPath.delete(itemId(bootsWas.it.icon));
     inPath.add(itemId(bootsWas.was.icon));
     beatsWhy.delete(bootsWas.it);
+    // they keep the turn in the buy order that the replacement had
+    const turn = order.get(itemId(bootsWas.it.icon));
+    if (turn !== undefined) order.set(itemId(bootsWas.was.icon), turn);
     Object.assign(bootsWas.it, { name: bootsWas.was.name, icon: bootsWas.was.icon });
   }
   // Headliners that feed one situation (headlinerItems): candle shields (La Ilusion) and stronger health relics (Cafe

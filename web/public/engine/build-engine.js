@@ -41849,6 +41849,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       inPath.delete(itemId(bootsWas.it.icon));
       inPath.add(itemId(bootsWas.was.icon));
       beatsWhy.delete(bootsWas.it);
+      const turn = order.get(itemId(bootsWas.it.icon));
+      if (turn !== void 0) order.set(itemId(bootsWas.was.icon), turn);
       Object.assign(bootsWas.it, { name: bootsWas.was.name, icon: bootsWas.was.icon });
     }
     const hlWhy = { lailusion: ["Vs shields", "La Ilusion: candles shield the enemy team."], cafecuties: ["Vs healing", "Cafe Cuties: health relics heal more."] };
