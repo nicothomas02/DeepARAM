@@ -41,7 +41,8 @@ for s in swaps["rows"]:
     if not aug or not s["out"] or len(s["out"]) != len(s["in"]):
         skipped += 1
         continue
-    have, usual = {r[0]: r for r in aug}, {r[0]: r for r in c["base"]}
+    # the engine's swaps name base ids, the raw tables Mayhem's copies (Hubris 126697)
+    have, usual = {r[0] % 10000: r for r in aug}, {r[0] % 10000: r for r in c["base"]}
     for old, new in zip(s["out"], s["in"]):
         if old not in have or new not in have or old not in usual or new not in usual:
             skipped += 1
