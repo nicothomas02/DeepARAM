@@ -941,7 +941,9 @@
     const ch = buildsNow.champions?.find((/** @type {{ id: string }} */ c) => c.id.toLowerCase() === String(game?.champ ?? "").toLowerCase());
     return E.destinyBoundPoints(ch, game.items ?? [], kindsNow);
   };
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}), destinyBound: destinyBound() });
+  // the bound-item points the shown ranking used: a different Legendary moved into the first slot re-ranks (showGame)
+  let rankedBound = 0;
+  const rankAugments = (d, ck, taken, tier) => { rankedBound = destinyBound(); return E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}), destinyBound: rankedBound }); };
   // HEARTSTEEL stickers on the cards on offer, read off the screen ({augment id: band member}, Nico 2026-12-11: the app
   // had never read them), and their estimated value in points for the ranking (engine heartsteelStickers, stickerValue).
   /** @type {Record<string, string>} */
@@ -2206,6 +2208,8 @@
       x.champ.toLowerCase() === "ornn" && !x.dead && (x.t ?? 0) >= 60 && (x.t ?? 0) - forgedAt >= 120 && Math.round((x.gold ?? 0) / 100)]);
     const wod = offer.includes(WOD);
     if (setOffer(g.offer)) renderAugments();
+    // Weapon of Destiny on offer and the item it would bind changed (a Legendary bought, sold or moved into slot 1)
+    else if (offer.includes(WOD) && destinyBound() !== rankedBound) renderAugments();
     if (!prev || key(prev) !== key(g) || wod !== offer.includes(WOD)) renderItems();
     // Before the first buy, extra gold (the Debonair headliner pays gold per augment pick) can change the start.
     if (!bought(g) && prev && Math.round((prev.gold ?? 0) / 50) !== Math.round((g.gold ?? 0) / 50)) renderItems();
