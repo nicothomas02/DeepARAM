@@ -1353,17 +1353,19 @@ describe("build engine", () => {
     expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(gives);
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
-    // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
-    // (+11.5%) while Infinity Edge and the card's other crit items after it stay (since the 2026-12-11 "Data first" card
-    // swaps her card has Statikk Shiv for Lord Dominik's)
-    const yunara = champs.find((x) => x.id === "Yunara")!;
-    const yp = (taken: number[], stats?: number[]) => plan({ champ: yunara, kinds: k, picks: p0, fit: null, game: { champ: "Yunara", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
-    const yBase = yp([]), yCap = yp([1047], [0.5]);
+    // Every crit item competes, not only the last (Nico 2026-11-28): Zeri's Runaan's (3rd) gives way to Blade of the
+    // Ruined King while Infinity Edge and the card's other crit items after it stay (Yunara was this case until the
+    // 2026-12-24 card swaps put Hexoptics C44 in her Runaan's place, research/card-slots/new-swaps; Zeri's card has
+    // Hexoptics for Lord Dominik's since then)
+    const zeri = champs.find((x) => x.id === "Zeri")!;
+    const zp = (taken: number[], stats?: number[]) => plan({ champ: zeri, kinds: k, picks: p0, fit: null, game: { champ: "Zeri", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
+    const yBase = zp([]), yCap = zp([1047], [0.5]);
     expect(yBase).toContain(3085);
     expect(yCap).not.toContain(3085);
     const yCrit = yBase.filter((i) => i !== 3085 && (k.items[String(i)] ?? []).includes("crit"));
     expect(yCrit).toContain(3031);
-    expect(yCap).toEqual(expect.arrayContaining([6672, ...yCrit]));
+    expect(yBase.indexOf(3085)).toBeLessThan(yBase.indexOf(3031));
+    expect(yCap).toEqual(expect.arrayContaining([3153, ...yCrit]));
   }, 30_000);
 
   it("Aurora with Ethereal Weapon follows the generic rules, no owner pick: Lich Bane, not Nashor's Tooth (Nico 2026-11-30)", async () => {
