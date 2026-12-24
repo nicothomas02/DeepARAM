@@ -3648,8 +3648,10 @@ void PlanRun::tips_part() {
     for (const Val& it : path) if (!is_owned(it)) toBuild += part_cost(Val(iid(it)));
     toBuild = std::max(0.0, toBuild - have0 - fullSwapRefund);
     const double spend = gold + gpm * left;
-    const double perGold = ((std::max(0.0, vals.size() > 4 ? vals[4] : 0.0) / 1000) * std::min(toBuild, spend) +
-                            (std::max(0.0, vals[3]) / 750) * std::max(0.0, spend - toBuild)) / gpm;
+    // gold toward an item never counts for less than the same gold in Stat Bonuses (as build-engine.ts)
+    const double anvilRate = std::max(0.0, vals[3]) / 750;
+    const double perGold = (std::max((vals.size() > 4 ? vals[4] : 0.0) / 1000, anvilRate) * std::min(toBuild, spend) +
+                            anvilRate * std::max(0.0, spend - toBuild)) / gpm;
     const bool done = toBuild <= gold;
     const std::vector<double> pick = done ? consumable_pick(vals, left, gold - spent, running, perGold, 0)
                                      : vals.size() > 4 ? consumable_pick(vals, left, gold, running, perGold, perGold)
