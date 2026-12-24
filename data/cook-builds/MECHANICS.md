@@ -259,10 +259,6 @@ stray tag; check the wiki text when a tag decides the build.
 - **Guinsoo's Rageblade on Braum:** the phantom hit adds a Concussive Blows stack, so he stuns in 3 attacks (Nico).
 - **Kog'Maw:** Navori refunds W, but it's likely only good with Vulnerability, which lets W damage crit. He
   usually builds AP on-hit (Nico).
-- **Sword of Blossoming Dawn + Purist - Caster:** the Sword's attack speed from heal and shield power becomes ability
-  haste like all bonus attack speed (augment text: all bonus attack speed). With the augment the Sword does +3.4 /
-  +3.3 points better than its parts add up to (16.23 / 16.24), positive on all 11 enchanters. Not checked on a stat
-  sheet (timelines show haste as 0).
 
 ## Data limits
 
