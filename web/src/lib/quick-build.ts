@@ -125,8 +125,9 @@ export type QuickBuild = {
    *  under the Start box and say which build item each leads into. augment = its
    *  buyers mostly took that augment first (Cloth Armor + Chain Vest: Armored Impact), so it's only listed when you did
    *  too. Not the estimated boot starts (a few archived players each). patch = the earlier patch its numbers are from,
-   *  when this patch's list doesn't have it. */
-  startOptions?: { start: Named[]; deepScore: number; patch?: string; augment?: number }[];
+   *  when this patch's list doesn't have it. to = the first Legendary nearly all its buyers finish, whatever its parts
+   *  could build into (data/estimates/start_leads.py; Dagger + Vampiric Scepter: Blade of the Ruined King). */
+  startOptions?: { start: Named[]; deepScore: number; patch?: string; augment?: number; to?: Named }[];
   /** A start too few players buy for a DeepScore, on the champions where it holds up (Nico 2026-12-24: "some low pr high
    *  wr items like guardian's hammer should be considered"): Long Sword + Guardian's Hammer where Hammer's holders win
    *  about as much as Guardian's Blade's or more (data/estimates/guardian_starts.py). ahead = more, beyond noise. */
@@ -196,6 +197,9 @@ function slotTie(best: ItemRow, r: ItemRow): boolean {
 }
 
 const LONG_SWORD = 1036, GUARDIANS_BLADE = 3177, GUARDIANS_HAMMER = 3184;
+/** Health Potion and Refillable Potion: a start with one is the same start. */
+const START_POTIONS = [2003, 2031];
+
 /** A shop item by id, whether or not the champion's own lists have it. */
 const rareItem = (id: number): Named | null => {
   const x = inMayhem(id) ? item(id) : undefined;
@@ -326,11 +330,17 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
     const start = r.items.flatMap((i) => named(i) ?? []);
     return start.length === r.items.length ? [{ start, cost: r.cost }] : [];
   });
+  const agreed = readRepoJson<{ starts: [number[], number, number, number][] }>("data/estimates/start_leads.json")?.starts ?? [];
+  const bought = (items: number[]) => [...new Set(items.filter((i) => !START_POTIONS.includes(i % 10000)).map((i) => i % 10000))].sort((a, b) => a - b).join();
+  const leadsTo = (items: number[]): Named | null => {
+    const hit = agreed.find(([start]) => bought(start) === bought(items));
+    return hit ? rareItem(hit[1]) : null;
+  };
   const startOptions = p.starting
     .filter((r) => !r.estimated && typeof r.deepScore === "number")
     .flatMap((r) => {
       const start = r.items.flatMap((i) => named(i) ?? []);
-      return start.length === r.items.length ? [{ start, deepScore: Math.round(r.deepScore!), ...(r.earlier ? { patch: patchName(r.earlier) } : {}), ...(r.augment ? { augment: r.augment } : {}) }] : [];
+      return start.length === r.items.length ? [{ start, deepScore: Math.round(r.deepScore!), ...(r.earlier ? { patch: patchName(r.earlier) } : {}), ...(r.augment ? { augment: r.augment } : {}), ...(leadsTo(r.items) ? { to: leadsTo(r.items)! } : {}) }] : [];
     })
     .sort((a, b) => b.deepScore - a.deepScore);
   const hammer = readRepoJson<{ champions: Record<string, { lead: number; margin: number }> }>("data/estimates/guardian_starts.json")

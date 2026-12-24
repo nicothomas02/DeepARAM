@@ -277,6 +277,12 @@ test.describe("companion screen, read by a pretend player", () => {
     const at = rows.findIndex((r) => r.name.includes("Guardian's Hammer")), blade = rows.findIndex((r) => r.name === "Long Sword + Guardian's Blade");
     expect(at, "Guardian's Hammer listed").toBeGreaterThanOrEqual(0);
     if (blade >= 0) expect(at, "Hammer right above Blade").toBe(blade - 1);
+    // a start nearly all its buyers take into an item outside this build says so, and which item
+    const blade3153 = page.locator("#items .starts .rk", { hasText: "Dagger + Vampiric Scepter" });
+    if (await blade3153.count() && !(await page.locator("#items .path img").evaluateAll((els) => els.some((e) => /3153\.png/.test((e as HTMLImageElement).src))))) {
+      await expect(blade3153).toContainText("Other build");
+      await expect(blade3153.locator(".to img")).toHaveAttribute("src", /3153\.png/);
+    }
     // a start that wins because of an augment only shows when that augment is the first (Thresh's Cloth Armor + Chain
     // Vest with Armored Impact)
     for (const first of [[], [3049]]) {

@@ -44,16 +44,24 @@ describe("overlay.json", async () => {
 
   it("lists the champion's other starts, best DeepScore first, without win rates", () => {
     // Nico 2026-12-24: "can app show other starting item options in list before buying it in game?"
-    const all = body.champions as (Champ & { startOptions?: { start: { name: string; icon: string | null }[]; deepScore: number; patch?: string; augment?: number }[] })[];
+    const all = body.champions as (Champ & { startOptions?: { start: { name: string; icon: string | null }[]; deepScore: number; patch?: string; augment?: number; to?: { name: string; icon: string | null } }[] })[];
     expect(all.filter((c) => (c.startOptions?.length ?? 0) > 1).length, "champions with a choice of starts").toBeGreaterThan(130);
     for (const c of all) {
       const ds = (c.startOptions ?? []).map((o) => o.deepScore);
       expect(ds, c.id).toEqual([...ds].sort((a, b) => b - a));
       for (const o of c.startOptions ?? []) {
-        expect(Object.keys(o).filter((k) => !["start", "deepScore", "patch", "augment"].includes(k)), c.id).toEqual([]);
+        expect(Object.keys(o).filter((k) => !["start", "deepScore", "patch", "augment", "to"].includes(k)), c.id).toEqual([]);
         expect(o.start.length, c.id).toBeGreaterThan(0);
         for (const x of o.start) expect(x.icon, `${c.id} ${x.name}`).toBeTruthy();
       }
+    }
+    // Where nearly all of a start's buyers finish the same item first, it says which (Nico 2026-12-24, Jinx's list: the arrow
+    // sent Dagger + Vampiric Scepter to Yun Tal; its buyers build Blade of the Ruined King)
+    const scepter = all.flatMap((c) => (c.startOptions ?? []).filter((o) => o.start.map((x) => x.name).sort().join() === "Dagger,Vampiric Scepter").map((o) => o.to));
+    expect(scepter.length).toBeGreaterThan(5);
+    for (const to of scepter) {
+      expect(to?.name).toMatch(/Ruined King/);
+      expect(to?.icon).toBeTruthy();
     }
     // A start that wins because of an augment says which, so the app can keep it out until you hold it: Cloth Armor +
     // Chain Vest is Armored Impact's (research/starts-2026-12-24)
