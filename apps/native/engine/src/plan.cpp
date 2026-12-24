@@ -2121,7 +2121,7 @@ void PlanRun::holder_items() {
       const std::string pt = pure(id);
       auto n = [&](const std::string& t) { double c = 0; for (double b : ids) if (pure(b) == t) c++; return c; };
       if (own_item(id) || !kit_basic(id) || (!converting && !pt.empty() && n(pt == "ap" ? "ad" : "ap") > n(pt))) continue;
-      if (includes(ids, id) || owned.has(id) || !recipe(id).truthy() || clash_any(owned.list(), id) || (sealed && dead_kind(tags(id)))) continue;
+      if (includes(ids, id) || owned.has(id) || !recipe(id).truthy() || clash_any(owned.list(), id) || (sealed && dead_kind(tags(id))) || crit_blocked(id)) continue;
       RefSet claimed = claimed_items();
       for (const auto& r : adopted) claimed.add(r.item);
       if (destined.truthy()) claimed.add(destined);

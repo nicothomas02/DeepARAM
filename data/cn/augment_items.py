@@ -113,6 +113,7 @@ def holder_styles(raw):
         base = {r[0]: r for r in merged(c["base"])}
 
         def core(rows, items):
+            items = [base_id(i) for i in items]  # archetype cores can name Mayhem ids (Rengar's Hubris 126697)
             got = [rows[i] for i in items if i in rows]
             if len(got) < 2:
                 return None
