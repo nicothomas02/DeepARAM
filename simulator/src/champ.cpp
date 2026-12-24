@@ -1784,6 +1784,7 @@ private:
     bool ranged_ = false, noUlt_ = false, ultOnlyHaste_ = false, hasDash_ = false, hasImmobilize_ = false;
     bool inMark_ = false, rWindowTrue_ = false, windowPending_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
+    int attackShots_ = 0;  // projectiles past the first in each attack while an attack buff fires several (buff "shots")
     bool swordMelee_ = false;  // Draw Your Sword made a ranged kit melee
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
     double lowHealPerSec_ = 0, lowHealUntil_ = -1;  // Dawnbringer's Resolve's heal over low_heal_over seconds
@@ -6100,7 +6101,14 @@ private:
             nailNext_ = t_ + cooldownOf(na);
         }
         if (t_ < nailUntil_ && e->alive) {
-            ++e->nails;
+            // A Nail per projectile: an attack buff that fires several (Ashe's Q flurry of 5 arrows, Zeri's Overcharged
+            // Burst Fire of 3 rounds; Nico in game 12-24: each arrow and each round plants one). Where attacks are
+            // also an ability cast every few attacks (Zeri's Q), only those casts fire the burst; the attacks woven
+            // between fire one.
+            int shots = 1 + attackShots_;
+            for (const auto& ab : ch_.abilities)
+                if (ab.castEveryAttacks > 0 && attackCastN_ % ab.castEveryAttacks != 0) shots = 1;
+            e->nails += shots;
             if (e->nails * FX("nail_dmg") * physMultOf(*e) >= e->hp) detonateNails(e);
         }
         if (crit && FX("crit_onhit_extra") > 0) onHitAgain(e, FX("crit_onhit_extra"));  // Double Tap
@@ -7257,6 +7265,7 @@ private:
         if (sign > 0 && get(a.buffStats, "attacks") > 0) buffAttacksLeft_[&a] = static_cast<int>(get(a.buffStats, "attacks"));
         buffHealAmp_ += sign * g.healAmp;
         attackMult_ *= sign > 0 ? g.attackMult : 1.0 / g.attackMult;
+        if (get(a.buffStats, "shots") > 1) attackShots_ += sign * (static_cast<int>(get(a.buffStats, "shots")) - 1);
     }
     void startBuff(const Ability& a) {
         if (a.buffDuration <= 0) return;
