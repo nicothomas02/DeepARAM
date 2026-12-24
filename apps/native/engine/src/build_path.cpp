@@ -302,6 +302,25 @@ Val enemy_magic(const Val& k, const Val& enemies) {
   return Val(sum / static_cast<double>(mixes.size()));
 }
 
+double shield_note_count(const Val& enemies, const Val& fit) {
+  const Val fit_champs = fit.get("champions");
+  auto arch = [&](const Val& e) { return arr_or_empty(fit_champs.get(key_in_or(fit_champs, js::to_string(e.get("champ")))).get(1)); };
+  auto owns = [](const Val& e) {
+    for (const auto& i : arr_or_empty(e.get("items")).items()) if (SHIELD_ITEMS.has(base(i.num()))) return true;
+    return false;
+  };
+  double n = 0;
+  for (const auto& e : arr_or_empty(enemies).items()) {
+    if (!e.get("champ").truthy()) continue;
+    bool hit = shield_count(Val(js::Arr{e}), arch, owns) > 0;
+    if (!hit)
+      for (const auto& a : arr_or_empty(e.get("augments")).items())
+        if (shield_augment_of(js::to_string(e.get("champ")), a)) { hit = true; break; }
+    if (hit) n += 1;
+  }
+  return n;
+}
+
 Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies) {
   js::Arr list;
   for (const auto& e : enemies.items()) if (e.get("champ").truthy()) list.push_back(e);
