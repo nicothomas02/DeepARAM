@@ -231,6 +231,8 @@
     let shownName = nameOf(value);
     input.type = "text";
     input.value = shownName;
+    // The whole name on hover: a narrow box (the change-build panel on phones) cuts long ones.
+    input.title = shownName;
     input.dataset.id = value;
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-label", o.label);
@@ -295,6 +297,7 @@
       value = pid;
       shownName = nameOf(pid);
       input.value = shownName;
+      input.title = shownName;
       input.dataset.id = pid;
       o.onPick(pid, quiet);
     };
