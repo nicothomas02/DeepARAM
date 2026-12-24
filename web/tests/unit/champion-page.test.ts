@@ -299,6 +299,17 @@ describe("card boots", () => {
       expect(c.boots.some((b) => b.items[0] === c.core[0].boots)).toBe(true);
     }
   });
+  it("a tank path never takes boots from the simulator veto made against the damage players' pair", () => {
+    // Malphite: most players build AP with Sorcerer's Shoes, and the boots veto (damage per fight against that pair)
+    // dropped every tank pair, so his tank path, the app's default, planned Sorcerer's Shoes. No archived tank
+    // Malphite bought them (31 Mercury's Treads, 12 Plated Steelcaps, 0 Sorcerer's Shoes).
+    const p = championPage("Malphite")!;
+    const tank = p.builds.find((b) => b.style === "tank");
+    if (!tank) return;
+    const tankBoots = (i: number | undefined) => i !== undefined && ["Plated Steelcaps", "Mercury's Treads"].includes(p.itemInfo[i]?.name ?? "");
+    expect(tankBoots(tank.core.boots)).toBe(true);
+    if (p.recommended?.style === "tank") expect(tankBoots(p.recommended.core.boots)).toBe(true);
+  });
 });
 
 describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {

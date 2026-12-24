@@ -857,7 +857,14 @@ export function championPage(alias: string): ChampionPage | null {
   const vetoed = new Set((BOOTS_VETO[String(id)] ?? []).map((i) => i % 10000));
   const keptBoots = boots.filter((r) => !vetoed.has(r.items[0] % 10000));
   const fullKept = full.map((f) => ({ ...f, items: f.items.filter((i) => !vetoed.has(i % 10000)) }));
-  const bootsFor = (cores: ItemRow[]) => (noBoots ? cores : withBoots(cores, fullKept, keptBoots.length ? keptBoots : boots, timing, playedSlot ?? undefined));
+  // ... except on a tank core (tankBootsFree): the veto weighs damage per fight against the most played pair, which on
+  // a champion most players build for damage is a damage pair. Malphite's tank path got Sorcerer's Shoes, the AP
+  // players' pair, though no archived tank Malphite bought them (31 Mercury's Treads, 12 Plated Steelcaps).
+  const isTankCore = (r: ItemRow) => pathStyle(r.items.filter((i) => itemTier(i) !== "boots"), labelRoles) === "tank";
+  const bootsFor = (cores: ItemRow[]) =>
+    noBoots
+      ? cores
+      : cores.map((r) => (isTankCore(r) ? withBoots([r], full, boots, timing, playedSlot ?? undefined)[0] : withBoots([r], fullKept, keptBoots.length ? keptBoots : boots, timing, playedSlot ?? undefined)[0]));
   const withBootsCore = bootsFor(coreFor(buildPick));
   // Items in the order players buy them (Nico, 2026-11-20): the feed's cores listed in buying order (lib/build-plan.ts
   // buyingOrder), on top of the starting items: a core opens with the item its starter builds into (Cloak + Tome:
@@ -1365,7 +1372,7 @@ export function championPage(alias: string): ChampionPage | null {
           // bought fitting pair) stands when none scores higher (Karma's enchanter tab: Sorcerer's Shoes, DeepScore 30 at
           // 46.1%, over Ionian Boots of Lucidity, 58 at 49.2%, bought about as often).
           const styleBoots = (fallback: number | undefined): number | undefined => {
-            const pool = keptBoots.length ? keptBoots : boots;
+            const pool = a.style === "tank" || !keptBoots.length ? boots : keptBoots;
             const top = Math.max(0, ...pool.map((r) => r.pickRate));
             const want = a.style === "tank" ? "tank" : STYLE_TYPE_OF[a.style] ?? null;
             const cur = pool.find((r) => r.items[0] % 10000 === (fallback ?? -1) % 10000);
