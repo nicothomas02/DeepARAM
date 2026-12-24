@@ -224,6 +224,20 @@ test("the Simulator's top Random fights a random champion, and Patch and Fight l
   await expect(frame.getByRole("button", { name: "Pause" }).or(frame.getByRole("button", { name: "Play" }))).toBeVisible();
 });
 
+// 2026-12-23 sweep: on phones the 1v1 replay's "Change the simulation" card was as wide as its widest select, so its
+// selects and fieldsets ran past the card's right edge (15-34 px at 373 px). Everything stays inside the card.
+test("1v1 replay on phones: the simulation settings stay inside their card", async ({ page }) => {
+  test.skip(test.info().project.name !== "phone");
+  await page.goto("/simulator");
+  const frame = page.frameLocator('iframe[src*="index.html"], iframe[src*="full.html"]');
+  await expect(frame.locator("#sim select").first()).toBeAttached({ timeout: 60_000 });
+  const over = await frame.locator("#sim").evaluate((sim) => {
+    const edge = sim.getBoundingClientRect().right - parseFloat(getComputedStyle(sim).paddingRight);
+    return Math.max(0, ...Array.from(sim.querySelectorAll("*")).map((e) => (e.getBoundingClientRect().width > 0 ? e.getBoundingClientRect().right - edge : 0)));
+  });
+  expect(over).toBeLessThanOrEqual(1);
+});
+
 // 2026-12-23 sweep: Your team's and Enemy team's tables under a team fight's result line up column by column (each
 // table used to size its own columns, so at 2v2 the two tables' columns sat apart).
 test("Simulator 2v2: both teams' tables have the same column widths", async ({ page }) => {
