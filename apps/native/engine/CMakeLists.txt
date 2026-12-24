@@ -56,6 +56,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/converter-beats.json
   ${ENGINE_WEB_DATA}/style-aug-shift.json
   ${ENGINE_WEB_DATA}/headliner-anvils.json
+  ${ENGINE_WEB_DATA}/augment-round-lift.json
   ${ENGINE_WEB_DATA}/holder-style.json
   ${ENGINE_WEB_DATA}/holder-items.json
   ${ENGINE_WEB_DATA}/holder-opens.json

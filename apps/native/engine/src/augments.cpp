@@ -126,6 +126,32 @@ struct RoundGate {
     return false;
   }
 };
+/** roundPoints (TS, augmentRound): what taking augment `id` at regular round `round` (1-4) adds to its usual lift;
+ *  0 without a row or on an extra screen (round -1). */
+double round_points(double id, double round) {
+  if (!rule("augmentRound") || round < 1) return 0;
+  static const Val v = data("augment-round-lift").get("augments");
+  const Val row = js::coalesce(v.get(id), v.get(id + 1000));
+  return row.get(round - 1).num_or(0);
+}
+/** ownedItemPoints (TS, ownedItemAugments): points the finished items you own add to augment `id` (augment-item-points
+ *  rows clear by two standard errors, each owned item once). */
+double owned_item_points(double id, const Ids& items) {
+  if (!rule("ownedItemAugments") || items.empty()) return 0;
+  static const Val v = data("augment-item-points").get("augments");
+  const Val t = js::coalesce(v.get(id), v.get(id + 1000));
+  if (!t.truthy()) return 0;
+  double sum = 0;
+  NumSet seen;
+  for (double i : items) {
+    const double k = owned_id(i);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    const Val p = t.get(k);
+    if (p.truthy() && std::fabs(p.get(0).num()) >= 2 * p.get(1).num()) sum += p.get(0).num();
+  }
+  return js::math_round(sum * 100) / 100;
+}
 RoundGate round_gate(double regular, const Val& rounds) { return {rounds, AUGMENT_SCREENS - regular + 1}; }
 /** screenRound(taken, x): the regular round of the screen on offer, or null (-1) on an extra screen. */
 double screen_round(double taken, const Val& x) {
@@ -559,6 +585,8 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
   NumMap<std::pair<double, double>> info;
   for (const auto& o : own) info.set(o.id, {o.se, o.pick});
   const Val stickers = opts.get("stickers");
+  // augmentRound: the regular round of the screen on offer (-1 on a headliner's extra screen)
+  const double round_now = screen_round(n_taken, opts);
   // each augment's own pairs, in the feed's order: (partner, points)
   NumMap<std::vector<std::pair<double, double>>> pairs_of;
   auto add_pair = [&](double id, double other, double p) {
@@ -597,7 +625,9 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
     const double anvils = rule("headlinerAnvils") && headliner_key(opts.get("headliner")) == "truedamage"
                               ? data("headliner-anvils").get("true_damage").get(id).num_or(0)
                               : 0;
-    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled + anvils;
+    const double at_round = round_points(id, round_now);
+    const double owned = owned_item_points(id, items);
+    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled + anvils + at_round + owned;
     const Val conflict = augment_conflict(picks, taken, id);
     Val row = Val::obj({{"id", Val(id)},
                         {"score", Val(base_score + potential)},
@@ -609,6 +639,8 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
     if (bonus != 0 && !std::isnan(bonus)) row.set("held", Val(bonus));
     if (styled != 0 && !std::isnan(styled)) row.set("styled", Val(styled));
     if (anvils != 0 && !std::isnan(anvils)) row.set("anvils", Val(anvils));
+    if (at_round != 0 && !std::isnan(at_round)) row.set("round", Val(at_round));
+    if (owned != 0 && !std::isnan(owned)) row.set("owned", Val(owned));
     if (conflict.truthy()) row.set("conflict", conflict);
     ranked.push_back(row);
   }

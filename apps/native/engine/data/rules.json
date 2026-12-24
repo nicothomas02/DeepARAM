@@ -389,6 +389,16 @@
   "on": true,
   "why": "An item a held augment opens in place of a planned 4th-6th item (augmentOpens) takes that item's slot, and the planned item becomes the slot's option, as critCap and stickToType already swap a later slot. Before, the opened item went in right after the core while the planned item kept its slot, so the path's last item fell off: Enchanting Butterflies' Dawncore for Nami's 5th item (Imperial Mandate) pushed out her 6th, Staff of Flowing Water (2026-12-07)."
  },
+ "augmentRound": {
+  "source": "data",
+  "on": true,
+  "why": "An augment card scores what it is worth at the pick on offer, not its average over all four picks (Nico 2026-12-24: augment picks may be 'too conservative in responding to game changes'). augment-round-lift.json: each card's lift at augment pick 1-4 over its lift across all picks, all champions together (data/cn/augment_timing.py, rounds with 20,000+ games; Pentakill's marker and Empowers left out), added to the champion's own score on regular screens (screenRound; a headliner's extra screen adds nothing). Held out (one patch's rows pick three-card screens of one rarity, the next patch's win rates score them; research/augment-reactivity-2026-12-24/timing_policy.py in project files): 16.22 -> 16.23 and 16.23 -> 16.24 both +0.03 to +0.09 pts per screen at every pick, 10-18% of screens change, the changed pick right 64-83% of the time; that is about 60% of the way to always picking the card that really won most. Biggest: With Haste -3.7 at pick 1, +2.0 at pick 4; stacking cards the other way."
+ },
+ "ownedItemAugments": {
+  "source": "data",
+  "on": true,
+  "why": "An augment card counts the finished items you already own: per augment and item, the points the item's buyers win above or below usual with that augment (augment-item-points.json, the same table augmentCloseCall reads, pooled over champions), only rows clear by two standard errors, each owned item once (Nico 2026-12-24, augment picks should follow the game). Held out on the champions' 1st/2nd-slot items (16.23 points, 16.24 win rates of those items' buyers with each card; research/augment-reactivity-2026-12-24/item_policy.py in project files): +0.03 pts per screen, 9% of screens change, changed pick +0.4 pts and right 57%: small but on the right side. Owned item haste doesn't lower haste augments beyond this (research/haste-augments-2026-12-24)."
+ },
  "headlinerAnvils": {
   "source": "data",
   "on": true,
