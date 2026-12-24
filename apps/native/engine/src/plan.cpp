@@ -1440,6 +1440,47 @@ void PlanRun::crit_overcap() {
     done++;
     applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
   }
+  // critOvercapData: where the simulator keeps a crit item past 100% live crit, the champion's own real games still swap
+  // it for a later non-crit option they clearly favour (clearLead), the best-scored one
+  if (rule("critOvercapData") && critNow >= 0.995) {
+    Arr list;
+    flat_key(list, js::coalesce(champ.get("laterSlots"), Val::arr()), "items");
+    append(list, champ.get("later"));
+    for (size_t q = open0.size(); q-- > 0;) {
+      if (done >= over) break;
+      const size_t j = open0[q];
+      const Val was = build[j];
+      if (!isCrit(was)) continue;
+      Ids ids, with = owned.list();
+      for (size_t x = 0; x < build.size(); ++x) {
+        ids.push_back(iid(build[x]));
+        if (x != j) with.push_back(iid(build[x]));
+      }
+      Val best;
+      double top = -INF;
+      for (const Val& x : list) {
+        if (!x.get("icon").truthy() || isCrit(x)) continue;
+        const double xid = iid(x);
+        if (includes(ids, xid) || owned.has(xid) || clash_any(with, xid)) continue;
+        if (!clear_lead(gchamp, xid, iid(was))) continue;
+        const double sc = item_score(gchamp, xid)->first;
+        if (sc > top) { top = sc; best = x; }
+      }
+      if (!best.truthy()) continue;
+      build[j] = best;
+      Val row;
+      for (const Val& r : each(slotRows))
+        if (same(r.get("it"), was) || iid(r.get("it")) == iid(was)) { row = r; break; }
+      if (row.truthy()) {
+        Arr a{was};
+        for (const Val& x : each(row.get("alts"))) if (iid(x) != iid(best)) a.push_back(x);
+        row.set("alts", Val(slice(a, 0, 2)));
+        row.set("it", best);
+      }
+      done++;
+      applied("critOvercapData");
+    }
+  }
   if (over > done) applied("critOvercapWorth");
 }
 

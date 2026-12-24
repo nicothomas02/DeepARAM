@@ -2527,6 +2527,32 @@ describe("crit cap (critCap)", () => {
     expect(at(0.75, [1047]).path.map((x) => x.name)).toContain("Infinity Edge");
   });
 
+  it("past 100% live crit, real games still swap a crit item the overcap table keeps (critOvercapData: Lucian)", async () => {
+    // Lucian's real leads (item-real-lead.json): Edge of Night clearly ahead of The Collector; the simulator's table
+    // keeps The Collector past 100% (its one tested swap gained nothing)
+    const { plan, clearLead } = await import("@/lib/engine/build-engine");
+    expect(clearLead("Lucian", 3814, 6676)).toBe(true);
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "Lucian",
+      skills: ["Q", "E", "W"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Navori Flickerblade", icon: icon(6675) }, { name: "Infinity Edge", icon: icon(3031) }],
+      laterSlots: [{ slot: 1, items: [{ name: "The Collector", icon: icon(6676), deepScore: 70 }, { name: "Edge of Night", icon: icon(3814), deepScore: 60 }] }],
+    };
+    const kinds = {
+      champions: { Lucian: 0.1 },
+      items: { "3031": ["ad", "crit"], "6675": ["ad", "crit", "as"], "6676": ["ad", "crit"], "3814": ["ad"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "6675": ["Navori Flickerblade", 2650, []], "6676": ["The Collector", 3000, []], "3814": ["Edge of Night", 2800, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    const at = (crit: number) => plan({ champ, kinds, picks: null, fit: null, game: { champ: "Lucian", items: [3006, 6675, 3031], stats: [crit, 1.5, 0], level: 14 }, taken: [] } as never);
+    expect(at(0.5).path.map((x) => x.name)).toContain("The Collector");
+    const capped = at(1);
+    expect(capped.path.map((x) => x.name)).toContain("Edge of Night");
+    expect(capped.path.map((x) => x.name)).not.toContain("The Collector");
+    expect(capped.rules).toContain("critOvercapData");
+  });
+
   it("looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)", async () => {
     const { plan } = await import("@/lib/engine/build-engine");
     const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
