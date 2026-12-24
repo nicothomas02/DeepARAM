@@ -702,8 +702,11 @@ export default async function ChampionPage({
     ) : null;
   // The default card's six items in buying order, so the Full builds list reads the same way (inCardOrder).
   const cardCore = p.builds.length > 1 ? p.builds[0].core : bestCore;
-  const cardOrder = cardCore ? cardBuyOrder([...buildOrder(cardCore), ...(cardCore.full ?? []).map((r) => r.items[0])], (i) => i === cardCore.boots) : [];
-  const inCardOrder = (items: number[]) => {
+  // A card's six items in buying order (another build tab's own card for its rows, FollowBuild).
+  const buyOrderOf = (core: ItemRow) => cardBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])], (i) => i === core.boots);
+  const cardOrder = cardCore ? buyOrderOf(cardCore) : [];
+  const inCardOrder = (items: number[], cardOrder0: number[] = cardOrder) => {
+    const cardOrder = cardOrder0;
     // Any boots take the card's boots spot.
     const bootsAt = cardOrder.findIndex((i) => itemTier(i) === "boots");
     const at = (i: number) => {
@@ -985,12 +988,13 @@ export default async function ChampionPage({
     });
   };
   // The Full builds table: six-item rows (their core bracketed), else the core rows, marked against `card`.
-  const fullTable = (rows: ItemRow[], card: ItemRow | null | undefined = homeCard) => (
+  // Rows read in the buying order of the card they're marked against (the default tab's own; none for a projected tab).
+  const fullTable = (rows: ItemRow[], card: ItemRow | null | undefined = homeCard, order: number[] | null = card === homeCard ? cardOrder : card ? buyOrderOf(card) : null) => (
     <>
       <Head what="Six items" cols={SCORED_COLS} />
       <ShowMore total={rows.length} limit={5}>
         {p.full.length
-          ? itemRows(rows.map((r) => ({ ...r, items: inCardOrder(r.items) })), false, true, fullVsCard(rows, true, card))
+          ? itemRows(rows.map((r) => ({ ...r, items: order ? inCardOrder(r.items, order) : r.items })), false, true, fullVsCard(rows, true, card))
           : itemRows(rows, true, false, fullVsCard(rows, false, card))}
       </ShowMore>
     </>
