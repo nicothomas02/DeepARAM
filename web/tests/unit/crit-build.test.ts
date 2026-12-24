@@ -148,10 +148,16 @@ describe("crit path", () => {
     }
     expect(over).toContain(3036);
     expect(slots.filter((s) => s.kept || s.cap).map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(over);
-    // with two Gold shards more, the earlier crit items land past 100% too and stay as well
+    // with two Gold shards more, the earlier crit items land past 100% too. Since critOvercapData (#1500: past 100% live
+    // crit, the champion's own real games decide over the simulator's overcap table) each of them gives way, as a cap
+    // swap, to a non-crit later option Draven's players clearly win more with (Collector, Essence Reaver and Infinity
+    // Edge too, not only Lord Dominik's); the non-crit items stay where they were
     const more = critPath(d, null, path, [1047], 0, 2)!;
-    expect(more.filter((s) => s.was).every((s) => s.cap && isCrit(s.was!.id))).toBe(true);
-    expect(more.filter((s) => s.kept).map((s) => s.id % 10000)).toEqual(expect.arrayContaining([6676, 3031]));
+    const moreSwaps = more.filter((s) => s.was);
+    expect(moreSwaps.every((s) => s.cap && isCrit(s.was!.id) && !isCrit(s.id % 10000))).toBe(true);
+    expect(moreSwaps.map((s) => s.was!.id % 10000)).toEqual(expect.arrayContaining([3031, 3036]));
+    expect(more.filter((s) => !s.was).map((s) => s.id % 10000)).toEqual(path.filter((c) => !moreSwaps.some((s) => s.was!.id % 10000 === c.id)).map((c) => c.id));
+    expect(more.filter((s) => !s.was && isCrit(s.id % 10000) && over.includes(s.id % 10000) && !s.kept)).toEqual([]);
   });
 
   it("Zeri's Runaan's Hurricane gives way past 100% crit, with It's Critical or with Stat Anvil shards", () => {
