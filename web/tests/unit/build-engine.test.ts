@@ -2458,9 +2458,10 @@ describe("HEARTSTEEL stickers (estimated)", () => {
   });
 
   it("adds the sticker's points to that augment's ranking", () => {
-    const p = { augments: {}, champions: { Mage: [[10, 0.01, 50, 1], [11, 0.005, 50, 1]] }, pairs: {}, styles: {} } as unknown as Picks;
-    expect(rankAugments(p, "Mage", [])[0].id).toBe(10);
-    expect(rankAugments(p, "Mage", [], { stickers: { 11: 1 } })[0].id).toBe(11);
+    // ids with no augmentRound row (augment-round-lift.json), so only the sticker moves them
+    const p = { augments: {}, champions: { Mage: [[990001, 0.01, 50, 1], [990002, 0.005, 50, 1]] }, pairs: {}, styles: {} } as unknown as Picks;
+    expect(rankAugments(p, "Mage", [])[0].id).toBe(990001);
+    expect(rankAugments(p, "Mage", [], { stickers: { 990002: 1 } })[0].id).toBe(990002);
   });
 });
 
@@ -2765,7 +2766,7 @@ describe("transmuteDraw", () => {
     // The 4 weakest Prismatics were shown: the pool's average rises from 5.5 to 7.5 points; x 0.61.
     const later = at(1238, [], [506, 507, 508, 509]);
     expect(later.draw).toBeCloseTo(0.61 * 2, 5);
-    expect(later.score).toBeCloseTo(1.22, 5);
+    expect(later.score).toBeCloseTo(1.22 + (later.round ?? 0), 5); // + its real lift at round 1 (augmentRound)
     // The strongest ones gone: worth less.
     expect(at(1238, [], [500, 501, 502, 503]).draw!).toBeLessThan(0);
   });
