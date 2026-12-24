@@ -136,6 +136,7 @@
   .slot .csell { position: absolute; top: -6px; left: -6px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; border: 1px solid var(--muted, #888); background: var(--bg, #000); color: var(--fg, #eee); font: 700 10px/14px system-ui, sans-serif; text-align: center; }
   .slot .csell.first { border-color: var(--bad); color: var(--bad); }
   .slot .opaug { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--bg, #000); }
+  .slot .opaug.becomes { right: auto; left: -6px; border-radius: 4px; border-color: var(--gold); }
   .tip.lit { color: var(--gold); }
   @media (min-width: 1000px) { .slot { font-size: 11px; } }
   .offer .reroll { margin: 8px 2px 2px; }
@@ -1783,6 +1784,12 @@
     const sellN = ((game.stats ?? [])[0] ?? 0) >= 0.995 && ownCrit.length >= 2 ? new Map(ownCrit.map((i, j) => [i, j + 1])) : new Map();
     /** @param {number} n */
     const ord = (n) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
+    // An item that turns into another once stacked (the engine's TRANSFORMED_FROM, reversed): its final form's icon on the
+    // corner, so "Manamune" reads as Muramana too (Zeri 5704591771: Nico looked for Muramana and missed Manamune as Next).
+    /** @type {Record<number, [number, string]>} */
+    const BECOMES = { 3003: [3040, "Seraph's Embrace"], 3004: [3042, "Muramana"], 3119: [3121, "Fimbulwinter"], 2526: [2530, "Diadem of Songs"], 3154: [3160, "Feral Flare"] };
+    /** @param {string} icon */
+    const becomesIcon = (icon, /** @type {number} */ to) => icon.replace(/(\d*?)(\d{4})\.png$/, (_m, pre) => `${pre}${to}.png`);
     let n = 0;
     // No Core box (Nico 2026-11-28: the engine keeps must-have items and puts swaps where they fit itself); the item
     // being built reads "Building".
@@ -1804,7 +1811,9 @@
       const sn = sellN.get(itemId(it.icon ?? "") % 10000);
       const sell = sn ? `<b class="csell${sn === 1 ? " first" : ""}" title="${sn === 1 ? "Past 100% crit: sell this one first" : `Past 100% crit: sell order ${sn}`}">${sn}</b>` : "";
       const mv = movedIds.has(itemId(it.icon ?? "") % 10000) && st !== " own";
-      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}${mv ? " moved" : ""}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why.replace(/^(\w+) item: players usually buy it \w+/, "Players usually buy it $1")}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${mv ? `<b class="newb">New</b>` : ""}${bar}<span>${lbl}</span><em class="nm${Math.max(...it.name.split(/\s+/).map((w) => w.length)) >= 10 ? " long" : ""}">${esc(it.name)}</em></div>`;
+      const bc = BECOMES[itemId(it.icon ?? "") % 10000];
+      const bcBadge = bc && it.icon ? `<img class="opaug becomes" src="${src(becomesIcon(it.icon, bc[0]))}" alt="" title="Becomes ${esc(bc[1])}" data-drop>` : "";
+      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}${mv ? " moved" : ""}" title="${esc([`${nx ? "Building: " : ""}${it.name}${bc ? ` (becomes ${bc[1]})` : ""} · ${why.replace(/^(\w+) item: players usually buy it \w+/, "Players usually buy it $1")}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${bcBadge}${sell}${mv ? `<b class="newb">New</b>` : ""}${bar}<span>${lbl}</span><em class="nm${Math.max(...it.name.split(/\s+/).map((w) => w.length)) >= 10 ? " long" : ""}">${esc(it.name)}</em></div>`;
     };
     // "4th item" as the row shows it; the changes are found in the plan's own order, so a row that only reads in another
     // order after a buy isn't a change
@@ -1928,8 +1937,9 @@
       const sc = scoreOf(id);
       const ds = sc?.score;
       const w = itemWhy(x);
+      const xn = BECOMES[id] ? `${x.name} → ${BECOMES[id][1]}` : x.name;
       const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} (50 is average).${typeof itemDs[id] === "number" ? ` The item alone on ${champ?.name ?? "this champion"}: ${itemDs[id]}.` : ""}`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
-      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}): ${sc?.how}${typeof itemDs[id] === "number" ? `. The item alone: ${itemDs[id]}` : ""}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${sold ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${sellFor(sold)}` : j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(x.name)}</span>${partsFor(id)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
+      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${xn}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}): ${sc?.how}${typeof itemDs[id] === "number" ? `. The item alone: ${itemDs[id]}` : ""}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${sold ? `<span class="nmt">${esc(xn)}</span>${whyLine(w)}${sellFor(sold)}` : j === 0 && w ? `<span class="nmt">${esc(xn)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(xn)}</span>${partsFor(id)}` : esc(xn)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
     // Weapon of Destiny taken (Nico 2026-12-11: "Want to see list of best weapon of destiny options in order when
     // augment is taken"), or its card on screen (so the pick can weigh them): its item options best first
