@@ -1540,7 +1540,8 @@
     /** @param {number} part @param {number} item */
     const partOf = (part, item) => {
       const seen = new Set();
-      const walk = (/** @type {number} */ x) => (k?.recipes?.[x]?.[2] ?? []).some((/** @type {number} */ c) => {
+      /** @type {(x: number) => boolean} */
+      const walk = (x) => (k?.recipes?.[x]?.[2] ?? []).some((/** @type {number} */ c) => {
         const b = c % 10000;
         if (b === part % 10000) return true;
         if (seen.has(b)) return false;
