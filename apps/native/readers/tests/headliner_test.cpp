@@ -36,6 +36,8 @@ int main() {
   CHECK(is(headliner_from_line("KIDA nico"), nullptr));
   CHECK(is(headliner_from_line("Esports Fan Trundle"), "Superfans"));
   CHECK(is(headliner_from_line("Cosplayer Neeko"), "Superfans"));
+  CHECK(is(headliner_from_line("PROJECT: Master Yi"), "Command Line"));
+  CHECK(is(headliner_from_line("Psy-Ops Sona"), "Command Line"));
   {
     HeadlinerDetector d;
     d.lines({"45 vs 42", "COLLECT ALL CARDS", "REWARD"});
