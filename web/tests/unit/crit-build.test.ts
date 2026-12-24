@@ -123,58 +123,58 @@ describe("crit path", () => {
     expect(critPath(championBuildData("Caitlyn")!, null, card("Caitlyn"), [], 0, 0)).toBeNull();
   });
 
-  it("Caitlyn with It's Critical keeps her crit core past 100%; only a later crit item can give way, where the swap pays", () => {
-    const d = championBuildData("Caitlyn")!;
-    // the path her page opens on, its Recommended (DeepBuild) one: since the weekly card swap re-check of 2026-12-23 her
-    // card core keeps The Collector (Yun Tal's lead over it is -0.1 pts), and Recommended is the Yun Tal core, which
-    // clearly wins more as a core; the apps plan from that one too
-    const p = championPage("Caitlyn")!;
-    const cait = cardPath(p.recommended?.core ?? p.core[0]).map((id) => ({ id, name: "" }));
-    const slots = critPath(d, null, cait, [1047], 0, 0)!;
-    // Since 16.24's first day her players also build Axiom Arc, and the simulator has it ahead of a Rapid Firecannon
-    // past 100% crit (critOvercapWorth): that swap is the only one, a cap swap of a crit item past 100%.
-    const swapped = slots.filter((s) => s.was);
-    expect(swapped.every((s) => s.cap && s.was!.id === 3094 && s.id === 6696)).toBe(true);
-    expect(slots.map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(cait.map((c) => c.id));
-    // every crit item that lands past 100% (50% + 25% for each crit item ahead of it) stays, Lord Dominik's among
-    // them; which others land there follows the card's order (Hexoptics C44 ahead of Infinity Edge puts it there too)
+  it("Draven with It's Critical keeps his crit core past 100%; only a later crit item can give way, where the swap pays", () => {
+    // Caitlyn was this case until the 2026-12-24 card swaps (research/card-slots/new-swaps: Voltaic Cyclosword for
+    // Infinity Edge, Edge of Night for Lord Dominik's) left her two crit items, so It's Critical takes her to 100% at most.
+    // Draven: the path his page opens on (Recommended, else the card core); the apps plan from that one too
+    const d = championBuildData("Draven")!;
+    const p = championPage("Draven")!;
+    const path = cardPath(p.recommended?.core ?? p.core[0]).map((id) => ({ id, name: "" }));
+    const slots = critPath(d, null, path, [1047], 0, 0)!;
     const isCrit = (id: number) => (d.kinds.items[String(id)] ?? []).includes("crit");
+    // every swap is a cap swap of a crit item past 100% (critOvercapWorth: the simulator has the swap ahead there)
+    const swapped = slots.filter((s) => s.was);
+    expect(swapped.length).toBeGreaterThan(0);
+    expect(swapped.every((s) => s.cap && isCrit(s.was!.id))).toBe(true);
+    expect(slots.map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(path.map((c) => c.id));
+    // every crit item that lands past 100% (50% + 25% for each crit item ahead of it) stays or is that cap swap, Lord
+    // Dominik's among them
     let ahead = 0;
     const over: number[] = [];
-    for (const c of cait) {
+    for (const c of path) {
       if (!isCrit(c.id)) continue;
       if (0.5 + 0.25 * ahead >= 0.995) over.push(c.id);
       ahead++;
     }
     expect(over).toContain(3036);
     expect(slots.filter((s) => s.kept || s.cap).map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(over);
-    // with two Gold shards more she starts at 100% live crit, where her own full builds decide (critFourthData, Nico's
-    // data-first rule 2026-12-24): her 4-crit builds trail her 3-crit ones, so crit items the simulator kept give way, each
-    // to a non-crit item that isn't one of her situational counters
-    const more = critPath(d, null, cait, [1047], 0, 2)!;
-    const gave = more.filter((s) => s.was);
-    expect(gave.length).toBeGreaterThan(0);
-    expect(gave.every((s) => s.cap && isCrit(s.was!.id) && !isCrit(s.id))).toBe(true);
-    const sit = new Set((d.champ.situational ?? []).map((x) => itemId(x.icon)));
-    expect(gave.every((s) => !sit.has(s.id % 10000))).toBe(true);
+    // with two Gold shards more, the earlier crit items land past 100% too. Past 100% live crit the champion's own games
+    // decide (critOvercapData, #1500; critFourthData: Draven's 4-crit full builds trail his 3-crit ones, so the
+    // simulator's overcap table no longer holds them): each gives way, as a cap swap, to a non-crit later option; the
+    // non-crit items stay where they were
+    const more = critPath(d, null, path, [1047], 0, 2)!;
+    const moreSwaps = more.filter((s) => s.was);
+    expect(moreSwaps.every((s) => s.cap && isCrit(s.was!.id) && !isCrit(s.id % 10000))).toBe(true);
+    expect(moreSwaps.map((s) => s.was!.id % 10000)).toEqual(expect.arrayContaining([3031, 3036]));
+    expect(more.filter((s) => !s.was).map((s) => s.id % 10000)).toEqual(path.filter((c) => !moreSwaps.some((s) => s.was!.id % 10000 === c.id)).map((c) => c.id));
+    expect(more.filter((s) => !s.was && isCrit(s.id % 10000) && over.includes(s.id % 10000) && !s.kept)).toEqual([]);
   });
 
-  it("Yunara's Runaan's Hurricane gives way past 100% crit, with It's Critical or with Stat Anvil shards", () => {
-    // Yunara's card has Statikk Shiv for Lord Dominik's since the 2026-12-11 "Data first" card swaps, so the crit item
-    // that lands past 100% and stays is checked on Zeri, whose card still holds Runaan's and Lord Dominik's
-    for (const alias of ["Yunara", "Zeri"]) {
-      const d = championBuildData(alias)!;
-      for (const slots of [critPath(d, null, card(alias), [1047], 0, 0)!, critPath(d, null, card(alias), [], 0, 2)!]) {
-        const swap = slots.find((s) => s.was);
-        expect(swap?.was?.id).toBe(3085);
-        expect(swap?.cap).toBe(true);
-        expect(slots.map((s) => s.id % 10000)).not.toContain(3085);
-        // Lord Dominik's lands past 100% and stays where the card holds it: its swap loses in the simulator
-        if (card(alias).some((c) => c.id === 3036)) expect(slots.find((s) => s.id % 10000 === 3036)?.kept).toBe(true);
-      }
-      // one Silver shard (8%) is far from 100%: nothing changes
-      expect(critPath(d, null, card(alias), [], 1, 0)!.some((s) => s.was)).toBe(false);
+  it("Zeri's Runaan's Hurricane gives way past 100% crit, with It's Critical or with Stat Anvil shards", () => {
+    // Yunara was checked here too until the 2026-12-24 card swaps put Hexoptics C44 in her Runaan's place
+    // (research/card-slots/new-swaps). Zeri's card has Hexoptics for Lord Dominik's since then: the crit item after
+    // Runaan's that lands past 100% stays, its swap losing in the simulator
+    const d = championBuildData("Zeri")!;
+    expect(card("Zeri").some((c) => c.id === 3085)).toBe(true);
+    expect(card("Zeri").some((c) => c.id === 2523)).toBe(true);
+    for (const slots of [critPath(d, null, card("Zeri"), [1047], 0, 0)!, critPath(d, null, card("Zeri"), [], 0, 2)!]) {
+      const swap = slots.find((s) => s.was);
+      expect(swap?.was?.id).toBe(3085);
+      expect(swap?.cap).toBe(true);
+      expect(slots.map((s) => s.id % 10000)).not.toContain(3085);
+      expect(slots.find((s) => s.id % 10000 === 2523)?.kept).toBe(true);
     }
-    expect(card("Zeri").some((c) => c.id === 3036)).toBe(true);
+    // one Silver shard (8%) is far from 100%: nothing changes
+    expect(critPath(d, null, card("Zeri"), [], 1, 0)!.some((s) => s.was)).toBe(false);
   });
 });

@@ -1,0 +1,6 @@
+states 19500; next legendary differs in 4370 (22.4%)
+where they differ: bought today's pick vs the old pick: +2.6 +- 4.4 pts (203 vs 593 players)
+before: followers 27.3% of states; followers vs others +2.8 +- 0.9 pts
+after: followers 23.5% of states; followers vs others +3.0 +- 0.9 pts
+champions with the biggest drop (today's pick vs old, pts, SE, n today, n old): [(-33.3, 22.4, 804, 9, 38), (9.4, 19.8, 34, 14, 14), (10.3, 22.8, 10, 8, 44), (11.1, 11.1, 51, 34, 111), (14.9, 17.6, 711, 10, 30), (22.9, 19.4, 222, 9, 26), (27.9, 19.9, 161, 12, 9)]
+biggest gains: [(10.3, 22.8, 10, 8, 44), (11.1, 11.1, 51, 34, 111), (14.9, 17.6, 711, 10, 30), (22.9, 19.4, 222, 9, 26), (27.9, 19.9, 161, 12, 9)]

@@ -1,0 +1,283 @@
+{
+ "0 candidates (addcheck.py)": 330,
+ "1 after 2% floor / strict 1-2% bar": 330,
+ "1   of which 1-2% band": 140,
+ "2 after generator gates": 86,
+ "3 after who/when (own slot, situational)": 78,
+ "4 before/after raw: survivors": [
+  2.1,
+  4.1,
+  185,
+  1195
+ ],
+ "4 before/after within legendary count: survivors": [
+  1.7,
+  4.3,
+  175,
+  699
+ ],
+ "4 before/after raw: all 330": [
+  2.7,
+  2.1,
+  946,
+  5426
+ ],
+ "4 before/after within legendary count: all 330": [
+  3.9,
+  2.2,
+  852,
+  2884
+ ],
+ "4 before/after raw: dropped at 1-3": [
+  2.9,
+  2.5,
+  761,
+  4231
+ ],
+ "4 before/after within legendary count: dropped at 1-3": [
+  4.7,
+  2.6,
+  677,
+  2185
+ ],
+ "4 before/after raw: survivors, replacement bought 2+ slots earlier": [
+  16.2,
+  11.8,
+  20,
+  185
+ ],
+ "4 before/after within legendary count: survivors, replacement bought 2+ slots earlier": [
+  14.5,
+  13.1,
+  17,
+  80
+ ],
+ "4 before/after raw: survivors, late replacement (4th-6th)": [
+  -1.6,
+  5.7,
+  106,
+  323
+ ],
+ "4 before/after within legendary count: survivors, late replacement (4th-6th)": [
+  -3.9,
+  5.8,
+  102,
+  231
+ ],
+ "4 before/after raw: survivors, 2%+": [
+  -1.5,
+  4.5,
+  156,
+  869
+ ],
+ "4 before/after within legendary count: survivors, 2%+": [
+  -1.9,
+  4.6,
+  150,
+  588
+ ],
+ "4 before/after raw: survivors, 1-2%": [
+  19.6,
+  9.8,
+  29,
+  326
+ ],
+ "4 before/after within legendary count: survivors, 1-2%": [
+  22.1,
+  10.8,
+  25,
+  111
+ ],
+ "4 before/after raw: existing shipped swaps (reference)": [
+  0.3,
+  2.6,
+  515,
+  2812
+ ],
+ "4 before/after within legendary count: existing shipped swaps (reference)": [
+  0.5,
+  2.7,
+  474,
+  1673
+ ],
+ "4 before/after by replacement item (survivors, within legendary count)": {
+  "Hexoptics C44": [
+   8,
+   [
+    29.1,
+    16.8,
+    8,
+    99
+   ]
+  ],
+  "Axiom Arc": [
+   7,
+   [
+    4.7,
+    12.7,
+    19,
+    91
+   ]
+  ],
+  "Blackfire Torch": [
+   6,
+   [
+    15.1,
+    20.3,
+    6,
+    39
+   ]
+  ],
+  "Rod of Ages": [
+   6,
+   [
+    -3.0,
+    19.5,
+    8,
+    51
+   ]
+  ],
+  "Voltaic Cyclosword": [
+   5,
+   [
+    30.3,
+    19.1,
+    7,
+    31
+   ]
+  ],
+  "Endless Hunger": [
+   4,
+   [
+    51.7,
+    25.7,
+    4,
+    21
+   ]
+  ],
+  "Bloodletter's Curse": [
+   3,
+   [
+    -17.4,
+    10.9,
+    31,
+    67
+   ]
+  ],
+  "Death's Dance": [
+   3,
+   [
+    -32.7,
+    17.4,
+    9,
+    51
+   ]
+  ],
+  "Void Staff": [
+   2,
+   [
+    69.6,
+    35.4,
+    3,
+    6
+   ]
+  ],
+  "Winter's Approach": [
+   2,
+   null
+  ],
+  "Protoplasm Harness": [
+   2,
+   [
+    60.0,
+    35.4,
+    3,
+    5
+   ]
+  ],
+  "Abyssal Mask": [
+   2,
+   [
+    40.0,
+    37.8,
+    2,
+    5
+   ]
+  ],
+  "Youmuu's Ghostblade": [
+   2,
+   null
+  ],
+  "Knight's Vow": [
+   2,
+   [
+    -100.0,
+    70.7,
+    1,
+    1
+   ]
+  ],
+  "Bloodthirster": [
+   2,
+   [
+    1.1,
+    11.6,
+    28,
+    48
+   ]
+  ],
+  "Statikk Shiv": [
+   2,
+   [
+    -1.3,
+    26.4,
+    4,
+    33
+   ]
+  ],
+  "Serylda's Grudge": [
+   2,
+   [
+    25.0,
+    28.9,
+    2,
+    4
+   ]
+  ],
+  "Cosmic Drive": [
+   2,
+   [
+    -100.0,
+    70.7,
+    1,
+    1
+   ]
+  ],
+  "Stormsurge": [
+   2,
+   [
+    -6.9,
+    13.9,
+    17,
+    36
+   ]
+  ]
+ },
+ "4 survivors with a clearly negative before/after (diff + 2 SE < 0, within legendary count)": 2,
+ "drop reasons": {
+  "2 generator gates: card item whose stacks the simulator undercounts": 10,
+  "2 generator gates: crit item on a card without crit/on-hit": 7,
+  "2 generator gates: not the card's damage type": 31,
+  "2 generator gates: replacement already on the card through an existing swap": 73,
+  "2 generator gates: replacement already takes another card slot": 72,
+  "2 generator gates: same role / limit as X on the card with its swaps": 1,
+  "2 generator gates: support-only item on a damage card": 50,
+  "3 who/when: an augment drives it": 2,
+  "3 who/when: the champion's own buyers buy it later": 6
+ },
+ "survivor champions": 67,
+ "3b extra candidates (hand-over, env EXTRA)": {
+  "MasterYi: Blade of The Ruined King -> Essence Reaver": "SURVIVES (passes 0-3; archive -7 +- 38 (2 v 14); engine 1 state changes, no buyers)"
+ },
+ "survivors incl. extras": 79
+}

@@ -1353,17 +1353,19 @@ describe("build engine", () => {
     expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(gives);
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
-    // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
-    // (+11.5%) while Infinity Edge and the card's other crit items after it stay (since the 2026-12-11 "Data first" card
-    // swaps her card has Statikk Shiv for Lord Dominik's)
-    const yunara = champs.find((x) => x.id === "Yunara")!;
-    const yp = (taken: number[], stats?: number[]) => plan({ champ: yunara, kinds: k, picks: p0, fit: null, game: { champ: "Yunara", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
-    const yBase = yp([]), yCap = yp([1047], [0.5]);
+    // Every crit item competes, not only the last (Nico 2026-11-28): Zeri's Runaan's (3rd) gives way to Blade of the
+    // Ruined King while Infinity Edge and the card's other crit items after it stay (Yunara was this case until the
+    // 2026-12-24 card swaps put Hexoptics C44 in her Runaan's place, research/card-slots/new-swaps; Zeri's card has
+    // Hexoptics for Lord Dominik's since then)
+    const zeri = champs.find((x) => x.id === "Zeri")!;
+    const zp = (taken: number[], stats?: number[]) => plan({ champ: zeri, kinds: k, picks: p0, fit: null, game: { champ: "Zeri", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
+    const yBase = zp([]), yCap = zp([1047], [0.5]);
     expect(yBase).toContain(3085);
     expect(yCap).not.toContain(3085);
     const yCrit = yBase.filter((i) => i !== 3085 && (k.items[String(i)] ?? []).includes("crit"));
     expect(yCrit).toContain(3031);
-    expect(yCap).toEqual(expect.arrayContaining([6672, ...yCrit]));
+    expect(yBase.indexOf(3085)).toBeLessThan(yBase.indexOf(3031));
+    expect(yCap).toEqual(expect.arrayContaining([3153, ...yCrit]));
   }, 30_000);
 
   it("Aurora with Ethereal Weapon follows the generic rules, no owner pick: Lich Bane, not Nashor's Tooth (Nico 2026-11-30)", async () => {
@@ -2853,4 +2855,28 @@ describe("itemId", () => {
     expect(itemId("/assets/dd/16.23.1/img/item/667666.png")).toBe(6676);
     expect(itemId("/assets/dd/16.23.1/img/item/223084.png")).toBe(3084);
   });
+});
+
+describe("augment holders' builds (holderStyle, holderItems, ownedTypeEvidence)", () => {
+  // Nico 2026-12-24: the app kept Kai'Sa's on-hit build with Ethereal Weapon and after AP items, and offered no Jak'Sho
+  // to Senna after Protein Shake. Real games: Kai'Sa's Ethereal holders build Deathcap 76% (33% without) and Kraken 5%;
+  // Senna's Protein Shake holders build Jak'Sho 51% (3% without).
+  it("Kai'Sa goes AP with Ethereal Weapon or owned AP items; Senna with Protein Shake builds Jak'Sho at its usual slot", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    const id = (x: { icon: string | null }) => ownedId(itemId(x.icon ?? ""));
+    const at = (c: string, taken: number[], items: number[] = []) =>
+      plan({ champ: champs.find((x) => x.id === c)!, kinds, picks, fit: null, game: { champ: c, items, enemies: [], level: 6 + 3 * items.length }, taken } as never);
+    const base = at("Kaisa", []);
+    const eth = at("Kaisa", [1029]);
+    expect(base.path.map(id)).toContain(6672);
+    expect(eth.path.map(id)).not.toContain(6672);
+    expect(eth.path.map(id)).toContain(3089);
+    expect(eth.rules).toContain("holderStyle");
+    expect(at("Kaisa", [], [3115, 3089]).path.map(id)).not.toContain(6672);
+    const senna = at("Senna", [1324]);
+    // at the legendary slot Jak'Sho's buyers usually buy it in (4th), not pulled forward by how many holders own it
+    expect(senna.path.map(id).filter((i) => !kinds.boots.includes(i)).indexOf(6665)).toBe(3);
+    expect(senna.rules).toContain("holderItems");
+  }, 120_000);
 });

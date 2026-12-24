@@ -1,0 +1,397 @@
+{
+ "Akali: Hextech Gunblade -> Malignance": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Ambessa: Eclipse -> Axiom Arc": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Anivia: Archangel's Staff -> Warmog's Armor": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Annie: Stormsurge -> Bloodletter's Curse": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Ashe: Cryptbloom -> Void Staff": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "AurelionSol: Shadowflame -> Bloodletter's Curse": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Caitlyn: Infinity Edge -> Voltaic Cyclosword": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Caitlyn: Lord Dominik's Regards -> Edge of Night": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Corki: Death's Dance -> Voltaic Cyclosword": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Corki: Lord Dominik's Regards -> Axiom Arc": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Diana: Lich Bane -> Winter's Approach": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "DrMundo: Jak'Sho, The Protean -> Protoplasm Harness": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Ekko: Stormsurge -> Blackfire Torch": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Evelynn: Stormsurge -> Cryptbloom": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Galio: Jak'Sho, The Protean -> Abyssal Mask": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Gangplank: Lord Dominik's Regards -> Voltaic Cyclosword": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Garen: Lord Dominik's Regards -> Youmuu's Ghostblade": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Garen: Phantom Dancer -> Voltaic Cyclosword": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Gragas: Void Staff -> Blackfire Torch": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Graves: Bloodthirster -> Youmuu's Ghostblade": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Gwen: Shadowflame -> Void Staff": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Hwei: Rabadon's Deathcap -> Rod of Ages": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Ivern: Ardent Censer -> Knight's Vow": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "JarvanIV: Axiom Arc -> Endless Hunger": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Jhin: Lord Dominik's Regards -> Axiom Arc": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Jinx: Infinity Edge -> Hexoptics C44": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Jinx: Lord Dominik's Regards -> Bloodthirster": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Kassadin: Archangel's Staff -> Winter's Approach": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Kayle: Nashor's Tooth -> Statikk Shiv": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Kennen: Hextech Rocketbelt -> Blackfire Torch": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Khazix: The Collector -> Axiom Arc": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Kindred: Lord Dominik's Regards -> Endless Hunger": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Kindred: The Collector -> Hexoptics C44": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Lucian: Axiom Arc -> Experimental Hexplate": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Lux: Horizon Focus -> Rod of Ages": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Nami: Ardent Censer -> Knight's Vow": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Neeko: Void Staff -> Blackfire Torch": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Nilah: Infinity Edge -> Axiom Arc": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Nocturne: Axiom Arc -> Death's Dance": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Pyke: Axiom Arc -> Umbral Glaive": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Pyke: Voltaic Cyclosword -> Death's Dance": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Quinn: Blade of The Ruined King -> Bloodthirster": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Quinn: The Collector -> Hexoptics C44": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Rammus: Unending Despair -> Protoplasm Harness": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Renekton: Spirit Visage -> Serylda's Grudge": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Rengar: The Collector -> Death's Dance": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Riven: Eclipse -> Axiom Arc": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Riven: Spear of Shojin -> Serylda's Grudge": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Samira: Infinity Edge -> Phantom Dancer": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Singed: Warmog's Armor -> Cosmic Drive": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Sion: Hollow Radiance -> Hullbreaker": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Sivir: Navori Flickerblade -> Hexoptics C44": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Smolder: Infinity Edge -> Hexoptics C44": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Syndra: Stormsurge -> Rod of Ages": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Taliyah: Stormsurge -> Rod of Ages": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Tryndamere: Blade of The Ruined King -> Profane Hydra": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Twitch: Lord Dominik's Regards -> Axiom Arc": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Urgot: Titanic Hydra -> Sterak's Gage": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Vayne: Blade of The Ruined King -> Stormrazor": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Vayne: Kraken Slayer -> Voltaic Cyclosword": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Veigar: Stormsurge -> Cosmic Drive": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Velkoz: Void Staff -> Rod of Ages": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Vex: Luden's Echo -> Blackfire Torch": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Vex: Stormsurge -> Horizon Focus": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Viego: Immortal Shieldbow -> Endless Hunger": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Vladimir: Heartsteel -> Blackfire Torch": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Volibear: Rabadon's Deathcap -> Riftmaker": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Xayah: Lord Dominik's Regards -> Endless Hunger": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Xayah: The Collector -> Hexoptics C44": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Xerath: Void Staff -> Stormsurge": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Yorick: Thornmail -> Unending Despair": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Yunara: Runaan's Hurricane -> Hexoptics C44": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Yunara: Yun Tal Wildarrows -> Statikk Shiv": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Zac: Warmog's Armor -> Abyssal Mask": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Zeri: Lord Dominik's Regards -> Hexoptics C44": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Ziggs: Void Staff -> Stormsurge": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Zilean: Shadowflame -> Rod of Ages": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "Zyra: Shadowflame -> Bloodletter's Curse": {
+  "states": 0,
+  "exact": null,
+  "wide": null
+ },
+ "MasterYi: Blade of The Ruined King -> Essence Reaver": {
+  "states": 1,
+  "exact": null,
+  "wide": null
+ }
+}

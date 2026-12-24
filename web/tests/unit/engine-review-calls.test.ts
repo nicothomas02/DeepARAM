@@ -647,13 +647,17 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
       const game = { champ, items: [3084, 3083, 2502, 3047], level: 12, t: 600 };
       return E.plan({ champ: c, kinds: k, picks, fit, game, taken: [ARMORED, 1404, 1375] }).path.map((x) => E.itemId(x.icon));
     };
-    const on = tanks.map((c) => run(c).includes(THORNMAIL));
-    E.RULES.swapOwnAugment.on = false;
-    let off: boolean[];
+    // swapOwnAugment on its own: holderItems brings Thornmail itself where Armored Impact's holders build it (70% of
+    // these tanks' holders, real games)
+    E.RULES.holderItems.on = false;
+    let on: boolean[], off: boolean[];
     try {
+      on = tanks.map((c) => run(c).includes(THORNMAIL));
+      E.RULES.swapOwnAugment.on = false;
       off = tanks.map((c) => run(c).includes(THORNMAIL));
     } finally {
       E.RULES.swapOwnAugment.on = true;
+      E.RULES.holderItems.on = true;
     }
     tanks.forEach((c, i) => { if (off[i]) expect(on[i], c).toBe(true); });
     expect(tanks.filter((_, i) => on[i] && !off[i]).length).toBeGreaterThan(0);
@@ -680,8 +684,10 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
       const legs = out.path.map((x) => E.itemId(x.icon)).filter((i) => !k.boots.includes(i));
       return { at: legs.indexOf(THORNMAIL), out };
     };
-    // counterInCore on its own: with Armored Impact held, augmentCloseCall already favours armor items in the core
+    // counterInCore on its own: with Armored Impact held, augmentCloseCall already favours armor items in the core, and
+    // holderItems places the Thornmail its holders build
     E.RULES.augmentCloseCall.on = false;
+    E.RULES.holderItems.on = false;
     try {
       const late = holders.map((c) => ({ c, at: run(c, quiet).at })).filter((x) => x.at >= 3);
       expect(late.length).toBeGreaterThan(5);
@@ -714,7 +720,7 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
         // ...but an ally's Thornmail wounds only enemies who attack its holder, so it doesn't cover the team (Nico 2026-12-04)
         expect(run(c, heals, [{ champ: "Rammus", level: 11, items: [3075] }]).at, c.id).toBe(run(c, heals).at);
       }
-    } finally { E.RULES.augmentCloseCall.on = true; }
+    } finally { E.RULES.augmentCloseCall.on = true; E.RULES.holderItems.on = true; }
   });
   it("Mercury's Treads stays an option, not a swap, where it costs the champion damage even vs five mages (bootsTradeoff)", { timeout: 120000 }, async () => {
     const { champs, picks, k, fit } = await get();
