@@ -273,6 +273,43 @@ export function starterLast<T extends { starter?: boolean }>(rows: T[]): T[] {
   return [...rows.filter((r) => !r.starter), ...rows.filter((r) => r.starter)];
 }
 
+/**
+ * How far ahead of the most-played pair a spell pair's win rate has to be to go above it, in combined standard errors
+ * (the same twice-the-error bar as the engine's clearLead, without its extra 1-point margin). Nico 2026-12-24: "Ashe
+ * recommends ghost clarity but is that only good with archmage?" Ghost + Clarity led her card on 1.8 errors, with 0.02%
+ * of players. Next-patch backtest (AramHex 16.21-16.24, pooled as the site does, three patch steps): leads that lost to
+ * the most-played pair next patch 27 -> 7 of 203 -> 151, average gain per champion +0.38 -> +0.35 pts. A 1-point margin
+ * on top gave up a third of the gain (+0.24).
+ */
+export const SPELL_LEAD_SE = 2;
+
+/** The same rows (best first) with the most-played pair ahead of every pair that isn't clearly better than it
+ *  (SPELL_LEAD_SE); each group keeps its order. Rows without real game counts stay as they are. */
+export function clearlyAhead<T extends { winRate: number; games?: number; pooled?: Pooled }>(rows: T[]): T[] {
+  if (rows.length < 2 || !rows.every((r) => (r.games ?? 0) > 0)) return rows;
+  const usual = rows.reduce((a, b) => (b.games! > a.games! ? b : a));
+  const stat = (r: T) => {
+    const w = r.pooled?.winRate ?? r.winRate;
+    return { w, v: (w * (1 - w)) / gamesOf(r)! };
+  };
+  const u = stat(usual);
+  const i = rows.indexOf(usual);
+  const ahead = rows.slice(0, i).filter((r) => {
+    const s = stat(r);
+    return s.w - u.w > SPELL_LEAD_SE * Math.sqrt(s.v + u.v);
+  });
+  return [...ahead, usual, ...rows.filter((r) => r !== usual && !ahead.includes(r))];
+}
+
+/** A champion's scored spell pairs in the order the card, the page and the apps show them; the first is the pick:
+ *  enough games (SPELL_MIN_GAMES), clearly ahead of the most-played pair, never a new account's pair. */
+export function spellOrder<T extends { pickRate: number; winRate: number; games?: number; pooled?: Pooled; starter?: boolean }>(
+  scored: T[],
+): T[] {
+  const rows = starterLast(leading(scored, SPELL_FOLLOWING, SPELL_MIN_GAMES));
+  return [...clearlyAhead(rows.filter((r) => !r.starter)), ...rows.filter((r) => r.starter)];
+}
+
 /** The real games behind a row's DeepScore: pooled where earlier patches are pooled in, else the live patch's. */
 export const gamesOf = (r: { games?: number; pooled?: Pooled }): number | undefined => r.pooled?.games ?? r.games;
 

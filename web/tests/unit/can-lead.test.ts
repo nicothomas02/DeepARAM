@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canLead, fewPlayersSpell, leading, MIN_GAMES, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
+import { canLead, fewPlayersSpell, leading, MIN_GAMES, SPELL_MIN_GAMES, spellOrder, starterLast } from "@/lib/card-score";
 
 const row = (pickRate: number, games?: number, pooled?: number) => ({
   pickRate,
@@ -61,5 +61,45 @@ describe("starterLast (new-account spell pairs never lead, spell study 2026-11-2
   it("leaves a list without starter pairs alone", () => {
     const rows: { k: string; starter?: boolean }[] = [{ k: "a" }, { k: "b" }];
     expect(starterLast(rows)).toEqual(rows);
+  });
+});
+
+describe("spellOrder (a pair leads only clearly ahead of the most-played one, Nico 2026-12-24: Ashe's Ghost + Clarity)", () => {
+  const pair = (k: string, pickRate: number, winRate: number, games: number, pooled?: number, starter?: boolean) => ({
+    k,
+    pickRate,
+    winRate,
+    games,
+    ...(pooled ? { pooled: { winRate, games: pooled, patches: 4 } } : {}),
+    ...(starter ? { starter } : {}),
+  });
+  const order = (rows: ReturnType<typeof pair>[]) => spellOrder(rows).map((r) => r.k);
+  const usual = pair("flash+ghost", 0.67, 0.442, 6238335, 14000000);
+  it("keeps the most-played pair first when a rare pair's lead is within its own error (1.4 pts, error 0.8)", () => {
+    expect(order([pair("ghost+clarity", 0.0002, 0.456, 1905, 3973), usual, pair("flash+mark", 0.27, 0.435, 2564097)])).toEqual([
+      "flash+ghost",
+      "ghost+clarity",
+      "flash+mark",
+    ]);
+  });
+  it("lets a rare pair lead when it is clearly ahead (Irelia's Cleanse + Flash: 3.1 pts, error 0.5)", () => {
+    expect(order([pair("cleanse+flash", 0.0019, 0.473, 4343, 9144), usual])).toEqual(["cleanse+flash", "flash+ghost"]);
+  });
+  it("takes the best clear pair when a better-scored one is not clear", () => {
+    expect(order([pair("lucky", 0.0002, 0.456, 1905, 3973), pair("clear", 0.02, 0.45, 180000), usual])).toEqual(["clear", "flash+ghost", "lucky"]);
+  });
+  it("still never leads with too few games or a new account's pair", () => {
+    expect(order([pair("few", 0.0001, 0.7, 300), pair("ghost+barrier", 0.0005, 0.5, 4426, 13000, true), usual])).toEqual([
+      "flash+ghost",
+      "few",
+      "ghost+barrier",
+    ]);
+  });
+  it("leaves rows without real game counts alone", () => {
+    const rows: { k: string; pickRate: number; winRate: number; games?: number }[] = [
+      { k: "a", pickRate: 0.4, winRate: 0.51 },
+      { k: "b", pickRate: 0.5, winRate: 0.5 },
+    ];
+    expect(spellOrder(rows)).toEqual(rows);
   });
 });
