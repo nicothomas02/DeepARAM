@@ -265,7 +265,11 @@ describe("build engine", () => {
     // build not done (Nico 2026-12-06): each buy is charged what its gold would add later (the rest of the build, then Stat Bonuses).
     // Ashe at 12: Iron's 3 minutes still win; the parts tip then buys with the 300 gold left
     expect(shop(800, 12, full.slice(0, 4))).toEqual([2138]);
-    expect(shop(800, 9, full.slice(0, 3))).toEqual([220000]); // at 9, with most of the game left, the permanent stat wins
+    // never a Stat Bonus before the build is done (Nico 2026-12-24: "App keeps recommending anvils instead of items"), also
+    // where the simulator puts the next item at zero (Akali at 15)
+    for (const who of ["Ashe", "Akali", "Ekko", "Qiyana"]) for (const lv of [9, 12, 15, 18]) for (const gold of [800, 1300, 2000])
+      expect(shop(gold, lv, full.slice(0, 3), [], who), `${who} ${lv} ${gold}`).not.toContain(220000);
+    expect(shop(800, 15, full.slice(0, 3), [], "Akali")).toEqual([]);
     const mid = plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items: full.slice(0, 4), gold: 800, level: 12, dead: true }, taken: [] }).tips;
     expect(mid.find((t) => t.kind === "elixir")?.text).toMatch(/^Worth more now than its gold toward your build: buy Elixir of Iron/);
     expect(mid.filter((t) => t.kind === "buy").every((t) => !/\((\d+) gold\)/.test(t.text) || Number(/\((\d+) gold\)/.exec(t.text)![1]) <= 300)).toBe(true);
@@ -2498,6 +2502,82 @@ describe("crit cap (critCap)", () => {
     expect(it.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
     expect(it.rules).toContain("critCapAhead");
     expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
+  });
+
+  it("swaps a card-core crit item too at 100% live crit, never only ahead (critCapPath)", async () => {
+    // All-player replay 2026-12-24: Draven at 100% crit (Collector, Rapid Firecannon, Infinity Edge, Jeweled Bracelet)
+    // was told to buy his core Essence Reaver; critCap only walks the later slots
+    const { plan } = await import("@/lib/engine/build-engine");
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "KogMaw",
+      skills: ["Q", "E", "W"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }, { name: "Infinity Edge", icon: icon(3031) }],
+      laterSlots: [{ slot: 1, items: [{ name: "Lord Dominik's Regards", icon: icon(3036), deepScore: 70 }, { name: "Bloodthirster", icon: icon(3072), deepScore: 66 }] }],
+    };
+    const kinds = {
+      champions: { KogMaw: 0.1 },
+      items: { "3031": ["ad", "crit"], "3036": ["ad"], "3072": ["ad"], "3032": ["ad", "crit", "as"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "3036": ["Lord Dominik's Regards", 3100, []], "3072": ["Bloodthirster", 3400, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    const at = (crit: number, taken: number[] = []) => plan({ champ, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006, 3032], stats: [crit, 1.5, 0], level: 13 }, taken } as never);
+    expect(at(0.6).path.map((x) => x.name)).toContain("Infinity Edge");
+    const capped = at(1);
+    expect(capped.path.map((x) => x.name)).not.toContain("Infinity Edge");
+    expect(capped.path.map((x) => x.name)).toEqual(expect.arrayContaining(["Lord Dominik's Regards", "Bloodthirster"]));
+    expect(capped.rules).toContain("critCapPath");
+    // only ahead (75% live with a crit augment): a core Infinity Edge still pays
+    expect(at(0.75, [1047]).path.map((x) => x.name)).toContain("Infinity Edge");
+  });
+
+  it("past 100% live crit, real games still swap a crit item the overcap table keeps (critOvercapData: Lucian)", async () => {
+    // Lucian's real leads (item-real-lead.json): Edge of Night clearly ahead of The Collector; the simulator's table
+    // keeps The Collector past 100% (its one tested swap gained nothing)
+    const { plan, clearLead } = await import("@/lib/engine/build-engine");
+    expect(clearLead("Lucian", 3814, 6676)).toBe(true);
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "Lucian",
+      skills: ["Q", "E", "W"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Navori Flickerblade", icon: icon(6675) }, { name: "Infinity Edge", icon: icon(3031) }],
+      laterSlots: [{ slot: 1, items: [{ name: "The Collector", icon: icon(6676), deepScore: 70 }, { name: "Edge of Night", icon: icon(3814), deepScore: 60 }] }],
+    };
+    const kinds = {
+      champions: { Lucian: 0.1 },
+      items: { "3031": ["ad", "crit"], "6675": ["ad", "crit", "as"], "6676": ["ad", "crit"], "3814": ["ad"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "6675": ["Navori Flickerblade", 2650, []], "6676": ["The Collector", 3000, []], "3814": ["Edge of Night", 2800, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    const at = (crit: number) => plan({ champ, kinds, picks: null, fit: null, game: { champ: "Lucian", items: [3006, 6675, 3031], stats: [crit, 1.5, 0], level: 14 }, taken: [] } as never);
+    expect(at(0.5).path.map((x) => x.name)).toContain("The Collector");
+    const capped = at(1);
+    expect(capped.path.map((x) => x.name)).toContain("Edge of Night");
+    expect(capped.path.map((x) => x.name)).not.toContain("The Collector");
+    expect(capped.rules).toContain("critOvercapData");
+  });
+
+  it("past 100% live crit, a crit item's data swap keeps its damage type (critOvercapData: Nico's Ashe 2026-12-24)", async () => {
+    // Ashe's real leads put Lich Bane (her AP style's item, 6.2) clearly ahead of Infinity Edge (2.0); on her AD path it
+    // took Infinity Edge's slot and stickToType turned it back into Infinity Edge. Now an AP item never replaces a crit item.
+    const { plan, clearLead } = await import("@/lib/engine/build-engine");
+    expect(clearLead("Ashe", 3100, 3031)).toBe(true);
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "Ashe",
+      skills: ["Q", "W", "E"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }, { name: "Runaan's Hurricane", icon: icon(3085) }],
+      laterSlots: [{ slot: 1, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70 }, { name: "Lich Bane", icon: icon(3100), deepScore: 66 }] }],
+    };
+    const kinds = {
+      champions: { Ashe: 0.1 },
+      items: { "3031": ["ad", "crit"], "3032": ["ad", "crit", "as"], "3085": ["ad", "crit", "as", "onhit"], "3100": ["ap"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3085": ["Runaan's Hurricane", 2650, []], "3100": ["Lich Bane", 3200, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    const capped = plan({ champ, kinds, picks: null, fit: null, game: { champ: "Ashe", items: [3006, 3032, 3085], stats: [1, 1.5, 0], level: 16 }, taken: [] } as never);
+    expect(capped.path.map((x) => x.name)).not.toContain("Lich Bane");
+    expect(capped.rules).not.toContain("critOvercapData");
   });
 
   it("looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)", async () => {

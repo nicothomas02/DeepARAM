@@ -450,6 +450,21 @@ struct PlanRun {
     const bool ap = has_str(t, "ap"), ad = has_str(t, "ad");
     return ap && !ad ? "ap" : ad && !ap ? "ad" : "";
   }
+  /** critTypeOff: a crit item's replacement of the other damage type (both typed, different) */
+  bool crit_type_off(double alt, double critItem) const {
+    const std::string a = pure(alt), c = pure(critItem);
+    return !a.empty() && !c.empty() && a != c;
+  }
+  /** critBlocked: past 100% live crit, a crit item the crit passes would swap out (off the overcap table, or one the
+   *  table swaps on it) */
+  bool crit_blocked(double i) const {
+    if (!(critNow >= 0.995 && rule("critCap") && !CRIT_CONVERTERS().has(gkey)) || !tag(i, "crit")) return false;
+    if (overcapTable.truthy()) {
+      const Val v = overcapTable.get(i);
+      if (v.truthy() && v.get(1).num() <= 0) return false;
+    }
+    return true;
+  }
   /** (Object.entries(k.champions).find(([a]) => champKey(a) === champKey(game.champ))?.[1] ?? 0.5) > 0.5 */
   bool champ_magic() const {
     Val v;
@@ -756,6 +771,7 @@ struct PlanRun {
   void owned_replan();
   void owned_off_path();
   void crit_cap();
+  void crit_cap_path();
   void path_once();
   void pick();
   void sealed_build();
@@ -1452,7 +1468,105 @@ void PlanRun::crit_overcap() {
     done++;
     applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
   }
+  // critOvercapData: where the simulator keeps a crit item past 100% live crit, the champion's own real games still swap
+  // it for a later non-crit option they clearly favour (clearLead), the best-scored one
+  if (rule("critOvercapData") && critNow >= 0.995) {
+    Arr list;
+    flat_key(list, js::coalesce(champ.get("laterSlots"), Val::arr()), "items");
+    append(list, champ.get("later"));
+    for (size_t q = open0.size(); q-- > 0;) {
+      if (done >= over) break;
+      const size_t j = open0[q];
+      const Val was = build[j];
+      if (!isCrit(was)) continue;
+      Ids ids, with = owned.list();
+      for (size_t x = 0; x < build.size(); ++x) {
+        ids.push_back(iid(build[x]));
+        if (x != j) with.push_back(iid(build[x]));
+      }
+      Val best;
+      double top = -INF;
+      for (const Val& x : list) {
+        if (!x.get("icon").truthy() || isCrit(x)) continue;
+        const double xid = iid(x);
+        if (includes(ids, xid) || owned.has(xid) || clash_any(with, xid)) continue;
+        if (crit_type_off(xid, iid(was))) continue;
+        if (!clear_lead(gchamp, xid, iid(was))) continue;
+        const double sc = item_score(gchamp, xid)->first;
+        if (sc > top) { top = sc; best = x; }
+      }
+      if (!best.truthy()) continue;
+      build[j] = best;
+      Val row;
+      for (const Val& r : each(slotRows))
+        if (same(r.get("it"), was) || iid(r.get("it")) == iid(was)) { row = r; break; }
+      if (row.truthy()) {
+        Arr a{was};
+        for (const Val& x : each(row.get("alts"))) if (iid(x) != iid(best)) a.push_back(x);
+        row.set("alts", Val(slice(a, 0, 2)));
+        row.set("it", best);
+      }
+      done++;
+      applied("critOvercapData");
+    }
+  }
   if (over > done) applied("critOvercapWorth");
+}
+
+// critCapPath: the same swap for the card core's crit items, which critCap never reached; live crit only, and not on a
+// re-planned style's path, whose later options are the card style's.
+void PlanRun::crit_cap_path() {
+  if (overcapTable.truthy() || picked.get("style").truthy() || !k.truthy() || !rule("critCap") || !rule("critCapPath") || critNow < 0.995 ||
+      CRIT_CONVERTERS().has(gkey))
+    return;
+  auto isCrit = [&](const Val& it) { return has_str(tags(iid(it)), "crit"); };
+  auto synergy = [&](const Val& it) {
+    Val w;
+    if (rule("whyBest")) w = why_best(iid(it), gchamp, sv(it.get("name")), taken, whyData, profiles, champ.get("typeShare")).get("kind");
+    const std::string ws = w.is_str() ? w.str() : std::string();
+    return (ws == "augment" ? 4 : ws == "kit" ? 2 : 0) + (isCrit(it) ? 0 : 1);
+  };
+  Arr list;
+  flat_key(list, js::coalesce(champ.get("laterSlots"), Val::arr()), "items");
+  append(list, champ.get("later"));
+  for (size_t j = 0; j < build.size(); ++j) {
+    const Val it = build[j];
+    if (!it.get("icon").truthy() || owned.has(iid(it)) || !isCrit(it)) continue;
+    Ids ids, with = owned.list();
+    for (size_t x = 0; x < build.size(); ++x) {
+      ids.push_back(iid(build[x]));
+      if (x != j) with.push_back(iid(build[x]));
+    }
+    struct Ranked {
+      Val x;
+      double n;
+    };
+    std::vector<Ranked> ranked;
+    for (size_t m = 0; m < list.size(); ++m) {
+      const Val& x = list[m];
+      if (!x.get("icon").truthy() || isCrit(x)) continue;
+      const double xid = iid(x);
+      size_t first0 = 0;
+      for (; first0 < list.size(); ++first0) if (iid(list[first0]) == xid) break;
+      if (first0 != m || includes(ids, xid) || owned.has(xid) || clash_any(with, xid) || crit_type_off(xid, iid(it))) continue;
+      ranked.push_back({x, static_cast<double>(ranked.size())});
+    }
+    js::sort_by(ranked, [&](const Ranked& a, const Ranked& b) { return or_num(synergy(b.x) - synergy(a.x), a.n - b.n); });
+    if (ranked.empty()) continue;
+    const Val better = ranked[0].x;
+    build[j] = better;
+    // a later slot's pick swaps the same way, keeping the crit item as its option
+    Val row;
+    for (const Val& r : each(slotRows))
+      if (same(r.get("it"), it) || iid(r.get("it")) == iid(it)) { row = r; break; }
+    if (row.truthy()) {
+      Arr a{it};
+      for (const Val& x : each(row.get("alts"))) if (iid(x) != iid(better)) a.push_back(x);
+      row.set("alts", Val(slice(a, 0, 2)));
+      row.set("it", better);
+    }
+    applied("critCapPath");
+  }
 }
 
 // stickToType (Nico 2026-11-30, flag review 24-31: "should stick to one path"): once two or more finished items you own
@@ -1505,7 +1619,7 @@ void PlanRun::stick_to_type() {
   for (double i : owned.list()) if (tag(i, "crit")) { critOwned = true; break; }
   Ids cands;
   for (const List& e : lists)
-    for (double c : e.l) if (legend(c) && pure(c) == commit && (critOwned || !tag(c, "crit"))) cands.push_back(c);
+    for (double c : e.l) if (legend(c) && pure(c) == commit && (critOwned || !tag(c, "crit")) && !crit_blocked(c)) cands.push_back(c);
   const std::string prefix = prefix_of(build);
   const std::string name = commit == "ap" ? "AP" : "AD";
   for (size_t j : wrong) {
@@ -3766,8 +3880,10 @@ void PlanRun::tips_part() {
     for (const Val& it : path) if (!is_owned(it)) toBuild += part_cost(Val(iid(it)));
     toBuild = std::max(0.0, toBuild - have0 - fullSwapRefund);
     const double spend = gold + gpm * left;
-    const double perGold = ((std::max(0.0, vals.size() > 4 ? vals[4] : 0.0) / 1000) * std::min(toBuild, spend) +
-                            (std::max(0.0, vals[3]) / 750) * std::max(0.0, spend - toBuild)) / gpm;
+    // gold toward an item never counts for less than the same gold in Stat Bonuses (as build-engine.ts)
+    const double anvilRate = std::max(0.0, vals[3]) / 750;
+    const double perGold = (std::max((vals.size() > 4 ? vals[4] : 0.0) / 1000, anvilRate) * std::min(toBuild, spend) +
+                            anvilRate * std::max(0.0, spend - toBuild)) / gpm;
     const bool done = toBuild <= gold;
     const std::vector<double> pick = done ? consumable_pick(vals, left, gold - spent, running, perGold, 0)
                                      : vals.size() > 4 ? consumable_pick(vals, left, gold, running, perGold, perGold)
@@ -4230,6 +4346,7 @@ Val plan(const Val& input) {
   p.pick();
   p.sealed_build();
   p.crit_overcap();
+  p.crit_cap_path();
   p.stick_to_type();
   p.prep_rush();
   p.augment_rush();

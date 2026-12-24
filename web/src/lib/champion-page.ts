@@ -486,6 +486,11 @@ export function pathStyle(items: number[], rolesOf: (id: number) => string[], pr
  * champion's later pool, not already on the card, and in no limit group the build already holds.
  */
 const BOOTS_VETO = (bootsVeto as { champions: Record<string, number[]> }).champions;
+/** A style's boots must be bought at least this share as often as the champion's most bought pair (the archetypes'
+ *  floor, data/estimates/build_archetypes.py BOOTS_FLOOR; Nico 2026-11-30). */
+const BOOTS_FLOOR = 0.25;
+/** The damage type a style's boots carry (items.ts itemRoles). */
+const STYLE_TYPE_OF: Record<string, string> = { ap: "ap", enchanter: "ap", crit: "ad", onhit: "ad", lethality: "ad", fighter: "ad" };
 const SLOT_SWAPS = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
 export function slotSwaps<T extends ItemRow>(picks: T[], pool: T[], champId: number, core: number[] = []): T[] {
   const to = SLOT_SWAPS[String(champId)];
@@ -1326,7 +1331,22 @@ export function championPage(alias: string): ChampionPage | null {
           const coreIds = [...new Set((a.core ?? []).map(bought))];
           // A style whose core already holds boots (Bel'Veth: Gluttonous Greaves) gets no second pair.
           const coreHasBoots = coreIds.some((i) => itemTier(i) === "boots");
-          const bootsId = noBoots || coreHasBoots ? undefined : a.boots?.[0] !== undefined ? known(a.boots[0]) : undefined;
+          // The style's boots by DeepScore, as the card's own (withBoots; Nico 2026-11-21: Zeri's card showed Berserker's
+          // Greaves over the higher scoring Gluttonous Greaves): among the champion's boots of the style's type that are
+          // bought at least BOOTS_FLOOR as often as its most bought pair, the best scored. The archetype's pick (the most
+          // bought fitting pair) stands when none scores higher (Karma's enchanter tab: Sorcerer's Shoes, DeepScore 30 at
+          // 46.1%, over Ionian Boots of Lucidity, 58 at 49.2%, bought about as often).
+          const styleBoots = (fallback: number | undefined): number | undefined => {
+            const pool = keptBoots.length ? keptBoots : boots;
+            const top = Math.max(0, ...pool.map((r) => r.pickRate));
+            const want = a.style === "tank" ? "tank" : STYLE_TYPE_OF[a.style] ?? null;
+            const cur = pool.find((r) => r.items[0] % 10000 === (fallback ?? -1) % 10000);
+            const best = pool
+              .filter((r) => r.pickRate >= BOOTS_FLOOR * top && (!want || itemRoles(r.items[0]).includes(want)))
+              .sort((x, y) => (y.deepScore ?? -1) - (x.deepScore ?? -1))[0];
+            return best && (best.deepScore ?? -1) > (cur?.deepScore ?? -1) ? known(best.items[0]) : fallback;
+          };
+          const bootsId = noBoots || coreHasBoots ? undefined : a.boots?.[0] !== undefined ? styleBoots(known(a.boots[0])) : undefined;
           const row: ItemRow = { items: coreIds, ...rated(a.win_rate, a.share), boots: bootsId, bootsAt: bootsId !== undefined ? (playedSlot ?? undefined) : undefined };
           // Tear only when this style makes something of it (tank Yuumi starts without the enchanter style's Tear).
           // (its core and the later items that fit in six; Winter's Approach 5th in tank Yuumi's list doesn't)
