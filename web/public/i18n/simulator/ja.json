@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n}体の相手が次々に登場",
  "Type a champion": "チャンピオン名を入力",
  "No champion matches": "一致するチャンピオンはいません",
- "{name} is already in this fight": "{name}はすでにこの戦闘にいます"
+ "{name} is already in this fight": "{name}はすでにこの戦闘にいます",
+ "Type an item": "アイテム名を入力",
+ "Type an augment": "オーグメント名を入力",
+ "No item matches": "一致するアイテムはありません",
+ "No augment matches": "一致するオーグメントはありません"
 }

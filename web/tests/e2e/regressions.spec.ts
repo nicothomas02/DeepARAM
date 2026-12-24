@@ -854,3 +854,55 @@ test("links in view don't load their pages until pointed at", async ({ page }) =
   await page.waitForTimeout(2_000);
   expect(prefetches, "prefetches without hover").toEqual([]);
 });
+
+// Nico 2026-12-23: the change-build panel had six item and four augment dropdowns. Each is now a type-to-pick box like
+// the champion slots: items by name or the site's item search words ("bork", "dcap"), augments by name; "(empty)"
+// clears a slot, and a pick makes it "Your build".
+test("Simulator team page: type to pick a build's items and augments", async ({ page }) => {
+  await page.goto("/simulator?size=5");
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#runTeam")).toBeEnabled({ timeout: 60_000 });
+  const slot = frame.locator("#allies .slot").first();
+  await slot.locator("summary").click();
+  const gear = slot.locator(".gear");
+  await expect(gear.locator("select")).toHaveCount(0);
+  const items = gear.locator(".type-pick input[aria-label^='Item']");
+  const augs = gear.locator(".type-pick input[aria-label^='Augment']");
+  await expect(items).toHaveCount(6);
+  await expect(augs).toHaveCount(4);
+  await expect(items.first()).toHaveAttribute("role", "combobox");
+  // Each box's own list of matches.
+  const opts = (box: typeof items) => box.locator("xpath=following-sibling::ul").locator("li");
+  // A search word finds its item: "bork" is Blade of the Ruined King.
+  const last = items.last();
+  await last.click();
+  await last.fill("bork");
+  await expect(opts(last).first()).toContainText(/Blade of the Ruined King/i);
+  await last.press("Enter");
+  await expect(last).toHaveValue(/^Blade of the Ruined King$/i);
+  await expect(last).toHaveAttribute("data-id", /\S/);
+  await expect(slot.locator("summary")).toContainText("Your build");
+  // Text matching nothing says so; Escape keeps the pick.
+  await last.click();
+  await last.fill("zzq");
+  await expect(opts(last)).toHaveText(["No item matches"]);
+  await last.press("Escape");
+  await expect(last).toHaveValue(/^Blade of the Ruined King$/i);
+  // "(empty)" comes first and clears the slot.
+  await last.click();
+  await expect(opts(last).first()).toHaveText("(empty)");
+  await opts(last).first().click();
+  await expect(last).toHaveValue("");
+  await expect(last).toHaveAttribute("data-id", "");
+  // Augments by name: the first letters of the champion's first one find it.
+  const aug = augs.first();
+  await aug.click();
+  const first = aug.locator("xpath=following-sibling::ul/li[@role='option' and not(@class='clear')]").first();
+  const name = (await first.textContent())!.replace(/ \(no effect yet\)$/, "");
+  await aug.fill(name.slice(0, 5));
+  await expect(opts(aug).filter({ hasText: name }).first()).toBeVisible();
+  await opts(aug).filter({ hasText: name }).first().click();
+  await expect(aug).toHaveValue(new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+  await aug.fill("zzq");
+  await expect(opts(aug)).toHaveText(["No augment matches"]);
+});

@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} 名对手，接连登场",
  "Type a champion": "输入英雄名",
  "No champion matches": "没有匹配的英雄",
- "{name} is already in this fight": "{name} 已在这场战斗中"
+ "{name} is already in this fight": "{name} 已在这场战斗中",
+ "Type an item": "输入装备名",
+ "Type an augment": "输入强化符文名",
+ "No item matches": "没有匹配的装备",
+ "No augment matches": "没有匹配的强化符文"
 }

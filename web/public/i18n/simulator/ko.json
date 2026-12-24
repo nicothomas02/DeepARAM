@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "상대 {n}명, 차례로 등장",
  "Type a champion": "챔피언 입력",
  "No champion matches": "일치하는 챔피언 없음",
- "{name} is already in this fight": "{name}은(는) 이미 이 전투에 있습니다"
+ "{name} is already in this fight": "{name}은(는) 이미 이 전투에 있습니다",
+ "Type an item": "아이템 입력",
+ "Type an augment": "증강 입력",
+ "No item matches": "일치하는 아이템 없음",
+ "No augment matches": "일치하는 증강 없음"
 }

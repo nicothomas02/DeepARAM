@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} 名對手，接連登場",
  "Type a champion": "輸入英雄名",
  "No champion matches": "沒有符合的英雄",
- "{name} is already in this fight": "{name} 已在這場戰鬥中"
+ "{name} is already in this fight": "{name} 已在這場戰鬥中",
+ "Type an item": "輸入裝備名",
+ "Type an augment": "輸入強化名",
+ "No item matches": "沒有符合的裝備",
+ "No augment matches": "沒有符合的強化"
 }

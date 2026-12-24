@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "{n} противников, один за другим",
  "Type a champion": "Введите чемпиона",
  "No champion matches": "Нет подходящих чемпионов",
- "{name} is already in this fight": "{name} уже участвует в этом бою"
+ "{name} is already in this fight": "{name} уже участвует в этом бою",
+ "Type an item": "Введите предмет",
+ "Type an augment": "Введите аугментацию",
+ "No item matches": "Нет подходящих предметов",
+ "No augment matches": "Нет подходящих аугментаций"
 }

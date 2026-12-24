@@ -335,5 +335,9 @@
  "{n} opponents, one after another": "คู่ต่อสู้ {n} คน มาทีละคน",
  "Type a champion": "พิมพ์ชื่อแชมเปี้ยน",
  "No champion matches": "ไม่มีแชมเปี้ยนที่ตรงกัน",
- "{name} is already in this fight": "{name} อยู่ในการต่อสู้นี้แล้ว"
+ "{name} is already in this fight": "{name} อยู่ในการต่อสู้นี้แล้ว",
+ "Type an item": "พิมพ์ชื่อไอเทม",
+ "Type an augment": "พิมพ์ชื่อออคเมนต์",
+ "No item matches": "ไม่มีไอเทมที่ตรงกัน",
+ "No augment matches": "ไม่มีออคเมนต์ที่ตรงกัน"
 }
