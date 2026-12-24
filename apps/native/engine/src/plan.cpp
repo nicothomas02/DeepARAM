@@ -2436,6 +2436,10 @@ void PlanRun::augment_close_calls() {
         for (const auto& i : row.get(col).items()) if (!mainItems.has(owned_id(i.num()))) signals.add(owned_id(i.num()));
     }
   }
+  // a held quest's set comes whole or not at all (questItems): never one of its items out or in here
+  NumSet questSet;
+  if (rule("questItems"))
+    for (double a : taken) if (const auto* q = quest_items(a)) for (double i : *q) questSet.add(i);
   for (int round = 0; round < 6; round++) {
     Ids idl;
     for (const Val& it : slice(build, 0, 6)) idl.push_back(owned_id(iid(it)));
@@ -2445,10 +2449,10 @@ void PlanRun::augment_close_calls() {
     std::optional<Best> best;
     for (size_t j = 0; j < idl.size(); ++j) {
       const double p = idl[j];
-      if (owned.has(p) || bootIds.has(p) || must.has(p) || claimed.has(build[j]) || !(cost(p) >= 2000)) continue;
+      if (owned.has(p) || bootIds.has(p) || must.has(p) || questSet.has(p) || claimed.has(build[j]) || !(cost(p) >= 2000)) continue;
       if (holdsPart(p)) continue;
       for (double id : list.order) {
-        if (includes(idl, id) || owned.has(id) || bootIds.has(id) || signals.has(id) || !(cost(id) >= 2000) || pure(id) != pure(p)) continue;
+        if (includes(idl, id) || owned.has(id) || bootIds.has(id) || signals.has(id) || questSet.has(id) || !(cost(id) >= 2000) || pure(id) != pure(p)) continue;
         const Val at = slotOf(id), was = slotOf(p);
         if (at.is_undef() || was.is_undef() || std::fabs(at.num() - was.num()) > 1) continue;
         const auto call = augment_close_call(gkey, taken, id, p);

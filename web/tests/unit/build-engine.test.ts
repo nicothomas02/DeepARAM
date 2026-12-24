@@ -1857,6 +1857,14 @@ describe("build engine", () => {
     expect(augmentCloseCall("Vayne", [TF], 999999, 3046)).toBeNull();
   }, 60_000);
 
+  it("a close item call never breaks up a held quest's set (Sett's own Titanic Hydra with Ultra Hydra)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const p = plan({ champ: champs.find((c) => c.id === "Sett")!, kinds: k, picks: p0, fit: null, game: { champ: "Sett", items: [] }, taken: [2141] });
+    const path = p.path.map((x) => itemId(x.icon)! % 10000);
+    expect(path).toEqual(expect.arrayContaining([3074, 6698, 3748]));
+  }, 60_000);
+
   it("a close item call reads the champion's own result beside the augment first, then all champions' (augmentCloseCall)", () => {
     type Rows = Record<string, Record<string, [number, number]>>;
     const { augments, champions } = augmentItemPoints as unknown as { augments: Rows; champions: Record<string, Rows> };
