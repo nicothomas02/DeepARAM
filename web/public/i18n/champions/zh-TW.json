@@ -522,5 +522,7 @@
  "Lost on the slot-by-slot item picks": "在逐欄位的裝備選擇中落選",
  "The build at the top, with other boots": "頂部的出裝，鞋子不同",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "陷阱：{share} 的玩家這樣出裝，但勝率比 {main} 出裝低 {pts} 個百分點。",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "自 26.24 版本起，{1} 會把其技能本身的技能急速轉化為傷害，因此當兩者作用於同一技能時，這個強化的急速會為其增益。"
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "自 26.24 版本起，{1} 會把其技能本身的技能急速轉化為傷害，因此當兩者作用於同一技能時，這個強化的急速會為其增益。",
+ "Most players build this same path.": "大多數玩家的出裝路線與此相同。",
+ "Not enough games with this build for this list yet.": "此出裝的對局數還不足以產生這個列表。"
 }

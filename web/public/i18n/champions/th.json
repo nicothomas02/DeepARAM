@@ -522,5 +522,7 @@
  "Lost on the slot-by-slot item picks": "แพ้ในการเลือกไอเทมทีละช่อง",
  "The build at the top, with other boots": "บิลด์ด้านบน แต่รองเท้าต่างกัน",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "กับดัก: ผู้เล่น {share} ใช้บิลด์นี้ แต่ชนะน้อยกว่าบิลด์ {main} อยู่ {pts} แต้ม",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "ตั้งแต่แพตช์ 26.24 {1} เปลี่ยนความเร่งของสกิลตัวเองเป็นความเสียหาย ดังนั้นความเร่งจากอันนี้จะช่วยเสริมเมื่อทั้งคู่อยู่บนสกิลเดียวกัน"
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "ตั้งแต่แพตช์ 26.24 {1} เปลี่ยนความเร่งของสกิลตัวเองเป็นความเสียหาย ดังนั้นความเร่งจากอันนี้จะช่วยเสริมเมื่อทั้งคู่อยู่บนสกิลเดียวกัน",
+ "Most players build this same path.": "ผู้เล่นส่วนใหญ่ออกของตามเส้นทางนี้เหมือนกัน",
+ "Not enough games with this build for this list yet.": "ยังมีเกมที่ใช้บิลด์นี้ไม่พอสำหรับรายการนี้"
 }
