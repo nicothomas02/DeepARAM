@@ -547,6 +547,10 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.tip_seen = None;
         s.slot_named = [None; 6];
         s.tab_saved = (f64::NEG_INFINITY, 0);
+        // "12 times a game" (save_panel): kept for the whole session, the first game used them up, and this game's
+        // clock, starting again from 0, stayed under the last save time. The clicked-stats captures came only from the
+        // first game after the app started: 58 of the 68 games since the first capture had none.
+        s.panel_saved = (f64::NEG_INFINITY, 0);
         s.tab = crate::tabaugs::Board::default();
         s.samples.clear();
         s.next_sample = 0.0;
