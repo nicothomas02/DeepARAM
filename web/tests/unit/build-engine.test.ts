@@ -2484,11 +2484,13 @@ describe("crit cap (critCap)", () => {
     const capped = at("KogMaw", 1);
     expect(capped.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
     expect(capped.rules).toContain("critCap");
-    // critOvercapWorth (Nico 2026-11-28: "allow overcapping if it's worth it"): Tristana keeps Infinity Edge past 100%,
-    // its passive beats the non-crit swap in the simulator table (crit-overcap.json)
-    const tris = at("Tristana", 1);
-    expect(tris.path.map((x) => x.name)).toContain("Infinity Edge");
-    expect(tris.rules).toContain("critOvercapWorth");
+    // critOvercapWorth (Nico 2026-11-28: "allow overcapping if it's worth it"): Kindred keeps Infinity Edge past 100%,
+    // it beats the non-crit swap in the simulator table (crit-overcap.json) and her full builds back a 4th crit item
+    // (critFourthData); Tristana's full builds don't (too few 4-crit games), so her Infinity Edge gives way
+    const kin = plan({ champ: { ...champ0, id: "Kindred" }, kinds: { ...(kinds as object), champions: { Kindred: 0.1 } } as never, picks: null, fit: null, game: g("Kindred", 1), taken: [] } as never);
+    expect(kin.path.map((x) => x.name)).toContain("Infinity Edge");
+    expect(kin.rules).toContain("critOvercapWorth");
+    expect(at("Tristana", 1).path.map((x) => x.name)).not.toContain("Infinity Edge");
     expect(CRIT_CONVERTERS.has("yasuo")).toBe(true);
     expect(at("Yasuo", 1).path.map((x) => x.name)).toContain("Infinity Edge");
     // Nico 2026-11-27: a firm swap, also when the non-crit option is clearly behind (no near tie)
@@ -2580,6 +2582,42 @@ describe("crit cap (critCap)", () => {
     const capped = plan({ champ, kinds, picks: null, fit: null, game: { champ: "Ashe", items: [3006, 3032, 3085], stats: [1, 1.5, 0], level: 16 }, taken: [] } as never);
     expect(capped.path.map((x) => x.name)).not.toContain("Lich Bane");
     expect(capped.rules).not.toContain("critOvercapData");
+  });
+
+  it("past 100% live crit, a 4th crit item needs the champion's own full builds (critFourthData: Ashe gives way, Zeri keeps)", async () => {
+    // Ashe's 4-crit full builds are too few to back a 4th crit item, and her real games tie Infinity Edge with Blade of the
+    // Ruined King (no clear lead), so only critFourthData swaps the Infinity Edge the overcap table keeps
+    const { plan, clearLead, critFourthBacked, RULES } = await import("@/lib/engine/build-engine");
+    expect(clearLead("Ashe", 3153, 3031)).toBe(false);
+    expect(critFourthBacked("Ashe")).toBe(false);
+    expect(critFourthBacked("Zeri")).toBe(true);
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "Ashe",
+      skills: ["Q", "W", "E"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }, { name: "Runaan's Hurricane", icon: icon(3085) }],
+      laterSlots: [{ slot: 1, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70 }, { name: "Blade of The Ruined King", icon: icon(3153), deepScore: 68 }] }],
+    };
+    const kinds = {
+      champions: { Ashe: 0.1 },
+      items: { "3031": ["ad", "crit"], "3032": ["ad", "crit", "as"], "3085": ["ad", "crit", "as", "onhit"], "3153": ["ad", "as", "onhit"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3085": ["Runaan's Hurricane", 2650, []], "3153": ["Blade of The Ruined King", 3200, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    const at = () => plan({ champ, kinds, picks: null, fit: null, game: { champ: "Ashe", items: [3006, 3032, 3085], stats: [1, 1.5, 0], level: 16 }, taken: [] } as never);
+    const on = at();
+    expect(on.path.map((x) => x.name)).toContain("Blade of The Ruined King");
+    expect(on.path.map((x) => x.name)).not.toContain("Infinity Edge");
+    expect(on.rules).toContain("critFourthData");
+    // Zeri's full builds back a 4th crit item: the simulator table's own Infinity Edge swap waits too
+    const zeri = plan({ champ: { ...champ, id: "Zeri" }, kinds: { ...(kinds as object), champions: { Zeri: 0.1 } } as never, picks: null, fit: null, game: { champ: "Zeri", items: [3006, 3032, 3085], stats: [1, 1.5, 0], level: 16 }, taken: [] } as never);
+    expect(zeri.path.map((x) => x.name)).toContain("Infinity Edge");
+    RULES.critFourthData.on = false;
+    try {
+      expect(at().path.map((x) => x.name)).toContain("Infinity Edge");
+    } finally {
+      RULES.critFourthData.on = true;
+    }
   });
 
   it("looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)", async () => {

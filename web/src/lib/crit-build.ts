@@ -32,7 +32,7 @@ export function critPath(d: ChampionBuildData, tab: number | null, card: { id: n
   });
   const cardIds = new Set(card.map((c) => c.id % 10000)), nextIds = new Set(next.path.map(key));
   const gone = card.filter((c) => !nextIds.has(c.id % 10000));
-  const capped = next.rules.some((r) => r === "critCap" || r === "critCapAhead");
+  const capped = next.rules.some((r) => r === "critCap" || r === "critCapAhead" || r === "critOvercapData" || r === "critCapPath");
   const isCrit = (id: number) => (d.kinds.items[String(id % 10000)] ?? []).includes("crit");
   let before = 0, n = 0;
   return next.path.map((it): CritSlot => {

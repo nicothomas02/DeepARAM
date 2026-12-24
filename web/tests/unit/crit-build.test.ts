@@ -148,10 +148,10 @@ describe("crit path", () => {
     }
     expect(over).toContain(3036);
     expect(slots.filter((s) => s.kept || s.cap).map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(over);
-    // with two Gold shards more, the earlier crit items land past 100% too. Since critOvercapData (#1500: past 100% live
-    // crit, the champion's own real games decide over the simulator's overcap table) each of them gives way, as a cap
-    // swap, to a non-crit later option Draven's players clearly win more with (Collector, Essence Reaver and Infinity
-    // Edge too, not only Lord Dominik's); the non-crit items stay where they were
+    // with two Gold shards more, the earlier crit items land past 100% too. Past 100% live crit the champion's own games
+    // decide (critOvercapData, #1500; critFourthData: Draven's 4-crit full builds trail his 3-crit ones, so the
+    // simulator's overcap table no longer holds them): each gives way, as a cap swap, to a non-crit later option; the
+    // non-crit items stay where they were
     const more = critPath(d, null, path, [1047], 0, 2)!;
     const moreSwaps = more.filter((s) => s.was);
     expect(moreSwaps.every((s) => s.cap && isCrit(s.was!.id) && !isCrit(s.id % 10000))).toBe(true);
