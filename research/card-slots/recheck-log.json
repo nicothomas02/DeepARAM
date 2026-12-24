@@ -1,8 +1,8 @@
 {
  "date": "2026-12-24",
  "patch": "16.23+16.24",
- "kept": 198,
- "dropped": 7,
+ "kept": 202,
+ "dropped": 0,
  "swaps": [
   {
    "champion": "Akshan",
@@ -243,6 +243,27 @@
     2,
     3
    ]
+  },
+  {
+   "champion": "Briar",
+   "id": 233,
+   "card_item": "Endless Hunger",
+   "card_id": 2517,
+   "swap": "Overlord's Bloodmail",
+   "swap_id": 2501,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 4.34,
+   "gap": 2.2,
+   "se": 0.23,
+   "z": 9.5,
+   "free_gap": 3.0,
+   "slots": [
+    4,
+    3
+   ],
+   "aug_groups": "leads in 8 of 8 of its augment groups on 16.24 (+1.9); leads in 6 of 7 of its augment groups on 16.23 (+1.2)"
   },
   {
    "champion": "Caitlyn",
@@ -525,6 +546,27 @@
    ]
   },
   {
+   "champion": "Illaoi",
+   "id": 420,
+   "card_item": "Spirit Visage",
+   "card_id": 3065,
+   "swap": "Unending Despair",
+   "swap_id": 2502,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 21.2,
+   "gap": 2.0,
+   "se": 0.12,
+   "z": 17.1,
+   "free_gap": 1.8,
+   "slots": [
+    3,
+    3
+   ],
+   "aug_groups": "leads in 8 of 8 of its augment groups on 16.24 (+3.0); leads in 9 of 9 of its augment groups on 16.23 (+2.9)"
+  },
+  {
    "champion": "Irelia",
    "id": 39,
    "card_item": "Wit's End",
@@ -533,7 +575,7 @@
    "swap_id": 3074,
    "on_card": true,
    "verdict": "keep",
-   "why": "augment-led buyers (40%+), but the card item it would bring back answers an enemy (vs magic damage)",
+   "why": "passes",
    "pick": 15.73,
    "gap": 4.5,
    "se": 0.13,
@@ -542,7 +584,8 @@
    "slots": [
     4,
     2
-   ]
+   ],
+   "aug_groups": "leads in 11 of 11 of its augment groups on 16.24 (+4.2); leads in 9 of 9 of its augment groups on 16.23 (+5.0)"
   },
   {
    "champion": "Irelia",
@@ -653,7 +696,7 @@
    "swap_id": 6696,
    "on_card": true,
    "verdict": "keep",
-   "why": "augment-led buyers (40%+), but the card item it would bring back answers an enemy (vs tanks)",
+   "why": "passes",
    "pick": 18.58,
    "gap": 1.7,
    "se": 0.07,
@@ -662,7 +705,8 @@
    "slots": [
     4,
     3
-   ]
+   ],
+   "aug_groups": "leads in 15 of 15 of its augment groups on 16.24 (+1.6); leads in 14 of 14 of its augment groups on 16.23 (+1.6)"
   },
   {
    "champion": "KSante",
@@ -842,30 +886,6 @@
    "slots": [
     4,
     4
-   ]
-  },
-  {
-   "champion": "Lucian",
-   "id": 236,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "72% of 216 of all champions' buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 1.67,
-   "gap": 4.1,
-   "se": 0.16,
-   "z": 25.4,
-   "free_gap": 4.1,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.72,
-    216
    ]
   },
   {
@@ -1397,7 +1417,7 @@
    "swap_id": 2501,
    "on_card": true,
    "verdict": "keep",
-   "why": "an augment drives it (14%+ of buyers), but the card item it would bring back answers an enemy (vs tanks)",
+   "why": "passes",
    "pick": 8.63,
    "gap": 2.8,
    "se": 0.15,
@@ -1406,7 +1426,8 @@
    "slots": [
     2,
     3
-   ]
+   ],
+   "aug_groups": "leads in 5 of 5 of its augment groups on 16.24 (+6.6); leads in 4 of 4 of its augment groups on 16.23 (+7.0)"
   },
   {
    "champion": "Singed",
@@ -1597,7 +1618,7 @@
    "swap_id": 6698,
    "on_card": true,
    "verdict": "keep",
-   "why": "augment-led buyers (40%+), but the card item it would bring back answers an enemy (vs tanks)",
+   "why": "passes",
    "pick": 2.45,
    "gap": 3.7,
    "se": 0.16,
@@ -1606,7 +1627,8 @@
    "slots": [
     3,
     3
-   ]
+   ],
+   "aug_groups": "leads in 9 of 9 of its augment groups on 16.24 (+5.2); leads in 8 of 8 of its augment groups on 16.23 (+6.7)"
   },
   {
    "champion": "Tryndamere",
@@ -1889,28 +1911,25 @@
    ]
   },
   {
-   "champion": "Yasuo",
-   "id": 157,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
+   "champion": "Yorick",
+   "id": 83,
+   "card_item": "Thornmail",
+   "card_id": 3075,
+   "swap": "Unending Despair",
+   "swap_id": 2502,
    "on_card": true,
-   "verdict": "drop",
-   "why": "79% of 14 of its buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 16.88,
-   "gap": 2.1,
-   "se": 0.06,
-   "z": 36.0,
-   "free_gap": 1.9,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 13.29,
+   "gap": 3.7,
+   "se": 0.29,
+   "z": 12.7,
+   "free_gap": 3.7,
    "slots": [
-    2,
+    4,
     3
    ],
-   "co_own": [
-    0.79,
-    14
-   ]
+   "aug_groups": "leads in 7 of 7 of its augment groups on 16.24 (+5.9); leads in 7 of 7 of its augment groups on 16.23 (+5.6)"
   },
   {
    "champion": "Yorick",
@@ -2633,30 +2652,6 @@
    ]
   },
   {
-   "champion": "Senna",
-   "id": 235,
-   "card_item": "Sword of Blossoming Dawn",
-   "card_id": 4011,
-   "swap": "Echoes of Helia",
-   "swap_id": 6620,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "93% of 15 of its buyers also own Sword of Blossoming Dawn: bought next to it, not in its place",
-   "pick": 3.02,
-   "gap": 2.0,
-   "se": 0.14,
-   "z": 14.0,
-   "free_gap": 2.6,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.93,
-    15
-   ]
-  },
-  {
    "champion": "Qiyana",
    "id": 246,
    "card_item": "Serylda's Grudge",
@@ -2799,6 +2794,26 @@
   {
    "champion": "Samira",
    "id": 360,
+   "card_item": "Immortal Shieldbow",
+   "card_id": 6673,
+   "swap": "Phantom Dancer",
+   "swap_id": 3046,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.55,
+   "gap": 2.7,
+   "se": 0.31,
+   "z": 8.8,
+   "free_gap": 4.2,
+   "slots": [
+    3,
+    3
+   ]
+  },
+  {
+   "champion": "Samira",
+   "id": 360,
    "card_item": "Lord Dominik's Regards",
    "card_id": 3036,
    "swap": "Endless Hunger",
@@ -2814,51 +2829,6 @@
    "slots": [
     3,
     4
-   ]
-  },
-  {
-   "champion": "Samira",
-   "id": 360,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "72% of 216 of all champions' buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 1.55,
-   "gap": 2.4,
-   "se": 0.3,
-   "z": 7.9,
-   "free_gap": 2.3,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.72,
-    216
-   ]
-  },
-  {
-   "champion": "Samira",
-   "id": 360,
-   "card_item": "Immortal Shieldbow",
-   "card_id": 6673,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "keep",
-   "why": "moved from Infinity Edge (72% of 216 of all champions' buyers also own Infinity Edge: bought next to it, not in its place)",
-   "moved_from": 3031,
-   "pick": 1.55,
-   "gap": 2.7,
-   "se": 0.31,
-   "z": 8.8,
-   "free_gap": 4.2,
-   "slots": [
-    3,
-    3
    ]
   },
   {
@@ -3104,6 +3074,27 @@
   {
    "champion": "Pantheon",
    "id": 80,
+   "card_item": "Eclipse",
+   "card_id": 6692,
+   "swap": "Overlord's Bloodmail",
+   "swap_id": 2501,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 11.21,
+   "gap": 3.9,
+   "se": 0.11,
+   "z": 34.2,
+   "free_gap": 3.5,
+   "slots": [
+    2,
+    3
+   ],
+   "aug_groups": "leads in 10 of 10 of its augment groups on 16.24 (+2.9); leads in 8 of 8 of its augment groups on 16.23 (+3.0)"
+  },
+  {
+   "champion": "Pantheon",
+   "id": 80,
    "card_item": "Black Cleaver",
    "card_id": 3071,
    "swap": "Serylda's Grudge",
@@ -3159,30 +3150,6 @@
    "slots": [
     4,
     4
-   ]
-  },
-  {
-   "champion": "Yunara",
-   "id": 804,
-   "card_item": "Runaan's Hurricane",
-   "card_id": 3085,
-   "swap": "Hexoptics C44",
-   "swap_id": 2523,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "89% of 9 of its buyers also own Runaan's Hurricane: bought next to it, not in its place",
-   "pick": 3.35,
-   "gap": 1.8,
-   "se": 0.19,
-   "z": 9.3,
-   "free_gap": 1.9,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.89,
-    9
    ]
   },
   {
@@ -3726,30 +3693,6 @@
    ]
   },
   {
-   "champion": "Jinx",
-   "id": 222,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Hexoptics C44",
-   "swap_id": 2523,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "81% of 27 of its buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 8.55,
-   "gap": 1.4,
-   "se": 0.09,
-   "z": 14.8,
-   "free_gap": 1.4,
-   "slots": [
-    2,
-    3
-   ],
-   "co_own": [
-    0.81,
-    27
-   ]
-  },
-  {
    "champion": "Viego",
    "id": 234,
    "card_item": "Immortal Shieldbow",
@@ -4072,38 +4015,13 @@
   {
    "champion": "Smolder",
    "id": 901,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Hexoptics C44",
-   "swap_id": 2523,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "87% of 203 of all champions' buyers also own Infinity Edge: bought next to it, not in its place",
-   "pick": 1.64,
-   "gap": 2.4,
-   "se": 0.17,
-   "z": 13.9,
-   "free_gap": 2.8,
-   "slots": [
-    3,
-    3
-   ],
-   "co_own": [
-    0.87,
-    203
-   ]
-  },
-  {
-   "champion": "Smolder",
-   "id": 901,
    "card_item": "Spear of Shojin",
    "card_id": 3161,
    "swap": "Hexoptics C44",
    "swap_id": 2523,
    "on_card": true,
    "verdict": "keep",
-   "why": "moved from Infinity Edge (87% of 203 of all champions' buyers also own Infinity Edge: bought next to it, not in its place)",
-   "moved_from": 3031,
+   "why": "passes",
    "pick": 1.64,
    "gap": 2.6,
    "se": 0.17,
