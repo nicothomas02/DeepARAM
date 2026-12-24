@@ -477,6 +477,17 @@ describe("build engine", () => {
     try { expect(first([126697, 3032, 1038, 1018, 3008])).not.toBe(3031); } finally { RULES.heldPartMost.on = true; }
   }, 60_000);
 
+  it("held gold counts repeated parts (heldPartMost: Yasuo's two Long Swords go toward Death's Dance)", async () => {
+    // Codex review 2026-12-24: two Long Swords are two parts to the shop (buyNow counts both); the de-duplicated owned
+    // set counted one, so a Cloak of Agility's item led
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const first = (items: number[]) => itemId(plan({ champ: champs.find((c) => c.id === "Yasuo")!, kinds: k2, picks: p0, fit: null,
+      game: { champ: "Yasuo", items, level: 11, gold: 212, t: 714 }, taken: [] }).next[0].icon) % 10000;
+    expect(first([3006, 1036, 1018])).toBe(3430);
+    expect(first([3006, 1036, 1036, 1018])).toBe(6333);
+  }, 60_000);
+
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const split = champs.filter((c) => c.skillSplit).map((c) => [c.id, c.skillSplit!.first, c.skillSplit!.points]);

@@ -3538,9 +3538,12 @@ void PlanRun::swaps_in_path() {
 // heldPartSticky (rule text): a part you hold keeps Next on the unbought path item it builds into
 void PlanRun::held_part_sticky() {
   if (!(rule("heldPartSticky") && k.truthy() && !fullSwap && !next.empty())) return;
+  auto part = [&](double i) { return !bootIds.has(i) && i != TEAR_OF_THE_GODDESS && cost(i) > 0 && cost(i) < 2000; };
   Ids held;
-  for (double i : owned.list())
-    if (!bootIds.has(i) && i != TEAR_OF_THE_GODDESS && cost(i) > 0 && cost(i) < 2000) held.push_back(i);
+  for (double i : owned.list()) if (part(i)) held.push_back(i);
+  // the inventory with repeats (two Long Swords are two parts to the shop)
+  Ids heldAll;
+  for (double i : gitems) if (part(owned_id(i))) heldAll.push_back(owned_id(i));
   auto uses = [&](const Val& it) {
     const NumSet& ps = parts_of(iid(it));
     for (double h : held) if (ps.has(h)) return true;
@@ -3550,10 +3553,10 @@ void PlanRun::held_part_sticky() {
   // boots as Next give way only to parts worth HELD_OVER_BOOTS gold or more (as plan: Shaco's Liandry's parts)
   const bool bootsNext = bootIds.has(iid(n0));
   if (held.empty()) return;
-  // the gold the shop would take off its price: each held item once, at the highest recipe level it fits (as buyNow), so
-  // a part inside a held intermediate isn't counted again
+  // the gold the shop would take off its price: each held item once (repeats too), at the highest recipe level it fits
+  // (as buyNow), so a part inside a held intermediate isn't counted again
   auto heldGold = [&](const Val& it) {
-    std::vector<double> pool(held.begin(), held.end());
+    std::vector<double> pool(heldAll.begin(), heldAll.end());
     auto take = [&](double c) {
       const auto f = std::find(pool.begin(), pool.end(), c);
       if (f == pool.end()) return false;
