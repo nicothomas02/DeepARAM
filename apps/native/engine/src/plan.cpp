@@ -1481,6 +1481,12 @@ void PlanRun::crit_overcap() {
         const double xid = iid(x);
         if (includes(ids, xid) || owned.has(xid) || clash_any(with, xid)) continue;
         if (crit_type_off(xid, iid(was))) continue;
+        // never an item the champion files as situational (its lead comes from the games that called for it)
+        {
+          bool sit = false;
+          for (const Val& s : each(champ.get("situational"))) if (iid(s) == xid) { sit = true; break; }
+          if (sit) continue;
+        }
         if (fourthOk != 0 && !clear_lead(gchamp, xid, iid(was))) continue;
         const auto sc = item_score(gchamp, xid);
         if (sc && sc->first > top) { top = sc->first; best = x; }
