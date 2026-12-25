@@ -594,6 +594,23 @@ test("champion augments: context chips beside the names", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+// The patch list only closed on a click: Escape did nothing, and on a champion page "All time" left it over the page.
+test("the patch list closes on Escape and after a preset", async ({ page }) => {
+  await page.goto("/champions/Ashe");
+  const list = page.locator(".cp-tf-pick details");
+  await list.locator("> summary").click();
+  await page.keyboard.press("Escape");
+  await expect(list).not.toHaveAttribute("open");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: "All time" }).click();
+  await expect(list).not.toHaveAttribute("open");
+  await page.goto("/tier-list");
+  const tiers = page.locator("details.patch-pick").first();
+  await tiers.locator("> summary").click();
+  await page.keyboard.press("Escape");
+  await expect(tiers).not.toHaveAttribute("open");
+});
+
 // Nico 2026-12-11 ("remove situational items, maybe incorporate augment icon hover on all items section for ones to
 // note"): an All items tile whose item an augment calls for carries that augment's icon in its corner, and one an enemy
 // lineup calls for a glyph; each names its reason on hover, focus or tap. And the summoner spell pair sits in the header card's
