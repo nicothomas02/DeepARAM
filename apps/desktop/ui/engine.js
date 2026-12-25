@@ -38742,7 +38742,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.155";
+  var ENGINE_VERSION = "1.4.156";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -38893,6 +38893,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
     clearLeadBar: { source: "data", on: true, why: "Next stays on the default path unless an alternative has a clear lead (Nico 2026-12-13: 'Maybe make items less reactive. Closer to default build unless noticeable advantage'). One bar, clearLead: the champion's own real games (itemScore) favour the alternative over the default item by more than CLEAR_LEAD_MARGIN (1) points plus twice their combined standard error, the same form as dataVeto. It applies where Next would leave the default path without a tested reason: a kit answer that passed no mechanism test (enemyAnswers, kitHealers, ccCounters, shieldReaver, vowPartner) replaces a planned item only with a clear lead and is an option under the path otherwise; an item that isn't built from a part you hold keeps Next only with a clear lead over the held part's item (heldPartSticky); and the app's Next list opens on the engine's Next unless the option above it has a reason this game or a clear lead. Proven counters (a mechanism test), passed breakpoints and augment swaps keep their own gates. Archive replay (119,450 moments, 13,460 player-games): moments with a kit swap 27,212 to 18,784; in the 5,640 moments where the bar changed Next, players who bought the bar's pick won 54.4% (320) vs 49.2% (1,385) for the dropped alternative, +5.2 +- 3.1 pts. Margin 1 rather than 0: of those, the dropped alternatives whose lead cleared two standard errors but not one point lost to the default's buyers too (+24.5 +- 9.6 pts, 95 vs 32 buyers); nearly all others had no lead at all (+3.3 +- 3.7). Nico's 54 archived app games: the list's top left the engine's Next 44.6% of the time before, 21.8% after, and named his actual next item 26.7% before, 37.4% after." },
     rushBeatsParts: { source: "assumption", on: true, why: "An item an augment you hold rushes (augmentRush: its real holders build it far more and earlier) keeps Next over the item a held part builds into (heldPartSticky), even when that item answers this game (a lit counter), which then comes right after it. Nico approved (card 2026-12-13, 'Augment item first'; Irelia with Steel Your Heart: Next named Blade of the Ruined King from held Vampiric Scepter and Dagger, lit vs high health, before Heartsteel). Archive (13,270 player-games): 99% of Steel Your Heart holders build Heartsteel and 91% buy it as their first legendary; holders who bought it 2nd won 40% (35) vs 54.6% (427) as 1st, confounded by when the augment came. Stranding a held part costs only on the first legendary (research/next-list-rebuild, strand_archive2.py)." },
+    heldPartMost: { source: "data", on: true, why: "Of the unbought path items your held parts build into, Next names the one you hold the most gold of (the gold the shop would take off its price: each held item once, repeats included, at the highest recipe level it fits, as the Buy now box counts it), even when Next already names another item one of your parts builds into (heldPartSticky picked the first such item and stopped once Next used any held part). Nico's Ashe game 2026-12-24: holding B.F. Sword, Next said Infinity Edge; buying Cloak of Agility (also an Infinity Edge part, 1,900 of its gold held) flipped Next to Runaan's Hurricane (600 held through the Cloak). Archive timelines (all players, 25,751 finishes where held parts fed 2+ of the player's later legendaries with different gold): 96.3% finished the one they held the most gold of first. Ties keep heldPartSticky's order." },
     goldOverBoots: { source: "data", on: true, why: "Boots as Next give way to the path's next Legendary when the gold in hand finishes it (buyNow: its whole price less the parts you hold); the boots come right after (Nico 2026-12-24: 'if I back with enough gold for a legendary it should be compared to boots for best gold use; usually item order including boots is from average games where one may die more often'). Archive, all ten players, 1,451 games (research/hidden-issues/gold-in-hand): of 10,734 shop visits with gold for the next Legendary and no upgraded boots yet, 79% finished the Legendary, 19% bought both, 0.5% (50) bought only boots; win rate against the champion's average: Legendary -0.1 +- 0.5, both +1.1 +- 1.1, boots only +2.3 +- 7.1 (too few to say boots first is better). Gold for both: Legendary only +3.1 +- 1.5 vs both +1.2 +- 1.2; against the most crowd control (top quarter of enemy teams) +6.8 +- 3.0 vs +7.7 +- 2.6, slow champions +4.7 +- 2.5 vs +2.1 +- 2.1, so no case where boots first does better. The recorded games' app named boots in 118 of 745 such shop moments (Riven Gluttonous Greaves at 3,382 gold with Death's Dance at 3,300). Not boots a held augment calls for (augPulled)." },
     heldPartSticky: { source: "data", on: true, why: "Once you hold a part of an unbought item in the path, Next keeps naming that item first (Nico 2026-12-13: 'Stop changing item recommended if different component'). Of several, the one Next would reach first (else the best DeepScore on the champion). It gives way only to an item with a strong reason this game, the full-build swap's bar: a lit counter or answer for this game (situational), the passed pen breakpoint (penSecond), or an augment that calls for it, and only when the held part's item doesn't answer this game itself. Parts of boots and Tear of the Goddess (bought to stack) don't hold Next. Boots that are Next give way to it only when the held parts are worth 1,600+ gold (HELD_OVER_BOOTS; archive: 94% of players holding that much finish the item first, boots first did no better)." },
     fullBuildSwap: { source: "data", on: true, why: "With every path item bought (Nico 2026-12-13: 'See if app can recommend item changes even after full build'), a proven counter this game lights (provenCounters: MR vs magic-heavy teams, armor vs auto attackers) still takes an owned item's place, as the best answer to that threat that fits the build (Nico 2026-12-13: 'make sure items being recommended actually synergize/make sense with current build/items'): among the legendaries with the threat's stat (MR, armor), the one the champion's own real games score highest (itemScore) of the build's own damage type, switching from the card's answer only on a clear lead (clearLead) (a damage build takes no legendary answer of neither type; a build of neither type takes neither), never in place of an item that already has that stat, no mana on a manaless champion, never a role pair of an owned item; Xayah vs 73% magic gets Mercury's Treads for her Greaves: Mercurial Scimitar's 0.8-pt lead over Kaenic Rookern isn't a clear one. It replaces the owned item it can't be held with or substitutes for, else the enemy answer's card item, else boots for boots, else the owned legendary the champion's own players finish least (ownedDropLeast). Never an item that grows while held, a must-have core item, one a held augment or quest calls for, one that answers this game itself, or boots for a legendary (archive: selling boots late -2.6 +- 2.4). The champion's real games must not clearly favour the owned item (dataVeto). Next names it and the sell tip fires once its 70% sell value plus your gold buys it whole (no parts: that would drop the owned item's stats for a part). Replay of 12,917 archived full-build moments (3,252 players, research/full-build-swaps): it fires for 41% of players; the 16 who made that swap won +14 +- 12 pts vs their champion's average, other late swaps -6 +- 3 (the card's own answer instead: 15, +21 +- 12). A late swap to an item with a higher real lead alone, with no threat, is not supported: those swaps did -8.6 +- 6.2 vs -8.1 +- 4.6 for lower-lead ones (222 swaps), so the rule needs a lit proven threat even when gold is plentiful. Kit answers (anti-heal, Serpent's Fang) and augment items stay off once the build is done: their followers did -7 +- 25 and -15 +- 10." },
@@ -42152,21 +42153,37 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       }
     }
     if (RULES.heldPartSticky.on && k && !fullSwap && next.length) {
-      const held = [...owned].filter((i) => !bootIds.has(i) && i !== TEAR_OF_THE_GODDESS && (k.recipes[i]?.[1] ?? 0) > 0 && (k.recipes[i]?.[1] ?? 0) < 2e3);
+      const part = (i) => !bootIds.has(i) && i !== TEAR_OF_THE_GODDESS && (k.recipes[i]?.[1] ?? 0) > 0 && (k.recipes[i]?.[1] ?? 0) < 2e3;
+      const held = [...owned].filter(part);
+      const heldAll = game.items.map(ownedId).filter(part);
       const uses = (it) => {
         const ps = partsOf(itemId(it.icon));
         return held.some((h) => ps.has(h));
       };
       const n0 = next[0];
       const bootsNext = bootIds.has(itemId(n0.icon));
-      if (held.length && !uses(n0)) {
-        const at = (it) => order.get(itemId(it.icon)) ?? Infinity;
-        const ds = (it) => itemScore(game.champ, ownedId(itemId(it.icon)))?.score ?? -Infinity;
-        const cand0 = path.filter((it) => !isOwned(it) && !bootIds.has(itemId(it.icon)) && uses(it)).sort((x, y) => at(x) - at(y) || ds(y) - ds(x) || path.indexOf(x) - path.indexOf(y))[0];
-        const heldGold = (it) => {
-          const ps = partsOf(itemId(it.icon));
-          return held.filter((h) => ps.has(h)).reduce((sum, h) => sum + (k.recipes[h]?.[1] ?? 0), 0);
+      const heldGold = (it) => {
+        const pool = [...heldAll];
+        const take = (c) => {
+          const j = pool.indexOf(c);
+          if (j < 0) return false;
+          pool.splice(j, 1);
+          return true;
         };
+        const grow = (i) => {
+          const kids = (k.recipes[i]?.[2] ?? []).map(ownedId);
+          const got = kids.map(take);
+          return kids.reduce((sum, c, j) => sum + (got[j] ? k.recipes[c]?.[1] ?? 0 : 0), 0) + kids.reduce((sum, c, j) => sum + (got[j] ? 0 : grow(c)), 0);
+        };
+        return grow(ownedId(itemId(it.icon)));
+      };
+      const most = RULES.heldPartMost.on;
+      const at = (it) => order.get(itemId(it.icon)) ?? Infinity;
+      const ds = (it) => itemScore(game.champ, ownedId(itemId(it.icon)))?.score ?? -Infinity;
+      const cands = held.length ? path.filter((it) => !isOwned(it) && !bootIds.has(itemId(it.icon)) && uses(it)).sort((x, y) => (most ? heldGold(y) - heldGold(x) : 0) || at(x) - at(y) || ds(y) - ds(x) || path.indexOf(x) - path.indexOf(y)) : [];
+      const moreHeld = most && uses(n0) && !!cands[0] && cands[0] !== n0 && heldGold(cands[0]) > heldGold(n0);
+      if (held.length && (!uses(n0) || moreHeld)) {
+        const cand0 = cands[0];
         const cand = cand0 && (!bootsNext || heldGold(cand0) >= HELD_OVER_BOOTS) ? cand0 : void 0;
         const strong = (it) => !!reason(it) || isPen(it) || augPulled(ownedId(itemId(it.icon)));
         const lead2 = !!cand && RULES.clearLeadBar.on && clearLead(game.champ, ownedId(itemId(n0.icon)), ownedId(itemId(cand.icon)));
@@ -42178,7 +42195,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         if (lead2 && !(strong(n0) && !reason(cand))) applied("clearLeadBar");
         if (cand && !(strong(n0) && !reason(cand)) && !lead2 && !rushFirst) {
           next = [cand, ...next.filter((x) => itemId(x.icon) !== itemId(cand.icon))].slice(0, 2);
-          applied("heldPartSticky");
+          applied(moreHeld ? "heldPartMost" : "heldPartSticky");
         }
       }
     }

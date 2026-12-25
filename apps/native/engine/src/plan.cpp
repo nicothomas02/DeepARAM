@@ -3546,9 +3546,12 @@ void PlanRun::swaps_in_path() {
 // heldPartSticky (rule text): a part you hold keeps Next on the unbought path item it builds into
 void PlanRun::held_part_sticky() {
   if (!(rule("heldPartSticky") && k.truthy() && !fullSwap && !next.empty())) return;
+  auto part = [&](double i) { return !bootIds.has(i) && i != TEAR_OF_THE_GODDESS && cost(i) > 0 && cost(i) < 2000; };
   Ids held;
-  for (double i : owned.list())
-    if (!bootIds.has(i) && i != TEAR_OF_THE_GODDESS && cost(i) > 0 && cost(i) < 2000) held.push_back(i);
+  for (double i : owned.list()) if (part(i)) held.push_back(i);
+  // the inventory with repeats (two Long Swords are two parts to the shop)
+  Ids heldAll;
+  for (double i : gitems) if (part(owned_id(i))) heldAll.push_back(owned_id(i));
   auto uses = [&](const Val& it) {
     const NumSet& ps = parts_of(iid(it));
     for (double h : held) if (ps.has(h)) return true;
@@ -3557,13 +3560,38 @@ void PlanRun::held_part_sticky() {
   const Val n0 = next[0];
   // boots as Next give way only to parts worth HELD_OVER_BOOTS gold or more (as plan: Shaco's Liandry's parts)
   const bool bootsNext = bootIds.has(iid(n0));
-  if (held.empty() || uses(n0)) return;
+  if (held.empty()) return;
+  // the gold the shop would take off its price: each held item once (repeats too), at the highest recipe level it fits
+  // (as buyNow), so a part inside a held intermediate isn't counted again
+  auto heldGold = [&](const Val& it) {
+    std::vector<double> pool(heldAll.begin(), heldAll.end());
+    auto take = [&](double c) {
+      const auto f = std::find(pool.begin(), pool.end(), c);
+      if (f == pool.end()) return false;
+      pool.erase(f);
+      return true;
+    };
+    std::function<double(double)> grow = [&](double i) -> double {
+      std::vector<double> kids;
+      for (const Val& c : each(recipe(i).get(2))) kids.push_back(owned_id(c.num()));
+      std::vector<char> got;
+      for (double c : kids) got.push_back(take(c) ? 1 : 0);
+      double sum = 0;
+      for (size_t j = 0; j < kids.size(); ++j) if (got[j]) sum += cost(kids[j]);
+      for (size_t j = 0; j < kids.size(); ++j) if (!got[j]) sum += grow(kids[j]);
+      return sum;
+    };
+    return grow(owned_id(iid(it)));
+  };
+  // heldPartMost (rule text): the item you hold the most gold of first
+  const bool most = rule("heldPartMost");
   auto ds = [&](const Val& it) { const auto r = item_score(gchamp, owned_id(iid(it))); return r ? r->first : -INF; };
   Arr cands;
   for (const Val& it : path) if (!is_owned(it) && !bootIds.has(iid(it)) && uses(it)) cands.push_back(it);
   if (cands.empty()) return;
   auto pathIdx = [&](const Val& x) { return ref_index(path, x); };
   js::sort_by(cands, [&](const Val& x, const Val& y) {
+    if (most) { const double g = heldGold(y) - heldGold(x); if (g != 0) return g; }
     const double d = order_at(x) - order_at(y);
     if (d != 0 && !std::isnan(d)) return d;
     const double e = ds(y) - ds(x);
@@ -3571,12 +3599,9 @@ void PlanRun::held_part_sticky() {
     return pathIdx(x) - pathIdx(y);
   });
   const Val cand = cands[0];
-  if (bootsNext) {
-    const NumSet& ps = parts_of(iid(cand));
-    double gold = 0;
-    for (double h : held) if (ps.has(h)) gold += cost(h);
-    if (gold < HELD_OVER_BOOTS) return;
-  }
+  const bool moreHeld = most && uses(n0) && !same(cand, n0) && heldGold(cand) > heldGold(n0);
+  if (uses(n0) && !moreHeld) return;
+  if (bootsNext && heldGold(cand) < HELD_OVER_BOOTS) return;
   auto strong = [&](const Val& it) { return reason(it).truthy() || is_pen(it) || aug_pulled(owned_id(iid(it))); };
   if (strong(n0) && !reason(cand).truthy()) return;
   // ...or to one the champion's real games clearly favour over it (clearLeadBar)
@@ -3599,7 +3624,7 @@ void PlanRun::held_part_sticky() {
   for (const Val& x : next) if (iid(x) != iid(cand)) nx.push_back(x);
   if (nx.size() > 2) nx.resize(2);
   next = nx;
-  applied("heldPartSticky");
+  applied(moreHeld ? "heldPartMost" : "heldPartSticky");
 }
 
 // goldOverBoots (rule text): boots as Next give way to the path's next Legendary when the gold in hand finishes it
