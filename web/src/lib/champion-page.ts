@@ -277,6 +277,9 @@ export type ChampionPage = {
   starting: ItemRow[];
   /** The starter the top card shows: the best that builds into the best core, else none. */
   cardStart: ItemRow | null;
+  /** The card's start when another item of its path is bought first, where that start differs (startsByFirst). The
+   *  Recommended path has its own. */
+  startByFirst: { first: number; start: ItemRow }[];
   /** A Tear start wins more than any start without it, beyond noise: Tear can start a build no item of which is made from it. */
   earlyMana: boolean;
   /** Empty when the champion skips boots (lib/card-score.ts skipsBoots). */
@@ -311,7 +314,7 @@ export type ChampionPage = {
   /** The champion page card's Recommended path (Nico 2026-12-04: "default page should be deep recommended"): the
    *  balanced core[0], or a core that beats it on DeepScore; null when it would match Most popular. Its own start,
    *  situational items, rush and augment swaps. */
-  recommended: { core: ItemRow; start: ItemRow | null; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[]; style: string | null } | null;
+  recommended: { core: ItemRow; start: ItemRow | null; startByFirst: { first: number; start: ItemRow }[]; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[]; style: string | null } | null;
   /** The main card path's (core[0]) build style by its items (pathStyle), for the build tab's icon. */
   coreStyle: string | null;
   /** The Most popular tab's style, from the items of the core as players build it (popular, else core[0]). */
@@ -854,8 +857,19 @@ export function championPage(alias: string): ChampionPage | null {
   const vetoed = new Set((BOOTS_VETO[String(id)] ?? []).map((i) => i % 10000));
   const keptBoots = boots.filter((r) => !vetoed.has(r.items[0] % 10000));
   const fullKept = full.map((f) => ({ ...f, items: f.items.filter((i) => !vetoed.has(i % 10000)) }));
-  const bootsFor = (cores: ItemRow[]) => (noBoots ? cores : withBoots(cores, fullKept, keptBoots.length ? keptBoots : boots, timing, playedSlot ?? undefined));
-  const withBootsCore = bootsFor(coreFor(buildPick));
+  // The veto was measured on the card build (boots_sim.py runs core[0] with each pair), so it judges only cores of the
+  // card's style. Another style's core takes its boots from the whole list: Malphite's card is AP, his veto (damage per
+  // fight against Sorcerer's Shoes) dropped every tank pair, and his tank path, the app's default, planned Sorcerer's
+  // Shoes, though no archived tank Malphite bought them (31 Mercury's Treads, 12 Plated Steelcaps).
+  const styleOfCore = (items: number[]) => pathStyle(items.filter((i) => itemTier(i) !== "boots"), labelRoles);
+  const cardCores = coreFor(buildPick);
+  const vetoStyle = cardCores[0] ? styleOfCore(cardCores[0].items) : null;
+  const vetoFits = (items: number[]) => styleOfCore(items) === vetoStyle;
+  const bootsFor = (cores: ItemRow[]) =>
+    noBoots
+      ? cores
+      : cores.map((r) => (vetoFits(r.items) ? withBoots([r], fullKept, keptBoots.length ? keptBoots : boots, timing, playedSlot ?? undefined)[0] : withBoots([r], full, boots, timing, playedSlot ?? undefined)[0]));
+  const withBootsCore = bootsFor(cardCores);
   // Items in the order players buy them (Nico, 2026-11-20): the feed's cores listed in buying order (lib/build-plan.ts
   // buyingOrder), on top of the starting items: a core opens with the item its starter builds into (Cloak + Tome:
   // Rite of Ruin), and a starter's parts build into the first item or the boots, or are standalone starters (Tear,
@@ -1168,12 +1182,12 @@ export function championPage(alias: string): ChampionPage | null {
     return six(row) === six(core[0]) ? balanced : row;
   };
 
-  const startingRows = core[0]
-    ? [startFollowed, () => true]
-        .flatMap((tier) => [fitsFirst(core[0]), fits(core[0]), () => true].map((ok) => (r: ItemRow) => tier(r) && ok(r)))
-        .reduce<ItemRow[]>((out, ok) => [...out, ...scoredStart.filter((r) => ok(r) && !out.includes(r))], [])
-    : scoredStart;
-  const starting = startingRows;
+  // The starts in one build's order: followed ones for its first item, then ones for its other items, then the rest.
+  const startsFor = (c: ItemRow): ItemRow[] =>
+    [startFollowed, () => true]
+      .flatMap((tier) => [fitsFirst(c), fits(c), () => true].map((ok) => (r: ItemRow) => tier(r) && ok(r)))
+      .reduce<ItemRow[]>((out, ok) => [...out, ...scoredStart.filter((r) => ok(r) && !out.includes(r))], []);
+  const starting = core[0] ? startsFor(core[0]) : scoredStart;
   const cardStarts = starting.filter((r) => !offDefault(r));
   const page0Start = (core[0] ? leadIn(core[0], cardStarts.find(fits(core[0])) ?? null, cardStarts) : cardStarts[0]) ?? null;
   // Builds by style (Nico, 2026-11-21: crit vs AP Ashe, everything on the card follows the build). The card's own
@@ -1209,6 +1223,18 @@ export function championPage(alias: string): ChampionPage | null {
     return null;
   };
   const cardStart = page0Start ?? (core[0] ? estimatedStart(core[0]) : null);
+  // The app can open a path with another of its items (the engine's firstBuys: Jinx's Yun Tal before The Collector),
+  // and the start then has to lead into that one (Nico 2026-12-24, Ashe: a start that "doesn't match with Yun Tal";
+  // Jinx showed Boots + Serrated Dirk with Yun Tal next, while 45 of 60 archived Jinx players who finished Yun Tal first
+  // started B. F. Sword). The same rule as the path's own start (leadIn), for each item of the path that could come first.
+  const startsByFirst = (c: ItemRow, start: ItemRow | null): { first: number; start: ItemRow }[] => {
+    if (!start || start.estimated) return [];
+    const path = [...new Set([...c.items, ...(c.rest ?? []), ...(c.full ?? []).map((r) => r.items[0])])].filter((i) => !isBoots(i));
+    return path.flatMap((first) => {
+      const st = leadIn({ ...c, items: [first, ...c.items.filter((i) => i !== first)] }, start, scoredStart);
+      return st && st !== start ? [{ first, start: st }] : [];
+    });
+  };
   const overlap = (a: number[], b: number[]) => a.filter((i) => b.some((j) => base10k(j) === base10k(i))).length;
   // The style the card's core belongs to: most items shared with a style's core, then with its later items (a core
   // no style's core holds, Gnar's Heartsteel + Warmog's + Overlord's, is tank by its later items, not the first
@@ -1350,7 +1376,7 @@ export function championPage(alias: string): ChampionPage | null {
           // bought fitting pair) stands when none scores higher (Karma's enchanter tab: Sorcerer's Shoes, DeepScore 30 at
           // 46.1%, over Ionian Boots of Lucidity, 58 at 49.2%, bought about as often).
           const styleBoots = (fallback: number | undefined): number | undefined => {
-            const pool = keptBoots.length ? keptBoots : boots;
+            const pool = !keptBoots.length || !vetoFits(coreIds) ? boots : keptBoots;
             const top = Math.max(0, ...pool.map((r) => r.pickRate));
             const want = a.style === "tank" ? "tank" : STYLE_TYPE_OF[a.style] ?? null;
             const cur = pool.find((r) => r.items[0] % 10000 === (fallback ?? -1) % 10000);
@@ -1427,6 +1453,7 @@ export function championPage(alias: string): ChampionPage | null {
     starting,
     // The card shows a starter only when one fits its core; the full list below keeps every row.
     cardStart,
+    startByFirst: core[0] ? startsByFirst(core[0], cardStart) : [],
     earlyMana: needsEarlyMana,
     popular,
     typeShare,
@@ -1479,8 +1506,13 @@ export function championPage(alias: string): ChampionPage | null {
     rush: core[0] ? rushParts(core[0].items[0], itemRecipe) : [],
     get recommended() {
       const r = recommendedOf();
+      // Its start leads into its own first item, not the card core's: Zilean's Rod of Ages path took the start for his
+      // card's Lich Bane (Blasting Wand + Tear, 55.3%) over Sapphire Crystal + Ruby Crystal + Tear (59.4%, and all 34
+      // archived buyers finished Rod of Ages first). Nico's card 2026-12-24.
+      const starts = r ? startsFor(r).filter((x) => !offDefault(x)) : [];
+      const start = r ? (leadIn(r, starts.find(fits(r)) ?? null, starts) ?? estimatedStart(r)) : null;
       const value = r
-        ? { core: r, start: leadIn(r, cardStarts.find(fits(r)) ?? null, cardStarts), situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(tabPath(r), labelRoles) }
+        ? { core: r, start, startByFirst: startsByFirst(r, start), situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(tabPath(r), labelRoles) }
         : null;
       Object.defineProperty(this, "recommended", { value, enumerable: true });
       return value;

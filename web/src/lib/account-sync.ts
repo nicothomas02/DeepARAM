@@ -1,5 +1,6 @@
 "use client";
 
+import { adminFlag, OWNER_EVENT } from "./admin-flag";
 import { loadSettings, saveSettings, SETTINGS_EVENT, type Settings } from "./settings";
 
 // Keeps a signed-in visitor's settings the same on every browser. On each visit the saved copy replaces
@@ -41,6 +42,7 @@ type Look = { icon?: string | null; owner?: boolean; art?: { icon: string | null
 let applying = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let listening = false;
+let ownerSeen: boolean | null = null; // the owner flag after this page's last account check
 
 function push() {
   if (applying || !signedIn()) return;
@@ -68,7 +70,16 @@ function apply(data: Saved) {
 /** Brings this browser in step with the signed-in account; call after signing in and on each visit. */
 export async function syncAccount(): Promise<void> {
   if (!signedIn()) return;
+  const wasOwner = adminFlag();
   const res = await fetch("/api/account", { cache: "no-store" }).catch(() => null);
+  // The answer sets the owner flag cookie to the server's word (app/api/account/route.ts): if that changed it, the
+  // owner-only parts already on the page load (or drop) now (lib/owner-view.ts).
+  if (res) {
+    const owner = adminFlag();
+    // Once per change, even when two checks were in flight at once.
+    if (owner !== (ownerSeen ?? wasOwner)) window.dispatchEvent(new Event(OWNER_EVENT));
+    ownerSeen = owner;
+  }
   const a = res?.ok ? ((await res.json().catch(() => null)) as ({ signedIn: boolean; id: string; data: Saved } & Look) | null) : null;
   if (!a?.signedIn) {
     if (res?.ok) rememberIcon(null);

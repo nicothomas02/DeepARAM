@@ -76,9 +76,12 @@ std::optional<std::pair<double, double>> augment_close_call(const std::string& c
   const auto x = item_score(champ, alt), y = item_score(champ, base);
   if (!x || !y) return std::nullopt;
   double gain = 0, var = 0, by = -1, most = 0;
+  const Val own = v.get("champions").get(champ_key(champ));
   for (double a : taken) {
     const Val t = js::coalesce(v.get("augments").get(a), v.get("augments").get(a + 1000));
-    const Val p = t.get(owned_id(alt)), q = t.get(owned_id(base));
+    // this champion's own rows first, where its games say something else than all champions together
+    const Val o = js::coalesce(own.get(a), own.get(a + 1000));
+    const Val p = js::coalesce(o.get(owned_id(alt)), t.get(owned_id(alt))), q = js::coalesce(o.get(owned_id(base)), t.get(owned_id(base)));
     if (!p.truthy() || !q.truthy()) continue;
     const double d = p.get(0).num() - q.get(0).num();
     gain += d;
@@ -820,6 +823,7 @@ struct PlanRun {
   void swaps_in_path();
   void full_build_swap();
   void held_part_sticky();
+  void gold_over_boots();
   std::string why_of(const Val& it, size_t i);
   void tips_part();
   void shop_tips();
@@ -2433,6 +2437,10 @@ void PlanRun::augment_close_calls() {
         for (const auto& i : row.get(col).items()) if (!mainItems.has(owned_id(i.num()))) signals.add(owned_id(i.num()));
     }
   }
+  // a held quest's set comes whole or not at all (questItems): never one of its items out or in here
+  NumSet questSet;
+  if (rule("questItems"))
+    for (double a : taken) if (const auto* q = quest_items(a)) for (double i : *q) questSet.add(i);
   for (int round = 0; round < 6; round++) {
     Ids idl;
     for (const Val& it : slice(build, 0, 6)) idl.push_back(owned_id(iid(it)));
@@ -2442,10 +2450,10 @@ void PlanRun::augment_close_calls() {
     std::optional<Best> best;
     for (size_t j = 0; j < idl.size(); ++j) {
       const double p = idl[j];
-      if (owned.has(p) || bootIds.has(p) || must.has(p) || claimed.has(build[j]) || !(cost(p) >= 2000)) continue;
+      if (owned.has(p) || bootIds.has(p) || must.has(p) || questSet.has(p) || claimed.has(build[j]) || !(cost(p) >= 2000)) continue;
       if (holdsPart(p)) continue;
       for (double id : list.order) {
-        if (includes(idl, id) || owned.has(id) || bootIds.has(id) || signals.has(id) || !(cost(id) >= 2000) || pure(id) != pure(p)) continue;
+        if (includes(idl, id) || owned.has(id) || bootIds.has(id) || signals.has(id) || questSet.has(id) || !(cost(id) >= 2000) || pure(id) != pure(p)) continue;
         const Val at = slotOf(id), was = slotOf(p);
         if (at.is_undef() || was.is_undef() || std::fabs(at.num() - was.num()) > 1) continue;
         const auto call = augment_close_call(gkey, taken, id, p);
@@ -3538,9 +3546,12 @@ void PlanRun::swaps_in_path() {
 // heldPartSticky (rule text): a part you hold keeps Next on the unbought path item it builds into
 void PlanRun::held_part_sticky() {
   if (!(rule("heldPartSticky") && k.truthy() && !fullSwap && !next.empty())) return;
+  auto part = [&](double i) { return !bootIds.has(i) && i != TEAR_OF_THE_GODDESS && cost(i) > 0 && cost(i) < 2000; };
   Ids held;
-  for (double i : owned.list())
-    if (!bootIds.has(i) && i != TEAR_OF_THE_GODDESS && cost(i) > 0 && cost(i) < 2000) held.push_back(i);
+  for (double i : owned.list()) if (part(i)) held.push_back(i);
+  // the inventory with repeats (two Long Swords are two parts to the shop)
+  Ids heldAll;
+  for (double i : gitems) if (part(owned_id(i))) heldAll.push_back(owned_id(i));
   auto uses = [&](const Val& it) {
     const NumSet& ps = parts_of(iid(it));
     for (double h : held) if (ps.has(h)) return true;
@@ -3549,13 +3560,38 @@ void PlanRun::held_part_sticky() {
   const Val n0 = next[0];
   // boots as Next give way only to parts worth HELD_OVER_BOOTS gold or more (as plan: Shaco's Liandry's parts)
   const bool bootsNext = bootIds.has(iid(n0));
-  if (held.empty() || uses(n0)) return;
+  if (held.empty()) return;
+  // the gold the shop would take off its price: each held item once (repeats too), at the highest recipe level it fits
+  // (as buyNow), so a part inside a held intermediate isn't counted again
+  auto heldGold = [&](const Val& it) {
+    std::vector<double> pool(heldAll.begin(), heldAll.end());
+    auto take = [&](double c) {
+      const auto f = std::find(pool.begin(), pool.end(), c);
+      if (f == pool.end()) return false;
+      pool.erase(f);
+      return true;
+    };
+    std::function<double(double)> grow = [&](double i) -> double {
+      std::vector<double> kids;
+      for (const Val& c : each(recipe(i).get(2))) kids.push_back(owned_id(c.num()));
+      std::vector<char> got;
+      for (double c : kids) got.push_back(take(c) ? 1 : 0);
+      double sum = 0;
+      for (size_t j = 0; j < kids.size(); ++j) if (got[j]) sum += cost(kids[j]);
+      for (size_t j = 0; j < kids.size(); ++j) if (!got[j]) sum += grow(kids[j]);
+      return sum;
+    };
+    return grow(owned_id(iid(it)));
+  };
+  // heldPartMost (rule text): the item you hold the most gold of first
+  const bool most = rule("heldPartMost");
   auto ds = [&](const Val& it) { const auto r = item_score(gchamp, owned_id(iid(it))); return r ? r->first : -INF; };
   Arr cands;
   for (const Val& it : path) if (!is_owned(it) && !bootIds.has(iid(it)) && uses(it)) cands.push_back(it);
   if (cands.empty()) return;
   auto pathIdx = [&](const Val& x) { return ref_index(path, x); };
   js::sort_by(cands, [&](const Val& x, const Val& y) {
+    if (most) { const double g = heldGold(y) - heldGold(x); if (g != 0) return g; }
     const double d = order_at(x) - order_at(y);
     if (d != 0 && !std::isnan(d)) return d;
     const double e = ds(y) - ds(x);
@@ -3563,12 +3599,9 @@ void PlanRun::held_part_sticky() {
     return pathIdx(x) - pathIdx(y);
   });
   const Val cand = cands[0];
-  if (bootsNext) {
-    const NumSet& ps = parts_of(iid(cand));
-    double gold = 0;
-    for (double h : held) if (ps.has(h)) gold += cost(h);
-    if (gold < HELD_OVER_BOOTS) return;
-  }
+  const bool moreHeld = most && uses(n0) && !same(cand, n0) && heldGold(cand) > heldGold(n0);
+  if (uses(n0) && !moreHeld) return;
+  if (bootsNext && heldGold(cand) < HELD_OVER_BOOTS) return;
   auto strong = [&](const Val& it) { return reason(it).truthy() || is_pen(it) || aug_pulled(owned_id(iid(it))); };
   if (strong(n0) && !reason(cand).truthy()) return;
   // ...or to one the champion's real games clearly favour over it (clearLeadBar)
@@ -3591,7 +3624,37 @@ void PlanRun::held_part_sticky() {
   for (const Val& x : next) if (iid(x) != iid(cand)) nx.push_back(x);
   if (nx.size() > 2) nx.resize(2);
   next = nx;
-  applied("heldPartSticky");
+  applied(moreHeld ? "heldPartMost" : "heldPartSticky");
+}
+
+// goldOverBoots (rule text): boots as Next give way to the path's next Legendary when the gold in hand finishes it
+void PlanRun::gold_over_boots() {
+  if (!(rule("goldOverBoots") && k.truthy() && !fullSwap && !next.empty())) return;
+  const Val n0 = next[0];
+  if (!bootIds.has(iid(n0)) || aug_pulled(iid(n0))) return;
+  Arr rest;
+  for (const Val& it : path) {
+    bool in = false;
+    for (const Val& x : next) if (same(x, it)) in = true;
+    if (!in) rest.push_back(it);
+  }
+  js::sort_by(rest, [&](const Val& x, const Val& y) {
+    const double d = order_at(x) - order_at(y);
+    if (d != 0 && !std::isnan(d)) return d;
+    return ref_index(path, x) - ref_index(path, y);
+  });
+  Arr cands;
+  for (size_t i = 1; i < next.size(); ++i) cands.push_back(next[i]);
+  for (const Val& x : rest) cands.push_back(x);
+  for (const Val& it : cands) {
+    if (is_owned(it) || bootIds.has(iid(it)) || cost(owned_id(iid(it))) < 2000) continue;
+    if (buy_now(k, owned_id(iid(it)), owned, game.get("gold").num_or(0), gchamp, false, &gitems).get("whole").truthy()) {
+      Arr nx{it, n0};
+      next = nx;
+      applied("goldOverBoots");
+    }
+    return;
+  }
 }
 
 void PlanRun::full_build_swap() {
@@ -4435,6 +4498,7 @@ Val plan(const Val& input) {
   p.swaps_in_path();
   p.full_build_swap();
   p.held_part_sticky();
+  p.gold_over_boots();
   for (size_t i = 0; i < p.path.size(); ++i) p.why.push_back(p.why_of(p.path[i], i));
   p.tips_part();
   return p.result();

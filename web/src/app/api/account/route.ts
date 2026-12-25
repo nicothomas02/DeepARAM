@@ -1,15 +1,15 @@
 import { cookies } from "next/headers";
 import { SESSION_COOKIE } from "@/lib/account-cookies";
-import { body, handle, json } from "@/lib/account-route";
+import { body, handle, isSecure, json } from "@/lib/account-route";
 import { enabledProviders } from "@/lib/oauth";
-import { accountView, clearSessionCookies, confirmIt, currentAccount, deleteAccount, requireAccount, saveData } from "@/lib/accounts";
+import { accountView, clearSessionCookies, confirmIt, currentAccount, deleteAccount, requireAccount, saveData, setOwnerFlag } from "@/lib/accounts";
 
 // GET    /api/account → the signed-in account ({signedIn: false} when nobody is)
 // PUT    /api/account {settings} → saves what syncs between browsers
 // DELETE /api/account {password?} → deletes the account and everything saved with it
 export const dynamic = "force-dynamic";
 
-export const GET = handle(async () => {
+export const GET = handle(async (req) => {
   const a = await currentAccount();
   if (!a) {
     const res = json({ signedIn: false, providers: enabledProviders() });
@@ -17,7 +17,11 @@ export const GET = handle(async () => {
     if ((await cookies()).get(SESSION_COOKIE)) clearSessionCookies(res);
     return res;
   }
-  return json({ signedIn: true, ...(await accountView(a)) });
+  const view = await accountView(a);
+  const res = json({ signedIn: true, ...view });
+  // The owner flag follows the server's answer on every visit, not only at sign-in (lib/accounts.ts setOwnerFlag).
+  setOwnerFlag(res, view.owner, isSecure(req));
+  return res;
 });
 
 export const PUT = handle(async (req) => {

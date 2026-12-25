@@ -44,5 +44,23 @@
       apply();
     });
   }
+  // Picking or removing redraws the whole row, which dropped a keyboard user's place to the top of the page: focus
+  // moves to the button now in the same spot, or the nearest one that can take it.
+  document.addEventListener("click", function (e) {
+    var btn = e.target instanceof Element ? e.target.closest("button") : null;
+    var box = btn && btn.parentElement;
+    if (!btn || !box || !box.id || document.activeElement !== btn) return;
+    var at = Array.prototype.indexOf.call(box.children, btn);
+    var pressed = btn, row = box;
+    setTimeout(function () {
+      var now = document.activeElement;
+      if (pressed.isConnected || (now && now !== document.body)) return;
+      var all = /** @type {HTMLButtonElement[]} */ (Array.prototype.slice.call(row.children));
+      var next = all.slice(at).concat(all.slice(0, at).reverse()).filter(function (b) { return !b.disabled && !b.hidden; })[0];
+      // The last filled slot was emptied: the row has nothing to hold focus, so the list under it takes it.
+      if (!next && row.parentElement) next = /** @type {HTMLButtonElement} */ (row.parentElement.querySelector(".pick:not(:disabled)"));
+      if (next) next.focus({ preventScroll: true });
+    }, 0);
+  }, true);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
 })();
