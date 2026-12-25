@@ -135,7 +135,7 @@ def own_points(tables, pooled, names, least=OWN_MOVE):
 
 
 def own_boots(tables, pooled, names):
-    """own_points for boots: whole lists, only the boots and champions the engine asks about (rule augmentBoots)."""
+    """own_points for boots: whole lists, only the boots and champions the engine asks about (rule augmentCloseCall)."""
     lead = load(REAL_LEAD)
     out = {}
     for name, augments in own_points(tables, pooled, names, 0).items():

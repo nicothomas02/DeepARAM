@@ -138,7 +138,6 @@ var DeepEngine = (() => {
     allyAntiHeal: () => allyAntiHeal,
     allyFit: () => allyFit,
     attackerCount: () => attackerCount,
-    augmentBootsCall: () => augmentBootsCall,
     augmentCloseCall: () => augmentCloseCall,
     augmentConflict: () => augmentConflict,
     augmentItemWhy: () => augmentItemWhy,
@@ -38895,8 +38894,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     upgradeNext: { source: "assumption", on: false, why: "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them." },
     augmentItemLead: { source: "data", on: true, why: "An augment's item is chosen by the champion's real games, not by how often holders build it (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; 2026-12-14 Next-list rebuild). Where an augment has several measured items (augmentItems: Ethereal Weapon -> Nashor's Tooth, Lich Bane, Blade of the Ruined King, Dusk and Dawn; Dual Wield, Double Tap, Overflow, Armored Impact, Steel Your Heart) or a converter several passing items (converterItems), the most-built one (or the list's first) gives way to another that passes the same checks when it has a clear real lead over it on this champion (clearLead: CLEAR_LEAD_MARGIN plus twice the combined error, 300+ games each); the best-scored of those. No lead or too few games: as before." },
     augmentItemsOwn: { source: "data", on: true, why: "An item an augment brings in (augmentItems, augmentShift) must be one this champion's own players build (bought: 1,000+ games and 0.5%+ of its games, the ownStyleBuild bar). The augment -> item patterns are measured over all champions, so First-Aid Kit put Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) and Windspeaker's Blessing put Moonstone and Dawncore into Mordekaiser (31 and 63). Nico 2026-11-30: 'The tag-only flips don't look right either.' Upgrade augments and the owner's picks are unaffected." },
-    augmentCloseCall: { source: "data", on: true, why: "With an augment held, a close call between two items goes to the one that does better with that augment in real games (Nico 2026-12-22 on Tooth Fairy: survival items 'sounds right'; built as one general rule, no augment or item named). augment-item-points.json: per augment and item, the points the item wins above or below its usual on the same champion, the augment's own lift taken out, pooled over champions, and the champion's own row first where its games say something else (since 2026-12-24: about half of what an augment does to an item is the champion's own, and it repeats on the next patch; held-out 463 swaps scored instead of 277, +2.2 points a swap, better in 87%) (data/cn/augment_item_points.py). A planned legendary you haven't bought gives way when another item's gain over it with the held augments beats its real lead (itemScore) by more than AUGMENT_CLOSE_MARGIN points plus twice the combined standard error, the clearLead form. The other item must be on the champion's own list in 2%+ of its games, fit the kit, be of the same damage type and usually be bought within one slot of the planned one. Must-have items, items an augment or quest put in the path, every item of a held quest's set (Sett with Ultra Hydra lost the Titanic Hydra his own build already had, 2026-12-24), an item you hold a part of, and a build an augment switched to another style stay. An item that would itself switch the build once bought (nicheIntent: it is on the list of another style of the champion's own that a held augment points to) is left out: Bard with Windspeaker's Blessing was told Moonstone Renewer first on his AP path, and buying it turned the build into his enchanter one (interaction sweep 2026-12-23). Held-out (points from 16.23, the engine's own swaps scored on 16.24): +2.9 [2.5, 3.5] points, better on 91% of 232 swaps; the same on champions left out of the points; 35 augments pass, 9 unclear, 0 fail (research/synergy-scan/README.md)." },
-    augmentBoots: { source: "data", on: true, why: "The boots follow the augments you hold too (Nico 2026-12-24: 'yes, please build the boots change'). augmentCloseCall never looked at boots. Same test, boots against boots: the planned pair gives way when another pair's gain over it with the held augments (augment-item-points.json boots, bootsOwn) beats the planned pair's real lead (item-real-lead.json boots, pairs bought in 2%+ of the champion's games) by more than twice the combined standard error. It must fit the build being played, because boots results mix every way a champion is built: Ashe's Ionian Boots do well with ADAPt because her caster players buy them, Malphite's Mercury's with Lich Brain because his tanks do. So Mercury's Treads and Plated Steelcaps, which only add a resist, trade on any champion; any other pair only on a champion whose players build one way (oneBuild) and only on the champion's own games with that augment. When the enemy team lights the planned pair as its answer, it stays. Finished boots you own, a build an augment switched, a converter's boots (converterBeats) and boots of another build a held augment points to stay. Held-out numbers and the check on recorded games: research/synergy-scan/README.md." },
+    augmentCloseCall: { source: "data", on: true, why: "With an augment held, a close call between two items goes to the one that does better with that augment in real games (Nico 2026-12-22 on Tooth Fairy: survival items 'sounds right'; built as one general rule, no augment or item named). augment-item-points.json: per augment and item, the points the item wins above or below its usual on the same champion, the augment's own lift taken out, pooled over champions, and the champion's own row first where its games say something else (since 2026-12-24: about half of what an augment does to an item is the champion's own, and it repeats on the next patch; held-out 463 swaps scored instead of 277, +2.2 points a swap, better in 87%) (data/cn/augment_item_points.py). A planned legendary you haven't bought gives way when another item's gain over it with the held augments beats its real lead (itemScore) by more than AUGMENT_CLOSE_MARGIN points plus twice the combined standard error, the clearLead form (0.5 since 2026-12-25, 1 before; numbers below). The other item must be on the champion's own list in 2%+ of its games, fit the kit, be of the same damage type and usually be bought within one slot of the planned one. Must-have items, items an augment or quest put in the path, every item of a held quest's set (Sett with Ultra Hydra lost the Titanic Hydra his own build already had, 2026-12-24), an item you hold a part of, and a build an augment switched to another style stay, but a held part the other item is built from too doesn't count (Wukong with Ultra Hydra lost his swapped-in Endless Hunger on buying its Caulfield's Warhammer, 2026-12-25). An item that would itself switch the build once bought (nicheIntent: it is on the list of another style of the champion's own that a held augment points to) is left out: Bard with Windspeaker's Blessing was told Moonstone Renewer first on his AP path, and buying it turned the build into his enchanter one (interaction sweep 2026-12-23). Held-out (points from 16.23, the engine's own swaps scored on 16.24): +2.9 [2.5, 3.5] points, better on 91% of 232 swaps; the same on champions left out of the points; 35 augments pass, 9 unclear, 0 fail. Boots take the same test since 2026-12-25 (their own rule, augmentBoots, before; Nico 2026-12-24: 'yes, please build the boots change', then 'remember not to make specific rules'), on boots' own points and real leads (boots, bootsOwn; pairs bought in 2%+ of the champion's games) while you own no finished pair. Boots results mix every way a champion is built: Ashe's Ionian Boots do well with ADAPt because her caster players buy them, Malphite's Mercury's with Lich Brain because his tanks do. So Mercury's Treads and Plated Steelcaps, which only add a resist, trade on any champion; any other pair only on a champion whose players build one way (oneBuild) and only on the champion's own games with that augment. When the enemy team lights the planned pair as its answer, it stays. One bar for both: at 0.5, 1,398 item swaps scored on the next patch gain +1.73 (81% better) and 44 boots swaps +2.58 (all better); at 1, 570 item swaps +2.28 (86%); at 0, items +1.06 (74%) and 98 boots swaps +2.21 (94%). Recorded games have too few buyers to tell the bars apart (268 buys, -1.0 +- 6.5) (research/synergy-scan/README.md)." },
     augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
     augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
     shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield: champions that shield a lot (simulator shield per fight on their usual build, top fifth; match data has no shield stat; Riot's Enchanter class only for a champion not measured yet or whose kit shield the simulator doesn't produce yet; archive: Serpent's Fang buyers lose nothing where this fires (49.3 vs 49.3) and 4.9 pts where it doesn't, the class count split them the other way; Nico 2026-12-11, no class generalizations) or owners of shield items. Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
@@ -40480,14 +40478,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     return RULES.dataVeto.on && scoreBeats(champ, planned, id);
   }
   var { augments: AUGMENT_ITEM_POINTS, champions: AUGMENT_ITEM_OWN, boots: AUGMENT_BOOTS_POINTS, bootsOwn: AUGMENT_BOOTS_OWN } = augment_item_points_default;
-  var AUGMENT_CLOSE_MARGIN = 1;
-  function augmentCloseCall(champ, taken, alt, base3) {
-    return closeCall(champ, taken, alt, base3, itemScore(champ, alt), itemScore(champ, base3), AUGMENT_ITEM_POINTS, AUGMENT_ITEM_OWN, AUGMENT_CLOSE_MARGIN);
-  }
-  function augmentBootsCall(champ, taken, alt, base3, pooled) {
-    return closeCall(champ, taken, alt, base3, bootsScore(champ, alt), bootsScore(champ, base3), pooled ? AUGMENT_BOOTS_POINTS : {}, AUGMENT_BOOTS_OWN, 0);
-  }
-  function closeCall(champ, taken, alt, base3, x, y, points, ownPoints, margin) {
+  var AUGMENT_CLOSE_MARGIN = 0.5;
+  function augmentCloseCall(champ, taken, alt, base3, boots) {
+    const score = boots ? bootsScore : itemScore, x = score(champ, alt), y = score(champ, base3);
+    const points = boots ? boots.pooled ? AUGMENT_BOOTS_POINTS : {} : AUGMENT_ITEM_POINTS, ownPoints = boots ? AUGMENT_BOOTS_OWN : AUGMENT_ITEM_OWN;
     if (!x || !y) return null;
     let gain = 0, v = 0, by = -1, most = 0;
     for (const a of taken) {
@@ -40505,7 +40499,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     }
     if (by < 0) return null;
     const lead = Math.max(0, y.score - x.score);
-    return { over: gain - lead - margin - 2 * Math.sqrt(v + x.se * x.se + y.se * y.se), by };
+    return { over: gain - lead - AUGMENT_CLOSE_MARGIN - 2 * Math.sqrt(v + x.se * x.se + y.se * y.se), by };
   }
   var ONE_BUILD_SHARE = 0.85;
   var RESIST = /* @__PURE__ */ new Set(["armor", "mr"]);
@@ -41430,6 +41424,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       else beatsWhy.set(it, `${p.augmentName}: ${p.now} instead of ${k.recipes[p.replaces][0]}'s ${p.was}${cost ? ` (${cost})` : ""}.`);
       applied("converterBeats");
     }
+    let bootsWas = null;
     if (RULES.augmentCloseCall.on && k && taken.length && !picked.style) {
       const idOf = (it) => ownedId(itemId(it.icon));
       const pureC = (i) => pureType(k.items[String(i)] ?? []);
@@ -41442,62 +41437,52 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       const signals = nicheSignals(picks, game.champ, taken, baseStyle);
       const questSet = new Set(RULES.questItems.on ? taken.flatMap((a) => QUEST_ITEMS[a] ?? []) : []);
-      for (let round = 0; round < 6; round++) {
+      const finished2 = [...bootIds].filter((i) => !TIER1_BOOTS.has(i)), haveBoots = finished2.some((i) => owned.has(i));
+      const oneWay = oneBuild(game.champ, champ0?.styleShare, champ0?.builds);
+      const rivals = (p, ids) => {
+        if (finished2.includes(p)) return haveBoots ? [] : finished2.filter((id) => id !== p && k.recipes[String(id)] && (oneWay || resistBoots(k.items, id, p)));
+        if (bootIds.has(p) || (k.recipes[String(p)]?.[1] ?? 0) < 2e3) return [];
+        const held = partsOf2(p).filter((x) => owned.has(x) && (k.recipes[String(x)]?.[1] ?? 0) >= 1e3);
+        const was = slotOf(p);
+        return list.filter((id) => {
+          if (ids.includes(id) || owned.has(id) || bootIds.has(id) || questSet.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2e3 || pureC(id) !== pureC(p)) return false;
+          const at = slotOf(id);
+          return at !== void 0 && was !== void 0 && Math.abs(at - was) <= 1 && held.every((x) => partsOf2(id).includes(x));
+        });
+      };
+      for (let round = 0; round < 7; round++) {
         const ids = build.slice(0, 6).map(idOf);
         const crits = ids.filter(crit).length;
         let best = null;
         for (const [j, p] of ids.entries()) {
-          if (owned.has(p) || bootIds.has(p) || must.has(p) || questSet.has(p) || claimed2.has(build[j]) || (k.recipes[String(p)]?.[1] ?? 0) < 2e3) continue;
-          if (partsOf2(p).some((x) => owned.has(x) && (k.recipes[String(x)]?.[1] ?? 0) >= 1e3)) continue;
-          for (const id of list) {
-            if (ids.includes(id) || owned.has(id) || bootIds.has(id) || signals.has(id) || questSet.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2e3 || pureC(id) !== pureC(p)) continue;
-            const at = slotOf(id), was2 = slotOf(p);
-            if (at === void 0 || was2 === void 0 || Math.abs(at - was2) > 1) continue;
-            const call = augmentCloseCall(game.champ, taken, id, p);
+          if (owned.has(p) || must.has(p) || questSet.has(p) || claimed2.has(build[j])) continue;
+          const pair2 = finished2.includes(p);
+          for (const id of rivals(p, ids)) {
+            if (signals.has(id)) continue;
+            const call = augmentCloseCall(game.champ, taken, id, p, pair2 ? { pooled: resistBoots(k.items, id, p) } : void 0);
             if (!call || call.over <= 0 || best && call.over <= best.over) continue;
-            if (crit(id) && !crit(p) && crits >= 4) continue;
-            if (!kitFit(id) || sealed && deadKind(k.items[String(id)] ?? [])) continue;
-            if ([...owned, ...ids.filter((x) => x !== p)].some((x) => rules.clash(x, id) || rolePair(game.champ, x, id))) continue;
+            if (!pair2) {
+              if (crit(id) && !crit(p) && crits >= 4) continue;
+              if (!kitFit(id) || sealed && deadKind(k.items[String(id)] ?? [])) continue;
+              if ([...owned, ...ids.filter((x) => x !== p)].some((x) => rules.clash(x, id) || rolePair(game.champ, x, id))) continue;
+            }
             best = { j, id, over: call.over, by: call.by };
           }
         }
         if (!best) break;
         const was = build[best.j];
         const it = { name: k.recipes[String(best.id)][0], icon: `${prefix}${22e4 + best.id}.png` };
-        const row = slotRows?.find((r) => r.it === was || idOf(r.it) === idOf(was));
+        const pair = bootIds.has(best.id);
+        if (pair) bootsWas = { it, was };
+        const row = pair ? void 0 : slotRows?.find((r) => r.it === was || idOf(r.it) === idOf(was));
         if (row) {
           row.alts = [was, ...row.alts.filter((x) => idOf(x) !== best.id)].slice(0, 2);
           row.it = it;
         }
         build[best.j] = it;
         claimed2.add(it);
-        beatsWhy.set(it, `${augName0(best.by)}: this does better with it than ${was.name}.`);
+        beatsWhy.set(it, `${augName0(best.by)}: ${pair ? "these do" : "this does"} better with it than ${was.name}.`);
         applied("augmentCloseCall");
-      }
-    }
-    let bootsWas = null;
-    if (RULES.augmentBoots.on && k && taken.length && !picked.style && ![...owned].some((i) => bootIds.has(i) && !TIER1_BOOTS.has(i))) {
-      const idOf = (it) => ownedId(itemId(it.icon));
-      const finishedBoots = [...bootIds].filter((i) => !TIER1_BOOTS.has(i));
-      const j = build.findIndex((it) => finishedBoots.includes(idOf(it)));
-      const p = j < 0 ? -1 : idOf(build[j]);
-      if (j >= 0 && !must.has(p) && !beatsWhy.has(build[j])) {
-        const signals = nicheSignals(picks, game.champ, taken, baseStyle);
-        let best = null;
-        for (const id of finishedBoots) {
-          const resist = resistBoots(k.items, id, p);
-          if (id === p || signals.has(id) || !k.recipes[String(id)] || !(resist || oneBuild(game.champ, champ0?.styleShare, champ0?.builds))) continue;
-          const call = augmentBootsCall(game.champ, taken, id, p, resist);
-          if (call && call.over > 0 && (!best || call.over > best.over)) best = { id, over: call.over, by: call.by };
-        }
-        if (best) {
-          const was = build[j];
-          const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
-          build[j] = { name: k.recipes[String(best.id)][0], icon: `${prefix}${22e4 + best.id}.png` };
-          bootsWas = { it: build[j], was };
-          beatsWhy.set(build[j], `${augName0(best.by)}: these do better with it than ${was.name}.`);
-          applied("augmentBoots");
-        }
       }
     }
     const hItems = RULES.holderItems.on && k ? HOLDER_ITEMS[keyIn(HOLDER_ITEMS, game.champ) ?? ""] : void 0;
@@ -41716,7 +41701,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     let coreItems = build.slice(0, coreLen);
     let rest = (slotRows ? slotRows.map((r) => r.it) : build.slice(coreLen, 6)).filter((it, i, a) => !coreItems.some((c) => itemId(c.icon) === itemId(it.icon)) && a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
     const inPath0 = new Set([...coreItems, ...rest].map((it) => itemId(it.icon)));
-    const pushed = [...champ?.items ?? [], ...[...rushed, ...converted, ...adopted].map((r) => r.item), ...destined ? [destined] : []].filter((it, i, a) => !inPath0.has(itemId(it.icon)) && !isOwned(it) && build.some((b) => itemId(b.icon) === itemId(it.icon)) && a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
+    const pushed = [...champ?.items ?? [], ...[...rushed, ...converted, ...adopted].map((r) => r.item), ...destined ? [destined] : [], ...beatsWhy.keys()].filter((it, i, a) => !inPath0.has(itemId(it.icon)) && !isOwned(it) && build.some((b) => itemId(b.icon) === itemId(it.icon)) && a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
     const path = [...coreItems, ...pushed, ...rest];
     while (path.length > 6) {
       const j = [...path.keys()].reverse().find((x) => x >= coreItems.length && !isOwned(path[x]));

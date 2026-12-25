@@ -139,7 +139,10 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     for (const c of ["Xayah", "Sivir", "Smolder", "Samira", "Caitlyn", "Jhin", "Lucian", "Draven", "Graves", "Akshan", "Corki"]) {
       const before = legs((await path(c, [])).out, k), after = legs((await path(c, ["Double Tap"])).out, k);
       expect(after[0], c).not.toBe(runaan);
-      expect(after[0], c).toBe(before[0]);
+      // the converter alone never moves the first item; Double Tap's real results may (augmentCloseCall: Caitlyn's
+      // Bloodthirster, 47.6% beside it, for Yun Tal Wildarrows, 46.4%, on 16.24)
+      E.RULES.augmentCloseCall.on = false;
+      try { expect(legs((await path(c, ["Double Tap"])).out, k)[0], c).toBe(before[0]); } finally { E.RULES.augmentCloseCall.on = true; }
     }
   }, 300_000);
 

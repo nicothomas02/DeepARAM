@@ -40,7 +40,7 @@ import {
   CLEAR_LEAD_MARGIN,
   clearLead,
   augmentCloseCall,
-  augmentBootsCall,
+  AUGMENT_CLOSE_MARGIN,
   oneBuild,
   nicheSignals,
   leadPick,
@@ -1086,11 +1086,11 @@ describe("build engine", () => {
       // another champion planning the same boots keeps them
       const other = champs.find((c) => !row.champions!.includes(c.id.toLowerCase().replace(/[^a-z]/g, ""))
         && ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] })).includes(row.replaces));
-      // (with augmentBoots off: real games may still change them, Darius with Armored Impact)
-      RULES.augmentBoots.on = false;
+      // (with augmentCloseCall off: real games may still change them, Darius with Armored Impact)
+      RULES.augmentCloseCall.on = false;
       try {
         if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
-      } finally { RULES.augmentBoots.on = true; }
+      } finally { RULES.augmentCloseCall.on = true; }
     }
     expect(checked).toBeGreaterThan(0);
   }, 60_000);
@@ -1840,11 +1840,18 @@ describe("build engine", () => {
     const type = (i: number) => { const t = K.items[String(i)] ?? []; return `${t.includes("ad")}${t.includes("ap")}`; };
     let changed = 0;
     for (const c of o.champions) {
-      const run = (items: number[], taken = [TF]) => plan({ champ: c, kinds: K, picks: P, fit: null, game: { ...game([]), champ: c.id, items }, taken });
+      // holderItems comes after and may trade a different item once a swap is in (Blitzcrank's Heartsteel): off, to see
+      // the swaps alone
+      const run = (items: number[], taken = [TF]) => {
+        RULES.holderItems.on = false;
+        try { return plan({ champ: c, kinds: K, picks: P, fit: null, game: { ...game([]), champ: c.id, items }, taken }); } finally { RULES.holderItems.on = true; }
+      };
       RULES.augmentCloseCall.on = false;
       let off: number[];
       try { off = ids(run([])); } finally { RULES.augmentCloseCall.on = true; }
-      const on = ids(run([])), out = off.filter((i) => !on.includes(i)), into = on.filter((i) => !off.includes(i));
+      // the boots half of the rule has its own test below
+      const item = (i: number) => !(K.boots ?? []).includes(i);
+      const on = ids(run([])), out = off.filter((i) => item(i) && !on.includes(i)), into = on.filter((i) => item(i) && !off.includes(i));
       if (!into.length) continue;
       changed++;
       expect(into.length, c.id).toBe(out.length);
@@ -1863,15 +1870,15 @@ describe("build engine", () => {
     expect(augmentCloseCall("Vayne", [TF], 999999, 3046)).toBeNull();
   }, 60_000);
 
-  it("the boots follow a held augment only where they fit the build being played (augmentBoots)", async () => {
+  it("the boots follow a held augment only where they fit the build being played (augmentCloseCall)", async () => {
     const o = (await overlayJSON()) as { champions: OverlayChamp[] }, K = (await kindsJSON()) as Kinds, P = (await picksJSON()) as Picks;
     const pairs = new Set(K.boots ?? []), TIER1 = [1001, 2422], RESIST = [3047, 3111];
     const boots = (p: { path: { icon: string | null }[] }) => p.path.map((it) => ownedId(itemId(it.icon))).filter((i) => pairs.has(i));
     const run = (c: OverlayChamp, taken: number[], items: number[] = [], enemies: string[] = [], on = true) => {
-      RULES.augmentBoots.on = on;
+      RULES.augmentCloseCall.on = on;
       try {
         return plan({ champ: c, kinds: K, picks: P, fit: null, game: { ...game([]), champ: c.id, items, enemies: enemies.map((champ) => ({ ...game([]).enemies?.[0], champ, level: 6, items: [] })) } as never, taken });
-      } finally { RULES.augmentBoots.on = true; }
+      } finally { RULES.augmentCloseCall.on = true; }
     };
     let resist = 0, other = 0;
     for (const a of [3049, 3265, 2083, 1098]) for (const c of o.champions) { // Armored Impact, Fortified, Tooth Fairy, With Haste
@@ -1879,7 +1886,7 @@ describe("build engine", () => {
       if (was === now) continue;
       const both = RESIST.includes(was) && RESIST.includes(now);
       if (both) resist++; else { other++; expect(oneBuild(c.id, c.styleShare, c.builds), `${c.id} ${a}`).toBe(true); }
-      expect(augmentBootsCall(c.id, [a], now, was, both)!.over, `${c.id} ${a}`).toBeGreaterThan(0);
+      expect(augmentCloseCall(c.id, [a], now, was, { pooled: both })!.over, `${c.id} ${a}`).toBeGreaterThan(0);
       // finished boots stay, plain Boots don't stop the change
       expect(boots(run(c, [a], [was])), `${c.id} ${a} owned`).toEqual([was]);
       for (const t of TIER1.slice(0, 1)) expect(boots(run(c, [a], [t])), `${c.id} ${a} with Boots`).toContain(now);
@@ -1906,6 +1913,19 @@ describe("build engine", () => {
     expect(path).toEqual(expect.arrayContaining([3074, 6698, 3748]));
   }, 60_000);
 
+  it("an item swapped into the core stays in the path when another augment item pushes it out (Aatrox)", async () => {
+    const o = (await overlayJSON()) as { champions: OverlayChamp[] }, K = (await kindsJSON()) as Kinds, P = (await picksJSON()) as Picks;
+    // augmentCloseCall fills a core place, then holderItems puts Heartsteel first: the swapped item is in neither the core
+    // nor the later slots any more, and 34 of 39,098 plans had five items
+    let both = 0;
+    for (const id of ["Aatrox", "Darius", "Diana", "Nunu", "Pantheon", "Gnar"]) for (const a of [1001, 1015, 1041, 1181, 1353, 2102, 3086]) {
+      const p = plan({ champ: o.champions.find((c) => c.id === id)!, kinds: K, picks: P, fit: null, game: { ...game([]), champ: id, items: [] }, taken: [a] });
+      if (p.rules?.includes("augmentCloseCall") && p.rules.includes("holderItems")) both++;
+      expect(p.path, `${id} ${a}`).toHaveLength(6);
+    }
+    expect(both).toBeGreaterThan(5);
+  }, 60_000);
+
   it("a close item call reads the champion's own result beside the augment first, then all champions' (augmentCloseCall)", () => {
     type Rows = Record<string, Record<string, [number, number]>>;
     const { augments, champions } = augmentItemPoints as unknown as { augments: Rows; champions: Record<string, Rows> };
@@ -1922,7 +1942,7 @@ describe("build engine", () => {
         if (gain <= 0) { expect(call, `${champ} ${a} ${i} ${j}`).toBeNull(); continue; }
         const x = score.get(i)!, y = score.get(j)!;
         const se = Math.sqrt(p[1] ** 2 + q[1] ** 2 + x.se ** 2 + y.se ** 2);
-        if (Math.abs(call!.over - (gain - Math.max(0, y.score - x.score) - 1 - 2 * se)) > 1e-9) throw new Error(`${champ} ${a} ${i} ${j}`);
+        if (Math.abs(call!.over - (gain - Math.max(0, y.score - x.score) - AUGMENT_CLOSE_MARGIN - 2 * se)) > 1e-9) throw new Error(`${champ} ${a} ${i} ${j}`);
         if (rows[j]) own++; else mixed++;
       }
     }

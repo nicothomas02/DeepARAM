@@ -20,7 +20,7 @@ unshrunk binomial standard error, in points. Correlated, not causal: holders dif
 
 Writes web/src/data/item-real-lead.json: {"about", "patch", "prior", "champions": {champion id: {item id: [lead, se]}}, "keys": {engine champion key: champion id}, "boots": {champion id: {boots id: [lead, se]}}}, base item ids, legendaries with MIN_GAMES or more holder games.
 "boots" is the same lead for finished boots bought in BOOTS_SHARE+ of the champion's games, without a selection offset
-(none is measured for boots). A table of its own: only augmentBoots compares boots, itemScore never sees them.
+(none is measured for boots). A table of its own: only augmentCloseCall compares boots, itemScore never sees them.
 "kinds": {champion id: [ap, ad or none, share]}: the kind most of the champion's legendary buys are (none: neither AP nor
 AD, a tank's), and their share of all of them. A champion with one kind is built one way, so its boots results aren't a
 mix of a tank build's and a mage build's.
