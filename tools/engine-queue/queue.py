@@ -9,7 +9,8 @@ One step per run, for the first queued pull request that isn't blocked (lowest n
   wait     CI or the before/after check is still running: do nothing.
   gate     engine changes only: start the archive before/after check on DeepARAM-PC (needs the PC_GATE_TOKEN secret),
            then read its result, post it on the pull request and mark the head "engine-queue/gate".
-  merge    everything green: mark ready, squash-merge with the head sha, start the live check.
+  merge    everything green: mark ready, squash-merge with the head sha, start the live check. When main moved
+           meanwhile and only the changelog conflicts, both rows are kept here instead of starting over (main_moved).
   block    label the pull request queue-needs-claude (a failure Claude must look at) or queue-needs-nico (a FLAG or
            WORSE before/after result, or a snapshot / locked-verdict change without Nico's OK) and say why in a comment.
 
@@ -167,6 +168,33 @@ def engine_data_files():
     except OSError:
         return set()
     return {"web/src/data/" + m for m in re.findall(r"\$\{ENGINE_WEB_DATA\}/([\w.-]+)", cm)}
+
+
+def conflicting_files(main, head):
+    r = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", main, head],
+                       capture_output=True, text=True)
+    if r.returncode not in (0, 1):
+        raise RuntimeError(f"git merge-tree: {r.stderr.strip()[:2000]}")
+    return set(r.stdout.split("\n")[1:]) - {""}
+
+
+def main_moved(prepared, main, head, files):
+    """What main's commits since `prepared` mean for a pull request built on it (`files`: what the PR changes).
+      "fresh"   the build and its checks still stand, and GitHub can merge the head as it is
+      "settle"  they still stand, but both sides added a changelog row in the same place: merge() keeps both rows
+      "stale"   prepare again: main changed the engine or the simulator, another file conflicts, or, next to a
+                changelog conflict, main and the PR changed the same file
+    Every PR adds its row at the top of the changelog, so nearly every one conflicts there. Until 2026-12-25 that alone
+    sent the PR back to prepare: PR 1518 started over four times in two hours without main touching the engine."""
+    moved = changed_files(prepared, main)
+    if kinds_of(moved) & {"engine", "sim"}:
+        return "stale"
+    conflicts = conflicting_files(main, head)
+    if not conflicts:
+        return "fresh"
+    if conflicts != {CHANGELOG} or set(moved) & set(files) - {CHANGELOG}:
+        return "stale"
+    return "settle"
 
 
 def kinds_of(files):
@@ -334,13 +362,7 @@ def decide_once():
             continue
         st = statuses(head).get(CTX_PREPARED)
         prepared_main = st and st["state"] == "success" and re.search(r"main (\w+)", st["description"])
-        stale = True
-        if prepared_main:
-            moved = changed_files(prepared_main.group(1), main)
-            conflicts = subprocess.run(["git", "merge-tree", "--write-tree", main, head], capture_output=True).returncode
-            # A new changelog row on main alone doesn't make the build stale: merge-tree above catches a real conflict.
-            stale = conflicts != 0 or bool(kinds_of(moved) & {"engine", "sim"})
-        if stale:
+        if not prepared_main or main_moved(prepared_main.group(1), main, head, files) == "stale":
             return dict(action="prepare", pr=pr, branch=branch, kinds=",".join(sorted(kinds)) or "none")
         prepared_at = int(re.search(r"at (\d+)", st["description"]).group(1))
         ci = ci_state(head, kinds, prepared_at)
@@ -380,14 +402,55 @@ def kick():
 
 # ---------------------------------------------------------------- merge
 
+def settle_changelog(branch, head):
+    """Merge main into the branch when only the changelog conflicts, keep both rows and push. Returns the new head, or
+    None when something else conflicts by now. Runs no code of the pull request."""
+    sh("git", "config", "user.name", "github-actions[bot]")
+    sh("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    sh("git", "checkout", "-q", "--detach", head)
+    r = subprocess.run(["git", "merge", "--no-edit", "-m", "Engine queue: merge main (changelog rows)", "origin/main"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        if sh("git", "diff", "--name-only", "--diff-filter=U").split() != [CHANGELOG] or resolve_conflicts():
+            sh("git", "merge", "--abort")
+            return None
+        sh("git", "commit", "--no-edit", "-q")
+    if DRY:
+        print("DRY push", branch)
+    else:
+        sh("git", "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+    return sh("git", "rev-parse", "HEAD").strip()
+
+
 def merge(pr, head):
     p = api(f"repos/{REPO}/pulls/{pr}")
     if p["head"]["sha"] != head:
         print("head moved; next run re-checks")
         return
+    sh("git", "fetch", "-q", "origin", "main", head)
+    main = sh("git", "rev-parse", "origin/main").strip()
+    files = changed_files(main, head)
+    st = statuses(head).get(CTX_PREPARED)
+    prepared = re.search(r"main (\w+)", st["description"]).group(1)
+    state = main_moved(prepared, main, head, files)
+    if state == "settle":
+        head = settle_changelog(p["head"]["ref"], head)
+    if state == "stale" or head is None:
+        print("main moved again since the last look; the next run decides")
+        kick()
+        return
     if p["draft"]:
         sh("gh", "pr", "ready", str(pr), "--repo", REPO)
-    r = api(f"repos/{REPO}/pulls/{pr}/merge", "PUT", merge_method="squash", sha=head)
+    # Right after a push GitHub is still working out whether the pull request can merge and answers 405.
+    for wait in (5, 10, 20, 40, None) if state == "settle" else (None,):
+        try:
+            r = api(f"repos/{REPO}/pulls/{pr}/merge", "PUT", merge_method="squash", sha=head)
+            break
+        except RuntimeError as e:
+            if wait is None:
+                raise
+            print(f"not mergeable yet, trying again in {wait} s: {str(e)[:200]}")
+            time.sleep(wait)
     sha = r["sha"]
     label(pr, QUEUED_LABEL, add=False)
     sh("git", "fetch", "-q", "origin", "main")
