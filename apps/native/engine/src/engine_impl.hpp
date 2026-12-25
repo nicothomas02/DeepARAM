@@ -189,6 +189,7 @@ inline constexpr double TYPE_MIN = 0.03;
 // ownedTypeEvidence: what an owned item that fits both damage types (Guinsoo's, Nashor's) counts for the path
 inline constexpr double OWNED_NEUTRAL = 0.5;
 inline constexpr double HOLDER_MARGIN = 0.01;
+inline constexpr double STYLE_ITEM_POINTS = 2;  // styleWorth: win points one owned item counts for its build
 inline constexpr double KIT_PAIR_RATE = 0.5;
 inline constexpr double KIT_PAIR_LIFT = 0.2;
 inline constexpr double CONVERTER_GAIN = 2;
@@ -291,6 +292,8 @@ struct Want {
   bool magic = false;
 };
 Build2 own_build(const Val& bought, const Val& picks, const Val& k, const ItemRules& rules, const Want& want);
+/** styleWorth: win points the held augments move from build `cur` to build `to` among the champion's own players; 0 without data. */
+double style_shift(const std::string& champ, const Ids& taken, const Val& cur, const std::string& to);
 /** pickBuild(): BuildPick as a JS object. `forced` is {style, because, magic, type?} or null; base_style a string or null. */
 Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::string& champ, const Ids& taken, const ItemSet& owned,
                const ItemRules& rules, const Val& forced = nullptr, const Val& base_style = nullptr, const Val& bought = Val());

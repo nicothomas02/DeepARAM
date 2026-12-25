@@ -18,12 +18,18 @@ games that precision is worth (n / (n + PRIOR), PRIOR 400, as simulator/tools/ca
 else the shrunk scan), because counter items are bought into harder games and look worse than they are. se is the
 unshrunk binomial standard error, in points. Correlated, not causal: holders differ in more than the item.
 
-Writes web/src/data/item-real-lead.json: {"about", "patch", "prior", "champions": {champion id: {item id: [lead, se]}}, "keys": {engine champion key: champion id}}, base item ids, legendaries with MIN_GAMES or more holder games.
+Writes web/src/data/item-real-lead.json: {"about", "patch", "prior", "champions": {champion id: {item id: [lead, se]}}, "keys": {engine champion key: champion id}, "boots": {champion id: {boots id: [lead, se]}}}, base item ids, legendaries with MIN_GAMES or more holder games.
+"boots" is the same lead for finished boots bought in BOOTS_SHARE+ of the champion's games, without a selection offset
+(none is measured for boots). A table of its own: only augmentCloseCall compares boots, itemScore never sees them.
+"kinds": {champion id: [ap, ad or none, share]}: the kind most of the champion's legendary buys are (none: neither AP nor
+AD, a tank's), and their share of all of them. A champion with one kind is built one way, so its boots results aren't a
+mix of a tank build's and a mage build's.
 """
 import json, math, os, re, sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PRIOR, MIN_GAMES, POOL = 400, 300, 2
+BOOTS_SHARE = 0.02
 OUT = os.path.join(R, "web", "src", "data", "item-real-lead.json")
 sys.path.insert(0, os.path.join(R, "data", "aramhex"))
 from common import POOL_DRIFT  # noqa: E402
@@ -40,6 +46,58 @@ def offsets():
     if os.path.exists(clear):
         for k, v in json.load(open(clear))["offsets"].items():
             out[k] = (v["offset"], v.get("by_champion") or {})
+    return out
+
+
+def pooled_lead(per):
+    """(lead shrunk by its games, se) in points from [(patch age, games, wins, champion games, champion wins)]: each
+    patch's lead vs the champion that patch, weighted by its noise plus drift per patch of age."""
+    ws = xs = 0.0
+    for age, gp, wp, G, W in per:
+        p = wp / gp
+        v = max(p * (1 - p), 1e-6) / gp + age * POOL_DRIFT ** 2
+        ws += 1 / v
+        xs += (p - W / G) / v
+    lead_raw, var = xs / ws, 1 / ws
+    p0 = per[0][2] / per[0][1]
+    n = max(p0 * (1 - p0), 1e-6) / var  # games the pooled lead's precision is worth
+    return lead_raw * 100 * n / (n + PRIOR), 100 * math.sqrt(var)
+
+
+def boots_leads(pool):
+    """champion id -> {boots id: [lead, se]} on the same patches, newest first."""
+    out = {}
+    tables = [json.load(open(os.path.join(R, "data", "aramhex", "patches", pt, "boots.json"))) for pt in pool]
+    tables = [t for n, t in enumerate(tables) if n == 0 or t != tables[n - 1]]
+    for cid, now in tables[0].items():
+        for xid in now["items"]:
+            per = [(age, *t[cid]["items"][xid], *t[cid]["all"]) for age, t in enumerate(tables)
+                   if cid in t and t[cid]["items"].get(xid, [0])[0] > 0]
+            g = sum(x[1] for x in per)
+            if g >= MIN_GAMES and g >= BOOTS_SHARE * sum(x[3] for x in per):
+                lead, se = pooled_lead(per)
+                out.setdefault(cid, {})[xid] = [round(lead, 1), round(se, 2)]
+    return out
+
+
+def main_kinds(table, items):
+    """champion id -> [kind, share] of its legendary buys on the newest patch."""
+    kind = {}
+    for v in items.values():
+        if v.get("slot") == "legendary":
+            stats = v.get("stats") or {}
+            kind[v["id"] - 120000 if v["id"] > 120000 else v["id"]] = "ap" if stats.get("ap") else "ad" if stats.get("ad") else "none"
+    out = {}
+    for cid, ri in table.items():
+        n = {"ap": 0, "ad": 0, "none": 0}
+        for xid, (g, _w) in ri["items"].items():
+            i = int(xid)
+            k = kind.get(i - 120000 if i > 120000 else i)
+            if k:
+                n[k] += g
+        if sum(n.values()):
+            top = max(n, key=n.get)
+            out[cid] = [top, round(n[top] / sum(n.values()), 3)]
     return out
 
 
@@ -81,19 +139,9 @@ def build():
             g = sum(x[1] for x in per)
             if g < MIN_GAMES or (i not in legendary and base not in legendary):
                 continue
-            # each patch's lead vs the champion that patch, weighted by its noise plus drift per patch of age
-            ws = xs = 0.0
-            for age, gp, wp, G, W in per:
-                p = wp / gp
-                v = max(p * (1 - p), 1e-6) / gp + age * POOL_DRIFT ** 2
-                ws += 1 / v
-                xs += (p - W / G) / v
-            lead_raw, var = xs / ws, 1 / ws
-            p0 = per[0][2] / per[0][1]
-            n = max(p0 * (1 - p0), 1e-6) / var  # games the pooled lead's precision is worth
+            lead, se = pooled_lead(per)
             o, by = off.get(str(base), (0.0, {}))
-            lead = lead_raw * 100 * n / (n + PRIOR) + by.get(cid, o)
-            se = 100 * math.sqrt(var)
+            lead += by.get(cid, o)
             if str(base) not in row or row[str(base)][2] < g:  # Mayhem copies (120000 +) under the base id
                 row[str(base)] = [round(lead, 1), round(se, 2), g]
         if row:
@@ -101,7 +149,9 @@ def build():
     ids = json.load(open(os.path.join(R, "web", "src", "data", "champion-ids.json")))
     keys = {re.sub("[^a-z]", "", name.lower()): str(i) for name, i in ids.items() if str(i) in champions}
     return {"about": __doc__.split("\n\n")[2].replace("\n", " ") + " research/calibration/real_lead.py.",
-            "patch": patch, "prior": PRIOR, "keys": keys, "champions": champions}
+            "patch": patch, "prior": PRIOR, "keys": keys, "champions": champions,
+            "boots": {c: v for c, v in boots_leads(pool).items() if c in champions},
+            "kinds": {c: v for c, v in main_kinds(tables[0], items).items() if c in champions}}
 
 
 if __name__ == "__main__":
