@@ -682,12 +682,15 @@
   // The path's next two items by name (for the iPhone app's Live Activity, window.companionState).
   /** @type {string[]} */
   let nextNames = [];
+  // the feeds once loaded, for the synchronous augment ranking (destinyBound reads the bound Legendary's Weapon lift)
+  /** @type {CompKinds | null} */ let kindsNow = null;
+  /** @type {CompBuilds | null} */ let buildsNow = null;
   /** @returns {Promise<CompKinds | null>} */
-  const loadKinds = () => kinds ?? (kinds = fetch(`${SITE}/data/damage-types.json`).then((r) => r.json()).catch(() => null));
+  const loadKinds = () => kinds ?? (kinds = fetch(`${SITE}/data/damage-types.json`).then((r) => r.json()).then((j) => (kindsNow = j)).catch(() => null));
   /** @returns {Promise<CompPicks | null>} */
   const loadPicks = () => picks ?? (picks = fetch(`${SITE}/data/augment-picks.json`).then((r) => r.json()).catch(() => null));
   /** @returns {Promise<CompBuilds | null>} */
-  const loadBuilds = () => builds ?? (builds = fetch(`${SITE}/data/overlay.json`).then((r) => r.json()).catch(() => null));
+  const loadBuilds = () => builds ?? (builds = fetch(`${SITE}/data/overlay.json`).then((r) => r.json()).then((j) => (buildsNow = j)).catch(() => null));
   /** @param {number} id */
   const augIcon = (id) => `<img src="${SITE}/icons/augments/${id}.webp" alt="">`;
   // "What it does (estimated)": the same rule as the site's lib/mechanisms.ts whatItDoes (|z| >= 3, at least 8% a
@@ -827,6 +830,52 @@
     renderAugments();
     renderItems();
   };
+
+  // Little-known augments (Nico 2026-12-24, card "Hover reminder plus tie note"): ones whose simulator model assumes a
+  // number their own tooltip shows. id: [what the tooltip would show us, reads already in the owner's archive from
+  // LEARN_AT on]. While you're dead, one line asks for a hover on one you hold; on an offer, one that's about even with
+  // the top card says it is little known. Neither changes the recommended card, and a read says how an augment works,
+  // never whether it wins. Each stops at LEARN_ENOUGH reads. List: research/thin-data-2026-12-24/ (project files).
+  const LEARN_AT = 480; // game seconds: an earlier total says little about a usual game's
+  const LEARN_ENOUGH = 5;
+  const LEARN_EVEN = 2; // DeepScore points from the top card
+  /** @type {Record<number, [string, number]>} */
+  const LITTLE_KNOWN = {
+    1373: ["stacks", 0], 2083: ["tooth count", 0], 1390: ["ability power", 0], 2144: ["shield", 1], 1187: ["damage", 2],
+    3121: ["fruit", 1], 3052: ["long range attacks", 1], 1057: ["shields", 1], 2116: ["quest progress", 0],
+    1067: ["healing", 1], 2126: ["seconds saved", 0], 1072: ["damage", 1], 2032: ["count of champions eaten", 0],
+    2080: ["knockbacks", 0], 1214: ["damage", 2], 2076: ["bonus resists", 0], 2134: ["damage", 0], 2129: ["damage", 0],
+    3079: ["deaths defied", 2], 2054: ["extra targets", 1], 1319: ["gold", 2], 1005: ["healing and shields", 2],
+  };
+  /** Reads on this PC per augment: how many games, and the start time of the last one (a game counts once).
+   *  @returns {Record<string, { n: number, start: number }>} */
+  const learnReads = () => { try { return JSON.parse(localStorage.getItem("learnReads") ?? "{}") ?? {}; } catch { return {}; } };
+  /** @param {{ start: number } | undefined} r */
+  const readThisGame = (r) => !!r && !!game && Math.abs(r.start - (Date.now() / 1000 - (game.t ?? 0))) < 300;
+  /** What a little-known augment's tooltip would still teach us, or null. @param {number} id */
+  const toLearn = (id) => (OWNER && LITTLE_KNOWN[id] && LITTLE_KNOWN[id][1] + (learnReads()[id]?.n ?? 0) < LEARN_ENOUGH ? LITTLE_KNOWN[id][0] : null);
+  // A tooltip with its totals was read (ingame.rs take_tip): anyone's in this game counts.
+  window.tipRead = (id) => {
+    if (!OWNER || !game || !LITTLE_KNOWN[id] || (game.t ?? 0) < LEARN_AT) return;
+    const all = learnReads();
+    if (!readThisGame(all[id])) {
+      all[id] = { n: (all[id]?.n ?? 0) + 1, start: Date.now() / 1000 - (game.t ?? 0) };
+      try { localStorage.setItem("learnReads", JSON.stringify(all)); } catch {}
+    }
+    renderLearn();
+  };
+  /** The reminder: dead, no cards up, and a little-known augment you hold not read yet this game. One at a time. */
+  async function renderLearn() {
+    const box = document.getElementById("learn");
+    if (!box) return;
+    const g = game;
+    const id = OWNER && g?.dead && (g.t ?? 0) >= LEARN_AT && !offer.length
+      ? held(getTaken(g)).find((a) => toLearn(a) && !readThisGame(learnReads()[a])) : undefined;
+    const name = id === undefined ? "" : (await loadPicks())?.augments[id]?.[0] ?? "";
+    if (g !== game) return; // a newer read draws it
+    const html = id === undefined || !name ? "" : `<div class="cue blue" title="${esc("Rest the pointer on its icon for a moment, on your HUD or with Tab held. The app reads the number itself.")}">${augIco(id)} Hover ${esc(name)}: we don't know its usual ${esc(toLearn(id) ?? "")} yet.</div>`;
+    if (box.innerHTML !== html) box.innerHTML = html;
+  }
   /** @param {CompGame} g @param {number[]} ids */
   function setTaken(g, ids) {
     const had = getTaken(g);
@@ -944,8 +993,16 @@
   let planStyle = /** @type {string | null} */ (null);
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
   // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
+  // destinyBound: with a Legendary finished, Weapon of Destiny's card is scored for the item it would bind (slot order)
+  const destinyBound = () => {
+    if (!E.destinyBoundPoints || !game || !buildsNow) return 0;
+    const ch = buildsNow.champions?.find((/** @type {{ id: string }} */ c) => c.id.toLowerCase() === String(game?.champ ?? "").toLowerCase());
+    return E.destinyBoundPoints(ch, game.items ?? [], kindsNow);
+  };
+  // the bound-item points the shown ranking used: a different Legendary moved into the first slot re-ranks (showGame)
+  let rankedBound = 0;
   /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}) });
+  const rankAugments = (d, ck, taken, tier) => { rankedBound = destinyBound(); return E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}), destinyBound: rankedBound }); };
   // HEARTSTEEL stickers on the cards on offer, read off the screen ({augment id: band member}, Nico 2026-12-11: the app
   // had never read them), and their estimated value in points for the ranking (engine heartsteelStickers, stickerValue).
   /** @type {Record<string, string>} */
@@ -1301,13 +1358,26 @@
       const best = augParts(a).filter((x) => x.v > 0).sort((x, y) => y.v - x.v)[0];
       return best ? best.s : "";
     };
+    // A little-known card about even with the top one says so (LITTLE_KNOWN above). A note only: Take stays where it is,
+    // and a card the advice rerolls or a conflict gets none.
+    const gdIn = (/** @type {CompOffered} */ a) => (typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : -1);
+    const topGd = Math.max(-1, ...offered.map(gdIn));
+    /** @param {CompOffered} a */
+    const learnNote = (a) => {
+      const what = toLearn(a.id);
+      if (!what || a.id === takeId || a.conflict || gdIn(a) < 0 || topGd - gdIn(a) > LEARN_EVEN || advice.cards?.[a.id] === "reroll" || (!advice.cards && advice.card === a.id)) return "";
+      return `<div class="cue sm blue" title="Taking it would teach the app how it works in a real game. It doesn't change the recommended card.">About even. Little known: would show us its ${esc(what)}.</div>`;
+    };
     // On the offer, each card: a big badge (Take, or ≈ Take for a near tie; Reroll) and its DeepScore in this game.
     /** @param {CompOffered} a @param {number} i */
     const card = (a, i) => {
       const [tag, tone, why] = reason(a);
       const pick = tb && tb.id === a.id ? `Can't decide? This one: ${tb.why}` : "";
       const aw = augWhy(a);
-      const hover = [aw && `Why: ${aw}`, why, evenSet.has(a.id) ? tieWhy : pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
+      // destinyBound: Weapon of Destiny binds the Legendary you already finished (the first one in slots 1-6)
+      const bnd = /** @type {{ bound?: number }} */ (a).bound;
+      const boundWhy = typeof bnd === "number" && bnd ? `Binds your first Legendary in slots 1-6 (it can't be sold before you take it): ${bnd > 0 ? "+" : ""}${bnd.toFixed(1)} points for how that item does as this champion's Weapon in real games` : "";
+      const hover = [aw && `Why: ${aw}`, why, boundWhy, evenSet.has(a.id) ? tieWhy : pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
       // One clear call per card (Nico 2026-12-03: the reroll UI must say what to do): with the engine's per-card
       // advice, the card to take says Take and every card worth rerolling says Reroll, near ties included.
       const per = advice.cards?.[a.id];
@@ -1325,7 +1395,7 @@
       return `
       <div class="row aug card${take ? " best" : ""}" data-r="${d.augments[a.id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
         ${augIcon(a.id)}
-        <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${used}${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${badge}${take ? whyLine(shortWhy(a, gd)) : ""}</div>
+        <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${used}${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${badge}${take ? whyLine(shortWhy(a, gd)) : ""}${learnNote(a)}</div>
         <div class="num big${even ? " even" : ""} ${gd >= 0 ? tierCls(gd) : ""}" title="${esc(even ? `${tieWhy}\nDeepScore in this game: ${gd}` : "DeepScore in this game: this champion's DeepScore with synergy, combo odds and the headliner counted")}">${even ? `<span class="ap">≈</span>${gd}` : gd >= 0 ? gd : ""}</div>
       </div>`;
     };
@@ -1493,7 +1563,13 @@
     /** @type {CompCause[]} */
     const out = [];
     for (const kind of keep.reverse()) {
-      if (kind === "augments") out.push({ kind, ids: now.taken.filter((a) => !was.taken.includes(a)) });
+      if (kind === "augments") {
+        // a previewed augment (Weapon of Destiny while its card says Take) isn't one you took: it's said as the card's
+        // call, and dropping it when you take another card as not taking it (Codex review of #1513)
+        const pre = (/** @type {CompPlanInput} */ i) => i.preview ?? [];
+        out.push({ kind, ids: now.taken.filter((a) => !was.taken.includes(a) && !pre(now).includes(a)),
+          preview: pre(now).filter((a) => !pre(was).includes(a)), gone: pre(was).filter((a) => !now.taken.includes(a)) });
+      }
       else if (kind === "items") {
         const left = [...was.game.items], fresh = now.game.items.filter((i) => { const j = left.indexOf(i); if (j >= 0) left.splice(j, 1); return j < 0; });
         out.push({ kind, ids: fresh, gone: left });
@@ -1600,7 +1676,7 @@
     const planTaken = wodPlan ? [...held(getTaken(game)), WOD] : held(getTaken(game));
     // the Weapon taken rides in planIn, so the advice-change line re-runs the plan with the same taken list
     /** @type {CompPlanInput} */
-    const planIn = { game: planGame, taken: planTaken };
+    const planIn = { game: planGame, taken: planTaken, preview: wodPlan ? [WOD] : [] };
     const planOf = (/** @type {CompPlanInput} */ i) => E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (i.game), taken: i.taken, why: whyData, profiles: mechData }); // a null headliner reads as none
     const p = planOf(planIn);
     // styleAugShift: augment cards follow the style this plan builds (a switched build or Feeling lucky's)
@@ -1628,6 +1704,26 @@
     // caught by the after-game screen review).
     const hasBoots = [...owned].some((i) => bootIds.has(i) && i !== 1001);
     const ruleSet = E.itemRules ? E.itemRules(k, getTaken(game)) : null;
+    // A part you hold never rules out the items built from it (Nico's Morgana game 2026-12-24: holding Tear of the
+    // Goddess dropped Archangel's Staff from the list until he sold the Tear). The game's limit groups hold an item and
+    // its own part (Tear and Archangel's are both Manaflow, Sheen and Lich Bane both Spellblade), and the engine already
+    // skips that pair (plan's clash); the list didn't: 31 such part -> item pairs, Tiamat -> the Hydras, Last Whisper ->
+    // Lord Dominik's, Blighting Jewel -> Void Staff among them.
+    /** @param {number} part @param {number} item */
+    const partOf = (part, item) => {
+      const seen = new Set();
+      /** @type {(x: number) => boolean} */
+      const walk = (x) => (k?.recipes?.[x]?.[2] ?? []).some((/** @type {number} */ c) => {
+        const b = c % 10000;
+        if (b === part % 10000) return true;
+        if (seen.has(b)) return false;
+        seen.add(b);
+        return walk(b);
+      });
+      return walk(item % 10000);
+    };
+    /** @param {number} a @param {number} b */
+    const clashes = (a, b) => !!ruleSet && ruleSet.clash(a, b) && !partOf(a, b) && !partOf(b, a);
     const pathIds = new Set(p.path.map((x) => itemId(x.icon ?? "") % 10000));
     // Every option must fit what you own and the rest of the path (Nico 2026-12-13: "make sure items being recommended
     // actually synergize/make sense with current build/items"): an option stands in for the next item only, so it may
@@ -1652,7 +1748,7 @@
       if (!offType && buildType && pureOf(id) && pureOf(id) !== buildType) return false;
       if (manaless && tagsOf(id).includes("mana")) return false;
       const others = planned.filter((o) => o !== optNext && o !== id);
-      if (ruleSet && others.some((o) => ruleSet.clash(o, id) || ruleSet.substitute(o, id))) return false;
+      if (ruleSet && others.some((o) => clashes(o, id) || ruleSet.substitute(o, id))) return false;
       if (E.rolePair && others.some((o) => E.rolePair(String(game?.champ ?? ""), o, id, subs))) return false;
       return true;
     };
@@ -1671,7 +1767,7 @@
       const id = itemId(x.icon) % 10000;
       if (nextRanked.some((o) => itemId(o.icon ?? "") % 10000 === id)) return;
       if (nextRanked.length && (pathIds.has(id) || owned.has(id) || (hasBoots && bootIds.has(id)))) return;
-      if (nextRanked.length && ruleSet && [...owned].some((o) => ruleSet.clash(o, id))) return;
+      if (nextRanked.length && ruleSet && [...owned].some((o) => clashes(o, id))) return;
       if (nextRanked.length && !fitsBuild(id, offType)) return;
       nextRanked.push(x);
     };
@@ -1729,7 +1825,7 @@
       const better = /** @type {[number, number][]} */ (/** @type {any} */ (champ)?.bought ?? []).map(([i]) => i % 10000)
         .filter((i) => isLegendary(i) && !listed.has(i) && !pathIds.has(i) && !owned.has(i) && typeof itemDs[i] === "number" && exactIcon(i)
           && !(situ.has(i) && defensive(i)) && buySlot >= (lateSlots[i] ?? 0) - 0.5
-          && !(ruleSet && [...owned].some((o) => ruleSet.clash(o, i))) && fitsBuild(i)
+          && !(ruleSet && [...owned].some((o) => clashes(o, i))) && fitsBuild(i)
           && E.clearLead(/** @type {CompGame} */ (game).champ, i, nextBase))
         .sort((a, b) => (E.itemScore?.(/** @type {CompGame} */ (game).champ, b)?.score ?? 0) - (E.itemScore?.(/** @type {CompGame} */ (game).champ, a)?.score ?? 0));
       for (const i of better.slice(0, EXTRA_ROWS)) nextRanked.push({ name: k?.recipes?.[i]?.[0] ?? "", icon: exactIcon(i) });
@@ -1928,7 +2024,11 @@
     function causeText(causes, lit, gone, now) {
       const names = (/** @type {number[]} */ ids) => ids.map((i) => String(k?.recipes?.[i % 10000]?.[0] ?? "")).filter(Boolean).join(", ");
       return causes.map((c) => {
-        if (c.kind === "augments") return `you took ${(c.ids ?? []).map((a) => augName(picks, a)).join(", ")}`;
+        if (c.kind === "augments") {
+          const aug = (/** @type {number[] | undefined} */ ids) => (ids ?? []).map((a) => augName(picks, a)).join(", ");
+          return [aug(c.ids) && `you took ${aug(c.ids)}`, aug(c.preview) && `planned as if you take ${aug(c.preview)} (its card says Take)`,
+            aug(c.gone) && `you didn't take ${aug(c.gone)}`].filter(Boolean).join(", ");
+        }
         if (c.kind === "items") return [names(c.ids ?? []) && `you bought ${names(c.ids ?? [])}`, !names(c.ids ?? []) && names(c.gone ?? []) && `you sold ${names(c.gone ?? [])}`].filter(Boolean).join(", ");
         if (c.kind === "enemies") return `${(c.did ?? []).map((d) => `${label(d.champ)}${names(d.items) ? ` bought ${names(d.items)}` : d.level ? ` reached level ${d.level}` : ""}`).join(", ")}${lit ? ` (${lit})` : gone ? ` (no longer ${gone})` : ""}`;
         if (c.kind === "level") return `you reached level ${now.game.level}`;
@@ -2403,7 +2503,7 @@
         <section><div class="card"><h4>Full build <span id="bchgN"></span></h4><div id="items"></div><div id="bchgL"></div></div>
         <div class="card"><h4>Skill order and spells</h4><div id="quick"></div></div></section>
         <section id="augSec"><div id="augShop"></div><h2 id="augHead">Augments</h2>
-        <div id="augs"></div></section>
+        <div id="learn"></div><div id="augs"></div></section>
         </div>
         ${!OWNER ? "" : `<details class="best" id="bestBox"${bestOpen ? " open" : ""}><summary><h2 id="bestHead">Best augments</h2></summary>
         <div id="bestFilters"></div>
@@ -2450,6 +2550,7 @@
     // Redrawn only when it changes, to keep the window's work small during a game.
     if (ff.lastHtml !== ffHtml) { ff.lastHtml = ffHtml; ff.innerHTML = ffHtml; }
     setAugHead();
+    renderLearn();
     // Only what the item advice reads: attack speed near its cap and ability haste from 100 (in steps of 10), so a
     // buff that ticks attack speed up and down doesn't redraw the items every two seconds.
     /** @param {CompGame} x */
@@ -2458,6 +2559,8 @@
       x.champ.toLowerCase() === "ornn" && !x.dead && (x.t ?? 0) >= 60 && (x.t ?? 0) - forgedAt >= 120 && Math.round((x.gold ?? 0) / 100)]);
     const wod = offer.includes(WOD);
     if (setOffer(g.offer)) renderAugments();
+    // Weapon of Destiny on offer and the item it would bind changed (a Legendary bought, sold or moved into slot 1)
+    else if (offer.includes(WOD) && destinyBound() !== rankedBound) renderAugments();
     if (!prev || key(prev) !== key(g) || wod !== offer.includes(WOD)) renderItems();
     // Before the first buy, extra gold (the Debonair headliner pays gold per augment pick) can change the start.
     if (!bought(g) && prev && Math.round((prev.gold ?? 0) / 50) !== Math.round((g.gold ?? 0) / 50)) renderItems();
@@ -2469,6 +2572,7 @@
     if (setOffer(ids) && game) {
       renderAugments();
       setAugHead();
+      renderLearn();
       // Weapon of Destiny's card came or went: its item options show under the build while it is on offer
       if (wod !== offer.includes(WOD)) renderItems();
     }

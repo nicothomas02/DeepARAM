@@ -633,7 +633,9 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
                               : 0;
     const double at_round = round_points(id, round_now);
     const double owned = owned_item_points(id, items, champ);
-    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled + anvils + at_round + owned;
+    // destinyBound: Weapon of Destiny's points for the Legendary it would bind (the app works them out: destinyBoundPoints)
+    const double bound = rule("destinyBound") && id == WEAPON_OF_DESTINY ? opts.get("destinyBound").num_or(0) : 0;
+    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled + anvils + at_round + owned + bound;
     const Val conflict = augment_conflict(picks, taken, id);
     Val row = Val::obj({{"id", Val(id)},
                         {"score", Val(base_score + potential)},
@@ -647,6 +649,7 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
     if (anvils != 0 && !std::isnan(anvils)) row.set("anvils", Val(anvils));
     if (at_round != 0 && !std::isnan(at_round)) row.set("round", Val(at_round));
     if (owned != 0 && !std::isnan(owned)) row.set("owned", Val(owned));
+    if (bound != 0 && !std::isnan(bound)) row.set("bound", Val(bound));
     if (conflict.truthy()) row.set("conflict", conflict);
     ranked.push_back(row);
   }

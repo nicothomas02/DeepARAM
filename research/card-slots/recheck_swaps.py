@@ -15,8 +15,17 @@ champion or item named anywhere:
     augment-free games (data/estimates/augment_free.json, daily in fill.yml)
   - augments: the replacement's buyers are not augment-led (40%+ of the role's buyers hold an augment that drives it)
     and no single augment drives it (held by 14%+ of its buyers at 4x+ the usual rate, z 5+); an old swap stays when
-    the card item it would bring back answers an enemy team (slot_swaps_rare.py's rule for old swaps)
+    the card item it would bring back answers an enemy team (slot_swaps_rare.py's rule for old swaps). Those measures
+    pool every champion of the style, so a swap also stays when the champion's own players win more with the
+    replacement inside 80%+ of their augment groups (4+) on both patches (aug_groups.py, aug-groups.json; 2026-12-24:
+    Briar's Overlord's Bloodmail leads in every one of her common augment groups, Steel Your Heart's included)
   - an item that only pays off against one enemy team stays an in-game option, not a card swap
+  - bought next to it, not in its place (Nico 2026-12-24, Jinx: Hexoptics C44 had taken Infinity Edge's slot, but 81% of
+    her Hexoptics buyers kept Infinity Edge): when most of the replacement's buyers also own the card item, beyond noise
+    (95% lower bound of the share above CO_OWN; owner archive, co_own.py: the champion's own buyers when it has 8+, else
+    every champion's 20+), its lead was earned as an
+    extra item, so the card item stays and the replacement moves to the card item it beats by the most where it does
+    pass every gate (never one its buyers also mostly keep), else it leaves
   - same role or game limit: the replacement never sits next to a same-role item (role-pairs.json, item-substitutes.json)
     or an item of its limit group (item-limits.json) on today's card with its other swaps (where the card item is on it)
 Buy slots are item-buy-slot.json's (the archive's median slot, the champion's own where it differs); a slot that
@@ -44,6 +53,10 @@ LOG = P("research", "card-slots", "recheck-log.json")
 # slot_swaps_rare.py's bars: 2% pick floor; 1-2% needs RARE_Z SEs and RARE_GAP pts augment-free; lead 1 pt + 2 SE
 PICK, LOW_PICK, RARE_Z, RARE_GAP, MARGIN, SES = 0.02, 0.01, 3, 2, 1, 2
 LED_SHARE, DRIVER_SHARE, DRIVER_LIFT, DRIVER_Z = 0.4, 0.14, 4, 5
+CO_OWN = 0.5
+# an augment screen hit doesn't drop a replacement that leads the card item in AUG_GROUPS_SHARE of the champion's own
+# augment groups (AUG_GROUPS_MIN or more, weighted lead above 0) on both of aug-groups.json's patches (aug_groups.py)
+AUG_GROUPS_MIN, AUG_GROUPS_SHARE = 4, 0.8
 b = lambda i: int(i) % 10000
 
 
@@ -74,6 +87,9 @@ def main(cards_path, dry=False):
     for f in ("research/card-slots/common/aug-led-common.json", "research/rare-items/aug-led.json"):
         led.update(load(*f.split("/")))
     circ_all = load("research", "rare-items", "item-circumstances.json")
+    co = load("research", "card-slots", "co-own.json")
+    # a moved replacement never takes a must-have's place (core-strictness.json: the page keeps them in every path)
+    must = {a.lower(): {b(i) for i in v.get("must", [])} for a, v in load("web", "src", "data", "core-strictness.json")["champions"].items()}
     dd_dir = sorted(d for d in os.listdir(P("web", "public", "assets", "dd")) if d[0].isdigit())[-1]
     ddi = load("web", "public", "assets", "dd", dd_dir, "data", "en_US", "item.json")["data"]
     # item-circumstances.json is keyed by the champion's measured build style (AP / AD / Tank, circumstances.py writes
@@ -110,6 +126,28 @@ def main(cards_path, dry=False):
         k = frozenset((b(x), b(y)))
         return len(k) == 2 and ((k in pairs and k not in exempt.get(alias.lower(), set())) or any(b(x) in g and b(y) in g for g in limits))
 
+    def wilson_low(p, n, z=1.96):
+        return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n)
+
+    ag_file = P("research", "card-slots", "aug-groups.json")
+    ag = json.load(open(ag_file)) if os.path.exists(ag_file) else {"patches": [], "pairs": {}}
+
+    def aug_groups(cid, f, l):
+        """"leads in a of g augment groups (patch)" when the lead holds inside the champion's augment groups, else None."""
+        e = ag["pairs"].get(f"{cid}:{b(f)}:{b(l)}") or {}
+        if not ag["patches"] or any(p not in e for p in ag["patches"]): return None
+        for p in ag["patches"]:
+            g, a, lead_ = e[p]
+            if g < AUG_GROUPS_MIN or a < AUG_GROUPS_SHARE * g or not lead_ or lead_ <= 0: return None
+        return "; ".join(f"leads in {e[p][1]} of {e[p][0]} of its augment groups on {p} ({e[p][2]:+.1f})" for p in ag["patches"])
+
+    def co_own(cid, f, l):
+        """(share of the replacement's buyers who also own the card item, buyers, scope) or None (too few buyers)."""
+        for scope, d in (("its", co["champions"].get(cid, {})), ("all champions'", co["pooled"])):
+            r = d.get(str(b(l)))
+            if r: return r[1].get(str(b(f)), 0) / r[0], r[0], scope
+        return None
+
     def check(cid, f, l):
         """(verdict, why, numbers): verdict "keep" or "drop"."""
         alias = alias_of.get(cid, cid)
@@ -142,18 +180,25 @@ def main(cards_path, dry=False):
         why = None
         if ((led.get(f"{role_of.get(cid)}:{b(l)}") or {}).get("led_share") or 0) >= LED_SHARE: why = "augment-led buyers (40%+)"
         elif aug_driven(cid, l): why = "an augment drives it (14%+ of buyers)"
+        if why and aug_groups(cid, f, l):
+            num["aug_groups"] = aug_groups(cid, f, l)
+            why = None
         if why:
             if enemy_cond(cid, f): return "keep", f"{why}, but the card item it would bring back answers an enemy ({enemy_cond(cid, f)})", num
             return "drop", why, num
         if enemy_cond(cid, l):
             return "drop", f"pays off only {enemy_cond(cid, l)}: an in-game option", num
+        c = co_own(cid, f, l)
+        if c and wilson_low(c[0], c[1]) > CO_OWN:
+            num["co_own"] = [round(c[0], 2), c[1]]
+            return "move", f"{c[0]:.0%} of {c[1]} of {c[2]} buyers also own {name(f)}: bought next to it, not in its place", num
         return "keep", "passes", num
 
     rows, out = [], {}
     for cid, m in cur["champions"].items():
         alias = alias_of.get(cid, cid)
         card = card_of.get(cid, [])
-        kept = {}
+        kept, moved = {}, []
         # largest real gap first, so a same-role or limit clash between two swaps keeps the stronger one
         order = sorted(m.items(), key=lambda x: -((lead["champions"].get(cid, {}).get(str(b(x[1]))) or [0])[0] - (lead["champions"].get(cid, {}).get(str(b(x[0]))) or [0])[0]))
         for f, l in order:
@@ -166,9 +211,27 @@ def main(cards_path, dry=False):
                 if hit is not None:
                     v, why = "drop", f"same role or limit group as {name(hit)} on the card"
             if v == "keep": kept[str(f)] = l
+            elif v == "move" and b(f) in card: moved.append((f, l, why))
             rows.append(dict(champion=alias, id=int(cid), card_item=name(f), card_id=int(f), swap=name(l), swap_id=int(l),
-                             on_card=b(f) in card, verdict=v, why=why, **num))
-        if kept: out[cid] = {f: kept[f] for f in m if f in kept}
+                             on_card=b(f) in card, verdict="drop" if v == "move" else v, why=why, **num))
+        # bought next to the card item: the card item stays, and the replacement takes the card item it beats by the
+        # most where it passes every gate and doesn't clash with the card as swapped (the card item it left included)
+        for f, l, why0 in moved:
+            if l in kept.values(): continue
+            best = None
+            for g in card:
+                if g == b(f) or str(g) in kept or g in kept.values() or g in must.get(alias.lower(), set()): continue
+                v, why, num = check(cid, g, l)
+                if v != "keep": continue
+                on = [kept.get(str(i), i) for i in card if i != g]
+                if any(clash(alias, l, o) for o in on): continue
+                if best is None or num["gap"] > best[1]["gap"]: best = (g, num)
+            if best:
+                g, num = best
+                kept[str(g)] = l
+                rows.append(dict(champion=alias, id=int(cid), card_item=name(g), card_id=int(g), swap=name(l), swap_id=int(l),
+                                 on_card=True, verdict="keep", why=f"moved from {name(f)} ({why0})", moved_from=int(f), **num))
+        if kept: out[cid] = {**{f: kept[f] for f in m if f in kept}, **{f: v for f, v in kept.items() if f not in m}}
     dropped = [r for r in rows if r["verdict"] == "drop"]
     today = datetime.date.today().isoformat()
     note = (f" Re-checked weekly since 2026-12-23 (Nico's card 'Re-check old card swaps against today's data rules?', "
