@@ -1063,6 +1063,21 @@ describe("build engine", () => {
     expect(p.rules).toContain("tankConverter");
   }, 60_000);
 
+  it("a style switch with plain Boots held still plans the new style's boots (Kai'Sa AP with Ethereal Weapon)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // plain Boots are tier 1 (a part of every boots): the switched path kept them as its sixth item and never planned
+    // Sorcerer's Shoes, as the unswitched path plans Gluttonous Greaves on top of them
+    const ids = (items: number[]) => plan({ champ: champs.find((x) => x.id === "Kaisa")!, kinds: k, picks: p0, fit: null,
+      game: { champ: "Kaisa", items, level: 9, gold: 1200, t: 500, dead: true, enemies: [] }, taken: [1029] }).path.map((x) => itemId(x.icon) % 10000);
+    for (const held of [[1001], [1001, 3115]]) {
+      const p = ids(held);
+      expect(p).not.toContain(1001);
+      expect(p.filter((i) => k.boots.includes(i))).toHaveLength(1);
+    }
+    expect(ids([1001])).toEqual(ids([]));
+  }, 60_000);
+
   it("a high-health team gets the champion's own %-health counter even unfiled, with a slot (hpCounters: Lux)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;

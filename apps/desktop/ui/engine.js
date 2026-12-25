@@ -38755,7 +38755,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.160";
+  var ENGINE_VERSION = "1.4.161";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -40254,7 +40254,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       return { name: k.recipes[b][0], icon: `${prefix}${ICON_ID[id] ? id : fin ? 22e4 + b : b}.png` };
     };
     const fresh = [...plan2[0].slice(0, 1), ...plan2[1], ...plan2[2]].flatMap((id) => mk(id) ?? []);
-    const kept = byItems ? [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 || k.boots.includes(i)).flatMap((i) => base0.find((it) => ownedId(itemId(it.icon)) === i) ?? mk(i) ?? []) : [...base0.filter((it) => owned.has(itemId(it.icon))), ...[...owned].filter((i) => k.boots.includes(i) && !base0.some((it) => itemId(it.icon) === i)).flatMap((i) => mk(i) ?? [])];
+    const t1 = (i) => TIER1_BOOTS.has(i);
+    const kept = byItems ? [...owned].filter((i) => !t1(i) && ((k.recipes[i]?.[1] ?? 0) >= 2e3 || k.boots.includes(i))).flatMap((i) => base0.find((it) => ownedId(itemId(it.icon)) === i) ?? mk(i) ?? []) : [...base0.filter((it) => owned.has(itemId(it.icon)) && !t1(itemId(it.icon))), ...[...owned].filter((i) => !t1(i) && k.boots.includes(i) && !base0.some((it) => itemId(it.icon) === i)).flatMap((i) => mk(i) ?? [])];
     const keptIds = kept.map((it) => itemId(it.icon));
     const list = [...kept];
     const hasBoots = keptIds.some((i) => k.boots.includes(i));
