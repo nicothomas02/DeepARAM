@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- small local icons */
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { foldName } from "@/lib/fold";
 
 // A type-to-pick box for a long list (Nico 2026-12-25: the Augment items picker was one long dropdown), the React
@@ -74,10 +74,12 @@ export default function TypePick({
     close();
     if (o.id !== value) onPick(o.id);
   };
-  const move = (n: number) => {
-    setActive(n);
-    listRef.current?.children[n]?.scrollIntoView({ block: "nearest" });
-  };
+  const move = (n: number) => setActive(n);
+  // The active option scrolls into view once it is drawn: ArrowUp on a closed box opens the list on its last option,
+  // which isn't there yet when the key is handled.
+  useEffect(() => {
+    if (query !== null && active >= 0) listRef.current?.children[active]?.scrollIntoView({ block: "nearest" });
+  }, [active, query]);
   const keys = (e: KeyboardEvent<HTMLInputElement>) => {
     // Enter and the arrows belong to the input method (IME) while it is still composing a name.
     if (e.nativeEvent.isComposing || e.keyCode === 229) return;

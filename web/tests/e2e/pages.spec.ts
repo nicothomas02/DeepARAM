@@ -260,6 +260,11 @@ test("Augment items: type to pick an augment", async ({ page }) => {
   await expect(options.first()).toHaveAttribute("aria-selected", "true");
   await pick.press("Enter");
   await expect(pick).toHaveValue("Apex Inventor");
+  // ArrowUp on a closed box opens the list on its last option, scrolled into view.
+  await pick.press("Escape");
+  await pick.press("ArrowUp");
+  await expect(options.last()).toHaveAttribute("aria-selected", "true");
+  await expect(options.last()).toBeInViewport();
 });
 
 test("the Tier List shows every stat in one table, extra columns folded behind More columns", async ({ page }) => {
