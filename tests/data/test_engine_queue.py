@@ -92,3 +92,20 @@ def test_settling_keeps_both_rows_and_both_changes(pr, tmp_path_factory):
     assert git("show", f"{new}:{ENGINE}") == "b"
     assert git("show", f"{new}:web/src/lib/site.ts") == "b"
     assert not queue.conflicting_files(main, new)
+
+
+def test_a_pull_request_paused_while_preparing_lets_the_next_one_start(pr, monkeypatch):
+    """On 12-25 the queue stood still for up to 5.6 h behind a pull request whose merge with main conflicted."""
+    app = "".join(f"line {i}\n" for i in range(40)).replace("line 1\n", "line uno\n")
+    version = {f: 'ENGINE_VERSION = "1.0.0"\n' for f in queue.VERSION_FILES}
+    commit({APP: app, **version})
+    git("remote", "add", "origin", ".")
+    git("fetch", "-q", "origin")
+    git("checkout", "-q", "pr")
+    commit(version)
+    done = []
+    monkeypatch.setenv("QUEUE_BRANCH", "pr")
+    monkeypatch.setattr(queue, "block", lambda pr, who, why: done.append((who, why)))
+    monkeypatch.setattr(queue, "kick", lambda: done.append("kick"))
+    queue.prepare(1)
+    assert done == [("claude", f"Merging main conflicts in `{APP}`."), "kick"]
