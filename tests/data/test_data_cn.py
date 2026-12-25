@@ -616,6 +616,27 @@ def test_augment_item_points_take_out_the_item_and_the_augment():
     assert two["7"]["2"][1] <= got["7"]["2"][1]  # a second patch narrows the error
 
 
+def test_augment_item_points_keep_a_champions_own_result():
+    # champion 0 wins 6 points more than the pooled result with item 1; the others match it
+    m = load_module("data/cn/augment_item_points.py", "deeparam_cn_augment_item_points")
+    perf = {"champions": {str(c): {"win_rate": 0.5, "augments": [[7, 90000, 0.0]]} for c in range(6)}}
+    base = [[i, 0.5, 90000, 0.5] for i in (1, 2, 3, 4)]
+
+    def raw(games):
+        return {"champions": {str(c): {"base": base, "augments": {"7": [[i, 0.5, games, 0.56 if (c, i) == (0, 1) else 0.5] for i in (1, 2, 3, 4)]}}
+                              for c in range(6)}}
+
+    def own(games):
+        t = m.lifts(raw(games), perf, {1, 2, 3, 4})
+        return m.points([t]), m.own_points([t], m.points([t]), {"0": "ashe", "1": "vi"})
+
+    pooled, got = own(90000)
+    assert set(got) == {"ashe"} and "1" in got["ashe"]["7"]
+    assert got["ashe"]["7"]["1"][0] - pooled["7"]["1"][0] > 2
+    _, few = own(400)  # the same win rates on few games stay close to the pooled result
+    assert few.get("ashe", {}).get("7", {}).get("1", [0])[0] < got["ashe"]["7"]["1"][0]
+
+
 def test_augment_item_points_use_the_engines_item_ids():
     # Hubris (126697) and Sword of Blossoming Dawn (124011) had rows under Mayhem's ids, which the engine never looks up
     m = load_module("data/cn/augment_item_points.py", "deeparam_cn_augment_item_points")
