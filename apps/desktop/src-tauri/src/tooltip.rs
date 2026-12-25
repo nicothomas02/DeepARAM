@@ -47,6 +47,20 @@ pub fn stat(text: &str) -> Option<(String, f64)> {
     Some((label.to_string(), v.parse().ok()?))
 }
 
+/// A total told in a sentence instead of a "label: value" line, as (what is counted, how many): "You have gained 85
+/// AP." (Phenomenal Evil), "You currently have 7 stacks, granting you:" (Shrink Engine), "Your 12 Teeth collection
+/// currently gives you" (Tooth Fairy). The owner archive holds 80 reads of these three with no total kept.
+pub fn told(text: &str) -> Option<(String, f64)> {
+    let rest = ["You have gained ", "You currently have ", "Your "].iter().find_map(|p| text.trim().strip_prefix(p))?;
+    let mut words = rest.split_whitespace();
+    let value = words.next()?.replace(',', "");
+    let label = words.next()?.trim_end_matches(|c: char| !c.is_alphabetic());
+    if !value.starts_with(|c: char| c.is_ascii_digit()) || label.is_empty() || !label.chars().all(char::is_alphabetic) {
+        return None;
+    }
+    Some((label.to_string(), value.parse().ok()?))
+}
+
 /// The tooltip among the lines read in `area`: one augment title, its text just below it, and any totals under that.
 /// Nothing when no title or more than one is found (an offer screen shows three).
 pub fn parse(lines: &[Line], names: &[(i64, String)], gh: i32) -> Option<Tip> {
@@ -72,7 +86,8 @@ pub fn parse(lines: &[Line], names: &[(i64, String)], gh: i32) -> Option<Tip> {
     if !described {
         return None;
     }
-    let stats = lines.iter().filter(|l| below(l, 420.0)).filter_map(|l| stat(&l.text)).collect();
+    let stats =
+        lines.iter().filter(|l| below(l, 420.0)).filter_map(|l| stat(&l.text).or_else(|| told(&l.text))).collect();
     Some(Tip { id, stats })
 }
 
@@ -182,6 +197,28 @@ mod tests {
         assert_eq!(stat("Explodes when you die: soon"), None);
         assert_eq!(stat("12:30"), None);
         assert_eq!(stat("No colon 12"), None);
+    }
+
+    #[test]
+    fn reads_totals_told_in_a_sentence() {
+        assert_eq!(told("You have gained 85 AP. Veigar would be proud!"), Some(("AP".into(), 85.0)));
+        assert_eq!(told("You currently have 7 stacks, granting you:"), Some(("stacks".into(), 7.0)));
+        assert_eq!(told("Your 12 Teeth collection currently gives you 12"), Some(("Teeth".into(), 12.0)));
+        assert_eq!(told("Your next 3 Attacks deal more damage"), None);
+        assert_eq!(told("Your abilities deal 12 damage"), None);
+        assert_eq!(told("Gain 30 AP"), None);
+    }
+
+    #[test]
+    fn a_tooltip_keeps_its_told_total() {
+        let names = vec![(1373, norm("Shrink Engine"))];
+        let lines = vec![
+            line("Shrink Engine", 683.0, 765.0),
+            line("Takedowns make you smaller and grant you a stack.", 606.0, 848.0),
+            line("You currently have 7 stacks, granting you:", 606.0, 898.0),
+        ];
+        let tip = parse(&lines, &names, 1200).expect("a tooltip");
+        assert_eq!(tip.stats, vec![("stacks".to_string(), 7.0)]);
     }
 
     #[test]

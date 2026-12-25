@@ -32,5 +32,9 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Πρόβλεψη: το DeepScore του αν οι παίκτες έφτιαχναν τα αντικείμενα με τα οποία λειτουργεί (εμφανίζονται), με βάση την απόδοσή του στους champions που συνήθως τα φτιάχνουν. Οι περισσότεροι δεν τα φτιάχνουν ακόμη.",
  "Most popular": "Πιο δημοφιλή",
  "The best by DeepScore: the items this augment adds the most to.": "Τα καλύτερα κατά DeepScore: τα αντικείμενα στα οποία αυτή η επαύξηση προσθέτει τα περισσότερα.",
- "What most of the augment's holders build.": "Τι φτιάχνουν οι περισσότεροι που παίρνουν αυτή την επαύξηση."
+ "What most of the augment's holders build.": "Τι φτιάχνουν οι περισσότεροι που παίρνουν αυτή την επαύξηση.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Προσομοιώνονται μόνο οι πρωταθλητές που παίρνουν το {augment} πιο συχνά, και ο/η {champion} δεν το παίρνει αρκετά συχνά.",
+ "Open {champion}'s page": "Άνοιγμα σελίδας: {champion}",
+ "Type an augment": "Πληκτρολόγησε augment",
+ "No augment matches": "Κανένα augment δεν ταιριάζει"
 }

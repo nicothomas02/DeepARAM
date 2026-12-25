@@ -986,7 +986,9 @@ Val slot_cue(const Val& game, const Ids& taken, const Val& path, const Val& dest
     return cue(upgrade, me ? "Masterwork at level 13 upgrades your first Legendary (slots 1-6)" : "Ornn's Masterwork upgrades your first Legendary (slots 1-6)", true);
   if (includes(taken, KING_ME)) return cue(upgrade, aug_name(KING_ME) + " upgrades your first Legendary when you enter the enemy gate", true);
   if (!rule("slotAlways")) return Val(nullptr);
-  if (!includes(taken, WEAPON_OF_DESTINY) && taken.size() < 2 && destiny_owned)
+  // K/DA's extra screen (between the 2nd and 3rd regular ones) can offer it too
+  const size_t destiny_screens = headliner_key(game.get("headliner")) == "kda" ? 3 : 2;
+  if (!includes(taken, WEAPON_OF_DESTINY) && taken.size() < destiny_screens && destiny_owned)
     return cue(destiny.n, "In case " + aug_name(WEAPON_OF_DESTINY) + " is offered: it upgrades your first Legendary (slots 1-6)", true);
   if (!me && ornn.truthy() && ornn.get("level").num() < 13) return cue(upgrade, "Ornn's Masterwork (his levels 14-17) upgrades your first Legendary (slots 1-6)", true);
   return cue(upgrade, "In case of " + aug_name(KING_ME) + " or an ally Ornn: they upgrade your first Legendary (slots 1-6)", true);
@@ -1297,6 +1299,21 @@ Build2 own_build(const Val& bought, const Val& picks, const Val& k, const ItemRu
   }
   if (out.size() >= 3) return std::make_pair(Ids(out.begin(), out.begin() + 3), Ids(out.begin() + 3, out.end()));
   return std::nullopt;
+}
+
+double style_shift(const std::string& champ, const Ids& taken, const Val& cur0, const std::string& to) {
+  static const Val HS = data("holder-style").get("champions");
+  if (!cur0.is_str()) return 0;
+  const auto hk = key_in(HS, champ);
+  const Val hs = HS.get(hk ? *hk : std::string());
+  const std::string cur = cur0.str();
+  if (!hs.truthy() || !hs.get("styles").get(cur).truthy() || !hs.get("styles").get(to).truthy()) return 0;
+  double shift = 0;
+  for (double a : taken) {
+    const Val r = hs.get("augments").get(key(a));
+    if (r.truthy() && r.get(cur).truthy() && r.get(to).truthy()) shift = shift + r.get(to).get(0).num() - r.get(cur).get(0).num();
+  }
+  return 100 * shift;
 }
 
 Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::string& champ, const Ids& taken, const ItemSet& owned,

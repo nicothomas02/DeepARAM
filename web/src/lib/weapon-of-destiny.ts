@@ -321,7 +321,7 @@ export function destinyByChampion(): DestinyChampionRow[] {
 /** The overlay feed's Weapon of Destiny data for one champion: its pick vs usual enemies (`destiny`, the players' best)
  *  and the options the build engine weighs against the game's enemy team (`destinySim`, engine destinyFor; the
  *  default first, which the engine keeps unless another option scores strictly higher). */
-export function destinyForOverlay(alias: string): { destiny: Named | null; destinyReal?: number; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>>; score?: number }[] }; destinyOptions?: { item: Named; score: number; games: number; patch?: string }[] } {
+export function destinyForOverlay(alias: string): { destinyLift?: Record<string, number>; destiny: Named | null; destinyReal?: number; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>>; score?: number }[] }; destinyOptions?: { item: Named; score: number; games: number; patch?: string }[] } {
   const named = (i: ItemRef) => ({ name: i.name, icon: i.icon || null });
   const { options: opts } = hybridOptions(alias);
   const r = realPicks().get(alias);
@@ -333,11 +333,18 @@ export function destinyForOverlay(alias: string): { destiny: Named | null; desti
   // engine's pick stays `destiny`.
   const list = realOptions(alias).filter((o) => o.lead);
   const realList = list.length > 1 ? { destinyOptions: list.map((o) => ({ item: named(o.item), score: o.score, games: o.games, ...(o.patch && { patch: o.patch }) })) } : {};
+  // destinyBound: each Weapon's win rate as this champion's Weapon over the champion's Weapon of Destiny average, in
+  // points, shrunk by sample size (the same lifts the DeepScores come from; the newest patch's row where two patches
+  // list it). Weapon of Destiny binds the first Legendary in slots 1-6, so with one finished the offer is worth that
+  // item's lift more or less than the augment's average (Nico 2026-12-24).
+  const lifted = (r?.all ?? []).filter((o, n, a) => a.findIndex((x) => x.id === o.id) === n);
+  const liftRows = lifted.length ? { destinyLift: Object.fromEntries(lifted.map((o) => [String(o.id), Math.round(o.lift * 1000) / 10 || 0])) } : {};
   if (!opts.length) {
     const item = r ? itemRef(r.id) : null;
-    return { destiny: item ? named(item) : null, ...real, ...realList };
+    return { destiny: item ? named(item) : null, ...real, ...realList, ...liftRows };
   }
   return {
+    ...liftRows,
     destiny: named(opts[0].item),
     ...(r && opts[0].id === r.id ? real : {}),
     // each simulator option carries its real DeepScore as players' Weapon when it has one: the apps show DeepScores,

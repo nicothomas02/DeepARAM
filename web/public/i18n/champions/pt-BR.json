@@ -524,5 +524,7 @@
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Armadilha: {share} dos jogadores fazem isso, mas vence {pts} pontos a menos que a build {main}.",
  "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Desde o patch 26.24, {1} transforma a aceleração da própria habilidade em dano, então a aceleração deste o fortalece quando ambos estão na mesma habilidade.",
  "Most players build this same path.": "A maioria dos jogadores faz este mesmo caminho.",
- "Not enough games with this build for this list yet.": "Ainda não há partidas suficientes com esta build para esta lista."
+ "Not enough games with this build for this list yet.": "Ainda não há partidas suficientes com esta build para esta lista.",
+ "All time isn't split by build, so this card shows every build together.": "Todo o período não é dividido por build, então este card mostra todas as builds juntas.",
+ "Past patches aren't split by build, so this card shows every build together.": "Patches anteriores não são divididos por build, então este card mostra todas as builds juntas."
 }

@@ -350,15 +350,25 @@ export default function ChampionTiers({
     if (getParam("sort") === "change.desc" && !getParam("tab")) setSort(MOVERS);
   }, []);
 
-  // The patch dropdown closes on a click or tap outside it.
+  // The patch dropdown closes on a click or tap outside it, and on Escape.
   const pickRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (e: PointerEvent) => {
       const d = pickRef.current;
       if (d?.open && !d.contains(e.target as Node)) d.open = false;
     };
+    const onKey = (e: KeyboardEvent) => {
+      const d = pickRef.current;
+      if (e.key !== "Escape" || !d?.open) return;
+      if (d.contains(document.activeElement)) d.querySelector("summary")?.focus({ preventScroll: true });
+      d.open = false;
+    };
     document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   // Patches by Mayhem set, newest set first; the augment pool only changes between sets.
@@ -395,7 +405,10 @@ export default function ChampionTiers({
         ? t("Patch {patch}", { patch: patchName(one) })
         : t("{n} patches", { n: picked.size })));
   const closePick = () => {
-    if (pickRef.current) pickRef.current.open = false;
+    const d = pickRef.current;
+    if (!d) return;
+    if (d.contains(document.activeElement)) d.querySelector("summary")?.focus({ preventScroll: true });
+    d.open = false;
   };
 
   return (

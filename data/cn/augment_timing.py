@@ -27,6 +27,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "augment_timing")
 MIN_GAMES = 100
 FIELDS = ["round", "games", "win_rate", "lift"]
+# augmentRound (engine): rebuilt by hand with --engine-only (engine data changes go through the engine queue). What taking a card at this round adds to its usual lift. Rounds under ENGINE_GAMES are left at 0
+# (web/src/lib/augment-timing.ts ROUND_MIN_GAMES); Pentakill's marker and Empowers aren't picks (their rounds differ).
+ENGINE_OUT = os.path.join(HERE, "..", "..", "web", "src", "data", "augment-round-lift.json")
+ENGINE_GAMES = 20_000
+NOT_PICKS = {3170, 3171, 3172, 3173, 3176}
 
 
 def augment_ids(version):
@@ -50,11 +55,35 @@ def timing(version, augment_id):
     return date, rows
 
 
+def engine_rounds(out):
+    """{augment: [points at round 1..4]}: the round's lift minus the augment's lift over all rounds (games-weighted), in
+    win-rate points to a hundredth; null where the round has under ENGINE_GAMES games."""
+    rounds = {}
+    for a, rows in out["augments"].items():
+        rows = [r for r in rows if r[1] >= ENGINE_GAMES]
+        if int(a) in NOT_PICKS or len(rows) < 2:
+            continue
+        flat = sum(g * lift for _, g, _, lift in rows) / sum(g for _, g, *_ in rows)
+        at = {r: round(100 * (lift - flat), 2) + 0.0 for r, _, _, lift in rows}
+        rounds[a] = [at.get(r) for r in (1, 2, 3, 4)]
+    with open(ENGINE_OUT, "w", encoding="utf-8") as f:
+        json.dump({"about": "augmentRound: win-rate points a card's lift at augment pick 1-4 sits above (or below) its lift over all picks, all "
+                            "champions together (data/cn/augment_timing.py); null = too few games at that pick", "version": out["version"],
+                   "date": out["date"], "augments": rounds}, f, separators=(",", ":"))
+        f.write("\n")
+    print(f"augment-round-lift.json {out['version']}: {len(rounds)} augments")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default=None)
+    ap.add_argument("--engine-only", action="store_true", help="rebuild web/src/data/augment-round-lift.json from the saved file")
     args = ap.parse_args()
     version = args.version or live_version()
+    if args.engine_only:
+        with open(os.path.join(OUT, f"{version}.json"), encoding="utf-8") as f:
+            engine_rounds(json.load(f))
+        return
     ids = augment_ids(version)
     if not ids:
         sys.exit(f"augment_timing: no augments for {version}")

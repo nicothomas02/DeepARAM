@@ -616,6 +616,27 @@ def test_augment_item_points_take_out_the_item_and_the_augment():
     assert two["7"]["2"][1] <= got["7"]["2"][1]  # a second patch narrows the error
 
 
+def test_augment_item_points_keep_a_champions_own_result():
+    # champion 0 wins 6 points more than the pooled result with item 1; the others match it
+    m = load_module("data/cn/augment_item_points.py", "deeparam_cn_augment_item_points")
+    perf = {"champions": {str(c): {"win_rate": 0.5, "augments": [[7, 90000, 0.0]]} for c in range(6)}}
+    base = [[i, 0.5, 90000, 0.5] for i in (1, 2, 3, 4)]
+
+    def raw(games):
+        return {"champions": {str(c): {"base": base, "augments": {"7": [[i, 0.5, games, 0.56 if (c, i) == (0, 1) else 0.5] for i in (1, 2, 3, 4)]}}
+                              for c in range(6)}}
+
+    def own(games):
+        t = m.lifts(raw(games), perf, {1, 2, 3, 4})
+        return m.points([t]), m.own_points([t], m.points([t]), {"0": "ashe", "1": "vi"})
+
+    pooled, got = own(90000)
+    assert set(got) == {"ashe"} and "1" in got["ashe"]["7"]
+    assert got["ashe"]["7"]["1"][0] - pooled["7"]["1"][0] > 2
+    _, few = own(400)  # the same win rates on few games stay close to the pooled result
+    assert few.get("ashe", {}).get("7", {}).get("1", [0])[0] < got["ashe"]["7"]["1"][0]
+
+
 def test_augment_item_points_use_the_engines_item_ids():
     # Hubris (126697) and Sword of Blossoming Dawn (124011) had rows under Mayhem's ids, which the engine never looks up
     m = load_module("data/cn/augment_item_points.py", "deeparam_cn_augment_item_points")
@@ -627,6 +648,23 @@ def test_augment_item_points_use_the_engines_item_ids():
     with open(os.path.join(REPO, "web", "src", "data", "augment-item-points.json"), encoding="utf-8") as f:
         rows = json.load(f)["augments"]
     assert not {i for t in rows.values() for i in t if int(i) >= 10000}
+
+
+def test_augment_boots_points_leave_out_lists_the_engine_never_reads(tmp_path, monkeypatch):
+    m = load_module("data/cn/augment_item_points.py", "deeparam_cn_augment_item_points")
+    assert m.finished_boots() == {3006, 3008, 3009, 3020, 3047, 3111, 3158}
+    lead = {"keys": {"one": "0", "mixed": "1"}, "kinds": {"0": ["ap", 0.95], "1": ["ap", 0.6]},
+            "boots": {c: {b: [0, 0.1] for b in ("3008", "3020", "3047", "3111")} for c in "01"}}
+    (tmp_path / "lead.json").write_text(json.dumps(lead))
+    monkeypatch.setattr(m, "REAL_LEAD", str(tmp_path / "lead.json"))
+    pooled = {"7": {b: [0, 0.1] for b in ("3008", "3020", "3047", "3111")}}
+    # Gluttonous Greaves +4, Mercury's Treads +3, the rest even, on both champions
+    table = {"7": {b: [(y, 0.01, 90000, c) for c in "01"] for b, y in ((3008, 4), (3020, 0), (3047, 0), (3111, 3))}}
+    got = m.own_boots([table], pooled, {"0": "one", "1": "mixed"})
+    assert set(got["one"]["7"]) == {"3008", "3020", "3047", "3111"}
+    assert set(got["mixed"]["7"]) == {"3047", "3111"}  # a champion built two ways: only the pair that adds a resist
+    flat = {"7": {b: [(0, 0.01, 90000, "0")] for b in (3008, 3020, 3047, 3111)}}
+    assert m.own_boots([flat], pooled, {"0": "one"}) == {}
 
 
 @pytest.mark.parametrize("folder", ["augment_pairs", "augment_items", "synergy_leads"])
