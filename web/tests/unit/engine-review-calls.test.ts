@@ -386,11 +386,14 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     if (!o || o.item !== 3031) return;
     const shift = E.AUGMENT_SHIFT["1048"]?.["3031"];
     expect(shift?.[5]).toBeLessThanOrEqual(-2);
-    const { out, names } = await path("Kalista", ["Jeweled Gauntlet"], [], 9);
-    const at = names.indexOf("Infinity Edge");
-    if (at < 0) return;
-    expect(at).toBeGreaterThanOrEqual(out.coreLen);
-    expect(out.rules).toContain("holderTiming");
+    // this rule alone: her real games keep the opening shut (opensRealGate), and since 2026-12-25 the item takes Runaan's
+    // place by its worth with the augment (augmentCloseCall), which isn't an opened item
+    E.RULES.opensRealGate.on = E.RULES.augmentCloseCall.on = false;
+    try {
+      const { out, names } = await path("Kalista", ["Jeweled Gauntlet"], [], 9);
+      expect(names.indexOf("Infinity Edge")).toBeGreaterThanOrEqual(out.coreLen);
+      expect(out.rules).toContain("holderTiming");
+    } finally { E.RULES.opensRealGate.on = E.RULES.augmentCloseCall.on = true; }
   }, 120_000);
 
   it("no Essence Reaver on mages with ADAPt alone (Nico 2026-11-29: 'Drop essence reaver')", async () => {

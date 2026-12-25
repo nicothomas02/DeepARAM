@@ -2011,7 +2011,8 @@ describe("build engine", () => {
       if (out.length === 1) expect(ids(run(out)), c.id).toContain(out[0]);
     }
     expect(changed).toBeGreaterThan(5);
-    expect(changed).toBeLessThan(60); // close calls only
+    // close calls only: under half the champions (64 since 2026-12-25, when popular items stopped being kept whatever their worth)
+    expect(changed).toBeLessThan(o.champions.length / 2);
     // no say without an augment, with an unknown one, or for an item the champion has no games on
     expect(augmentCloseCall("Vayne", [], 3072, 3046)).toBeNull();
     expect(augmentCloseCall("Vayne", [999999], 3072, 3046)).toBeNull();
