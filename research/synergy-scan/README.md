@@ -69,3 +69,47 @@ Held-out as above (points from 16.23, swaps scored on 16.24):
 Control, the same items without the augment: 0.0. Where a champion has no list of its own, borrowing from champions with
 overlapping builds did no better than the pooled row (2,212 rare pairs), so it isn't done. The simulator's own estimate of
 how an augment moves an item explains about 2% of the real effect and adds nothing to any of these.
+
+## Boots with an augment (2026-12-24, rule `augmentBoots`)
+
+`augmentCloseCall` never looked at boots. The same test between boots, with `close_call_swaps.mjs ... augmentBoots <leads>`
+(points and leads from 16.23, the engine's own swaps scored on 16.24):
+
+| Rule | Swaps scored | Gain | Better |
+|---|---|---|---|
+| Final | 97 | +2.21 [1.77, 2.59] | 94% |
+| Same swaps without the augment (control) | 97 | 0.00 | |
+
+By augment: 23 pass, 14 unclear, 0 fail. With both patches pooled, 133 of 21,004 champion and augment plans change, on 45
+champions; half of them trade Mercury's Treads and Plated Steelcaps.
+
+**Trap: boots results mix every way a champion is built.** Without a gate the gain looked larger, because it was another
+build's: Malphite, Diana and Nunu buy Mercury's Treads when a tank augment turns them into tanks (swaps the gate throws
+out: +5.7), Ashe's Ionian Boots come from her caster build and Karma's Gluttonous Greaves from her AP build while the plan
+is enchanter. AP champions' style shares don't show a tank build, so the gate also reads the kind of all legendary buys
+(`kinds`) and the second-largest build. Rows pooled over champions carry the same mix, so only Mercury's Treads against
+Plated Steelcaps reads them.
+
+**Recorded games can't settle it.** 11,047 first boots buys in recorded games, matched on champion, the rest of the build,
+gold lead, minute, items and deaths: a listed point is worth +0.0 +- 1.4 real points, which fits both nothing and the full
+gain. The finished rule's own cases are only 80 buys (+4 +- 21). What they do rule out is that buyers of the favoured pair
+simply had better other items: those explain -0.1 +- 0.1 of each point. So the case rests on the held-out patch.
+
+## One test for items and boots (2026-12-25)
+
+`augmentBoots` (never on main) is folded into `augmentCloseCall`: same formula, one pass, one bar. At the old bars (items 1, boots 0) the
+merged pass gives the same plan in all 31,448 plans compared. Points and leads from 16.23, the engine's own swaps scored on
+16.24 with one augment held (`close_call_swaps.mjs`, all 173 champions):
+
+| Bar past twice the error | Plans changed | Item swaps | Gain | Better | Boots swaps | Gain | Better |
+|---|---|---|---|---|---|---|---|
+| Before (items 1, boots 0) | 4% | 570 | +2.28 [1.89, 2.68] | 86% | 98 | +2.21 [1.80, 2.58] | 94% |
+| 0 | 19% | 3,504 | +1.06 [0.85, 1.26] | 74% | 98 | +2.21 | 94% |
+| **0.5** | 8% | 1,398 | +1.73 [1.46, 2.02] | 81% | 44 | +2.58 [2.08, 3.28] | 100% |
+
+What 0.5 costs: 54 boots swaps that were ahead by 1.3 points on average. Recorded games can't settle the bar: where 0.5 and
+the old bars plan different items, 268 buys, -1.0 +- 6.5 for the 0.5 item.
+
+Two flaws the wider bar exposed, both older than it: holding a part of the planned item blocked a swap even when the new
+item is built from the same part, so buying that part undid the swap; and an item swapped into the core vanished when
+`holderItems` pushed it out of the core (34 of 39,098 plans had five items before, 0 now).
