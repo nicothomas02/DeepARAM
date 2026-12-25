@@ -16,6 +16,17 @@ test("account sign-in fits on the screen", async ({ page }) => {
   }
 });
 
+// Below 700px the header's tab row fades at its ends, and the fade hid the More list: the button opened nothing.
+test("More opens a list that can be clicked in a narrow window", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ ...devices["Desktop Chrome"], baseURL, viewport: { width: 600, height: 800 } });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.locator(".nav-menu-btn").click();
+  await page.locator('.nav-menu a[href="/patches"]').click({ timeout: 5000 });
+  await expect(page).toHaveURL(/\/patches$/);
+  await context.close();
+});
+
 // #84: a saved account the server couldn't answer for crashed the header (then a Riot ID; now a sign-in).
 test("a signed-in browser whose account can't load doesn't break the page", async ({ page, context, baseURL }) => {
   const errors: string[] = [];
@@ -248,6 +259,53 @@ test("Simulator 2v2: both teams' tables have the same column widths", async ({ p
   const same = async () => JSON.stringify(await widths("allyTable")) === JSON.stringify(await widths("foeTable"));
   await expect.poll(same).toBe(true);
   expect((await widths("allyTable")).length).toBeGreaterThan(4);
+});
+
+// Picking on a calculator redraws the row, which dropped a keyboard user's focus to the top of the page.
+test("a calculator keeps keyboard focus after a pick and a removal", async ({ page }) => {
+  await page.goto("/embed/fun/ryze-calculator/index.html");
+  const pick = page.locator("#item-picker .pick:not(:disabled):not(.on)").first();
+  await pick.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-picker .pick:focus")).toHaveCount(1);
+  await page.locator("#item-slots .slot.filled").first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-slots .slot.filled:focus, #item-picker .pick:focus")).toHaveCount(1);
+});
+
+// A calculator's icon grid took one Tab press per icon (about 90 on Infinite Ryze): each grid is one Tab stop now, and
+// the arrow keys, Home and End move inside it.
+test("a calculator's item grid is one Tab stop with arrow keys inside", async ({ page }) => {
+  await page.goto("/embed/fun/ryze-calculator/index.html");
+  const picks = page.locator("#item-picker .pick");
+  await expect(picks.nth(5)).toBeAttached();
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+  const usable = page.locator("#item-picker .pick:not(:disabled)");
+  await usable.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(usable.nth(1)).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(usable.last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(usable.first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  const below = await page.evaluate(() => {
+    const a = document.activeElement as HTMLElement;
+    const first = document.querySelector<HTMLElement>("#item-picker .pick:not(:disabled)")!;
+    return a.classList.contains("pick") && a.offsetTop > first.offsetTop;
+  });
+  expect(below).toBe(true);
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+  // Tab leaves the grid in one press: the search box and list of augments come next.
+  await page.keyboard.press("Tab");
+  const after = await page.evaluate(() => document.activeElement?.closest("#item-picker") === null);
+  expect(after).toBe(true);
+  // Enter still picks, and the stop stays where it was after the grid redraws.
+  const filled = await page.locator("#item-slots .slot.filled").count();
+  await page.locator("#item-picker .pick:not(:disabled):not(.on)").nth(2).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-slots .slot.filled")).toHaveCount(filled + 1);
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
 });
 
 // 2026-12-23 sweep: the replay legend's R swatch was empty on the site, because the frame look (Embed.tsx) sets --r as
@@ -592,6 +650,46 @@ test("champion augments: context chips beside the names", async ({ page }) => {
   for (const t of tips) expect(t).not.toMatch(/win rate/i);
   for (const t of tips.filter((x) => x.startsWith("≈"))) expect(t).toMatch(/Estimated/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+// The patch list only closed on a click: Escape did nothing, and on a champion page "All time" left it over the page.
+test("the patch list closes on Escape and after a preset", async ({ page }) => {
+  await page.goto("/champions/Ashe");
+  const list = page.locator(".cp-tf-pick details");
+  await list.locator("> summary").click();
+  await page.keyboard.press("Escape");
+  await expect(list).not.toHaveAttribute("open");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: "All time" }).click();
+  await expect(list).not.toHaveAttribute("open");
+  await page.goto("/tier-list");
+  const tiers = page.locator("details.patch-pick").first();
+  await tiers.locator("> summary").click();
+  await page.keyboard.press("Escape");
+  await expect(tiers).not.toHaveAttribute("open");
+});
+
+// Picking All time on a champion page swapped a chosen build (?build=ap) for the one card of every build without a
+// word: a line says so now, and the live patch reopens the chosen build.
+test("All time says it isn't split by build when a build was picked", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const other = page.locator('.cp-style-tablist [role="tab"][aria-selected="false"]:visible').first();
+  await other.click();
+  await expect(page).toHaveURL(/build=/);
+  const key = new URL(page.url()).searchParams.get("build");
+  const list = page.locator(".cp-tf-pick details");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: "All time" }).click();
+  await expect(page.locator(".cp-tf-build-note")).toHaveText("All time isn't split by build, so this card shows every build together.");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: /Default/ }).click();
+  await expect(page.locator(".cp-tf-build-note")).toHaveCount(0);
+  await expect(page.locator(`.cp-style-tablist [role="tab"][aria-selected="true"]`)).toHaveAttribute("id", `build-tab-${key}`);
+  expect(new URL(page.url()).searchParams.get("build")).toBe(key);
+  // Without a picked build the card needs no such line.
+  await page.goto("/champions/Zeri?tf=all");
+  await expect(page.locator(".cp-game .cp-best-augs .cp-named").first()).toBeVisible();
+  await expect(page.locator(".cp-tf-build-note")).toHaveCount(0);
 });
 
 // Nico 2026-12-11 ("remove situational items, maybe incorporate augment icon hover on all items section for ones to

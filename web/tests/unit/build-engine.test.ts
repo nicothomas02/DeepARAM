@@ -480,6 +480,21 @@ describe("build engine", () => {
     try { expect(ids(at([2087, 1225]))).toContain(6672); } finally { RULES.augmentSwapType.on = true; }
   }, 60_000);
 
+  it("a skipped Legendary that would land 4th or later is scored again against that slot's options (skippedRescore)", async () => {
+    // Nico 2026-12-24, Zeri: Weapon of Destiny bound Blade of the Ruined King and Yun Tal moved to last
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds;
+    const zeri = champs.find((c) => c.id === "Zeri")!;
+    const at = (items: number[]) => plan({ champ: zeri, kinds: k2, picks, fit, game: { champ: "Zeri", items, enemies: [], gold: 500, level: 11, t: 600, dead: true }, taken: [] });
+    const path = (p: ReturnType<typeof at>) => p.path.map((it) => ownedId(itemId(it.icon)));
+    expect(path(at([]))).toContain(3032);
+    const p = at([3153, 3008]);
+    expect(path(p)).not.toContain(3032);
+    expect(p.rules).toContain("skippedRescore");
+    RULES.skippedRescore.on = false;
+    try { expect(path(at([3153, 3008]))).toContain(3032); } finally { RULES.skippedRescore.on = true; }
+  }, 60_000);
+
   it("Next names the item you hold the most parts of (heldPartMost: Ashe's B.F. Sword + Cloak keep Infinity Edge)", async () => {
     // Nico's Ashe game 2026-12-24: buying Cloak of Agility (a part of Infinity Edge and Runaan's) flipped Next to Runaan's
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;

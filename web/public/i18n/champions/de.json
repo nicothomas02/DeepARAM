@@ -579,5 +579,7 @@
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Falle: {share} der Spieler bauen das, aber es gewinnt {pts} Punkte seltener als der {main}-Build.",
  "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Seit Patch 26.24 wandelt {1} die Fähigkeitstempo seiner eigenen Fähigkeit in Schaden um, daher speist dieses Tempo es, wenn beide auf derselben Fähigkeit liegen.",
  "Most players build this same path.": "Die meisten Spieler bauen genau diesen Weg.",
- "Not enough games with this build for this list yet.": "Noch nicht genug Spiele mit diesem Build für diese Liste."
+ "Not enough games with this build for this list yet.": "Noch nicht genug Spiele mit diesem Build für diese Liste.",
+ "All time isn't split by build, so this card shows every build together.": "„Gesamt“ ist nicht nach Build aufgeteilt, daher zeigt diese Karte alle Builds zusammen.",
+ "Past patches aren't split by build, so this card shows every build together.": "Frühere Patches sind nicht nach Build aufgeteilt, daher zeigt diese Karte alle Builds zusammen."
 }

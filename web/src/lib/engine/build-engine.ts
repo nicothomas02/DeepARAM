@@ -70,7 +70,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.156";
+export const ENGINE_VERSION = "1.4.157";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -87,6 +87,8 @@ export const TEAR_ITEMS = new Set([3003, 3004, 3119, 2526]);
  *  209); boots first did no better (-5.4 +- 3.5 vs -1.2 +- 0.9 pts against the champion's average). Below 1,600 it's
  *  70/30 with no difference (+1.6 +- 2.3 vs +1.3 +- 1.5), so boots keep Next there. */
 export const HELD_OVER_BOOTS = 1600;
+/** skippedRescore: the Legendary slot from which a skipped item is scored again against that slot's options. */
+export const SKIPPED_RESCORE_SLOT = 4;
 const CONSUMABLES = new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
 /** ADAPt: converts bonus AD into AP, so AD items can fit an AP build. */
 const ADAPT = 1205;
@@ -177,6 +179,7 @@ export const RULES: Record<string, Rule> = {
   pulledEvidence: { source: "data", on: true, why: "An item of the other damage type you bought off the path counts as evidence for ownedReplan even when a taken augment called for it (augPulled: Big Shot's Yun Tal on AP Shaco, an augment's build shift toward Kraken Slayer on AP Kai'Sa); the path never listed it, so it was your pivot, not the path's advice. Nico 2026-12-21: the app \"usually keeps pushing original build rather than adjusting\"; no augment- or champion-specific rule (\"see what data supports\"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise)." },
   styleOneHit: { source: "data", on: true, why: "ownedReplan switches to a style of your evidence's damage type when its build holds at least one of your off-path items (was two): Kraken Slayer + The Collector on Kai'Sa matched neither her on-hit nor her crit build in full and kept the AP path. Nico 2026-12-21: the app \"usually keeps pushing original build rather than adjusting\"; no augment- or champion-specific rule (\"see what data supports\"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise)." },
   votesFitOwned: { source: "data", on: true, why: "An augment's style vote (measuredReplan, augmentReplan, nicheBuilds) is dropped once the finished items you own of the other damage type outnumber those of the style's type: Ethereal Weapon's on-hit build kept AP Kai'Sa on Kraken Slayer and Guinsoo's after Dusk and Dawn and Rabadon's. Nico 2026-12-21: the app \"usually keeps pushing original build rather than adjusting\"; no augment- or champion-specific rule (\"see what data supports\"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise)." },
+  skippedRescore: { source: "data", on: true, why: "The path's first Legendary, once you skipped it (ownedReplan moves it behind the rest) and it would now be bought 4th or later, is scored again against the options players buy in that slot (laterSlots: that slot's row, else the nearest earlier row) and gives way to the best of them by its DeepScore on this champion, when that is higher; never an item you own, one the path holds or one that clashes, never a crit item the crit rules swap out past 100% crit (critBlocked) or one of the other damage type once your finished items commit to one (stickToType's commitment), and never one a held augment calls for (augPulled). The slot counts every finished Legendary you own. Only the first item: skipped later items are often bought next (Nico's Lux Shadowflame, Morgana Rabadon's: ownedDropLeast, laterPicks). Nico 2026-12-24, Zeri: Weapon of Destiny bound Blade of the Ruined King and Yun Tal Wildarrows moved to last ('not sure if ... yun tal should've been removed completely accounting for attack speed gain from bork'); Yun Tal 62 on Zeri vs Bloodthirster 67 in her 5th-slot row. Archive, all players, 1,451 games (research/hidden-issues/skipped-first): of 7,565 players whose first Legendary wasn't their champion's usual one, 78% never bought the usual one, 12% bought it 2nd, 4.5% 4th or later. Among players with 5+ Legendaries: never -1.0 +- 0.9 vs the champion's average, bought 2nd-3rd -0.1 +- 1.9, 4th or later +0.6 +- 3.1, so keeping it late isn't backed by wins either." },
   ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
   upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
   simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot. The same holds for augmentOpens (an item a held augment opens), unless another held augment converts that item: escAPADe had opened Lich Bane on Jhin and Nashor's Tooth on Graves and Kha'Zix (about 30 archived moments; Nico 2026-11-29: they 'don't attack often enough to make nashor viable (unless purist caster)')." },
@@ -3975,6 +3978,40 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const order0 = [...skipped.filter((it) => !bootIds.has(itemId(it.icon))), ...skipped.filter((it) => bootIds.has(itemId(it.icon)))];
     if (skipped.length && skipped.length < next.length) { next = [...next.filter((it) => !skipped.includes(it)), ...order0]; applied("ownedReplan"); }
     else if (skipped.length && order0.some((it, i) => it !== next[i])) { next = order0; applied("ownedReplan"); }
+    // skippedRescore (rule text): the path's first Legendary, skipped, that would land 4th or later is scored again against that slot's options
+    if (RULES.skippedRescore.on && k && champ) {
+      const ds = (it: Named) => itemScore(game.champ, ownedId(itemId(it.icon)))?.score ?? -Infinity;
+      for (const it of skipped) {
+        // the path's first Legendary only (what the archive measured), never one a held augment calls for
+        if (bootIds.has(itemId(it.icon)) || nonBoot.indexOf(it) !== 0 || augPulled(itemId(it.icon))) continue;
+        // its slot counts every finished Legendary you own (a first buy or the Weapon of Destiny item still fills a slot)
+        const slot = finished + next.filter((x) => !bootIds.has(itemId(x.icon))).indexOf(it) + 1;
+        if (slot < SKIPPED_RESCORE_SLOT) continue;
+        const row = (champ.laterSlots ?? []).filter((r) => r.slot <= slot).sort((x, y) => y.slot - x.slot)[0]?.items ?? [];
+        const inBuild = build.map((x) => ownedId(itemId(x.icon)));
+        const self = ownedId(itemId(it.icon));
+        // never a crit item the crit rules swap out past 100% crit (critBlocked), and never one of the other damage type
+        // once your finished items commit to one (stickToType's commitment: Ashe with Blade of the Ruined King and Kraken
+        // Slayer doesn't get Nashor's Tooth from a mixed row)
+        const tg = (i: number) => k.items[String(i)] ?? [];
+        const pureOf = (i: number) => (tg(i).includes("ap") && !tg(i).includes("ad") ? "ap" : tg(i).includes("ad") && !tg(i).includes("ap") ? "ad" : "");
+        const ownTypes = RULES.stickToType.on && picks && !picked.style && !taken.some((a) => TO_AP.has(a) || TO_AD.has(a) || TRANSMUTE[a])
+          ? [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i)).map(pureOf).filter(Boolean) : [];
+        const commit = ownTypes.length >= 2 && ownTypes.every((x) => x === ownTypes[0]) ? ownTypes[0] : "";
+        const fits = (o: Named) => {
+          const id = ownedId(itemId(o.icon));
+          return !owned.has(id) && !inBuild.includes(id) && !bootIds.has(id) && (k.recipes[id]?.[1] ?? 0) >= 2000
+            && !critBlocked(id) && !(commit && pureOf(id) && pureOf(id) !== commit)
+            && ![...owned, ...inBuild].some((x) => x !== id && x !== self && rules.clash(x, id));
+        };
+        const best = row.filter(fits).sort((x, y) => ds(y) - ds(x))[0];
+        if (best && ds(best) > ds(it)) {
+          build[build.indexOf(it)] = best;
+          next[next.indexOf(it)] = best;
+          applied("skippedRescore");
+        }
+      }
+    }
   }
   const timing: { item: Named; because: string }[] = [];
   // Timing from augmentShift alone ("players who take it buy this earlier"): a soft pull that a pen item's own timing

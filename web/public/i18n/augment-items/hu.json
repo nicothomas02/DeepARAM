@@ -32,5 +32,7 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Becslés: a DeepScore-ja, ha a választói megvennék a hozzá illő tárgyakat (látható), aszerint, hogyan teljesít azoknál a hősöknél, akik ezeket szokták venni. A legtöbben még nem veszik meg őket.",
  "Most popular": "Legnépszerűbb",
  "The best by DeepScore: the items this augment adds the most to.": "A legjobb DeepScore szerint: azok a tárgyak, amelyekhez ez a fejlesztés a legtöbbet ad.",
- "What most of the augment's holders build.": "Amit a legtöbben vesznek ezzel a fejlesztéssel."
+ "What most of the augment's holders build.": "Amit a legtöbben vesznek ezzel a fejlesztéssel.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Csak azokat a hősöket szimuláljuk, akik a legtöbbször választják ezt: {augment}, és {champion} nem választja elég gyakran.",
+ "Open {champion}'s page": "{champion} oldalának megnyitása"
 }
