@@ -50,6 +50,11 @@ ITEM_LIST = os.path.join(ROOT, "web", "public", "assets", "cd", "latest", "plugi
 # A start is marked as an augment's when the champion's first-screen picks of augments explain at least this share of
 # its games (a majority; flagged to Nico 2026-11-24 as a chosen threshold).
 AUGMENT_START_SHARE = 0.5
+# Archive players a start needs before the share of its buyers its augments explain counts, and how many of a start's
+# buyers must have taken an augment first before it counts as a cause at all: Enchanting Butterflies marked Soraka's
+# Faerie Charm + Forbidden Idol on one player (chosen lines).
+START_BUYERS = 10
+START_HITS = 5
 # The Pentakill headliner's own screen (HEAVY Q, POWER W, THRASH E, DOOM R; wiki ARAM: Mayhem): never offered on a
 # regular augment screen, so kept out of the augment lists. The Pentakill tab reads them from the patch files.
 PENTAKILL_PICKS = {"3170", "3171", "3172", "3173"}
@@ -400,7 +405,13 @@ def mark_augment_starts(rows, augs, est):
     parts, Upgrade Stormsurge's Amplifying Tome + Hextech Alternator against Ahri's Hextech Alternator), counted only where the archive shows a real rise (95% lower bound above the rest's rate). A row
     whose games are mostly explained that way is marked (augment: the main one, augment_share: the share); the site
     keeps marked rows off the card's default start (Nico 2026-11-24: the default start mustn't come from an augment
-    rush, including ones like Ethereal Weapon or BEES!)."""
+    rush, including ones like Ethereal Weapon or BEES!).
+
+    That estimate misses a start few archive players share: Cloth Armor + Chain Vest is Armored Impact's (10 of its 15
+    buyers took it first, and over 35 champions its win-rate lead follows the augment's at r = 0.98,
+    research/starts-2026-12-24), yet Thresh's row came out at a third. So a row is also marked when its augments explain
+    at least half of all the start's buyers in the archive (START_BUYERS or more), as long as the champion's first-screen
+    picks of them could fill half the row."""
     for r in rows:
         r.pop("augment", None)
         r.pop("augment_share", None)
@@ -411,6 +422,9 @@ def mark_augment_starts(rows, augs, est):
         k = start_set(r["items"])
         if k and r.get("games"):
             groups.setdefault(k, []).append(r)
+    # A start listed with an earlier patch's numbers is an augment's just the same (Rammus's Chain Vest). Where the live
+    # patch lists the same items too, the live row's games decide for both.
+    current = {k for k, rs in groups.items() if any(not r.get("earlier") for r in rs)}
     # rises[aid][k]: (share of first-pickers starting with all of k's items above the same champions' other players,
     # first-pickers with it); only rises whose 95% lower bound clears the others' rate.
     rises = {}
@@ -424,13 +438,17 @@ def mark_augment_starts(rows, augs, est):
             if wilson_low(hit, n) > rest:
                 rises.setdefault(int(aid), {})[k] = (hit / n - rest, hit)
     for k, rs in groups.items():
-        g = sum(r["games"] for r in rs)
-        extra = {aid: augs[aid]["games"] * est["augments"][str(aid)]["first_share"] * ks[k][0] for aid, ks in rises.items() if k in ks}
-        e = sum(extra.values())
-        if e / g >= AUGMENT_START_SHARE:
+        g = sum(r["games"] for r in rs if k not in current or not r.get("earlier"))
+        extra = {aid: augs[aid]["games"] * est["augments"][str(aid)]["first_share"] * ks[k][0] for aid, ks in rises.items() if k in ks and ks[k][1] >= START_HITS}
+        share = sum(extra.values()) / g
+        n = sum(c for s, c in est.get("buyers") or [] if set(k) <= set(s))
+        firsts = sum(augs[aid]["games"] * est["augments"][str(aid)]["first_share"] for aid in extra)
+        if n >= START_BUYERS and firsts / g >= AUGMENT_START_SHARE:
+            share = max(share, sum(rises[aid][k][0] * est["augments"][str(aid)]["first_pickers"] for aid in extra) / n)
+        if extra and share >= AUGMENT_START_SHARE:
             for r in rs:
                 r["augment"] = max(extra, key=extra.get)
-                r["augment_share"] = round(min(1.0, e / g), 2)
+                r["augment_share"] = round(min(1.0, share), 2)
     # The start each augment leads to when taken first (the apps switch to it): the champion's start with the biggest
     # rise, when players who take that augment first start it more often than any other start (its first-pickers'
     # most common start, counted in the archive) and the rise at least matches how often the champion's players start
@@ -442,13 +460,14 @@ def mark_augment_starts(rows, augs, est):
     out = {}
     dropped = augment_start_drops()
     for aid, ks in rises.items():
-        if aid in dropped:
+        ks = {k: v for k, v in ks.items() if k in current}
+        if aid in dropped or not ks:
             continue
         k = max(ks, key=lambda x: ks[x][0])
         starts = est["augments"][str(aid)]["starts"]
         other = max([h for s, h, _ in starts if not set(k) <= set(s)], default=0)
-        if ks[k][1] >= other and ks[k][0] >= sum(r["pick_rate"] for r in groups[k]):
-            out[str(aid)] = max(groups[k], key=lambda r: r["games"])["items"]
+        if ks[k][1] >= other and ks[k][0] >= sum(r["pick_rate"] for r in groups[k] if not r.get("earlier")):
+            out[str(aid)] = max((r for r in groups[k] if not r.get("earlier")), key=lambda r: r["games"])["items"]
     return out
 
 
@@ -567,7 +586,7 @@ def merge_builds(check, live, carry=False):
         it = b.setdefault("items", {})
         if it.get("starting"):
             pool_starts(it["starting"], g_all, cid, starts_hist, live)
-            by_aug = mark_augment_starts([r for r in it["starting"] if not r.get("earlier")], {r["id"]: r for r in (b.get("augments") or {}).get("all", []) if "games" in r}, a_starts)
+            by_aug = mark_augment_starts(it["starting"], {r["id"]: r for r in (b.get("augments") or {}).get("all", []) if "games" in r}, a_starts)
             it.pop("augment_starts", None)
             if by_aug:
                 b["augment_starts"] = by_aug
@@ -657,7 +676,7 @@ def merge_first_days(check, live):
             continue
         pool_starts(it["starting"], g_all, cid, starts_hist, live)
         augs = {r["id"]: {"games": int(round(g_all * (r.get("pick_rate") or 0)))} for r in (b.get("augments") or {}).get("all", [])}
-        by_aug = mark_augment_starts([r for r in it["starting"] if not r.get("earlier")], augs, a_starts)
+        by_aug = mark_augment_starts(it["starting"], augs, a_starts)
         it.pop("augment_starts", None)
         if by_aug:
             b["augment_starts"] = by_aug
@@ -725,7 +744,12 @@ def main():
     stale = stale_days(live) if live and ah.has(live, "heroes") else 0
     keep101 = stale >= STALE_DAYS
     done = merge_history(a.check, skip={live} if keep101 else set())
-    merge_games(a.check, done)
+    # The live patch's match count stays AramHex's real one even when its snapshot is stale: the augment, item, boots
+    # and core tables below still come from that snapshot, so their games are shares of its matches. Leaving games.py's
+    # typical rate there (16.24 on 2026-12-24: 59.6M vs AramHex's 64.5M) put fewer games on a champion than on its own
+    # boots and items (Yasuo: Berserker's 3.18M at 42% pick = 7.5M games vs 6.9M). AramHex's count covers fewer days
+    # than 101's champion rates, so it is a lower bound for them: intervals come out a little wide, never too narrow.
+    merge_games(a.check, done | ({live} if live and ah.matches(live) else set()))
     if live and ah.has(live, "heroes"):
         if keep101:
             print(f"live patch {live}: AramHex snapshot is {stale} days behind 101, champion win/pick rates stay on 101")

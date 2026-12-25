@@ -56,6 +56,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/converter-beats.json
   ${ENGINE_WEB_DATA}/style-aug-shift.json
   ${ENGINE_WEB_DATA}/headliner-anvils.json
+  ${ENGINE_WEB_DATA}/augment-round-lift.json
   ${ENGINE_WEB_DATA}/holder-style.json
   ${ENGINE_WEB_DATA}/holder-items.json
   ${ENGINE_WEB_DATA}/holder-opens.json
@@ -81,6 +82,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/core-strictness.json
   ${ENGINE_WEB_DATA}/item-real-lead.json
   ${ENGINE_WEB_DATA}/augment-item-points.json
+  ${ENGINE_WEB_DATA}/augment-item-champ.json
   ${ENGINE_WEB_DATA}/role-pairs.json
   ${ENGINE_WEB_DATA}/enemy-answers.json
   ${CMAKE_CURRENT_SOURCE_DIR}/data/rules.json
