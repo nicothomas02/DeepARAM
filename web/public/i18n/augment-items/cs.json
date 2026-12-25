@@ -34,5 +34,7 @@
  "The best by DeepScore: the items this augment adds the most to.": "Nejlepší podle DeepScore: předměty, kterým tato augmentace přidá nejvíc.",
  "What most of the augment's holders build.": "Co staví většina hráčů s touto augmentací.",
  "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Simulují se jen šampioni, kteří {augment} berou nejčastěji, a {champion} ho nebere dost často.",
- "Open {champion}'s page": "Otevřít stránku: {champion}"
+ "Open {champion}'s page": "Otevřít stránku: {champion}",
+ "Type an augment": "Napiš augment",
+ "No augment matches": "Žádný augment neodpovídá"
 }
