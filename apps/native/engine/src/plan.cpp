@@ -69,19 +69,23 @@ bool data_veto(const std::string& champ, double id, double planned) { return rul
 /** augmentCloseCall (TS AUGMENT_CLOSE_MARGIN): points by which an item's gain with the held augments must beat the
  *  planned item's real lead, past twice the combined error. */
 constexpr double AUGMENT_CLOSE_MARGIN = 1;
+/** augmentItemPoints (TS): the points [value, error] held augment `aug` adds to item `id` on this champion: the champion's
+ *  own row first, where its games say something else than all champions together, else the pooled one. */
+Val augment_item_points(const std::string& champ, double aug, double id) {
+  static const Val v = data("augment-item-points");
+  const Val own = v.get("champions").get(champ_key(champ));
+  const Val o = js::coalesce(own.get(aug), own.get(aug + 1000));
+  const Val t = js::coalesce(v.get("augments").get(aug), v.get("augments").get(aug + 1000));
+  return js::coalesce(o.get(owned_id(id)), t.get(owned_id(id)));
+}
 /** augmentCloseCall (TS): how far past the bar `alt` beats the planned `base` once the held augments count, and the
  *  augment behind most of it; nothing without a row for both, or when no augment favours `alt`. */
 std::optional<std::pair<double, double>> augment_close_call(const std::string& champ, const Ids& taken, double alt, double base) {
-  static const Val v = data("augment-item-points");
   const auto x = item_score(champ, alt), y = item_score(champ, base);
   if (!x || !y) return std::nullopt;
   double gain = 0, var = 0, by = -1, most = 0;
-  const Val own = v.get("champions").get(champ_key(champ));
   for (double a : taken) {
-    const Val t = js::coalesce(v.get("augments").get(a), v.get("augments").get(a + 1000));
-    // this champion's own rows first, where its games say something else than all champions together
-    const Val o = js::coalesce(own.get(a), own.get(a + 1000));
-    const Val p = js::coalesce(o.get(owned_id(alt)), t.get(owned_id(alt))), q = js::coalesce(o.get(owned_id(base)), t.get(owned_id(base)));
+    const Val p = augment_item_points(champ, a, alt), q = augment_item_points(champ, a, base);
     if (!p.truthy() || !q.truthy()) continue;
     const double d = p.get(0).num() - q.get(0).num();
     gain += d;
@@ -95,12 +99,11 @@ std::optional<std::pair<double, double>> augment_close_call(const std::string& c
 /** itemWorth (TS): what an item is worth to this champion with the held augments: its real lead plus the points each
  *  augment adds to it; nothing when the champion has no row for it. */
 std::optional<double> item_worth(const std::string& champ, const Ids& taken, double id) {
-  static const Val v = data("augment-item-points");
   const auto own = item_score(champ, id);
   if (!own) return std::nullopt;
   double sum = own->first;
   for (double a : taken) {
-    const Val p = js::coalesce(v.get("augments").get(a), v.get("augments").get(a + 1000)).get(owned_id(id));
+    const Val p = augment_item_points(champ, a, id);
     if (p.truthy()) sum += p.get(0).num();
   }
   return sum;
@@ -3398,8 +3401,8 @@ void PlanRun::swaps_in_path() {
     if (isAug && rule("augmentItemsEarly") && at < static_cast<double>(core0.size()) && answers.empty()) {
       const auto mine = item_worth(gchamp, taken, id);
       double weakest = std::numeric_limits<double>::infinity();
-      for (const Val& p : slice(path, 0, static_cast<double>(core0.size()))) {
-        if (is_owned(p) || bootIds.has(iid(p))) continue;
+      for (const Val& p : path) {
+        if (!core0.has(p) || is_owned(p) || bootIds.has(iid(p))) continue;
         const auto w = item_worth(gchamp, taken, iid(p));
         if (w) weakest = std::min(weakest, *w);
       }
@@ -4125,7 +4128,7 @@ void PlanRun::sell_mismatch() {
   }
   Ids off;
   for (double i : owned.list()) {
-    if (!(cost(i) >= 2000 && !bootIds.has(i) && !type.empty() && !pure(i).empty() && pure(i) != type && !known.has(i) && !styleItems.has(base(i)) && !(aug_pulled(i) && kit_fit(i)) &&
+    if (!(cost(i) >= 2000 && !bootIds.has(i) && !type.empty() && !pure(i).empty() && pure(i) != type && !known.has(i) && !styleItems.has(base(i)) && !(aug_pulled(i) && kit_fit(i)) && !questLive.has(i) &&
           !opens(i) && !(critAug && has_str(tags(i), "crit"))))
       continue;
     // nor a quest's reward: the quest items are gone, the reward is what they became

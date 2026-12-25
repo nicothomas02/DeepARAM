@@ -2652,6 +2652,13 @@ type AugmentItemRows = Record<string, Record<string, [number, number]>>;
 const { augments: AUGMENT_ITEM_POINTS, champions: AUGMENT_ITEM_OWN } = augmentItemPointsData as unknown as { augments: AugmentItemRows; champions: Record<string, AugmentItemRows> };
 /** Points by which an item's gain with the held augments must beat the planned item's real lead, past twice the combined error. */
 export const AUGMENT_CLOSE_MARGIN = 1;
+/** The points [value, error] held augment `aug` adds to item `id` on this champion: the champion's own row first, where its
+ *  games say something else than all champions together (augment-item-champ.json), else the pooled one. */
+function augmentItemPoints(champ: string, aug: number, id: number): [number, number] | undefined {
+  const i = String(ownedId(id)), own = AUGMENT_ITEM_OWN[champKey(champ)];
+  return (own?.[String(aug)] ?? own?.[String(aug + 1000)])?.[i] ?? (AUGMENT_ITEM_POINTS[String(aug)] ?? AUGMENT_ITEM_POINTS[String(aug + 1000)])?.[i];
+}
+
 /** augmentCloseCall: how clearly item `alt` beats the planned `base` once the held augments count: the points past the
  *  bar (above 0 = switch), and the augment behind most of it. null when the champion or the augments have no row for
  *  either item, or no augment favours `alt` (rule text). */
@@ -2660,10 +2667,7 @@ export function augmentCloseCall(champ: string, taken: number[], alt: number, ba
   if (!x || !y) return null;
   let gain = 0, v = 0, by = -1, most = 0;
   for (const a of taken) {
-    const t = AUGMENT_ITEM_POINTS[String(a)] ?? AUGMENT_ITEM_POINTS[String(a + 1000)];
-    const own = AUGMENT_ITEM_OWN[champKey(champ)], o = own?.[String(a)] ?? own?.[String(a + 1000)];
-    const row = (i: number) => o?.[String(ownedId(i))] ?? t?.[String(ownedId(i))];
-    const p = row(alt), q = row(base);
+    const p = augmentItemPoints(champ, a, alt), q = augmentItemPoints(champ, a, base);
     if (!p || !q) continue;
     gain += p[0] - q[0];
     v += p[1] * p[1] + q[1] * q[1];
@@ -2693,13 +2697,13 @@ export function nicheSignals(picks: Picks | null, champ: string, taken: number[]
 }
 
 /** What an item is worth to this champion with the augments you hold: its real lead (item-real-lead.json) plus the points
- *  each held augment adds to it (augment-item-points.json). null when the champion has no row for it. One number for every
+ *  each held augment adds to it (augmentItemPoints). null when the champion has no row for it. One number for every
  *  "which of these two" question about an augment's item, in place of how many holders build it. */
 export function itemWorth(champ: string, taken: number[], id: number): number | null {
   const own = itemScore(champ, ownedId(id));
   if (!own) return null;
   let sum = own.score;
-  for (const a of taken) sum += (AUGMENT_ITEM_POINTS[String(a)] ?? AUGMENT_ITEM_POINTS[String(a + 1000)])?.[String(ownedId(id))]?.[0] ?? 0;
+  for (const a of taken) sum += augmentItemPoints(champ, a, id)?.[0] ?? 0;
   return sum;
 }
 
@@ -4472,7 +4476,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       const answers = s.kind === "augment" ? counterNow(ownedId(id)) : "";
       if (s.kind === "augment" && RULES.augmentItemsEarly.on && at < core0.size && !answers) {
         const mine = worth(item);
-        const weakest = Math.min(...path.slice(0, core0.size).filter((p) => !isOwned(p) && !bootIds.has(itemId(p.icon))).map((p) => worth(p) ?? Infinity));
+        const weakest = Math.min(...path.filter((p) => core0.has(p) && !isOwned(p) && !bootIds.has(itemId(p.icon))).map((p) => worth(p) ?? Infinity));
         const early = mine !== null && mine >= weakest;
         if (!early) { at = Math.min(core0.size, path.length); applied("augmentItemsEarly"); }
       }
@@ -4899,7 +4903,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // ADAPt and EscAPADe make either type work (kitFit reads them the same way): ADAPt turns an AD champion's own AD
     // into AP, so an AP item scales too (replay 2026-11-29: Rengar with ADAPt told to sell his only legendary, Lich Bane)
     const converts = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
-    // nor one an augment you took called for (augPulled), when it fits the kit
+    // nor one an augment you took called for (augPulled), when it fits the kit, nor a piece of a quest the path is
+    // finishing (questLive), whatever its type: selling it ends the quest
     // a crit item stays when a crit augment makes it work on this kit (replay: Kai'Sa with Jeweled Gauntlet told to sell IE)
     const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
     // nor a support item of the champion's own enchanter style, as enchanter builds use it across champions (replay
@@ -4908,7 +4913,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const sk = keyIn(picks?.builds, game.champ);
     const mineSt = new Set((sk ? picks!.builds![sk] : []).map((x) => x[0]));
     const styleItems = new Set(Object.values(picks?.builds ?? {}).flatMap((b) => b.filter(([st]) => st === "enchanter" && mineSt.has(st)).flatMap(([, , , c3, rest]) => [...c3, ...rest].map(base))));
-    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !styleItems.has(base(i)) && !(augPulled(i) && kitFit(i)) && !opens(i)
+    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !styleItems.has(base(i)) && !(augPulled(i) && kitFit(i)) && !questLive.has(i) && !opens(i)
       && !(critAug && (k.items[String(i)] ?? []).includes("crit"))
       // nor a quest's reward: the quest items are gone, the reward is what they became
       && !taken.some((a) => QUEST_REWARDS[a] === i));

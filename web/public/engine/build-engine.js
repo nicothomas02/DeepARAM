@@ -40512,15 +40512,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   }
   var { augments: AUGMENT_ITEM_POINTS, champions: AUGMENT_ITEM_OWN } = augment_item_points_default;
   var AUGMENT_CLOSE_MARGIN = 1;
+  function augmentItemPoints(champ, aug, id) {
+    const i = String(ownedId(id)), own = AUGMENT_ITEM_OWN[champKey(champ)];
+    return (own?.[String(aug)] ?? own?.[String(aug + 1e3)])?.[i] ?? (AUGMENT_ITEM_POINTS[String(aug)] ?? AUGMENT_ITEM_POINTS[String(aug + 1e3)])?.[i];
+  }
   function augmentCloseCall(champ, taken, alt, base3) {
     const x = itemScore(champ, alt), y = itemScore(champ, base3);
     if (!x || !y) return null;
     let gain = 0, v = 0, by = -1, most = 0;
     for (const a of taken) {
-      const t = AUGMENT_ITEM_POINTS[String(a)] ?? AUGMENT_ITEM_POINTS[String(a + 1e3)];
-      const own = AUGMENT_ITEM_OWN[champKey(champ)], o = own?.[String(a)] ?? own?.[String(a + 1e3)];
-      const row = (i) => o?.[String(ownedId(i))] ?? t?.[String(ownedId(i))];
-      const p = row(alt), q = row(base3);
+      const p = augmentItemPoints(champ, a, alt), q = augmentItemPoints(champ, a, base3);
       if (!p || !q) continue;
       gain += p[0] - q[0];
       v += p[1] * p[1] + q[1] * q[1];
@@ -40550,7 +40551,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const own = itemScore(champ, ownedId(id));
     if (!own) return null;
     let sum = own.score;
-    for (const a of taken) sum += (AUGMENT_ITEM_POINTS[String(a)] ?? AUGMENT_ITEM_POINTS[String(a + 1e3)])?.[String(ownedId(id))]?.[0] ?? 0;
+    for (const a of taken) sum += augmentItemPoints(champ, a, id)?.[0] ?? 0;
     return sum;
   }
   function realClearlyBetter(champ, a, b) {
@@ -42007,7 +42008,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         const answers = s.kind === "augment" ? counterNow(ownedId(id)) : "";
         if (s.kind === "augment" && RULES.augmentItemsEarly.on && at < core0.size && !answers) {
           const mine = worth(item);
-          const weakest = Math.min(...path.slice(0, core0.size).filter((p) => !isOwned(p) && !bootIds.has(itemId(p.icon))).map((p) => worth(p) ?? Infinity));
+          const weakest = Math.min(...path.filter((p) => core0.has(p) && !isOwned(p) && !bootIds.has(itemId(p.icon))).map((p) => worth(p) ?? Infinity));
           const early = mine !== null && mine >= weakest;
           if (!early) {
             at = Math.min(core0.size, path.length);
@@ -42341,7 +42342,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const sk = keyIn(picks?.builds, game.champ);
       const mineSt = new Set((sk ? picks.builds[sk] : []).map((x) => x[0]));
       const styleItems2 = new Set(Object.values(picks?.builds ?? {}).flatMap((b) => b.filter(([st]) => st === "enchanter" && mineSt.has(st)).flatMap(([, , , c3, rest2]) => [...c3, ...rest2].map(base2))));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !styleItems2.has(base2(i)) && !(augPulled(i) && kitFit(i)) && !opens(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !styleItems2.has(base2(i)) && !(augPulled(i) && kitFit(i)) && !questLive.has(i) && !opens(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
@@ -42499,7 +42500,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "40692ac1a369";
+  var hash = "b0174608ce63";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

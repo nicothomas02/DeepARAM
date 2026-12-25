@@ -6,6 +6,7 @@ import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import { plan, bootsCost, itemWorth, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
 import augmentShift from "@/data/augment-item-shift.json";
+import augmentItemPoints from "@/data/augment-item-points.json";
 
 // Champion x augment x item interactions (interaction sweep 2026-11-28, thread "Find champion, augment and item
 // interaction bugs"). Every champion takes each of its top pool augments plus every augment that lifts an item limit
@@ -415,5 +416,63 @@ describe("an augment's swap keeps what another augment needs (questItems)", () =
     expect(seen).toBeGreaterThan(50);
     // the last open slot decides, not the worth (tested 2026-12-25: choosing by worth here did worse), so it's rare, not never
     expect(worse.length / seen, worse.slice(0, 5).join("\n")).toBeLessThan(0.002);
+  }, 300_000);
+});
+
+describe("what an item is worth with the augments held (itemWorth, code review 2026-12-25)", () => {
+  it("counts the champion's own augment points before the pooled ones, as augmentCloseCall does", () => {
+    type Rows = Record<string, Record<string, [number, number]>>;
+    const { augments, champions } = augmentItemPoints as unknown as { augments: Rows; champions: Record<string, Rows> };
+    let own = 0, pooled = 0;
+    for (const [champ, rows] of Object.entries(champions)) for (const [aug, items] of Object.entries(rows)) for (const id of new Set([...Object.keys(items), ...Object.keys(augments[aug] ?? {})])) {
+      const bare = itemWorth(champ, [], Number(id));
+      if (bare === null) continue;
+      if (items[id]) own++; else pooled++;
+      expect(itemWorth(champ, [Number(aug)], Number(id))! - bare, `${champ} ${aug} ${id}`).toBeCloseTo((items[id] ?? augments[aug][id])[0], 6);
+    }
+    expect(own).toBeGreaterThan(500);
+    expect(pooled).toBeGreaterThan(500);
+  });
+
+  it("an augment's item waits for the core only when it's worth less than every core item left (augmentItemsEarly)", async () => {
+    // Annie with Mind to Matter: Archangel's Staff went into the core first and pushed Shadowflame, the weakest core
+    // item, past the first places, so Rod of Ages was held to a stronger item than the core's weakest
+    const { steps, k } = await sweep();
+    const late: string[] = [];
+    let seen = 0;
+    for (const { champ, game, taken, out } of steps) {
+      if (!out.rules.includes("augmentItemsEarly") || out.style) continue;
+      const swaps = out.swaps.filter((s) => s.kind === "augment" && s.replaces);
+      if (swaps.length < 2) continue;
+      const worth = (i: number) => itemWorth(champ.id, taken, i);
+      const core = new Set((champ.items ?? []).map((x) => ownedId(itemId(x.icon))));
+      const left = out.path.map((p) => ownedId(itemId(p.icon))).filter((i) => core.has(i) && !game.items!.includes(i) && !k.boots.includes(i));
+      const low = Math.min(...left.map((i) => worth(i) ?? Infinity));
+      seen++;
+      if (swaps.every((s) => (worth(itemId(s.item.icon)) ?? -Infinity) >= low)) late.push(`${champ.id} ${taken} ${game.items}`);
+    }
+    expect(seen).toBeGreaterThan(5);
+    expect(late).toEqual([]);
+  }, 300_000);
+});
+
+describe("a quest's items are never sold while the path finishes it (sellMismatch, code review 2026-12-25)", () => {
+  it("holds on every champion one item short of the quest, whatever the items' damage type", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const quests = Object.entries(QUEST_ITEMS).map(([a, req]) => [Number(a), req] as const).filter(([, req]) => req.length > 1);
+    const sold: string[] = [];
+    let seen = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      for (const [a, req] of quests) for (const missing of req) {
+        const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [...req.filter((i) => i !== missing), 3047], level: 14, t: 900, gold: 3500 }, taken: [a] });
+        if (!out.path.some((p) => ownedId(itemId(p.icon)) === missing)) continue;
+        seen++;
+        for (const t of out.tips) if (t.kind === "sell" && req.includes(Number(t.item))) sold.push(`${c.id} ${a}: ${t.text}`);
+      }
+    }
+    expect(seen).toBeGreaterThan(100);
+    expect(sold).toEqual([]);
   }, 300_000);
 });
