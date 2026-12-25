@@ -13,6 +13,7 @@ One step per run, for the first queued pull request that isn't blocked (lowest n
            meanwhile and only the changelog conflicts, both rows are kept here instead of starting over (main_moved).
   block    label the pull request queue-needs-claude (a failure Claude must look at) or queue-needs-nico (a FLAG or
            WORSE before/after result, or a snapshot / locked-verdict change without Nico's OK) and say why in a comment.
+           The queue goes on with the next pull request.
 
 A pull request is queued by the label engine-queue or the line <!-- engine-queue: ready --> in its body. Only
 branches of this repository are taken. Claude adds queue-approved after checking Nico's own OK (a card tap or his
@@ -531,14 +532,14 @@ def prepare(pr):
         if left:
             subprocess.run(["git", "merge", "--abort"])
             block(pr, "claude", "Merging main conflicts in " + ", ".join(f"`{f}`" for f in left) + ".")
-            return
+            return kick()  # the pull requests behind this one go on
         sh("git", "commit", "--no-edit", "-q")
     kinds = kinds_of(changed_files(main, "HEAD"))
     if "engine" in kinds:
         mv = version_at(main)
         if version_at("HEAD") is None:
             block(pr, "claude", "ENGINE_VERSION differs between build-engine.ts and core.cpp.")
-            return
+            return kick()  # the pull requests behind this one go on
         new = f"{mv[0]}.{mv[1]}.{mv[2] + 1}"
         set_version(new)
         changelog_rows(main, new)
@@ -549,7 +550,7 @@ def prepare(pr):
                  "web/public/engine/cpp/deeparam_engine.wasm").split()
         if got[:2] != ["cpp", new]:
             block(pr, "claude", f"The rebuilt engine answers `{' '.join(got)}`, expected `cpp {new}`.")
-            return
+            return kick()  # the pull requests behind this one go on
     if "sim" in kinds:
         sh("make", "-C", "simulator", "wasm-mayhem", untrusted=True)
         for f in ("mayhem_sim.js", "mayhem_sim.wasm", "mayhem_sim_mt.js", "mayhem_sim_mt.wasm"):
