@@ -8189,6 +8189,11 @@ html[data-touch-tip] [data-tip]::after {
       animation: tab-row-fade linear both;
       animation-timeline: scroll(self inline);
     }
+    /* A mask also clips the More list, which is fixed but still a child of the row: without this the button opened
+       nothing on a narrow window. The fade goes while the list is open. */
+    .nav:has(.nav-menu) {
+      mask-image: none;
+    }
   }
 }
 /* Augment art draws its glyph inside a wide grey swirl, so at the items' 24px the glyph read as about 14px (2026-12-05

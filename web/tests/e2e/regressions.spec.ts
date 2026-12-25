@@ -16,6 +16,17 @@ test("account sign-in fits on the screen", async ({ page }) => {
   }
 });
 
+// Below 700px the header's tab row fades at its ends, and the fade hid the More list: the button opened nothing.
+test("More opens a list that can be clicked in a narrow window", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ ...devices["Desktop Chrome"], baseURL, viewport: { width: 600, height: 800 } });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.locator(".nav-menu-btn").click();
+  await page.locator('.nav-menu a[href="/patches"]').click({ timeout: 5000 });
+  await expect(page).toHaveURL(/\/patches$/);
+  await context.close();
+});
+
 // #84: a saved account the server couldn't answer for crashed the header (then a Riot ID; now a sign-in).
 test("a signed-in browser whose account can't load doesn't break the page", async ({ page, context, baseURL }) => {
   const errors: string[] = [];
@@ -248,6 +259,18 @@ test("Simulator 2v2: both teams' tables have the same column widths", async ({ p
   const same = async () => JSON.stringify(await widths("allyTable")) === JSON.stringify(await widths("foeTable"));
   await expect.poll(same).toBe(true);
   expect((await widths("allyTable")).length).toBeGreaterThan(4);
+});
+
+// Picking on a calculator redraws the row, which dropped a keyboard user's focus to the top of the page.
+test("a calculator keeps keyboard focus after a pick and a removal", async ({ page }) => {
+  await page.goto("/embed/fun/ryze-calculator/index.html");
+  const pick = page.locator("#item-picker .pick:not(:disabled):not(.on)").first();
+  await pick.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-picker .pick:focus")).toHaveCount(1);
+  await page.locator("#item-slots .slot.filled").first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-slots .slot.filled:focus, #item-picker .pick:focus")).toHaveCount(1);
 });
 
 // 2026-12-23 sweep: the replay legend's R swatch was empty on the site, because the frame look (Embed.tsx) sets --r as
@@ -592,6 +615,23 @@ test("champion augments: context chips beside the names", async ({ page }) => {
   for (const t of tips) expect(t).not.toMatch(/win rate/i);
   for (const t of tips.filter((x) => x.startsWith("≈"))) expect(t).toMatch(/Estimated/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+// The patch list only closed on a click: Escape did nothing, and on a champion page "All time" left it over the page.
+test("the patch list closes on Escape and after a preset", async ({ page }) => {
+  await page.goto("/champions/Ashe");
+  const list = page.locator(".cp-tf-pick details");
+  await list.locator("> summary").click();
+  await page.keyboard.press("Escape");
+  await expect(list).not.toHaveAttribute("open");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: "All time" }).click();
+  await expect(list).not.toHaveAttribute("open");
+  await page.goto("/tier-list");
+  const tiers = page.locator("details.patch-pick").first();
+  await tiers.locator("> summary").click();
+  await page.keyboard.press("Escape");
+  await expect(tiers).not.toHaveAttribute("open");
 });
 
 // Nico 2026-12-11 ("remove situational items, maybe incorporate augment icon hover on all items section for ones to
