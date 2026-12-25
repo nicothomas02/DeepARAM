@@ -42061,8 +42061,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
           return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
         };
         const legs = [.../* @__PURE__ */ new Set([...path.map((p) => ownedId(itemId(p.icon))), ...owned])].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i));
-        const nAp = legs.filter((i) => pure(i) === "ap").length, nAd = legs.filter((i) => pure(i) === "ad").length;
-        const type = nAp >= 2 && nAp > 2 * nAd ? "ap" : nAd >= 2 && nAd > 2 * nAp ? "ad" : "";
+        const nAp2 = legs.filter((i) => pure(i) === "ap").length, nAd2 = legs.filter((i) => pure(i) === "ad").length;
+        const type = nAp2 >= 2 && nAp2 > 2 * nAd2 ? "ap" : nAd2 >= 2 && nAd2 > 2 * nAp2 ? "ad" : "";
         const shown = new Set([...path, ...swaps.map((x) => x.item), ...pointers.map((x) => x.item)].map((it) => ownedId(itemId(it.icon))));
         const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
         let added = 0;
