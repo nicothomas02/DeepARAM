@@ -92,8 +92,8 @@ export const SKIPPED_RESCORE_SLOT = 4;
 const CONSUMABLES = new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
 /** ADAPt: converts bonus AD into AP, so AD items can fit an AP build. */
 const ADAPT = 1205;
-/** augmentSwapType: augments that convert one damage type into the other (ADAPt, escAPADe). */
-export const SWAP_TYPE_CONVERTERS = new Set([1205, 1206]);
+/** augmentSwapType: augments that convert one damage type into the other (ADAPt, escAPADe, both ids each). */
+export const SWAP_TYPE_CONVERTERS = new Set([1205, 1206, 205, 206]);
 // simConverterSlot: converter augments whose item is timed by the simulator's slot over the holders-build-it-earlier check
 /** No Mana, No Problem: mana from items converts into ability power (Archangel's, Rod of Ages). */
 const NO_MANA_NO_PROBLEM = 3059;
@@ -4422,6 +4422,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const converts = taken.some((a) => SWAP_TYPE_CONVERTERS.has(a));
   const typeOff = (id: number) => RULES.augmentSwapType.on && !!k && !converts && !!pathType && !!swapPure(ownedId(id)) && swapPure(ownedId(id)) !== pathType;
   let offType = 0;
+  // augmentSwapType: off-type options hold no slot, so they reserve no limit group either
+  const offIds = new Set<number>();
   const hlForced = (x: LitItem) => hlSwap.has(itemId(x.icon));
   if (candidates.some(hlForced)) applied("headlinerSwap");
   for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x) && hlForced(x)), ...candidates.filter((x) => !boosted(x) && !hlForced(x))]) {
@@ -4434,7 +4436,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       continue;
     }
     // never two swaps of one limit group (Amumu with ADAPt: Dusk and Dawn and Lich Bane, both Spellblade)
-    if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+    if (swaps.some((x) => !offIds.has(itemId(x.item.icon)) && rules.clash(itemId(x.item.icon), id))) continue;
     // Mercury's Treads never takes the place of boots an augment called for (Don't Blink -> Boots of Swiftness)
     if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
     // a quest's items come as a set (questItems) or not at all: one or two Hydras for an Ultra Hydra the path can't
@@ -4470,6 +4472,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (!bootsLoss && it.aug && typeOff(id) && swaps.length - offType + bootsHeld < 2) {
       swaps.push({ item: it, replaces: null, at: -1, why: it.why, kind: "augment", label: situationLabel(it.when) });
       offType++;
+      offIds.add(id);
       applied("augmentSwapType");
       continue;
     }

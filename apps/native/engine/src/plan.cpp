@@ -3336,6 +3336,8 @@ void PlanRun::swap_list() {
     return t && t != pathType;
   };
   double offType = 0;
+  // augmentSwapType: off-type options hold no slot, so they reserve no limit group either
+  std::vector<double> offIds;
   for (const Val& it : ordered) {
     const double id = iid(it);
     // never alongside an item you own that it can't be owned with
@@ -3349,7 +3351,11 @@ void PlanRun::swap_list() {
     // never two swaps of one limit group
     {
       bool c = false;
-      for (const Val& x : swaps) if (rules.clash(iid(x.get("item")), id)) { c = true; break; }
+      for (const Val& x : swaps) {
+        const double xi = iid(x.get("item"));
+        if (std::find(offIds.begin(), offIds.end(), xi) != offIds.end()) continue;
+        if (rules.clash(xi, id)) { c = true; break; }
+      }
       if (c) continue;
     }
     // Mercury's Treads never takes the place of boots an augment called for
@@ -3418,6 +3424,7 @@ void PlanRun::swap_list() {
                                 {"kind", Val("augment")},
                                 {"label", Val(situation_label(it.get("when")))}}));
       offType++;
+      offIds.push_back(id);
       applied("augmentSwapType");
       continue;
     }

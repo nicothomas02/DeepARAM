@@ -38753,7 +38753,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var SKIPPED_RESCORE_SLOT = 4;
   var CONSUMABLES = /* @__PURE__ */ new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
   var ADAPT = 1205;
-  var SWAP_TYPE_CONVERTERS = /* @__PURE__ */ new Set([1205, 1206]);
+  var SWAP_TYPE_CONVERTERS = /* @__PURE__ */ new Set([1205, 1206, 205, 206]);
   var NO_MANA_NO_PROBLEM = 3059;
   var SIM_SLOT_AUGMENTS = /* @__PURE__ */ new Set([ADAPT, NO_MANA_NO_PROBLEM]);
   var RULES = {
@@ -41965,6 +41965,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const converts = taken.some((a) => SWAP_TYPE_CONVERTERS.has(a));
     const typeOff = (id) => RULES.augmentSwapType.on && !!k && !converts && !!pathType && !!swapPure(ownedId(id)) && swapPure(ownedId(id)) !== pathType;
     let offType = 0;
+    const offIds = /* @__PURE__ */ new Set();
     const hlForced = (x) => hlSwap.has(itemId(x.icon));
     if (candidates.some(hlForced)) applied("headlinerSwap");
     for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x) && hlForced(x)), ...candidates.filter((x) => !boosted(x) && !hlForced(x))]) {
@@ -41973,7 +41974,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       if (ownedClash !== void 0 && !path.some((p) => itemId(p.icon) === ownedClash && !isOwned(p))) {
         continue;
       }
-      if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+      if (swaps.some((x) => !offIds.has(itemId(x.item.icon)) && rules.clash(itemId(x.item.icon), id))) continue;
       if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
       if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
       if (it.aug && !it.proven && !it.kit && !kitFit(id)) {
@@ -42005,6 +42006,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       if (!bootsLoss && it.aug && typeOff(id) && swaps.length - offType + bootsHeld < 2) {
         swaps.push({ item: it, replaces: null, at: -1, why: it.why, kind: "augment", label: situationLabel(it.when) });
         offType++;
+        offIds.add(id);
         applied("augmentSwapType");
         continue;
       }

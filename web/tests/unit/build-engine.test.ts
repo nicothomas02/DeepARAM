@@ -476,6 +476,8 @@ describe("build engine", () => {
     expect(ids(both)).not.toContain(3153);
     expect(both.rules).toContain("augmentSwapType");
     expect(ids(at([1225]))).toContain(6672); // Dual Wield alone on the AD build keeps Kraken Slayer
+    // ADAPt converts AD into AP under either of its ids (Codex review 2026-12-25: 205 was not recognized)
+    for (const adapt of [1205, 205]) expect(at([2087, 1225, adapt]).rules).not.toContain("augmentSwapType");
     RULES.augmentSwapType.on = false;
     try { expect(ids(at([2087, 1225]))).toContain(6672); } finally { RULES.augmentSwapType.on = true; }
   }, 60_000);
