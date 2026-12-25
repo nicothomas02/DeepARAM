@@ -32,5 +32,9 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "คาดการณ์: DeepScore หากผู้เลือกออกไอเทมที่เข้ากัน (ที่แสดง) จากผลงานบนแชมเปี้ยนที่มักออกไอเทมเหล่านั้น ผู้เลือกส่วนใหญ่ยังไม่ออก",
  "Most popular": "ยอดนิยม",
  "The best by DeepScore: the items this augment adds the most to.": "ดีที่สุดตาม DeepScore: ไอเทมที่ออคเมนต์นี้เพิ่มค่าให้มากที่สุด",
- "What most of the augment's holders build.": "สิ่งที่ผู้เลือกออคเมนต์นี้ส่วนใหญ่ออก"
+ "What most of the augment's holders build.": "สิ่งที่ผู้เลือกออคเมนต์นี้ส่วนใหญ่ออก",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "จำลองเฉพาะแชมเปี้ยนที่เลือก {augment} บ่อยที่สุด และ {champion} เลือกไม่บ่อยพอ",
+ "Open {champion}'s page": "เปิดหน้าของ {champion}",
+ "Type an augment": "พิมพ์ชื่อ Augment",
+ "No augment matches": "ไม่มี Augment ที่ตรงกัน"
 }

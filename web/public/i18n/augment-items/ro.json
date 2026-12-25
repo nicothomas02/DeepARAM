@@ -32,5 +32,9 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Estimat: DeepScore-ul său dacă cei care îl aleg ar construi obiectele cu care funcționează (afișate), după cum se descurcă pe campionii care le construiesc de obicei. Majoritatea încă nu le construiesc.",
  "Most popular": "Cele mai populare",
  "The best by DeepScore: the items this augment adds the most to.": "Cel mai bun după DeepScore: obiectele cărora această augmentare le adaugă cel mai mult.",
- "What most of the augment's holders build.": "Ce construiesc majoritatea celor care aleg această augmentare."
+ "What most of the augment's holders build.": "Ce construiesc majoritatea celor care aleg această augmentare.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Sunt simulați doar campionii care aleg cel mai des {augment}, iar {champion} nu îl alege destul de des.",
+ "Open {champion}'s page": "Deschide pagina: {champion}",
+ "Type an augment": "Scrie un augment",
+ "No augment matches": "Niciun augment nu se potrivește"
 }

@@ -7,6 +7,7 @@ import { ACCOUNT_EVENT, forgetAccount, rememberIcon, syncAccount } from "@/lib/a
 import { useBotCheck } from "@/lib/bot-check-client";
 import championNames from "@/data/champion-names.json";
 import { LocalDate, useNames, useT } from "./I18n";
+import { tabIndexFor, tabListKeys } from "@/lib/tab-keys";
 
 // The account page (/account): sign in or create an account, then manage it. Settings
 // sync on their own (lib/account-sync.ts); this page covers passkeys, the password, the connected Riot
@@ -266,9 +267,9 @@ function SignIn({ onDone, providers }: { onDone: () => Promise<void>; providers:
   const signup = mode === "signup";
   return (
     <div className="acct-signin card" data-accent="gold">
-      <div className="acct-tabs" role="tablist" aria-label={t("Sign in or create an account")}>
+      <div className="acct-tabs" role="tablist" aria-label={t("Sign in or create an account")} onKeyDown={(e) => tabListKeys(e, { activate: true })}>
         {(["signin", "signup"] as const).map((m) => (
-          <button key={m} type="button" role="tab" aria-selected={mode === m} className={mode === m ? "active" : ""} onClick={() => (setMode(m), setMsg(null))}>
+          <button key={m} type="button" role="tab" aria-selected={mode === m} tabIndex={tabIndexFor(mode === m)} className={mode === m ? "active" : ""} onClick={() => (setMode(m), setMsg(null))}>
             {m === "signin" ? t("Sign in") : t("Create account")}
           </button>
         ))}

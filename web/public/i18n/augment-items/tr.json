@@ -32,5 +32,9 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Tahmini: seçenler uyumlu eşyaları (gösterilen) alsaydı DeepScore'u, bu eşyaları genelde alan şampiyonlardaki sonuçlarına göre. Çoğu oyuncu henüz almıyor.",
  "Most popular": "En popüler",
  "The best by DeepScore: the items this augment adds the most to.": "DeepScore'a göre en iyi: bu güçlendirmenin en çok katkı sağladığı eşyalar.",
- "What most of the augment's holders build.": "Bu güçlendirmeyi seçenlerin çoğunun aldığı eşyalar."
+ "What most of the augment's holders build.": "Bu güçlendirmeyi seçenlerin çoğunun aldığı eşyalar.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Yalnızca {augment} seçimini en çok yapan şampiyonlar simüle edilir ve {champion} onu yeterince sık seçmiyor.",
+ "Open {champion}'s page": "{champion} sayfasını aç",
+ "Type an augment": "Bir güçlendirme yaz",
+ "No augment matches": "Eşleşen güçlendirme yok"
 }

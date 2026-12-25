@@ -1,0 +1,91 @@
+name: Elixir values
+
+# Keeps the engine's elixir and Stat Bonus table (web/src/data/elixir-values.json) on today's builds. Its values are
+# simulated on each champion's site build; when a card build changes (2026-12-24: Shaco went from AD to AP while his
+# elixir values were still the AD build's), research/anvils/refresh_elixirs.py re-simulates that champion, and every
+# champion when the live patch changes. Builds come from the site's own feed (web/scripts/dump-feeds.ts), no network.
+# Changes go to the branch elixir-values/auto with a pull request labelled engine-queue: the engine queue rebuilds the
+# bundles, runs CI and the before/after check, and merges. Daily, so a new build is picked up within a day.
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Re-simulate every champion (about 45 minutes on 4 cores)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: elixir-values
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Today's builds (site feed)
+        run: |
+          (cd web && npm ci --no-audit --no-fund && npx vite-node --config vitest.config.ts scripts/dump-feeds.ts "$RUNNER_TEMP/feeds")
+      - name: Which champions need a rerun?
+        id: stale
+        run: |
+          out=$(python3 research/anvils/refresh_elixirs.py "$RUNNER_TEMP/feeds" --check ${{ inputs.all && '--all' || '' }})
+          echo "$out"
+          n=$(echo "$out" | sed -n 's/^stale: \([0-9]*\).*/\1/p')
+          echo "n=${n:-0}" >> "$GITHUB_OUTPUT"
+          echo "### Elixir values: ${n:-0} champions to re-simulate" >> "$GITHUB_STEP_SUMMARY"
+      - name: Re-simulate them
+        if: steps.stale.outputs.n != '0'
+        run: |
+          make -C simulator mayhem_sim
+          python3 research/anvils/refresh_elixirs.py "$RUNNER_TEMP/feeds" --pool "$(nproc)" ${{ inputs.all && '--all' || '' }}
+          # The table is bundled into the apps' engine: rebuild the bundles so "ships the same code" stays true.
+          (cd web && node scripts/build-engine.mjs)
+      - name: Open or update the pull request
+        if: steps.stale.outputs.n != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          files="web/src/data/elixir-values.json research/anvils/sim-elixir-values.json research/anvils/next-item-values.json research/anvils/elixir-builds.json"
+          if git diff --quiet -- $files && [ -z "$(git ls-files --others --exclude-standard -- $files)" ]; then
+            echo "Nothing changed" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          branch=elixir-values/auto
+          git checkout -B "$branch"
+          # The engine queue wants each engine change's own changelog row.
+          python3 - "${{ steps.stale.outputs.n }}" <<'PY'
+          import datetime, sys
+          p = "docs/app-changelog.md"
+          lines = open(p).read().split("\n")
+          i = next(k for k, l in enumerate(lines) if l.startswith("|---"))
+          lines.insert(i + 1, f"| {datetime.date.today()} | (see PR) | (see PR) | Engine data: the elixir and Stat Bonus values "
+                       f"(web/src/data/elixir-values.json) re-simulated on today's builds for {sys.argv[1]} champions whose site "
+                       "build changed, or all on a new patch (Elixir values workflow, research/anvils/refresh_elixirs.py). | "
+                       "Revert the commit. |")
+          open(p, "w").write("\n".join(lines))
+          PY
+          git add $files docs/app-changelog.md apps/desktop/ui/engine.js web/public/engine/build-engine.js
+          git commit -m "Elixir values on today's builds (${{ steps.stale.outputs.n }} champions re-simulated)"
+          git push -f origin "$branch"
+          open=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:$branch&state=open" --jq '.[0].number // empty')
+          if [ -z "$open" ]; then
+            open=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Elixir values on today's builds" -f head="$branch" \
+              -f base=main -F draft=true --jq .number -f body="Automatic refresh by the Elixir values workflow: champions whose site build changed (or every champion on a new patch) re-simulated by research/anvils/refresh_elixirs.py; the engine's table web/src/data/elixir-values.json rebuilt from them. Merged by the engine queue. If a unit test that pins a champion's elixir pick fails, the values moved: update the test to the new pick.")
+            gh api "repos/${GITHUB_REPOSITORY}/issues/$open/labels" -f "labels[]=engine-queue" > /dev/null
+          fi
+          echo "Pull request #$open" | tee -a "$GITHUB_STEP_SUMMARY"
