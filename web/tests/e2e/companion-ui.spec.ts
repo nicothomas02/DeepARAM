@@ -639,6 +639,54 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("Weapon of Destiny planned from its card is never said as taken when Next changes", async ({ page, baseURL, request }) => {
+    // Codex review of #1513: with the card saying Take, the plan holds Weapon of Destiny before you pick it, and a Next it
+    // changed was explained as "you took Weapon of Destiny"; taking another card then read "you took " (nothing).
+    const errors = await openCompanion(page, baseURL!, true);
+    // Weapon of Destiny's card says Take: the engine's tie-break is steered to the second card (as in the Take test
+    // below), and Weapon of Destiny is that card. engine.js's exports are read-only, so the page gets a copy.
+    await page.addInitScript(() => {
+      let eng: unknown;
+      Object.defineProperty(window, "DeepEngine", {
+        configurable: true,
+        get: () => eng,
+        set: (v: Record<string, unknown>) => {
+          eng = { ...v, rerollAdvice: () => null, nearTies: (_d: unknown, _c: unknown, off: { id: number }[]) => (off.length >= 2 ? [off[1].id] : []), tieBreak: (_d: unknown, _c: unknown, ids: number[], ranked: { id: number }[]) => ranked.find((a) => a.id === ids[1]) ?? { id: ids[1] } };
+        },
+      });
+    });
+    await page.goto(`${APP}/companion.html?replay`);
+    await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+    type W = { showGame: (g: unknown) => void; showOffer: (i: number[]) => void; autoTaken: (i: number) => void };
+    const overlay = await (await request.get("/data/overlay.json")).json();
+    const champs = (overlay.champions as { id: string; destinySim?: unknown }[]).filter((c) => c.destinySim).map((c) => c.id).slice(0, 30);
+    const said: string[] = [];
+    let planned = 0;
+    for (const [n, champ] of champs.entries()) {
+      const g = { champ, level: 7, skills: [3, 2, 2], kda: [0, 0, 0], headliner: null, enemies: [], allies: [], items: [], dead: true, gold: 300 };
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300 + n });
+      await settle(page);
+      const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === champ.toLowerCase());
+      const gold = (ck ? picks.champions[ck] : []).map((row) => row[0]).filter((id) => id !== 3081 && picks.augments[id]?.[1] === "gold");
+      if (gold.length < 2) continue;
+      await page.evaluate((ids) => (window as unknown as W).showOffer(ids), [gold[0], 3081, gold[1]]);
+      await settle(page);
+      if (await page.locator("#items .cue:has-text('Planned with Weapon of Destiny')").count()) planned++;
+      const line = page.locator("#items .chg");
+      if (await line.count()) { said.push(`${champ}: ${(await line.first().getAttribute("title")) ?? ""}`); }
+      // another card taken: the preview goes, and nothing says an augment was taken
+      await page.evaluate((id) => (window as unknown as W).autoTaken(id), gold[0]);
+      await page.evaluate(() => (window as unknown as W).showOffer([]));
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 308 + n });
+      await settle(page);
+      if (await line.count()) said.push(`${champ} after: ${(await line.first().getAttribute("title")) ?? ""}`);
+      said.push(`${champ} log: ${(await page.locator("#bchgL").textContent()) ?? ""}`);
+    }
+    expect(planned, "offers where the plan holds Weapon of Destiny from its card").toBeGreaterThan(0);
+    expect(said.filter((x) => /you took Weapon of Destiny|you took (,|;|\)|$)/.test(x))).toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("Next list: planned item first, scores never rise down the list, Mayhem-only items have one", async ({ page, baseURL, request }) => {
     // Nico 2026-12-22: "sorted with best fitting one in build ... DeepScore to be descending". Also that day: Hubris, Rite
     // of Ruin and Sword of Blossoming Dawn (keyed by their full id in the feed) showed a dash on every champion.
