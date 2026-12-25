@@ -290,9 +290,10 @@
     "duration": 5,
     "as": 0.3,
     "ms_pct": 0.15,
-    "lifts_as_cap": true
+    "lifts_as_cap": true,
+    "shots": 3
    },
-   "why": "Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted. Overcharged raises her attack speed cap to 1.5 + 0.625 x 0.3 and only this attack speed may go past 1.5 (wiki Lightning Crash and Burst Fire notes), so it is lifts_as_cap"
+   "why": "Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted. Overcharged raises her attack speed cap to 1.5 + 0.625 x 0.3 and only this attack speed may go past 1.5 (wiki Lightning Crash and Burst Fire notes), so it is lifts_as_cap; shots 3: Overcharged Burst Fire fires 3 rounds (wiki), each planting a Pin Cushion Nail (Nico in game 12-24)"
   }
  },
  "Yasuo": {
@@ -323,7 +324,7 @@
  },
  "Ashe": {
   "Q": {
-   "why": "Ranger's Focus: costs 4 Focus (4 attacks, ~4s) and lasts 6s: +60% attack speed and flurries of 5 arrows for 130% AD (rank 5), a buff rather than a hit; resets the attack timer",
+   "why": "Ranger's Focus: costs 4 Focus (4 attacks, ~4s) and lasts 6s: +60% attack speed and flurries of 5 arrows for 130% AD (rank 5), a buff rather than a hit; resets the attack timer; shots 5: each arrow is a projectile (Pin Cushion plants a Nail per arrow, Nico in game 12-24)",
    "cooldown": 10,
    "no_haste": true,
    "cast_time": 0,
@@ -331,7 +332,8 @@
    "buff": {
     "duration": 6,
     "as": 0.6,
-    "attack_mult": 1.3
+    "attack_mult": 1.3,
+    "shots": 5
    },
    "hit_mults": {
     "EmpoweredDamage": 0

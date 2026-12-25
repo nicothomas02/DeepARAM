@@ -52,3 +52,17 @@ def test_nails_add_damage_on_the_attack_buff_ability(run_sim, champ):
 def test_no_effect_without_an_attack_buff_ability(run_sim):
     assert not any(a.get("attack_buff_duration") for a in CHAMPS["Lux"]["abilities"])
     assert _damage(run_sim, "Lux", "pin_cushion") == pytest.approx(_damage(run_sim, "Lux", ""))
+
+
+def test_a_nail_per_projectile_of_a_multi_shot_attack_buff():
+    """Nico in game 2026-12-24: Ashe's Q flurry plants a Nail per arrow (5), and Zeri's Overcharged Burst Fire one per
+    round (3, wiki): the attack buff carries how many projectiles each attack fires."""
+    buff = lambda champ, slot: next(a for a in CHAMPS[champ]["abilities"] if a["slot"] == slot)["buff"]
+    assert buff("Ashe", "Q")["shots"] == 5
+    assert buff("Zeri", "R")["shots"] == 3
+
+
+def test_ashe_nails_count_every_arrow(run_sim):
+    """With 5 Nails an attack in Ranger's Focus, Pin Cushion is worth several times the one-Nail-an-attack gain."""
+    base, pin = _damage(run_sim, "Ashe", ""), _damage(run_sim, "Ashe", "pin_cushion")
+    assert pin > base * 1.4  # one Nail an attack gave about 1.13
