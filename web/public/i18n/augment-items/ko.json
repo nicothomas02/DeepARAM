@@ -32,5 +32,7 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "예상: 보유자가 잘 맞는 아이템(표시됨)을 산다면의 DeepScore로, 그 아이템을 주로 사는 챔피언에서의 성적으로 추정했습니다. 대부분의 보유자는 아직 사지 않습니다.",
  "Most popular": "가장 인기",
  "The best by DeepScore: the items this augment adds the most to.": "DeepScore 기준 최고: 이 증강이 가장 많이 더해 주는 아이템.",
- "What most of the augment's holders build.": "이 증강을 고른 플레이어 대부분이 사는 아이템."
+ "What most of the augment's holders build.": "이 증강을 고른 플레이어 대부분이 사는 아이템.",
+ "Type an augment": "증강 입력",
+ "No augment matches": "일치하는 증강이 없습니다"
 }

@@ -32,5 +32,7 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "متوقَّع: تقييم DeepScore إذا بنى حاملوه العناصر التي يعمل معها (المعروضة)، بحسب أدائه مع الأبطال الذين يبنونها عادةً. معظم الحاملين لا يبنونها بعد.",
  "Most popular": "الأكثر شيوعًا",
  "The best by DeepScore: the items this augment adds the most to.": "الأفضل حسب DeepScore: العناصر التي يضيف إليها هذا التعزيز أكثر.",
- "What most of the augment's holders build.": "ما يبنيه معظم من يختارون هذا التعزيز."
+ "What most of the augment's holders build.": "ما يبنيه معظم من يختارون هذا التعزيز.",
+ "Type an augment": "اكتب اسم تعزيز",
+ "No augment matches": "لا يوجد تعزيز مطابق"
 }
