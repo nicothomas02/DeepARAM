@@ -1233,8 +1233,17 @@ void PlanRun::owned_off_path() {
   Ids extra;
   for (double i : owned.list()) if (cost(i) >= 2000 && !includes(kboots, i) && !listed.has(i)) extra.push_back(i);
   for (double i : extra) {
-    Val row;
-    for (const Val& r : each(slotRows)) if (!owned.has(iid(r.get("it")))) { row = r; break; }
+    // an item you hold most of the parts for (HELD_OVER_BOOTS) gives way last (as plan)
+    Val row, open0;
+    for (const Val& r : each(slotRows)) {
+      if (owned.has(iid(r.get("it")))) continue;
+      if (!open0.truthy()) open0 = r;
+      const NumSet& ps = parts_of(iid(r.get("it")));
+      double gold = 0;
+      for (double h : owned.list()) if (h != TEAR_OF_THE_GODDESS && ps.has(h)) gold += cost(h);
+      if (gold < HELD_OVER_BOOTS) { row = r; break; }
+    }
+    if (!row.truthy()) row = open0;
     if (!row.truthy()) break;
     Arr a{row.get("it")};
     append(a, row.get("alts"));
