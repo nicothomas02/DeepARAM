@@ -256,14 +256,15 @@ describe("build engine", () => {
     const full = [3006, 3031, 3046, 3036, 3094, 6333];
     const shop = (gold: number, level: number, items = full, elixirs: number[] = [], who = "Ashe") => plan({ champ, kinds: k2, picks, fit, game: { champ: who, items, gold, level, dead: true, elixirs }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
     // Ashe at 12 with her build done (about 8 minutes left): the Stat Bonus is the plan; an elixir's 3 minutes are
-    // charged the Stat Bonuses its gold pushes back (Nico 2026-12-06), so Iron only comes with gold to spare
+    // charged the Stat Bonuses its gold pushes back (Nico 2026-12-06), so Wrath only comes with gold to spare
     expect(shop(800, 12)).toEqual([220000]);
-    expect(shop(1250, 12)).toEqual([220000, 2138]);
+    expect(shop(1250, 12)).toEqual([220000, 2140]);
     expect(shop(1000, 12)).toEqual([220000]);
-    // at 18 (under 2 minutes left) Wrath beats the anvil, and two elixirs beat both; one already running isn't offered again
-    expect(shop(2000, 18)).toEqual([2138, 2140]);
+    // at 18 (under 2 minutes left) Wrath beats the anvil, and with 1,000 gold two elixirs beat both; one already running
+    // isn't offered again
+    expect(shop(1000, 18)).toEqual([2138, 2140]);
     expect(shop(800, 18)).toEqual([2140]);
-    expect(shop(800, 18, full, [2140])).toEqual([2138]);
+    expect(shop(800, 18, full, [2140])).toEqual([220000]);
     expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
     // build not done: no elixir either (Nico's card 2026-12-24, "Only after full build"); Ashe at 12 had Elixir of Iron
@@ -278,8 +279,8 @@ describe("build engine", () => {
     expect(mid.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(false);
     // Ahri at 12: her next item is worth more than any of them, so she saves
     expect(shop(1250, 12, full.slice(0, 4), [], "Ahri")).toEqual([]);
-    // Soraka (ally buffs unmodeled) reads negative on every elixir: none, only the Stat Bonus once her build is done
-    expect(shop(1500, 18, full, [], "Soraka")).toEqual([220000]);
+    // Soraka at 18 with her build done: the Stat Bonus, then Sorcery (her only elixir the simulator moves by 3% or more)
+    expect(shop(1500, 18, full, [], "Soraka")).toEqual([220000, 2139]);
     expect(minutesLeft(9)).toBeGreaterThan(minutesLeft(15));
     expect(consumablePick([1, 1, 1, 1], 10, 1250)).toEqual([220000, 2138]);
     expect(consumablePick([1, 1, 1, 0.5], 2, 1250)).toEqual([2138, 2139]);
@@ -464,6 +465,64 @@ describe("build engine", () => {
     // a small part (Amplifying Tome, 400) leaves the boots first
     const small = at([4005, 2503, 1052, 1001]);
     expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));
+  }, 60_000);
+
+  it("an augment's item swap must fit the build's damage type (augmentSwapType: Ashe Archmage + Dual Wield)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const at = (taken: number[]) => plan({ champ: champs.find((c) => c.id === "Ashe")!, kinds: k2, picks: p0, fit: null,
+      game: { champ: "Ashe", items: [], level: 9, t: 600 }, taken });
+    const ids = (p: ReturnType<typeof at>) => p.path.map((x) => itemId(x.icon) % 10000);
+    const both = at([2087, 1225]);
+    expect(ids(both)).not.toContain(6672);
+    expect(ids(both)).not.toContain(3153);
+    expect(both.rules).toContain("augmentSwapType");
+    expect(ids(at([1225]))).toContain(6672); // Dual Wield alone on the AD build keeps Kraken Slayer
+    // ADAPt converts AD into AP under either of its ids (Codex review 2026-12-25: 205 was not recognized)
+    for (const adapt of [1205, 205]) expect(at([2087, 1225, adapt]).rules).not.toContain("augmentSwapType");
+    RULES.augmentSwapType.on = false;
+    try { expect(ids(at([2087, 1225]))).toContain(6672); } finally { RULES.augmentSwapType.on = true; }
+  }, 60_000);
+
+  it("a skipped Legendary that would land 4th or later is scored again against that slot's options (skippedRescore)", async () => {
+    // Nico 2026-12-24, Zeri: Weapon of Destiny bound Blade of the Ruined King and Yun Tal moved to last
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds;
+    const zeri = champs.find((c) => c.id === "Zeri")!;
+    const at = (items: number[]) => plan({ champ: zeri, kinds: k2, picks, fit, game: { champ: "Zeri", items, enemies: [], gold: 500, level: 11, t: 600, dead: true }, taken: [] });
+    const path = (p: ReturnType<typeof at>) => p.path.map((it) => ownedId(itemId(it.icon)));
+    expect(path(at([]))).toContain(3032);
+    const p = at([3153, 3008]);
+    expect(path(p)).not.toContain(3032);
+    expect(p.rules).toContain("skippedRescore");
+    RULES.skippedRescore.on = false;
+    try { expect(path(at([3153, 3008]))).toContain(3032); } finally { RULES.skippedRescore.on = true; }
+  }, 60_000);
+
+  it("Next names the item you hold the most parts of (heldPartMost: Ashe's B.F. Sword + Cloak keep Infinity Edge)", async () => {
+    // Nico's Ashe game 2026-12-24: buying Cloak of Agility (a part of Infinity Edge and Runaan's) flipped Next to Runaan's
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const at = (items: number[]) => plan({ champ: champs.find((c) => c.id === "Ashe")!, kinds: k2, picks: p0, fit: null,
+      game: { champ: "Ashe", items, level: 11, gold: 212, t: 714 }, taken: [] });
+    const first = (items: number[]) => itemId(at(items).next[0].icon) % 10000;
+    expect(first([126697, 3032, 1038, 3008])).toBe(3031);
+    const p = at([126697, 3032, 1038, 1018, 3008]);
+    expect(itemId(p.next[0].icon) % 10000).toBe(3031);
+    expect(p.rules).toContain("heldPartMost");
+    RULES.heldPartMost.on = false;
+    try { expect(first([126697, 3032, 1038, 1018, 3008])).not.toBe(3031); } finally { RULES.heldPartMost.on = true; }
+  }, 60_000);
+
+  it("held gold counts repeated parts (heldPartMost: Yasuo's two Long Swords go toward Death's Dance)", async () => {
+    // Codex review 2026-12-24: two Long Swords are two parts to the shop (buyNow counts both); the de-duplicated owned
+    // set counted one, so a Cloak of Agility's item led
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const first = (items: number[]) => itemId(plan({ champ: champs.find((c) => c.id === "Yasuo")!, kinds: k2, picks: p0, fit: null,
+      game: { champ: "Yasuo", items, level: 11, gold: 212, t: 714 }, taken: [] }).next[0].icon) % 10000;
+    expect(first([3006, 1036, 1018])).toBe(3430);
+    expect(first([3006, 1036, 1036, 1018])).toBe(6333);
   }, 60_000);
 
   it("gold in hand for the next Legendary puts it before boots that are Next (goldOverBoots)", async () => {

@@ -66,8 +66,12 @@ PER_SPELL = "(SpellIDCD read as per ability: the wiki says per cast instance, pa
 
 SPEC = {
     1001: {"note": "Juggernauting stacks from dealing and from receiving champion damage (client text), Stacks_Max "
-                   "per level (7 until 26.23, 8 from 26.24) up to MaxLevel (2): Adaptive Force builds up during the fight, one level's share per "
-                   "stack; its Armor and Magic Resist at the full 2 levels",
+                   "per level (7 until 26.23, 8 from 26.24): Adaptive Force builds up during the fight, one level's share per "
+                   "stack; its Armor and Magic Resist at 2 levels. Held at 2 levels (the game file's MaxLevel), though the "
+                   "game doesn't stop there: the wiki says it stacks infinitely and the owner's tooltips show a highest "
+                   "level of 6 to 20 in a game. Kept because real holders do 2.4 points worse than their champion's average "
+                   "while the simulator already reads -0.4 (12 champions, held-out), and with no cap the fight reaches past "
+                   "20 levels (Garen's damage x6.5), so more stacks would widen the miss",
            "effects": {"stack_on": HIT, "stack_also_taken": 1, "stack_max": dv("Stacks_Max", times="MaxLevel"),
                        "stack_duration": dv("Stack_Duration"), "stack_af": lvl("Calc_AF", per="Stacks_Max")},
            "stats": {"armor": lvl("Calc_Defenses", 2), "mr": lvl("Calc_Defenses", 2)}},
@@ -473,11 +477,12 @@ SPEC = {
                    "area grows 0.5% per armor (game files AOEScalePercentPerArmor, read as its radius)"},
     3088: {"spell_bind": "any", "effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC, "trig_": calc("Calc_Damage")},
            "note": "a marked enemy attacked about every 5 s; the cooldown refund isn't modeled"},
-    3036: {"stats": {"mana": 250},
+    3036: {"stats": {"mana": 850},
            "effects": {"trig_on": ABILITY, "trig_every": 2, "trig_per_target": 1, "trig_cd": dv("ManaGainCD"),
                        "trig_type": MAGIC, "trig_max_mana": 0.1},
            "note": "every second ability hit on an enemy counts as two abilities in time; 10% of max mana as damage "
-                   "(the tooltip's value), with 10 procs' max mana (+250) assumed"},
+                   "(the tooltip's value); max mana +850, the median of 7 tooltip totals after minute 10 in the owner's games "
+                   "(175 to 1,450, 34 procs of ManaGain 25; was 250 assumed)"},
     3085: {"spell_bind": "any", "effects": {"stack_on": BOUND, "stack_max": 1, "stack_duration": dv("Buff_Duration"),
                                             "stack_as": lvl("Calc_Attack_Speed")}},
     3052: {"effects": {"trig_on": ATTACK, "trig_type": PHYS, "trig_chance": 0.3, "trig_ranged": 2.5,
@@ -520,8 +525,9 @@ SPEC = {
                    "(Calc_Move_Speed, decaying over Move_Speed_Duration: counted as half of it for the whole time); its on-hit damage also lands with the attack's Runaan's bolts "
                    "(Nico, in game 2026-12-04)"},
     3016: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_every": 3, "trig_type": TRUE, "trig_ranged": rmult("Calc_Damage"),
-                       "trig_max_hp": lvl("Calc_Damage"), "trig_flat": 200},
-           "note": "20 stacks from earlier fights assumed (+200 true damage)"},
+                       "trig_max_hp": lvl("Calc_Damage"), "trig_flat": 320},
+           "note": "32 stacks from earlier fights (+320 true damage at 10 a stack): the median of 5 tooltip totals after "
+                   "minute 10 in the owner's games (16 to 45; was 20 assumed)"},
     3058: {"effects": {"ad_to_as": dv("CalcASVal"), "trig_on": ATTACK, "trig_onhit_aug": 1, "trig_type": MAGIC, "trig_flat": lvl("{8577d32c}")}},
     3063: {"stats": {"lethality": lvl("{18255baa}")}, "effects": {"hp_to_lethality": 0.05}},
     3055: {"effects": {"ah_r": lvl("UltimateHaste")}},

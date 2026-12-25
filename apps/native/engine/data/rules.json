@@ -369,6 +369,11 @@
   "on": true,
   "why": "An augment's style vote (measuredReplan, augmentReplan, nicheBuilds) is dropped once the finished items you own of the other damage type outnumber those of the style's type: Ethereal Weapon's on-hit build kept AP Kai'Sa on Kraken Slayer and Guinsoo's after Dusk and Dawn and Rabadon's. Nico 2026-12-21: the app \"usually keeps pushing original build rather than adjusting\"; no augment- or champion-specific rule (\"see what data supports\"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise)."
  },
+ "skippedRescore": {
+  "source": "data",
+  "on": true,
+  "why": "The path's first Legendary, once you skipped it (ownedReplan moves it behind the rest) and it would now be bought 4th or later, is scored again against the options players buy in that slot (laterSlots: that slot's row, else the nearest earlier row) and gives way to the best of them by its DeepScore on this champion, when that is higher; never an item you own, one the path holds or one that clashes, never a crit item the crit rules swap out past 100% crit (critBlocked) or one of the other damage type once your finished items commit to one (stickToType's commitment), and never one a held augment calls for (augPulled). The slot counts every finished Legendary you own. Only the first item: skipped later items are often bought next (Nico's Lux Shadowflame, Morgana Rabadon's: ownedDropLeast, laterPicks). Nico 2026-12-24, Zeri: Weapon of Destiny bound Blade of the Ruined King and Yun Tal Wildarrows moved to last ('not sure if ... yun tal should've been removed completely accounting for attack speed gain from bork'); Yun Tal 62 on Zeri vs Bloodthirster 67 in her 5th-slot row. Archive, all players, 1,451 games (research/hidden-issues/skipped-first): of 7,565 players whose first Legendary wasn't their champion's usual one, 78% never bought the usual one, 12% bought it 2nd, 4.5% 4th or later. Among players with 5+ Legendaries: never -1.0 +- 0.9 vs the champion's average, bought 2nd-3rd -0.1 +- 1.9, 4th or later +0.6 +- 3.1, so keeping it late isn't backed by wins either."
+ },
  "ownedReplan": {
   "source": "data",
   "on": true,
@@ -654,6 +659,11 @@
   "on": true,
   "why": "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)."
  },
+ "augmentSwapType": {
+  "source": "data",
+  "on": true,
+  "why": "An augment's item swap goes into the path only when its damage type fits the build being planned: an AD-only item stays out of a build whose finished items (owned and planned) are clearly AP (two or more AP-only legendaries, more than twice the AD-only ones), and the other way round; a tank build with one Blackfire Torch or Overlord's Bloodmail has no clear type, unless ADAPt or escAPADe converts one type into the other. It stays an option with no slot. The augment -> item patterns are measured on the champion's usual type, so a held augment that switched the build (holderStyle, augmentTypeSwitch) or owned items of the other type made them misfit: Ashe with Archmage and Dual Wield got Blade of the Ruined King and Kraken Slayer in place of Rabadon's and Cryptbloom, and with Upgrade Infinity Edge got Infinity Edge and Bloodthirster. Real games (AramHex 16.23 and 16.24, same holders): Archmage holders who build those items do 15 to 18 points worse than with their usual items on both patches, Eureka holders 6 to 7 points worse (research/top-champ-findings/2026-12-24/two-augments)."
+ },
  "swapsInPath": {
   "source": "data",
   "on": true,
@@ -693,6 +703,11 @@
   "source": "assumption",
   "on": true,
   "why": "An item an augment you hold rushes (augmentRush: its real holders build it far more and earlier) keeps Next over the item a held part builds into (heldPartSticky), even when that item answers this game (a lit counter), which then comes right after it. Nico approved (card 2026-12-13, 'Augment item first'; Irelia with Steel Your Heart: Next named Blade of the Ruined King from held Vampiric Scepter and Dagger, lit vs high health, before Heartsteel). Archive (13,270 player-games): 99% of Steel Your Heart holders build Heartsteel and 91% buy it as their first legendary; holders who bought it 2nd won 40% (35) vs 54.6% (427) as 1st, confounded by when the augment came. Stranding a held part costs only on the first legendary (research/next-list-rebuild, strand_archive2.py)."
+ },
+ "heldPartMost": {
+  "source": "data",
+  "on": true,
+  "why": "Of the unbought path items your held parts build into, Next names the one you hold the most gold of (the gold the shop would take off its price: each held item once, repeats included, at the highest recipe level it fits, as the Buy now box counts it), even when Next already names another item one of your parts builds into (heldPartSticky picked the first such item and stopped once Next used any held part). Nico's Ashe game 2026-12-24: holding B.F. Sword, Next said Infinity Edge; buying Cloak of Agility (also an Infinity Edge part, 1,900 of its gold held) flipped Next to Runaan's Hurricane (600 held through the Cloak). Archive timelines (all players, 25,751 finishes where held parts fed 2+ of the player's later legendaries with different gold): 96.3% finished the one they held the most gold of first. Ties keep heldPartSticky's order."
  },
  "goldOverBoots": {
   "source": "data",
