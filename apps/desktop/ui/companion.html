@@ -1549,7 +1549,13 @@
     /** @type {CompCause[]} */
     const out = [];
     for (const kind of keep.reverse()) {
-      if (kind === "augments") out.push({ kind, ids: now.taken.filter((a) => !was.taken.includes(a)) });
+      if (kind === "augments") {
+        // a previewed augment (Weapon of Destiny while its card says Take) isn't one you took: it's said as the card's
+        // call, and dropping it when you take another card as not taking it (Codex review of #1513)
+        const pre = (/** @type {CompPlanInput} */ i) => i.preview ?? [];
+        out.push({ kind, ids: now.taken.filter((a) => !was.taken.includes(a) && !pre(now).includes(a)),
+          preview: pre(now).filter((a) => !pre(was).includes(a)), gone: pre(was).filter((a) => !now.taken.includes(a)) });
+      }
       else if (kind === "items") {
         const left = [...was.game.items], fresh = now.game.items.filter((i) => { const j = left.indexOf(i); if (j >= 0) left.splice(j, 1); return j < 0; });
         out.push({ kind, ids: fresh, gone: left });
@@ -1656,7 +1662,7 @@
     const planTaken = wodPlan ? [...held(getTaken(game)), WOD] : held(getTaken(game));
     // the Weapon taken rides in planIn, so the advice-change line re-runs the plan with the same taken list
     /** @type {CompPlanInput} */
-    const planIn = { game: planGame, taken: planTaken };
+    const planIn = { game: planGame, taken: planTaken, preview: wodPlan ? [WOD] : [] };
     const planOf = (/** @type {CompPlanInput} */ i) => E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (i.game), taken: i.taken, why: whyData, profiles: mechData }); // a null headliner reads as none
     const p = planOf(planIn);
     // styleAugShift: augment cards follow the style this plan builds (a switched build or Feeling lucky's)
@@ -2004,7 +2010,11 @@
     function causeText(causes, lit, gone, now) {
       const names = (/** @type {number[]} */ ids) => ids.map((i) => String(k?.recipes?.[i % 10000]?.[0] ?? "")).filter(Boolean).join(", ");
       return causes.map((c) => {
-        if (c.kind === "augments") return `you took ${(c.ids ?? []).map((a) => augName(picks, a)).join(", ")}`;
+        if (c.kind === "augments") {
+          const aug = (/** @type {number[] | undefined} */ ids) => (ids ?? []).map((a) => augName(picks, a)).join(", ");
+          return [aug(c.ids) && `you took ${aug(c.ids)}`, aug(c.preview) && `planned as if you take ${aug(c.preview)} (its card says Take)`,
+            aug(c.gone) && `you didn't take ${aug(c.gone)}`].filter(Boolean).join(", ");
+        }
         if (c.kind === "items") return [names(c.ids ?? []) && `you bought ${names(c.ids ?? [])}`, !names(c.ids ?? []) && names(c.gone ?? []) && `you sold ${names(c.gone ?? [])}`].filter(Boolean).join(", ");
         if (c.kind === "enemies") return `${(c.did ?? []).map((d) => `${label(d.champ)}${names(d.items) ? ` bought ${names(d.items)}` : d.level ? ` reached level ${d.level}` : ""}`).join(", ")}${lit ? ` (${lit})` : gone ? ` (no longer ${gone})` : ""}`;
         if (c.kind === "level") return `you reached level ${now.game.level}`;
