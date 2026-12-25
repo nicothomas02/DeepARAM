@@ -305,9 +305,11 @@ describe("augment rushes only to items the champion's own players build (ownAugm
     // (the real-games gate, which can undo a rush its own way, is tested on its own: augmentRealGate)
     E.RULES.ownAugmentRush.on = false; E.RULES.pairFdr.on = false; E.RULES.augmentRealGate.on = false;
     try {
-      // Malphite, not Ornn: Ornn's Recommended core (2026-12-14) holds Winter's Approach, a Tear item, so Double Time's
-      // Archangel's Staff can't join it either way
-      expect((await path("Malphite", ["Double Time"])).out.why.join(" ")).toContain("Double Time: players who take it rush this");
+      // Sejuani, not Ornn: Ornn's Recommended core (2026-12-14) holds Winter's Approach, a Tear item, so Double Time's
+      // Archangel's Staff can't join it either way. Malphite was the case until his tank path stopped taking the AP
+      // players' Sorcerer's Shoes (2026-12-24, tank boots outside the simulator's boots veto): with Plated Steelcaps
+      // the off switch no longer rushes Archangel's Staff there
+      expect((await path("Sejuani", ["Double Time"])).out.why.join(" ")).toContain("Double Time: players who take it rush this");
     } finally {
       E.RULES.ownAugmentRush.on = true; E.RULES.pairFdr.on = true; E.RULES.augmentRealGate.on = true;
     }

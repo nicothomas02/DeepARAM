@@ -47,6 +47,7 @@ import {
   situational,
   skillUp,
   slotCue,
+  destinyBoundPoints,
   masterworkPick,
   masterworkOrder,
   MASTERWORK_VALUE,
@@ -90,7 +91,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats, roundPoints, ownedItemPoints, AUGMENT_ROUND, AUGMENT_ITEM_CHAMP } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 import augmentItemPoints from "@/data/augment-item-points.json";
 import buySlot from "@/data/item-buy-slot.json";
@@ -463,6 +464,30 @@ describe("build engine", () => {
     // a small part (Amplifying Tome, 400) leaves the boots first
     const small = at([4005, 2503, 1052, 1001]);
     expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));
+  }, 60_000);
+
+  it("gold in hand for the next Legendary puts it before boots that are Next (goldOverBoots)", async () => {
+    // Nico 2026-12-24: "if I back with enough gold for a legendary it should be compared to boots for best gold use"
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds;
+    const shaco = champs.find((c) => c.id === "Shaco")!;
+    const enemies = ["Yorick", "Aurora", "Jinx", "Nami", "Blitzcrank"].map((e) => ({ champ: e, items: [], level: 10 }));
+    const at = (gold: number) => plan({ champ: shaco, kinds: k2, picks, fit, game: { champ: "Shaco", items: [4005, 2503, 1001], enemies, gold, level: 10, t: 540, dead: true }, taken: [] });
+    const poor = at(900);
+    const boots = ownedId(itemId(poor.next[0].icon));
+    expect(k2.boots).toContain(boots);
+    expect(poor.rules).not.toContain("goldOverBoots");
+    const rich = at(3600);
+    const first = ownedId(itemId(rich.next[0].icon));
+    expect(k2.boots).not.toContain(first);
+    expect(k2.recipes[String(first)]?.[1] ?? 0).toBeGreaterThanOrEqual(2000);
+    expect(ownedId(itemId(rich.next[1].icon))).toBe(boots);
+    expect(rich.rules).toContain("goldOverBoots");
+    // a few gold short of that item: boots stay first
+    const short = at((k2.recipes[String(first)]?.[1] ?? 0) - 1);
+    expect(ownedId(itemId(short.next[0].icon))).toBe(boots);
+    RULES.goldOverBoots.on = false;
+    try { expect(ownedId(itemId(at(3600).next[0].icon))).toBe(boots); } finally { RULES.goldOverBoots.on = true; }
   }, 60_000);
 
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
@@ -1021,8 +1046,17 @@ describe("build engine", () => {
     expect(plan({ champ: sorc, kinds: k, picks: p0, fit: null, game: game(sorc.id), taken: [2018] }).rules).not.toContain("converterBeats");
   }, 60_000);
 
-  it("augment cards follow the planned build style (styleAugShift, Projected)", async () => {
+  it("augment cards follow the planned build style (styleAugShift, Projected; off since 2026-12-24)", async () => {
     const p0 = (await picksJSON()) as Picks;
+    // off: held out, the simulator's style shift picked worse cards than leaving it out (ownedItemAugments has real rows)
+    expect(RULES.styleAugShift.on).toBe(false);
+    {
+      const [ck0, styles0] = Object.entries(STYLE_AUG_SHIFT)[0];
+      const alias0 = Object.keys(p0.champions).find((a) => a.toLowerCase().replace(/[^a-z]/g, "") === ck0)!;
+      expect(rankAugments(p0, alias0, [], { style: Object.keys(styles0)[0] }).every((r) => !r.styled)).toBe(true);
+    }
+    RULES.styleAugShift.on = true;
+    try {
     // Nico 2026-12-11, enchanter Lux: card "Yes, by planned style"
     const [ck, styles] = Object.entries(STYLE_AUG_SHIFT)[0];
     const [style, shifts] = Object.entries(styles)[0];
@@ -1041,7 +1075,21 @@ describe("build engine", () => {
     // the default style (the champion's first build) adds nothing
     const first = p0.builds?.[alias]?.[0]?.[0];
     if (first) expect(rankAugments(p0, alias, [], { style: first }).every((r) => !r.styled)).toBe(true);
+    } finally {
+      RULES.styleAugShift.on = false;
+    }
   }, 60_000);
+
+  it("Weapon of Destiny's card moves by the bound Legendary's points, and no other card does (destinyBound)", async () => {
+    const p0 = (await picksJSON()) as Picks;
+    const base = rankAugments(p0, "Zeri", []);
+    const bound = rankAugments(p0, "Zeri", [], { destinyBound: -4.8 });
+    const wod = (r: typeof base) => r.find((x) => x.id === WEAPON_OF_DESTINY)!;
+    expect(wod(base)).toBeDefined();
+    expect(wod(bound).score - wod(base).score).toBeCloseTo(-4.8, 6);
+    expect(wod(bound).bound).toBe(-4.8);
+    for (const a of base) if (a.id !== WEAPON_OF_DESTINY) expect(bound.find((r) => r.id === a.id)!.score).toBe(a.score);
+    }, 30_000);
 
   it("True Damage's Stat Anvils shift augment cards once the headliner is known (headlinerAnvils)", async () => {
     const p0 = (await picksJSON()) as Picks;
@@ -2122,7 +2170,8 @@ describe("build engine", () => {
     const c = { ...champ, laterSlots: [{ slot: 4, items: [item(3003)] }] };
     const p = plan({ champ: c, kinds, picks, fit, game: game(["Garen", "Jinx"], { dead: true, gold: 5000 }), taken: [] });
     expect(p.tips.map((t) => t.kind)).not.toContain("pen");
-    expect(ids(p.next)[0]).toBe(3006);
+    // 5,000 gold finishes the path's first Legendary, so it goes before the boots (goldOverBoots); the stacking item stays put
+    expect(ids(p.next).slice(0, 2)).toEqual([3031, 3006]);
   });
 
   it("leaves out augments already shown and cards already rerolled", () => {
@@ -2597,9 +2646,10 @@ describe("HEARTSTEEL stickers (estimated)", () => {
   });
 
   it("adds the sticker's points to that augment's ranking", () => {
-    const p = { augments: {}, champions: { Mage: [[10, 0.01, 50, 1], [11, 0.005, 50, 1]] }, pairs: {}, styles: {} } as unknown as Picks;
-    expect(rankAugments(p, "Mage", [])[0].id).toBe(10);
-    expect(rankAugments(p, "Mage", [], { stickers: { 11: 1 } })[0].id).toBe(11);
+    // ids with no augmentRound row (augment-round-lift.json), so only the sticker moves them
+    const p = { augments: {}, champions: { Mage: [[990001, 0.01, 50, 1], [990002, 0.005, 50, 1]] }, pairs: {}, styles: {} } as unknown as Picks;
+    expect(rankAugments(p, "Mage", [])[0].id).toBe(990001);
+    expect(rankAugments(p, "Mage", [], { stickers: { 990002: 1 } })[0].id).toBe(990002);
   });
 });
 
@@ -2904,7 +2954,7 @@ describe("transmuteDraw", () => {
     // The 4 weakest Prismatics were shown: the pool's average rises from 5.5 to 7.5 points; x 0.61.
     const later = at(1238, [], [506, 507, 508, 509]);
     expect(later.draw).toBeCloseTo(0.61 * 2, 5);
-    expect(later.score).toBeCloseTo(1.22, 5);
+    expect(later.score).toBeCloseTo(1.22 + (later.round ?? 0), 5); // + its real lift at round 1 (augmentRound)
     // The strongest ones gone: worth less.
     expect(at(1238, [], [500, 501, 502, 503]).draw!).toBeLessThan(0);
   });
@@ -2934,6 +2984,21 @@ describe("slotFirst", () => {
     // slotAlways: while Weapon of Destiny can still come (not taken, under two augments), its item stays the pick.
     expect(slotCue(g({}), [], path, 3031, kinds, name)).toMatchObject({ item: 3031, estimated: true });
     expect(slotCue(g({}), [1, 2], path, 3094, kinds, name)).toMatchObject({ item: 3031 });
+    // K/DA's extra screen between the 2nd and 3rd can still offer it (Nico 2026-12-24, his K/DA Zeri game)
+    expect(slotCue(g({ headliner: "K/DA" }), [1, 2], path, 3031, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining(`#${WEAPON_OF_DESTINY}`) });
+    expect(slotCue(g({}), [1, 2], path, 3031, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining(`#${KING_ME}`) });
+    expect(slotCue(g({ headliner: "K/DA" }), [1, 2, 3], path, 3031, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining(`#${KING_ME}`) });
+  });
+
+  it("destinyBound: Weapon of Destiny's offer moves by the bound Legendary's real lift as the champion's Weapon", () => {
+    const lift = { destinyLift: { "3031": 2.5, "3094": -4 } };
+    // the first finished Legendary in slot order binds; boots and parts don't count
+    expect(destinyBoundPoints(lift, [3006, 3094, 3031], kinds)).toBe(-4);
+    expect(destinyBoundPoints(lift, [1036, 3031, 3094], kinds)).toBe(2.5);
+    // none finished (the Weapon is still yours to pick) or no data for the item: no change
+    expect(destinyBoundPoints(lift, [3006, 1036], kinds)).toBe(0);
+    expect(destinyBoundPoints(lift, [3036], kinds)).toBe(0);
+    expect(destinyBoundPoints(null, [3094], kinds)).toBe(0);
   });
 
   it("King Me and an ally Ornn at 13-17: your earliest path item goes to slot 1 (estimated)", () => {
@@ -3087,5 +3152,46 @@ describe("augment items real games decide (opensRealGate, questItems vs Upgrade 
     const full = at([3006, 3074, 3748, 3085, 3046]);
     expect(full.path.map(id)).toContain(3031);
     expect(full.path.map(id)).not.toContain(6698);
+  }, 120_000);
+});
+
+describe("augment cards follow the game (augmentRound, ownedItemAugments)", () => {
+  it("scores a card at the pick on offer: With Haste low early, high late; nothing on an extra screen", () => {
+    const wh = AUGMENT_ROUND["1098"];
+    expect(wh[0]!).toBeLessThan(-2);
+    expect(wh[3]!).toBeGreaterThan(1);
+    expect(roundPoints(1098, 1)).toBe(wh[0]);
+    expect(roundPoints(98, 4)).toBe(wh[3]);
+    expect(roundPoints(1098, null)).toBe(0);
+    expect(roundPoints(999999, 2)).toBe(0);
+  });
+  it("counts each owned finished item once, only clear rows", () => {
+    // Skilled Sniper with Infinity Edge: clearly worse in real games (augment-item-points.json)
+    const ie = ownedItemPoints(1113, [3031]);
+    expect(ie).toBeLessThan(-0.5);
+    expect(ownedItemPoints(1113, [3031, 3031])).toBe(ie);
+    expect(ownedItemPoints(1113, [])).toBe(0);
+    expect(ownedItemPoints(1113, [1001])).toBe(0);
+  });
+  it("uses the champion's own augment x item row where it has one (Archmage on an attack-speed Ashe)", () => {
+    // Nico 2026-12-24: an Archmage offered to an attack-speed Ashe; her Archmage holders who end on Runaan's win about
+    // what Runaan's buyers usually win, so the card's caster-build lift doesn't come with it
+    const runaans = ownedItemPoints(2087, [3085], "Ashe");
+    expect(runaans).toBeLessThan(-10);
+    expect(runaans).toBe(AUGMENT_ITEM_CHAMP.ashe["2087"]["3085"]);
+    expect(ownedItemPoints(2087, [3085])).toBeGreaterThan(-5);
+    // several owned items: their mean
+    const ie = AUGMENT_ITEM_CHAMP.ashe["2087"]["3031"];
+    expect(ownedItemPoints(2087, [3085, 3031], "Ashe")).toBeCloseTo((runaans + ie) / 2, 2);
+  });
+  it("rankAugments carries both into the card's score", async () => {
+    const picks = await picksJSON();
+    const early = rankAugments(picks, "Morgana", [], {}).find((a) => a.id === 1098)!;
+    const late = rankAugments(picks, "Morgana", [1030, 1113, 1133], {}).find((a) => a.id === 1098)!;
+    expect(early.round).toBe(roundPoints(1098, 1));
+    expect(late.round).toBe(roundPoints(1098, 4));
+    expect(late.score - late.potential - (late.held ?? 0) - late.round!).toBeCloseTo(early.score - early.potential - early.round!, 6);
+    const withIE = rankAugments(picks, "Jinx", [], { items: [3031] }).find((a) => a.id === 1113);
+    if (withIE) expect(withIE.owned).toBe(ownedItemPoints(1113, [3031], "Jinx"));
   }, 120_000);
 });

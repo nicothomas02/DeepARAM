@@ -40,8 +40,9 @@ SHIFT_POINTS = 0.05  # web/src/lib/augment-real-items.ts
 SHOWN = 4
 
 
-def items(version, champion_id, augment_id=255):
-    """id_winrate_pickrate_games_wins_sampletag, percents; hide_low_sample=0 or augment-filtered lists come back empty."""
+def items(version, champion_id, augment_id=255, min_share=MIN_SHARE):
+    """id_winrate_pickrate_games_wins_sampletag, percents; hide_low_sample=0 or augment-filtered lists come back empty.
+    min_share=0 keeps every item with MIN_GAMES games (card-slots/aug_groups.py compares two items however rare)."""
     _, payload = odp("hex_station_hero_equip_perf", {
         "version_id": version, "championid": champion_id, "augmentid": augment_id, "item_type": 0,
         "hide_low_sample": 0, "sort_metric": 1, "sort_order": 2,
@@ -50,7 +51,7 @@ def items(version, champion_id, augment_id=255):
     rows = []
     for s in recs:
         item, wr, share, games = int(s[0]), float(s[1]) / 100, float(s[2]) / 100, int(s[3])
-        if share >= MIN_SHARE and games >= MIN_GAMES:
+        if share >= min_share and games >= MIN_GAMES:
             rows.append([item, round(share, 4), games, round(wr, 4)])
     rows.sort(key=lambda r: -r[1])
     return date, rows
