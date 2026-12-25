@@ -97,7 +97,7 @@ simply had better other items: those explain -0.1 +- 0.1 of each point. So the c
 
 ## One test for items and boots (2026-12-25)
 
-`augmentBoots` is folded into `augmentCloseCall`: same formula, one pass, one bar. At the old bars (items 1, boots 0) the
+`augmentBoots` (never on main) is folded into `augmentCloseCall`: same formula, one pass, one bar. At the old bars (items 1, boots 0) the
 merged pass gives the same plan in all 31,448 plans compared. Points and leads from 16.23, the engine's own swaps scored on
 16.24 with one augment held (`close_call_swaps.mjs`, all 173 champions):
 
