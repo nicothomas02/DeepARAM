@@ -254,14 +254,15 @@ describe("build engine", () => {
     const full = [3006, 3031, 3046, 3036, 3094, 6333];
     const shop = (gold: number, level: number, items = full, elixirs: number[] = [], who = "Ashe") => plan({ champ, kinds: k2, picks, fit, game: { champ: who, items, gold, level, dead: true, elixirs }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
     // Ashe at 12 with her build done (about 8 minutes left): the Stat Bonus is the plan; an elixir's 3 minutes are
-    // charged the Stat Bonuses its gold pushes back (Nico 2026-12-06), so Iron only comes with gold to spare
+    // charged the Stat Bonuses its gold pushes back (Nico 2026-12-06), so Wrath only comes with gold to spare
     expect(shop(800, 12)).toEqual([220000]);
-    expect(shop(1250, 12)).toEqual([220000, 2138]);
+    expect(shop(1250, 12)).toEqual([220000, 2140]);
     expect(shop(1000, 12)).toEqual([220000]);
-    // at 18 (under 2 minutes left) Wrath beats the anvil, and two elixirs beat both; one already running isn't offered again
-    expect(shop(2000, 18)).toEqual([2138, 2140]);
+    // at 18 (under 2 minutes left) Wrath beats the anvil, and with 1,000 gold two elixirs beat both; one already running
+    // isn't offered again
+    expect(shop(1000, 18)).toEqual([2138, 2140]);
     expect(shop(800, 18)).toEqual([2140]);
-    expect(shop(800, 18, full, [2140])).toEqual([2138]);
+    expect(shop(800, 18, full, [2140])).toEqual([220000]);
     expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
     // build not done: no elixir either (Nico's card 2026-12-24, "Only after full build"); Ashe at 12 had Elixir of Iron
@@ -276,8 +277,8 @@ describe("build engine", () => {
     expect(mid.some((t) => t.kind === "elixir" || t.kind === "anvil")).toBe(false);
     // Ahri at 12: her next item is worth more than any of them, so she saves
     expect(shop(1250, 12, full.slice(0, 4), [], "Ahri")).toEqual([]);
-    // Soraka (ally buffs unmodeled) reads negative on every elixir: none, only the Stat Bonus once her build is done
-    expect(shop(1500, 18, full, [], "Soraka")).toEqual([220000]);
+    // Soraka at 18 with her build done: the Stat Bonus, then Sorcery (her only elixir the simulator moves by 3% or more)
+    expect(shop(1500, 18, full, [], "Soraka")).toEqual([220000, 2139]);
     expect(minutesLeft(9)).toBeGreaterThan(minutesLeft(15));
     expect(consumablePick([1, 1, 1, 1], 10, 1250)).toEqual([220000, 2138]);
     expect(consumablePick([1, 1, 1, 0.5], 2, 1250)).toEqual([2138, 2139]);
