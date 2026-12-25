@@ -16,6 +16,17 @@ test("account sign-in fits on the screen", async ({ page }) => {
   }
 });
 
+// Below 700px the header's tab row fades at its ends, and the fade hid the More list: the button opened nothing.
+test("More opens a list that can be clicked in a narrow window", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ ...devices["Desktop Chrome"], baseURL, viewport: { width: 600, height: 800 } });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.locator(".nav-menu-btn").click();
+  await page.locator('.nav-menu a[href="/patches"]').click({ timeout: 5000 });
+  await expect(page).toHaveURL(/\/patches$/);
+  await context.close();
+});
+
 // #84: a saved account the server couldn't answer for crashed the header (then a Riot ID; now a sign-in).
 test("a signed-in browser whose account can't load doesn't break the page", async ({ page, context, baseURL }) => {
   const errors: string[] = [];
