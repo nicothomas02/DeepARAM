@@ -89,7 +89,9 @@ import {
   fillSpells,
   type SpellRow,
 } from "@/lib/fill";
-import { itemRecipe, itemTier, rewardItems } from "@/lib/items";
+import { itemRecipe, itemTier, labelRoles, rewardItems } from "@/lib/items";
+import { itemFitsStyle, rowsOfStyle, startsOfBuild } from "@/lib/build-sections";
+import FollowBuild, { NoBuildData, SameForEveryBuild } from "@/components/champion/FollowBuild";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byPicks, offeredAlone, publicOrder, rankedAugments } from "@/lib/champion-augments";
@@ -700,8 +702,11 @@ export default async function ChampionPage({
     ) : null;
   // The default card's six items in buying order, so the Full builds list reads the same way (inCardOrder).
   const cardCore = p.builds.length > 1 ? p.builds[0].core : bestCore;
-  const cardOrder = cardCore ? cardBuyOrder([...buildOrder(cardCore), ...(cardCore.full ?? []).map((r) => r.items[0])], (i) => i === cardCore.boots) : [];
-  const inCardOrder = (items: number[]) => {
+  // A card's six items in buying order (another build tab's own card for its rows, FollowBuild).
+  const buyOrderOf = (core: ItemRow) => cardBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])], (i) => i === core.boots);
+  const cardOrder = cardCore ? buyOrderOf(cardCore) : [];
+  const inCardOrder = (items: number[], cardOrder0: number[] = cardOrder) => {
+    const cardOrder = cardOrder0;
     // Any boots take the card's boots spot.
     const bootsAt = cardOrder.findIndex((i) => itemTier(i) === "boots");
     const at = (i: number) => {
@@ -967,7 +972,9 @@ export default async function ChampionPage({
   // The card the page opens on, against the Full builds table (lib/card-vs-table.ts): its own row, and why it passes over
   // a row scoring above it. Six-item rows only; the core table (no six-item builds) marks the card's core.
   const homeCard = (specs.find((s) => s.main) ?? specs[0])?.deep.core;
-  const fullVsCard = (rows: ItemRow[], six: boolean) => {
+  // `card`: the card path the rows are marked against (another build tab's own; null: none, a projected tab).
+  const fullVsCard = (rows: ItemRow[], six: boolean, card: ItemRow | null | undefined = homeCard) => {
+    const homeCard = card;
     if (!homeCard) return undefined;
     const at = six ? cardRowIndex(homeCard, rows, isBootsId) : rows.findIndex((r) => [...r.items].sort().join() === [...homeCard.items].sort().join());
     const must = [...mustHave(c.alias)];
@@ -980,6 +987,92 @@ export default async function ChampionPage({
       gaps: six && i !== at && score !== undefined && (rows[i].deepScore ?? -Infinity) > score ? cardGaps(rows[i], homeCard, rows, must, isBootsId) : undefined,
     });
   };
+  // The Full builds table: six-item rows (their core bracketed), else the core rows, marked against `card`.
+  // Rows read in the buying order of the card they're marked against (the default tab's own; none for a projected tab).
+  const fullTable = (rows: ItemRow[], card: ItemRow | null | undefined = homeCard, order: number[] | null = card === homeCard ? cardOrder : card ? buyOrderOf(card) : null) => (
+    <>
+      <Head what="Six items" cols={SCORED_COLS} />
+      <ShowMore total={rows.length} limit={5}>
+        {p.full.length
+          ? itemRows(rows.map((r) => ({ ...r, items: order ? inCardOrder(r.items, order) : r.items })), false, true, fullVsCard(rows, true, card))
+          : itemRows(rows, true, false, fullVsCard(rows, false, card))}
+      </ShowMore>
+    </>
+  );
+  // Items with your augments: each augment, its holders' items.
+  const augItemList = (list: typeof augItems) => (
+    <ShowMore total={list.length} limit={5}>
+      {list.map(({ id, items }, i) => (
+        <Row key={id} rank={i + 1} cols={0} cells={null}>
+          <span className="cp-ai-aug">
+            <img className="cp-icon round" src={`/icons/augments/${id}.webp`} alt="" width={32} height={32} loading="lazy" />
+            <span className="cp-name">
+              {augmentHref(id) ? (
+                <Link href={augmentHref(id)!}>
+                  <Name kind="augments" id={id}>
+                    {AUG_NAMES[id] ?? ""}
+                  </Name>
+                </Link>
+              ) : (
+                <Name kind="augments" id={id}>
+                  {AUG_NAMES[id] ?? ""}
+                </Name>
+              )}
+            </span>
+          </span>
+          <span className="cp-ai-items">
+            {items.map((it) => (
+              <Link key={it.id} href={`/items/${it.slug}`} title={it.name}>
+                <img className="cp-icon" src={it.icon} alt={it.name} width={28} height={28} loading="lazy" />
+                <small>
+                  <T ns={NS} v={{ pct: `${Math.round(it.share * 100)}%`, usual: `${Math.round(it.usual * 100)}%` }}>
+                    {"{pct} (usually {usual})"}
+                  </T>
+                </small>
+              </Link>
+            ))}
+          </span>
+        </Row>
+      ))}
+    </ShowMore>
+  );
+  // Skill order's note: how many recorded players the orders shown come from.
+  const skillNote = (list: typeof p.skills) => (
+    <T ns={NS} v={{ n: list.reduce((t, s) => t + (s.games ?? 0), 0).toLocaleString("en-US") }}>
+      {"Max order, then the most common level-by-level order. From {n} players in recorded games."}
+    </T>
+  );
+  // Skill order rows, `mark`: the max order the card shows (starred).
+  const skillList = (list: typeof p.skills, mark: string[] | null) => (
+    <>
+    <Head what="Max order" className="cp-skill" />
+    <ShowMore total={list.length} limit={5}>
+      {list.map((s, i) => (
+        <Row key={i} rank={i + 1} cells={<SkillCells r={s} />} className="cp-skill" pick={!!mark && sameOrder(s.max, mark)}>
+          <Keys keys={s.max} labels={rankUpLabels(c.alias)} />
+          {/* "≈ #1" (site review 2026-12-12: a bare "Tied" didn't say with what), the words on hover or tap. */}
+          {i > 0 && tiedWith(list[0], s) && (
+            <TipButton className="cp-tied" parts={[{ t: "Tied with #1" }, { t: "Within noise of the top pick: either is fine." }]}>
+              <span aria-hidden="true">≈ #1</span>
+            </TipButton>
+          )}
+          {s.levels.length > 0 && (
+            <span
+              className="cp-levels"
+              aria-label={s.levels.join(" ")}
+            >
+              {s.levels.map((k, j) => (
+                <span key={j} data-k={k}>
+                  {k}
+                </span>
+              ))}
+            </span>
+          )}
+        </Row>
+      ))}
+    </ShowMore>
+    </>
+  );
   const planOf = (s: TabSpec, x: PathPlan) => (
     <>
       {buildPlan(x.core, x.rush, x.tab, { start: x.start, sim: x.sim, projected: x.projected, unlocks: s.unlocks && { list: s.unlocks, score: s.score, main: mainScore } })}
@@ -1136,7 +1229,9 @@ export default async function ChampionPage({
     needs: s.needs ?? undefined,
     panel: cardTiles(s.skill, planOf(s, s.deep), { ownSkill: s.ownSkill }),
     // ?build=popular (the old Most popular tab) opens the card's own tab on Popular
-    popular: s.popular ? { key: s.main ? "popular" : undefined, panel: cardTiles(s.skill, planOf(s, s.popular), { ownSkill: s.ownSkill }) } : undefined,
+    // Every player build tab keeps the DeepBuild | Popular switch (Nico 2026-12-24: "can't toggle best and most picked
+    // builds"): where most players build the DeepBuild's own path, Popular shows that same path and says so.
+    popular: { key: s.main ? "popular" : undefined, ...(s.popular ? { panel: cardTiles(s.skill, planOf(s, s.popular), { ownSkill: s.ownSkill }) } : {}) },
   }));
   for (const f of funTabs)
     buildTabs.push({
@@ -1172,6 +1267,27 @@ export default async function ChampionPage({
   const glanceSkill = first?.skill ?? bestSkill;
   const glanceAugs = multi && first?.build ? styleAugs(first.build.augments) : pickRows;
   const glancePath = first ? pathOf(first.deep.core) : [];
+  // The sections under the card follow its open build tab (FollowBuild; Nico 2026-12-24: "changing champ build on page
+  // should change rest of page"): each tab but the default, with the style its tab names, its player build (none for a
+  // projected tab) and its card path. The page's own lists stay the default tab's view.
+  const followTabs = [
+    ...specs.filter((s) => s.key !== openKey).map((s) => ({ key: s.key, style: s.style ?? s.build?.style ?? null, build: s.build, card: s.deep.core as ItemRow | undefined, skill: s.skill })),
+    ...funTabs.map((f) => ({ key: f.key, style: f.style as string | null, build: null, card: undefined, skill: null })),
+  ];
+  const followKeys = followTabs.map((t) => t.key);
+  const follow = <V,>(view: (t: (typeof followTabs)[number]) => V) => Object.fromEntries(followTabs.map((t) => [t.key, view(t)])) as Record<string, V>;
+  // Items read by the same roles that name the tabs (labelRoles: Mayhem-only items included, Wit's End not AP).
+  // Starter items: the build's own start; Full builds: the rows its items read as; All items: its style's legendaries;
+  // Items with your augments: the items of its style; Skill order: its players' own orders where it has them.
+  const fullList = p.full.length ? p.full : p.core;
+  const startsFor = follow((t) => (t.build ? startsOfBuild(startsByScore, t.build.start) : []));
+  const fullFor = follow((t) => rowsOfStyle(fullList, t.style, labelRoles));
+  const legendaryFor = follow((t) =>
+    [...p.items, ...p.earlierItems].flatMap((r) => ((r.tier ?? "legendary") === "legendary" && itemFitsStyle(r.items[0], t.style, labelRoles) ? [r.items[0]] : [])),
+  );
+  const augItemsFor = follow((t) => augItems.map((a) => ({ ...a, items: a.items.filter((it) => itemFitsStyle(it.id, t.style, labelRoles)) })).filter((a) => a.items.length > 0));
+  const skillsFor = follow((t) => (t.build && t.build.skills !== p.skills && t.build.skills.length ? t.build.skills : null));
+  const sameSkillKeys = followKeys.filter((k) => !skillsFor[k]);
   // The card's augment box (Nico 2026-12-05: the full box in place of "Best augments", compact, filters folded): one for
   // every tab, keeping to the augments whose build tags fit a style tab while it is open (estimated). Each row carries its
   // kit interaction (the abilities involved and why), which had a panel of its own.
@@ -1348,7 +1464,7 @@ export default async function ChampionPage({
         <div className="cp-main">
           {/* Weapon of Destiny and Pentakill picks right under the card's augments, so they're quick to find in a
               Headliner game (Nico 2026-12-04, 2026-12-11); the augment synergies follow. */}
-          {headliners && <Headliners h={headliners} same={multi} />}
+          {headliners && <Headliners h={headliners} same={multi} follow={<SameForEveryBuild others={followKeys} />} />}
           <HowRankings />
           {/* Augment synergies (Nico, 2026-11-20): pairs worth more than the sum of their parts, from confirmed
               mechanics only (augment_synergy_rules.json). Pairs of two augments that are simply strong on their own
@@ -1360,6 +1476,7 @@ export default async function ChampionPage({
               count={gains.length}
               note={<T ns={NS}>{"Augments that make each other stronger on this champion: worth more together than apart."}</T>}
             >
+              <SameForEveryBuild others={followKeys} />
               <ShowMore total={gains.length} limit={5}>
                 {gains.map((r, i) => (
                   <Row key={`${r.a}-${r.b}`} rank={i + 1} cols={1} cells={<PairOdds p={pairOdds(r.a, r.b)} />}>
@@ -1425,64 +1542,49 @@ export default async function ChampionPage({
             <Panel
               id="augment-items"
               title="Items with your augments"
-              count={augItems.length}
+              count={<FollowBuild inline fallback={augItems.length} views={follow((t) => augItemsFor[t.key].length)} />}
               note={<T ns={NS}>{"What players who take each augment build more often than this champion's players overall."}</T>}
             >
-              <ShowMore total={augItems.length} limit={5}>
-                {augItems.map(({ id, items }, i) => (
-                  <Row key={id} rank={i + 1} cols={0} cells={null}>
-                    <span className="cp-ai-aug">
-                      <img className="cp-icon round" src={`/icons/augments/${id}.webp`} alt="" width={32} height={32} loading="lazy" />
-                      <span className="cp-name">
-                        {augmentHref(id) ? (
-                          <Link href={augmentHref(id)!}>
-                            <Name kind="augments" id={id}>
-                              {AUG_NAMES[id] ?? ""}
-                            </Name>
-                          </Link>
-                        ) : (
-                          <Name kind="augments" id={id}>
-                            {AUG_NAMES[id] ?? ""}
-                          </Name>
-                        )}
-                      </span>
-                    </span>
-                    <span className="cp-ai-items">
-                      {items.map((it) => (
-                        <Link key={it.id} href={`/items/${it.slug}`} title={it.name}>
-                          <img className="cp-icon" src={it.icon} alt={it.name} width={28} height={28} loading="lazy" />
-                          <small>
-                            <T ns={NS} v={{ pct: `${Math.round(it.share * 100)}%`, usual: `${Math.round(it.usual * 100)}%` }}>
-                              {"{pct} (usually {usual})"}
-                            </T>
-                          </small>
-                        </Link>
-                      ))}
-                    </span>
-                  </Row>
-                ))}
-              </ShowMore>
+              {/* Another build tab keeps each augment's items of its style. */}
+              <FollowBuild fallback={augItemList(augItems)} views={follow((t) => (augItemsFor[t.key].length ? augItemList(augItemsFor[t.key]) : <NoBuildData />))} />
             </Panel>
           )}
           {/* Situational items live in the game card only (Nico 2026-12-06: "Situational items repeated twice"): each
               situation's pick and runners-up show on its icon's hover or tap there. */}
           {/* Boots left as a panel of their own (2026-12-11): All items' Boots row holds the same list. */}
           {p.starting.length > 0 && (
-            <Panel title="Starter items" count={p.starting.length}>
-              <Head what="Starter items" cols={SCORED_COLS} />
-              <ShowMore total={p.starting.length} limit={5}>
-                {/* Numbers run high to low (Nico 2026-12-22: "adjust DeepScore to be descending sort so it's not
-                    confusing"): the list kept the build's own start on top and starts few players buy last, so 27 of 28
-                    champions had a higher number under a lower one. The star marks the build's start. */}
-                {itemRows(startsByScore, false, false, (i) => ({ pick: startsByScore[i] === cardStartRow, start: true }))}
-              </ShowMore>
+            <Panel title="Starter items" count={<FollowBuild inline fallback={p.starting.length} views={follow((t) => startsFor[t.key].length)} />}>
+              <FollowBuild
+                fallback={
+                  <>
+                    <Head what="Starter items" cols={SCORED_COLS} />
+                    <ShowMore total={p.starting.length} limit={5}>
+                      {/* Numbers run high to low (Nico 2026-12-22: "adjust DeepScore to be descending sort so it's not
+                          confusing"): the list kept the build's own start on top and starts few players buy last, so 27 of
+                          28 champions had a higher number under a lower one. The star marks the build's start. */}
+                      {itemRows(startsByScore, false, false, (i) => ({ pick: startsByScore[i] === cardStartRow, start: true }))}
+                    </ShowMore>
+                  </>
+                }
+                views={follow((t) =>
+                  startsFor[t.key].length ? (
+                    <>
+                      <Head what="Starter items" cols={SCORED_COLS} />
+                      {/* the build's own start, starred */}
+                      {itemRows(startsFor[t.key], false, false, () => ({ pick: true, start: true }))}
+                    </>
+                  ) : (
+                    <NoBuildData />
+                  ),
+                )}
+              />
             </Panel>
           )}
           {(p.full.length > 0 || p.core.length > 0) && (
             <Panel
               id="core"
               title="Full builds"
-              count={(p.full.length ? p.full : p.core).length}
+              count={<FollowBuild inline fallback={fullList.length} views={follow((t) => fullFor[t.key].length)} />}
               note={
                 <>
                   {/* The bracket's key: a build's first three items, its core. */}
@@ -1495,16 +1597,15 @@ export default async function ChampionPage({
                 </>
               }
             >
-              <Head what="Six items" cols={SCORED_COLS} />
-              <ShowMore total={(p.full.length ? p.full : p.core).length} limit={5}>
-                {/* Each build in the card's buying order where they share items (Nico 2026-11-24: the top full build
-                    read differently from the card, though the six items were the same); the rest keep their order.
-                    Core item builds folded in here (Nico 2026-12-11: "remove/combine things like core and full builds"):
-                    each build's first three items, its core, sit in one bracket. */}
-                {p.full.length
-                  ? itemRows(p.full.map((r) => ({ ...r, items: inCardOrder(r.items) })), false, true, fullVsCard(p.full, true))
-                  : itemRows(p.core, true, false, fullVsCard(p.core, false))}
-              </ShowMore>
+              {/* Each build in the card's buying order where they share items (Nico 2026-11-24: the top full build
+                  read differently from the card, though the six items were the same); the rest keep their order. Core
+                  item builds folded in here (Nico 2026-12-11: "remove/combine things like core and full builds"): each
+                  build's first three items, its core, sit in one bracket. Another build tab keeps the rows its items
+                  read as, marked against its own card path. */}
+              <FollowBuild
+                fallback={fullTable(fullList)}
+                views={follow((t) => (fullFor[t.key].length ? fullTable(fullFor[t.key], t.card ?? null) : <NoBuildData />))}
+              />
               {SHOW_ITEM_TIMING && est && est.timing.length > 0 && (
                 <div className="cp-timing">
                   <small>
@@ -1550,7 +1651,7 @@ export default async function ChampionPage({
                     archived lobbies (data/estimates/item_slots.json), and he'd rather his data not appear on the public
                     site. The picker shows All only; lib/slot-options.ts slotAll still builds them for an owner view. */}
                 <SlotPicker
-                  all={<LazyItems alias={alias} help={ITEM_DEEPSCORE_HELP} earlierHelp={EARLIER_HELP} />}
+                  all={<LazyItems alias={alias} help={ITEM_DEEPSCORE_HELP} earlierHelp={EARLIER_HELP} legendaryFor={legendaryFor} />}
                   allBar={<ItemsViewToggle />}
                   slots={[]}
                 />
@@ -1566,6 +1667,7 @@ export default async function ChampionPage({
             count={spells.length || undefined}
             note={rawSpells.length ? <EstMark /> : undefined}
           >
+            <SameForEveryBuild others={followKeys} />
             {spells.length ? (
               <>
                 <Head
@@ -1605,14 +1707,17 @@ export default async function ChampionPage({
           {p.skills.length > 0 && (
             <Panel
               title="Skill order"
-              count={p.skills.length}
+              count={<FollowBuild inline fallback={p.skills.length} views={Object.fromEntries(followTabs.flatMap((t) => (skillsFor[t.key] ? [[t.key, skillsFor[t.key]!.length]] : [])))} />}
               note={
                 <>
                   {/* The orders come from the players in recorded lobbies (lib/skill-orders.ts), not the champion's
                       whole game count: say how many, so a 92% pick rate beside "Few games" reads right (sweep 2026-12-06). */}
-                  <T ns={NS} v={{ n: p.skills.reduce((t, s) => t + (s.games ?? 0), 0).toLocaleString("en-US") }}>
-                    {"Max order, then the most common level-by-level order. From {n} players in recorded games."}
-                  </T>
+                  {/* the players behind the list showing: the open build's own orders where it has them */}
+                  <FollowBuild
+                    inline
+                    fallback={skillNote(p.skills)}
+                    views={Object.fromEntries(followTabs.flatMap((t) => (skillsFor[t.key] ? [[t.key, skillNote(skillsFor[t.key]!)]] : [])))}
+                  />
                   {" "}
                   <EstMark />
                 </>
@@ -1645,32 +1750,12 @@ export default async function ChampionPage({
                   ))}
                 </div>
               )}
-              <Head what="Max order" className="cp-skill" />
-              <ShowMore total={p.skills.length} limit={5}>
-                {p.skills.map((s, i) => (
-                  <Row key={i} rank={i + 1} cells={<SkillCells r={s} />} className="cp-skill" pick={!pinnedSkill && !!glanceSkill && sameOrder(s.max, glanceSkill.max)}>
-                    <Keys keys={s.max} labels={rankUpLabels(c.alias)} />
-                    {/* "≈ #1" (site review 2026-12-12: a bare "Tied" didn't say with what), the words on hover or tap. */}
-                    {i > 0 && tiedWith(p.skills[0], s) && (
-                      <TipButton className="cp-tied" parts={[{ t: "Tied with #1" }, { t: "Within noise of the top pick: either is fine." }]}>
-                        <span aria-hidden="true">≈ #1</span>
-                      </TipButton>
-                    )}
-                    {s.levels.length > 0 && (
-                      <span
-                        className="cp-levels"
-                        aria-label={s.levels.join(" ")}
-                      >
-                        {s.levels.map((k, j) => (
-                          <span key={j} data-k={k}>
-                            {k}
-                          </span>
-                        ))}
-                      </span>
-                    )}
-                  </Row>
-                ))}
-              </ShowMore>
+              {/* Another build tab shows its players' own orders where it has them; else these, and says so. */}
+              <SameForEveryBuild others={sameSkillKeys} />
+              <FollowBuild
+                fallback={skillList(p.skills, pinnedSkill ? null : (glanceSkill?.max ?? null))}
+                views={Object.fromEntries(followTabs.flatMap((t) => (skillsFor[t.key] ? [[t.key, skillList(skillsFor[t.key]!, pinnedSkill ? null : (t.skill?.max ?? null))]] : [])))}
+              />
             </Panel>
           )}
 

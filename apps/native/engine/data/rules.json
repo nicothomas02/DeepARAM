@@ -684,6 +684,11 @@
   "on": true,
   "why": "An item an augment you hold rushes (augmentRush: its real holders build it far more and earlier) keeps Next over the item a held part builds into (heldPartSticky), even when that item answers this game (a lit counter), which then comes right after it. Nico approved (card 2026-12-13, 'Augment item first'; Irelia with Steel Your Heart: Next named Blade of the Ruined King from held Vampiric Scepter and Dagger, lit vs high health, before Heartsteel). Archive (13,270 player-games): 99% of Steel Your Heart holders build Heartsteel and 91% buy it as their first legendary; holders who bought it 2nd won 40% (35) vs 54.6% (427) as 1st, confounded by when the augment came. Stranding a held part costs only on the first legendary (research/next-list-rebuild, strand_archive2.py)."
  },
+ "goldOverBoots": {
+  "source": "data",
+  "on": true,
+  "why": "Boots as Next give way to the path's next Legendary when the gold in hand finishes it (buyNow: its whole price less the parts you hold); the boots come right after (Nico 2026-12-24: 'if I back with enough gold for a legendary it should be compared to boots for best gold use; usually item order including boots is from average games where one may die more often'). Archive, all ten players, 1,451 games (research/hidden-issues/gold-in-hand): of 10,734 shop visits with gold for the next Legendary and no upgraded boots yet, 79% finished the Legendary, 19% bought both, 0.5% (50) bought only boots; win rate against the champion's average: Legendary -0.1 +- 0.5, both +1.1 +- 1.1, boots only +2.3 +- 7.1 (too few to say boots first is better). Gold for both: Legendary only +3.1 +- 1.5 vs both +1.2 +- 1.2; against the most crowd control (top quarter of enemy teams) +6.8 +- 3.0 vs +7.7 +- 2.6, slow champions +4.7 +- 2.5 vs +2.1 +- 2.1, so no case where boots first does better. The recorded games' app named boots in 118 of 745 such shop moments (Riven Gluttonous Greaves at 3,382 gold with Death's Dance at 3,300). Not boots a held augment calls for (augPulled)."
+ },
  "heldPartSticky": {
   "source": "data",
   "on": true,

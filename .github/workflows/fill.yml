@@ -69,6 +69,9 @@ jobs:
         if: steps.fresh.outputs.run == 'true'
         # Downloads the augment and item data from CommunityDragon; keep yesterday's ranking if that fails.
         run: python3 data/estimates/weapon_of_destiny.py || echo "::warning::Weapon of Destiny ranking not refreshed"
+      - name: Guardian's Hammer as a start (the app's Other starts list)
+        if: steps.fresh.outputs.run == 'true'
+        run: python3 data/estimates/guardian_starts.py || echo "::warning::Guardian's Hammer starts not refreshed"
       - name: Simulated early/mid/late power curve
         if: steps.fresh.outputs.run == 'true'
         run: |
