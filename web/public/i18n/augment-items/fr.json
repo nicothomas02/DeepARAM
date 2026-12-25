@@ -34,5 +34,7 @@
  "The best by DeepScore: the items this augment adds the most to.": "Le meilleur selon DeepScore : les objets auxquels cet augment apporte le plus.",
  "What most of the augment's holders build.": "Ce que construisent la plupart des joueurs qui prennent cet augment.",
  "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Seuls les champions qui prennent le plus {augment} sont simulés, et {champion} ne le prend pas assez souvent.",
- "Open {champion}'s page": "Ouvrir la page de {champion}"
+ "Open {champion}'s page": "Ouvrir la page de {champion}",
+ "Type an augment": "Tapez un augment",
+ "No augment matches": "Aucun augment ne correspond"
 }

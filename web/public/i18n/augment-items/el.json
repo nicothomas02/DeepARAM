@@ -34,5 +34,7 @@
  "The best by DeepScore: the items this augment adds the most to.": "Τα καλύτερα κατά DeepScore: τα αντικείμενα στα οποία αυτή η επαύξηση προσθέτει τα περισσότερα.",
  "What most of the augment's holders build.": "Τι φτιάχνουν οι περισσότεροι που παίρνουν αυτή την επαύξηση.",
  "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Προσομοιώνονται μόνο οι πρωταθλητές που παίρνουν το {augment} πιο συχνά, και ο/η {champion} δεν το παίρνει αρκετά συχνά.",
- "Open {champion}'s page": "Άνοιγμα σελίδας: {champion}"
+ "Open {champion}'s page": "Άνοιγμα σελίδας: {champion}",
+ "Type an augment": "Πληκτρολόγησε augment",
+ "No augment matches": "Κανένα augment δεν ταιριάζει"
 }

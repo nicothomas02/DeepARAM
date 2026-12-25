@@ -7,6 +7,7 @@ import { championName } from "@/lib/champion-query";
 import { getParam, setParams } from "@/lib/url-state";
 import { useNames, useT } from "./I18n";
 import TipButton from "./TipButton";
+import TypePick, { type TypePickOption } from "./TypePick";
 
 // The Tier List's Augment items tab (?tab=augment-items, Nico 2026-11-30): pick an augment that changes what to build
 // (Apex Inventor first) and see its items ranked S to D by what the augment adds to them, simulated for the champions
@@ -117,21 +118,27 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
       })),
     [list, names],
   );
+  const options: TypePickOption[] = useMemo(
+    () => lists.map((l) => ({ id: l.slug ?? "", name: names("augments", l.id, l.name), en: l.name, icon: `/icons/augments/${l.id}.webp` })),
+    [lists, names],
+  );
   if (!list) return null;
 
   return (
     <>
       <div className="subtab-note helper-threats" role="group" aria-label={t("Augment")}>
-        <label className="ai-pick">
-          <span>{t("Augment")}</span>{" "}
-          <select value={list.slug ?? ""} onChange={(e) => pickAugment(e.target.value)}>
-            {lists.map((l) => (
-              <option key={l.id} value={l.slug ?? ""}>
-                {names("augments", l.id, l.name)}
-              </option>
-            ))}
-          </select>
-        </label>{" "}
+        <span className="ai-pick">
+          <span aria-hidden="true">{t("Augment")}</span>
+          {/* Type to pick (Nico 2026-12-25: one long dropdown was slow to search), as the Simulator's boxes. */}
+          <TypePick
+            options={options}
+            value={list.slug ?? ""}
+            onPick={pickAugment}
+            label={t("Augment")}
+            placeholder={t("Type an augment")}
+            none={t("No augment matches")}
+          />
+        </span>{" "}
         {view === "items" && (
           <>
             {/* DeepScore | Most popular, as the champion pages' switch (ChoiceToggle, Nico 2026-12-06). */}

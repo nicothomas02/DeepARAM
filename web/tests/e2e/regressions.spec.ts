@@ -273,6 +273,44 @@ test("a calculator keeps keyboard focus after a pick and a removal", async ({ pa
   await expect(page.locator("#item-slots .slot.filled:focus, #item-picker .pick:focus")).toHaveCount(1);
 });
 
+// Tab rows (role="tab") only took Tab and a click: they follow the WAI-ARIA tabs pattern now, one Tab stop with Left,
+// Right, Home and End inside. The Tier List's row moves the focus and Enter opens (its panels load work); a champion's
+// build tabs open as the focus moves.
+test("tab rows move with the arrow keys, Home and End", async ({ page }) => {
+  await page.goto("/tier-list");
+  const row = page.locator(".subtab-list").first();
+  const tabs = row.getByRole("tab");
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await expect(row.locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+  await tabs.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Enter");
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(row.locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+  await page.keyboard.press("End");
+  await expect(tabs.last()).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.first()).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(tabs.last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(tabs.first()).toBeFocused();
+  // The page itself didn't scroll sideways.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+  await page.goto("/champions/Zeri");
+  const builds = page.locator(".cp-style-tablist");
+  const on = builds.locator('[role="tab"][aria-selected="true"]');
+  const first = await on.getAttribute("id");
+  await on.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(on).not.toHaveAttribute("id", first!);
+  await expect(on).toBeFocused();
+  await expect(page).toHaveURL(/build=/);
+});
+
 // A calculator's icon grid took one Tab press per icon (about 90 on Infinite Ryze): each grid is one Tab stop now, and
 // the arrow keys, Home and End move inside it.
 test("a calculator's item grid is one Tab stop with arrow keys inside", async ({ page }) => {

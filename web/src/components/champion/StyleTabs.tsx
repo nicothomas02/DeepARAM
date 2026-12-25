@@ -7,6 +7,7 @@ import DeepScore from "@/components/DeepScore";
 import TipButton, { Mark, MarkIcon, type TipPart } from "@/components/TipButton";
 import { STYLE_ICON } from "@/lib/build-labels";
 import { shownTabs } from "@/lib/tab-shares";
+import { tabIndexFor, tabListKeys } from "@/lib/tab-keys";
 
 // Build style tabs on the champion card (lib/champion-page.ts builds). The server renders every panel; this only picks
 // which one shows. Every tab shows in the bar, highest DeepScore first, projected (simulator-only) ones too (Nico
@@ -99,11 +100,11 @@ export default function StyleTabs({ tabs, param, open, other }: { tabs: BuildTab
   };
   return (
     <div className="cp-style-tabs" ref={root} data-on={tabs[on]?.key} onClick={goto}>
-      <div className="cp-style-tablist" role="tablist">
+      <div className="cp-style-tablist" role="tablist" onKeyDown={(e) => tabListKeys(e, { activate: true })}>
         {tabs.map((t, i) => (
           <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}${i === 0 && tabs.length > 1 && (tabs[1].score ?? -1) > (t.score ?? -1) ? " cp-tab-lead" : ""}`} data-style={t.style ?? undefined} hidden={!more && !shown.has(t.key) && i !== on}>
             {t.needs && t.needs.augments.length > 0 && <NeedsMark needs={t.needs} tab={t.key} />}
-            <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} aria-controls={`build-panel-${t.key}`} onClick={() => pick(i)}>
+            <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} tabIndex={tabIndexFor(i === on)} aria-controls={`build-panel-${t.key}`} onClick={() => pick(i)}>
               {t.style && STYLE_ICON[t.style] && (
                 // eslint-disable-next-line @next/next/no-img-element -- a 16px local icon
                 <img className="cp-tab-style" src={STYLE_ICON[t.style]} alt="" width={16} height={16} />

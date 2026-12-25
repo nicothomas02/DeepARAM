@@ -217,14 +217,54 @@ test("Anti-heal & anti-shield: one search box filters both tables", async ({ pag
 test("Augment items opens on Apex Inventor and switches augment from its picker", async ({ page }) => {
   await page.goto("/tier-list?tab=augment-items");
   const panel = page.locator("#panel-augment-items");
-  const pick = panel.locator(".ai-pick select");
-  await expect(pick.locator("option:checked")).toHaveText("Apex Inventor");
+  const pick = panel.getByRole("combobox", { name: "Augment" });
+  await expect(pick).toHaveValue("Apex Inventor");
   await expect(panel.locator(".data-table tbody tr").first()).toBeVisible();
-  const other = (await pick.locator("option").count()) > 1 ? await pick.locator("option").nth(1).getAttribute("value") : null;
-  if (other) {
-    await pick.selectOption(other);
-    await expect(page).toHaveURL(new RegExp(`aug=${other}`));
+  await pick.click();
+  const options = panel.getByRole("option");
+  if ((await options.count()) > 1) {
+    const other = (await options.nth(1).innerText()).trim();
+    await options.nth(1).click();
+    await expect(pick).toHaveValue(other);
+    await expect(page).toHaveURL(/aug=/);
   }
+});
+
+// Nico 2026-12-25: the augment picker was one long dropdown. It is a type-to-pick box now, as the Simulator's: typing
+// narrows the list, the arrows and Enter pick, Escape puts the current augment back.
+test("Augment items: type to pick an augment", async ({ page }) => {
+  await page.goto("/tier-list?tab=augment-items");
+  const panel = page.locator("#panel-augment-items");
+  const pick = panel.getByRole("combobox", { name: "Augment" });
+  await expect(pick).toHaveValue("Apex Inventor");
+  await pick.click();
+  const options = panel.getByRole("option");
+  const count = await options.count();
+  test.skip(count < 2, "only one augment listed today");
+  const target = (await options.nth(count - 1).innerText()).trim();
+  await pick.fill(target.toLowerCase());
+  await expect(options.first()).toHaveText(target);
+  expect(await options.count()).toBeLessThan(count);
+  await page.keyboard.press("Enter");
+  await expect(pick).toHaveValue(target);
+  await expect(page).toHaveURL(/aug=/);
+  await expect(panel.getByRole("listbox")).toBeHidden();
+  // Escape after typing keeps the augment that was picked.
+  await pick.click();
+  await pick.fill("zzzz");
+  await expect(panel.getByRole("listbox")).toContainText("No augment matches");
+  await page.keyboard.press("Escape");
+  await expect(pick).toHaveValue(target);
+  // The arrows open the whole list and move through it; Enter picks.
+  await pick.press("ArrowDown");
+  await expect(options.first()).toHaveAttribute("aria-selected", "true");
+  await pick.press("Enter");
+  await expect(pick).toHaveValue("Apex Inventor");
+  // ArrowUp on a closed box opens the list on its last option, scrolled into view.
+  await pick.press("Escape");
+  await pick.press("ArrowUp");
+  await expect(options.last()).toHaveAttribute("aria-selected", "true");
+  await expect(options.last()).toBeInViewport();
 });
 
 test("the Tier List shows every stat in one table, extra columns folded behind More columns", async ({ page }) => {
