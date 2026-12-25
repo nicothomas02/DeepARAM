@@ -36,10 +36,27 @@ I18N.ready.then(() => {
   function show(id) {
     if (!tabs.some((x) => x.dataset.tab === id)) id = "overview";
     for (const x of tabs) x.setAttribute("aria-selected", String(x.dataset.tab === id));
+    // One Tab stop for the row; the arrow keys move between tabs (below).
+    for (const x of tabs) x.tabIndex = x.dataset.tab === id ? 0 : -1;
     for (const x of tabs) $(`panel-${x.dataset.tab}`).hidden = x.dataset.tab !== id;
     if (location.hash.slice(1) !== id) history.replaceState(null, "", `#${id}`);
   }
   tabs.forEach((x) => x.addEventListener("click", () => show(x.dataset.tab)));
+  // WAI-ARIA tabs, as the site's own tab rows (web/src/lib/tab-keys.ts): Left and Right to the previous and next tab
+  // (wrapping, mirrored right to left), Home and End to the ends; the tab that gets the focus opens.
+  tabs.forEach((x) =>
+    x.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const at = tabs.indexOf(x);
+      const rtl = getComputedStyle(x).direction === "rtl";
+      const step = e.key === "ArrowRight" ? (rtl ? -1 : 1) : e.key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
+      const next = step ? tabs[(at + step + tabs.length) % tabs.length] : e.key === "Home" ? tabs[0] : e.key === "End" ? tabs[tabs.length - 1] : null;
+      if (!next) return;
+      e.preventDefault();
+      next.focus();
+      show(next.dataset.tab);
+    }),
+  );
   show(location.hash.slice(1) || new URLSearchParams(location.search).get("tab"));
   addEventListener("hashchange", () => show(location.hash.slice(1)));
 
