@@ -986,7 +986,9 @@ Val slot_cue(const Val& game, const Ids& taken, const Val& path, const Val& dest
     return cue(upgrade, me ? "Masterwork at level 13 upgrades your first Legendary (slots 1-6)" : "Ornn's Masterwork upgrades your first Legendary (slots 1-6)", true);
   if (includes(taken, KING_ME)) return cue(upgrade, aug_name(KING_ME) + " upgrades your first Legendary when you enter the enemy gate", true);
   if (!rule("slotAlways")) return Val(nullptr);
-  if (!includes(taken, WEAPON_OF_DESTINY) && taken.size() < 2 && destiny_owned)
+  // K/DA's extra screen (between the 2nd and 3rd regular ones) can offer it too
+  const size_t destiny_screens = headliner_key(game.get("headliner")) == "kda" ? 3 : 2;
+  if (!includes(taken, WEAPON_OF_DESTINY) && taken.size() < destiny_screens && destiny_owned)
     return cue(destiny.n, "In case " + aug_name(WEAPON_OF_DESTINY) + " is offered: it upgrades your first Legendary (slots 1-6)", true);
   if (!me && ornn.truthy() && ornn.get("level").num() < 13) return cue(upgrade, "Ornn's Masterwork (his levels 14-17) upgrades your first Legendary (slots 1-6)", true);
   return cue(upgrade, "In case of " + aug_name(KING_ME) + " or an ally Ornn: they upgrade your first Legendary (slots 1-6)", true);

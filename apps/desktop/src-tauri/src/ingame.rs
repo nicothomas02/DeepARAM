@@ -1060,6 +1060,9 @@ fn take_tip(
         let stats: Vec<_> = t.stats.iter().map(|(k, v)| serde_json::json!([k, v])).collect();
         input_log(app, serde_json::json!({"now": now, "tooltip": t.id, "stats": stats, "cell": cell}));
         record_tip(app, game_time.max(0.0).round() as u64, t, *cell);
+        if !t.stats.is_empty() {
+            crate::companion::tip_read(app, t.id);
+        }
         // whose augment it is: the enemies' go to the engine with them (companion.rs, tabaugs.rs)
         if let Some(c) = cell {
             s.tab.saw(*c, t.id);
