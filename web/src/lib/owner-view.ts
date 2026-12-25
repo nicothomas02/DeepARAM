@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { adminFlag } from "./admin-flag";
+import { adminFlag, OWNER_EVENT } from "./admin-flag";
 import type { SynergyPair } from "./synergy-picks";
 
 // The owner view (Nico 2026-11-27; raw win rates back for the owner 2026-11-30): augment win-rate points stay off the public site (lib/augment-policy.ts), and the
@@ -47,6 +47,18 @@ const cache = new Map<string, Promise<unknown>>();
 /** The owner's numbers for one view (and one champion or augment), or null for everyone else and until they load. */
 export function useOwnerPoints<V extends OwnerView>(view: V, id?: string | number): Slice<V> | null {
   const [data, setData] = useState<Slice<V> | null>(null);
+  // Bumped when the visit's account check turns the owner flag on or off (lib/account-sync.ts), so the numbers load
+  // without a reload when the flag cookie had gone missing while the owner was still signed in.
+  const [check, setCheck] = useState(0);
+  useEffect(() => {
+    const again = () => {
+      cache.clear();
+      if (!adminFlag()) setData(null);
+      setCheck((n) => n + 1);
+    };
+    addEventListener(OWNER_EVENT, again);
+    return () => removeEventListener(OWNER_EVENT, again);
+  }, []);
   useEffect(() => {
     if (!adminFlag() || ((view === "augments" || view === "champions") && id === undefined)) return;
     const q = `view=${view}${id === undefined ? "" : `&id=${encodeURIComponent(String(id))}`}`;
@@ -54,7 +66,12 @@ export function useOwnerPoints<V extends OwnerView>(view: V, id?: string | numbe
     if (!p) {
       p = fetch(`/api/owner/points?${q}`, { credentials: "same-origin", cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null);
+        .catch(() => null)
+        // A refused or failed answer isn't kept, so the next page (or the account check's OWNER_EVENT) asks again.
+        .then((d) => {
+          if (d === null) cache.delete(q);
+          return d;
+        });
       cache.set(q, p);
     }
     let live = true;
@@ -62,7 +79,7 @@ export function useOwnerPoints<V extends OwnerView>(view: V, id?: string | numbe
     return () => {
       live = false;
     };
-  }, [view, id]);
+  }, [view, id, check]);
   return data;
 }
 
