@@ -71,7 +71,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.160";
+export const ENGINE_VERSION = "1.4.161";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -2318,8 +2318,11 @@ export function pickBuild(base0: Named[], picks: Picks | null, k: Kinds | null, 
     return { name: k.recipes[b][0], icon: `${prefix}${ICON_ID[id] ? id : fin ? 220000 + b : b}.png` };
   };
   const fresh = [...plan[0].slice(0, 1), ...plan[1], ...plan[2]].flatMap((id) => mk(id) ?? []);
-  const kept = byItems ? [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 || k.boots.includes(i)).flatMap((i) => base0.find((it) => ownedId(itemId(it.icon)) === i) ?? mk(i) ?? [])
-    : [...base0.filter((it) => owned.has(itemId(it.icon))), ...[...owned].filter((i) => k.boots.includes(i) && !base0.some((it) => itemId(it.icon) === i)).flatMap((i) => mk(i) ?? [])];
+  // plain Boots and Slightly Magical Boots are tier 1: holding them still leaves the new style's boots to buy (Kai'Sa
+  // switching to AP with Ethereal Weapon kept plain Boots as her sixth item and never planned Sorcerer's Shoes)
+  const t1 = (i: number) => TIER1_BOOTS.has(i);
+  const kept = byItems ? [...owned].filter((i) => !t1(i) && ((k.recipes[i]?.[1] ?? 0) >= 2000 || k.boots.includes(i))).flatMap((i) => base0.find((it) => ownedId(itemId(it.icon)) === i) ?? mk(i) ?? [])
+    : [...base0.filter((it) => owned.has(itemId(it.icon)) && !t1(itemId(it.icon))), ...[...owned].filter((i) => !t1(i) && k.boots.includes(i) && !base0.some((it) => itemId(it.icon) === i)).flatMap((i) => mk(i) ?? [])];
   const keptIds = kept.map((it) => itemId(it.icon));
   const list: Named[] = [...kept];
   // boots you own are your boots: the new style's boots aren't added on top
