@@ -349,11 +349,12 @@ describe("card slot swaps", () => {
     expect(slotSwaps([row(3071), row(3053)], [row(6699)], 92).map((r) => r.items[0])).toEqual([6699, 3053]);
     // Shyvana: Liandry's Torment answers enemy tanks, so the old Overlord's Bloodmail swap stays though an augment
     // drives it (Nico 2026-12-11). Irelia's Ravenous Hydra for Wit's End, the first such case, left in the weekly
-    // re-check of 2026-12-23 (research/card-slots/recheck_swaps.py): players buy it 4th, Wit's End 2nd; Illaoi's
-    // Unending Despair for Spirit Visage left on 2026-12-24, once the enemy-team screen was read by her measured style
-    // (Tank) rather than Riot's class tag: Spirit Visage no longer counts as a magic-damage answer there
+    // re-check of 2026-12-23 (research/card-slots/recheck_swaps.py): players buy it 4th, Wit's End 2nd. Illaoi's
+    // Unending Despair for Spirit Visage left on 2026-12-24 on the augment screen (pooled over Tank champions) and came
+    // back the same day: her own players win more with it in all 8 of her common augment groups on 16.24 and 9 of 9 on
+    // 16.23 (aug_groups.py)
     expect(slotSwaps([row(6653), row(3075)], [row(2501)], 102).map((r) => r.items[0])).toEqual([2501, 3075]);
-    expect(slotSwaps([row(3065), row(3075)], [row(2502)], 420).map((r) => r.items[0])).toEqual([3065, 3075]);
+    expect(slotSwaps([row(3065), row(3075)], [row(2502)], 420).map((r) => r.items[0])).toEqual([2502, 3075]);
     // Xayah keeps Bloodthirster: Endless Hunger (1.5% of her games) is under the 2% swap floor (Nico's card 2026-12-11,
     // "Raise the card swap minimum pick rate from 0.5% to 2%?"), though real games and the simulator put it ahead
     expect(slotSwaps([row(3072), row(3053)], [row(2517)], 498).map((r) => r.items[0])).toEqual([3072, 3053]);

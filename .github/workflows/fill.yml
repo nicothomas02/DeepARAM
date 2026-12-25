@@ -113,6 +113,8 @@ jobs:
       - name: Re-check the card slot swaps
         if: steps.swaps.outputs.due == 'true'
         run: |
+          # the champion's own augment groups for swaps an augment screen hits (a stale file only keeps old patches' rows)
+          python3 research/card-slots/aug_groups.py || echo "::warning::Card swap augment groups not refreshed"
           (cd web && npm ci --no-audit --no-fund && npx vite-node --config vitest.config.ts scripts/dump-cards.ts "$RUNNER_TEMP/cards.json" none) \
             && python3 research/card-slots/recheck_swaps.py "$RUNNER_TEMP/cards.json" \
             || echo "::warning::Card slot swaps not re-checked"
