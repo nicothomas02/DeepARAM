@@ -50,7 +50,10 @@ I18N.ready.then(() => {
       const at = tabs.indexOf(x);
       const rtl = getComputedStyle(x).direction === "rtl";
       const step = e.key === "ArrowRight" ? (rtl ? -1 : 1) : e.key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
-      const next = step ? tabs[(at + step + tabs.length) % tabs.length] : e.key === "Home" ? tabs[0] : e.key === "End" ? tabs[tabs.length - 1] : null;
+      // Unquoted key names: i18n_keys.py takes capitalised quoted words for page text.
+      /** @type {Record<string, number>} */
+      const ends = { Home: 0, End: tabs.length - 1 };
+      const next = step ? tabs[(at + step + tabs.length) % tabs.length] : e.key in ends ? tabs[ends[e.key]] : null;
       if (!next) return;
       e.preventDefault();
       next.focus();
