@@ -273,6 +273,41 @@ test("a calculator keeps keyboard focus after a pick and a removal", async ({ pa
   await expect(page.locator("#item-slots .slot.filled:focus, #item-picker .pick:focus")).toHaveCount(1);
 });
 
+// A calculator's icon grid took one Tab press per icon (about 90 on Infinite Ryze): each grid is one Tab stop now, and
+// the arrow keys, Home and End move inside it.
+test("a calculator's item grid is one Tab stop with arrow keys inside", async ({ page }) => {
+  await page.goto("/embed/fun/ryze-calculator/index.html");
+  const picks = page.locator("#item-picker .pick");
+  await expect(picks.nth(5)).toBeAttached();
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+  const usable = page.locator("#item-picker .pick:not(:disabled)");
+  await usable.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(usable.nth(1)).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(usable.last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(usable.first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  const below = await page.evaluate(() => {
+    const a = document.activeElement as HTMLElement;
+    const first = document.querySelector<HTMLElement>("#item-picker .pick:not(:disabled)")!;
+    return a.classList.contains("pick") && a.offsetTop > first.offsetTop;
+  });
+  expect(below).toBe(true);
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+  // Tab leaves the grid in one press: the search box and list of augments come next.
+  await page.keyboard.press("Tab");
+  const after = await page.evaluate(() => document.activeElement?.closest("#item-picker") === null);
+  expect(after).toBe(true);
+  // Enter still picks, and the stop stays where it was after the grid redraws.
+  const filled = await page.locator("#item-slots .slot.filled").count();
+  await page.locator("#item-picker .pick:not(:disabled):not(.on)").nth(2).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-slots .slot.filled")).toHaveCount(filled + 1);
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+});
+
 // 2026-12-23 sweep: the replay legend's R swatch was empty on the site, because the frame look (Embed.tsx) sets --r as
 // its corner radius, which replaced the page's own --r colour. Every Q/W/E/R swatch has a colour.
 test("the 1v1 replay legend colours every ability swatch, R included", async ({ page }) => {
