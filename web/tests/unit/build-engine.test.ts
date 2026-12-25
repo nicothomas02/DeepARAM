@@ -89,7 +89,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats, roundPoints, ownedItemPoints, AUGMENT_ROUND, AUGMENT_ITEM_CHAMP } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 import augmentItemPoints from "@/data/augment-item-points.json";
 import buySlot from "@/data/item-buy-slot.json";
@@ -1044,8 +1044,17 @@ describe("build engine", () => {
     expect(plan({ champ: sorc, kinds: k, picks: p0, fit: null, game: game(sorc.id), taken: [2018] }).rules).not.toContain("converterBeats");
   }, 60_000);
 
-  it("augment cards follow the planned build style (styleAugShift, Projected)", async () => {
+  it("augment cards follow the planned build style (styleAugShift, Projected; off since 2026-12-24)", async () => {
     const p0 = (await picksJSON()) as Picks;
+    // off: held out, the simulator's style shift picked worse cards than leaving it out (ownedItemAugments has real rows)
+    expect(RULES.styleAugShift.on).toBe(false);
+    {
+      const [ck0, styles0] = Object.entries(STYLE_AUG_SHIFT)[0];
+      const alias0 = Object.keys(p0.champions).find((a) => a.toLowerCase().replace(/[^a-z]/g, "") === ck0)!;
+      expect(rankAugments(p0, alias0, [], { style: Object.keys(styles0)[0] }).every((r) => !r.styled)).toBe(true);
+    }
+    RULES.styleAugShift.on = true;
+    try {
     // Nico 2026-12-11, enchanter Lux: card "Yes, by planned style"
     const [ck, styles] = Object.entries(STYLE_AUG_SHIFT)[0];
     const [style, shifts] = Object.entries(styles)[0];
@@ -1064,6 +1073,9 @@ describe("build engine", () => {
     // the default style (the champion's first build) adds nothing
     const first = p0.builds?.[alias]?.[0]?.[0];
     if (first) expect(rankAugments(p0, alias, [], { style: first }).every((r) => !r.styled)).toBe(true);
+    } finally {
+      RULES.styleAugShift.on = false;
+    }
   }, 60_000);
 
   it("Weapon of Destiny's card moves by the bound Legendary's points, and no other card does (destinyBound)", async () => {
@@ -2573,9 +2585,10 @@ describe("HEARTSTEEL stickers (estimated)", () => {
   });
 
   it("adds the sticker's points to that augment's ranking", () => {
-    const p = { augments: {}, champions: { Mage: [[10, 0.01, 50, 1], [11, 0.005, 50, 1]] }, pairs: {}, styles: {} } as unknown as Picks;
-    expect(rankAugments(p, "Mage", [])[0].id).toBe(10);
-    expect(rankAugments(p, "Mage", [], { stickers: { 11: 1 } })[0].id).toBe(11);
+    // ids with no augmentRound row (augment-round-lift.json), so only the sticker moves them
+    const p = { augments: {}, champions: { Mage: [[990001, 0.01, 50, 1], [990002, 0.005, 50, 1]] }, pairs: {}, styles: {} } as unknown as Picks;
+    expect(rankAugments(p, "Mage", [])[0].id).toBe(990001);
+    expect(rankAugments(p, "Mage", [], { stickers: { 990002: 1 } })[0].id).toBe(990002);
   });
 });
 
@@ -2880,7 +2893,7 @@ describe("transmuteDraw", () => {
     // The 4 weakest Prismatics were shown: the pool's average rises from 5.5 to 7.5 points; x 0.61.
     const later = at(1238, [], [506, 507, 508, 509]);
     expect(later.draw).toBeCloseTo(0.61 * 2, 5);
-    expect(later.score).toBeCloseTo(1.22, 5);
+    expect(later.score).toBeCloseTo(1.22 + (later.round ?? 0), 5); // + its real lift at round 1 (augmentRound)
     // The strongest ones gone: worth less.
     expect(at(1238, [], [500, 501, 502, 503]).draw!).toBeLessThan(0);
   });
@@ -3050,5 +3063,46 @@ describe("augment items real games decide (opensRealGate, questItems vs Upgrade 
     const full = at([3006, 3074, 3748, 3085, 3046]);
     expect(full.path.map(id)).toContain(3031);
     expect(full.path.map(id)).not.toContain(6698);
+  }, 120_000);
+});
+
+describe("augment cards follow the game (augmentRound, ownedItemAugments)", () => {
+  it("scores a card at the pick on offer: With Haste low early, high late; nothing on an extra screen", () => {
+    const wh = AUGMENT_ROUND["1098"];
+    expect(wh[0]!).toBeLessThan(-2);
+    expect(wh[3]!).toBeGreaterThan(1);
+    expect(roundPoints(1098, 1)).toBe(wh[0]);
+    expect(roundPoints(98, 4)).toBe(wh[3]);
+    expect(roundPoints(1098, null)).toBe(0);
+    expect(roundPoints(999999, 2)).toBe(0);
+  });
+  it("counts each owned finished item once, only clear rows", () => {
+    // Skilled Sniper with Infinity Edge: clearly worse in real games (augment-item-points.json)
+    const ie = ownedItemPoints(1113, [3031]);
+    expect(ie).toBeLessThan(-0.5);
+    expect(ownedItemPoints(1113, [3031, 3031])).toBe(ie);
+    expect(ownedItemPoints(1113, [])).toBe(0);
+    expect(ownedItemPoints(1113, [1001])).toBe(0);
+  });
+  it("uses the champion's own augment x item row where it has one (Archmage on an attack-speed Ashe)", () => {
+    // Nico 2026-12-24: an Archmage offered to an attack-speed Ashe; her Archmage holders who end on Runaan's win about
+    // what Runaan's buyers usually win, so the card's caster-build lift doesn't come with it
+    const runaans = ownedItemPoints(2087, [3085], "Ashe");
+    expect(runaans).toBeLessThan(-10);
+    expect(runaans).toBe(AUGMENT_ITEM_CHAMP.ashe["2087"]["3085"]);
+    expect(ownedItemPoints(2087, [3085])).toBeGreaterThan(-5);
+    // several owned items: their mean
+    const ie = AUGMENT_ITEM_CHAMP.ashe["2087"]["3031"];
+    expect(ownedItemPoints(2087, [3085, 3031], "Ashe")).toBeCloseTo((runaans + ie) / 2, 2);
+  });
+  it("rankAugments carries both into the card's score", async () => {
+    const picks = await picksJSON();
+    const early = rankAugments(picks, "Morgana", [], {}).find((a) => a.id === 1098)!;
+    const late = rankAugments(picks, "Morgana", [1030, 1113, 1133], {}).find((a) => a.id === 1098)!;
+    expect(early.round).toBe(roundPoints(1098, 1));
+    expect(late.round).toBe(roundPoints(1098, 4));
+    expect(late.score - late.potential - (late.held ?? 0) - late.round!).toBeCloseTo(early.score - early.potential - early.round!, 6);
+    const withIE = rankAugments(picks, "Jinx", [], { items: [3031] }).find((a) => a.id === 1113);
+    if (withIE) expect(withIE.owned).toBe(ownedItemPoints(1113, [3031], "Jinx"));
   }, 120_000);
 });

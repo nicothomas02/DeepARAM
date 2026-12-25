@@ -7,11 +7,23 @@ row says "with this augment, this item does better or worse than usual", with th
     python3 data/cn/augment_items.py --raw raw.json --ask-games 50000    # ~12,000 calls, an hour
     python3 data/cn/augment_item_points.py raw.json                      # the live patch
     python3 data/cn/augment_item_points.py old.json:16.23 new.json:16.24  # patches pooled
+    python3 data/cn/augment_item_points.py --champ-only old.json:16.23 new.json:16.24  # champion rows only, against
+                                                                          # the pooled file as it stands
+
+Also writes web/src/data/augment-item-champ.json: a champion's own row where its games move the pooled value (the one the
+engine uses, 0 when not clear by two standard errors) by CHAMP_GAP points or more, after shrinking the champion's value
+toward the pooled one by its noise (empirical Bayes; the champions' real spread around the pooled value, tau, is
+measured from the rows). Read by rule ownedItemAugments. Held out 16.23 -> 16.24 the champion rows more than double the
+pooled table's gain (research/augment-reactivity-2026-12-24/item_policy_champ.py in project files).
 
 Writes web/src/data/augment-item-points.json: {"about", "patches", "augments": {augment: {item: [points, se]}},
 "champions": {champion: {augment: {item: [points, se]}}}}, finished items only, on MIN_CHAMPIONS or more champions. The
 engine reads both items' rows, so small ones stay in. Item keys are the engine's base ids (its ownedId): Mayhem's own
 copies fold in (Hubris 126697 -> 6697).
+
+Why two champion tables: a close item call compares two items under one augment, so the "champions" rows leave out how
+well the champion does with that augment overall; augment-item-champ.json compares augments, so its rows keep it. Using
+the first for cards scored +0.099 points a screen against +0.131 (research/thin-data-2026-12-24/shared.py).
 
 "champions" holds the rows a champion's own list moves OWN_MOVE+ points off the pooled one; the engine reads those first.
 About half of what an augment does to an item is the champion's own (sd 0.63 points beside 0.63 pooled) and it repeats on
@@ -32,6 +44,8 @@ OUT = os.path.join(REPO, "web", "src", "data", "augment-item-points.json")
 MIN_GAMES = 300
 MIN_CHAMPIONS = 5
 MIN_COST = 2000
+CHAMP_OUT = os.path.join(REPO, "web", "src", "data", "augment-item-champ.json")
+CHAMP_GAP = 1.0
 OWN_SD = 0.63  # points a champion's own effect strays from the pooled one (16.23, research/synergy-scan/README.md)
 OWN_MOVE = 1  # a champion's row closer than this to the pooled one is left out: half the rows for 93% of the gain at 0.7
 CHAMPION_IDS = os.path.join(REPO, "web", "src", "data", "champion-ids.json")
@@ -67,6 +81,51 @@ def lifts(raw, perf, items):
                 expected = 1 / (1 + math.exp(logit(base) - logit(own[a]) - logit(usual[item])))
                 out[a][item].append((100 * (wr - expected), 1e4 * wr * (1 - wr) / games, games, cid))
     return out
+
+
+def champion_lifts(raw, perf, items):
+    """(champion id, augment, item) -> (points above the two added up, variance) on one patch."""
+    out = {}
+    for cid, c in raw["champions"].items():
+        if cid not in perf["champions"]:
+            continue
+        p = perf["champions"][cid]
+        base = p["win_rate"]
+        own = {str(a): base + lift for a, _games, lift, *_ in p["augments"]}
+        usual = {base_id(r[0]): r[3] for r in c["base"]}
+        for a, rows in c["augments"].items():
+            if a not in own:
+                continue
+            for raw_id, _share, games, wr in rows:
+                item = base_id(raw_id)
+                if item not in items or item not in usual or games < MIN_GAMES or not 0 < wr < 1:
+                    continue
+                expected = 1 / (1 + math.exp(logit(base) - logit(own[a]) - logit(usual[item])))
+                out[(cid, a, item)] = (100 * (wr - expected), 1e4 * wr * (1 - wr) / games)
+    return out
+
+
+def champion_rows(champ_tables, pooled, names):
+    """champion key -> augment -> item -> points: the champion's value shrunk toward the pooled one, kept where it
+    moves the engine's pooled value (0 unless clear by 2 SE) by CHAMP_GAP or more."""
+    merged = {}
+    for t in champ_tables:  # patches: inverse-variance mean
+        for k, (m, v) in t.items():
+            w0, s0 = merged.get(k, (0.0, 0.0))
+            merged[k] = (w0 + 1 / v, s0 + m / v)
+    rows = {k: (s / w, 1 / w) for k, (w, s) in merged.items()}
+    def ref(a, i):
+        return pooled.get(a, {}).get(str(i), [0.0, 0.0])
+    dev = [(m - ref(a, i)[0]) ** 2 - v for (c, a, i), (m, v) in rows.items()]
+    tau2 = max(sum(dev) / max(len(dev), 1), 0.01)
+    out = defaultdict(lambda: defaultdict(dict))
+    for (cid, a, i), (m, v) in sorted(rows.items(), key=lambda kv: (int(kv[0][0]), int(kv[0][1]), kv[0][2])):
+        p = ref(a, i)
+        used = p[0] if abs(p[0]) >= 2 * p[1] else 0.0
+        shrunk = p[0] + (m - p[0]) * tau2 / (tau2 + v)
+        if cid in names and abs(shrunk - used) >= CHAMP_GAP:
+            out[names[cid]][a][str(i)] = int(round(shrunk))
+    return out, math.sqrt(tau2)
 
 
 def points(tables, min_champions=MIN_CHAMPIONS):
@@ -117,21 +176,35 @@ def own_points(tables, pooled, names):
 
 
 def main():
-    items, tables, patches = finished_items(), [], []
-    for arg in sys.argv[1:]:
+    items, tables, champ_tables, patches = finished_items(), [], [], []
+    champ_only = "--champ-only" in sys.argv
+    for arg in [a for a in sys.argv[1:] if a != "--champ-only"]:
         path, _, version = arg.partition(":")
         raw = load(path)
         version = version or raw["version"]
-        tables.append(lifts(raw, load(os.path.join(REPO, "data", "cn", "augment_perf", f"{version}.json")), items))
+        perf = load(os.path.join(REPO, "data", "cn", "augment_perf", f"{version}.json"))
+        tables.append(lifts(raw, perf, items))
+        champ_tables.append(champion_lifts(raw, perf, items))
         patches.append(version)
     # the engine's champKey: lower-case letters only
-    names = {str(v): "".join(c for c in a.lower() if "a" <= c <= "z") for a, v in load(CHAMPION_IDS).items()}
-    pooled = points(tables)
-    out = {"about": "Win-rate points an item gains or loses next to an augment, pooled over champions and, where they differ, on the champion's own, [points, se] (data/cn/augment_item_points.py)",
-           "patches": "+".join(patches), "augments": pooled, "champions": own_points(tables, pooled, names)}
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, separators=(",", ":"))
+    names = {str(v): "".join(ch for ch in k.lower() if "a" <= ch <= "z") for k, v in load(CHAMPION_IDS).items() if not k.startswith("Jade_")}
+    if champ_only:
+        out = load(OUT)
+    else:
+        pooled = points(tables)
+        out = {"about": "Win-rate points an item gains or loses next to an augment, pooled over champions and, where they differ, on the champion's own, [points, se] (data/cn/augment_item_points.py)",
+               "patches": "+".join(patches), "augments": pooled, "champions": own_points(tables, pooled, names)}
+        with open(OUT, "w", encoding="utf-8") as f:
+            json.dump(out, f, separators=(",", ":"))
+            f.write("\n")
+    champ, tau = champion_rows(champ_tables, out["augments"], names)
+    cout = {"about": "A champion's own augment x item points where they move the pooled value by %.0f+ points, shrunk toward it "
+                     "by their noise (champion spread tau %.2f points), {champion: {augment: {item: whole points}}} "
+                     "(data/cn/augment_item_points.py)" % (CHAMP_GAP, tau), "patches": "+".join(patches), "champions": champ}
+    with open(CHAMP_OUT, "w", encoding="utf-8") as f:
+        json.dump(cout, f, separators=(",", ":"))
         f.write("\n")
+    print(f"augment_item_champ: {len(champ)} champions, {sum(len(r) for c in champ.values() for r in c.values())} rows, {os.path.getsize(CHAMP_OUT)} bytes")
     print(f"augment_item_points {out['patches']}: {len(out['augments'])} augments, {sum(map(len, out['augments'].values()))} rows, {sum(len(r) for c in out['champions'].values() for r in c.values())} of champions' own, {os.path.getsize(OUT)} bytes")
 
 
