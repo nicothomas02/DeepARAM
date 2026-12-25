@@ -1,0 +1,2758 @@
+{
+"note": "The build each champion's elixir values were simulated on (refresh_elixirs.py); a champion whose site build differs from this is re-simulated, every champion when the patch changes.",
+"patch": "16.24",
+"champions": {
+"Aatrox": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"seryldas",
+"shojin"
+],
+"augs": [
+"ravenous_bind",
+"upgrade_deaths_dance",
+"blunt_force",
+"one_hit_wonder"
+]
+},
+"Ahri": {
+"items": [
+"blackfire",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+],
+"augs": [
+"eureka",
+"warlock_juicebox",
+"upgrade_stormsurge",
+"recursion"
+]
+},
+"Akali": {
+"items": [
+"lich_bane",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"void_staff"
+],
+"augs": [
+"upgrade_stormsurge",
+"warlock_juicebox",
+"the_boom_and_the_bass",
+"jeweled_gauntlet"
+]
+},
+"Akshan": {
+"items": [
+"collector",
+"berserkers",
+"infinity_edge",
+"axiom_arc",
+"endless_hunger",
+"botrk"
+],
+"augs": [
+"jeweled_bracelet",
+"upgrade_infinity_edge",
+"big_shot",
+"vulnerability"
+]
+},
+"Alistar": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"spirit_visage",
+"jaksho"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"steadfaster_presence",
+"steel_your_heart"
+]
+},
+"Ambessa": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"shojin",
+"axiom_arc"
+],
+"augs": [
+"the_boom_and_the_bass",
+"back_to_basics",
+"tooth_fairy",
+"upgrade_deaths_dance"
+]
+},
+"Amumu": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"jaksho",
+"abyssal_mask"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"steadfaster_presence",
+"goliath"
+]
+},
+"Anivia": {
+"items": [
+"rod_of_ages",
+"gluttonous",
+"archangels",
+"rabadons",
+"bloodletters",
+"liandrys"
+],
+"augs": [
+"terraind",
+"ice_cold",
+"fey_magic",
+"bees"
+]
+},
+"Annie": {
+"items": [
+"malignance",
+"sorcerers",
+"liandrys",
+"shadowflame",
+"rabadons",
+"bloodletters"
+],
+"augs": [
+"minionmancer",
+"upgrade_stormsurge",
+"ultimate_recursion",
+"eureka"
+]
+},
+"Aphelios": {
+"items": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster",
+"botrk"
+],
+"augs": [
+"upgrade_infinity_edge",
+"soul_siphon",
+"still_here",
+"scopier_weapons"
+]
+},
+"Ashe": {
+"items": [
+"yuntal",
+"berserkers",
+"runaans",
+"infinity_edge",
+"lord_dominiks",
+"botrk"
+],
+"augs": [
+"shrink_engine",
+"recursion",
+"arcane_axiom",
+"ultimate_recursion"
+]
+},
+"AurelionSol": {
+"items": [
+"blackfire",
+"gluttonous",
+"rylais",
+"liandrys",
+"rabadons",
+"bloodletters"
+],
+"augs": [
+"warlock_juicebox",
+"dont_change_the_channel",
+"ice_cold",
+"infernal_conduit"
+]
+},
+"Aurora": {
+"items": [
+"ludens",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+],
+"augs": [
+"ethereal_weapon",
+"upgrade_stormsurge",
+"warlock_juicebox",
+"eureka"
+]
+},
+"Azir": {
+"items": [
+"nashors",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"zhonyas"
+],
+"augs": [
+"marksmage",
+"minionmancer",
+"zealot",
+"warlock_juicebox"
+]
+},
+"Bard": {
+"items": [
+"ludens",
+"sorcerers",
+"lich_bane",
+"rabadons",
+"stormsurge",
+"shadowflame"
+],
+"augs": [
+"marksmage",
+"zealot",
+"the_boom_and_the_bass",
+"bees"
+]
+},
+"Belveth": {
+"items": [
+"infinity_edge",
+"gluttonous",
+"botrk",
+"rageblade",
+"terminus",
+"deaths_dance"
+],
+"augs": [
+"still_here",
+"takeem_down_down_down",
+"dual_wield",
+"the_boom_and_the_bass"
+]
+},
+"Blitzcrank": {
+"items": [
+"heartsteel",
+"swiftness",
+"winters_approach",
+"warmogs",
+"kaenic",
+"thornmail"
+],
+"augs": [
+"recursion",
+"tank_engine",
+"spell_split",
+"armored_impact"
+]
+},
+"Brand": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rylais",
+"bloodletters",
+"riftmaker"
+],
+"augs": [
+"infernal_conduit",
+"warlock_juicebox",
+"shrink_engine",
+"recursion"
+]
+},
+"Braum": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"thornmail",
+"jaksho"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"steadfaster_presence",
+"goliath"
+]
+},
+"Briar": {
+"items": [
+"collector",
+"gluttonous",
+"deaths_dance",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger"
+],
+"augs": [
+"still_here",
+"mystic_punch",
+"bonk",
+"the_boom_and_the_bass"
+]
+},
+"Caitlyn": {
+"items": [
+"collector",
+"gluttonous",
+"voltaic",
+"edge_of_night",
+"bloodthirster",
+"yuntal"
+],
+"augs": [
+"jeweled_bracelet",
+"upgrade_infinity_edge",
+"big_shot",
+"blunt_force"
+]
+},
+"Camille": {
+"items": [
+"trinity",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"ravenous",
+"maw"
+],
+"augs": [
+"the_boom_and_the_bass",
+"upgrade_sheen",
+"still_here",
+"blunt_force"
+]
+},
+"Cassiopeia": {
+"items": [
+"rod_of_ages",
+"gluttonous",
+"archangels",
+"liandrys",
+"blackfire",
+"rabadons"
+],
+"augs": [
+"warlock_juicebox",
+"tripleshot",
+"magic_missile",
+"infernal_conduit"
+]
+},
+"Chogath": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"spirit_visage",
+"jaksho"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"rise",
+"steel_your_heart"
+]
+},
+"Corki": {
+"items": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"axiom_arc",
+"endless_hunger",
+"voltaic"
+],
+"augs": [
+"jeweled_bracelet",
+"draw_your_sword",
+"jeweled_gauntlet",
+"upgrade_infinity_edge"
+]
+},
+"Darius": {
+"items": [
+"hubris",
+"mercurys",
+"deaths_dance",
+"endless_hunger",
+"youmuus",
+"hullbreaker"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"endless_decimation",
+"spin_to_win"
+]
+},
+"Diana": {
+"items": [
+"riftmaker",
+"sorcerers",
+"winters_approach",
+"jaksho",
+"rabadons",
+"void_staff"
+],
+"augs": [
+"warlock_juicebox",
+"marksmage",
+"ethereal_weapon",
+"tank_engine"
+]
+},
+"DrMundo": {
+"items": [
+"heartsteel",
+"mercurys",
+"warmogs",
+"spirit_visage",
+"protoplasm",
+"unending_despair"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"heavy_hitter",
+"steel_your_heart"
+]
+},
+"Draven": {
+"items": [
+"collector",
+"gluttonous",
+"essence_reaver",
+"infinity_edge",
+"lord_dominiks",
+"axiom_arc"
+],
+"augs": [
+"jeweled_bracelet",
+"big_shot",
+"upgrade_infinity_edge",
+"spin_to_win"
+]
+},
+"Ekko": {
+"items": [
+"dusk_and_dawn",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"blackfire"
+],
+"augs": [
+"ethereal_weapon",
+"the_boom_and_the_bass",
+"marksmage",
+"bees"
+]
+},
+"Elise": {
+"items": [
+"lich_bane",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"ludens"
+],
+"augs": [
+"upgrade_stormsurge",
+"warlock_juicebox",
+"jeweled_gauntlet",
+"eureka"
+]
+},
+"Evelynn": {
+"items": [
+"lich_bane",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"cryptbloom",
+"banshees"
+],
+"augs": [
+"upgrade_stormsurge",
+"warlock_juicebox",
+"tooth_fairy",
+"jeweled_gauntlet"
+]
+},
+"Ezreal": {
+"items": [
+"trinity",
+"gluttonous",
+"manamune",
+"endless_hunger",
+"nashors",
+"shojin"
+],
+"augs": [
+"jeweled_bracelet",
+"jeweled_gauntlet",
+"shrink_engine",
+"purist_caster"
+]
+},
+"Fiora": {
+"items": [
+"ravenous",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"shojin",
+"spirit_visage"
+],
+"augs": [
+"the_boom_and_the_bass",
+"mystic_punch",
+"still_here",
+"dashing"
+]
+},
+"Fizz": {
+"items": [
+"statikk",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"zhonyas"
+],
+"augs": [
+"dashing",
+"upgrade_stormsurge",
+"recursion",
+"eureka"
+]
+},
+"Galio": {
+"items": [
+"heartsteel",
+"mercurys",
+"unending_despair",
+"warmogs",
+"spirit_visage",
+"abyssal_mask"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"steadfaster_presence",
+"armored_impact"
+]
+},
+"Gangplank": {
+"items": [
+"essence_reaver",
+"gluttonous",
+"collector",
+"deaths_dance",
+"voltaic",
+"endless_hunger"
+],
+"augs": [
+"jeweled_bracelet",
+"vulnerability",
+"big_shot",
+"jeweled_gauntlet"
+]
+},
+"Garen": {
+"items": [
+"stridebreaker",
+"berserkers",
+"phantom_dancer",
+"infinity_edge",
+"endless_hunger",
+"youmuus"
+],
+"augs": [
+"spin_to_win",
+"vulnerability",
+"bonk",
+"upgrade_infinity_edge"
+]
+},
+"Gnar": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"overlords_bloodmail",
+"knights_vow",
+"protoplasm"
+],
+"augs": [
+"tank_engine",
+"heavy_hitter",
+"goliath",
+"still_here"
+]
+},
+"Gragas": {
+"items": [
+"lich_bane",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"blackfire",
+"stormsurge"
+],
+"augs": [
+"chain_reaction",
+"upgrade_stormsurge",
+"eureka",
+"recursion"
+]
+},
+"Graves": {
+"items": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"axiom_arc",
+"endless_hunger",
+"youmuus"
+],
+"augs": [
+"jeweled_bracelet",
+"upgrade_infinity_edge",
+"draw_your_sword",
+"soul_siphon"
+]
+},
+"Gwen": {
+"items": [
+"dusk_and_dawn",
+"gluttonous",
+"void_staff",
+"rabadons",
+"nashors",
+"riftmaker"
+],
+"augs": [
+"warlock_juicebox",
+"marksmage",
+"ethereal_weapon",
+"the_boom_and_the_bass"
+]
+},
+"Hecarim": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"axiom_arc",
+"manamune",
+"shojin"
+],
+"augs": [
+"ethereal_weapon",
+"mystic_punch",
+"the_boom_and_the_bass",
+"spin_to_win"
+]
+},
+"Heimerdinger": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rylais",
+"rabadons",
+"shadowflame"
+],
+"augs": [
+"minionmancer",
+"infernal_conduit",
+"eureka",
+"shrink_engine"
+]
+},
+"Hwei": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rod_of_ages",
+"bloodletters",
+"shadowflame"
+],
+"augs": [
+"infernal_conduit",
+"shrink_engine",
+"eureka",
+"warlock_juicebox"
+]
+},
+"Illaoi": {
+"items": [
+"heartsteel",
+"gluttonous",
+"warmogs",
+"overlords_bloodmail",
+"spirit_visage",
+"steraks"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"steel_your_heart",
+"heavy_hitter"
+]
+},
+"Irelia": {
+"items": [
+"ravenous",
+"mercurys",
+"deaths_dance",
+"endless_hunger",
+"botrk",
+"wits_end"
+],
+"augs": [
+"the_boom_and_the_bass",
+"still_here",
+"mystic_punch",
+"ethereal_weapon"
+]
+},
+"Ivern": {
+"items": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"dawncore",
+"knights_vow",
+"flowing_water"
+],
+"augs": [
+"enchanting_butterflies",
+"shrink_engine",
+"first_aid_kit",
+"minionmancer"
+]
+},
+"Janna": {
+"items": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"dawncore",
+"ardent_censer",
+"flowing_water"
+],
+"augs": [
+"enchanting_butterflies",
+"shrink_engine",
+"spirit_bomb",
+"first_aid_kit"
+]
+},
+"JarvanIV": {
+"items": [
+"hubris",
+"mercurys",
+"endless_hunger",
+"deaths_dance",
+"voltaic",
+"youmuus"
+],
+"augs": [
+"jeweled_bracelet",
+"blunt_force",
+"terraind",
+"clown_college"
+]
+},
+"Jax": {
+"items": [
+"dusk_and_dawn",
+"gluttonous",
+"botrk",
+"deaths_dance",
+"endless_hunger",
+"shojin"
+],
+"augs": [
+"still_here",
+"bonk",
+"the_boom_and_the_bass",
+"mystic_punch"
+]
+},
+"Jayce": {
+"items": [
+"hubris",
+"gluttonous",
+"collector",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger"
+],
+"augs": [
+"one_hit_wonder",
+"jeweled_gauntlet",
+"skilled_sniper",
+"purist_caster"
+]
+},
+"Jhin": {
+"items": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"axiom_arc",
+"hexoptics",
+"edge_of_night"
+],
+"augs": [
+"upgrade_infinity_edge",
+"jeweled_bracelet",
+"big_shot",
+"blunt_force"
+]
+},
+"Jinx": {
+"items": [
+"collector",
+"gluttonous",
+"runaans",
+"hexoptics",
+"yuntal",
+"bloodthirster"
+],
+"augs": [
+"jeweled_bracelet",
+"upgrade_infinity_edge",
+"scopier_weapons",
+"dual_wield"
+]
+},
+"KSante": {
+"items": [
+"winters_approach",
+"plated",
+"iceborn",
+"unending_despair",
+"warmogs",
+"jaksho"
+],
+"augs": [
+"armored_impact",
+"steadfaster_presence",
+"tank_engine",
+"goliath"
+]
+},
+"Kaisa": {
+"items": [
+"kraken",
+"gluttonous",
+"rageblade",
+"terminus",
+"statikk",
+"endless_hunger"
+],
+"augs": [
+"ethereal_weapon",
+"bees",
+"eureka",
+"back_to_basics"
+]
+},
+"Kalista": {
+"items": [
+"gluttonous",
+"botrk",
+"runaans",
+"rageblade",
+"wits_end",
+"terminus"
+],
+"augs": [
+"still_here",
+"dual_wield",
+"scopier_weapons",
+"tap_dancer"
+]
+},
+"Karma": {
+"items": [
+"moonstone",
+"whispering_circlet",
+"ionian",
+"ardent_censer",
+"flowing_water",
+"dawncore"
+],
+"augs": [
+"enchanting_butterflies",
+"shrink_engine",
+"recursion",
+"eureka"
+]
+},
+"Karthus": {
+"items": [
+"blackfire",
+"liandrys",
+"shadowflame",
+"rylais",
+"stormsurge",
+"malignance"
+],
+"augs": [
+"arcane_axiom",
+"eureka",
+"recursion",
+"shrink_engine"
+]
+},
+"Kassadin": {
+"items": [
+"rod_of_ages",
+"winters_approach",
+"gluttonous",
+"malignance",
+"rabadons",
+"riftmaker"
+],
+"augs": [
+"warlock_juicebox",
+"mind_to_matter",
+"final_form",
+"adapt"
+]
+},
+"Katarina": {
+"items": [
+"kraken",
+"gluttonous",
+"terminus",
+"deaths_dance",
+"endless_hunger",
+"statikk"
+],
+"augs": [
+"ethereal_weapon",
+"ultimate_unstoppable",
+"spin_to_win",
+"fey_magic"
+]
+},
+"Kayle": {
+"items": [
+"gluttonous",
+"statikk",
+"dusk_and_dawn",
+"rabadons",
+"riftmaker",
+"shadowflame"
+],
+"augs": [
+"marksmage",
+"scopier_weapons",
+"zealot",
+"master_of_duality"
+]
+},
+"Kayn": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"shojin",
+"axiom_arc"
+],
+"augs": [
+"spin_to_win",
+"dashing",
+"tooth_fairy",
+"jeweled_bracelet"
+]
+},
+"Kennen": {
+"items": [
+"stormsurge",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"void_staff",
+"blackfire"
+],
+"augs": [
+"upgrade_stormsurge",
+"arcane_axiom",
+"its_killing_time",
+"ultimate_recursion"
+]
+},
+"Khazix": {
+"items": [
+"hubris",
+"gluttonous",
+"axiom_arc",
+"endless_hunger",
+"lord_dominiks",
+"deaths_dance"
+],
+"augs": [
+"tooth_fairy",
+"blunt_force",
+"weapon_of_destiny",
+"jeweled_gauntlet"
+]
+},
+"Kindred": {
+"items": [
+"hexoptics",
+"gluttonous",
+"infinity_edge",
+"endless_hunger",
+"bloodthirster",
+"runaans"
+],
+"augs": [
+"scopier_weapons",
+"upgrade_infinity_edge",
+"still_here",
+"dual_wield"
+]
+},
+"Kled": {
+"items": [
+"heartsteel",
+"gluttonous",
+"warmogs",
+"overlords_bloodmail",
+"steraks",
+"titanic"
+],
+"augs": [
+"still_here",
+"tank_engine",
+"heavy_hitter",
+"goliath"
+]
+},
+"KogMaw": {
+"items": [
+"gluttonous",
+"blackfire",
+"liandrys",
+"shadowflame",
+"rite_of_ruin",
+"banshees"
+],
+"augs": [
+"lil_extra_help",
+"bees",
+"tickle_monster",
+"scopier_weapons"
+]
+},
+"Leblanc": {
+"items": [
+"ludens",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+],
+"augs": [
+"upgrade_stormsurge",
+"warlock_juicebox",
+"jeweled_gauntlet",
+"eureka"
+]
+},
+"LeeSin": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"maw",
+"gunblade"
+],
+"augs": [
+"blunt_force",
+"jeweled_gauntlet",
+"upgrade_deaths_dance",
+"one_hit_wonder"
+]
+},
+"Leona": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"sunfire",
+"thornmail"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"goliath",
+"steadfaster_presence"
+]
+},
+"Lillia": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"riftmaker",
+"rabadons",
+"bloodletters"
+],
+"augs": [
+"warlock_juicebox",
+"infernal_conduit",
+"shrink_engine",
+"bees"
+]
+},
+"Lissandra": {
+"items": [
+"blackfire",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"zhonyas"
+],
+"augs": [
+"upgrade_stormsurge",
+"recursion",
+"eureka",
+"warlock_juicebox"
+]
+},
+"Locke": {
+"items": [
+"lich_bane",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"banshees",
+"stormsurge"
+],
+"augs": [
+"upgrade_stormsurge",
+"warlock_juicebox",
+"the_boom_and_the_bass",
+"jeweled_gauntlet"
+]
+},
+"Lucian": {
+"items": [
+"collector",
+"gluttonous",
+"axiom_arc",
+"infinity_edge",
+"seryldas",
+"endless_hunger"
+],
+"augs": [
+"jeweled_bracelet",
+"vulnerability",
+"big_shot",
+"jeweled_gauntlet"
+]
+},
+"Lulu": {
+"items": [
+"moonstone",
+"swiftness",
+"whispering_circlet",
+"ardent_censer",
+"flowing_water",
+"knights_vow"
+],
+"augs": [
+"enchanting_butterflies",
+"first_aid_kit",
+"sonata",
+"all_for_you"
+]
+},
+"Lux": {
+"items": [
+"ludens",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"rod_of_ages",
+"stormsurge"
+],
+"augs": [
+"eureka",
+"shrink_engine",
+"recursion",
+"upgrade_stormsurge"
+]
+},
+"Malphite": {
+"items": [
+"heartsteel",
+"sorcerers",
+"unending_despair",
+"warmogs",
+"overlords_bloodmail",
+"jaksho"
+],
+"augs": [
+"armored_impact",
+"upgrade_stormsurge",
+"ultimate_recursion",
+"arcane_axiom"
+]
+},
+"Malzahar": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rabadons",
+"rylais",
+"shadowflame"
+],
+"augs": [
+"infernal_conduit",
+"shrink_engine",
+"bees",
+"eureka"
+]
+},
+"Maokai": {
+"items": [
+"blackfire",
+"sorcerers",
+"malignance",
+"rabadons",
+"shadowflame",
+"liandrys"
+],
+"augs": [
+"tank_engine",
+"recursion",
+"goliath",
+"shrink_engine"
+]
+},
+"MasterYi": {
+"items": [
+"yuntal",
+"berserkers",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger",
+"essence_reaver"
+],
+"augs": [
+"mystic_punch",
+"still_here",
+"ethereal_weapon",
+"dashing"
+]
+},
+"Mel": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rabadons",
+"void_staff",
+"shadowflame"
+],
+"augs": [
+"eureka",
+"shrink_engine",
+"skilled_sniper",
+"bees"
+]
+},
+"Milio": {
+"items": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"dawncore",
+"ardent_censer",
+"flowing_water"
+],
+"augs": [
+"enchanting_butterflies",
+"shrink_engine",
+"spirit_bomb",
+"first_aid_kit"
+]
+},
+"MissFortune": {
+"items": [
+"infinity_edge",
+"gluttonous",
+"bloodthirster",
+"lord_dominiks",
+"collector",
+"axiom_arc"
+],
+"augs": [
+"skilled_sniper",
+"shrink_engine",
+"vulnerability",
+"archmage"
+]
+},
+"MonkeyKing": {
+"items": [
+"deaths_dance",
+"gluttonous",
+"lord_dominiks",
+"infinity_edge",
+"essence_reaver",
+"collector"
+],
+"augs": [
+"bonk",
+"the_boom_and_the_bass",
+"blunt_force",
+"mystic_punch"
+]
+},
+"Mordekaiser": {
+"items": [
+"riftmaker",
+"gluttonous",
+"spirit_visage",
+"liandrys",
+"rylais",
+"jaksho"
+],
+"augs": [
+"tank_engine",
+"warlock_juicebox",
+"ethereal_weapon",
+"goliath"
+]
+},
+"Morgana": {
+"items": [
+"blackfire",
+"sorcerers",
+"liandrys",
+"rabadons",
+"rylais",
+"shadowflame"
+],
+"augs": [
+"shrink_engine",
+"skilled_sniper",
+"infernal_conduit",
+"bees"
+]
+},
+"Naafiri": {
+"items": [
+"hubris",
+"gluttonous",
+"axiom_arc",
+"deaths_dance",
+"seryldas",
+"profane_hydra"
+],
+"augs": [
+"minionmancer",
+"jeweled_bracelet",
+"blunt_force",
+"jeweled_gauntlet"
+]
+},
+"Nami": {
+"items": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"knights_vow",
+"flowing_water",
+"dawncore"
+],
+"augs": [
+"enchanting_butterflies",
+"first_aid_kit",
+"shrink_engine",
+"sonata"
+]
+},
+"Nasus": {
+"items": [
+"trinity",
+"plated",
+"endless_hunger",
+"deaths_dance",
+"shojin",
+"hullbreaker"
+],
+"augs": [
+"bonk",
+"armored_impact",
+"tank_engine",
+"goliath"
+]
+},
+"Nautilus": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"spirit_visage",
+"jaksho"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"goliath",
+"steadfaster_presence"
+]
+},
+"Neeko": {
+"items": [
+"malignance",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"blackfire"
+],
+"augs": [
+"upgrade_stormsurge",
+"recursion",
+"bees",
+"ultimate_recursion"
+]
+},
+"Nidalee": {
+"items": [
+"ludens",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"lich_bane"
+],
+"augs": [
+"upgrade_stormsurge",
+"shrink_engine",
+"skilled_sniper",
+"bees"
+]
+},
+"Nilah": {
+"items": [
+"collector",
+"gluttonous",
+"axiom_arc",
+"lord_dominiks",
+"endless_hunger",
+"deaths_dance"
+],
+"augs": [
+"still_here",
+"soul_siphon",
+"upgrade_infinity_edge",
+"the_boom_and_the_bass"
+]
+},
+"Nocturne": {
+"items": [
+"hubris",
+"gluttonous",
+"fiendhunter_bolts",
+"deaths_dance",
+"lord_dominiks",
+"infinity_edge"
+],
+"augs": [
+"jeweled_bracelet",
+"still_here",
+"arcane_axiom",
+"blunt_force"
+]
+},
+"Nunu": {
+"items": [
+"unending_despair",
+"sorcerers",
+"riftmaker",
+"jaksho",
+"void_staff",
+"banshees"
+],
+"augs": [
+"upgrade_stormsurge",
+"ravenous_bind",
+"jeweled_gauntlet",
+"tank_engine"
+]
+},
+"Olaf": {
+"items": [
+"stridebreaker",
+"gluttonous",
+"infinity_edge",
+"deaths_dance",
+"steraks",
+"spirit_visage"
+],
+"augs": [
+"still_here",
+"lil_extra_help",
+"final_form",
+"upgrade_deaths_dance"
+]
+},
+"Orianna": {
+"items": [
+"rod_of_ages",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"cryptbloom"
+],
+"augs": [
+"upgrade_stormsurge",
+"eureka",
+"recursion",
+"jeweled_gauntlet"
+]
+},
+"Ornn": {
+"items": [
+"heartsteel",
+"mercurys",
+"overlords_bloodmail",
+"unending_despair",
+"jaksho",
+"hollow_radiance"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"steel_your_heart",
+"armored_impact"
+]
+},
+"Pantheon": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"lord_dominiks",
+"endless_hunger",
+"voltaic"
+],
+"augs": [
+"back_to_basics",
+"blunt_force",
+"one_hit_wonder",
+"upgrade_deaths_dance"
+]
+},
+"Poppy": {
+"items": [
+"heartsteel",
+"plated",
+"unending_despair",
+"warmogs",
+"jaksho",
+"sunfire"
+],
+"augs": [
+"armored_impact",
+"tank_engine",
+"goliath",
+"steadfaster_presence"
+]
+},
+"Pyke": {
+"items": [
+"hubris",
+"ionian",
+"axiom_arc",
+"voltaic",
+"youmuus",
+"profane_hydra"
+],
+"augs": [
+"shrink_engine",
+"weapon_of_destiny",
+"shadow_runner",
+"transmute_prismatic"
+]
+},
+"Qiyana": {
+"items": [
+"hubris",
+"gluttonous",
+"voltaic",
+"endless_hunger",
+"deaths_dance",
+"youmuus"
+],
+"augs": [
+"one_hit_wonder",
+"overloaded",
+"blunt_force",
+"tooth_fairy"
+]
+},
+"Quinn": {
+"items": [
+"hexoptics",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster",
+"yuntal"
+],
+"augs": [
+"upgrade_infinity_edge",
+"soul_siphon",
+"critical_rhythm",
+"dual_wield"
+]
+},
+"Rakan": {
+"items": [
+"heartsteel",
+"mercurys",
+"warmogs",
+"unending_despair",
+"kaenic",
+"winters_approach"
+],
+"augs": [
+"tank_engine",
+"ravenous_bind",
+"armored_impact",
+"steadfaster_presence"
+]
+},
+"Rammus": {
+"items": [
+"heartsteel",
+"plated",
+"thornmail",
+"protoplasm",
+"randuins",
+"sunfire"
+],
+"augs": [
+"armored_impact",
+"tank_engine",
+"steadfaster_presence",
+"goliath"
+]
+},
+"RekSai": {
+"items": [
+"heartsteel",
+"mercurys",
+"unending_despair",
+"spirit_visage",
+"warmogs",
+"overlords_bloodmail"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"heavy_hitter",
+"steel_your_heart"
+]
+},
+"Rell": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"hollow_radiance",
+"jaksho"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"steel_your_heart",
+"steadfaster_presence"
+]
+},
+"Renata": {
+"items": [
+"moonstone",
+"plated",
+"whispering_circlet",
+"ardent_censer",
+"imperial_mandate",
+"malignance"
+],
+"augs": [
+"enchanting_butterflies",
+"shrink_engine",
+"recursion",
+"ultimate_recursion"
+]
+},
+"Renekton": {
+"items": [
+"hubris",
+"mercurys",
+"deaths_dance",
+"endless_hunger",
+"seryldas",
+"shojin"
+],
+"augs": [
+"crimson_cobalt",
+"spin_to_win",
+"ethereal_weapon",
+"upgrade_deaths_dance"
+]
+},
+"Rengar": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger"
+],
+"augs": [
+"the_boom_and_the_bass",
+"big_shot",
+"blunt_force",
+"upgrade_infinity_edge"
+]
+},
+"Riven": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"axiom_arc",
+"seryldas"
+],
+"augs": [
+"the_boom_and_the_bass",
+"dashing",
+"recursion",
+"upgrade_deaths_dance"
+]
+},
+"Rumble": {
+"items": [
+"liandrys",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+],
+"augs": [
+"warlock_juicebox",
+"infernal_conduit",
+"one_hit_wonder",
+"upgrade_stormsurge"
+]
+},
+"Ryze": {
+"items": [
+"rod_of_ages",
+"gluttonous",
+"archangels",
+"rabadons",
+"riftmaker",
+"winters_approach"
+],
+"augs": [
+"overflow",
+"mind_to_matter",
+"warlock_juicebox",
+"back_to_basics"
+]
+},
+"Samira": {
+"items": [
+"collector",
+"gluttonous",
+"phantom_dancer",
+"endless_hunger",
+"bloodthirster",
+"shieldbow"
+],
+"augs": [
+"soul_siphon",
+"upgrade_infinity_edge",
+"draw_your_sword",
+"still_here"
+]
+},
+"Sejuani": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"thornmail",
+"hollow_radiance"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"goliath",
+"steadfaster_presence"
+]
+},
+"Senna": {
+"items": [
+"statikk",
+"ionian",
+"blossoming_dawn",
+"dawncore",
+"echoes_of_helia",
+"flowing_water"
+],
+"augs": [
+"scopier_weapons",
+"dual_wield",
+"upgrade_infinity_edge",
+"weapon_of_destiny"
+]
+},
+"Seraphine": {
+"items": [
+"blackfire",
+"sorcerers",
+"rylais",
+"rabadons",
+"liandrys",
+"void_staff"
+],
+"augs": [
+"shrink_engine",
+"skilled_sniper",
+"eureka",
+"recursion"
+]
+},
+"Sett": {
+"items": [
+"heartsteel",
+"mercurys",
+"overlords_bloodmail",
+"warmogs",
+"steraks",
+"titanic"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"heavy_hitter",
+"blunt_force"
+]
+},
+"Shaco": {
+"items": [
+"blackfire",
+"sorcerers",
+"void_staff",
+"rabadons",
+"shadowflame",
+"liandrys"
+],
+"augs": [
+"shadow_runner",
+"shrink_engine",
+"clown_college",
+"recursion"
+]
+},
+"Shen": {
+"items": [
+"heartsteel",
+"plated",
+"unending_despair",
+"warmogs",
+"spirit_visage",
+"hollow_radiance"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"heavy_hitter",
+"goliath"
+]
+},
+"Shyvana": {
+"items": [
+"dusk_and_dawn",
+"gluttonous",
+"liandrys",
+"shadowflame",
+"rabadons",
+"riftmaker"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"the_boom_and_the_bass",
+"armored_impact"
+]
+},
+"Singed": {
+"items": [
+"blackfire",
+"mercurys",
+"rylais",
+"liandrys",
+"riftmaker",
+"cosmic_drive"
+],
+"augs": [
+"ethereal_weapon",
+"infernal_conduit",
+"tank_engine",
+"warlock_juicebox"
+]
+},
+"Sion": {
+"items": [
+"heartsteel",
+"mercurys",
+"unending_despair",
+"warmogs",
+"hollow_radiance",
+"titanic"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"steel_your_heart",
+"heavy_hitter"
+]
+},
+"Sivir": {
+"items": [
+"yuntal",
+"gluttonous",
+"hexoptics",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster"
+],
+"augs": [
+"upgrade_infinity_edge",
+"soul_siphon",
+"dual_wield",
+"critical_rhythm"
+]
+},
+"Skarner": {
+"items": [
+"winters_approach",
+"plated",
+"warmogs",
+"unending_despair",
+"abyssal_mask",
+"thornmail"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"goliath",
+"steadfaster_presence"
+]
+},
+"Smolder": {
+"items": [
+"essence_reaver",
+"gluttonous",
+"hexoptics",
+"lord_dominiks",
+"endless_hunger",
+"shojin"
+],
+"augs": [
+"vulnerability",
+"jeweled_gauntlet",
+"upgrade_infinity_edge",
+"big_shot"
+]
+},
+"Sona": {
+"items": [
+"moonstone",
+"whispering_circlet",
+"ionian",
+"dawncore",
+"ardent_censer",
+"flowing_water"
+],
+"augs": [
+"enchanting_butterflies",
+"first_aid_kit",
+"spirit_bomb",
+"sonata"
+]
+},
+"Soraka": {
+"items": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"dawncore",
+"ardent_censer",
+"flowing_water"
+],
+"augs": [
+"enchanting_butterflies",
+"first_aid_kit",
+"rejuvenation",
+"spirit_bomb"
+]
+},
+"Swain": {
+"items": [
+"rod_of_ages",
+"gluttonous",
+"spirit_visage",
+"riftmaker",
+"blackfire",
+"liandrys"
+],
+"augs": [
+"tank_engine",
+"circle_of_death",
+"goliath",
+"steel_your_heart"
+]
+},
+"Sylas": {
+"items": [
+"essence_reaver",
+"gluttonous",
+"rite_of_ruin",
+"deaths_dance",
+"endless_hunger",
+"infinity_edge"
+],
+"augs": [
+"marksmage",
+"warlock_juicebox",
+"the_boom_and_the_bass",
+"dashing"
+]
+},
+"Syndra": {
+"items": [
+"ludens",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"rod_of_ages"
+],
+"augs": [
+"eureka",
+"upgrade_stormsurge",
+"jeweled_gauntlet",
+"shrink_engine"
+]
+},
+"TahmKench": {
+"items": [
+"heartsteel",
+"mercurys",
+"warmogs",
+"dusk_and_dawn",
+"unending_despair",
+"riftmaker"
+],
+"augs": [
+"tank_engine",
+"goliath",
+"ethereal_weapon",
+"heavy_hitter"
+]
+},
+"Taliyah": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rabadons",
+"void_staff",
+"shadowflame"
+],
+"augs": [
+"back_to_basics",
+"eureka",
+"warlock_juicebox",
+"jeweled_gauntlet"
+]
+},
+"Talon": {
+"items": [
+"hubris",
+"gluttonous",
+"axiom_arc",
+"deaths_dance",
+"voltaic",
+"youmuus"
+],
+"augs": [
+"jeweled_bracelet",
+"blunt_force",
+"jeweled_gauntlet",
+"tooth_fairy"
+]
+},
+"Taric": {
+"items": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"spirit_visage",
+"winters_approach"
+],
+"augs": [
+"tank_engine",
+"armored_impact",
+"enchanting_butterflies",
+"protein_shake"
+]
+},
+"Teemo": {
+"items": [
+"malignance",
+"sorcerers",
+"liandrys",
+"rabadons",
+"shadowflame",
+"blackfire"
+],
+"augs": [
+"shrink_engine",
+"recursion",
+"ethereal_weapon",
+"archmage"
+]
+},
+"Thresh": {
+"items": [
+"heartsteel",
+"plated",
+"unending_despair",
+"warmogs",
+"randuins",
+"jaksho"
+],
+"augs": [
+"armored_impact",
+"tank_engine",
+"goliath",
+"steadfaster_presence"
+]
+},
+"Tristana": {
+"items": [
+"yuntal",
+"berserkers",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster",
+"collector"
+],
+"augs": [
+"lil_extra_help",
+"upgrade_infinity_edge",
+"dual_wield",
+"scopier_weapons"
+]
+},
+"Trundle": {
+"items": [
+"trinity",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"ravenous",
+"botrk"
+],
+"augs": [
+"terraind",
+"ravenous_bind",
+"still_here",
+"bonk"
+]
+},
+"Tryndamere": {
+"items": [
+"profane_hydra",
+"berserkers",
+"deaths_dance",
+"infinity_edge",
+"bloodthirster",
+"lord_dominiks"
+],
+"augs": [
+"still_here",
+"scopier_weapons",
+"soul_siphon",
+"upgrade_infinity_edge"
+]
+},
+"TwistedFate": {
+"items": [
+"ludens",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"lich_bane",
+"stormsurge"
+],
+"augs": [
+"echo_cast",
+"recoil",
+"back_to_basics",
+"skilled_sniper"
+]
+},
+"Twitch": {
+"items": [
+"collector",
+"gluttonous",
+"hexoptics",
+"infinity_edge",
+"bloodthirster",
+"axiom_arc"
+],
+"augs": [
+"upgrade_infinity_edge",
+"dual_wield",
+"lil_extra_help",
+"vulnerability"
+]
+},
+"Udyr": {
+"items": [
+"liandrys",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+],
+"augs": [
+"upgrade_stormsurge",
+"ethereal_weapon",
+"its_killing_time",
+"jeweled_gauntlet"
+]
+},
+"Urgot": {
+"items": [
+"heartsteel",
+"mercurys",
+"steraks",
+"overlords_bloodmail",
+"unending_despair",
+"warmogs"
+],
+"augs": [
+"tank_engine",
+"heavy_hitter",
+"steel_your_heart",
+"steadfaster_presence"
+]
+},
+"Varus": {
+"items": [
+"statikk",
+"berserkers",
+"botrk",
+"rageblade",
+"terminus",
+"runaans"
+],
+"augs": [
+"jeweled_gauntlet",
+"bees",
+"skilled_sniper",
+"one_hit_wonder"
+]
+},
+"Vayne": {
+"items": [
+"gluttonous",
+"essence_reaver",
+"fiendhunter_bolts",
+"infinity_edge",
+"lord_dominiks",
+"stormrazor"
+],
+"augs": [
+"dual_wield",
+"bonk",
+"scopier_weapons",
+"still_here"
+]
+},
+"Veigar": {
+"items": [
+"rod_of_ages",
+"gluttonous",
+"rabadons",
+"shadowflame",
+"void_staff",
+"cosmic_drive"
+],
+"augs": [
+"eureka",
+"shrink_engine",
+"warlock_juicebox",
+"recursion"
+]
+},
+"Velkoz": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rabadons",
+"rod_of_ages",
+"shadowflame"
+],
+"augs": [
+"eureka",
+"shrink_engine",
+"skilled_sniper",
+"bees"
+]
+},
+"Vex": {
+"items": [
+"blackfire",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"horizon_focus"
+],
+"augs": [
+"eureka",
+"upgrade_stormsurge",
+"jeweled_gauntlet",
+"bees"
+]
+},
+"Vi": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"overlords_bloodmail",
+"maw"
+],
+"augs": [
+"the_boom_and_the_bass",
+"blunt_force",
+"still_here",
+"jeweled_bracelet"
+]
+},
+"Viego": {
+"items": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger",
+"deaths_dance"
+],
+"augs": [
+"upgrade_infinity_edge",
+"the_boom_and_the_bass",
+"soul_siphon",
+"still_here"
+]
+},
+"Viktor": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rabadons",
+"void_staff",
+"shadowflame"
+],
+"augs": [
+"eureka",
+"warlock_juicebox",
+"jeweled_gauntlet",
+"upgrade_stormsurge"
+]
+},
+"Vladimir": {
+"items": [
+"blackfire",
+"sorcerers",
+"riftmaker",
+"rabadons",
+"overlords_bloodmail",
+"warmogs"
+],
+"augs": [
+"tank_engine",
+"eureka",
+"adapt",
+"warlock_juicebox"
+]
+},
+"Volibear": {
+"items": [
+"statikk",
+"gluttonous",
+"dusk_and_dawn",
+"riftmaker",
+"shadowflame",
+"nashors"
+],
+"augs": [
+"ethereal_weapon",
+"still_here",
+"mystic_punch",
+"tank_engine"
+]
+},
+"Warwick": {
+"items": [
+"statikk",
+"gluttonous",
+"sundered_sky",
+"botrk",
+"terminus",
+"deaths_dance"
+],
+"augs": [
+"still_here",
+"the_boom_and_the_bass",
+"circle_of_death",
+"siphon"
+]
+},
+"Xayah": {
+"items": [
+"hexoptics",
+"gluttonous",
+"infinity_edge",
+"endless_hunger",
+"bloodthirster",
+"navori"
+],
+"augs": [
+"upgrade_infinity_edge",
+"lil_extra_help",
+"soul_siphon",
+"dual_wield"
+]
+},
+"Xerath": {
+"items": [
+"ludens",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"horizon_focus"
+],
+"augs": [
+"eureka",
+"jeweled_gauntlet",
+"shrink_engine",
+"bees"
+]
+},
+"XinZhao": {
+"items": [
+"statikk",
+"gluttonous",
+"dusk_and_dawn",
+"deaths_dance",
+"riftmaker",
+"nashors"
+],
+"augs": [
+"still_here",
+"ethereal_weapon",
+"the_boom_and_the_bass",
+"master_of_duality"
+]
+},
+"Yasuo": {
+"items": [
+"berserkers",
+"yuntal",
+"rite_of_ruin",
+"deaths_dance",
+"phantom_dancer",
+"botrk"
+],
+"augs": [
+"the_boom_and_the_bass",
+"still_here",
+"soul_siphon",
+"mystic_punch"
+]
+},
+"Yone": {
+"items": [
+"berserkers",
+"yuntal",
+"rite_of_ruin",
+"deaths_dance",
+"infinity_edge",
+"botrk"
+],
+"augs": [
+"still_here",
+"the_boom_and_the_bass",
+"soul_siphon",
+"mystic_punch"
+]
+},
+"Yorick": {
+"items": [
+"heartsteel",
+"mercurys",
+"warmogs",
+"overlords_bloodmail",
+"iceborn",
+"thornmail"
+],
+"augs": [
+"minionmancer",
+"tank_engine",
+"goliath",
+"heavy_hitter"
+]
+},
+"Yunara": {
+"items": [
+"statikk",
+"gluttonous",
+"hexoptics",
+"infinity_edge",
+"terminus",
+"bloodthirster"
+],
+"augs": [
+"soul_siphon",
+"upgrade_infinity_edge",
+"still_here",
+"dual_wield"
+]
+},
+"Yuumi": {
+"items": [
+"moonstone",
+"whispering_circlet",
+"dawncore",
+"ardent_censer",
+"flowing_water",
+"redemption"
+],
+"augs": [
+"enchanting_butterflies",
+"sonata",
+"all_for_you",
+"first_aid_kit"
+]
+},
+"Zaahen": {
+"items": [
+"hubris",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"spirit_visage",
+"sundered_sky"
+],
+"augs": [
+"still_here",
+"the_boom_and_the_bass",
+"upgrade_deaths_dance",
+"blunt_force"
+]
+},
+"Zac": {
+"items": [
+"heartsteel",
+"mercurys",
+"spirit_visage",
+"unending_despair",
+"abyssal_mask",
+"jaksho"
+],
+"augs": [
+"tank_engine",
+"circle_of_death",
+"goliath",
+"steel_your_heart"
+]
+},
+"Zed": {
+"items": [
+"hubris",
+"gluttonous",
+"axiom_arc",
+"endless_hunger",
+"youmuus",
+"maw"
+],
+"augs": [
+"jeweled_bracelet",
+"blunt_force",
+"jeweled_gauntlet",
+"tooth_fairy"
+]
+},
+"Zeri": {
+"items": [
+"yuntal",
+"gluttonous",
+"runaans",
+"infinity_edge",
+"hexoptics",
+"bloodthirster"
+],
+"augs": [
+"upgrade_infinity_edge",
+"soul_siphon",
+"still_here",
+"the_boom_and_the_bass"
+]
+},
+"Ziggs": {
+"items": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rabadons",
+"stormsurge",
+"shadowflame"
+],
+"augs": [
+"eureka",
+"shrink_engine",
+"bees",
+"magic_missile"
+]
+},
+"Zilean": {
+"items": [
+"rod_of_ages",
+"gluttonous",
+"archangels",
+"rabadons",
+"lich_bane",
+"imperial_mandate"
+],
+"augs": [
+"archmage",
+"shrink_engine",
+"eureka",
+"purist_caster"
+]
+},
+"Zoe": {
+"items": [
+"ludens",
+"gluttonous",
+"rabadons",
+"shadowflame",
+"stormsurge",
+"lich_bane"
+],
+"augs": [
+"upgrade_stormsurge",
+"biggest_snowball_ever",
+"one_hit_wonder",
+"jeweled_gauntlet"
+]
+},
+"Zyra": {
+"items": [
+"blackfire",
+"sorcerers",
+"rylais",
+"liandrys",
+"rabadons",
+"bloodletters"
+],
+"augs": [
+"minionmancer",
+"infernal_conduit",
+"shrink_engine",
+"ice_cold"
+]
+}
+}
+}

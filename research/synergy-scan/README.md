@@ -50,3 +50,22 @@ points file, so the rule never saw them. With base ids, on the 12-23 stats: 248 
 92%, control +0.38. The 18 swaps with either item are all better (15 to Sword of Blossoming Dawn, +2.4; 3 away from Hubris,
 +3.6). 548 of 18,080 plans change, up from 524. Rite of Ruin still has no rows, on
 purpose: only 4 champions build it in 2% or more of games without the augment, so there's no usual win rate to compare with.
+
+**A champion's own results first (2026-12-24).** Half of what an augment does to an item is the champion's own (sd 0.63
+points beside 0.63 pooled) and it repeats on the next patch (correlation 0.41 at 1-3k item games, 0.67 at 3-10k, 0.87 at
+10-100k), but the points were one row for all champions. The file now also has `champions`: the champion's own result pulled
+toward the pooled one by how few games it has, kept where that moves it more than a point. The engine reads it first.
+The points also come from lists asked for at 50,000 games (`--ask-games 50000`), not only 3% of a champion's games.
+
+Held-out as above (points from 16.23, swaps scored on 16.24):
+
+| Points | Swaps scored | Gain | Better | Augments that pass / unclear / fail |
+|---|---|---|---|---|
+| Pooled, lists as before | 277 | +2.05 [1.61, 2.49] | 86% | 35 / 12 / 2 |
+| Pooled, more lists | 345 | +1.98 [1.53, 2.49] | 86% | 54 / 18 / 2 |
+| Champion's own first, lists as before | 341 | +2.14 [1.79, 2.49] | 84% | 47 / 13 / 1 |
+| Champion's own first, more lists (now) | 463 | +2.24 [1.87, 2.62] | 87% | 88 / 17 / 3 |
+
+Control, the same items without the augment: 0.0. Where a champion has no list of its own, borrowing from champions with
+overlapping builds did no better than the pooled row (2,212 rare pairs), so it isn't done. The simulator's own estimate of
+how an augment moves an item explains about 2% of the real effect and adds nothing to any of these.

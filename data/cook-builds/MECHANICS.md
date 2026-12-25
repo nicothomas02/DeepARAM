@@ -192,6 +192,10 @@ stray tag; check the wiki text when a tag decides the build.
 - **Pin Cushion on Ashe:** each arrow of her empowered Q volley counts as a separate hit (Nico). Zeri's Q (Burst Fire)
   likely works the same (Nico). Data check: Ashe is first on Pin Cushion's best-champions list and grades A
   with it. Zeri takes it most of anyone (5.6%, grade A) but isn't on the best list, so her case is unconfirmed.
+  Simulator (12-24): a Nail per arrow on Ashe's Q and per round of Zeri's Overcharged Burst Fire (3, wiki).
+- **The Boom and the Bass on Zeri:** a right-click zap (Living Battery) loads it, and her next Q spends it, Runaan's
+  bolts included (Nico, in game 2026-12-24). Statikk Shiv's lightning applies on-hit to its bounce targets (game text),
+  so the simulator lets them carry it too.
 - **Terrain'd:** the AP Trundle items (Horizon Focus, Bloodletter's, Cryptbloom, Imperial Mandate) likely center
   on it (Nico, probably).
 - **Tahm Kench AP (Rabadon's, Shadowflame, Dusk and Dawn, Riftmaker):** likely BEES or Ethereal Weapon + Dusk and

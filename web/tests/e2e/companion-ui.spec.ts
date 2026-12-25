@@ -374,10 +374,51 @@ test.describe("companion screen, read by a pretend player", () => {
     await expect(page.locator("#quick")).not.toContainText("Start");
     // and nothing else tells you to buy at the same time
     expect(await page.locator("#items .deadshop, #items .do.gold, #items .cue[data-buy], #items .parts").count(), "a second buy list beside the start").toBe(0);
+    // the start leads into this game's first item, which isn't always the build's usual one (Nico 2026-12-24: Jinx showed
+    // Serrated Dirk with Yun Tal next)
+    const jinx = (await (await page.request.get(`${baseURL}/data/overlay.json`)).json()).champions.find((c: { id: string }) => c.id === "Jinx");
+    const itemOf = (u: string | null) => Number(/(\d+)\.png/.exec(u ?? "")?.[1]) % 10000;
+    const next = itemOf(await page.locator("#items .slot.nx > img").first().getAttribute("src"));
+    const led = (jinx.startByFirst ?? []).find((x: { first: number }) => x.first === next)?.start ?? jinx.start;
+    expect(await start.locator("img").evaluateAll((els) => els.map((e) => e.getAttribute("src"))).then((l) => l.map(itemOf)), "start for the item bought first")
+      .toEqual(led.map((x: { icon: string }) => itemOf(x.icon)));
+    // the other starts under it (Nico 2026-12-24): not the one above again, best score first like the
+    // item lists ("should still sort by DeepScore like full items do"), and nothing in the list counts as something the screen says to buy
+    const others = page.locator("#items .starts .rk");
+    expect(await others.count(), "other starts").toBeGreaterThan(0);
+    expect(await others.count()).toBeLessThanOrEqual(5);
+    expect(await page.locator("#items .starts [data-buy]").count()).toBe(0);
+    const rows = await others.evaluateAll((els) => els.map((e) => ({
+      imgs: [...e.querySelectorAll(".sti img")].map((i) => (i as HTMLImageElement).src.replace(/.*\//, "")).sort().join(),
+      ds: Number(e.querySelector(".ds")?.textContent ?? -1), name: e.querySelector(".nm")?.textContent ?? "" })));
+    const main = await start.locator("img").evaluateAll((els) => els.map((i) => (i as HTMLImageElement).src.replace(/.*\//, "")).sort().join());
+    expect(rows.map((r) => r.imgs)).not.toContain(main);
+    expect(new Set(rows.map((r) => r.imgs)).size, "each start once").toBe(rows.length);
+    const ds = rows.map((r) => r.ds).filter((x) => x >= 0);
+    expect(ds, "best score first").toEqual([...ds].sort((a, b) => b - a));
+    // Guardian's Hammer has no score: it stands right above Guardian's Blade, whose players win less on Jinx
+    const at = rows.findIndex((r) => r.name.includes("Guardian's Hammer")), blade = rows.findIndex((r) => r.name === "Long Sword + Guardian's Blade");
+    expect(at, "Guardian's Hammer listed").toBeGreaterThanOrEqual(0);
+    if (blade >= 0) expect(at, "Hammer right above Blade").toBe(blade - 1);
+    // a start nearly all its buyers take into an item outside this build says so, and which item
+    const blade3153 = page.locator("#items .starts .rk", { hasText: "Dagger + Vampiric Scepter" });
+    if (await blade3153.count() && !(await page.locator("#items .path img").evaluateAll((els) => els.some((e) => /3153\.png/.test((e as HTMLImageElement).src))))) {
+      await expect(blade3153).toContainText("Other build");
+      await expect(blade3153.locator(".to img")).toHaveAttribute("src", /3153\.png/);
+    }
+    // a start that wins because of an augment only shows when that augment is the first (Thresh's Cloth Armor + Chain
+    // Vest with Armored Impact)
+    for (const first of [[], [3049]]) {
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, champ: "Thresh", t: 20, level: 3, items: [], gold: 1400 });
+      for (const id of first) await page.evaluate((i) => (window as unknown as { autoTaken: (i: number) => void }).autoTaken(i), id);
+      await settle(page);
+      await expect(page.locator("#items .starts .rk", { hasText: "Cloth Armor + Chain Vest" })).toHaveCount(first.length);
+      if (first.length) await expect(page.locator("#items .starts .rk", { hasText: "Cloth Armor + Chain Vest" })).toContainText("Your augment");
+    }
     // after the first buy the start is gone; dead with gold for a part, the green box says Buy now with the part
     await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300, level: 6, items: [1055, 1036], dead: true, gold: 900 });
     await settle(page);
-    await expect(page.locator("#items .startbox")).toHaveCount(0);
+    await expect(page.locator("#items .startbox, #items .starts")).toHaveCount(0);
     const shop = page.locator("#items .deadshop");
     await expect(shop).toBeVisible();
     await expect(shop.locator(".lbl")).toContainText("Buy now");
@@ -598,6 +639,54 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("Weapon of Destiny planned from its card is never said as taken when Next changes", async ({ page, baseURL, request }) => {
+    // Codex review of #1513: with the card saying Take, the plan holds Weapon of Destiny before you pick it, and a Next it
+    // changed was explained as "you took Weapon of Destiny"; taking another card then read "you took " (nothing).
+    const errors = await openCompanion(page, baseURL!, true);
+    // Weapon of Destiny's card says Take: the engine's tie-break is steered to the second card (as in the Take test
+    // below), and Weapon of Destiny is that card. engine.js's exports are read-only, so the page gets a copy.
+    await page.addInitScript(() => {
+      let eng: unknown;
+      Object.defineProperty(window, "DeepEngine", {
+        configurable: true,
+        get: () => eng,
+        set: (v: Record<string, unknown>) => {
+          eng = { ...v, rerollAdvice: () => null, nearTies: (_d: unknown, _c: unknown, off: { id: number }[]) => (off.length >= 2 ? [off[1].id] : []), tieBreak: (_d: unknown, _c: unknown, ids: number[], ranked: { id: number }[]) => ranked.find((a) => a.id === ids[1]) ?? { id: ids[1] } };
+        },
+      });
+    });
+    await page.goto(`${APP}/companion.html?replay`);
+    await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+    type W = { showGame: (g: unknown) => void; showOffer: (i: number[]) => void; autoTaken: (i: number) => void };
+    const overlay = await (await request.get("/data/overlay.json")).json();
+    const champs = (overlay.champions as { id: string; destinySim?: unknown }[]).filter((c) => c.destinySim).map((c) => c.id).slice(0, 30);
+    const said: string[] = [];
+    let planned = 0;
+    for (const [n, champ] of champs.entries()) {
+      const g = { champ, level: 7, skills: [3, 2, 2], kda: [0, 0, 0], headliner: null, enemies: [], allies: [], items: [], dead: true, gold: 300 };
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300 + n });
+      await settle(page);
+      const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === champ.toLowerCase());
+      const gold = (ck ? picks.champions[ck] : []).map((row) => row[0]).filter((id) => id !== 3081 && picks.augments[id]?.[1] === "gold");
+      if (gold.length < 2) continue;
+      await page.evaluate((ids) => (window as unknown as W).showOffer(ids), [gold[0], 3081, gold[1]]);
+      await settle(page);
+      if (await page.locator("#items .cue:has-text('Planned with Weapon of Destiny')").count()) planned++;
+      const line = page.locator("#items .chg");
+      if (await line.count()) { said.push(`${champ}: ${(await line.first().getAttribute("title")) ?? ""}`); }
+      // another card taken: the preview goes, and nothing says an augment was taken
+      await page.evaluate((id) => (window as unknown as W).autoTaken(id), gold[0]);
+      await page.evaluate(() => (window as unknown as W).showOffer([]));
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 308 + n });
+      await settle(page);
+      if (await line.count()) said.push(`${champ} after: ${(await line.first().getAttribute("title")) ?? ""}`);
+      said.push(`${champ} log: ${(await page.locator("#bchgL").textContent()) ?? ""}`);
+    }
+    expect(planned, "offers where the plan holds Weapon of Destiny from its card").toBeGreaterThan(0);
+    expect(said.filter((x) => /you took Weapon of Destiny|you took (,|;|\)|$)/.test(x))).toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("Next list: planned item first, scores never rise down the list, Mayhem-only items have one", async ({ page, baseURL, request }) => {
     // Nico 2026-12-22: "sorted with best fitting one in build ... DeepScore to be descending". Also that day: Hubris, Rite
     // of Ruin and Sword of Blossoming Dawn (keyed by their full id in the feed) showed a dash on every champion.
@@ -712,6 +801,66 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
     expect(found, "offers with a card that says Take").toBeGreaterThan(0);
     expect(wrong, "Take followed, counted as not following the app").toEqual([]);
+  });
+
+  // Little-known augments (Nico 2026-12-24, card "Hover reminder plus tie note"): dead, the page asks for a hover on one
+  // you hold until its totals are read; a card about even with the top one says it is little known, and Take never moves.
+  test("little-known augments: a hover reminder until the total is read, and a note on a near tie only", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    await page.goto(`${APP}/companion.html?replay`);
+    type W = { showGame: (g: unknown) => void; autoTaken: (i: number) => void; tipRead: (i: number) => void; showOffer: (i: number[]) => void };
+    const show = (over: object) => page.evaluate((x) => (window as unknown as W).showGame(x), { t: 600, champ: "Lux", level: 11, items: [], dead: true, gold: 900, skills: [3, 2, 1], kda: [2, 3, 5], headliner: null, enemies: [], allies: [], ...over });
+    const hint = page.locator("#learn");
+    await show({ dead: false });
+    await page.evaluate(() => (window as unknown as W).autoTaken(1373)); // Shrink Engine
+    await expect(hint).toBeEmpty(); // alive: nothing asked
+    await show({ t: 610 });
+    await expect(hint).toHaveText(/Hover Shrink Engine: we don't know its usual stacks yet\./);
+    await show({ t: 300 });
+    await expect(hint).toBeEmpty(); // too early for a usual total
+    await show({ t: 620 });
+    await expect(hint).toContainText("Shrink Engine");
+    await page.evaluate(() => (window as unknown as W).tipRead(1373));
+    await expect(hint).toBeEmpty(); // read: not asked again this game
+    await page.evaluate(() => (window as unknown as W).tipRead(1373)); // the same game counts once
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("learnReads")!)["1373"].n)).toBe(1);
+    // read in enough games: never asked again
+    await page.evaluate(() => localStorage.setItem("learnReads", JSON.stringify({ 1373: { n: 5, start: 0 } })));
+    await show({ t: 630 });
+    await expect(hint).toBeEmpty();
+    await page.evaluate(() => localStorage.removeItem("learnReads"));
+
+    // Offers of a little-known card with two others near it, each card's reroll spent (a card that says Reroll gets no
+    // note): the note shows on some, and only where it belongs.
+    let noted = 0;
+    const wrong: string[] = [];
+    for (const champ of ["Lux", "Amumu", "Jinx", "Sylas", "Katarina", "Seraphine"]) {
+      const rows = picks.champions[Object.keys(picks.champions).find((k) => k.toLowerCase() === champ.toLowerCase())!];
+      for (const lk of [1373, 1214, 1319, 1005, 2083, 1390, 3052, 2129]) {
+        const at = rows.findIndex((x) => x[0] === lk);
+        if (at < 0) continue;
+        const tier = picks.augments[lk]?.[1];
+        const near = rows.map((x) => x[0]).filter((id) => id !== lk && picks.augments[id]?.[1] === tier).sort((a, b) => Math.abs(rows.findIndex((x) => x[0] === a) - at) - Math.abs(rows.findIndex((x) => x[0] === b) - at));
+        await show({ champ: champ === "Amumu" ? "Ornn" : "Amumu", t: 5, level: 1 });
+        await show({ champ, t: 600 });
+        const last = [lk, near[0], near[1]], screen = near.slice(-3);
+        for (const k of [-1, 0, 1, 2]) {
+          if (k >= 0) screen[k] = last[k];
+          await page.evaluate((ids) => (window as unknown as W).showOffer(ids), [...screen]);
+        }
+        await settle(page);
+        const cards = await page.locator("#augs .offer .row.aug").evaluateAll((els) => els.map((e) => ({ text: (e.textContent ?? "").replace(/\s+/g, " "), score: Number((e.querySelector(".num")?.textContent ?? "").replace(/\D/g, "")), badge: e.querySelector(".badge")?.textContent?.trim() ?? "" })));
+        const top = Math.max(...cards.map((c) => c.score));
+        for (const c of cards.filter((x) => x.text.includes("Little known"))) {
+          noted++;
+          if (top - c.score > 2 || c.badge) wrong.push(`${champ}: ${JSON.stringify(c)} top ${top}`);
+        }
+        if (cards.filter((c) => /Take$/.test(c.badge)).length > 1) wrong.push(`${champ}: two Takes`);
+      }
+    }
+    expect(errors, "script errors").toEqual([]);
+    expect(wrong, "note where it doesn't belong").toEqual([]);
+    expect(noted, "near ties with a little-known card").toBeGreaterThan(0);
   });
 
   // Exactly one card says Take (Nico 2026-12-19). The after-game review flagged "Blade Waltz says both Take and

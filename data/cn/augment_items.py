@@ -40,8 +40,9 @@ SHIFT_POINTS = 0.05  # web/src/lib/augment-real-items.ts
 SHOWN = 4
 
 
-def items(version, champion_id, augment_id=255):
-    """id_winrate_pickrate_games_wins_sampletag, percents; hide_low_sample=0 or augment-filtered lists come back empty."""
+def items(version, champion_id, augment_id=255, min_share=MIN_SHARE):
+    """id_winrate_pickrate_games_wins_sampletag, percents; hide_low_sample=0 or augment-filtered lists come back empty.
+    min_share=0 keeps every item with MIN_GAMES games (card-slots/aug_groups.py compares two items however rare)."""
     _, payload = odp("hex_station_hero_equip_perf", {
         "version_id": version, "championid": champion_id, "augmentid": augment_id, "item_type": 0,
         "hide_low_sample": 0, "sort_metric": 1, "sort_order": 2,
@@ -50,7 +51,7 @@ def items(version, champion_id, augment_id=255):
     rows = []
     for s in recs:
         item, wr, share, games = int(s[0]), float(s[1]) / 100, float(s[2]) / 100, int(s[3])
-        if share >= MIN_SHARE and games >= MIN_GAMES:
+        if share >= min_share and games >= MIN_GAMES:
             rows.append([item, round(share, 4), games, round(wr, 4)])
     rows.sort(key=lambda r: -r[1])
     return date, rows
@@ -237,6 +238,7 @@ def main():
     ap.add_argument("--version", default=None)
     ap.add_argument("--every", type=int, default=0, help="skip when this patch's file was fetched fewer than EVERY days ago")
     ap.add_argument("--raw", default=None, help="also save every list fetched (research; ~6 MB) to this path")
+    ap.add_argument("--ask-games", type=int, default=ASK_GAMES, help="ask for augments with this many games of the champion's too (for augment_item_points.py: 50000, about 12,000 calls)")
     ap.add_argument("--from-raw", default=None, help="rebuild the file from a --raw save instead of fetching")
     args = ap.parse_args()
     version = args.version or live_version()
@@ -246,7 +248,7 @@ def main():
     with open(os.path.join(HERE, "augment_perf", f"{version}.json"), encoding="utf-8") as f:
         perf = json.load(f)["champions"]
     asks = [(cid, 255) for cid in perf] + [
-        (cid, a) for cid, c in perf.items() for a, games, *_ in c["augments"] if games / c["games"] >= ASK_SHARE or games >= ASK_GAMES
+        (cid, a) for cid, c in perf.items() for a, games, *_ in c["augments"] if games / c["games"] >= ASK_SHARE or games >= args.ask_games
     ]
     if args.from_raw:
         with open(args.from_raw, encoding="utf-8") as f:

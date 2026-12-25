@@ -2593,6 +2593,108 @@ html[data-device="mobile"] .site-header-inner {
   cursor: pointer;
 }
 
+/* Type-to-pick box (components/TypePick.tsx): the Augment items picker. The list opens under the box. */
+.ai-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+}
+.type-pick {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: 16rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.type-pick input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 500 0.875rem var(--mono);
+}
+.type-pick input {
+  padding-right: 1.6rem;
+}
+.type-pick.has-icon input {
+  padding-left: 2rem;
+}
+/* The same down arrow as the patch dropdown: the box opens a list. */
+.type-pick::after {
+  content: "▾";
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+.type-pick-icon {
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.type-pick input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.type-pick ul {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 18rem;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.type-pick ul[hidden] {
+  display: none;
+}
+.type-pick li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  color: var(--fg);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.type-pick li img {
+  flex: none;
+  border-radius: 50%;
+}
+.type-pick li[data-current] {
+  font-weight: 600;
+}
+.type-pick li:hover,
+.type-pick li[aria-selected="true"] {
+  background: var(--accent-soft);
+}
+.type-pick li.none {
+  color: var(--muted);
+  cursor: default;
+}
+.type-pick li.none:hover {
+  background: none;
+}
+
 .patch-pick summary::-webkit-details-marker {
   display: none;
 }
@@ -6312,6 +6414,9 @@ html[dir="rtl"] .rank-v {
   textarea {
     font-size: max(16px, 1em);
   }
+  .type-pick input {
+    font-size: 16px;
+  }
   .footer-links a,
   .champ-steps a,
   .champ-hero-links a,
@@ -6327,6 +6432,8 @@ html[dir="rtl"] .rank-v {
   .patch-pick-presets button,
   .patch-pick summary,
   .ai-pick select,
+  .type-pick input,
+  .type-pick li,
   .patch-bracket select,
   .data-table.fit > .table-tools > * {
     min-height: 44px;
@@ -8188,6 +8295,11 @@ html[data-touch-tip] [data-tip]::after {
       mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
       animation: tab-row-fade linear both;
       animation-timeline: scroll(self inline);
+    }
+    /* A mask also clips the More list, which is fixed but still a child of the row: without this the button opened
+       nothing on a narrow window. The fade goes while the list is open. */
+    .nav:has(.nav-menu) {
+      mask-image: none;
     }
   }
 }

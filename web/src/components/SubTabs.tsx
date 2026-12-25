@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { buzz } from "@/lib/haptics";
 import { setParams } from "@/lib/url-state";
+import { tabIndexFor, tabListKeys } from "@/lib/tab-keys";
 import { useT } from "./I18n";
 
 // In-page tabs. Panels are rendered on the server and this only switches which is visible,
@@ -91,7 +92,7 @@ export default function SubTabs({
       <Suspense fallback={null}>
         <UrlTab param={param} />
       </Suspense>
-      <div className="subtab-list" role="tablist" ref={list}>
+      <div className="subtab-list" role="tablist" ref={list} onKeyDown={(e) => tabListKeys(e)}>
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -99,6 +100,7 @@ export default function SubTabs({
             role="tab"
             id={`tab-${t.id}`}
             aria-selected={active === t.id}
+            tabIndex={tabIndexFor(active === t.id)}
             aria-controls={`panel-${t.id}`}
             onClick={() => choose(t)}
           >
