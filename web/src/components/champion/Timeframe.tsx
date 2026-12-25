@@ -321,6 +321,7 @@ export function TfPerf({ alias, patches, matches, children }: Common) {
  *  glance row and their tables below show them (sweep 2026-12-06: the tiles here repeated both). */
 export function TfCard({ alias, patches, matches, children }: Common) {
   const s = useRangeStats(alias, patches, matches);
+  const pick = usePick();
   const load = useMemo(() => () => loadHist(alias), [alias]);
   const hist = useLoaded<HistFile>(s.picked ? load : null);
   const card = useMemo(() => {
@@ -330,8 +331,20 @@ export function TfCard({ alias, patches, matches, children }: Common) {
   if (!s.picked) return <>{children}</>;
   if (!hist || !s.ready) return <section className="cp-game" aria-label="Build for your game"><div className="cp-best"><Loading /></div></section>;
   const info = hist === "error" ? {} : hist.items;
+  // Saved patches have one card for all builds, so a build picked from the tabs (?build=ap) gives way to it: say so
+  // rather than swap it silently (Nico 2026-12-25). Back on the live patch the tabs reopen that build.
+  const chosen = getParam("build");
   return (
     <section className="cp-game" aria-label="Build for your game">
+      {chosen && (
+        <p className="cp-empty-line cp-tf-build-note" role="status">
+          <T ns="champions">
+            {pick.kind === "all"
+              ? "All time isn't split by build, so this card shows every build together."
+              : "Past patches aren't split by build, so this card shows every build together."}
+          </T>
+        </p>
+      )}
       {!card ? (
         <div className="cp-best cp-best-wide">
           <p className="cp-empty-line">
