@@ -3,7 +3,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, itemId, itemRules, ownedId, mustHave, RULES, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, itemId, itemRules, ownedId, itemWorth, RULES, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 
 // Engine regression suite (2026-11-25): every champion plays a seeded game (augments from its own pool, buys from its
 // own path with off-path detours, random enemies and allies), and every plan along the way must keep the engine's
@@ -149,19 +149,27 @@ describe("engine regression suite (every champion, seeded games)", () => {
     expect(kinds.size).toBeGreaterThan(0);
   }, 120_000);
 
-  it("an augment never pushes a must-have item out of the core", async () => {
+  // Until 2026-12-25 this suite checked that no augment moved an item most players keep (mustHave) out of the core. How
+  // many keep it doesn't say it's worth more, so the promise is now about worth: what an augment pulls or rushes to Next
+  // is never worth less to the champion, with the augments held, than the item it moved ahead of (augmentRealGate).
+  it("an augment never moves a worse item to Next", async () => {
     const { steps } = await games();
+    let moved = 0;
     for (const { input, out } of steps) {
-      if (!input.taken.length || out.switched) continue;
-      const must = mustHave(input.game.champ);
-      const before = plan({ ...input, taken: [] });
-      const coreBefore = before.path.slice(0, before.coreLen).map((x) => itemId(x.icon)).filter((i) => must.has(i));
-      const coreNow = new Set(out.path.slice(0, out.coreLen).map((x) => itemId(x.icon)));
-      // a must-have still in the path and not yet bought stays in the core (pathOrder may reorder inside it; owned items keep their slot)
-      const pathNow = new Set(out.path.map((x) => itemId(x.icon)));
-      const owned = new Set(input.game.items.map((x) => x % 10000));
-      for (const i of coreBefore) if (pathNow.has(i) && !owned.has(i)) expect(coreNow.has(i), `${input.game.champ} items ${input.game.items} taken ${input.taken}: must-have ${i} left the core; before ${before.path.map((x) => itemId(x.icon))}/${before.coreLen} now ${[...pathNow]}/${out.coreLen} rules ${out.rules}`).toBe(true);
+      if (!input.taken.length || out.switched || !out.next[0]) continue;
+      RULES.augmentShift.on = false;
+      let base: Plan;
+      try { base = plan(input); } finally { RULES.augmentShift.on = true; }
+      const now = itemId(out.next[0].icon), was = base.next[0] ? itemId(base.next[0].icon) : now;
+      // only where the pull alone changed the order: same six items, both still to buy
+      const six = (p: Plan) => p.path.map((x) => ownedId(itemId(x.icon))).sort().join();
+      if (now === was || six(base) !== six(out)) continue;
+      const [a, b] = [now, was].map((i) => itemWorth(input.game.champ, input.taken, i));
+      if (a === null || b === null) continue;
+      moved++;
+      expect(a, `${input.game.champ} items ${input.game.items} taken ${input.taken}: ${now} ahead of ${was}; rules ${out.rules}`).toBeGreaterThanOrEqual(b);
     }
+    expect(moved).toBeGreaterThan(0);
   }, 120_000);
 
   it("gold alone never changes the path (only tips)", async () => {

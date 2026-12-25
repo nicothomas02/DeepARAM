@@ -3,7 +3,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, bootsCost, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, bootsCost, itemWorth, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
 import augmentShift from "@/data/augment-item-shift.json";
 
@@ -299,6 +299,7 @@ describe("a finished quest", () => {
     const reward: Record<number, number> = { 1156: 228002, 1361: 223069, 2141: 226668 };
     let seen = 0;
     for (const c of champs) for (const [aug, req] of Object.entries(QUEST_ITEMS)) {
+      if (!reward[Number(aug)]) continue; // Steel Your Heart converts nothing: Heartsteel stays
       const game: GameState = { champ: c.id, items: [reward[Number(aug)]], level: 14, t: 900, gold: 3000, enemies: [] };
       const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [Number(aug)] });
       const open = [...out.next, ...out.swaps.map((s) => s.item)].map((x) => ownedId(itemId(x.icon)));
@@ -375,14 +376,17 @@ describe("crit items need the crit style (kitFit)", () => {
   }, 300_000);
 });
 
-describe("an augment's swap keeps what another augment calls for (swapKeepsPulled)", () => {
-  // Real replay 2026-11-28: Shen with Armored Impact (Thornmail, 64% of holders vs 30% without) and Tank Engine,
-  // holding Bramble Vest, lost Thornmail to an estimated Jak'Sho swap that took the last open slot.
-  it("an augment swap never replaces a confirmed pair item of an augment you took", async () => {
+describe("an augment's swap keeps what another augment needs (questItems)", () => {
+  // Real replay 2026-11-28: Shen with Armored Impact and Tank Engine lost Thornmail to an estimated Jak'Sho swap that took
+  // the last open slot. Since 2026-12-25 a pair item most holders build gives way only to one that's worth more to the
+  // champion with the augments held (itemWorth), or keeps its place where the champion's own holders adopt it
+  // (holderItems); an item the augment's own text requires (Steel Your Heart's Heartsteel) never gives way.
+  it("an augment swap never replaces an item another augment requires, nor its confirmed pair for a worse one", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
     const pairs = AUGMENT_ITEMS.filter((x) => x.rate >= 0.5 && x.rate - x.base >= 0.2);
     let seen = 0;
+    const worse: string[] = [];
     for (const c of champs) {
       const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
       const pool = (ck ? picks.champions[ck] : []).map((x) => x[0]);
@@ -398,12 +402,18 @@ describe("an augment's swap keeps what another augment calls for (swapKeepsPulle
             const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items, level: 10, t: 600, gold: 0 }, taken });
             for (const s of out.swaps) if (s.kind === "augment" && s.replaces) {
               seen++;
-              expect(ownedId(itemId(s.replaces.icon)), `${c.id} taken ${taken} items ${items}: ${itemId(s.item.icon)} replaced the ${p.augment} pair item`).not.toBe(ownedId(p.item));
+              const out0 = ownedId(itemId(s.replaces.icon)), at = `${c.id} taken ${taken} items ${items}: ${itemId(s.item.icon)} replaced the ${p.augment} pair item`;
+              expect(QUEST_ITEMS[p.augment] ?? [], at).not.toContain(out0);
+              if (out0 !== ownedId(p.item)) continue;
+              const [mine, theirs] = [itemId(s.item.icon), p.item].map((i) => itemWorth(c.id, taken, i));
+              if (mine !== null && theirs !== null && mine < theirs) worse.push(at);
             }
           }
         }
       }
     }
     expect(seen).toBeGreaterThan(50);
+    // the last open slot decides, not the worth (tested 2026-12-25: choosing by worth here did worse), so it's rare, not never
+    expect(worse.length / seen, worse.slice(0, 5).join("\n")).toBeLessThan(0.002);
   }, 300_000);
 });

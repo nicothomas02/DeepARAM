@@ -460,7 +460,10 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     const vs = E.AUGMENT_OPENS["1118"]?.nami?.vs;
     const vsName = (await get()).k.recipes[vs!][0];
     expect(withIt.indexOf("Rite of Ruin")).toBeLessThanOrEqual(without.indexOf(vsName));
-    expect(withIt).toContain(vsName);
+    // already planned: they trade places. Not planned: it takes the place of the item it beats (Nami since 2026-12-25;
+    // Whispering Circlet had kept its place only because most players hold it at game end)
+    if (without.includes("Rite of Ruin")) expect(withIt).toContain(vsName);
+    else expect(withIt).not.toContain(vsName);
   }, 120_000);
 
   it("is a switch", async () => {
@@ -574,10 +577,7 @@ describe("Ethereal Weapon's Lich Bane: never on tanks, after the core on AP cham
     const l = await ids("Lux", [3158, 1058], [2100, 1318, EW], 11);
     const at = l.ids.indexOf(3100);
     expect(at).toBeGreaterThanOrEqual(0);
-    // after the core, or the core grew past it only to hold must-haves (mustCore with an augment: Rabadon's became a
-    // must-have for Lux on 16.23 + 16.24, held by 64% at game end)
-    const must = new Set((await import("@/data/core-strictness.json")).default.champions.Lux.must as number[]);
-    expect(at >= l.out.coreLen || l.ids.slice(at + 1, l.out.coreLen).every((i) => must.has(i))).toBe(true);
+    expect(at).toBeGreaterThanOrEqual(l.out.coreLen);
     expect(l.out.rules).toContain("converterLater");
   });
   it("both are switches: tankConverter off, Lich Bane can come back on Braum; converterLater off, Lux has none", async () => {
@@ -636,31 +636,21 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   it("Leona, Gnar, Shen and Braum build Thornmail with it", { timeout: 60000 }, async () => {
     for (const c of ["Leona", "Gnar", "Shen", "Braum"]) expect(await ids(c), c).toContain(THORNMAIL);
   });
-  it("Armored Impact's own lean-in item (Jak'Sho) doesn't keep its confirmed pair out (swapOwnAugment)", { timeout: 60000 }, async () => {
+  it("Armored Impact's own lean-in item (Jak'Sho) doesn't keep its confirmed pair out (holderItems)", { timeout: 60000 }, async () => {
     const { champs, picks, k, fit } = await get();
-    // Which tank's card shows it moves with the stats: Leona until the 2026-12-12 archive refresh, then Braum until the
-    // 2026-12-18 stats (his card now builds Thornmail with these four either way). So check a few tanks: the rule never
-    // takes Thornmail away, and on at least one of them it is what brings it in (in place of Jak'Sho).
-    const tanks = ["Braum", "Alistar", "Nautilus", "Rell", "Chogath", "Malphite"];
-    const run = (champ: string) => {
+    // Tanks four items in: one of the two armor items Armored Impact's holders build (Thornmail, Randuin's Omen) is planned.
+    // Until 2026-12-25 a second rule on the swap itself (swapOwnAugment) did this too; no recorded game needed it.
+    let thorn = 0;
+    for (const champ of ["Braum", "Alistar", "Nautilus", "Rell", "Chogath", "Malphite"]) {
       const c = champs.find((x) => x.id === champ)!;
       const game = { champ, items: [3084, 3083, 2502, 3047], level: 12, t: 600 };
-      return E.plan({ champ: c, kinds: k, picks, fit, game, taken: [ARMORED, 1404, 1375] }).path.map((x) => E.itemId(x.icon));
-    };
-    // swapOwnAugment on its own: holderItems brings Thornmail itself where Armored Impact's holders build it (70% of
-    // these tanks' holders, real games)
-    E.RULES.holderItems.on = false;
-    let on: boolean[], off: boolean[];
-    try {
-      on = tanks.map((c) => run(c).includes(THORNMAIL));
-      E.RULES.swapOwnAugment.on = false;
-      off = tanks.map((c) => run(c).includes(THORNMAIL));
-    } finally {
-      E.RULES.swapOwnAugment.on = true;
-      E.RULES.holderItems.on = true;
+      const out = E.plan({ champ: c, kinds: k, picks, fit, game, taken: [ARMORED, 1404, 1375] });
+      const path = out.path.map((x) => E.itemId(x.icon));
+      // or Armored Impact's other proven armor item, worth more there (Alistar, Nautilus, Rell, Cho'Gath: Randuin's Omen)
+      expect(path.includes(THORNMAIL) || path.includes(3143), `${champ} ${path}`).toBe(true);
+      if (path.includes(THORNMAIL)) thorn++;
     }
-    tanks.forEach((c, i) => { if (off[i]) expect(on[i], c).toBe(true); });
-    expect(tanks.filter((_, i) => on[i] && !off[i]).length).toBeGreaterThan(0);
+    expect(thorn).toBeGreaterThan(0);
   });
   it("...but the augment's confirmed pair still isn't swapped out for its estimated pull (Taric keeps Thornmail)", { timeout: 60000 }, async () => {
     const { champs, picks, k, fit } = await get();

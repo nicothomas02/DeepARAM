@@ -804,7 +804,7 @@ StrMap<std::string> dead_kinds(const Ids& taken) {
 const Ids* quest_items(double augment) {
   static const NumMap<Ids> m = [] {
     NumMap<Ids> x;
-    x.set(2141, {3074, 6698, 3748}); x.set(1361, {3068, 6664}); x.set(1156, {3089, 3157});
+    x.set(2141, {3074, 6698, 3748}); x.set(1361, {3068, 6664}); x.set(1156, {3089, 3157}); x.set(1152, {3084});
     return x;
   }();
   return m.find(augment);
@@ -1834,7 +1834,6 @@ const Val& CORE_STRICTNESS() {
 }
 
 NumSet must_have(const std::string& champ) {
-  if (!rule("mustCore")) return {};
   std::optional<std::string> key = key_in(CORE_STRICTNESS(), champ);
   if (!key) {
     for (const auto& c : CORE_STRICTNESS().keys()) if (champ_key(c) == champ_key(champ)) { key = c; break; }

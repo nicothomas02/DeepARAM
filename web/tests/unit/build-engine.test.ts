@@ -73,6 +73,7 @@ import {
   shiftOf,
   breakpoints,
   mustHave,
+  itemWorth,
   AUGMENT_SHIFT,
   CONVERTERS,
   LEAN_IN,
@@ -844,7 +845,11 @@ describe("build engine", () => {
     // swap, which augmentItemsEarly then keeps out of the core: holders don't build Trinity earlier.)
     for (const c of ["Syndra", "Orianna", "Evelynn"]) {
       const p = run(c, [1996]);
-      expect(UPGRADES[1996], `${c} ${p.rules} ${ids(p.path)}`).toContain(ids(p.next)[0]);
+      // Next is the Spellblade item, or one worth more to her with the augment (itemWorth, 2026-12-25: Orianna's Rod of
+      // Ages), and then it comes right after
+      const at = ids(p.next).findIndex((i) => UPGRADES[1996].includes(i));
+      expect(at, `${c} ${p.rules} ${ids(p.path)}`).toBeGreaterThanOrEqual(0);
+      if (at > 0) expect(itemWorth(c, [1996], ids(p.next)[0])!, c).toBeGreaterThan(itemWorth(c, [1996], ids(p.next)[at])!);
       expect(p.rules, c).toContain("upgradeTiming");
       expect(run(c, []).rules, c).not.toContain("upgradeTiming");
     }
@@ -893,7 +898,7 @@ describe("build engine", () => {
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const ori = champs.find((x) => x.id === "Orianna")!;
     const run = (taken: number[], items: number[] = []) => plan({ champ: ori, kinds: k, picks: p0, fit: null, game: { champ: "Orianna", items }, taken });
-    // the core plus the place right after it (mustCore: a converter item goes there when every core item is a must-have)
+    // the core plus the places right after it
     const core = (taken: number[]) => { const p = run(taken); return p.path.slice(0, p.coreLen + 2).map((x) => itemId(x.icon)); };
     // Ethereal Weapon: the simulator gives Lich Bane nothing (Spellblade isn't on-hit; converterTiming), so the converter
     // doesn't add it; Orianna still gets it from what real holders build (With Ethereal Weapon, 26% of mages build Lich
@@ -910,10 +915,10 @@ describe("build engine", () => {
     const ad = run([1205]);
     expect(ad.rules).toContain("simConverterSlot");
     expect(core([1205])).toContain(3004);
-    // the simulator's slot, counted after a Rod of Ages that firstBuys puts first (since 2026-12-11 Orianna's card opens
-    // with Rod of Ages, a card slot swap over Luden's Echo: Nico's card "Swap when real + sim agree")
+    // the simulator's slot, Rod of Ages counted (Orianna's card opens with it since 2026-12-11; until 2026-12-25 items
+    // most players keep held their core places, which pushed Manamune one slot later)
     const adLegs = ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).map((x) => itemId(x.icon) % 10000);
-    expect(adLegs.indexOf(3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot! + (adLegs[0] === 6657 ? 1 : 0));
+    expect(adLegs.indexOf(3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot!);
     RULES.simConverterSlot.on = false;
     try {
       // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28)
@@ -982,7 +987,7 @@ describe("build engine", () => {
     expect(p.rules).toContain("tankConverter");
   }, 60_000);
 
-  it("a high-health team gets the champion's own %-health counter even unfiled, with a slot once all is core (hpCounters, swapCoreFallback: Lux)", async () => {
+  it("a high-health team gets the champion's own %-health counter even unfiled, with a slot (hpCounters: Lux)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     // Nico's Lux game 2026-12-06: Blackfire bought first (all core after that), enemy health ~36% over a typical team
@@ -996,23 +1001,42 @@ describe("build engine", () => {
     try { p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] }); } finally { RULES.enemyAnswers.on = true; }
     expect(p.swaps.some((w) => itemId(w.item.icon) % 10000 === 6653 && w.kind === "proven" && w.replaces)).toBe(true);
     expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
-    expect(p.rules).toContain("swapCoreFallback");
   }, 60_000);
 
-  it("an off-path buy pushes out the unbought item players finish least, not just the last one (ownedDropLeast: Lux)", async () => {
+  it("a counter still gets a slot once the whole path is core (swapCoreFallback, every champion three items in)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
-    // archive replay 2026-12-07 (engine 1.4.88): five items owned, the path's last place went to Blackfire Torch and
-    // Shadowflame (bought next in the real game, and in far more Lux games) was dropped
+    const e = (champ: string, items: number[]) => ({ champ, items, level: 15 });
+    const enemies = [e("Ornn", [3084, 3047, 3075, 3083]), e("Syndra", [6655, 3020, 4645, 3089]), e("Jinx", [3032, 3006, 3031, 3085]), e("Nautilus", [3084, 3111, 2502]), e("Soraka", [6617, 3158, 3504])];
+    let seen = 0;
+    for (const c of champs) {
+      // three legendaries the path didn't plan first: its own later items
+      const own = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [] }, taken: [] }).path.map((x) => itemId(x.icon) % 10000).filter((i) => !k.boots.includes(i));
+      const run = () => plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: own.slice(-3), level: 15, t: 900, enemies }, taken: [] });
+      const on = run();
+      if (!on.rules.includes("swapCoreFallback")) continue;
+      RULES.swapCoreFallback.on = false;
+      try { if (on.swaps.filter((s) => s.replaces).length > run().swaps.filter((s) => s.replaces).length) seen++; } finally { RULES.swapCoreFallback.on = true; }
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, 120_000);
+
+  it("an off-path buy pushes out the path's last unbought item, however many players finish the others (ownedOffPath: Lux)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // five items owned. Until 2026-12-25 the unbought item fewest players finish gave way (ownedDropLeast), which kept the
+    // most popular item, not the best one: on recorded games its buyers won 7.6 +- 4.2 points less than the other pick's
     const e = (champ: string, items: number[]) => ({ champ, items, level: 18 });
     const game = { champ: "Lux", items: [3118, 3020, 4628, 3089, 3135, 1058], level: 17, gold: 564, t: 1080, dead: false,
       allies: ["Yunara", "Chogath", "Evelynn", "Rakan"].map((c) => ({ champ: c, level: 17 })),
       enemies: [e("Karma", [6617, 3158, 6620, 2524, 4005, 6032]), e("Shaco", [2503, 3158, 6653, 3916, 3089, 1058]), e("Yone", [3184, 3006, 3153, 3031, 6665, 6333]),
         e("MissFortune", [6676, 3031, 6696, 3006, 3072]), e("Ryze", [3020, 6657, 3089, 123430, 4630])] };
     const p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [2008, 1390, 2018, 1388] });
-    expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(4645);
-    expect(p.next.map((x) => itemId(x.icon) % 10000)[0]).toBe(4645);
-    expect(p.rules).toContain("ownedDropLeast");
+    const path = p.path.map((x) => itemId(x.icon) % 10000);
+    expect(path).toHaveLength(6);
+    expect(path).toEqual(expect.arrayContaining([3118, 3020, 4628, 3089, 3135]));
+    expect(p.next.map((x) => itemId(x.icon) % 10000)).toEqual([path[5]]);
+    expect(p.rules).toContain("ownedOffPath");
   }, 60_000);
 
   it("a held converter swaps planned boots for boots it makes strictly better (converterBeats: Purist - Caster)", async () => {
@@ -1268,7 +1292,11 @@ describe("build engine", () => {
         const id = itemId(x.icon)!;
         if (![3004, 3042].includes(id) || own.has(id) || !p.path.slice(0, p.coreLen).includes(x)) continue;
         const slot = aug === 1205 ? CONVERTER_TIMING["1205"]?.[c.id.toLowerCase()]?.["3004"]?.slot : null;
-        if (!slot || j + 1 < slot) hits.push(`${c.id} ${aug}`);
+        // or a holders' swap to it that is worth at least the weakest other item left in the core (itemWorth, 2026-12-25)
+        const worth = (i: number) => itemWorth(c.id, [aug], i);
+        const others = p.path.slice(0, p.coreLen).map((y) => itemId(y.icon)!).filter((i) => i !== id).flatMap((i) => worth(i) ?? []);
+        const pays = p.swaps.some((s) => s.kind === "augment" && itemId(s.item.icon) === id) && (worth(id) ?? -99) >= Math.min(...others);
+        if (!pays && (!slot || j + 1 < slot)) hits.push(`${c.id} ${aug}`);
       }
     }
     expect(hits).toEqual([]);
@@ -1310,7 +1338,7 @@ describe("build engine", () => {
     expect(plan({ champ, kinds, picks, fit, game: game([]), taken: [] }).pointers).toEqual([]);
   });
 
-  it("an augment's item takes a flexible core place, never a must-have one (mustCore)", () => {
+  it("the items most of a champion's players keep are listed for the site's build cards (mustHave)", () => {
     const must = mustHave("Aphelios");
     expect([...must]).toEqual(expect.arrayContaining([6676, 3031]));
     expect(mustHave("Irelia").has(3153)).toBe(true);
