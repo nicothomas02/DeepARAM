@@ -45,6 +45,7 @@ import {
   situational,
   skillUp,
   slotCue,
+  destinyBoundPoints,
   masterworkPick,
   masterworkOrder,
   MASTERWORK_VALUE,
@@ -1064,6 +1065,17 @@ describe("build engine", () => {
     const first = p0.builds?.[alias]?.[0]?.[0];
     if (first) expect(rankAugments(p0, alias, [], { style: first }).every((r) => !r.styled)).toBe(true);
   }, 60_000);
+
+  it("Weapon of Destiny's card moves by the bound Legendary's points, and no other card does (destinyBound)", async () => {
+    const p0 = (await picksJSON()) as Picks;
+    const base = rankAugments(p0, "Zeri", []);
+    const bound = rankAugments(p0, "Zeri", [], { destinyBound: -4.8 });
+    const wod = (r: typeof base) => r.find((x) => x.id === WEAPON_OF_DESTINY)!;
+    expect(wod(base)).toBeDefined();
+    expect(wod(bound).score - wod(base).score).toBeCloseTo(-4.8, 6);
+    expect(wod(bound).bound).toBe(-4.8);
+    for (const a of base) if (a.id !== WEAPON_OF_DESTINY) expect(bound.find((r) => r.id === a.id)!.score).toBe(a.score);
+    }, 30_000);
 
   it("True Damage's Stat Anvils shift augment cards once the headliner is known (headlinerAnvils)", async () => {
     const p0 = (await picksJSON()) as Picks;
@@ -2898,6 +2910,21 @@ describe("slotFirst", () => {
     // slotAlways: while Weapon of Destiny can still come (not taken, under two augments), its item stays the pick.
     expect(slotCue(g({}), [], path, 3031, kinds, name)).toMatchObject({ item: 3031, estimated: true });
     expect(slotCue(g({}), [1, 2], path, 3094, kinds, name)).toMatchObject({ item: 3031 });
+    // K/DA's extra screen between the 2nd and 3rd can still offer it (Nico 2026-12-24, his K/DA Zeri game)
+    expect(slotCue(g({ headliner: "K/DA" }), [1, 2], path, 3031, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining(`#${WEAPON_OF_DESTINY}`) });
+    expect(slotCue(g({}), [1, 2], path, 3031, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining(`#${KING_ME}`) });
+    expect(slotCue(g({ headliner: "K/DA" }), [1, 2, 3], path, 3031, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining(`#${KING_ME}`) });
+  });
+
+  it("destinyBound: Weapon of Destiny's offer moves by the bound Legendary's real lift as the champion's Weapon", () => {
+    const lift = { destinyLift: { "3031": 2.5, "3094": -4 } };
+    // the first finished Legendary in slot order binds; boots and parts don't count
+    expect(destinyBoundPoints(lift, [3006, 3094, 3031], kinds)).toBe(-4);
+    expect(destinyBoundPoints(lift, [1036, 3031, 3094], kinds)).toBe(2.5);
+    // none finished (the Weapon is still yours to pick) or no data for the item: no change
+    expect(destinyBoundPoints(lift, [3006, 1036], kinds)).toBe(0);
+    expect(destinyBoundPoints(lift, [3036], kinds)).toBe(0);
+    expect(destinyBoundPoints(null, [3094], kinds)).toBe(0);
   });
 
   it("King Me and an ally Ornn at 13-17: your earliest path item goes to slot 1 (estimated)", () => {

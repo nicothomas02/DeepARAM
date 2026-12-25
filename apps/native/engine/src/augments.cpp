@@ -597,7 +597,9 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
     const double anvils = rule("headlinerAnvils") && headliner_key(opts.get("headliner")) == "truedamage"
                               ? data("headliner-anvils").get("true_damage").get(id).num_or(0)
                               : 0;
-    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled + anvils;
+    // destinyBound: Weapon of Destiny's points for the Legendary it would bind (the app works them out: destinyBoundPoints)
+    const double bound = rule("destinyBound") && id == WEAPON_OF_DESTINY ? opts.get("destinyBound").num_or(0) : 0;
+    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled + anvils + bound;
     const Val conflict = augment_conflict(picks, taken, id);
     Val row = Val::obj({{"id", Val(id)},
                         {"score", Val(base_score + potential)},
@@ -609,6 +611,7 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
     if (bonus != 0 && !std::isnan(bonus)) row.set("held", Val(bonus));
     if (styled != 0 && !std::isnan(styled)) row.set("styled", Val(styled));
     if (anvils != 0 && !std::isnan(anvils)) row.set("anvils", Val(anvils));
+    if (bound != 0 && !std::isnan(bound)) row.set("bound", Val(bound));
     if (conflict.truthy()) row.set("conflict", conflict);
     ranked.push_back(row);
   }
