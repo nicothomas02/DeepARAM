@@ -669,6 +669,29 @@ test("the patch list closes on Escape and after a preset", async ({ page }) => {
   await expect(tiers).not.toHaveAttribute("open");
 });
 
+// Picking All time on a champion page swapped a chosen build (?build=ap) for the one card of every build without a
+// word: a line says so now, and the live patch reopens the chosen build.
+test("All time says it isn't split by build when a build was picked", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const other = page.locator('.cp-style-tablist [role="tab"][aria-selected="false"]:visible').first();
+  await other.click();
+  await expect(page).toHaveURL(/build=/);
+  const key = new URL(page.url()).searchParams.get("build");
+  const list = page.locator(".cp-tf-pick details");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: "All time" }).click();
+  await expect(page.locator(".cp-tf-build-note")).toHaveText("All time isn't split by build, so this card shows every build together.");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: /Default/ }).click();
+  await expect(page.locator(".cp-tf-build-note")).toHaveCount(0);
+  await expect(page.locator(`.cp-style-tablist [role="tab"][aria-selected="true"]`)).toHaveAttribute("id", `build-tab-${key}`);
+  expect(new URL(page.url()).searchParams.get("build")).toBe(key);
+  // Without a picked build the card needs no such line.
+  await page.goto("/champions/Zeri?tf=all");
+  await expect(page.locator(".cp-game .cp-best-augs .cp-named").first()).toBeVisible();
+  await expect(page.locator(".cp-tf-build-note")).toHaveCount(0);
+});
+
 // Nico 2026-12-11 ("remove situational items, maybe incorporate augment icon hover on all items section for ones to
 // note"): an All items tile whose item an augment calls for carries that augment's icon in its corner, and one an enemy
 // lineup calls for a glyph; each names its reason on hover, focus or tap. And the summoner spell pair sits in the header card's
