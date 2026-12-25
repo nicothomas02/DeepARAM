@@ -3309,6 +3309,35 @@ void PlanRun::swap_list() {
   for (const Val& x : candidates) if (!boosted(x) && hlForced(x)) ordered.push_back(x);
   for (const Val& x : candidates) if (!boosted(x) && !hlForced(x)) ordered.push_back(x);
   double bootsHeld = 0;
+  // augmentSwapType (TS rule text): the build's damage type from its finished items, owned and planned. Checked before a
+  // swap takes a slot or claims its target, so a rejected one frees both for the counters after it.
+  auto pureType = [&](double i) -> int { const bool ap = tag(i, "ap"), ad = tag(i, "ad"); return ap && !ad ? 1 : ad && !ap ? 2 : 0; };
+  int pathType = 0;
+  {
+    NumSet seen;
+    double nAp = 0, nAd = 0;
+    auto count = [&](double i) {
+      if (seen.has(i)) return;
+      seen.add(i);
+      if (!(cost(i) >= 2000 && !bootIds.has(i))) return;
+      const int t = pureType(i);
+      if (t == 1) nAp++;
+      if (t == 2) nAd++;
+    };
+    for (const Val& p : path) count(owned_id(iid(p)));
+    for (double i : owned.list()) count(i);
+    pathType = nAp >= 2 && nAp > 2 * nAd ? 1 : nAd >= 2 && nAd > 2 * nAp ? 2 : 0;  // a clear type only
+  }
+  bool converts = false;
+  for (double a : taken) if (SWAP_TYPE_CONVERTERS.has(a)) converts = true;
+  auto typeOff = [&](double id) {
+    if (!(rule("augmentSwapType") && k.truthy() && !converts && pathType)) return false;
+    const int t = pureType(owned_id(id));
+    return t && t != pathType;
+  };
+  double offType = 0;
+  // augmentSwapType: off-type options hold no slot, so they reserve no limit group either
+  std::vector<double> offIds;
   for (const Val& it : ordered) {
     const double id = iid(it);
     // never alongside an item you own that it can't be owned with
@@ -3322,7 +3351,11 @@ void PlanRun::swap_list() {
     // never two swaps of one limit group
     {
       bool c = false;
-      for (const Val& x : swaps) if (rules.clash(iid(x.get("item")), id)) { c = true; break; }
+      for (const Val& x : swaps) {
+        const double xi = iid(x.get("item"));
+        if (std::find(offIds.begin(), offIds.end(), xi) != offIds.end()) continue;
+        if (rules.clash(xi, id)) { c = true; break; }
+      }
       if (c) continue;
     }
     // Mercury's Treads never takes the place of boots an augment called for
@@ -3382,7 +3415,20 @@ void PlanRun::swap_list() {
     }
     // the boots keep their swap slot: a freed slot would let a second defensive item replace a damage legendary
     if (bootsLoss) { applied("bootsTradeoff"); bootsHeld = 1; }
-    if (!bootsLoss && (isAug || proven || kit) && swaps.size() + bootsHeld < 2) {
+    // an augment's item of the other damage type stays an option with no slot, taking neither a swap slot nor a target
+    if (!bootsLoss && isAug && typeOff(id) && swaps.size() - offType + bootsHeld < 2) {
+      swaps.push_back(Val::obj({{"item", it},
+                                {"replaces", Val::null()},
+                                {"at", Val(-1.0)},
+                                {"why", it.get("why")},
+                                {"kind", Val("augment")},
+                                {"label", Val(situation_label(it.get("when")))}}));
+      offType++;
+      offIds.push_back(id);
+      applied("augmentSwapType");
+      continue;
+    }
+    if (!bootsLoss && (isAug || proven || kit) && swaps.size() - offType + bootsHeld < 2) {
       Ids by;
       for (const Val& a : each(it.get("augments"))) by.push_back(a.num());
       const Val r = target(id, claimed, isAug && !proven && !kit, by);

@@ -654,6 +654,11 @@
   "on": true,
   "why": "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)."
  },
+ "augmentSwapType": {
+  "source": "data",
+  "on": true,
+  "why": "An augment's item swap goes into the path only when its damage type fits the build being planned: an AD-only item stays out of a build whose finished items (owned and planned) are clearly AP (two or more AP-only legendaries, more than twice the AD-only ones), and the other way round; a tank build with one Blackfire Torch or Overlord's Bloodmail has no clear type, unless ADAPt or escAPADe converts one type into the other. It stays an option with no slot. The augment -> item patterns are measured on the champion's usual type, so a held augment that switched the build (holderStyle, augmentTypeSwitch) or owned items of the other type made them misfit: Ashe with Archmage and Dual Wield got Blade of the Ruined King and Kraken Slayer in place of Rabadon's and Cryptbloom, and with Upgrade Infinity Edge got Infinity Edge and Bloodthirster. Real games (AramHex 16.23 and 16.24, same holders): Archmage holders who build those items do 15 to 18 points worse than with their usual items on both patches, Eureka holders 6 to 7 points worse (research/top-champ-findings/2026-12-24/two-augments)."
+ },
  "swapsInPath": {
   "source": "data",
   "on": true,

@@ -124,6 +124,7 @@ var DeepEngine = (() => {
     STYLE_SHARE: () => STYLE_SHARE,
     STYLE_TYPE: () => STYLE_TYPE,
     SUSTAIN_ITEMS: () => SUSTAIN_ITEMS,
+    SWAP_TYPE_CONVERTERS: () => SWAP_TYPE_CONVERTERS,
     TEAR_ITEMS: () => TEAR_ITEMS,
     TEAR_OF_THE_GODDESS: () => TEAR_OF_THE_GODDESS,
     TIER_ODDS: () => TIER_ODDS,
@@ -38743,7 +38744,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.157";
+  var ENGINE_VERSION = "1.4.158";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -38752,6 +38753,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var SKIPPED_RESCORE_SLOT = 4;
   var CONSUMABLES = /* @__PURE__ */ new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
   var ADAPT = 1205;
+  var SWAP_TYPE_CONVERTERS = /* @__PURE__ */ new Set([1205, 1206, 205, 206]);
   var NO_MANA_NO_PROBLEM = 3059;
   var SIM_SLOT_AUGMENTS = /* @__PURE__ */ new Set([ADAPT, NO_MANA_NO_PROBLEM]);
   var RULES = {
@@ -38888,6 +38890,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     opensRealGate: { source: "data", on: true, why: "Real games decide an item a held augment opens (augmentOpens: the simulator's flip from a clear loss to a clear win). Nico 2026-12-11: the simulator never overrides clear real data without his OK; 2026-12-24 again: 'remember to prioritize data over simulator'. Where this patch's champion x augment list exists (web/src/data/holder-opens.json, data/cn/augment_items.py holder_opens()), its holders decide: the opening stays when they build the item 5+ points more than the champion's players without the augment and it wins no more than half a point under the item it replaces among them (both with 300+ games); it goes when they build it no more than a point over usual, or it wins a point under that item; in between, or without a list, a Projected opening (simulator only) gives way where the champion's real games clearly favour the item it was measured against (real lead past twice the combined standard error, the augmentRealGate bar). Lists name the item you buy, so a turned form is read as it (Muramana as Manamune). Of 999 openings, 510 have a list: holders back 216, contradict 213 (Corki with Juiced: Manamune 49% of holders vs 21% usual, so his Muramana opening stays). Zeri 12-24: Juiced's Projected Muramana replaced Runaan's Hurricane at the 2nd item (no Zeri x Juiced list; Runaan's +1.6 +- 0.14 vs Manamune -1.2 +- 1.06 on Zeri's real games). Nico's own calls stay, and a %-health item vs a team past its health breakpoint still opens (hpCounters: the champion's real lead averages over all teams). Estimated where the simulator is the only evidence." },
     augmentRealGate: { source: "data", on: true, why: "Real games decide an augment's item adds, not how holders build (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; card 2026-12-10, 'Real-games gate'). With the champion's own real lead per item (item-real-lead.json, as dataVeto; the archive's augment x item win shifts don't replicate between halves of the games, research/rule-audit/aug_win_shift.py, so the champion's lead is the real evidence until the simulator's augment shift joins it): (1) an item an augment's holders buy earlier (augmentShift) or rush (augmentRush, not the simulator's rush) gives way at Next when the item it moved behind leads it by more than twice their combined standard error; (2) an item a lean-in augment adds takes its core place without the holders' early bar (augmentItemsEarly) when it leads the planned next item that way; (3) kitFit's own-builds and damage-type lists give way to the real lead where the item has one (300+ games on the champion): not clearly below the champion's average item passes, clearly below fails; mana, Tear and ranged-only facts stay. Exempt: a build an augment switched to another style (Wooglet's Shen as an enchanter: the champion's real leads are mostly its usual style's games), converter style switches (converterItems, converterTiming: converterRealFlip has its own real check), an augment's confirmed pair item (Steel Your Heart -> Heartsteel), Upgrade augments, quests, Weapon of Destiny and items with no real row (Mayhem-only, augment-unlocked). Replay of 37,596 archived moments (research/rule-audit/aug_real_gate.py): players who bought the gate's pick won +11.7 +- 4.8 pts more than those who bought augmentItemsEarly's, +11.0 +- 8.8 vs augmentShift's, +10.6 +- 12 vs kitFit's." },
     dataVeto: { source: "data", on: true, why: "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)." },
+    augmentSwapType: { source: "data", on: true, why: "An augment's item swap goes into the path only when its damage type fits the build being planned: an AD-only item stays out of a build whose finished items (owned and planned) are clearly AP (two or more AP-only legendaries, more than twice the AD-only ones), and the other way round; a tank build with one Blackfire Torch or Overlord's Bloodmail has no clear type, unless ADAPt or escAPADe converts one type into the other. It stays an option with no slot. The augment -> item patterns are measured on the champion's usual type, so a held augment that switched the build (holderStyle, augmentTypeSwitch) or owned items of the other type made them misfit: Ashe with Archmage and Dual Wield got Blade of the Ruined King and Kraken Slayer in place of Rabadon's and Cryptbloom, and with Upgrade Infinity Edge got Infinity Edge and Bloodthirster. Real games (AramHex 16.23 and 16.24, same holders): Archmage holders who build those items do 15 to 18 points worse than with their usual items on both patches, Eureka holders 6 to 7 points worse (research/top-champ-findings/2026-12-24/two-augments)." },
     swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot in the archive's purchase timelines, all ten players: the champion's own players where they bought it 30+ times, else buyers on champions whose players mostly build the style this path follows where 10+ bought it, else all champions with 30+ buyers; Nico 2026-12-11, no all-champion generalization where the champion's own data is enough; 2026-12-13, Xayah: Kaenic Rookern's all-champion slot, 3rd, is its tank buyers', crit champions' buyers take it 6th; leave-one-out 0.939 slots off vs 0.923 with the style's, data/estimates/item_slots.py), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
     swapOwnAugment: { source: "data", on: true, why: `swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: "Armored impact makes sense with thornmail".` },
     swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
@@ -41365,8 +41368,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         const t = k.items[String(i)] ?? [];
         return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
       };
-      const nAp = build.filter((x) => pureOf(itemId(x.icon)) === "ap").length, nAd = build.filter((x) => pureOf(itemId(x.icon)) === "ad").length;
-      const wrongType = did !== null && (pureOf(did) === "ap" && nAd > nAp || pureOf(did) === "ad" && nAp > nAd) && !taken.includes(ADAPT);
+      const nAp2 = build.filter((x) => pureOf(itemId(x.icon)) === "ap").length, nAd2 = build.filter((x) => pureOf(itemId(x.icon)) === "ad").length;
+      const wrongType = did !== null && (pureOf(did) === "ap" && nAd2 > nAp2 || pureOf(did) === "ad" && nAp2 > nAd2) && !taken.includes(ADAPT);
       if (!fin0 && did !== null && !wrongType && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
         const prefix = (build.find((it2) => it2.icon)?.icon ?? "").replace(/\d+\.png$/, "");
         const it = { name: k.recipes[did][0], icon: `${prefix}${22e4 + did}.png` };
@@ -41952,6 +41955,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
     if (resists.length && candidates.some(boosted)) applied("resistAugmentSwaps");
     let bootsHeld = 0;
+    const swapPure = (i) => {
+      const t = k?.items[String(i)] ?? [];
+      return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+    };
+    const legIds = [.../* @__PURE__ */ new Set([...path.map((p) => ownedId(itemId(p.icon))), ...owned])].filter((i) => (k?.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i));
+    const nAp = legIds.filter((i) => swapPure(i) === "ap").length, nAd = legIds.filter((i) => swapPure(i) === "ad").length;
+    const pathType = nAp >= 2 && nAp > 2 * nAd ? "ap" : nAd >= 2 && nAd > 2 * nAp ? "ad" : "";
+    const converts = taken.some((a) => SWAP_TYPE_CONVERTERS.has(a));
+    const typeOff = (id) => RULES.augmentSwapType.on && !!k && !converts && !!pathType && !!swapPure(ownedId(id)) && swapPure(ownedId(id)) !== pathType;
+    let offType = 0;
+    const offIds = /* @__PURE__ */ new Set();
     const hlForced = (x) => hlSwap.has(itemId(x.icon));
     if (candidates.some(hlForced)) applied("headlinerSwap");
     for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x) && hlForced(x)), ...candidates.filter((x) => !boosted(x) && !hlForced(x))]) {
@@ -41960,7 +41974,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       if (ownedClash !== void 0 && !path.some((p) => itemId(p.icon) === ownedClash && !isOwned(p))) {
         continue;
       }
-      if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+      if (swaps.some((x) => !offIds.has(itemId(x.item.icon)) && rules.clash(itemId(x.item.icon), id))) continue;
       if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
       if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
       if (it.aug && !it.proven && !it.kit && !kitFit(id)) {
@@ -41989,7 +42003,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         applied("bootsTradeoff");
         bootsHeld = 1;
       }
-      if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
+      if (!bootsLoss && it.aug && typeOff(id) && swaps.length - offType + bootsHeld < 2) {
+        swaps.push({ item: it, replaces: null, at: -1, why: it.why, kind: "augment", label: situationLabel(it.when) });
+        offType++;
+        offIds.add(id);
+        applied("augmentSwapType");
+        continue;
+      }
+      if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length - offType + bootsHeld < 2) {
         const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, it.augments ?? []);
         if (!it.aug && r && !hlForced(it) && dataVeto(game.champ, id, itemId(r.icon))) {
           applied("dataVeto");
@@ -42010,11 +42031,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     }
     if (RULES.apShieldNote.on && k?.recipes[SERPENTS_FANG] && !owned.has(SERPENTS_FANG) && !(game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_SHIELD.has(base2(i)))) && ![...path, ...swaps.map((x) => x.item), ...pointers.map((x) => x.item)].some((it) => ANTI_SHIELD.has(ownedId(itemId(it.icon))))) {
       const typed = path.map((it) => k.items[String(ownedId(itemId(it.icon)))] ?? []);
-      const nAp = typed.filter((t) => t.includes("ap") && !t.includes("ad")).length, nAd = typed.filter((t) => t.includes("ad") && !t.includes("ap")).length;
+      const nAp2 = typed.filter((t) => t.includes("ap") && !t.includes("ad")).length, nAd2 = typed.filter((t) => t.includes("ad") && !t.includes("ap")).length;
       const arch2 = (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
       const shielders = (game.enemies ?? []).filter((e) => e.champ && (shieldCount([e], arch2, (x) => (x.items ?? []).some((i) => SHIELD_ITEMS.has(base2(i)))) > 0 || (e.augments ?? []).some((a) => !!shieldAugment(e.champ, a)))).length;
       const candles = headlinerKey(game.headliner) === "lailusion";
-      if (nAp >= 2 && nAp > nAd && (candles || shielders >= AP_SHIELD_NOTE_MIN) && ![...owned].some((o) => rules.clash(o, SERPENTS_FANG))) {
+      if (nAp2 >= 2 && nAp2 > nAd2 && (candles || shielders >= AP_SHIELD_NOTE_MIN) && ![...owned].some((o) => rules.clash(o, SERPENTS_FANG))) {
         const r = target(SERPENTS_FANG, claimed);
         if (r && !isOwned(r)) {
           const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -42393,14 +42414,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const type = ts && ts.ap !== void 0 && ts.ad !== void 0 ? ts.ad < TYPE_MIN ? "ap" : ts.ap < TYPE_MIN ? "ad" : "" : own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
-      const converts = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
+      const converts2 = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
       const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
       const sk = keyIn(picks?.builds, game.champ);
       const mineSt = new Set((sk ? picks.builds[sk] : []).map((x) => x[0]));
       const styleItems2 = new Set(Object.values(picks?.builds ?? {}).flatMap((b) => b.filter(([st]) => st === "enchanter" && mineSt.has(st)).flatMap(([, , , c3, rest2]) => [...c3, ...rest2].map(base2))));
       const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !styleItems2.has(base2(i)) && !(augPulled(i) && kitFit(i)) && !opens(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
-      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
+      if (type && !converts2 && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
         if (!sellTipBefore && (game.gold ?? 0) + sellValue(k, off[0]) >= cost) {
           tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
@@ -42556,7 +42577,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "bd9cc6e3595c";
+  var hash = "94ebf37a5f54";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

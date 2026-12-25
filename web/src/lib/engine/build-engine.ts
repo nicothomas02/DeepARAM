@@ -70,7 +70,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.157";
+export const ENGINE_VERSION = "1.4.158";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -92,6 +92,8 @@ export const SKIPPED_RESCORE_SLOT = 4;
 const CONSUMABLES = new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
 /** ADAPt: converts bonus AD into AP, so AD items can fit an AP build. */
 const ADAPT = 1205;
+/** augmentSwapType: augments that convert one damage type into the other (ADAPt, escAPADe, both ids each). */
+export const SWAP_TYPE_CONVERTERS = new Set([1205, 1206, 205, 206]);
 // simConverterSlot: converter augments whose item is timed by the simulator's slot over the holders-build-it-earlier check
 /** No Mana, No Problem: mana from items converts into ability power (Archangel's, Rod of Ages). */
 const NO_MANA_NO_PROBLEM = 3059;
@@ -236,6 +238,7 @@ export const RULES: Record<string, Rule> = {
   opensRealGate: { source: "data", on: true, why: "Real games decide an item a held augment opens (augmentOpens: the simulator's flip from a clear loss to a clear win). Nico 2026-12-11: the simulator never overrides clear real data without his OK; 2026-12-24 again: 'remember to prioritize data over simulator'. Where this patch's champion x augment list exists (web/src/data/holder-opens.json, data/cn/augment_items.py holder_opens()), its holders decide: the opening stays when they build the item 5+ points more than the champion's players without the augment and it wins no more than half a point under the item it replaces among them (both with 300+ games); it goes when they build it no more than a point over usual, or it wins a point under that item; in between, or without a list, a Projected opening (simulator only) gives way where the champion's real games clearly favour the item it was measured against (real lead past twice the combined standard error, the augmentRealGate bar). Lists name the item you buy, so a turned form is read as it (Muramana as Manamune). Of 999 openings, 510 have a list: holders back 216, contradict 213 (Corki with Juiced: Manamune 49% of holders vs 21% usual, so his Muramana opening stays). Zeri 12-24: Juiced's Projected Muramana replaced Runaan's Hurricane at the 2nd item (no Zeri x Juiced list; Runaan's +1.6 +- 0.14 vs Manamune -1.2 +- 1.06 on Zeri's real games). Nico's own calls stay, and a %-health item vs a team past its health breakpoint still opens (hpCounters: the champion's real lead averages over all teams). Estimated where the simulator is the only evidence." },
   augmentRealGate: { source: "data", on: true, why: "Real games decide an augment's item adds, not how holders build (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; card 2026-12-10, 'Real-games gate'). With the champion's own real lead per item (item-real-lead.json, as dataVeto; the archive's augment x item win shifts don't replicate between halves of the games, research/rule-audit/aug_win_shift.py, so the champion's lead is the real evidence until the simulator's augment shift joins it): (1) an item an augment's holders buy earlier (augmentShift) or rush (augmentRush, not the simulator's rush) gives way at Next when the item it moved behind leads it by more than twice their combined standard error; (2) an item a lean-in augment adds takes its core place without the holders' early bar (augmentItemsEarly) when it leads the planned next item that way; (3) kitFit's own-builds and damage-type lists give way to the real lead where the item has one (300+ games on the champion): not clearly below the champion's average item passes, clearly below fails; mana, Tear and ranged-only facts stay. Exempt: a build an augment switched to another style (Wooglet's Shen as an enchanter: the champion's real leads are mostly its usual style's games), converter style switches (converterItems, converterTiming: converterRealFlip has its own real check), an augment's confirmed pair item (Steel Your Heart -> Heartsteel), Upgrade augments, quests, Weapon of Destiny and items with no real row (Mayhem-only, augment-unlocked). Replay of 37,596 archived moments (research/rule-audit/aug_real_gate.py): players who bought the gate's pick won +11.7 +- 4.8 pts more than those who bought augmentItemsEarly's, +11.0 +- 8.8 vs augmentShift's, +10.6 +- 12 vs kitFit's." },
   dataVeto: { source: "data", on: true, why: "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)." },
+  augmentSwapType: { source: "data", on: true, why: "An augment's item swap goes into the path only when its damage type fits the build being planned: an AD-only item stays out of a build whose finished items (owned and planned) are clearly AP (two or more AP-only legendaries, more than twice the AD-only ones), and the other way round; a tank build with one Blackfire Torch or Overlord's Bloodmail has no clear type, unless ADAPt or escAPADe converts one type into the other. It stays an option with no slot. The augment -> item patterns are measured on the champion's usual type, so a held augment that switched the build (holderStyle, augmentTypeSwitch) or owned items of the other type made them misfit: Ashe with Archmage and Dual Wield got Blade of the Ruined King and Kraken Slayer in place of Rabadon's and Cryptbloom, and with Upgrade Infinity Edge got Infinity Edge and Bloodthirster. Real games (AramHex 16.23 and 16.24, same holders): Archmage holders who build those items do 15 to 18 points worse than with their usual items on both patches, Eureka holders 6 to 7 points worse (research/top-champ-findings/2026-12-24/two-augments)." },
   swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot in the archive's purchase timelines, all ten players: the champion's own players where they bought it 30+ times, else buyers on champions whose players mostly build the style this path follows where 10+ bought it, else all champions with 30+ buyers; Nico 2026-12-11, no all-champion generalization where the champion's own data is enough; 2026-12-13, Xayah: Kaenic Rookern's all-champion slot, 3rd, is its tank buyers', crit champions' buyers take it 6th; leave-one-out 0.939 slots off vs 0.923 with the style's, data/estimates/item_slots.py), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
   swapOwnAugment: { source: "data", on: true, why: "swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: \"Armored impact makes sense with thornmail\"." },
   swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
@@ -4407,6 +4410,20 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
   if (resists.length && candidates.some(boosted)) applied("resistAugmentSwaps");
   let bootsHeld = 0;
+  // augmentSwapType (rule text): the build's damage type from its finished items, owned and planned. Checked before a
+  // swap takes a slot or claims its target, so a rejected one frees both for the counters after it (Codex review: two
+  // AD augment items on an AP path left Spirit Visage vs a magic-heavy team as an option only).
+  const swapPure = (i: number) => { const t = k?.items[String(i)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : ""; };
+  const legIds = [...new Set([...path.map((p) => ownedId(itemId(p.icon))), ...owned])].filter((i) => (k?.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
+  const nAp = legIds.filter((i) => swapPure(i) === "ap").length, nAd = legIds.filter((i) => swapPure(i) === "ad").length;
+  // a clear type only: two or more of one type and more than twice the other (a tank build with one Blackfire Torch or
+  // Overlord's Bloodmail has none)
+  const pathType = nAp >= 2 && nAp > 2 * nAd ? "ap" : nAd >= 2 && nAd > 2 * nAp ? "ad" : "";
+  const converts = taken.some((a) => SWAP_TYPE_CONVERTERS.has(a));
+  const typeOff = (id: number) => RULES.augmentSwapType.on && !!k && !converts && !!pathType && !!swapPure(ownedId(id)) && swapPure(ownedId(id)) !== pathType;
+  let offType = 0;
+  // augmentSwapType: off-type options hold no slot, so they reserve no limit group either
+  const offIds = new Set<number>();
   const hlForced = (x: LitItem) => hlSwap.has(itemId(x.icon));
   if (candidates.some(hlForced)) applied("headlinerSwap");
   for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x) && hlForced(x)), ...candidates.filter((x) => !boosted(x) && !hlForced(x))]) {
@@ -4419,7 +4436,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       continue;
     }
     // never two swaps of one limit group (Amumu with ADAPt: Dusk and Dawn and Lich Bane, both Spellblade)
-    if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+    if (swaps.some((x) => !offIds.has(itemId(x.item.icon)) && rules.clash(itemId(x.item.icon), id))) continue;
     // Mercury's Treads never takes the place of boots an augment called for (Don't Blink -> Boots of Swiftness)
     if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
     // a quest's items come as a set (questItems) or not at all: one or two Hydras for an Ultra Hydra the path can't
@@ -4451,7 +4468,15 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // the boots keep their swap slot: a freed slot would let a second defensive item replace a damage legendary,
     // which costs more damage than the boots did (archive 12-04: Kaenic for Shadowflame on Brand)
     if (bootsLoss) { applied("bootsTradeoff"); bootsHeld = 1; }
-    if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
+    // an augment's item of the other damage type stays an option with no slot, taking neither a swap slot nor a target
+    if (!bootsLoss && it.aug && typeOff(id) && swaps.length - offType + bootsHeld < 2) {
+      swaps.push({ item: it, replaces: null, at: -1, why: it.why, kind: "augment", label: situationLabel(it.when) });
+      offType++;
+      offIds.add(id);
+      applied("augmentSwapType");
+      continue;
+    }
+    if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length - offType + bootsHeld < 2) {
       const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, (it as Situational).augments ?? []);
       // dataVeto: a counter or kit swap gives way where the champion's own real games clearly favour what it replaces
       // (headlinerSwap: real games carry no headliner, so their scores don't speak for this game's)
