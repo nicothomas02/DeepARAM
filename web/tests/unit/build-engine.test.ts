@@ -465,6 +465,19 @@ describe("build engine", () => {
     expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));
   }, 60_000);
 
+  it("a rarely built item an augment's holders win with is an option, not a path change (holderOptions: Ashe Archmage Rod of Ages)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const at = () => plan({ champ: champs.find((c) => c.id === "Ashe")!, kinds: k2, picks: p0, fit: null,
+      game: { champ: "Ashe", items: [], level: 9, t: 600 }, taken: [2087] });
+    const p = at();
+    expect(p.pointers.map((x) => itemId(x.item.icon) % 10000)).toContain(6657);
+    expect(p.path.map((x) => itemId(x.icon) % 10000)).not.toContain(6657);
+    expect(p.rules).toContain("holderOptions");
+    RULES.holderOptions.on = false;
+    try { expect(at().pointers.map((x) => itemId(x.item.icon) % 10000)).not.toContain(6657); } finally { RULES.holderOptions.on = true; }
+  }, 60_000);
+
   it("an augment's item swap must fit the build's damage type (augmentSwapType: Ashe Archmage + Dual Wield)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
