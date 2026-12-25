@@ -33,6 +33,8 @@
  "Most popular": "Самые популярные",
  "The best by DeepScore: the items this augment adds the most to.": "Лучшее по DeepScore: предметы, которым это усиление добавляет больше всего.",
  "What most of the augment's holders build.": "Что собирает большинство игроков с этим усилением.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Симулируются только чемпионы, которые чаще всего берут {augment}, а {champion} берёт его недостаточно часто.",
+ "Open {champion}'s page": "Открыть страницу: {champion}",
  "Type an augment": "Введите аугментацию",
  "No augment matches": "Нет подходящей аугментации"
 }

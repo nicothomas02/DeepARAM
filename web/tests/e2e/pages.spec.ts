@@ -291,6 +291,24 @@ test("table search: a real champion missing from a list is named, and nicknames 
   await expect(fang.locator(".empty-state")).toContainText("Check the spelling");
 });
 
+// Augment items > By champion: a champion missing from the list sat under an empty header row with no reason. The box
+// says only the champions who take the augment the most are simulated, links to the champion, and the header row hides.
+test("Augment items by champion: a missing champion is explained and linked, with no empty header row", async ({ page }) => {
+  await page.goto("/tier-list?tab=augment-items&aiview=champions");
+  const panel = page.locator("#panel-augment-items");
+  await expect(panel.locator(".data-table tbody tr").first()).toBeVisible();
+  const listed = await panel.locator(".data-table tbody tr").allInnerTexts();
+  const missing = ["Yuumi", "Sona", "Taric", "Alistar", "Braum", "Janna", "Rell", "Nautilus"].find((c) => !listed.some((r) => r.includes(c)))!;
+  await panel.locator(".table-search").fill(missing);
+  const empty = panel.locator(".empty-state");
+  await expect(empty).toContainText(`${missing} isn't on this list.`);
+  await expect(empty).toContainText("Only the champions who take");
+  await expect(empty.locator(`a[href="/champions/${missing}"]`)).toBeVisible();
+  await expect(panel.locator(".data-table .table-scroll")).toBeHidden();
+  await panel.locator(".table-search").fill("");
+  await expect(panel.locator(".data-table .table-scroll")).toBeVisible();
+});
+
 // Nico 2026-12-23: the Serpent's Fang heading says up front who the table lists, so a missing mage is explained.
 test("Anti-heal & anti-shield: the Serpent's Fang heading says AD champions only and how many", async ({ page }) => {
   const fang = Object.keys((JSON.parse(readFileSync("src/data/build-who.json", "utf8")) as { fang: Record<string, number> }).fang).length;

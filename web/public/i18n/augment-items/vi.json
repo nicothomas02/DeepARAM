@@ -33,6 +33,8 @@
  "Most popular": "Phổ biến nhất",
  "The best by DeepScore: the items this augment adds the most to.": "Tốt nhất theo DeepScore: các trang bị được lõi nâng cấp này tăng giá trị nhiều nhất.",
  "What most of the augment's holders build.": "Những gì phần lớn người chọn lõi nâng cấp này lên.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Chỉ những tướng chọn {augment} nhiều nhất mới được mô phỏng, và {champion} chưa chọn nó đủ thường xuyên.",
+ "Open {champion}'s page": "Mở trang của {champion}",
  "Type an augment": "Nhập lõi nâng cấp",
  "No augment matches": "Không có lõi nâng cấp phù hợp"
 }

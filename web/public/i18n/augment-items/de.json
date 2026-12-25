@@ -33,6 +33,8 @@
  "Most popular": "Am beliebtesten",
  "The best by DeepScore: the items this augment adds the most to.": "Das Beste nach DeepScore: die Gegenstände, denen diese Augmentierung am meisten bringt.",
  "What most of the augment's holders build.": "Was die meisten Spieler mit dieser Augmentierung bauen.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Simuliert werden nur die Champions, die {augment} am häufigsten nehmen, und {champion} nimmt es nicht oft genug.",
+ "Open {champion}'s page": "Seite von {champion} öffnen",
  "Type an augment": "Augment eingeben",
  "No augment matches": "Kein Augment passt"
 }

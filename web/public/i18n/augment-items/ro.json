@@ -33,6 +33,8 @@
  "Most popular": "Cele mai populare",
  "The best by DeepScore: the items this augment adds the most to.": "Cel mai bun după DeepScore: obiectele cărora această augmentare le adaugă cel mai mult.",
  "What most of the augment's holders build.": "Ce construiesc majoritatea celor care aleg această augmentare.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Sunt simulați doar campionii care aleg cel mai des {augment}, iar {champion} nu îl alege destul de des.",
+ "Open {champion}'s page": "Deschide pagina: {champion}",
  "Type an augment": "Scrie un augment",
  "No augment matches": "Niciun augment nu se potrivește"
 }

@@ -33,6 +33,8 @@
  "Most popular": "الأكثر شيوعًا",
  "The best by DeepScore: the items this augment adds the most to.": "الأفضل حسب DeepScore: العناصر التي يضيف إليها هذا التعزيز أكثر.",
  "What most of the augment's holders build.": "ما يبنيه معظم من يختارون هذا التعزيز.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "تتم محاكاة الأبطال الذين يختارون {augment} أكثر من غيرهم فقط، و{champion} لا يختاره بما يكفي.",
+ "Open {champion}'s page": "افتح صفحة {champion}",
  "Type an augment": "اكتب اسم تعزيز",
  "No augment matches": "لا يوجد تعزيز مطابق"
 }

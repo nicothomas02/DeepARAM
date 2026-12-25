@@ -33,6 +33,8 @@
  "Most popular": "最熱門",
  "The best by DeepScore: the items this augment adds the most to.": "依 DeepScore 最佳：這個強化提升最多的裝備。",
  "What most of the augment's holders build.": "選擇這個強化的大多數玩家出的裝備。",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "只模擬最常選擇{augment}的英雄，而{champion}選擇它的次數還不夠多。",
+ "Open {champion}'s page": "開啟{champion}的頁面",
  "Type an augment": "輸入強化符文",
  "No augment matches": "沒有符合的強化符文"
 }

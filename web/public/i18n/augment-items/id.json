@@ -33,6 +33,8 @@
  "Most popular": "Paling populer",
  "The best by DeepScore: the items this augment adds the most to.": "Terbaik menurut DeepScore: item yang paling banyak ditambah nilainya oleh augment ini.",
  "What most of the augment's holders build.": "Yang dibangun sebagian besar pemegang augment ini.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Hanya champion yang paling sering mengambil {augment} yang disimulasikan, dan {champion} tidak cukup sering mengambilnya.",
+ "Open {champion}'s page": "Buka halaman {champion}",
  "Type an augment": "Ketik augment",
  "No augment matches": "Tidak ada augment yang cocok"
 }

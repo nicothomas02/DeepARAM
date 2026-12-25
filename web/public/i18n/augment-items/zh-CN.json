@@ -33,6 +33,8 @@
  "Most popular": "最热门",
  "The best by DeepScore: the items this augment adds the most to.": "按 DeepScore 最佳：这个强化提升最多的装备。",
  "What most of the augment's holders build.": "选择这个强化的大多数玩家出的装备。",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "只模拟最常选择{augment}的英雄，而{champion}选择它的次数还不够多。",
+ "Open {champion}'s page": "打开{champion}的页面",
  "Type an augment": "输入强化符文",
  "No augment matches": "没有匹配的强化符文"
 }
