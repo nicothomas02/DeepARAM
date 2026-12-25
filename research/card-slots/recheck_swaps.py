@@ -15,7 +15,10 @@ champion or item named anywhere:
     augment-free games (data/estimates/augment_free.json, daily in fill.yml)
   - augments: the replacement's buyers are not augment-led (40%+ of the role's buyers hold an augment that drives it)
     and no single augment drives it (held by 14%+ of its buyers at 4x+ the usual rate, z 5+); an old swap stays when
-    the card item it would bring back answers an enemy team (slot_swaps_rare.py's rule for old swaps)
+    the card item it would bring back answers an enemy team (slot_swaps_rare.py's rule for old swaps). Those measures
+    pool every champion of the style, so a swap also stays when the champion's own players win more with the
+    replacement inside 80%+ of their augment groups (4+) on both patches (aug_groups.py, aug-groups.json; 2026-12-24:
+    Briar's Overlord's Bloodmail leads in every one of her common augment groups, Steel Your Heart's included)
   - an item that only pays off against one enemy team stays an in-game option, not a card swap
   - bought next to it, not in its place (Nico 2026-12-24, Jinx: Hexoptics C44 had taken Infinity Edge's slot, but 81% of
     her Hexoptics buyers kept Infinity Edge): when most of the replacement's buyers also own the card item, beyond noise
@@ -51,6 +54,9 @@ LOG = P("research", "card-slots", "recheck-log.json")
 PICK, LOW_PICK, RARE_Z, RARE_GAP, MARGIN, SES = 0.02, 0.01, 3, 2, 1, 2
 LED_SHARE, DRIVER_SHARE, DRIVER_LIFT, DRIVER_Z = 0.4, 0.14, 4, 5
 CO_OWN = 0.5
+# an augment screen hit doesn't drop a replacement that leads the card item in AUG_GROUPS_SHARE of the champion's own
+# augment groups (AUG_GROUPS_MIN or more, weighted lead above 0) on both of aug-groups.json's patches (aug_groups.py)
+AUG_GROUPS_MIN, AUG_GROUPS_SHARE = 4, 0.8
 b = lambda i: int(i) % 10000
 
 
@@ -123,6 +129,18 @@ def main(cards_path, dry=False):
     def wilson_low(p, n, z=1.96):
         return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n)
 
+    ag_file = P("research", "card-slots", "aug-groups.json")
+    ag = json.load(open(ag_file)) if os.path.exists(ag_file) else {"patches": [], "pairs": {}}
+
+    def aug_groups(cid, f, l):
+        """"leads in a of g augment groups (patch)" when the lead holds inside the champion's augment groups, else None."""
+        e = ag["pairs"].get(f"{cid}:{b(f)}:{b(l)}") or {}
+        if not ag["patches"] or any(p not in e for p in ag["patches"]): return None
+        for p in ag["patches"]:
+            g, a, lead_ = e[p]
+            if g < AUG_GROUPS_MIN or a < AUG_GROUPS_SHARE * g or not lead_ or lead_ <= 0: return None
+        return "; ".join(f"leads in {e[p][1]} of {e[p][0]} of its augment groups on {p} ({e[p][2]:+.1f})" for p in ag["patches"])
+
     def co_own(cid, f, l):
         """(share of the replacement's buyers who also own the card item, buyers, scope) or None (too few buyers)."""
         for scope, d in (("its", co["champions"].get(cid, {})), ("all champions'", co["pooled"])):
@@ -162,6 +180,9 @@ def main(cards_path, dry=False):
         why = None
         if ((led.get(f"{role_of.get(cid)}:{b(l)}") or {}).get("led_share") or 0) >= LED_SHARE: why = "augment-led buyers (40%+)"
         elif aug_driven(cid, l): why = "an augment drives it (14%+ of buyers)"
+        if why and aug_groups(cid, f, l):
+            num["aug_groups"] = aug_groups(cid, f, l)
+            why = None
         if why:
             if enemy_cond(cid, f): return "keep", f"{why}, but the card item it would bring back answers an enemy ({enemy_cond(cid, f)})", num
             return "drop", why, num
