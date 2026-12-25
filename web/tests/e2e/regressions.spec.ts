@@ -273,6 +273,79 @@ test("a calculator keeps keyboard focus after a pick and a removal", async ({ pa
   await expect(page.locator("#item-slots .slot.filled:focus, #item-picker .pick:focus")).toHaveCount(1);
 });
 
+// Tab rows (role="tab") only took Tab and a click: they follow the WAI-ARIA tabs pattern now, one Tab stop with Left,
+// Right, Home and End inside. The Tier List's row moves the focus and Enter opens (its panels load work); a champion's
+// build tabs open as the focus moves.
+test("tab rows move with the arrow keys, Home and End", async ({ page }) => {
+  await page.goto("/tier-list");
+  const row = page.locator(".subtab-list").first();
+  const tabs = row.getByRole("tab");
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await expect(row.locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+  await tabs.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Enter");
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(row.locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+  await page.keyboard.press("End");
+  await expect(tabs.last()).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.first()).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(tabs.last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(tabs.first()).toBeFocused();
+  // The page itself didn't scroll sideways.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+  await page.goto("/champions/Zeri");
+  const builds = page.locator(".cp-style-tablist");
+  const on = builds.locator('[role="tab"][aria-selected="true"]');
+  const first = await on.getAttribute("id");
+  await on.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(on).not.toHaveAttribute("id", first!);
+  await expect(on).toBeFocused();
+  await expect(page).toHaveURL(/build=/);
+});
+
+// A calculator's icon grid took one Tab press per icon (about 90 on Infinite Ryze): each grid is one Tab stop now, and
+// the arrow keys, Home and End move inside it.
+test("a calculator's item grid is one Tab stop with arrow keys inside", async ({ page }) => {
+  await page.goto("/embed/fun/ryze-calculator/index.html");
+  const picks = page.locator("#item-picker .pick");
+  await expect(picks.nth(5)).toBeAttached();
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+  const usable = page.locator("#item-picker .pick:not(:disabled)");
+  await usable.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(usable.nth(1)).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(usable.last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(usable.first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  const below = await page.evaluate(() => {
+    const a = document.activeElement as HTMLElement;
+    const first = document.querySelector<HTMLElement>("#item-picker .pick:not(:disabled)")!;
+    return a.classList.contains("pick") && a.offsetTop > first.offsetTop;
+  });
+  expect(below).toBe(true);
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+  // Tab leaves the grid in one press: the search box and list of augments come next.
+  await page.keyboard.press("Tab");
+  const after = await page.evaluate(() => document.activeElement?.closest("#item-picker") === null);
+  expect(after).toBe(true);
+  // Enter still picks, and the stop stays where it was after the grid redraws.
+  const filled = await page.locator("#item-slots .slot.filled").count();
+  await page.locator("#item-picker .pick:not(:disabled):not(.on)").nth(2).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-slots .slot.filled")).toHaveCount(filled + 1);
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+});
+
 // 2026-12-23 sweep: the replay legend's R swatch was empty on the site, because the frame look (Embed.tsx) sets --r as
 // its corner radius, which replaced the page's own --r colour. Every Q/W/E/R swatch has a colour.
 test("the 1v1 replay legend colours every ability swatch, R included", async ({ page }) => {
@@ -632,6 +705,29 @@ test("the patch list closes on Escape and after a preset", async ({ page }) => {
   await tiers.locator("> summary").click();
   await page.keyboard.press("Escape");
   await expect(tiers).not.toHaveAttribute("open");
+});
+
+// Picking All time on a champion page swapped a chosen build (?build=ap) for the one card of every build without a
+// word: a line says so now, and the live patch reopens the chosen build.
+test("All time says it isn't split by build when a build was picked", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const other = page.locator('.cp-style-tablist [role="tab"][aria-selected="false"]:visible').first();
+  await other.click();
+  await expect(page).toHaveURL(/build=/);
+  const key = new URL(page.url()).searchParams.get("build");
+  const list = page.locator(".cp-tf-pick details");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: "All time" }).click();
+  await expect(page.locator(".cp-tf-build-note")).toHaveText("All time isn't split by build, so this card shows every build together.");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: /Default/ }).click();
+  await expect(page.locator(".cp-tf-build-note")).toHaveCount(0);
+  await expect(page.locator(`.cp-style-tablist [role="tab"][aria-selected="true"]`)).toHaveAttribute("id", `build-tab-${key}`);
+  expect(new URL(page.url()).searchParams.get("build")).toBe(key);
+  // Without a picked build the card needs no such line.
+  await page.goto("/champions/Zeri?tf=all");
+  await expect(page.locator(".cp-game .cp-best-augs .cp-named").first()).toBeVisible();
+  await expect(page.locator(".cp-tf-build-note")).toHaveCount(0);
 });
 
 // Nico 2026-12-11 ("remove situational items, maybe incorporate augment icon hover on all items section for ones to

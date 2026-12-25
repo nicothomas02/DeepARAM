@@ -35,6 +35,7 @@ import headlinerAnvilsData from "../../data/headliner-anvils.json";
 import augmentRoundData from "../../data/augment-round-lift.json";
 import holderStyleData from "../../data/holder-style.json";
 import holderItemsData from "../../data/holder-items.json";
+import holderOptionsData from "../../data/holder-options.json";
 import holderOpensData from "../../data/holder-opens.json";
 import augmentRoundsData from "../../data/augment-rounds.json";
 import gritStacksData from "../../data/grit-stacks.json";
@@ -70,7 +71,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.156";
+export const ENGINE_VERSION = "1.4.160";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -87,9 +88,13 @@ export const TEAR_ITEMS = new Set([3003, 3004, 3119, 2526]);
  *  209); boots first did no better (-5.4 +- 3.5 vs -1.2 +- 0.9 pts against the champion's average). Below 1,600 it's
  *  70/30 with no difference (+1.6 +- 2.3 vs +1.3 +- 1.5), so boots keep Next there. */
 export const HELD_OVER_BOOTS = 1600;
+/** skippedRescore: the Legendary slot from which a skipped item is scored again against that slot's options. */
+export const SKIPPED_RESCORE_SLOT = 4;
 const CONSUMABLES = new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
 /** ADAPt: converts bonus AD into AP, so AD items can fit an AP build. */
 const ADAPT = 1205;
+/** augmentSwapType: augments that convert one damage type into the other (ADAPt, escAPADe, both ids each). */
+export const SWAP_TYPE_CONVERTERS = new Set([1205, 1206, 205, 206]);
 // simConverterSlot: converter augments whose item is timed by the simulator's slot over the holders-build-it-earlier check
 /** No Mana, No Problem: mana from items converts into ability power (Archangel's, Rod of Ages). */
 const NO_MANA_NO_PROBLEM = 3059;
@@ -169,11 +174,14 @@ export const RULES: Record<string, Rule> = {
   ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
   stickToType: { source: "data", on: true, why: "Once two or more finished items you own are of one damage type and none of the other, the path's unbought items of the other type give way to the champion's own items of that type (its players' buys, at least TYPE_MIN of them; never a pooled build). Nico 2026-11-30 (flag review 24-31): \"should stick to one path\", with exceptions for ADAPt and escAPADe (they convert one type into the other) and for random items (Pandora's Box, Transmutes). Replay 2026-11-30, every 4th minute of 1,268 archived games: 319 moments in 189 games mixed types this way (AP Miss Fortune told to finish Infinity Edge, AP Graves The Collector, AP Kog'Maw Blade of the Ruined King). Past 100% live crit (no crit converter), its fill never brings back a crit item the crit rules would swap out (any crit item off the overcap table, or one the table swaps): Nico's Ashe 2026-12-24 got Infinity Edge back this way." },
   holderStyle: { source: "data", on: true, why: "A held augment switches the path to another of the champion's builds when the champion's players holding it move toward that build's items (Nico 2026-12-24: 'App isn't recommending ap Kai'Sa when ethereal is taken and not adjusting build when going ap'; 2026-12-21: 'see what data supports in each case'). From each champion x augment item list (web/src/data/holder-style.json, data/cn/augment_items.py holder_styles(): this patch's real games, items at 0.3%+ of holders), a build's win change is the average win rate of its core items among holders minus among all the champion's players, centred on the holders' average. The switch needs that change to beat the current build's by 1+ point, the target build to not lose 1+ point overall once the champion's own build win rates are added, and the target's items to be built more by holders than the current build's. Kai'Sa with Ethereal Weapon (1.87M games): AP core +1.4, on-hit -1.4, holders build Deathcap/Shadowflame 68-76% vs Kraken 5%. 88 champion x augment pairs switch (archetype cores read with Mayhem ids folded in, so Rengar's Hubris counts; Kog'Maw on-hit with Double Tap, Varus lethality, Shaco crit with EscAPADe, Maokai tank). Archive replay (43,806 states, research/augment-interactions/kaisa-ethereal-2026-12-24): 1.2% of states change; players bought the new type 227 times to 79 there (new item 82 to 63); type agreement 83.90% to 84.21%. Correlated." },
+  styleWorth: { source: "data", on: true, why: "Whether what you bought switches the build (ownedReplan) is one score: each finished item or augment by which the other type is ahead of the path's counts STYLE_ITEM_POINTS, and the augments you hold count by what they do for each build among the champion's own players (holder-style.json: win points toward the new build, or against it). The build switches at HOLDER_MARGIN (1 point), so with no such data one item ahead switches it as before, and two items of the new type with none of the path's always do (stickToType). Counting items alone, Ezreal with The Boom and the Bass, BEES!!! and Still Here went all AP after one Lich Bane, though those holders win 2 to 5 points more with AD items (Nico 2026-12-24: 'I wasn't sure if ad or ap was better and wasn't confident app was handling it yet'; 'Remember not to make specific rules ... find deeper reason why rather than just patching it'). Recorded games, 4,955 typed legendary buys on the 14 champions with two builds of different types: each point the held augments favor a build is worth +1.6 +- 0.5 win points to the players who buy its type; shuffling the augments between players of the champion gives nothing (0 of 100). One item is worth about 2 points (one item ahead, switching breaks even where the augments favor the old build by 1.9). The states this holds that the count switched are few (70 typed buys, staying +11 +- 15: right direction, not proof). The builds' plain win rates add nothing (+0.6 +- 1.1), so they are left out. Correlational." },
+  holderOptions: { source: "data", on: true, why: "An item few holders of an augment you took build (under 30%), but those who do win clearly more with, is an option in the Next list with the augment named; the planned path doesn't change. Per champion x augment (web/src/data/holder-options.json, data/estimates/holder_options.py): holders buy it at 2x+ its usual rate, 1,000+ holder games, and it leads the holders' five most built items by 2+ points and 3 standard errors on one patch (16.23), and is still ahead on the next (16.24): 4,692 of 5,072 combos on 172 champions were (mean lead +4.2 -> +3.8; 344 more left out where the item leads for every player of the champion but not in its own lists), while rare combos without that bar trail (about -2), so rarity alone doesn't flatter an item. Recorded games can't confirm that following it wins more (257 buys, +3.0 +- 6.0 pts after slot, minute and gold; slope +0.32 +- 0.62 win pts per predicted pt), so it's an option, not the plan. Only an item that isn't owned or already listed, isn't boots, can be owned beside your items and fits the build's clear damage type; never an item a held augment switches off (sealedUlt, meleeOnly) or a crit item the crit rules swap out past 100% crit (critBlocked); best lead first, one per augment, at most HOLDER_OPTIONS_MAX. Examples: Ashe Rod of Ages with Archmage (+14.2), Akali Rite of Ruin with Jeweled Gauntlet (+4.4), Xayah Death's Dance with Draw Your Sword (+2.5). Nico 2026-12-24: find synergies and re-rank as the game changes (research/top-champ-findings/2026-12-24)." },
   holderItems: { source: "data", on: true, why: "An item a held augment's holders adopt joins the path (Nico 2026-12-24: 'App didn't recommend jak'sho after taking protein shake'; 'Can app try to run comprehensive check on cases like this on all champs?'). Per champion x augment (web/src/data/holder-items.json, data/cn/augment_items.py holder_items(): this patch's real games): an item 30%+ of holders build, 15+ points more often than the champion's players overall, whose win rate among holders is no more than 0.5 points under their average finished item. It replaces a planned item it can't be owned with, else the last still-to-buy planned item holders don't keep (kept: built by them less than 15 points under it, or by 5%+ of them winning more), and takes the legendary slot its buyers usually buy it in (item-buy-slot.json, as swapsInPath), after the core when the augment's holders clearly buy it later (augment-item-shift early z <= -2), never before an owned item: how many holders own it by the end says nothing about when they buy it. Never an owned item, boots or another augment's item. Senna with Protein Shake (154k games): Jak'Sho 51% vs 3% (57.7% win). Audit of every champion x augment list (8,855): 948 missed such an item or kept one holders drop before, 505 after (fixed: Goliath and Tank Engine Heartsteel, Upgrade Zhonya's, most Armored Impact Jak'Sho). Items another rule places are left to it: Weapon of Destiny's, a converter's own items, a quest's. Archive replay of all three rules (holderStyle, holderItems, ownedTypeEvidence) against the app before them: 2,382 of 43,805 moments (5.4%) change Next; players who bought the new pick won more within champion: item +9.7 +- 4.0 (391 vs 239 buyers), damage type +9.9 +- 3.2 (756 vs 378); type agreement 84.05 -> 84.68. Correlated." },
   ownedTypeEvidence: { source: "data", on: true, why: "An item of the other damage type you own counts as evidence for ownedReplan even when the champion's lists hold it outside the core (its later picks: Rabadon's Deathcap on Kai'Sa's on-hit path), and no longer counts for the path; an owned path item that fits both types (Guinsoo's Rageblade, Nashor's Tooth) counts half. Before, owning Nashor's Tooth and Rabadon's Deathcap kept AP Kai'Sa on Kraken Slayer and Berserker's Greaves (Nico 2026-12-24: the app is \"not adjusting build when going ap\"). Archive replay (43,806 states after legendaries 1-4, research/augment-interactions/kaisa-ethereal-2026-12-24): changes 0.4% of states (Kai'Sa 32, Senna 24, Kog'Maw 22, Kayle 17); players bought the new type 79 times to 33 there and won 58% vs 46% (correlational, about 1 standard error); type agreement 83.75% to 83.90%. Counting a both-types item as 0 instead changes 204 states with buyers 91 to 50: weaker." },
   pulledEvidence: { source: "data", on: true, why: "An item of the other damage type you bought off the path counts as evidence for ownedReplan even when a taken augment called for it (augPulled: Big Shot's Yun Tal on AP Shaco, an augment's build shift toward Kraken Slayer on AP Kai'Sa); the path never listed it, so it was your pivot, not the path's advice. Nico 2026-12-21: the app \"usually keeps pushing original build rather than adjusting\"; no augment- or champion-specific rule (\"see what data supports\"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise)." },
   styleOneHit: { source: "data", on: true, why: "ownedReplan switches to a style of your evidence's damage type when its build holds at least one of your off-path items (was two): Kraken Slayer + The Collector on Kai'Sa matched neither her on-hit nor her crit build in full and kept the AP path. Nico 2026-12-21: the app \"usually keeps pushing original build rather than adjusting\"; no augment- or champion-specific rule (\"see what data supports\"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise)." },
   votesFitOwned: { source: "data", on: true, why: "An augment's style vote (measuredReplan, augmentReplan, nicheBuilds) is dropped once the finished items you own of the other damage type outnumber those of the style's type: Ethereal Weapon's on-hit build kept AP Kai'Sa on Kraken Slayer and Guinsoo's after Dusk and Dawn and Rabadon's. Nico 2026-12-21: the app \"usually keeps pushing original build rather than adjusting\"; no augment- or champion-specific rule (\"see what data supports\"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise)." },
+  skippedRescore: { source: "data", on: true, why: "The path's first Legendary, once you skipped it (ownedReplan moves it behind the rest) and it would now be bought 4th or later, is scored again against the options players buy in that slot (laterSlots: that slot's row, else the nearest earlier row) and gives way to the best of them by its DeepScore on this champion, when that is higher; never an item you own, one the path holds or one that clashes, never a crit item the crit rules swap out past 100% crit (critBlocked) or one of the other damage type once your finished items commit to one (stickToType's commitment), and never one a held augment calls for (augPulled). The slot counts every finished Legendary you own. Only the first item: skipped later items are often bought next (Nico's Lux Shadowflame, Morgana Rabadon's: ownedDropLeast, laterPicks). Nico 2026-12-24, Zeri: Weapon of Destiny bound Blade of the Ruined King and Yun Tal Wildarrows moved to last ('not sure if ... yun tal should've been removed completely accounting for attack speed gain from bork'); Yun Tal 62 on Zeri vs Bloodthirster 67 in her 5th-slot row. Archive, all players, 1,451 games (research/hidden-issues/skipped-first): of 7,565 players whose first Legendary wasn't their champion's usual one, 78% never bought the usual one, 12% bought it 2nd, 4.5% 4th or later. Among players with 5+ Legendaries: never -1.0 +- 0.9 vs the champion's average, bought 2nd-3rd -0.1 +- 1.9, 4th or later +0.6 +- 3.1, so keeping it late isn't backed by wins either." },
   ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
   upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
   simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot. The same holds for augmentOpens (an item a held augment opens), unless another held augment converts that item: escAPADe had opened Lich Bane on Jhin and Nashor's Tooth on Graves and Kha'Zix (about 30 archived moments; Nico 2026-11-29: they 'don't attack often enough to make nashor viable (unless purist caster)')." },
@@ -231,6 +239,7 @@ export const RULES: Record<string, Rule> = {
   opensRealGate: { source: "data", on: true, why: "Real games decide an item a held augment opens (augmentOpens: the simulator's flip from a clear loss to a clear win). Nico 2026-12-11: the simulator never overrides clear real data without his OK; 2026-12-24 again: 'remember to prioritize data over simulator'. Where this patch's champion x augment list exists (web/src/data/holder-opens.json, data/cn/augment_items.py holder_opens()), its holders decide: the opening stays when they build the item 5+ points more than the champion's players without the augment and it wins no more than half a point under the item it replaces among them (both with 300+ games); it goes when they build it no more than a point over usual, or it wins a point under that item; in between, or without a list, a Projected opening (simulator only) gives way where the champion's real games clearly favour the item it was measured against (real lead past twice the combined standard error, the augmentRealGate bar). Lists name the item you buy, so a turned form is read as it (Muramana as Manamune). Of 999 openings, 510 have a list: holders back 216, contradict 213 (Corki with Juiced: Manamune 49% of holders vs 21% usual, so his Muramana opening stays). Zeri 12-24: Juiced's Projected Muramana replaced Runaan's Hurricane at the 2nd item (no Zeri x Juiced list; Runaan's +1.6 +- 0.14 vs Manamune -1.2 +- 1.06 on Zeri's real games). Nico's own calls stay, and a %-health item vs a team past its health breakpoint still opens (hpCounters: the champion's real lead averages over all teams). Estimated where the simulator is the only evidence." },
   augmentRealGate: { source: "data", on: true, why: "Real games decide an augment's item adds, not how holders build (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; card 2026-12-10, 'Real-games gate'). With the champion's own real lead per item (item-real-lead.json, as dataVeto; the archive's augment x item win shifts don't replicate between halves of the games, research/rule-audit/aug_win_shift.py, so the champion's lead is the real evidence until the simulator's augment shift joins it): (1) an item an augment moves to Next, by its holders' pull (augmentShift) or any rush (augmentRush, the simulator's and Upgrade augments' too), gives way when the item it moved ahead of is worth more (itemWorth: the item's real lead on the champion plus what the held augments add to it, augment-item-points.json); that sum prices the augment itself, so it needs no error bar and no exempt list. Replay of 65,852 archived buys by other players (2026-12-25): with this and four popularity rules gone (ownedDropLeast, mustCore, swapKeepsPulled, swapOwnAugment), players who bought the new pick won 4.9 +- 2.0 pts more than those who bought the old one; (2) an item a lean-in augment adds takes its core place without the holders' early bar (augmentItemsEarly) when it leads the planned next item that way; (3) kitFit's own-builds and damage-type lists give way to the real lead where the item has one (300+ games on the champion): not clearly below the champion's average item passes, clearly below fails; mana, Tear and ranged-only facts stay. Exempt: a build an augment switched to another style (Wooglet's Shen as an enchanter: the champion's real leads are mostly its usual style's games), converter style switches (converterItems, converterTiming: converterRealFlip has its own real check), an augment's confirmed pair item (Steel Your Heart -> Heartsteel), quests, Weapon of Destiny and items with no real row (Mayhem-only, augment-unlocked). Replay of 37,596 archived moments (research/rule-audit/aug_real_gate.py): players who bought the gate's pick won +11.7 +- 4.8 pts more than those who bought augmentItemsEarly's, +11.0 +- 8.8 vs augmentShift's, +10.6 +- 12 vs kitFit's." },
   dataVeto: { source: "data", on: true, why: "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)." },
+  augmentSwapType: { source: "data", on: true, why: "An augment's item swap goes into the path only when its damage type fits the build being planned: an AD-only item stays out of a build whose finished items (owned and planned) are clearly AP (two or more AP-only legendaries, more than twice the AD-only ones), and the other way round; a tank build with one Blackfire Torch or Overlord's Bloodmail has no clear type, unless ADAPt or escAPADe converts one type into the other. It stays an option with no slot. The augment -> item patterns are measured on the champion's usual type, so a held augment that switched the build (holderStyle, augmentTypeSwitch) or owned items of the other type made them misfit: Ashe with Archmage and Dual Wield got Blade of the Ruined King and Kraken Slayer in place of Rabadon's and Cryptbloom, and with Upgrade Infinity Edge got Infinity Edge and Bloodthirster. Real games (AramHex 16.23 and 16.24, same holders): Archmage holders who build those items do 15 to 18 points worse than with their usual items on both patches, Eureka holders 6 to 7 points worse (research/top-champ-findings/2026-12-24/two-augments)." },
   swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot in the archive's purchase timelines, all ten players: the champion's own players where they bought it 30+ times, else buyers on champions whose players mostly build the style this path follows where 10+ bought it, else all champions with 30+ buyers; Nico 2026-12-11, no all-champion generalization where the champion's own data is enough; 2026-12-13, Xayah: Kaenic Rookern's all-champion slot, 3rd, is its tank buyers', crit champions' buyers take it 6th; leave-one-out 0.939 slots off vs 0.923 with the style's, data/estimates/item_slots.py), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
   clashSwapPull: { source: "data", on: true, why: "An augment's swap that would replace a planned item of its own limit group (both Spellblade, say) is left out when your augments pull the planned item up too (EB-shrunk build pull >= 0.05) and pull the swap less than SHIFT_SWAP_MIN more: Ethereal Weapon raises both Lich Bane (+12.1 pts, z 15.9) and Dusk and Dawn (+8.7, z 10.7), so Gwen, Ekko and Teemo keep their own Dusk and Dawn. Only an item the champion's own builds list: an item a simulator opening put there (Xerath's projected Dusk and Dawn) still gives way (team frame: Lich Bane +3.0 on Xerath, +2.0 on Vladimir). Five-enemy fights agree (2026-12-07, team frame, 4 seeds x 1,000): with Ethereal, Dusk and Dawn over Lich Bane Kayle +2.7, Gwen +2.5, Teemo +1.4, Ekko +0.6 pts. Nico 2026-12-07 asked whether Dusk and Dawn beats Lich Bane with Ethereal Weapon, then chose 'Keep Dusk and Dawn on those 6' (card 'With Ethereal Weapon, keep Dusk and Dawn on on-hit champions instead of Lich Bane?', 2026-12-07 18:57Z), refining his 2026-11-29 verdict 'AP champions go Lich Bane' for champions whose own builds hold Dusk and Dawn." },
   swapCoreFallback: { source: "assumption", on: true, why: "Display rule, the same as swapLastSlot (Nico approved 2026-11-23). When the whole path is core (ownedReplan after an off-path buy), a lit swap (a proven counter, a kit swap or an augment's item) takes the last unbought item after Next, as swapLastSlot does for the last open slot. Before, it had no slot and the app, which shows only swaps with a slot, dropped it: Nico's Lux game 2026-12-06 (Blackfire bought first, so every item was core) never showed the Liandry's counter against four tanky enemies." },
@@ -248,7 +257,7 @@ export const RULES: Record<string, Rule> = {
   upgradeNext: { source: "assumption", on: false, why: "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them." },
   augmentItemLead: { source: "data", on: true, why: "An augment's item is chosen by the champion's real games, not by how often holders build it (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; 2026-12-14 Next-list rebuild). Where an augment has several measured items (augmentItems: Ethereal Weapon -> Nashor's Tooth, Lich Bane, Blade of the Ruined King, Dusk and Dawn; Dual Wield, Double Tap, Overflow, Armored Impact, Steel Your Heart) or a converter several passing items (converterItems), the most-built one (or the list's first) gives way to another that passes the same checks when it has a clear real lead over it on this champion (clearLead: CLEAR_LEAD_MARGIN plus twice the combined error, 300+ games each); the best-scored of those. No lead or too few games: as before." },
   augmentItemsOwn: { source: "data", on: true, why: "An item an augment brings in (augmentItems, augmentShift) must be one this champion's own players build (bought: 1,000+ games and 0.5%+ of its games, the ownStyleBuild bar). The augment -> item patterns are measured over all champions, so First-Aid Kit put Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) and Windspeaker's Blessing put Moonstone and Dawncore into Mordekaiser (31 and 63). Nico 2026-11-30: 'The tag-only flips don't look right either.' Upgrade augments and the owner's picks are unaffected." },
-  augmentCloseCall: { source: "data", on: true, why: "With an augment held, a close call between two items goes to the one that does better with that augment in real games (Nico 2026-12-22 on Tooth Fairy: survival items 'sounds right'; built as one general rule, no augment or item named). augment-item-points.json: per augment and item, the points the item wins above or below its usual on the same champion, the augment's own lift taken out, pooled over champions, and the champion's own row first where its games say something else (since 2026-12-24: about half of what an augment does to an item is the champion's own, and it repeats on the next patch; held-out 463 swaps scored instead of 277, +2.2 points a swap, better in 87%) (data/cn/augment_item_points.py). A planned legendary you haven't bought gives way when another item's gain over it with the held augments beats its real lead (itemScore) by more than AUGMENT_CLOSE_MARGIN points plus twice the combined standard error, the clearLead form. The other item must be on the champion's own list in 2%+ of its games, fit the kit, be of the same damage type and usually be bought within one slot of the planned one. Must-have items, items an augment or quest put in the path, every item of a held quest's set (Sett with Ultra Hydra lost the Titanic Hydra his own build already had, 2026-12-24), an item you hold a part of, and a build an augment switched to another style stay. An item that would itself switch the build once bought (nicheIntent: it is on the list of another style of the champion's own that a held augment points to) is left out: Bard with Windspeaker's Blessing was told Moonstone Renewer first on his AP path, and buying it turned the build into his enchanter one (interaction sweep 2026-12-23). Held-out (points from 16.23, the engine's own swaps scored on 16.24): +2.9 [2.5, 3.5] points, better on 91% of 232 swaps; the same on champions left out of the points; 35 augments pass, 9 unclear, 0 fail (research/synergy-scan/README.md)." },
+  augmentCloseCall: { source: "data", on: true, why: "With an augment held, a close call between two items goes to the one that does better with that augment in real games (Nico 2026-12-22 on Tooth Fairy: survival items 'sounds right'; built as one general rule, no augment or item named). augment-item-points.json: per augment and item, the points the item wins above or below its usual on the same champion, the augment's own lift taken out, pooled over champions, and the champion's own row first where its games say something else (since 2026-12-24: about half of what an augment does to an item is the champion's own, and it repeats on the next patch; held-out 463 swaps scored instead of 277, +2.2 points a swap, better in 87%) (data/cn/augment_item_points.py). A planned legendary you haven't bought gives way when another item's gain over it with the held augments beats its real lead (itemScore) by more than AUGMENT_CLOSE_MARGIN points plus twice the combined standard error, the clearLead form (0.5 since 2026-12-25, 1 before; numbers below). The other item must be on the champion's own list in 2%+ of its games, fit the kit, be of the same damage type and usually be bought within one slot of the planned one. Must-have items, items an augment or quest put in the path, every item of a held quest's set (Sett with Ultra Hydra lost the Titanic Hydra his own build already had, 2026-12-24), an item you hold a part of, and a build an augment switched to another style stay, but a held part the other item is built from too doesn't count (Wukong with Ultra Hydra lost his swapped-in Endless Hunger on buying its Caulfield's Warhammer, 2026-12-25). An item that would itself switch the build once bought (nicheIntent: it is on the list of another style of the champion's own that a held augment points to) is left out: Bard with Windspeaker's Blessing was told Moonstone Renewer first on his AP path, and buying it turned the build into his enchanter one (interaction sweep 2026-12-23). Held-out (points from 16.23, the engine's own swaps scored on 16.24): +2.9 [2.5, 3.5] points, better on 91% of 232 swaps; the same on champions left out of the points; 35 augments pass, 9 unclear, 0 fail. Boots take the same test since 2026-12-25 (Nico 2026-12-24: 'yes, please build the boots change', then 'remember not to make specific rules'), on boots' own points and real leads (boots, bootsOwn; pairs bought in 2%+ of the champion's games) while you own no finished pair. Boots results mix every way a champion is built: Ashe's Ionian Boots do well with ADAPt because her caster players buy them, Malphite's Mercury's with Lich Brain because his tanks do. So Mercury's Treads and Plated Steelcaps, which only add a resist, trade on any champion; any other pair only on a champion whose players build one way (oneBuild) and only on the champion's own games with that augment. When the enemy team lights the planned pair as its answer, it stays. One bar for both: at 0.5, 1,398 item swaps scored on the next patch gain +1.73 (81% better) and 44 boots swaps +2.58 (all better); at 1, 570 item swaps +2.28 (86%); at 0, items +1.06 (74%) and 98 boots swaps +2.21 (94%). Recorded games have too few buyers to tell the bars apart (268 buys, -1.0 +- 6.5) (research/synergy-scan/README.md)." },
   augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
   augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
   shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield: champions that shield a lot (simulator shield per fight on their usual build, top fifth; match data has no shield stat; Riot's Enchanter class only for a champion not measured yet or whose kit shield the simulator doesn't produce yet; archive: Serpent's Fang buyers lose nothing where this fires (49.3 vs 49.3) and 4.9 pts where it doesn't, the class count split them the other way; Nico 2026-12-11, no class generalizations) or owners of shield items. Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
@@ -1736,11 +1745,17 @@ export const BUILD_CHANGERS: Record<number, string[]> = { 1029: ["onhit"], 2018:
 export const HOLDER_STYLE = (holderStyleData as unknown as { champions: Record<string, { styles: Record<string, [number, number]>; augments: Record<string, Record<string, [number, number]>> }> }).champions;
 /** holderStyle: the least win the held augments must add to another style over the path's, and it over the path's in all. */
 export const HOLDER_MARGIN = 0.01;
+/** styleWorth: win points one owned item (or an augment that calls for the type) counts for its build. */
+const STYLE_ITEM_POINTS = 2;
 /** holderItems: per champion and augment, items its holders adopt: [item, holder share, usual share, holder win rate, the
  *  finished items that stay when it joins] (data/cn/augment_items.py holder_items()). */
 /** opensRealGate: what a champion's holders of an augment say about its simulator opening: 1 back, -1 contradict
  *  (data/cn/augment_items.py holder_opens()). */
 export const HOLDER_OPENS = (holderOpensData as unknown as { augments: Record<string, Record<string, number>> }).augments;
+/** holderOptions: per champion x augment, rarely built items its holders win clearly more with: [item, lead, games, lead before]. */
+export const HOLDER_OPTIONS = (holderOptionsData as unknown as { champions: Record<string, Record<string, [number, number, number, number][]>> }).champions;
+/** holderOptions: at most this many such options at once. */
+export const HOLDER_OPTIONS_MAX = 2;
 export const HOLDER_ITEMS = (holderItemsData as unknown as { champions: Record<string, Record<string, [number, number, number, number, number[]][]>> }).champions;
 /** ownedTypeEvidence: what an owned item that fits both damage types (Guinsoo's, Nashor's) counts for the path. */
 export const OWNED_NEUTRAL = 0.5;
@@ -2177,6 +2192,14 @@ export function ownBuild(bought: [number, number][] | undefined, picks: Picks, k
   return out.length >= 3 ? [out.slice(0, 3), out.slice(3)] : null;
 }
 
+/** styleWorth: win points the held augments move from build `cur` to build `to` among the champion's own players; 0 where
+ *  no data covers both. */
+export function styleShift(champ: string, taken: number[], cur: string | null | undefined, to: string): number {
+  const hs = HOLDER_STYLE[keyIn(HOLDER_STYLE, champ) ?? ""];
+  if (!cur || !hs?.styles[cur] || !hs.styles[to]) return 0;
+  return 100 * taken.map((a) => hs.augments[String(a)]).reduce((n, r) => (r?.[cur] && r[to] ? n + r[to][0] - r[cur][0] : n), 0);
+}
+
 export type BuildPick = { list: Named[]; style: string | null; core: number | null; because?: string; classWide?: boolean; niche?: boolean; holder?: boolean };
 
 /**
@@ -2590,7 +2613,7 @@ export function enemyStats(enemies: Enemy[], level = 18): { got: number[]; usual
 const PEN_DATA = penBreakpointData as unknown as { typical: { mr: number[]; armor: number[] }; champions: Record<string, Record<string, (number | null)[]>> };
 const PEN_BP = PEN_DATA.champions;
 /** dataVeto: the champion's real win lead per item (item-real-lead.json), [lead pts, se] by base item id. */
-const REAL_LEAD = realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number]>> };
+const REAL_LEAD = realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number]>>; boots: Record<string, Record<string, [number, number]>>; kinds: Record<string, [string, number]> };
 /** Points by which the planned item's real lead must beat a counter swap's, past twice their combined error. */
 export const DATA_VETO_MARGIN = 1;
 /** One item score for every item decision (Nico 2026-12-10: data first; breakpoints and augments on top), in win-rate
@@ -2600,6 +2623,12 @@ export type ItemScore = { score: number; se: number };
 export function itemScore(champ: string, id: number): ItemScore | null {
   const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ)] ?? ""];
   const r = row?.[String(ownedId(id))];
+  return r ? { score: r[0], se: r[1] } : null;
+}
+/** augmentCloseCall: finished boots' real lead on the champion, null when under 2% of its games buy them. Kept out of itemScore:
+ *  the rules that read it decide on legendaries. */
+export function bootsScore(champ: string, id: number): ItemScore | null {
+  const r = REAL_LEAD.boots[REAL_LEAD.keys[champKey(champ)] ?? ""]?.[String(ownedId(id))];
   return r ? { score: r[0], se: r[1] } : null;
 }
 /** True when `a` clearly beats `b` on itemScore: by more than `margin` (default DATA_VETO_MARGIN) plus twice their combined error. */
@@ -2649,25 +2678,28 @@ export function dataVeto(champ: string, id: number, planned: number): boolean {
 /** augmentCloseCall: [points, standard error] an item gains next to an augment (augment-item-points.json): on this
  *  champion where its own games say something else, else over all champions. */
 type AugmentItemRows = Record<string, Record<string, [number, number]>>;
-const { augments: AUGMENT_ITEM_POINTS, champions: AUGMENT_ITEM_OWN } = augmentItemPointsData as unknown as { augments: AugmentItemRows; champions: Record<string, AugmentItemRows> };
+const { augments: AUGMENT_ITEM_POINTS, champions: AUGMENT_ITEM_OWN, boots: AUGMENT_BOOTS_POINTS, bootsOwn: AUGMENT_BOOTS_OWN } = augmentItemPointsData as unknown as { augments: AugmentItemRows; champions: Record<string, AugmentItemRows>; boots: AugmentItemRows; bootsOwn: Record<string, AugmentItemRows> };
 /** Points by which an item's gain with the held augments must beat the planned item's real lead, past twice the combined error. */
-export const AUGMENT_CLOSE_MARGIN = 1;
+export const AUGMENT_CLOSE_MARGIN = 0.5;
 /** The points [value, error] held augment `aug` adds to item `id` on this champion: the champion's own row first, where its
- *  games say something else than all champions together (augment-item-champ.json), else the pooled one. */
-function augmentItemPoints(champ: string, aug: number, id: number): [number, number] | undefined {
-  const i = String(ownedId(id)), own = AUGMENT_ITEM_OWN[champKey(champ)];
-  return (own?.[String(aug)] ?? own?.[String(aug + 1000)])?.[i] ?? (AUGMENT_ITEM_POINTS[String(aug)] ?? AUGMENT_ITEM_POINTS[String(aug + 1000)])?.[i];
+ *  games say something else than all champions together, else the pooled one. `boots`: from the finished boots' own tables;
+ *  `pooled` false leaves out all champions' rows. The one lookup augmentCloseCall and itemWorth share. */
+function augmentItemPoints(champ: string, aug: number, id: number, boots?: { pooled: boolean }): [number, number] | undefined {
+  const i = String(ownedId(id)), own = (boots ? AUGMENT_BOOTS_OWN : AUGMENT_ITEM_OWN)[champKey(champ)];
+  const all = boots ? (boots.pooled ? AUGMENT_BOOTS_POINTS : {}) : AUGMENT_ITEM_POINTS;
+  return (own?.[String(aug)] ?? own?.[String(aug + 1000)])?.[i] ?? (all[String(aug)] ?? all[String(aug + 1000)])?.[i];
 }
 
 /** augmentCloseCall: how clearly item `alt` beats the planned `base` once the held augments count: the points past the
  *  bar (above 0 = switch), and the augment behind most of it. null when the champion or the augments have no row for
- *  either item, or no augment favours `alt` (rule text). */
-export function augmentCloseCall(champ: string, taken: number[], alt: number, base: number): { over: number; by: number } | null {
-  const x = itemScore(champ, alt), y = itemScore(champ, base);
+ *  either item, or no augment favours `alt` (rule text). `boots`: two finished boots, on the boots' own points and real
+ *  leads; `pooled` reads all champions' rows too, not only the champion's own. */
+export function augmentCloseCall(champ: string, taken: number[], alt: number, base: number, boots?: { pooled: boolean }): { over: number; by: number } | null {
+  const score = boots ? bootsScore : itemScore, x = score(champ, alt), y = score(champ, base);
   if (!x || !y) return null;
   let gain = 0, v = 0, by = -1, most = 0;
   for (const a of taken) {
-    const p = augmentItemPoints(champ, a, alt), q = augmentItemPoints(champ, a, base);
+    const p = augmentItemPoints(champ, a, alt, boots), q = augmentItemPoints(champ, a, base, boots);
     if (!p || !q) continue;
     gain += p[0] - q[0];
     v += p[1] * p[1] + q[1] * q[1];
@@ -2679,8 +2711,25 @@ export function augmentCloseCall(champ: string, taken: number[], alt: number, ba
   return { over: gain - lead - AUGMENT_CLOSE_MARGIN - 2 * Math.sqrt(v + x.se * x.se + y.se * y.se), by };
 }
 
+/** augmentCloseCall: the share of a champion's buys one kind of item (AP, AD, neither) and one build style must reach before
+ *  its boots results speak for the build being played (0.8 to 0.9 pick the same swaps but one). */
+export const ONE_BUILD_SHARE = 0.85;
+const RESIST = new Set(["armor", "mr"]);
+/** augmentCloseCall: both pairs only add a resist, so they fit every build alike (Mercury's Treads and Plated Steelcaps). */
+export function resistBoots(tags: Record<string, string[]>, ...ids: number[]): boolean {
+  return ids.every((i) => { const t = tags[String(i)] ?? []; return t.length > 0 && t.every((x) => RESIST.has(x)); });
+}
+/** augmentCloseCall: the champion's players build one way, so its boots results aren't another build's (rule text): one kind of
+ *  item, one style, and no second build with more than the rest of the games (Karma's enchanter items are AP too). A
+ *  tank's items carry no style, so for a tank the kind says it. */
+export function oneBuild(champ: string, styleShare: Record<string, number> | undefined, builds: { share: number }[] = []): boolean {
+  if ((builds.map((b) => b.share).sort((a, b) => b - a)[1] ?? 0) > 1 - ONE_BUILD_SHARE) return false;
+  const [kind, share] = REAL_LEAD.kinds[REAL_LEAD.keys[champKey(champ)] ?? ""] ?? ["", 0];
+  return share >= ONE_BUILD_SHARE && (kind === "none" || Math.max(0, ...Object.values(styleShare ?? {})) >= ONE_BUILD_SHARE);
+}
+
 /** augmentCloseCall: items that would switch the build once bought (pickBuild's nicheIntent second signal): on the core or
- *  later list of a niche style of the champion's own that a held augment points to, and not on its main build's. `follow`
+ *  later list (or the boots) of a niche style of the champion's own that a held augment points to, and not on its main build's. `follow`
  *  is the style the path already has. */
 export function nicheSignals(picks: Picks | null, champ: string, taken: number[], follow: string | null): Set<number> {
   const out = new Set<number>();
@@ -2688,10 +2737,10 @@ export function nicheSignals(picks: Picks | null, champ: string, taken: number[]
   const ck = keyIn(picks.builds, champ);
   const styles = ck ? picks.builds![ck] : [];
   if (!styles[0]) return out;
-  const main = new Set([...styles[0][3], ...styles[0][4]].map(ownedId));
-  for (const [st, , , core, later, triggers] of styles) {
+  const main = new Set([...styles[0][2], ...styles[0][3], ...styles[0][4]].map(ownedId));
+  for (const [st, , boots, core, later, triggers] of styles) {
     if (st === (follow ?? styles[0][0]) || !taken.some((a) => triggers?.includes(a))) continue;
-    for (const i of [...core, ...later].map(ownedId)) if (!main.has(i)) out.add(i);
+    for (const i of [...boots, ...core, ...later].map(ownedId)) if (!main.has(i)) out.add(i);
   }
   return out;
 }
@@ -3134,7 +3183,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       || (RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id)))) return true;
     return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
   };
-  let forced: { style: string; because: string; magic: boolean; type?: "ap" | "ad" } | null = null;
+  let forced: { style: string; because: string; magic: boolean; type?: "ap" | "ad"; ahead: number } | null = null;
   if (RULES.ownedReplan.on && k && picks) {
     const listed = new Set([...(champ?.items ?? []), ...(champ?.rest ?? []), ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts])].map((it) => ownedId(itemId(it.icon))));
     const fin = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
@@ -3214,7 +3263,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       }
       const why = [...offTyped.slice(0, 2).map((i) => k.recipes[i][0]), ...switches.slice(0, 1).map((a) => picks.augments[a]?.[0] ?? TYPE_SWITCH[String(a)].name)];
       if (best) {
-        forced = { style: best.st, magic, because: why.join(" + "), ...(ownOnly && !ownStyles.has(best.st) ? { type: want } : {}) };
+        // two finished items of the new type and none of the path's: stickToType has you on it whatever the augments say
+        const bought = fin.map(pure).filter(Boolean), committed = bought.length >= 2 && bought.every((t) => t === want);
+        forced = { style: best.st, magic, because: why.join(" + "), ...(ownOnly && !ownStyles.has(best.st) ? { type: want } : {}), ahead: committed ? Infinity : offTyped.length + switches.length - inPath };
         if (switches.length) applied("augmentTypeSwitch");
         if (ownOnly) applied("ownStyleBuild");
       }
@@ -3306,6 +3357,11 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const baseList = [...(champ?.items ?? []), ...(slotRows ? slotRows.map((r) => r.it) : (champ?.rest ?? []))].filter((it, i, a) => a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
   // the style of the build the path comes from: the champion's build tab whose core leads the same way
   const baseStyle = (champ?.builds ?? []).find((b) => b.items?.[0] && champ?.items?.[0] && itemId(b.items[0].icon) === itemId(champ.items[0].icon))?.style ?? null;
+  if (RULES.styleWorth.on && forced && STYLE_ITEM_POINTS * forced.ahead + styleShift(game.champ, taken, baseStyle, forced.style) < 100 * HOLDER_MARGIN) {
+    forced = null;
+    used.delete("ownStyleBuild");
+    applied("styleWorth");
+  }
   const picked = pickBuild(baseList, picks, k, game.champ, taken, owned, rules, forced, baseStyle, champ0?.bought);
   // the style key of the build the path follows (swapsInPath's style slot): the switched style, else the path's own
   const followStyle = picked.style ? (Object.keys(STYLE_NAMES).find((st) => STYLE_NAMES[st] === picked.style) ?? picked.style) : baseStyle;
@@ -3840,7 +3896,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     else beatsWhy.set(it, `${p.augmentName}: ${p.now} instead of ${k.recipes[p.replaces][0]}'s ${p.was}${cost ? ` (${cost})` : ""}.`);
     applied("converterBeats");
   }
-  // augmentCloseCall: a planned item gives way to one that does clearly better with the augments you hold (rule text)
+  // augmentCloseCall: a planned item or pair of boots gives way to one that does clearly better with the augments you hold
+  // (rule text)
+  let bootsWas: { it: Named; was: Named } | null = null;
   if (RULES.augmentCloseCall.on && k && taken.length && !picked.style) {
     const idOf = (it: Named) => ownedId(itemId(it.icon));
     const pureC = (i: number) => pureType(k.items[String(i)] ?? []);
@@ -3854,33 +3912,50 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const signals = nicheSignals(picks, game.champ, taken, baseStyle);
     // a held quest's set comes whole or not at all (questItems): never one of its items out or in here
     const questSet = new Set(RULES.questItems.on ? taken.flatMap((a) => QUEST_ITEMS[a] ?? []) : []);
-    for (let round = 0; round < 6; round++) {
+    const finished = [...bootIds].filter((i) => !TIER1_BOOTS.has(i)), haveBoots = finished.some((i) => owned.has(i));
+    const oneWay = oneBuild(game.champ, champ0?.styleShare, champ0?.builds);
+    // what may take planned item `p`'s place, before the call: same damage type, usually bought within one slot of it, and
+    // built from every part of `p` you hold (else buying a part of the swapped-in item undid the swap). Boots trade with boots, while you own none and where their results speak for this build (oneBuild)
+    const rivals = (p: number, ids: number[]): number[] => {
+      if (finished.includes(p)) return haveBoots ? [] : finished.filter((id) => id !== p && k.recipes[String(id)] && (oneWay || resistBoots(k.items, id, p)));
+      if (bootIds.has(p) || (k.recipes[String(p)]?.[1] ?? 0) < 2000) return [];
+      const held = partsOf(p).filter((x) => owned.has(x) && (k.recipes[String(x)]?.[1] ?? 0) >= 1000);
+      const was = slotOf(p);
+      return list.filter((id) => {
+        if (ids.includes(id) || owned.has(id) || bootIds.has(id) || questSet.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2000 || pureC(id) !== pureC(p)) return false;
+        const at = slotOf(id);
+        return at !== undefined && was !== undefined && Math.abs(at - was) <= 1 && held.every((x) => partsOf(id).includes(x));
+      });
+    };
+    for (let round = 0; round < 7; round++) {
       const ids = build.slice(0, 6).map(idOf);
       const crits = ids.filter(crit).length;
       let best: { j: number; id: number; over: number; by: number } | null = null;
       for (const [j, p] of ids.entries()) {
-        if (owned.has(p) || bootIds.has(p) || questSet.has(p) || claimed.has(build[j]) || (k.recipes[String(p)]?.[1] ?? 0) < 2000) continue;
-        if (partsOf(p).some((x) => owned.has(x) && (k.recipes[String(x)]?.[1] ?? 0) >= 1000)) continue;
-        for (const id of list) {
-          if (ids.includes(id) || owned.has(id) || bootIds.has(id) || signals.has(id) || questSet.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2000 || pureC(id) !== pureC(p)) continue;
-          const at = slotOf(id), was = slotOf(p);
-          if (at === undefined || was === undefined || Math.abs(at - was) > 1) continue;
-          const call = augmentCloseCall(game.champ, taken, id, p);
+        if (owned.has(p) || questSet.has(p) || claimed.has(build[j])) continue;
+        const pair = finished.includes(p);
+        for (const id of rivals(p, ids)) {
+          if (signals.has(id)) continue;
+          const call = augmentCloseCall(game.champ, taken, id, p, pair ? { pooled: resistBoots(k.items, id, p) } : undefined);
           if (!call || call.over <= 0 || (best && call.over <= best.over)) continue;
-          if (crit(id) && !crit(p) && crits >= 4) continue;
-          if (!kitFit(id) || (sealed && deadKind(k.items[String(id)] ?? []))) continue;
-          if ([...owned, ...ids.filter((x) => x !== p)].some((x) => rules.clash(x, id) || rolePair(game.champ, x, id))) continue;
+          if (!pair) {
+            if (crit(id) && !crit(p) && crits >= 4) continue;
+            if (!kitFit(id) || (sealed && deadKind(k.items[String(id)] ?? []))) continue;
+            if ([...owned, ...ids.filter((x) => x !== p)].some((x) => rules.clash(x, id) || rolePair(game.champ, x, id))) continue;
+          }
           best = { j, id, over: call.over, by: call.by };
         }
       }
       if (!best) break;
       const was = build[best.j];
       const it: Named = { name: k.recipes[String(best.id)][0], icon: `${prefix}${220000 + best.id}.png` };
-      const row = slotRows?.find((r) => r.it === was || idOf(r.it) === idOf(was));
+      const pair = bootIds.has(best.id);
+      if (pair) bootsWas = { it, was };
+      const row = pair ? undefined : slotRows?.find((r) => r.it === was || idOf(r.it) === idOf(was));
       if (row) { row.alts = [was, ...row.alts.filter((x) => idOf(x) !== best!.id)].slice(0, 2); row.it = it; }
       build[best.j] = it;
       claimed.add(it);
-      beatsWhy.set(it, `${augName0(best.by)}: this does better with it than ${was.name}.`);
+      beatsWhy.set(it, `${augName0(best.by)}: ${pair ? "these do" : "this does"} better with it than ${was.name}.`);
       applied("augmentCloseCall");
     }
   }
@@ -3975,6 +4050,40 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const order0 = [...skipped.filter((it) => !bootIds.has(itemId(it.icon))), ...skipped.filter((it) => bootIds.has(itemId(it.icon)))];
     if (skipped.length && skipped.length < next.length) { next = [...next.filter((it) => !skipped.includes(it)), ...order0]; applied("ownedReplan"); }
     else if (skipped.length && order0.some((it, i) => it !== next[i])) { next = order0; applied("ownedReplan"); }
+    // skippedRescore (rule text): the path's first Legendary, skipped, that would land 4th or later is scored again against that slot's options
+    if (RULES.skippedRescore.on && k && champ) {
+      const ds = (it: Named) => itemScore(game.champ, ownedId(itemId(it.icon)))?.score ?? -Infinity;
+      for (const it of skipped) {
+        // the path's first Legendary only (what the archive measured), never one a held augment calls for
+        if (bootIds.has(itemId(it.icon)) || nonBoot.indexOf(it) !== 0 || augPulled(itemId(it.icon))) continue;
+        // its slot counts every finished Legendary you own (a first buy or the Weapon of Destiny item still fills a slot)
+        const slot = finished + next.filter((x) => !bootIds.has(itemId(x.icon))).indexOf(it) + 1;
+        if (slot < SKIPPED_RESCORE_SLOT) continue;
+        const row = (champ.laterSlots ?? []).filter((r) => r.slot <= slot).sort((x, y) => y.slot - x.slot)[0]?.items ?? [];
+        const inBuild = build.map((x) => ownedId(itemId(x.icon)));
+        const self = ownedId(itemId(it.icon));
+        // never a crit item the crit rules swap out past 100% crit (critBlocked), and never one of the other damage type
+        // once your finished items commit to one (stickToType's commitment: Ashe with Blade of the Ruined King and Kraken
+        // Slayer doesn't get Nashor's Tooth from a mixed row)
+        const tg = (i: number) => k.items[String(i)] ?? [];
+        const pureOf = (i: number) => (tg(i).includes("ap") && !tg(i).includes("ad") ? "ap" : tg(i).includes("ad") && !tg(i).includes("ap") ? "ad" : "");
+        const ownTypes = RULES.stickToType.on && picks && !picked.style && !taken.some((a) => TO_AP.has(a) || TO_AD.has(a) || TRANSMUTE[a])
+          ? [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i)).map(pureOf).filter(Boolean) : [];
+        const commit = ownTypes.length >= 2 && ownTypes.every((x) => x === ownTypes[0]) ? ownTypes[0] : "";
+        const fits = (o: Named) => {
+          const id = ownedId(itemId(o.icon));
+          return !owned.has(id) && !inBuild.includes(id) && !bootIds.has(id) && (k.recipes[id]?.[1] ?? 0) >= 2000
+            && !critBlocked(id) && !(commit && pureOf(id) && pureOf(id) !== commit)
+            && ![...owned, ...inBuild].some((x) => x !== id && x !== self && rules.clash(x, id));
+        };
+        const best = row.filter(fits).sort((x, y) => ds(y) - ds(x))[0];
+        if (best && ds(best) > ds(it)) {
+          build[build.indexOf(it)] = best;
+          next[next.indexOf(it)] = best;
+          applied("skippedRescore");
+        }
+      }
+    }
   }
   const timing: { item: Named; because: string }[] = [];
   // Timing from augmentShift alone ("players who take it buy this earlier"): a soft pull that a pen item's own timing
@@ -4111,8 +4220,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const inPath0 = new Set([...coreItems, ...rest].map((it) => itemId(it.icon)));
   // ...and so do items an augment added right after the core, Weapon of Destiny's item among
   // them (destinyFirst: with no core place open it went after the core, and a path that reads its later
-  // slots from slotRows lost it, so Zeri's Endless Hunger, Morgana's and Nidalee's Stormsurge were never Next)
-  const pushed = [...(champ?.items ?? []), ...[...rushed, ...converted, ...adopted].map((r) => r.item), ...(destined ? [destined] : [])]
+  // slots from slotRows lost it, so Zeri's Endless Hunger, Morgana's and Nidalee's Stormsurge were never Next), and an item
+  // that beat a core item (augmentCloseCall, converterBeats) once holderItems' item pushed it out: Aatrox's path had five
+  const pushed = [...(champ?.items ?? []), ...[...rushed, ...converted, ...adopted].map((r) => r.item), ...(destined ? [destined] : []), ...beatsWhy.keys()]
     .filter((it, i, a) => !inPath0.has(itemId(it.icon)) && !isOwned(it) && build.some((b) => itemId(b.icon) === itemId(it.icon)) && a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
   const path = [...coreItems, ...pushed, ...rest];
   while (path.length > 6) {
@@ -4258,6 +4368,17 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const ownStyles = picks?.builds ? picks.builds[keyIn(picks.builds, game.champ) ?? ""] ?? [] : [];
   const styleItems = new Set(ownStyles.flatMap(([, , b, c, l]) => [...b, ...c, ...l]).map(ownedId));
   const all = (k ? situational(champ, k, fit, game.enemies ?? [], taken, owned, augName, styleItems, game.allies, game.headliner) : []).filter((x) => !ultGated(x));
+  // augmentCloseCall: new boots give way to the enemy team: when what they build lights the boots it replaced (Mercury's Treads against
+  // magic damage), those simply stay planned. As a swap they would take one of the two places from another answer.
+  if (bootsWas && path.includes(bootsWas.it) && all.some((x) => x.why && (x.proven || x.kit) && !x.aug && itemId(x.icon) === itemId(bootsWas!.was.icon))) {
+    inPath.delete(itemId(bootsWas.it.icon));
+    inPath.add(itemId(bootsWas.was.icon));
+    beatsWhy.delete(bootsWas.it);
+    // they keep the turn in the buy order that the replacement had
+    const turn = order.get(itemId(bootsWas.it.icon));
+    if (turn !== undefined) order.set(itemId(bootsWas.was.icon), turn);
+    Object.assign(bootsWas.it, { name: bootsWas.was.name, icon: bootsWas.was.icon });
+  }
   // Headliners that feed one situation (headlinerItems): candle shields (La Ilusion) and stronger health relics (Cafe
   // Cuties) light the champion's own anti-shield / anti-heal pick as a pointer, never a swap.
   const hlWhy: Record<string, [string, string]> = { lailusion: ["Vs shields", "La Ilusion: candles shield the enemy team."], cafecuties: ["Vs healing", "Cafe Cuties: health relics heal more."] };
@@ -4340,6 +4461,20 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
   if (resists.length && candidates.some(boosted)) applied("resistAugmentSwaps");
   let bootsHeld = 0;
+  // augmentSwapType (rule text): the build's damage type from its finished items, owned and planned. Checked before a
+  // swap takes a slot or claims its target, so a rejected one frees both for the counters after it (Codex review: two
+  // AD augment items on an AP path left Spirit Visage vs a magic-heavy team as an option only).
+  const swapPure = (i: number) => { const t = k?.items[String(i)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : ""; };
+  const legIds = [...new Set([...path.map((p) => ownedId(itemId(p.icon))), ...owned])].filter((i) => (k?.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
+  const nAp = legIds.filter((i) => swapPure(i) === "ap").length, nAd = legIds.filter((i) => swapPure(i) === "ad").length;
+  // a clear type only: two or more of one type and more than twice the other (a tank build with one Blackfire Torch or
+  // Overlord's Bloodmail has none)
+  const pathType = nAp >= 2 && nAp > 2 * nAd ? "ap" : nAd >= 2 && nAd > 2 * nAp ? "ad" : "";
+  const converts = taken.some((a) => SWAP_TYPE_CONVERTERS.has(a));
+  const typeOff = (id: number) => RULES.augmentSwapType.on && !!k && !converts && !!pathType && !!swapPure(ownedId(id)) && swapPure(ownedId(id)) !== pathType;
+  let offType = 0;
+  // augmentSwapType: off-type options hold no slot, so they reserve no limit group either
+  const offIds = new Set<number>();
   const hlForced = (x: LitItem) => hlSwap.has(itemId(x.icon));
   if (candidates.some(hlForced)) applied("headlinerSwap");
   for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x) && hlForced(x)), ...candidates.filter((x) => !boosted(x) && !hlForced(x))]) {
@@ -4352,7 +4487,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       continue;
     }
     // never two swaps of one limit group (Amumu with ADAPt: Dusk and Dawn and Lich Bane, both Spellblade)
-    if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+    if (swaps.some((x) => !offIds.has(itemId(x.item.icon)) && rules.clash(itemId(x.item.icon), id))) continue;
     // Mercury's Treads never takes the place of boots an augment called for (Don't Blink -> Boots of Swiftness)
     if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
     // a quest's items come as a set (questItems) or not at all: one or two Hydras for an Ultra Hydra the path can't
@@ -4384,7 +4519,15 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // the boots keep their swap slot: a freed slot would let a second defensive item replace a damage legendary,
     // which costs more damage than the boots did (archive 12-04: Kaenic for Shadowflame on Brand)
     if (bootsLoss) { applied("bootsTradeoff"); bootsHeld = 1; }
-    if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
+    // an augment's item of the other damage type stays an option with no slot, taking neither a swap slot nor a target
+    if (!bootsLoss && it.aug && typeOff(id) && swaps.length - offType + bootsHeld < 2) {
+      swaps.push({ item: it, replaces: null, at: -1, why: it.why, kind: "augment", label: situationLabel(it.when) });
+      offType++;
+      offIds.add(id);
+      applied("augmentSwapType");
+      continue;
+    }
+    if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length - offType + bootsHeld < 2) {
       const r = target(id, claimed, !!it.aug && !it.proven && !it.kit);
       // dataVeto: a counter or kit swap gives way where the champion's own real games clearly favour what it replaces
       // (headlinerSwap: real games carry no headliner, so their scores don't speak for this game's)
@@ -4427,6 +4570,32 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     }
   }
 
+  // holderOptions (rule text): an augment's rarely built item its holders win clearly more with, as an option
+  if (RULES.holderOptions.on && k && taken.length) {
+    const hOpt = HOLDER_OPTIONS[keyIn(HOLDER_OPTIONS, game.champ) ?? ""];
+    if (hOpt) {
+      const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : ""; };
+      const legs = [...new Set([...path.map((p) => ownedId(itemId(p.icon))), ...owned])].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
+      const nAp = legs.filter((i) => pure(i) === "ap").length, nAd = legs.filter((i) => pure(i) === "ad").length;
+      const type = nAp >= 2 && nAp > 2 * nAd ? "ap" : nAd >= 2 && nAd > 2 * nAp ? "ad" : "";
+      const shown = new Set([...path, ...swaps.map((x) => x.item), ...pointers.map((x) => x.item)].map((it) => ownedId(itemId(it.icon))));
+      const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+      let added = 0;
+      for (const a of taken) {
+        if (added >= HOLDER_OPTIONS_MAX) break;
+        const row = (hOpt[String(a)] ?? []).find(([i]) => !!k.recipes[i] && !owned.has(i) && !shown.has(i) && !bootIds.has(i)
+          && (!type || !pure(i) || pure(i) === type) && ![...owned].some((o) => rules.clash(o, i))
+          // never an item a held augment switches off (sealedUlt, meleeOnly) or one the crit rules swap out past 100% crit
+          && !(sealed && deadKind(k.items[String(i)] ?? [])) && !critBlocked(i));
+        if (!row) continue;
+        const i = row[0];
+        shown.add(i);
+        pointers.push({ item: { name: k.recipes[i][0], icon: `${prefix}${220000 + i}.png` }, why: `With ${augName(a)}: few holders build it, and those who do win clearly more than with their usual items.`, replaces: null, label: "Augment" });
+        added++;
+        applied("holderOptions");
+      }
+    }
+  }
   // the rule only counts when the moved pen item is in the path the player sees
   if (penWhy && !path.some((it) => ownedId(itemId(it.icon)) === penNow?.id)) { used.delete("penSecond"); penWhy = ""; }
   // Swaps go into the path itself (swapsInPath, Nico 2026-11-28), so Next and the parts to buy follow them: the item

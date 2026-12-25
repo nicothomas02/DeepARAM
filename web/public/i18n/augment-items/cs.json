@@ -32,5 +32,9 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Odhad: jeho DeepScore, kdyby hráči s ním stavěli předměty, se kterými funguje (zobrazené), podle toho, jak si vede u šampionů, kteří je obvykle stavějí. Většina hráčů je zatím nestaví.",
  "Most popular": "Nejoblíbenější",
  "The best by DeepScore: the items this augment adds the most to.": "Nejlepší podle DeepScore: předměty, kterým tato augmentace přidá nejvíc.",
- "What most of the augment's holders build.": "Co staví většina hráčů s touto augmentací."
+ "What most of the augment's holders build.": "Co staví většina hráčů s touto augmentací.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Simulují se jen šampioni, kteří {augment} berou nejčastěji, a {champion} ho nebere dost často.",
+ "Open {champion}'s page": "Otevřít stránku: {champion}",
+ "Type an augment": "Napiš augment",
+ "No augment matches": "Žádný augment neodpovídá"
 }

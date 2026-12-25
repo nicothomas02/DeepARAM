@@ -650,6 +650,23 @@ def test_augment_item_points_use_the_engines_item_ids():
     assert not {i for t in rows.values() for i in t if int(i) >= 10000}
 
 
+def test_augment_boots_points_leave_out_lists_the_engine_never_reads(tmp_path, monkeypatch):
+    m = load_module("data/cn/augment_item_points.py", "deeparam_cn_augment_item_points")
+    assert m.finished_boots() == {3006, 3008, 3009, 3020, 3047, 3111, 3158}
+    lead = {"keys": {"one": "0", "mixed": "1"}, "kinds": {"0": ["ap", 0.95], "1": ["ap", 0.6]},
+            "boots": {c: {b: [0, 0.1] for b in ("3008", "3020", "3047", "3111")} for c in "01"}}
+    (tmp_path / "lead.json").write_text(json.dumps(lead))
+    monkeypatch.setattr(m, "REAL_LEAD", str(tmp_path / "lead.json"))
+    pooled = {"7": {b: [0, 0.1] for b in ("3008", "3020", "3047", "3111")}}
+    # Gluttonous Greaves +4, Mercury's Treads +3, the rest even, on both champions
+    table = {"7": {b: [(y, 0.01, 90000, c) for c in "01"] for b, y in ((3008, 4), (3020, 0), (3047, 0), (3111, 3))}}
+    got = m.own_boots([table], pooled, {"0": "one", "1": "mixed"})
+    assert set(got["one"]["7"]) == {"3008", "3020", "3047", "3111"}
+    assert set(got["mixed"]["7"]) == {"3047", "3111"}  # a champion built two ways: only the pair that adds a resist
+    flat = {"7": {b: [(0, 0.01, 90000, "0")] for b in (3008, 3020, 3047, 3111)}}
+    assert m.own_boots([flat], pooled, {"0": "one"}) == {}
+
+
 @pytest.mark.parametrize("folder", ["augment_pairs", "augment_items", "synergy_leads"])
 def test_augment_pair_and_item_files_stay_small(folder):
     for path in glob.glob(os.path.join(REPO, "data", "cn", folder, "*.json")):

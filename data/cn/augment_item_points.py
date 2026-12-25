@@ -17,7 +17,7 @@ measured from the rows). Read by rule ownedItemAugments. Held out 16.23 -> 16.24
 pooled table's gain (research/augment-reactivity-2026-12-24/item_policy_champ.py in project files).
 
 Writes web/src/data/augment-item-points.json: {"about", "patches", "augments": {augment: {item: [points, se]}},
-"champions": {champion: {augment: {item: [points, se]}}}}, finished items only, on MIN_CHAMPIONS or more champions. The
+"champions": {champion: {augment: {item: [points, se]}}}, "boots": ..., "bootsOwn": ...}, finished items only, on MIN_CHAMPIONS or more champions. The
 engine reads both items' rows, so small ones stay in. Item keys are the engine's base ids (its ownedId): Mayhem's own
 copies fold in (Hubris 126697 -> 6697).
 
@@ -29,6 +29,15 @@ the first for cards scored +0.099 points a screen against +0.131 (research/thin-
 About half of what an augment does to an item is the champion's own (sd 0.63 points beside 0.63 pooled) and it repeats on
 the next patch (correlation 0.67 at 3-10k item games, 0.87 at 10-100k), so a champion's row is its own result pulled
 toward the pooled one by how few games it has (OWN_SD).
+
+"boots" and "bootsOwn" are the same two tables for finished boots, compared with each other only: a champion's own level
+is its boots' own, so what an augment does to boots as a whole never reads as a gain for one pair. Between boots
+that do different things the engine reads only the champion's own list, because the pooled row mixes in champions the
+augment moves to a tank build, so "bootsOwn" keeps a list whole: Mercury's Treads and Plated Steelcaps on every champion,
+the rest on champions built one way (item-real-lead.json kinds, ONE_KIND+; run research/calibration/real_lead.py first),
+for boots bought in 2%+ of its games. A list whose boots lie within BOOTS_SPREAD points of each other says nothing and
+is left out, unless its Mercury's against Steelcaps differs from the pooled row's, which the engine would read instead.
+"boots", the pooled table, holds only those two.
 """
 import json
 import math
@@ -48,6 +57,10 @@ CHAMP_OUT = os.path.join(REPO, "web", "src", "data", "augment-item-champ.json")
 CHAMP_GAP = 1.0
 OWN_SD = 0.63  # points a champion's own effect strays from the pooled one (16.23, research/synergy-scan/README.md)
 OWN_MOVE = 1  # a champion's row closer than this to the pooled one is left out: half the rows for 93% of the gain at 0.7
+ONE_KIND = 0.85  # the engine's ONE_BUILD_SHARE
+BOOTS_SPREAD = 1
+RESIST_BOOTS = {"3047", "3111"}
+REAL_LEAD = os.path.join(REPO, "web", "src", "data", "item-real-lead.json")
 CHAMPION_IDS = os.path.join(REPO, "web", "src", "data", "champion-ids.json")
 
 
@@ -59,6 +72,11 @@ def base_id(item):
 def finished_items():
     items = load(os.path.join(REPO, "simulator", "data", "items.json"))["items"].values()
     return {base_id(i["id"]) for i in items if str(i.get("id", "")).isdigit() and i.get("slot") == "legendary" and (i.get("cost") or 0) >= MIN_COST}
+
+
+def finished_boots():
+    items = load(os.path.join(REPO, "simulator", "data", "items.json"))["items"].values()
+    return {base_id(i["id"]) for i in items if str(i.get("id", "")).isdigit() and i.get("slot") == "boots" and i.get("name") != "Boots"}
 
 
 def lifts(raw, perf, items):
@@ -145,7 +163,7 @@ def points(tables, min_champions=MIN_CHAMPIONS):
     return out
 
 
-def own_points(tables, pooled, names):
+def own_points(tables, pooled, names, least=OWN_MOVE):
     """champion -> augment -> item -> [points, se] where the champion's own list moves OWN_MOVE+ points off `pooled`.
     The list's own level (its holders winning more or less than the augment's lift says, on every item) is taken out."""
     lists = defaultdict(lambda: defaultdict(list))
@@ -167,7 +185,7 @@ def own_points(tables, pooled, names):
         kept = {}
         for item, (d, v) in sorted(rows.items(), key=lambda x: int(x[0])):
             move = (d - level) * t2 / (t2 + v)
-            if abs(move) > OWN_MOVE:
+            if abs(move) >= least:
                 m, se = pooled[a][item]
                 kept[item] = [round(m + move, 1) + 0.0, round(math.sqrt(t2 * v / (t2 + v) + se * se), 1)]
         if kept:
@@ -175,8 +193,29 @@ def own_points(tables, pooled, names):
     return out
 
 
+def own_boots(tables, pooled, names):
+    """own_points for boots: whole lists, only the boots and champions the engine asks about (rule augmentCloseCall)."""
+    lead = load(REAL_LEAD)
+    out = {}
+    for name, augments in own_points(tables, pooled, names, 0).items():
+        cid = lead["keys"].get(name)
+        bought = set(lead["boots"].get(cid, {}))
+        if lead["kinds"].get(cid, ["", 0])[1] < ONE_KIND:
+            bought &= RESIST_BOOTS
+        for a, rows in augments.items():
+            rows = {i: r for i, r in rows.items() if i in bought}
+            if len(rows) < 2:
+                continue
+            spread = max(r[0] for r in rows.values()) - min(r[0] for r in rows.values())
+            merc, steel = sorted(RESIST_BOOTS)[::-1]
+            apart = RESIST_BOOTS <= set(rows) and abs((rows[merc][0] - rows[steel][0]) - (pooled[a][merc][0] - pooled[a][steel][0]))
+            if max(spread, apart) >= BOOTS_SPREAD:
+                out.setdefault(name, {})[a] = rows
+    return out
+
+
 def main():
-    items, tables, champ_tables, patches = finished_items(), [], [], []
+    items, boots, tables, boot_tables, champ_tables, patches = finished_items(), finished_boots(), [], [], [], []
     champ_only = "--champ-only" in sys.argv
     for arg in [a for a in sys.argv[1:] if a != "--champ-only"]:
         path, _, version = arg.partition(":")
@@ -184,6 +223,7 @@ def main():
         version = version or raw["version"]
         perf = load(os.path.join(REPO, "data", "cn", "augment_perf", f"{version}.json"))
         tables.append(lifts(raw, perf, items))
+        boot_tables.append(lifts(raw, perf, boots))
         champ_tables.append(champion_lifts(raw, perf, items))
         patches.append(version)
     # the engine's champKey: lower-case letters only
@@ -191,9 +231,11 @@ def main():
     if champ_only:
         out = load(OUT)
     else:
-        pooled = points(tables)
+        pooled, boots_pooled = points(tables), points(boot_tables)
         out = {"about": "Win-rate points an item gains or loses next to an augment, pooled over champions and, where they differ, on the champion's own, [points, se] (data/cn/augment_item_points.py)",
-               "patches": "+".join(patches), "augments": pooled, "champions": own_points(tables, pooled, names)}
+               "patches": "+".join(patches), "augments": pooled, "champions": own_points(tables, pooled, names),
+               "boots": {a: r for a, rows in boots_pooled.items() if len(r := {i: v for i, v in rows.items() if i in RESIST_BOOTS}) > 1},
+               "bootsOwn": own_boots(boot_tables, boots_pooled, names)}
         with open(OUT, "w", encoding="utf-8") as f:
             json.dump(out, f, separators=(",", ":"))
             f.write("\n")

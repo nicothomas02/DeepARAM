@@ -32,5 +32,9 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Projetado: seu DeepScore se quem o escolhe construísse os itens com que ele funciona (mostrados), pelo desempenho nos campeões que costumam construí-los. A maioria ainda não os constrói.",
  "Most popular": "Mais popular",
  "The best by DeepScore: the items this augment adds the most to.": "O melhor pelo DeepScore: os itens aos quais este aprimoramento mais acrescenta.",
- "What most of the augment's holders build.": "O que a maioria de quem pega este aprimoramento constrói."
+ "What most of the augment's holders build.": "O que a maioria de quem pega este aprimoramento constrói.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Só os campeões que mais pegam {augment} são simulados, e {champion} não o pega com frequência suficiente.",
+ "Open {champion}'s page": "Abrir a página de {champion}",
+ "Type an augment": "Digite um aprimoramento",
+ "No augment matches": "Nenhum aprimoramento corresponde"
 }

@@ -56,10 +56,16 @@ inline const NumSet STAT_BONUS_IDS{6032};
 inline const NumSet TEAR_ITEMS{3003, 3004, 3119, 2526};
 inline const NumSet CONSUMABLES{2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001};
 inline constexpr double ADAPT = 1205;
+/** holderOptions: at most this many such options at once (TS HOLDER_OPTIONS_MAX). */
+inline constexpr int HOLDER_OPTIONS_MAX = 2;
+/** augmentSwapType: augments that convert one damage type into the other (ADAPt, escAPADe). */
+inline const NumSet SWAP_TYPE_CONVERTERS{1205, 1206, 205, 206};
 inline constexpr double NO_MANA_NO_PROBLEM = 3059;
 inline constexpr double TEAR_OF_THE_GODDESS = 3070;
 /** heldPartSticky: gold of held parts from which their item goes before boots that are Next (as plan HELD_OVER_BOOTS). */
 inline constexpr double HELD_OVER_BOOTS = 1600;
+/** skippedRescore: the Legendary slot from which a skipped first item is scored again (as plan SKIPPED_RESCORE_SLOT). */
+inline constexpr double SKIPPED_RESCORE_SLOT = 4;
 
 /** keyIn: the key of `obj` equal to `champ` ignoring case; undefined (nullopt) when obj or champ is missing/empty. */
 std::optional<std::string> key_in(const Val& obj, std::string_view champ);
@@ -183,6 +189,7 @@ inline constexpr double TYPE_MIN = 0.03;
 // ownedTypeEvidence: what an owned item that fits both damage types (Guinsoo's, Nashor's) counts for the path
 inline constexpr double OWNED_NEUTRAL = 0.5;
 inline constexpr double HOLDER_MARGIN = 0.01;
+inline constexpr double STYLE_ITEM_POINTS = 2;  // styleWorth: win points one owned item counts for its build
 inline constexpr double KIT_PAIR_RATE = 0.5;
 inline constexpr double KIT_PAIR_LIFT = 0.2;
 inline constexpr double CONVERTER_GAIN = 2;
@@ -285,6 +292,8 @@ struct Want {
   bool magic = false;
 };
 Build2 own_build(const Val& bought, const Val& picks, const Val& k, const ItemRules& rules, const Want& want);
+/** styleWorth: win points the held augments move from build `cur` to build `to` among the champion's own players; 0 without data. */
+double style_shift(const std::string& champ, const Ids& taken, const Val& cur, const std::string& to);
 /** pickBuild(): BuildPick as a JS object. `forced` is {style, because, magic, type?} or null; base_style a string or null. */
 Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::string& champ, const Ids& taken, const ItemSet& owned,
                const ItemRules& rules, const Val& forced = nullptr, const Val& base_style = nullptr, const Val& bought = Val());

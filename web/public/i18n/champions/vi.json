@@ -524,5 +524,7 @@
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Bẫy: {share} người chơi lên đồ này, nhưng thắng ít hơn lối {main} {pts} điểm.",
  "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Từ bản 26.24, {1} chuyển điểm hồi kỹ năng trên kỹ năng của nó thành sát thương, nên điểm hồi từ lõi này tiếp sức cho nó khi cả hai cùng trên một kỹ năng.",
  "Most players build this same path.": "Phần lớn người chơi lên đúng lộ trình này.",
- "Not enough games with this build for this list yet.": "Chưa đủ trận với lối lên đồ này cho danh sách này."
+ "Not enough games with this build for this list yet.": "Chưa đủ trận với lối lên đồ này cho danh sách này.",
+ "All time isn't split by build, so this card shows every build together.": "“Mọi thời điểm” không chia theo lối lên đồ, nên thẻ này gộp tất cả lối lên đồ.",
+ "Past patches aren't split by build, so this card shows every build together.": "Các bản cập nhật trước không chia theo lối lên đồ, nên thẻ này gộp tất cả lối lên đồ."
 }
