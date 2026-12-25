@@ -1245,7 +1245,11 @@ void PlanRun::owned_replan() {
   if (best) {
     forced = Val::obj({{"style", Val(best->st)}, {"magic", Val(magic)}, {"because", Val(join_vals(why0, " + "))}});
     if (ownOnly && !ownStyles.has(best->st)) forced.set("type", Val(want));
-    forced.set("one", Val(offTyped.size() == 1 && switches.empty()));
+    // two finished items of the new type and none of the path's: stickToType has you on it whatever the augments say
+    size_t bought = 0, same_type = 0;
+    for (double i : fin) if (const std::string t = pure(i); !t.empty()) { ++bought; if (t == want) ++same_type; }
+    const bool committed = bought >= 2 && same_type == bought;
+    forced.set("ahead", Val(committed ? std::numeric_limits<double>::infinity() : static_cast<double>(offTyped.size() + switches.size()) - inPath0));
     if (!switches.empty()) applied("augmentTypeSwitch");
     if (ownOnly) applied("ownStyleBuild");
   }
@@ -1429,10 +1433,10 @@ void PlanRun::pick() {
     }
   }
   baseStyle = js::coalesce(baseStyle, Val(nullptr));
-  if (forced.get("one").truthy() && holder_keeps(gchamp, taken, baseStyle, js::to_string(forced.get("style")))) {
+  if (rule("styleWorth") && forced.truthy() && STYLE_ITEM_POINTS * forced.get("ahead").num() + style_shift(gchamp, taken, baseStyle, js::to_string(forced.get("style"))) < 100 * HOLDER_MARGIN) {
     forced = Val(nullptr);
     used.erase("ownStyleBuild");
-    applied("holderKeeps");
+    applied("styleWorth");
   }
   picked = pick_build(Val(baseList), picks, k, gchamp, taken, owned, rules, forced, baseStyle, champ0.get("bought"));
   // the style key of the build the path follows (swapsInPath's style slot): the switched style, else the path's own

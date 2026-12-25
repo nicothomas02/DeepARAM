@@ -3013,7 +3013,7 @@ describe("augment holders' builds (holderStyle, holderItems, ownedTypeEvidence)"
 
   // Nico 2026-12-24 (Ezreal, 5703686339): one Lich Bane re-planned his whole build to AP, though holders of The Boom and
   // the Bass, BEES!!! and Still Here win 2 to 5 points more with AD items.
-  it("one off-type item keeps the build the held augments' holders win more with; a second item, or no such augment, switches (holderKeeps)", async () => {
+  it("one off-type item keeps the build the held augments' holders win more with; a second item, or no such augment, switches (styleWorth)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
     const at = (c: string, taken: number[], items: number[]) =>
@@ -3023,19 +3023,19 @@ describe("augment holders' builds (holderStyle, holderItems, ownedTypeEvidence)"
     const kept = at("Ezreal", held, [3100]);
     expect(ids(kept)).toContain(3004);
     expect(ids(kept)).not.toContain(3089);
-    expect(kept.rules).toContain("holderKeeps");
+    expect(kept.rules).toContain("styleWorth");
     expect(kept.rules).not.toContain("ownStyleBuild");
     // your own switch stands: a second AP item, no augment that says otherwise, or an augment that moves the build itself
     for (const p of [at("Ezreal", held, [3100, 3089]), at("Ezreal", [], [3100])]) {
       expect(ids(p)).toContain(3118);
-      expect(p.rules).not.toContain("holderKeeps");
+      expect(p.rules).not.toContain("styleWorth");
     }
     expect(ids(at("Kaisa", [1029], [3089]))).not.toContain(6672);
-    RULES.holderKeeps.on = false;
+    RULES.styleWorth.on = false;
     try {
       expect(ids(at("Ezreal", held, [3100]))).toContain(3089);
     } finally {
-      RULES.holderKeeps.on = true;
+      RULES.styleWorth.on = true;
     }
   }, 120_000);
 });
