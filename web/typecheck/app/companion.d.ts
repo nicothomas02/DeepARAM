@@ -59,13 +59,16 @@ interface CompGame {
 interface CompPlanInput {
   game: CompGame;
   taken: number[];
+  /** Augments in `taken` only as a preview, not held: Weapon of Destiny while its card says Take (wodPlan). */
+  preview?: number[];
 }
 
-/** One thing that made the advice change (companion.html whatCaused). ids: augments or items new to you, or places in CompGame.stats; did: what each of champs has now that it hadn't; gone: items you no longer hold. */
+/** One thing that made the advice change (companion.html whatCaused). ids: augments or items new to you, or places in CompGame.stats; did: what each of champs has now that it hadn't; gone: items you no longer hold, or augments planned as a preview that you didn't take; preview: augments now planned only because their card says Take. */
 interface CompCause {
   kind: "augments" | "items" | "enemies" | "headliner" | "level" | "stats" | "allies" | "time" | "gold";
   ids?: number[];
   gone?: number[];
+  preview?: number[];
   champs?: string[];
   did?: { champ: string; items: number[]; level?: number }[];
 }
