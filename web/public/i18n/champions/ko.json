@@ -522,5 +522,9 @@
  "Lost on the slot-by-slot item picks": "슬롯별 아이템 선택에서 밀림",
  "The build at the top, with other boots": "위의 빌드, 다른 신발",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "함정: 플레이어의 {share}가 이 빌드를 쓰지만, {main} 빌드보다 승률이 {pts}포인트 낮습니다.",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "26.24 패치부터 {1}은(는) 자신의 스킬에 붙은 스킬 가속을 피해로 바꾸므로, 같은 스킬에 걸리면 이 증강의 가속이 이를 강화합니다."
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "26.24 패치부터 {1}은(는) 자신의 스킬에 붙은 스킬 가속을 피해로 바꾸므로, 같은 스킬에 걸리면 이 증강의 가속이 이를 강화합니다.",
+ "Most players build this same path.": "대부분의 플레이어가 이와 같은 경로로 아이템을 맞춥니다.",
+ "Not enough games with this build for this list yet.": "이 빌드로는 아직 이 목록에 필요한 게임 수가 부족합니다.",
+ "All time isn't split by build, so this card shows every build together.": "‘전체 기간’은 빌드별로 나뉘지 않아 이 카드는 모든 빌드를 함께 보여줍니다.",
+ "Past patches aren't split by build, so this card shows every build together.": "이전 패치는 빌드별로 나뉘지 않아 이 카드는 모든 빌드를 함께 보여줍니다."
 }

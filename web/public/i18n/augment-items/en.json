@@ -32,5 +32,9 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.",
  "Most popular": "Most popular",
  "The best by DeepScore: the items this augment adds the most to.": "The best by DeepScore: the items this augment adds the most to.",
- "What most of the augment's holders build.": "What most of the augment's holders build."
+ "What most of the augment's holders build.": "What most of the augment's holders build.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.",
+ "Open {champion}'s page": "Open {champion}'s page",
+ "Type an augment": "Type an augment",
+ "No augment matches": "No augment matches"
 }

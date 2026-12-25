@@ -577,5 +577,9 @@
  "Lost on the slot-by-slot item picks": "在逐栏位的装备选择中落选",
  "The build at the top, with other boots": "顶部的出装，鞋子不同",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "陷阱：{share} 的玩家这样出装，但胜率比 {main} 出装低 {pts} 个百分点。",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "自 26.24 版本起，{1} 会把其技能自身的技能急速转化为伤害，因此当两者作用于同一技能时，这个强化符文的急速会为其增益。"
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "自 26.24 版本起，{1} 会把其技能自身的技能急速转化为伤害，因此当两者作用于同一技能时，这个强化符文的急速会为其增益。",
+ "Most players build this same path.": "大多数玩家的出装路线与此相同。",
+ "Not enough games with this build for this list yet.": "此出装的对局数还不足以生成这个列表。",
+ "All time isn't split by build, so this card shows every build together.": "全部时间的数据不按出装区分，因此这张卡片会合并显示所有出装。",
+ "Past patches aren't split by build, so this card shows every build together.": "过往版本的数据不按出装区分，因此这张卡片会合并显示所有出装。"
 }

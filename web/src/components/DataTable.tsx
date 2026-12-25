@@ -3,7 +3,7 @@
 import RowLink from "./RowLink";
 import { textMatches } from "@/lib/fold";
 import { championForQuery } from "@/lib/champion-query";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { compareRows } from "@/lib/table-sort";
 import { KEPT, useKept } from "@/lib/kept";
 import championNames from "@/data/champion-names.json";
@@ -433,6 +433,7 @@ export default function DataTable({
   query: sharedQuery,
   onClearQuery,
   onShown,
+  missing,
 }: {
   /** Rows shown before "Show more"; a large number shows every row (the Tier List, Nico 2026-12-05: "default tier list to
    *  loading everything"). */
@@ -455,6 +456,9 @@ export default function DataTable({
   onClearQuery?: () => void;
   /** Told how many rows match the search (all of them with none), for a count the page shows beside the table. */
   onShown?: (n: number) => void;
+  /** Why a champion the search names in full isn't on this list, under "{champion} isn't on this list." (the Augment
+   *  items tab's By champion view: only the champions who take the augment the most are simulated). */
+  missing?: (champion: string) => ReactNode;
 }) {
   // Every stat in one table: the advanced columns, when given, are the table's columns (Nico 2026-10-20).
   // On phones the extra ones drop out so the main numbers fit, unless Settings > Page detail is "Detailed".
@@ -627,7 +631,8 @@ export default function DataTable({
       ) : (
         search
       )}
-      <div className="table-scroll">
+      {/* A search that matches nothing hides the table: its header row alone sat over the empty box. */}
+      <div className="table-scroll" hidden={sorted.length === 0 && !!query.trim()}>
         <table ref={tableRef}>
           <thead>
             <tr>
@@ -762,7 +767,7 @@ export default function DataTable({
               </button>
             }
           >
-            {!named && t("Check the spelling, or search for part of the name.")}
+            {named ? missing?.(named) : t("Check the spelling, or search for part of the name.")}
           </EmptyState>
         ) : (
           <EmptyState title={t("Nothing to show here yet.")}>{t("There's no data for this view on the chosen patches.")}</EmptyState>

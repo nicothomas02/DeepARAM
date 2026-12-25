@@ -522,5 +522,9 @@
  "Lost on the slot-by-slot item picks": "Kalah saat item dipilih per slot",
  "The build at the top, with other boots": "Build di atas, dengan sepatu lain",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Jebakan: {share} pemain memakai build ini, tapi menang {pts} poin lebih sedikit dari build {main}.",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Sejak patch 26.24, {1} mengubah haste pada kemampuannya sendiri menjadi damage, jadi haste dari yang ini memperkuatnya saat keduanya ada di kemampuan yang sama."
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Sejak patch 26.24, {1} mengubah haste pada kemampuannya sendiri menjadi damage, jadi haste dari yang ini memperkuatnya saat keduanya ada di kemampuan yang sama.",
+ "Most players build this same path.": "Sebagian besar pemain membangun jalur yang sama ini.",
+ "Not enough games with this build for this list yet.": "Belum cukup pertandingan dengan build ini untuk daftar ini.",
+ "All time isn't split by build, so this card shows every build together.": "Sepanjang waktu tidak dipisah per build, jadi kartu ini menampilkan semua build sekaligus.",
+ "Past patches aren't split by build, so this card shows every build together.": "Patch sebelumnya tidak dipisah per build, jadi kartu ini menampilkan semua build sekaligus."
 }

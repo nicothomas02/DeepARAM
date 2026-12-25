@@ -522,5 +522,9 @@
  "Lost on the slot-by-slot item picks": "Przegrywa w wyborze przedmiotów miejsce po miejscu",
  "The build at the top, with other boots": "Build na górze, z innymi butami",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Pułapka: {share} graczy buduje to, ale wygrywa o {pts} pkt. rzadziej niż build {main}.",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Od patcha 26.24 {1} zamienia przyspieszenie własnej umiejętności na obrażenia, więc przyspieszenie z tego go wzmacnia, gdy oba są na tej samej umiejętności."
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Od patcha 26.24 {1} zamienia przyspieszenie własnej umiejętności na obrażenia, więc przyspieszenie z tego go wzmacnia, gdy oba są na tej samej umiejętności.",
+ "Most players build this same path.": "Większość graczy buduje dokładnie tę ścieżkę.",
+ "Not enough games with this build for this list yet.": "Za mało gier z tym buildem, by pokazać tę listę.",
+ "All time isn't split by build, so this card shows every build together.": "„Cały czas” nie jest podzielony na buildy, więc ta karta pokazuje wszystkie buildy razem.",
+ "Past patches aren't split by build, so this card shows every build together.": "Wcześniejsze patche nie są podzielone na buildy, więc ta karta pokazuje wszystkie buildy razem."
 }

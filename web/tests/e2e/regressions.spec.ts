@@ -16,6 +16,17 @@ test("account sign-in fits on the screen", async ({ page }) => {
   }
 });
 
+// Below 700px the header's tab row fades at its ends, and the fade hid the More list: the button opened nothing.
+test("More opens a list that can be clicked in a narrow window", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ ...devices["Desktop Chrome"], baseURL, viewport: { width: 600, height: 800 } });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.locator(".nav-menu-btn").click();
+  await page.locator('.nav-menu a[href="/patches"]').click({ timeout: 5000 });
+  await expect(page).toHaveURL(/\/patches$/);
+  await context.close();
+});
+
 // #84: a saved account the server couldn't answer for crashed the header (then a Riot ID; now a sign-in).
 test("a signed-in browser whose account can't load doesn't break the page", async ({ page, context, baseURL }) => {
   const errors: string[] = [];
@@ -250,6 +261,91 @@ test("Simulator 2v2: both teams' tables have the same column widths", async ({ p
   expect((await widths("allyTable")).length).toBeGreaterThan(4);
 });
 
+// Picking on a calculator redraws the row, which dropped a keyboard user's focus to the top of the page.
+test("a calculator keeps keyboard focus after a pick and a removal", async ({ page }) => {
+  await page.goto("/embed/fun/ryze-calculator/index.html");
+  const pick = page.locator("#item-picker .pick:not(:disabled):not(.on)").first();
+  await pick.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-picker .pick:focus")).toHaveCount(1);
+  await page.locator("#item-slots .slot.filled").first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-slots .slot.filled:focus, #item-picker .pick:focus")).toHaveCount(1);
+});
+
+// Tab rows (role="tab") only took Tab and a click: they follow the WAI-ARIA tabs pattern now, one Tab stop with Left,
+// Right, Home and End inside. The Tier List's row moves the focus and Enter opens (its panels load work); a champion's
+// build tabs open as the focus moves.
+test("tab rows move with the arrow keys, Home and End", async ({ page }) => {
+  await page.goto("/tier-list");
+  const row = page.locator(".subtab-list").first();
+  const tabs = row.getByRole("tab");
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await expect(row.locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+  await tabs.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Enter");
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(row.locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+  await page.keyboard.press("End");
+  await expect(tabs.last()).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.first()).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(tabs.last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(tabs.first()).toBeFocused();
+  // The page itself didn't scroll sideways.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+  await page.goto("/champions/Zeri");
+  const builds = page.locator(".cp-style-tablist");
+  const on = builds.locator('[role="tab"][aria-selected="true"]');
+  const first = await on.getAttribute("id");
+  await on.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(on).not.toHaveAttribute("id", first!);
+  await expect(on).toBeFocused();
+  await expect(page).toHaveURL(/build=/);
+});
+
+// A calculator's icon grid took one Tab press per icon (about 90 on Infinite Ryze): each grid is one Tab stop now, and
+// the arrow keys, Home and End move inside it.
+test("a calculator's item grid is one Tab stop with arrow keys inside", async ({ page }) => {
+  await page.goto("/embed/fun/ryze-calculator/index.html");
+  const picks = page.locator("#item-picker .pick");
+  await expect(picks.nth(5)).toBeAttached();
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+  const usable = page.locator("#item-picker .pick:not(:disabled)");
+  await usable.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(usable.nth(1)).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(usable.last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(usable.first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  const below = await page.evaluate(() => {
+    const a = document.activeElement as HTMLElement;
+    const first = document.querySelector<HTMLElement>("#item-picker .pick:not(:disabled)")!;
+    return a.classList.contains("pick") && a.offsetTop > first.offsetTop;
+  });
+  expect(below).toBe(true);
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+  // Tab leaves the grid in one press: the search box and list of augments come next.
+  await page.keyboard.press("Tab");
+  const after = await page.evaluate(() => document.activeElement?.closest("#item-picker") === null);
+  expect(after).toBe(true);
+  // Enter still picks, and the stop stays where it was after the grid redraws.
+  const filled = await page.locator("#item-slots .slot.filled").count();
+  await page.locator("#item-picker .pick:not(:disabled):not(.on)").nth(2).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-slots .slot.filled")).toHaveCount(filled + 1);
+  await expect(page.locator('#item-picker .pick[tabindex="0"]')).toHaveCount(1);
+});
+
 // 2026-12-23 sweep: the replay legend's R swatch was empty on the site, because the frame look (Embed.tsx) sets --r as
 // its corner radius, which replaced the page's own --r colour. Every Q/W/E/R swatch has a colour.
 test("the 1v1 replay legend colours every ability swatch, R included", async ({ page }) => {
@@ -373,7 +469,8 @@ test("champion build tabs: DeepBuild | Popular toggle where the paths differ", a
   for (const c of ["Jinx", "Caitlyn", "Jhin", "Sivir", "Tristana"]) {
     await page.goto(`/champions/${c}`);
     await expect(page.locator("[role=tabpanel]:visible").first()).toBeVisible();
-    if ((await toggle.count()) === 1) { champ = c; break; }
+    // every player tab has the switch now; this one needs a Popular path of its own (two paths, not the same one)
+    if ((await toggle.count()) === 1 && (await page.locator("[role=tabpanel]:visible > .cp-path").count()) === 2) { champ = c; break; }
   }
   expect(champ, "a champion with a DeepBuild | Popular toggle").not.toBe("");
   await expect(toggle).toHaveCount(1);
@@ -388,6 +485,94 @@ test("champion build tabs: DeepBuild | Popular toggle where the paths differ", a
   await expect(page).toHaveURL(/build=popular/);
   await page.goto(`/champions/${champ}?build=popular`);
   await expect(page.locator("[role=tabpanel]:visible > .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
+});
+
+// 2026-12-24 (Nico, iPhone: "can't toggle best and most picked builds on site champ pages"): the switch only showed
+// where the two paths differed (#1216), so most tabs (Zeri's crit, Lux, Garen...) had none. Every player tab has it now;
+// where most players build the DeepBuild's own path, Popular shows that path and says so. Tapped, on the phone size.
+test("champion build tabs: every player tab can switch DeepBuild | Popular", async ({ page }) => {
+  const tap = (l: import("@playwright/test").Locator) => (test.info().project.name === "phone" ? l.tap() : l.click());
+  await page.goto("/champions/Zeri");
+  const tabs = page.locator(".cp-style-tablist .cp-tab:not(.projected) [role=tab]");
+  const keys = (await tabs.evaluateAll((els) => els.map((e) => e.id.replace("build-tab-", "")))).slice(0, 3);
+  expect(keys.length).toBeGreaterThan(0);
+  let same = false;
+  for (const key of keys) {
+    const tab = page.locator(`#build-tab-${key}`);
+    if (!(await tab.isVisible())) await tap(page.locator(".cp-style-tablist .cp-tab-more-btn"));
+    await tap(tab);
+    const panel = page.locator(`#build-panel-${key}`);
+    await expect(panel).toBeVisible();
+    const toggle = panel.locator(":scope > .cp-path-toggle");
+    await expect(toggle, key).toHaveCount(1);
+    const deep = toggle.getByRole("button", { name: "DeepBuild" });
+    const popular = toggle.getByRole("button", { name: "Popular" });
+    await tap(popular);
+    await expect(popular).toHaveAttribute("aria-pressed", "true");
+    await expect(panel.locator(".cp-buy-order:visible").first()).toBeVisible();
+    if (await panel.locator(".cp-path-same").count()) {
+      same = true;
+      await expect(panel.locator(".cp-path-same")).toHaveText("Most players build this same path.");
+    }
+    await tap(deep);
+    await expect(deep).toHaveAttribute("aria-pressed", "true");
+    await expect(panel.locator(".cp-path-same")).toHaveCount(0);
+  }
+  expect(same, "a tab whose players build the DeepBuild's own path").toBe(true);
+});
+
+// 2026-12-24 (Nico: "changing champ build on page should change rest of page. For example AP Zeri still shows regular
+// items when scrolling down"): Starter items, Full builds, All items' legendaries, Items with your augments and Skill
+// order follow the open build tab; a list with nothing for that build says so plainly instead of showing the default
+// build's rows, and champion-wide sections say they don't split by build.
+test("champion build tabs: the sections below follow the open build", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const full = page.locator("#core");
+  await expect(full.locator('div[data-follow="default"]')).toBeVisible();
+  // a player tab with no full builds of its own today (Zeri's AP, by the data; whichever it is)
+  const keys = await page.locator(".cp-style-tablist .cp-tab:not(.projected) [role=tab]").evaluateAll((els) => els.map((e) => e.id.replace("build-tab-", "")));
+  let key = "";
+  for (const k of keys.slice(1)) if (await full.locator(`div[data-follow="${k}"] [data-no-build-data]`).count()) { key = k; break; }
+  expect(key, "a build tab without full builds of its own").not.toBe("");
+  const defaultRows = await full.locator(".cp-items:visible").count();
+  expect(defaultRows).toBeGreaterThan(0);
+  await page.goto(`/champions/Zeri?build=${key}`);
+  await expect(page.locator(`#build-tab-${key}`)).toHaveAttribute("aria-selected", "true");
+  // Full builds: the plain message, none of the default build's rows, and the count says 0
+  await expect(full.locator('div[data-follow="default"]').first()).toBeHidden();
+  await expect(full.locator(`div[data-follow="${key}"] [data-no-build-data]`)).toBeVisible();
+  await expect(full.locator(`div[data-follow="${key}"] [data-no-build-data]`)).toHaveText("Not enough games with this build for this list yet.");
+  await expect(full.locator(".cp-items:visible")).toHaveCount(0);
+  await expect(full.locator(".cp-count .cp-follow:visible")).toHaveText("0");
+  // Starter items: the build's own start, starred, or the message
+  const starters = page.locator(".cp-panel").filter({ has: page.getByRole("heading", { name: "Starter items" }) });
+  await expect(starters.locator('div[data-follow="default"]').first()).toBeHidden();
+  await expect(starters.locator(`div[data-follow="${key}"]`).first()).toBeVisible();
+  // Special augment choices are champion-wide and say so in words
+  const special = page.locator("#headliners");
+  if (await special.count()) await expect(special.locator("[data-same-build]")).toBeVisible();
+  // back on the default tab the default lists return
+  await page.locator(".cp-style-tablist [role=tab]").first().click();
+  await expect(full.locator('div[data-follow="default"]')).toBeVisible();
+  await expect(full.locator(".cp-items:visible")).toHaveCount(defaultRows);
+  if (await special.count()) await expect(special.locator("[data-same-build]")).toHaveCount(0);
+});
+
+// All items: while another build tab is open, the Legendary tier keeps that build's style's items.
+test("champion All items: legendaries follow the open build", async ({ page }) => {
+  await page.goto("/champions/Zeri#all-items");
+  const panel = page.locator("#all-items");
+  await panel.scrollIntoViewIfNeeded();
+  const legendary = panel.locator('.cp-itier[aria-label="Legendary"] .cp-tile');
+  await expect(legendary.first()).toBeVisible();
+  const before = await legendary.locator("img").evaluateAll((els) => els.map((e) => e.getAttribute("src")).join());
+  const keys = await page.locator(".cp-style-tablist .cp-tab:not(.projected) [role=tab]").evaluateAll((els) => els.map((e) => e.id.replace("build-tab-", "")));
+  expect(keys.length).toBeGreaterThan(1);
+  const tab = page.locator(`#build-tab-${keys[keys.length - 1]}`);
+  if (!(await tab.isVisible())) await page.locator(".cp-style-tablist .cp-tab-more-btn").click();
+  await tab.click();
+  await panel.scrollIntoViewIfNeeded();
+  await expect.poll(() => legendary.locator("img").evaluateAll((els) => els.map((e) => e.getAttribute("src")).join())).not.toEqual(before);
 });
 
 // 2026-12-14 (Nico: his archived games stay off the public site): All items shows every item by tier with no By buying
@@ -503,6 +688,46 @@ test("champion augments: context chips beside the names", async ({ page }) => {
   for (const t of tips) expect(t).not.toMatch(/win rate/i);
   for (const t of tips.filter((x) => x.startsWith("≈"))) expect(t).toMatch(/Estimated/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+// The patch list only closed on a click: Escape did nothing, and on a champion page "All time" left it over the page.
+test("the patch list closes on Escape and after a preset", async ({ page }) => {
+  await page.goto("/champions/Ashe");
+  const list = page.locator(".cp-tf-pick details");
+  await list.locator("> summary").click();
+  await page.keyboard.press("Escape");
+  await expect(list).not.toHaveAttribute("open");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: "All time" }).click();
+  await expect(list).not.toHaveAttribute("open");
+  await page.goto("/tier-list");
+  const tiers = page.locator("details.patch-pick").first();
+  await tiers.locator("> summary").click();
+  await page.keyboard.press("Escape");
+  await expect(tiers).not.toHaveAttribute("open");
+});
+
+// Picking All time on a champion page swapped a chosen build (?build=ap) for the one card of every build without a
+// word: a line says so now, and the live patch reopens the chosen build.
+test("All time says it isn't split by build when a build was picked", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const other = page.locator('.cp-style-tablist [role="tab"][aria-selected="false"]:visible').first();
+  await other.click();
+  await expect(page).toHaveURL(/build=/);
+  const key = new URL(page.url()).searchParams.get("build");
+  const list = page.locator(".cp-tf-pick details");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: "All time" }).click();
+  await expect(page.locator(".cp-tf-build-note")).toHaveText("All time isn't split by build, so this card shows every build together.");
+  await list.locator("> summary").click();
+  await list.getByRole("button", { name: /Default/ }).click();
+  await expect(page.locator(".cp-tf-build-note")).toHaveCount(0);
+  await expect(page.locator(`.cp-style-tablist [role="tab"][aria-selected="true"]`)).toHaveAttribute("id", `build-tab-${key}`);
+  expect(new URL(page.url()).searchParams.get("build")).toBe(key);
+  // Without a picked build the card needs no such line.
+  await page.goto("/champions/Zeri?tf=all");
+  await expect(page.locator(".cp-game .cp-best-augs .cp-named").first()).toBeVisible();
+  await expect(page.locator(".cp-tf-build-note")).toHaveCount(0);
 });
 
 // Nico 2026-12-11 ("remove situational items, maybe incorporate augment icon hover on all items section for ones to

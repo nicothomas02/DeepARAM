@@ -124,15 +124,30 @@ export function TimeframePicker({ patches, buildPatches }: { patches: string[]; 
   }, []);
 
   // One dropdown (Nico 2026-12-04: the three controls got cut off on phones; "reduce to 1 dropdown that has all-time
-  // and set checkboxes in there"). It closes on a click outside it.
+  // and set checkboxes in there"). It closes on a click outside it, on Escape, and on picking a preset (the checkboxes
+  // keep it open: several can be ticked).
   const pickRef = useRef<HTMLDetailsElement>(null);
+  const closePick = () => {
+    const d = pickRef.current;
+    if (!d?.open) return;
+    // Focus goes back to the control when it was inside the list, not to the top of the page.
+    if (d.contains(document.activeElement)) d.querySelector("summary")?.focus({ preventScroll: true });
+    d.open = false;
+  };
   useEffect(() => {
     const close = (e: PointerEvent) => {
       const d = pickRef.current;
       if (d?.open && !d.contains(e.target as Node)) d.open = false;
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closePick();
+    };
     document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const patchList = pick === LIVE ? [live] : pick.kind === "patch" ? pick.list : [];
@@ -176,10 +191,10 @@ export function TimeframePicker({ patches, buildPatches }: { patches: string[]; 
             <div className="patch-pick-presets">
               {/* The default view first (Nico 2026-11-29): the live patch plus earlier patches where a pick's results
                   didn't change; its tip says what it pools. */}
-              <button type="button" aria-pressed={pick === LIVE} title={tc(POOLED_TIP, { patch: patchName(live) })} onClick={() => choose(LIVE, live)}>
+              <button type="button" aria-pressed={pick === LIVE} title={tc(POOLED_TIP, { patch: patchName(live) })} onClick={() => (choose(LIVE, live), closePick())}>
                 {tc("{patch}+", { patch: patchName(live) })} · {t("Default")}
               </button>
-              <button type="button" aria-pressed={pick.kind === "all"} onClick={() => choose(pick.kind === "all" ? LIVE : { kind: "all", list: [] }, live)}>
+              <button type="button" aria-pressed={pick.kind === "all"} onClick={() => (choose(pick.kind === "all" ? LIVE : { kind: "all", list: [] }, live), closePick())}>
                 {t("All time")}
               </button>
             </div>
@@ -306,6 +321,7 @@ export function TfPerf({ alias, patches, matches, children }: Common) {
  *  glance row and their tables below show them (sweep 2026-12-06: the tiles here repeated both). */
 export function TfCard({ alias, patches, matches, children }: Common) {
   const s = useRangeStats(alias, patches, matches);
+  const pick = usePick();
   const load = useMemo(() => () => loadHist(alias), [alias]);
   const hist = useLoaded<HistFile>(s.picked ? load : null);
   const card = useMemo(() => {
@@ -315,8 +331,20 @@ export function TfCard({ alias, patches, matches, children }: Common) {
   if (!s.picked) return <>{children}</>;
   if (!hist || !s.ready) return <section className="cp-game" aria-label="Build for your game"><div className="cp-best"><Loading /></div></section>;
   const info = hist === "error" ? {} : hist.items;
+  // Saved patches have one card for all builds, so a build picked from the tabs (?build=ap) gives way to it: say so
+  // rather than swap it silently (Nico 2026-12-25). Back on the live patch the tabs reopen that build.
+  const chosen = getParam("build");
   return (
     <section className="cp-game" aria-label="Build for your game">
+      {chosen && (
+        <p className="cp-empty-line cp-tf-build-note" role="status">
+          <T ns="champions">
+            {pick.kind === "all"
+              ? "All time isn't split by build, so this card shows every build together."
+              : "Past patches aren't split by build, so this card shows every build together."}
+          </T>
+        </p>
+      )}
       {!card ? (
         <div className="cp-best cp-best-wide">
           <p className="cp-empty-line">

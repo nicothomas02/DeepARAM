@@ -522,5 +522,9 @@
  "Lost on the slot-by-slot item picks": "خسر في اختيار العناصر خانة بخانة",
  "The build at the top, with other boots": "البناء في الأعلى، بحذاء آخر",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "فخ: {share} من اللاعبين يبنون هذا، لكنه يفوز بنقاط أقل بـ {pts} من بنية {main}.",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "منذ التحديث 26.24 يحوّل {1} تسارع القدرة الخاص بقدرته إلى ضرر، لذا فإن تسارع هذه المعزّزة يغذّيه عندما يكونان على القدرة نفسها."
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "منذ التحديث 26.24 يحوّل {1} تسارع القدرة الخاص بقدرته إلى ضرر، لذا فإن تسارع هذه المعزّزة يغذّيه عندما يكونان على القدرة نفسها.",
+ "Most players build this same path.": "معظم اللاعبين يبنون هذا المسار نفسه.",
+ "Not enough games with this build for this list yet.": "لا توجد مباريات كافية بهذه البنية لهذه القائمة بعد.",
+ "All time isn't split by build, so this card shows every build together.": "لا تُقسَّم بيانات كل الأوقات حسب البناء، لذا تعرض هذه البطاقة كل البناءات معًا.",
+ "Past patches aren't split by build, so this card shows every build together.": "لا تُقسَّم بيانات التحديثات السابقة حسب البناء، لذا تعرض هذه البطاقة كل البناءات معًا."
 }

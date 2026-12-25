@@ -522,5 +522,9 @@
  "Lost on the slot-by-slot item picks": "Pierdut la alegerea obiectelor slot cu slot",
  "The build at the top, with other boots": "Build-ul de sus, cu alte cizme",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Capcană: {share} dintre jucători construiesc asta, dar câștigă cu {pts} puncte mai puțin decât buildul {main}.",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Din patch-ul 26.24, {1} transformă accelerarea propriei abilități în daune, așa că accelerarea acestuia îl alimentează când ambele sunt pe aceeași abilitate."
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Din patch-ul 26.24, {1} transformă accelerarea propriei abilități în daune, așa că accelerarea acestuia îl alimentează când ambele sunt pe aceeași abilitate.",
+ "Most players build this same path.": "Majoritatea jucătorilor construiesc exact acest traseu.",
+ "Not enough games with this build for this list yet.": "Încă nu sunt destule meciuri cu acest build pentru această listă.",
+ "All time isn't split by build, so this card shows every build together.": "„Dintotdeauna” nu este împărțit pe build-uri, așa că acest card arată toate build-urile împreună.",
+ "Past patches aren't split by build, so this card shows every build together.": "Patch-urile trecute nu sunt împărțite pe build-uri, așa că acest card arată toate build-urile împreună."
 }
