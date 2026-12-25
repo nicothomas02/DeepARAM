@@ -69,6 +69,9 @@ jobs:
         if: steps.fresh.outputs.run == 'true'
         # Downloads the augment and item data from CommunityDragon; keep yesterday's ranking if that fails.
         run: python3 data/estimates/weapon_of_destiny.py || echo "::warning::Weapon of Destiny ranking not refreshed"
+      - name: Guardian's Hammer as a start (the app's Other starts list)
+        if: steps.fresh.outputs.run == 'true'
+        run: python3 data/estimates/guardian_starts.py || echo "::warning::Guardian's Hammer starts not refreshed"
       - name: Simulated early/mid/late power curve
         if: steps.fresh.outputs.run == 'true'
         run: |
@@ -110,6 +113,8 @@ jobs:
       - name: Re-check the card slot swaps
         if: steps.swaps.outputs.due == 'true'
         run: |
+          # the champion's own augment groups for swaps an augment screen hits (a stale file only keeps old patches' rows)
+          python3 research/card-slots/aug_groups.py || echo "::warning::Card swap augment groups not refreshed"
           (cd web && npm ci --no-audit --no-fund && npx vite-node --config vitest.config.ts scripts/dump-cards.ts "$RUNNER_TEMP/cards.json" none) \
             && python3 research/card-slots/recheck_swaps.py "$RUNNER_TEMP/cards.json" \
             || echo "::warning::Card slot swaps not re-checked"
@@ -129,7 +134,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fill data/estimates data/checks data/analysis web/src/data/deepscore-fit.json web/src/data/card-slot-swaps.json research/card-slots/recheck-log.json
+          git add data/fill data/estimates data/checks data/analysis web/src/data/deepscore-fit.json web/src/data/card-slot-swaps.json research/card-slots/recheck-log.json research/card-slots/aug-groups.json
           if git diff --cached --quiet; then
             echo "No new data"
           else

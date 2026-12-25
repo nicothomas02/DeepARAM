@@ -2,6 +2,7 @@
 its lead holds, drops them once it changes, and the champion's builds carry the pooled numbers."""
 import json
 import os
+import sys
 
 from deeparam_data_helpers import load_module
 
@@ -141,3 +142,27 @@ def test_patch_touches_name_interaction_pairs():
     per_age = ah.changed_for("16.24", "350", "augments")
     assert per_age[0] == set() and "1194" in per_age[1]
     assert "1194" not in ah.changed_for("16.24", "103", "augments")[1] or "1194" in ah.notes_changed_augments("16.24")
+
+
+def test_a_start_most_of_whose_buyers_took_an_augment_is_the_augments(monkeypatch):
+    """Cloth Armor + Chain Vest is Armored Impact's: Thresh's games alone explained a third of the row, though most of
+    the start's archive buyers took that augment first (research/starts-2026-12-24)."""
+    monkeypatch.setitem(sys.modules, "common", ah)  # other scripts have a common.py of their own
+    merge = load_module("data/aramhex/merge.py", "aramhex_merge")
+    est = {"buyers": [[[1029, 1031], 12], [[1011, 1028], 1400], [[3067], 6]], "augments": {
+        "1": {"first_share": 0.3, "first_pickers": 36, "starts": [[[1029, 1031], 8, 0.1], [[1011, 1028], 10, 15.0]]},
+        "2": {"first_share": 0.3, "first_pickers": 30, "starts": [[[3067], 4, 0.1]]}}}
+    augs = {1: {"games": 900000}, 2: {"games": 900000}}
+    row = lambda items, games, **k: {"items": items, "games": games, "pick_rate": 0.03, **k}
+    rows = [row([1029, 1031], 150000), row([1011, 1028], 400000), row([3067], 150000), row([1031], 9000, earlier="16.23")]
+    est["buyers"].append([[1031], 20])
+    est["augments"]["1"]["starts"].append([[1031], 9, 0.1])
+    merge.mark_augment_starts(rows, augs, est)
+    assert rows[0]["augment"] == 1 and rows[0]["augment_share"] >= 0.5
+    assert "augment" not in rows[1]
+    assert "augment" not in rows[2]  # too few buyers to tell
+    assert rows[3]["augment"] == 1  # an earlier patch's row is marked too
+    # a champion who hardly takes the augment can't owe the start to it
+    few = [row([1029, 1031], 150000)]
+    merge.mark_augment_starts(few, {1: {"games": 9000}}, est)
+    assert "augment" not in few[0]

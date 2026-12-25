@@ -1,8 +1,8 @@
 {
  "date": "2026-12-24",
  "patch": "16.23+16.24",
- "kept": 203,
- "dropped": 9,
+ "kept": 202,
+ "dropped": 0,
  "swaps": [
   {
    "champion": "Akshan",
@@ -243,6 +243,27 @@
     2,
     3
    ]
+  },
+  {
+   "champion": "Briar",
+   "id": 233,
+   "card_item": "Endless Hunger",
+   "card_id": 2517,
+   "swap": "Overlord's Bloodmail",
+   "swap_id": 2501,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 4.34,
+   "gap": 2.2,
+   "se": 0.23,
+   "z": 9.5,
+   "free_gap": 3.0,
+   "slots": [
+    4,
+    3
+   ],
+   "aug_groups": "leads in 8 of 8 of its augment groups on 16.24 (+1.9); leads in 6 of 7 of its augment groups on 16.23 (+1.2)"
   },
   {
    "champion": "Caitlyn",
@@ -532,8 +553,8 @@
    "swap": "Unending Despair",
    "swap_id": 2502,
    "on_card": true,
-   "verdict": "drop",
-   "why": "augment-led buyers (40%+)",
+   "verdict": "keep",
+   "why": "passes",
    "pick": 21.2,
    "gap": 2.0,
    "se": 0.12,
@@ -542,7 +563,8 @@
    "slots": [
     3,
     3
-   ]
+   ],
+   "aug_groups": "leads in 8 of 8 of its augment groups on 16.24 (+3.0); leads in 9 of 9 of its augment groups on 16.23 (+2.9)"
   },
   {
    "champion": "Irelia",
@@ -553,7 +575,7 @@
    "swap_id": 3074,
    "on_card": true,
    "verdict": "keep",
-   "why": "augment-led buyers (40%+), but the card item it would bring back answers an enemy (vs magic damage)",
+   "why": "passes",
    "pick": 15.73,
    "gap": 4.5,
    "se": 0.13,
@@ -562,7 +584,8 @@
    "slots": [
     4,
     2
-   ]
+   ],
+   "aug_groups": "leads in 11 of 11 of its augment groups on 16.24 (+4.2); leads in 9 of 9 of its augment groups on 16.23 (+5.0)"
   },
   {
    "champion": "Irelia",
@@ -673,7 +696,7 @@
    "swap_id": 6696,
    "on_card": true,
    "verdict": "keep",
-   "why": "augment-led buyers (40%+), but the card item it would bring back answers an enemy (vs tanks)",
+   "why": "passes",
    "pick": 18.58,
    "gap": 1.7,
    "se": 0.07,
@@ -682,25 +705,26 @@
    "slots": [
     4,
     3
-   ]
+   ],
+   "aug_groups": "leads in 15 of 15 of its augment groups on 16.24 (+1.6); leads in 14 of 14 of its augment groups on 16.23 (+1.6)"
   },
   {
    "champion": "KSante",
    "id": 897,
-   "card_item": "Heartsteel",
-   "card_id": 3084,
+   "card_item": "Iceborn Gauntlet",
+   "card_id": 6662,
    "swap": "Winter's Approach",
    "swap_id": 3119,
    "on_card": true,
    "verdict": "keep",
    "why": "passes",
    "pick": 3.39,
-   "gap": 2.4,
+   "gap": 2.1,
    "se": 0.3,
-   "z": 8.0,
-   "free_gap": 2.6,
+   "z": 6.9,
+   "free_gap": 3.4,
    "slots": [
-    1,
+    2,
     2
    ]
   },
@@ -867,26 +891,6 @@
   {
    "champion": "Lucian",
    "id": 236,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
-   "pick": 1.67,
-   "gap": 4.1,
-   "se": 0.16,
-   "z": 25.4,
-   "free_gap": 4.1,
-   "slots": [
-    2,
-    3
-   ]
-  },
-  {
-   "champion": "Lucian",
-   "id": 236,
    "card_item": "Axiom Arc",
    "card_id": 6696,
    "swap": "Experimental Hexplate",
@@ -1025,26 +1029,6 @@
    ]
   },
   {
-   "champion": "Nasus",
-   "id": 75,
-   "card_item": "Jak'Sho, The Protean",
-   "card_id": 6665,
-   "swap": "Death's Dance",
-   "swap_id": 6333,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 10.65,
-   "gap": 4.6,
-   "se": 0.16,
-   "z": 29.4,
-   "free_gap": 5.3,
-   "slots": [
-    4,
-    3
-   ]
-  },
-  {
    "champion": "Nilah",
    "id": 895,
    "card_item": "Infinity Edge",
@@ -1162,26 +1146,6 @@
    "slots": [
     3,
     3
-   ]
-  },
-  {
-   "champion": "Nunu",
-   "id": 20,
-   "card_item": "Luden's Echo",
-   "card_id": 6655,
-   "swap": "Heartsteel",
-   "swap_id": 3084,
-   "on_card": false,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 23.17,
-   "gap": 3.6,
-   "se": 0.12,
-   "z": 29.5,
-   "free_gap": 3.2,
-   "slots": [
-    1,
-    1
    ]
   },
   {
@@ -1445,26 +1409,6 @@
    ]
   },
   {
-   "champion": "Seraphine",
-   "id": 147,
-   "card_item": "Rylai's Crystal Scepter",
-   "card_id": 3116,
-   "swap": "Blackfire Torch",
-   "swap_id": 2503,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "same role or limit group as Luden's Echo on the card",
-   "pick": 42.14,
-   "gap": 1.5,
-   "se": 0.06,
-   "z": 26.5,
-   "free_gap": 1.4,
-   "slots": [
-    2,
-    1
-   ]
-  },
-  {
    "champion": "Shyvana",
    "id": 102,
    "card_item": "Liandry's Torment",
@@ -1473,7 +1417,7 @@
    "swap_id": 2501,
    "on_card": true,
    "verdict": "keep",
-   "why": "an augment drives it (14%+ of buyers), but the card item it would bring back answers an enemy (vs tanks)",
+   "why": "passes",
    "pick": 8.63,
    "gap": 2.8,
    "se": 0.15,
@@ -1482,7 +1426,8 @@
    "slots": [
     2,
     3
-   ]
+   ],
+   "aug_groups": "leads in 5 of 5 of its augment groups on 16.24 (+6.6); leads in 4 of 4 of its augment groups on 16.23 (+7.0)"
   },
   {
    "champion": "Singed",
@@ -1673,7 +1618,7 @@
    "swap_id": 6698,
    "on_card": true,
    "verdict": "keep",
-   "why": "augment-led buyers (40%+), but the card item it would bring back answers an enemy (vs tanks)",
+   "why": "passes",
    "pick": 2.45,
    "gap": 3.7,
    "se": 0.16,
@@ -1682,7 +1627,8 @@
    "slots": [
     3,
     3
-   ]
+   ],
+   "aug_groups": "leads in 9 of 9 of its augment groups on 16.24 (+5.2); leads in 8 of 8 of its augment groups on 16.23 (+6.7)"
   },
   {
    "champion": "Tryndamere",
@@ -1927,26 +1873,6 @@
   {
    "champion": "Warwick",
    "id": 19,
-   "card_item": "Thornmail",
-   "card_id": 3075,
-   "swap": "Overlord's Bloodmail",
-   "swap_id": 2501,
-   "on_card": false,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 6.63,
-   "gap": 3.3,
-   "se": 0.21,
-   "z": 15.9,
-   "free_gap": 3.5,
-   "slots": [
-    4,
-    3
-   ]
-  },
-  {
-   "champion": "Warwick",
-   "id": 19,
    "card_item": "Spirit Visage",
    "card_id": 3065,
    "swap": "Terminus",
@@ -1985,26 +1911,6 @@
    ]
   },
   {
-   "champion": "Yasuo",
-   "id": 157,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
-   "pick": 16.88,
-   "gap": 2.1,
-   "se": 0.06,
-   "z": 36.0,
-   "free_gap": 1.9,
-   "slots": [
-    2,
-    3
-   ]
-  },
-  {
    "champion": "Yorick",
    "id": 83,
    "card_item": "Thornmail",
@@ -2012,8 +1918,8 @@
    "swap": "Unending Despair",
    "swap_id": 2502,
    "on_card": true,
-   "verdict": "drop",
-   "why": "augment-led buyers (40%+)",
+   "verdict": "keep",
+   "why": "passes",
    "pick": 13.29,
    "gap": 3.7,
    "se": 0.29,
@@ -2022,7 +1928,8 @@
    "slots": [
     4,
     3
-   ]
+   ],
+   "aug_groups": "leads in 7 of 7 of its augment groups on 16.24 (+5.9); leads in 7 of 7 of its augment groups on 16.23 (+5.6)"
   },
   {
    "champion": "Yorick",
@@ -2242,26 +2149,6 @@
    "slots": [
     3,
     4
-   ]
-  },
-  {
-   "champion": "Gnar",
-   "id": 150,
-   "card_item": "Trinity Force",
-   "card_id": 3078,
-   "swap": "Heartsteel",
-   "swap_id": 3084,
-   "on_card": false,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 49.61,
-   "gap": 2.5,
-   "se": 0.11,
-   "z": 23.5,
-   "free_gap": 1.9,
-   "slots": [
-    1,
-    1
    ]
   },
   {
@@ -2765,26 +2652,6 @@
    ]
   },
   {
-   "champion": "Senna",
-   "id": 235,
-   "card_item": "Sword of Blossoming Dawn",
-   "card_id": 4011,
-   "swap": "Echoes of Helia",
-   "swap_id": 6620,
-   "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
-   "pick": 3.02,
-   "gap": 2.0,
-   "se": 0.14,
-   "z": 14.0,
-   "free_gap": 2.6,
-   "slots": [
-    2,
-    3
-   ]
-  },
-  {
    "champion": "Qiyana",
    "id": 246,
    "card_item": "Serylda's Grudge",
@@ -2802,26 +2669,6 @@
    "slots": [
     4,
     4
-   ]
-  },
-  {
-   "champion": "Vi",
-   "id": 254,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Overlord's Bloodmail",
-   "swap_id": 2501,
-   "on_card": false,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 5.74,
-   "gap": 3.1,
-   "se": 0.18,
-   "z": 16.9,
-   "free_gap": 2.7,
-   "slots": [
-    3,
-    3
    ]
   },
   {
@@ -2927,26 +2774,6 @@
   {
    "champion": "Shaco",
    "id": 35,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Essence Reaver",
-   "swap_id": 3508,
-   "on_card": true,
-   "verdict": "drop",
-   "why": "an augment drives it (14%+ of buyers)",
-   "pick": 6.1,
-   "gap": 2.4,
-   "se": 0.1,
-   "z": 24.4,
-   "free_gap": 2.1,
-   "slots": [
-    3,
-    1
-   ]
-  },
-  {
-   "champion": "Shaco",
-   "id": 35,
    "card_item": "Lord Dominik's Regards",
    "card_id": 3036,
    "swap": "Youmuu's Ghostblade",
@@ -2967,6 +2794,26 @@
   {
    "champion": "Samira",
    "id": 360,
+   "card_item": "Immortal Shieldbow",
+   "card_id": 6673,
+   "swap": "Phantom Dancer",
+   "swap_id": 3046,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.55,
+   "gap": 2.7,
+   "se": 0.31,
+   "z": 8.8,
+   "free_gap": 4.2,
+   "slots": [
+    3,
+    3
+   ]
+  },
+  {
+   "champion": "Samira",
+   "id": 360,
    "card_item": "Lord Dominik's Regards",
    "card_id": 3036,
    "swap": "Endless Hunger",
@@ -2982,26 +2829,6 @@
    "slots": [
     3,
     4
-   ]
-  },
-  {
-   "champion": "Samira",
-   "id": 360,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Phantom Dancer",
-   "swap_id": 3046,
-   "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
-   "pick": 1.55,
-   "gap": 2.4,
-   "se": 0.3,
-   "z": 7.9,
-   "free_gap": 2.3,
-   "slots": [
-    2,
-    3
    ]
   },
   {
@@ -3167,20 +2994,20 @@
   {
    "champion": "Skarner",
    "id": 72,
-   "card_item": "Heartsteel",
-   "card_id": 3084,
+   "card_item": "Thornmail",
+   "card_id": 3075,
    "swap": "Winter's Approach",
    "swap_id": 3119,
    "on_card": true,
    "verdict": "keep",
    "why": "passes",
    "pick": 29.62,
-   "gap": 1.4,
-   "se": 0.12,
-   "z": 11.5,
-   "free_gap": 1.8,
+   "gap": 3.2,
+   "se": 0.15,
+   "z": 21.5,
+   "free_gap": 3.6,
    "slots": [
-    1,
+    4,
     2
    ]
   },
@@ -3247,6 +3074,27 @@
   {
    "champion": "Pantheon",
    "id": 80,
+   "card_item": "Eclipse",
+   "card_id": 6692,
+   "swap": "Overlord's Bloodmail",
+   "swap_id": 2501,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 11.21,
+   "gap": 3.9,
+   "se": 0.11,
+   "z": 34.2,
+   "free_gap": 3.5,
+   "slots": [
+    2,
+    3
+   ],
+   "aug_groups": "leads in 10 of 10 of its augment groups on 16.24 (+2.9); leads in 8 of 8 of its augment groups on 16.23 (+3.0)"
+  },
+  {
+   "champion": "Pantheon",
+   "id": 80,
    "card_item": "Black Cleaver",
    "card_id": 3071,
    "swap": "Serylda's Grudge",
@@ -3302,26 +3150,6 @@
    "slots": [
     4,
     4
-   ]
-  },
-  {
-   "champion": "Yunara",
-   "id": 804,
-   "card_item": "Runaan's Hurricane",
-   "card_id": 3085,
-   "swap": "Hexoptics C44",
-   "swap_id": 2523,
-   "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
-   "pick": 3.35,
-   "gap": 1.8,
-   "se": 0.19,
-   "z": 9.3,
-   "free_gap": 1.9,
-   "slots": [
-    2,
-    3
    ]
   },
   {
@@ -3865,26 +3693,6 @@
    ]
   },
   {
-   "champion": "Jinx",
-   "id": 222,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
-   "swap": "Hexoptics C44",
-   "swap_id": 2523,
-   "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
-   "pick": 8.55,
-   "gap": 1.4,
-   "se": 0.09,
-   "z": 14.8,
-   "free_gap": 1.4,
-   "slots": [
-    2,
-    3
-   ]
-  },
-  {
    "champion": "Viego",
    "id": 234,
    "card_item": "Immortal Shieldbow",
@@ -4207,18 +4015,18 @@
   {
    "champion": "Smolder",
    "id": 901,
-   "card_item": "Infinity Edge",
-   "card_id": 3031,
+   "card_item": "Spear of Shojin",
+   "card_id": 3161,
    "swap": "Hexoptics C44",
    "swap_id": 2523,
    "on_card": true,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.64,
-   "gap": 2.4,
+   "gap": 2.6,
    "se": 0.17,
-   "z": 13.9,
-   "free_gap": 2.8,
+   "z": 14.9,
+   "free_gap": 2.7,
    "slots": [
     3,
     3

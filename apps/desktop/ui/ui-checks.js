@@ -307,6 +307,14 @@
     const next = nid !== null ? String(nid) : null;
     if (slots.length) said.push(next ? `I build item ${next} next` : nx.length ? "I build the ringed item next" : owned === slots.length ? "My build is done" : "I don't know which item to build next");
     if (slots.length && !nx.length && owned < slots.length) confused.push("No item is ringed as next though the build isn't done");
+    // The change line and the item behind Buy now's arrow name the ringed item (Nico 2026-12-24: the build's change was
+    // announced against the wrong item, and "buy Recurve Bow" never said what for)
+    const chg = [...doc.querySelectorAll("#items .chg")].filter(visible)[0];
+    const [to, from] = (chg?.getAttribute("data-chg") ?? "").split(",").map(Number);
+    if (chg && nid !== null && to !== nid % 10000) confused.push(`The change line says item ${to} is next but the ringed item is ${nid}`);
+    if (chg && to === from) confused.push("The change line shows the same item as new and old");
+    const goal = [...doc.querySelectorAll("#items .deadshop .goal")].filter(visible)[0]?.getAttribute("data-goal");
+    if (goal && nid !== null && Number(goal) !== nid % 10000) confused.push(`Buy now points to item ${goal} but the ringed item is ${nid}`);
     const ids = slots.map((s) => idOf(imgOf(s))).filter(Boolean);
     if (new Set(ids).size < ids.length) confused.push("The same item shows twice in the build path");
 
