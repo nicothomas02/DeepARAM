@@ -682,9 +682,10 @@
   // The path's next two items by name (for the iPhone app's Live Activity, window.companionState).
   /** @type {string[]} */
   let nextNames = [];
-  /** @returns {Promise<CompKinds | null>} */
   // the feeds once loaded, for the synchronous augment ranking (destinyBound reads the bound Legendary's Weapon lift)
-  /** @type {any} */ let kindsNow = null, buildsNow = /** @type {any} */ (null);
+  /** @type {CompKinds | null} */ let kindsNow = null;
+  /** @type {CompBuilds | null} */ let buildsNow = null;
+  /** @returns {Promise<CompKinds | null>} */
   const loadKinds = () => kinds ?? (kinds = fetch(`${SITE}/data/damage-types.json`).then((r) => r.json()).then((j) => (kindsNow = j)).catch(() => null));
   /** @returns {Promise<CompPicks | null>} */
   const loadPicks = () => picks ?? (picks = fetch(`${SITE}/data/augment-picks.json`).then((r) => r.json()).catch(() => null));
@@ -946,7 +947,6 @@
   let planStyle = /** @type {string | null} */ (null);
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
   // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
-  /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
   // destinyBound: with a Legendary finished, Weapon of Destiny's card is scored for the item it would bind (slot order)
   const destinyBound = () => {
     if (!E.destinyBoundPoints || !game || !buildsNow) return 0;
@@ -955,6 +955,7 @@
   };
   // the bound-item points the shown ranking used: a different Legendary moved into the first slot re-ranks (showGame)
   let rankedBound = 0;
+  /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
   const rankAugments = (d, ck, taken, tier) => { rankedBound = destinyBound(); return E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}), destinyBound: rankedBound }); };
   // HEARTSTEEL stickers on the cards on offer, read off the screen ({augment id: band member}, Nico 2026-12-11: the app
   // had never read them), and their estimated value in points for the ranking (engine heartsteelStickers, stickerValue).
