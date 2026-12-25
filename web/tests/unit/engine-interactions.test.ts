@@ -441,7 +441,7 @@ describe("what an item is worth with the augments held (itemWorth, code review 2
     const late: string[] = [];
     let seen = 0;
     for (const { champ, game, taken, out } of steps) {
-      if (!out.rules.includes("augmentItemsEarly") || out.style) continue;
+      if (!out.rules.includes("augmentItemsEarly")) continue;
       const swaps = out.swaps.filter((s) => s.kind === "augment" && s.replaces);
       if (swaps.length < 2) continue;
       const worth = (i: number) => itemWorth(champ.id, taken, i);
