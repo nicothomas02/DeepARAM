@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import DataTable, { type Column, type Row } from "@/components/DataTable";
 import type { AugmentItemList } from "@/lib/augment-item-tiers";
+import { championName } from "@/lib/champion-query";
 import { getParam, setParams } from "@/lib/url-state";
 import { useNames, useT } from "./I18n";
 import TipButton from "./TipButton";
@@ -176,6 +177,19 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
           searchKey="champion"
           searchLabel={t("Find a champion")}
           urlTab="augment-items"
+          missing={(c) => (
+            <>
+              {/* data/estimates/augment_items.py simulates only the champions with the most games with the augment
+                  (300+ games each, the most played until 80% of its games or 12 champions). */}
+              {t("Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.", {
+                augment: names("augments", list.id, list.name),
+                champion: names("champions", c, championName(c)),
+              })}{" "}
+              <a className="inline-link" href={`/champions/${c}`}>
+                {t("Open {champion}'s page", { champion: names("champions", c, championName(c)) })}
+              </a>
+            </>
+          )}
         />
       ) : (
         <DataTable

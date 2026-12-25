@@ -32,5 +32,7 @@
  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Dự kiến: DeepScore nếu người chọn lên các trang bị hợp với nó (hiển thị), dựa trên kết quả ở các tướng thường lên chúng. Phần lớn người chọn chưa lên.",
  "Most popular": "Phổ biến nhất",
  "The best by DeepScore: the items this augment adds the most to.": "Tốt nhất theo DeepScore: các trang bị được lõi nâng cấp này tăng giá trị nhiều nhất.",
- "What most of the augment's holders build.": "Những gì phần lớn người chọn lõi nâng cấp này lên."
+ "What most of the augment's holders build.": "Những gì phần lớn người chọn lõi nâng cấp này lên.",
+ "Only the champions who take {augment} the most are simulated, and {champion} doesn't take it often enough.": "Chỉ những tướng chọn {augment} nhiều nhất mới được mô phỏng, và {champion} chưa chọn nó đủ thường xuyên.",
+ "Open {champion}'s page": "Mở trang của {champion}"
 }
