@@ -1634,6 +1634,26 @@
     // caught by the after-game screen review).
     const hasBoots = [...owned].some((i) => bootIds.has(i) && i !== 1001);
     const ruleSet = E.itemRules ? E.itemRules(k, getTaken(game)) : null;
+    // A part you hold never rules out the items built from it (Nico's Morgana game 2026-12-24: holding Tear of the
+    // Goddess dropped Archangel's Staff from the list until he sold the Tear). The game's limit groups hold an item and
+    // its own part (Tear and Archangel's are both Manaflow, Sheen and Lich Bane both Spellblade), and the engine already
+    // skips that pair (plan's clash); the list didn't: 31 such part -> item pairs, Tiamat -> the Hydras, Last Whisper ->
+    // Lord Dominik's, Blighting Jewel -> Void Staff among them.
+    /** @param {number} part @param {number} item */
+    const partOf = (part, item) => {
+      const seen = new Set();
+      /** @type {(x: number) => boolean} */
+      const walk = (x) => (k?.recipes?.[x]?.[2] ?? []).some((/** @type {number} */ c) => {
+        const b = c % 10000;
+        if (b === part % 10000) return true;
+        if (seen.has(b)) return false;
+        seen.add(b);
+        return walk(b);
+      });
+      return walk(item % 10000);
+    };
+    /** @param {number} a @param {number} b */
+    const clashes = (a, b) => !!ruleSet && ruleSet.clash(a, b) && !partOf(a, b) && !partOf(b, a);
     const pathIds = new Set(p.path.map((x) => itemId(x.icon ?? "") % 10000));
     // Every option must fit what you own and the rest of the path (Nico 2026-12-13: "make sure items being recommended
     // actually synergize/make sense with current build/items"): an option stands in for the next item only, so it may
@@ -1658,7 +1678,7 @@
       if (!offType && buildType && pureOf(id) && pureOf(id) !== buildType) return false;
       if (manaless && tagsOf(id).includes("mana")) return false;
       const others = planned.filter((o) => o !== optNext && o !== id);
-      if (ruleSet && others.some((o) => ruleSet.clash(o, id) || ruleSet.substitute(o, id))) return false;
+      if (ruleSet && others.some((o) => clashes(o, id) || ruleSet.substitute(o, id))) return false;
       if (E.rolePair && others.some((o) => E.rolePair(String(game?.champ ?? ""), o, id, subs))) return false;
       return true;
     };
@@ -1677,7 +1697,7 @@
       const id = itemId(x.icon) % 10000;
       if (nextRanked.some((o) => itemId(o.icon ?? "") % 10000 === id)) return;
       if (nextRanked.length && (pathIds.has(id) || owned.has(id) || (hasBoots && bootIds.has(id)))) return;
-      if (nextRanked.length && ruleSet && [...owned].some((o) => ruleSet.clash(o, id))) return;
+      if (nextRanked.length && ruleSet && [...owned].some((o) => clashes(o, id))) return;
       if (nextRanked.length && !fitsBuild(id, offType)) return;
       nextRanked.push(x);
     };
@@ -1735,7 +1755,7 @@
       const better = /** @type {[number, number][]} */ (/** @type {any} */ (champ)?.bought ?? []).map(([i]) => i % 10000)
         .filter((i) => isLegendary(i) && !listed.has(i) && !pathIds.has(i) && !owned.has(i) && typeof itemDs[i] === "number" && exactIcon(i)
           && !(situ.has(i) && defensive(i)) && buySlot >= (lateSlots[i] ?? 0) - 0.5
-          && !(ruleSet && [...owned].some((o) => ruleSet.clash(o, i))) && fitsBuild(i)
+          && !(ruleSet && [...owned].some((o) => clashes(o, i))) && fitsBuild(i)
           && E.clearLead(/** @type {CompGame} */ (game).champ, i, nextBase))
         .sort((a, b) => (E.itemScore?.(/** @type {CompGame} */ (game).champ, b)?.score ?? 0) - (E.itemScore?.(/** @type {CompGame} */ (game).champ, a)?.score ?? 0));
       for (const i of better.slice(0, EXTRA_ROWS)) nextRanked.push({ name: k?.recipes?.[i]?.[0] ?? "", icon: exactIcon(i) });
