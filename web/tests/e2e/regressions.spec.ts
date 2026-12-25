@@ -250,6 +250,18 @@ test("Simulator 2v2: both teams' tables have the same column widths", async ({ p
   expect((await widths("allyTable")).length).toBeGreaterThan(4);
 });
 
+// Picking on a calculator redraws the row, which dropped a keyboard user's focus to the top of the page.
+test("a calculator keeps keyboard focus after a pick and a removal", async ({ page }) => {
+  await page.goto("/embed/fun/ryze-calculator/index.html");
+  const pick = page.locator("#item-picker .pick:not(:disabled):not(.on)").first();
+  await pick.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-picker .pick:focus")).toHaveCount(1);
+  await page.locator("#item-slots .slot.filled").first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#item-slots .slot.filled:focus, #item-picker .pick:focus")).toHaveCount(1);
+});
+
 // 2026-12-23 sweep: the replay legend's R swatch was empty on the site, because the frame look (Embed.tsx) sets --r as
 // its corner radius, which replaced the page's own --r colour. Every Q/W/E/R swatch has a colour.
 test("the 1v1 replay legend colours every ability swatch, R included", async ({ page }) => {
