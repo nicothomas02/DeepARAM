@@ -3501,6 +3501,55 @@ void PlanRun::swap_list() {
       }
     }
   }
+  // holderOptions (TS rule text): an augment's rarely built item its holders win clearly more with, as an option
+  if (rule("holderOptions") && k.truthy() && !taken.empty()) {
+    static const Val HO = data("holder-options").get("champions");
+    const auto hk = key_in(HO, gchamp);
+    const Val h = HO.get(hk ? *hk : std::string());
+    if (h.truthy()) {
+      auto pure = [&](double i) -> int { const bool ap = tag(i, "ap"), ad = tag(i, "ad"); return ap && !ad ? 1 : ad && !ap ? 2 : 0; };
+      NumSet seen;
+      double nAp = 0, nAd = 0;
+      auto count = [&](double i) {
+        if (seen.has(i)) return;
+        seen.add(i);
+        if (!(cost(i) >= 2000 && !bootIds.has(i))) return;
+        const int t = pure(i);
+        if (t == 1) nAp++;
+        if (t == 2) nAd++;
+      };
+      for (const Val& p : path) count(owned_id(iid(p)));
+      for (double i : owned.list()) count(i);
+      const int type = nAp >= 2 && nAp > 2 * nAd ? 1 : nAd >= 2 && nAd > 2 * nAp ? 2 : 0;
+      NumSet shown;
+      for (const Val& it : path) shown.add(owned_id(iid(it)));
+      for (const Val& x : swaps) shown.add(owned_id(iid(x.get("item"))));
+      for (const Val& x : pointers) shown.add(owned_id(iid(x.get("item"))));
+      int added = 0;
+      for (double a : taken) {
+        if (added >= HOLDER_OPTIONS_MAX) break;
+        double pick = -1;
+        for (const Val& row : each(h.get(js::num_str(a)))) {
+          const double i = row.get(0).num();
+          if (!recipe(i).truthy() || owned.has(i) || shown.has(i) || bootIds.has(i)) continue;
+          if (type && pure(i) && pure(i) != type) continue;
+          bool clash = false;
+          for (double o : owned.list()) if (rules.clash(o, i)) clash = true;
+          if (clash) continue;
+          // never an item a held augment switches off (sealedUlt, meleeOnly) or one the crit rules swap out (critBlocked)
+          if ((sealed && dead_kind(tags(i))) || crit_blocked(i)) continue;
+          pick = i;
+          break;
+        }
+        if (pick < 0) continue;
+        shown.add(pick);
+        const Val item = Val::obj({{"name", recipe(pick).get(0)}, {"icon", Val(prefix_of(path) + js::num_str(220000 + pick) + ".png")}});
+        pointers.push_back(Val::obj({{"item", item}, {"why", Val("With " + aug_name(a) + ": few holders build it, and those who do win clearly more than with their usual items.")}, {"replaces", Val::null()}, {"label", Val("Augment")}}));
+        added++;
+        applied("holderOptions");
+      }
+    }
+  }
   swapClaimed = claimed;
   swapOrdered = ordered;
   // the rule only counts when the moved pen item is in the path the player sees

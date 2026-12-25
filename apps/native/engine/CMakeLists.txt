@@ -59,6 +59,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/augment-round-lift.json
   ${ENGINE_WEB_DATA}/holder-style.json
   ${ENGINE_WEB_DATA}/holder-items.json
+  ${ENGINE_WEB_DATA}/holder-options.json
   ${ENGINE_WEB_DATA}/holder-opens.json
   ${ENGINE_WEB_DATA}/augment-rounds.json
   ${ENGINE_WEB_DATA}/grit-stacks.json
