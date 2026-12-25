@@ -17,7 +17,7 @@ champion or item named anywhere:
     and no single augment drives it (held by 14%+ of its buyers at 4x+ the usual rate, z 5+); an old swap stays when
     the card item it would bring back answers an enemy team (slot_swaps_rare.py's rule for old swaps). Those measures
     pool every champion of the style, so a swap also stays when the champion's own players win more with the
-    replacement inside 80%+ of their augment groups (4+) on both patches (aug_groups.py, aug-groups.json; 2026-12-24:
+    replacement inside 80%+ of their augment groups (4+) on today's two patches (aug_groups.py, aug-groups.json; 2026-12-24:
     Briar's Overlord's Bloodmail leads in every one of her common augment groups, Steel Your Heart's included)
   - an item that only pays off against one enemy team stays an in-game option, not a card swap
   - bought next to it, not in its place (Nico 2026-12-24, Jinx: Hexoptics C44 had taken Infinity Edge's slot, but 81% of
@@ -44,7 +44,9 @@ import datetime, json, math, os, sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(R, "research", "calibration"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import real_lead  # noqa: E402
+import aug_groups as AG  # noqa: E402
 
 P = lambda *a: os.path.join(R, *a)
 load = lambda *a: json.load(open(P(*a)))
@@ -129,17 +131,23 @@ def main(cards_path, dry=False):
     def wilson_low(p, n, z=1.96):
         return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n)
 
-    ag_file = P("research", "card-slots", "aug-groups.json")
-    ag = json.load(open(ag_file)) if os.path.exists(ag_file) else {"patches": [], "pairs": {}}
+    # aug-groups.json counts only for today's two patches (a refresh that failed leaves an older file: Codex review of
+    # #1536); a swap an augment screen hits that it has no rows for is measured here and saved back (Akshan's swap that
+    # first hit the screen this week had none, so the waiver could never apply to it)
+    ag_patches = AG.patches_now()
+    ag_pairs, ag_new = AG.load(ag_patches), [0]
 
     def aug_groups(cid, f, l):
         """"leads in a of g augment groups (patch)" when the lead holds inside the champion's augment groups, else None."""
-        e = ag["pairs"].get(f"{cid}:{b(f)}:{b(l)}") or {}
-        if not ag["patches"] or any(p not in e for p in ag["patches"]): return None
-        for p in ag["patches"]:
+        key = f"{cid}:{b(f)}:{b(l)}"
+        if any(p not in (ag_pairs.get(key) or {}) for p in ag_patches):
+            if not AG.refresh(ag_pairs, {cid: [(b(f), b(l))]}, ag_patches): ag_new[0] += 1
+        e = ag_pairs.get(key) or {}
+        if any(p not in e for p in ag_patches): return None
+        for p in ag_patches:
             g, a, lead_ = e[p]
             if g < AUG_GROUPS_MIN or a < AUG_GROUPS_SHARE * g or not lead_ or lead_ <= 0: return None
-        return "; ".join(f"leads in {e[p][1]} of {e[p][0]} of its augment groups on {p} ({e[p][2]:+.1f})" for p in ag["patches"])
+        return "; ".join(f"leads in {e[p][1]} of {e[p][0]} of its augment groups on {p} ({e[p][2]:+.1f})" for p in ag_patches)
 
     def co_own(cid, f, l):
         """(share of the replacement's buyers who also own the card item, buyers, scope) or None (too few buyers)."""
@@ -180,8 +188,9 @@ def main(cards_path, dry=False):
         why = None
         if ((led.get(f"{role_of.get(cid)}:{b(l)}") or {}).get("led_share") or 0) >= LED_SHARE: why = "augment-led buyers (40%+)"
         elif aug_driven(cid, l): why = "an augment drives it (14%+ of buyers)"
-        if why and aug_groups(cid, f, l):
-            num["aug_groups"] = aug_groups(cid, f, l)
+        ag_why = why and aug_groups(cid, f, l)
+        if ag_why:
+            num["aug_groups"] = ag_why
             why = None
         if why:
             if enemy_cond(cid, f): return "keep", f"{why}, but the card item it would bring back answers an enemy ({enemy_cond(cid, f)})", num
@@ -239,6 +248,7 @@ def main(cards_path, dry=False):
             f"leaves when it no longer passes; last run {today} on AramHex {lead['patch']}.")
     cur["about"] = cur["about"].split(" Re-checked weekly since")[0] + note
     cur["champions"] = out
+    if ag_new[0]: AG.save(ag_pairs, ag_patches)
     if not dry:
         with open(SWAPS, "w") as fh: json.dump(cur, fh, indent=0)
     with open(LOG, "w") as fh:

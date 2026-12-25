@@ -2125,7 +2125,14 @@
       const say = (/** @type {string} */ w) => `<span>${esc(w)}</span>`;
       const big = (/** @type {number[]} */ ids) => ids.map((i) => i % 10000).filter((i) => k?.recipes?.[i]).sort((a, b) => (k?.recipes?.[b]?.[1] ?? 0) - (k?.recipes?.[a]?.[1] ?? 0));
       const pics = c.causes.slice(0, 2).map((x) => {
-        if (x.kind === "augments") return (x.ids ?? []).slice(-2).map(augIco).join("");
+        // a previewed Weapon of Destiny (its card says Take) or one no longer previewed shows its icon too, with what
+        // it means: those causes ride in preview/gone, not ids (Codex review of #1538)
+        if (x.kind === "augments") {
+          const took = (x.ids ?? []).slice(-2).map(augIco).join("");
+          if (took) return took;
+          if (x.preview?.length) return `${say("If you take")}${x.preview.slice(-1).map(augIco).join("")}`;
+          return x.gone?.length ? `${say("Didn't take")}${x.gone.slice(-1).map(augIco).join("")}` : "";
+        }
         if (x.kind === "items") { const ids = big(x.ids?.length ? x.ids : x.gone ?? []).slice(0, 1); return ids.length ? `${say(x.ids?.length ? "You bought" : "You sold")}${ids.map((i) => itemImg(i)).join("")}` : ""; }
         // whose doing it is, then the situation it makes ("Vs HP"), else what the first of them bought
         if (x.kind === "enemies") return (x.champs ?? []).slice(0, 3).map(face).join("") + (c.label ? say(c.label) : c.oldLabel ? `<s>${esc(c.oldLabel)}</s>` : big(x.did?.[0]?.items ?? []).slice(0, 1).map((i) => itemImg(i)).join(""));
