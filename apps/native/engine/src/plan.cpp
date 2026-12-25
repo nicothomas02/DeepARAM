@@ -820,6 +820,7 @@ struct PlanRun {
   void swaps_in_path();
   void full_build_swap();
   void held_part_sticky();
+  void gold_over_boots();
   std::string why_of(const Val& it, size_t i);
   void tips_part();
   void shop_tips();
@@ -3603,6 +3604,36 @@ void PlanRun::held_part_sticky() {
   applied("heldPartSticky");
 }
 
+// goldOverBoots (rule text): boots as Next give way to the path's next Legendary when the gold in hand finishes it
+void PlanRun::gold_over_boots() {
+  if (!(rule("goldOverBoots") && k.truthy() && !fullSwap && !next.empty())) return;
+  const Val n0 = next[0];
+  if (!bootIds.has(iid(n0)) || aug_pulled(iid(n0))) return;
+  Arr rest;
+  for (const Val& it : path) {
+    bool in = false;
+    for (const Val& x : next) if (same(x, it)) in = true;
+    if (!in) rest.push_back(it);
+  }
+  js::sort_by(rest, [&](const Val& x, const Val& y) {
+    const double d = order_at(x) - order_at(y);
+    if (d != 0 && !std::isnan(d)) return d;
+    return ref_index(path, x) - ref_index(path, y);
+  });
+  Arr cands;
+  for (size_t i = 1; i < next.size(); ++i) cands.push_back(next[i]);
+  for (const Val& x : rest) cands.push_back(x);
+  for (const Val& it : cands) {
+    if (is_owned(it) || bootIds.has(iid(it)) || cost(owned_id(iid(it))) < 2000) continue;
+    if (buy_now(k, owned_id(iid(it)), owned, game.get("gold").num_or(0), gchamp, false, &gitems).get("whole").truthy()) {
+      Arr nx{it, n0};
+      next = nx;
+      applied("goldOverBoots");
+    }
+    return;
+  }
+}
+
 void PlanRun::full_build_swap() {
   if (!(rule("fullBuildSwap") && k.truthy() && !path.empty())) return;
   // counterLast (rule text): with one item to go, the same question as if you had it
@@ -4444,6 +4475,7 @@ Val plan(const Val& input) {
   p.swaps_in_path();
   p.full_build_swap();
   p.held_part_sticky();
+  p.gold_over_boots();
   for (size_t i = 0; i < p.path.size(); ++i) p.why.push_back(p.why_of(p.path[i], i));
   p.tips_part();
   return p.result();
