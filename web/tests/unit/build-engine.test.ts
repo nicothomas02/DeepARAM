@@ -466,7 +466,7 @@ describe("build engine", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const at = (taken: number[]) => plan({ champ: champs.find((c) => c.id === "Ashe")!, kinds: k2, picks: p0, fit: null,
-      game: { champ: "Ashe", items: [], level: 9, t: 600, augments: taken }, taken });
+      game: { champ: "Ashe", items: [], level: 9, t: 600 }, taken });
     const ids = (p: ReturnType<typeof at>) => p.path.map((x) => itemId(x.icon) % 10000);
     const both = at([2087, 1225]);
     expect(ids(both)).not.toContain(6672);
@@ -475,6 +475,30 @@ describe("build engine", () => {
     expect(ids(at([1225]))).toContain(6672); // Dual Wield alone on the AD build keeps Kraken Slayer
     RULES.augmentSwapType.on = false;
     try { expect(ids(at([2087, 1225]))).toContain(6672); } finally { RULES.augmentSwapType.on = true; }
+  }, 60_000);
+
+  it("gold in hand for the next Legendary puts it before boots that are Next (goldOverBoots)", async () => {
+    // Nico 2026-12-24: "if I back with enough gold for a legendary it should be compared to boots for best gold use"
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds;
+    const shaco = champs.find((c) => c.id === "Shaco")!;
+    const enemies = ["Yorick", "Aurora", "Jinx", "Nami", "Blitzcrank"].map((e) => ({ champ: e, items: [], level: 10 }));
+    const at = (gold: number) => plan({ champ: shaco, kinds: k2, picks, fit, game: { champ: "Shaco", items: [4005, 2503, 1001], enemies, gold, level: 10, t: 540, dead: true }, taken: [] });
+    const poor = at(900);
+    const boots = ownedId(itemId(poor.next[0].icon));
+    expect(k2.boots).toContain(boots);
+    expect(poor.rules).not.toContain("goldOverBoots");
+    const rich = at(3600);
+    const first = ownedId(itemId(rich.next[0].icon));
+    expect(k2.boots).not.toContain(first);
+    expect(k2.recipes[String(first)]?.[1] ?? 0).toBeGreaterThanOrEqual(2000);
+    expect(ownedId(itemId(rich.next[1].icon))).toBe(boots);
+    expect(rich.rules).toContain("goldOverBoots");
+    // a few gold short of that item: boots stay first
+    const short = at((k2.recipes[String(first)]?.[1] ?? 0) - 1);
+    expect(ownedId(itemId(short.next[0].icon))).toBe(boots);
+    RULES.goldOverBoots.on = false;
+    try { expect(ownedId(itemId(at(3600).next[0].icon))).toBe(boots); } finally { RULES.goldOverBoots.on = true; }
   }, 60_000);
 
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
@@ -2031,7 +2055,8 @@ describe("build engine", () => {
     const c = { ...champ, laterSlots: [{ slot: 4, items: [item(3003)] }] };
     const p = plan({ champ: c, kinds, picks, fit, game: game(["Garen", "Jinx"], { dead: true, gold: 5000 }), taken: [] });
     expect(p.tips.map((t) => t.kind)).not.toContain("pen");
-    expect(ids(p.next)[0]).toBe(3006);
+    // 5,000 gold finishes the path's first Legendary, so it goes before the boots (goldOverBoots); the stacking item stays put
+    expect(ids(p.next).slice(0, 2)).toEqual([3031, 3006]);
   });
 
   it("leaves out augments already shown and cards already rerolled", () => {

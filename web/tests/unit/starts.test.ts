@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import ids from "@/data/champion-ids.json";
 import { championPage, STARTING_GOLD } from "@/lib/champion-page";
-import { itemParts, itemRecipe } from "@/lib/items";
+import { itemParts, itemRecipe, itemTier } from "@/lib/items";
 
 // Nico 2026-11-24: the default start mustn't come from an augment rush, and no card or build style is left without
 // a start (data/estimates/first_item_starts.py fills the ones the feeds don't cover, marked estimated).
@@ -44,5 +44,31 @@ describe("starting items on the cards", () => {
       }),
     );
     expect(tearless).toEqual([]);
+  }, 600000);
+
+  // Nico 2026-12-24 (Ashe, Jinx): the start leads into the item bought first, on the path as listed and when the app
+  // opens it with another of its items (startByFirst).
+  it("changes the start with the first item only to one that builds into it", () => {
+    let n = 0;
+    const standalone = (i: number) => ["starter", "consumable"].includes(itemTier(i));
+    for (const [a, p] of pages) {
+      for (const [core, list] of [[p.core[0], p.startByFirst], [p.recommended?.core, p.recommended?.startByFirst]] as const) {
+        for (const x of list ?? []) {
+          const parts = [...itemParts(x.first), x.first, ...(core?.boots !== undefined ? [core.boots, ...itemParts(core.boots)] : [])];
+          expect(x.start.items.filter((i) => !parts.includes(i) && !standalone(i)), `${a} ${x.first}`).toEqual([]);
+          expect(x.start.augment ?? x.start.earlier ?? null, `${a} ${x.first}`).toBeNull();
+          n++;
+        }
+      }
+    }
+    expect(n).toBeGreaterThan(0);
+  }, 600000);
+
+  // Nico's card 2026-12-24 (Zilean): the Recommended path's start is picked for its own first item, not the card core's.
+  it("gives the Recommended path the best followed start that builds its first item", () => {
+    const z = championPage("Zilean")!;
+    const best = z.starting.filter((r) => !r.augment && !r.earlier && (r.games ?? 0) >= 2000 && r.items.every((i) => i % 10000 === 3070 || itemParts(z.recommended?.core.items[0] ?? z.core[0].items[0]).includes(i)))
+      .sort((x, y) => (y.deepScore ?? 0) - (x.deepScore ?? 0))[0];
+    if (best) expect((z.recommended?.start ?? z.cardStart)?.items).toEqual(best.items);
   }, 600000);
 });

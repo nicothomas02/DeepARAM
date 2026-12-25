@@ -522,5 +522,7 @@
  "Lost on the slot-by-slot item picks": "Yuva yuva eşya seçiminde elendi",
  "The build at the top, with other boots": "Üstteki dizilim, farklı botlarla",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Tuzak: oyuncuların {share}'i bunu diziyor ama {main} diziliminden {pts} puan daha az kazanıyor.",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "26.24 yamasından beri {1} kendi yeteneğindeki beceri hızını hasara çevirir, bu yüzden ikisi aynı yetenekteyken bunun hızı onu besler."
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "26.24 yamasından beri {1} kendi yeteneğindeki beceri hızını hasara çevirir, bu yüzden ikisi aynı yetenekteyken bunun hızı onu besler.",
+ "Most players build this same path.": "Çoğu oyuncu tam olarak bu yolu izliyor.",
+ "Not enough games with this build for this list yet.": "Bu liste için bu buildle henüz yeterli oyun yok."
 }

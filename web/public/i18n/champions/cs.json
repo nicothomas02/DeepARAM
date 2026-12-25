@@ -522,5 +522,7 @@
  "Lost on the slot-by-slot item picks": "Prohrál při výběru předmětů slot po slotu",
  "The build at the top, with other boots": "Build nahoře, s jinými botami",
  "Trap: {share} of players build this, but it wins {pts} points less than the {main} build.": "Past: {share} hráčů staví tohle, ale vyhrává o {pts} bodu méně než build {main}.",
- "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Od patche 26.24 {1} mění zrychlení vlastní schopnosti na poškození, takže zrychlení z tohoto ho posiluje, když jsou oba na stejné schopnosti."
+ "Since patch 26.24 {1} turns haste on its own ability into damage, so this one's haste feeds it when both are on the same ability.": "Od patche 26.24 {1} mění zrychlení vlastní schopnosti na poškození, takže zrychlení z tohoto ho posiluje, když jsou oba na stejné schopnosti.",
+ "Most players build this same path.": "Většina hráčů staví právě tuto cestu.",
+ "Not enough games with this build for this list yet.": "Pro tuto sestavu zatím není v tomto seznamu dost her."
 }
