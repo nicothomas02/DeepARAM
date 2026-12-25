@@ -338,7 +338,7 @@ export function destinyForOverlay(alias: string): { destinyLift?: Record<string,
   // list it). Weapon of Destiny binds the first Legendary in slots 1-6, so with one finished the offer is worth that
   // item's lift more or less than the augment's average (Nico 2026-12-24).
   const lifted = (r?.all ?? []).filter((o, n, a) => a.findIndex((x) => x.id === o.id) === n);
-  const liftRows = lifted.length ? { destinyLift: Object.fromEntries(lifted.map((o) => [String(o.id), Math.round(o.lift * 1000) / 10])) } : {};
+  const liftRows = lifted.length ? { destinyLift: Object.fromEntries(lifted.map((o) => [String(o.id), Math.round(o.lift * 1000) / 10 || 0])) } : {};
   if (!opts.length) {
     const item = r ? itemRef(r.id) : null;
     return { destiny: item ? named(item) : null, ...real, ...realList, ...liftRows };
