@@ -91,6 +91,7 @@ import {
   CONVERTER_TIMING,
   CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
+import augmentItemPoints from "@/data/augment-item-points.json";
 import buySlot from "@/data/item-buy-slot.json";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -1208,9 +1209,12 @@ describe("build engine", () => {
     // heal and shield power item itself: nothing is left to swap in, so the path keeps the same six items. Since the
     // 12-23 stats her path holds two of the opening's alternatives instead, Dawncore and Staff of Flowing Water, beside
     // Echoes of Helia: the engine counts the opening as planned when its item or any alternative is on the path.)
+    // augmentCloseCall is off here, to see the openings alone: since each champion's own results count there, it gives
+    // Yuumi Echoes of Helia for Ardent Censer (62.3% against 59.7% beside this augment on 16.24, the same on 16.23).
     const opens = (AUGMENT_OPENS["3163"] ?? {}) as Record<string, { item: number; vs: number; alts: number[] }>;
     expect(Object.keys(opens).length).toBeGreaterThan(0);
-    for (const [key, o] of Object.entries(opens)) {
+    RULES.augmentCloseCall.on = false;
+    try { for (const [key, o] of Object.entries(opens)) {
       const c = champs.find((x) => x.id.toLowerCase() === key)!.id;
       const base = ids(c, []), held = ids(c, [3163]);
       expect(held, c).toHaveLength(6);
@@ -1220,7 +1224,7 @@ describe("build engine", () => {
         expect(held, c).not.toContain(o.vs % 10000);
         expect(held.some((i) => ownItems.includes(i)), c).toBe(true);
       } else expect(held, c).toEqual(base);
-    }
+    } } finally { RULES.augmentCloseCall.on = true; }
   }, 60_000);
 
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
@@ -1270,8 +1274,17 @@ describe("build engine", () => {
     const magic = champs.filter((c) => (Object.entries(k.champions).find(([a]) => a.toLowerCase() === c.id.toLowerCase())?.[1] ?? 0) > 0.5);
     expect(magic.length).toBeGreaterThan(30);
     const hits: string[] = [];
+    // The close item call is off here: it may bring Manamune in on real games (Warwick with ADAPt: Manamune +3.2 beside
+    // Sundered Sky's +0.1, 2026-12-24), and this test is about the converter's own slot.
+    const planOwnSlot = (c: OverlayChamp, aug: number) => {
+      const was = RULES.augmentCloseCall.on;
+      RULES.augmentCloseCall.on = false;
+      try {
+        return plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [] }, taken: [aug] });
+      } finally { RULES.augmentCloseCall.on = was; }
+    };
     for (const c of magic) for (const aug of [1205, 205]) {
-      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [] }, taken: [aug] });
+      const p = planOwnSlot(c, aug);
       const own = new Set([c, ...(c.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? [])]).map((x) => itemId(x.icon)));
       // only where the champion's own build doesn't already have it, and with ADAPt not before the slot from which the
       // simulator says it pays (Nico chose to follow the simulator for ADAPt, 2026-12-06)
@@ -1878,6 +1891,38 @@ describe("build engine", () => {
     expect(augmentCloseCall("Vayne", [], 3072, 3046)).toBeNull();
     expect(augmentCloseCall("Vayne", [999999], 3072, 3046)).toBeNull();
     expect(augmentCloseCall("Vayne", [TF], 999999, 3046)).toBeNull();
+  }, 60_000);
+
+  it("a close item call never breaks up a held quest's set (Sett's own Titanic Hydra with Ultra Hydra)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const p = plan({ champ: champs.find((c) => c.id === "Sett")!, kinds: k, picks: p0, fit: null, game: { champ: "Sett", items: [] }, taken: [2141] });
+    const path = p.path.map((x) => itemId(x.icon)! % 10000);
+    expect(path).toEqual(expect.arrayContaining([3074, 6698, 3748]));
+  }, 60_000);
+
+  it("a close item call reads the champion's own result beside the augment first, then all champions' (augmentCloseCall)", () => {
+    type Rows = Record<string, Record<string, [number, number]>>;
+    const { augments, champions } = augmentItemPoints as unknown as { augments: Rows; champions: Record<string, Rows> };
+    let own = 0, mixed = 0;
+    for (const [champ, augs] of Object.entries(champions)) for (const [a, rows] of Object.entries(augs)) {
+      const all = augments[a];
+      for (const i of Object.keys(rows)) expect(all[i], `${champ} ${a} ${i}`).toBeDefined(); // it stands in for a row, never adds one
+      const row = (i: string) => rows[i] ?? all[i];
+      const score = new Map(Object.keys(all).map((i) => [i, itemScore(champ, Number(i))]));
+      const items = Object.keys(all).filter((i) => score.get(i));
+      for (const i of items.filter((x) => rows[x])) for (const j of items.slice(0, 8)) {
+        const [p, q] = [row(i), row(j)], gain = p[0] - q[0];
+        const call = augmentCloseCall(champ, [Number(a)], Number(i), Number(j));
+        if (gain <= 0) { expect(call, `${champ} ${a} ${i} ${j}`).toBeNull(); continue; }
+        const x = score.get(i)!, y = score.get(j)!;
+        const se = Math.sqrt(p[1] ** 2 + q[1] ** 2 + x.se ** 2 + y.se ** 2);
+        if (Math.abs(call!.over - (gain - Math.max(0, y.score - x.score) - 1 - 2 * se)) > 1e-9) throw new Error(`${champ} ${a} ${i} ${j}`);
+        if (rows[j]) own++; else mixed++;
+      }
+    }
+    expect(own).toBeGreaterThan(100);
+    expect(mixed).toBeGreaterThan(100);
   }, 60_000);
 
   it("a close item call never brings in an item that would switch the build once bought (nicheSignals)", async () => {
