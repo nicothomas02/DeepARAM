@@ -424,12 +424,14 @@ describe("what an item is worth with the augments held (itemWorth, code review 2
     type Rows = Record<string, Record<string, [number, number]>>;
     const { augments, champions } = augmentItemPoints as unknown as { augments: Rows; champions: Record<string, Rows> };
     let own = 0, pooled = 0;
+    const wrong: string[] = []; // one assertion at the end: one per row took over 5 s on CI
     for (const [champ, rows] of Object.entries(champions)) for (const [aug, items] of Object.entries(rows)) for (const id of new Set([...Object.keys(items), ...Object.keys(augments[aug] ?? {})])) {
       const bare = itemWorth(champ, [], Number(id));
       if (bare === null) continue;
       if (items[id]) own++; else pooled++;
-      expect(itemWorth(champ, [Number(aug)], Number(id))! - bare, `${champ} ${aug} ${id}`).toBeCloseTo((items[id] ?? augments[aug][id])[0], 6);
+      if (Math.abs(itemWorth(champ, [Number(aug)], Number(id))! - bare - (items[id] ?? augments[aug][id])[0]) > 1e-6) wrong.push(`${champ} ${aug} ${id}`);
     }
+    expect(wrong).toEqual([]);
     expect(own).toBeGreaterThan(500);
     expect(pooled).toBeGreaterThan(500);
   });
