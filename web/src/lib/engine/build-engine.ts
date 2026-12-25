@@ -68,7 +68,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.151";
+export const ENGINE_VERSION = "1.4.153";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -122,6 +122,7 @@ export const RULES: Record<string, Rule> = {
   measuredReplan: { source: "data", on: true, why: "Ethereal Weapon switches to the champion's own on-hit build (+25.9 pts on-hit build share). Only measured switches." },
   destinyFirst: { source: "data", on: true, why: "The champion's Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path). The item is players' best from real games with the augment (Nico chose the hybrid 2026-12-03, after the simulator's own pick matched real results only about half the time); destinyEnemy may switch it per game." },
   destinySwitch: { source: "data", on: true, why: "Holding Weapon of Destiny, when the champion's holders' own best Weapon (AramHex Weapon of Destiny games: best DeepScore with 1,000+ games) is of the other damage type than the path, the plan takes the champion's own build of the Weapon's type (its best-DeepScore style tab with at least TYPE_MIN of its styled buys) before any other legendary is finished, so the Weapon isn't left out (destinyFirst keeps an off-type item out of a path). Nico 2026-12-13 card 'Switch build'. Archive: of 219 holders, the ones whose first legendary was an off-type Weapon built its type afterwards (Jax Endless Hunger then Trinity Force and Death's Dance; Kog'Maw Blade of the Ruined King then Guinsoo's; Miss Fortune Serpent's Fang then crit), and only 1 of 219 stayed on the other type; 2 of 404 Endless Hunger buyers did so in a mostly-AP build. AramHex Weapon lift (16.23): Jax Endless Hunger +4.0 pts (75k games), Kog'Maw Blade of the Ruined King +2.2 (92k), Kai'Sa +2.6 (20k), Miss Fortune Serpent's Fang +5.4 (10k)." },
+  destinyBound: { source: "data", on: true, why: "Weapon of Destiny binds the first Legendary in slots 1-6, and the bound item can't be sold before you take the augment (Nico 2026-12-24: 'it will automatically choose that item or first slot which should adjust how it ranks; some items might be a lot worse'). With a Legendary finished when the card is offered, its score moves by that item's real lift as this champion's Weapon: its win rate over the champion's Weapon of Destiny average in AramHex's Weapon of Destiny games, shrunk by sample size (destinyLift, the lifts behind the Weapon DeepScores). An item the champion's table doesn't list moves nothing (no data). Recorded games: offered with a Legendary finished 2 of 15 times (Kayn's Hubris; Zeri's Yun Tal on K/DA's extra screen; lifts run from -2.9 to +10.1 points)." },
   destinyEnemy: { source: "data", on: true, why: "Weapon of Destiny's item is picked against this game's enemy team (Nico 2026-12-01: 'consider how rankings may shift depending on enemy team like resistances'): the options are the items players also make the champion's Weapon (players' best first, given the top simulated gain plus 0.5 points, so it holds against usual enemies), each scored on its simulated gain plus its change at the enemy shifts the simulator tested (enemy armor +40%/-25%, MR +40%/-25%, Health +30%, damage 0.25 more physical or magic, anti-heal on every enemy), scaled by how far this team is from usual (live armor, MR and Health over usual at their levels and item counts, their damage mix, any anti-heal item) and never past the tested shift. Only shifts that are clear for the champion's class count (2+ standard errors across its champions, 0.5+ points; generic, no champion rules). Estimated." },
   upgradeLabel: { source: "game data", on: true, why: "An 'Upgrade X' augment upgrades X: said on X's line, the order doesn't change." },
   archmageRoute: { source: "kit rule", on: true, why: "AP Ashe with Archmage: Hawkshot and R refresh each other from enough Ability Haste (AramHex's guide; refunds land on abilities on cooldown, Nico chose 2026-11-24). The build reaches that haste first with the fewest of AP Ashe's own items, then the rest by DeepScore; Hawkshot stays at the rank that needs the least haste. Nico asked for it 2026-11-24. Only when the route's items reach that haste (route.reach): Archmage alone needs about 200 haste, more than any AP Ashe build holds, so without loop augments Ashe keeps her own build (Nico 2026-12-03, decision card; the simulator also keeps crit with Archmage)." },
@@ -157,10 +158,10 @@ export const RULES: Record<string, Rule> = {
   tierOdds: { source: "data", on: true, why: "Combo potential uses the chance each later screen comes at the partner's tier (archive since 16.21, all players, 225 games: e.g. after a Prismatic screen the next is Prismatic only 18% of the time, Gold 43%) and the chance the partner is among the 6 cards a screen can show from the champion's augments left at that tier, instead of a flat 4% per pick. Split-half backtest: predicts the next screen's tier better than tier-blind odds (log loss 1.05-1.07 vs 1.10). Nico approved 2026-11-24." },
   nearTies: { source: "data", on: true, why: "Cards on offer within one combined standard error of the best (NEAR_TIE_Z) are shown as 'either is fine'. Held-out check 2026-12-13 (AramHex 16.20-16.24, same champion, same rarity, 200+ games each, about 1.8M pairs; research/deep-review/near-tie): when the gap is under 1 standard error the higher card still wins more next patch only 52-66% of the time (next-patch gap +0.1 to +0.5 pts), close to a coin flip; between 1 and 1.96 (the old 95% band) it does 70-80% of the time (+0.6 to +1.0 pts), so those aren't ties (Nico 2026-12-13: the mark should show less often, only when the scores are closer). Earlier: engine scorecard on 9,399 archive picks since 16.21 (other players, game state at pick time controlled): a gap outside the band predicts wins (+0.043 log-odds per point, z 5.0); inside it, which side you're on doesn't (above -2.7 vs below -1.3 pts, se 1.7). Nico approved trying it 2026-11-24." },
   augmentConflicts: { source: "game data", on: true, why: "An augment that can't work with one you took goes last, with the reason (wiki augment text): Back to Basics seals your ultimate, so augments that need your ultimate cast are dead with it (Terror and Pentakill's DOOM added 2026-11-28, Nico: yes); ADAPt and EscAPADe convert opposite ways; you have two summoner spell slots, so Mark augments, Flash augments and augments that replace a spell can't all fit. Nico asked 2026-11-24; the longer list of possible anti-synergies is in research/augment-conflicts for his review." },
-  slotFirst: { source: "game data", on: true, why: "Weapon of Destiny (when you take it), King Me (when you first enter the enemy gate) and Ornn's Masterwork (his own item at level 13; an ally's when he forges for them at levels 14-17) each upgrade the first eligible Legendary in slots 1-6 (wiki). The cue says which item to move to slot 1: for Weapon of Destiny the champion's best Weapon item (AramHex); for King Me and Ornn, estimated, the owned item the simulator gains most from +1,000 gold of its own stats (masterworkValue), else the earliest item of your build path you own. Weapon of Destiny is only offered on the first two regular screens (archive: 136 of 136 picks outside random draws; never seen on K/DA's or Superfans' extra picks, estimated), so its cue only shows while it is on offer. Nico chose 2026-11-24." },
+  slotFirst: { source: "game data", on: true, why: "Weapon of Destiny (when you take it), King Me (when you first enter the enemy gate) and Ornn's Masterwork (his own item at level 13; an ally's when he forges for them at levels 14-17) each upgrade the first eligible Legendary in slots 1-6 (wiki). The cue says which item to move to slot 1: for Weapon of Destiny the champion's best Weapon item (AramHex); for King Me and Ornn, estimated, the owned item the simulator gains most from +1,000 gold of its own stats (masterworkValue), else the earliest item of your build path you own. Weapon of Destiny is only offered on the first two regular screens and K/DA's extra screen between the 2nd and 3rd (archive: 136 of 136 picks outside random draws on the first two; Nico 2026-12-24 and his K/DA Zeri game: K/DA's extra screen too), so its cue only shows while it is on offer. Nico chose 2026-11-24." },
   statSkills: { source: "assumption", on: true, why: "Aphelios's level-ups buy stats, not ability ranks (4 AD, 9% attack speed or 4.5 lethality a point; ranks 6/6/6/3). The simulator's best order is Lethality > AS > AD: at level 13 it deals 7% more than AD first, at 18 4%, and it stays first with Blunt Force, Draw Your Sword, Dual Wield, Deft and It's Critical, and with his weapon abilities' AD ratios doubled. Real games can't check it (no archived player levels AD last), so it is projected. The tip names the stat. Nico approved 2026-12-05: he chose 'Lethality > AS > AD' on the decision card. Data: web/src/data/stat-skills.json." },
   masterworkOrder: { source: "assumption", on: true, why: "Playing Ornn, from level 13 until 18 the app lists your teammates in the order to forge their Masterwork for (he upgrades each teammate's first eligible Legendary by slot once, at his levels 14-17, within 600 units; wiki): the teammate whose slot-1 item gains most in the simulator from +1,000 gold of its own stats first (masterworkValue's table, role-weighted, each teammate's own build), then teammates without a simulator row. Each gain is relative to that teammate's own output, so a support and a carry compare by how much better each gets, not by team damage. No real-game data on upgrades exists: projected. Nico approved 2026-12-05 (his own ask: 'which teammates to upgrade masterwork items in order (first slot)')." },
-  slotAlways: { source: "assumption", on: true, why: "With 2+ Legendaries and no upgrade on its way, the cue still names the owned item to keep in slot 1, so it is already there when Weapon of Destiny (while it can still be offered: no Weapon taken and under two augments), King Me or an ally Ornn's Masterwork comes. Hidden when that item is already first. Follows the items you actually own. Nico approved 2026-12-05 (his own ask): 'always choose a first slot item (not build order but inventory position) in case of wod 2nd round and/or king me'; 'if only 1 item is built it shouldn't recommend anything'. Estimated." },
+  slotAlways: { source: "assumption", on: true, why: "With 2+ Legendaries and no upgrade on its way, the cue still names the owned item to keep in slot 1, so it is already there when Weapon of Destiny (while it can still be offered: no Weapon taken and under two augments, three with K/DA, whose extra screen can offer it), King Me or an ally Ornn's Masterwork comes. Hidden when that item is already first. Follows the items you actually own. Nico approved 2026-12-05 (his own ask): 'always choose a first slot item (not build order but inventory position) in case of wod 2nd round and/or king me'; 'if only 1 item is built it shouldn't recommend anything'. Estimated." },
   masterworkValue: { source: "assumption", on: true, why: "Nico approved 2026-12-05: he chose 'Simulator's biggest gain' on the decision card (off: King Me and Ornn use the earliest owned item of your build path). Ornn's Masterwork and King Me add 1,000 gold of an item's own upgradeable stats, split evenly (Ornn's bin 16.23: AD 35 gold, AP 20, health 2.66, armor 20, MR 18, ability haste 31.25, 1% attack speed 30; King Me's text says the same). For each champion's most common build the simulator adds that upgrade to each Legendary at level 13 (four items) and level 18 (six items), two seeds, scored by the role's fitted weights (damage, healing, crowd control and time alive). The slot-1 cue picks the owned item with the biggest gain only when it beats the path's earliest owned item past the simulator noise bar (simNoise); otherwise the path's item. No real-game data on upgrades exists, so this is projected (estimated). research/slot-first/masterwork_value.py." },
   hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
   ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
@@ -246,7 +247,7 @@ export const RULES: Record<string, Rule> = {
   upgradeNext: { source: "assumption", on: false, why: "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them." },
   augmentItemLead: { source: "data", on: true, why: "An augment's item is chosen by the champion's real games, not by how often holders build it (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; 2026-12-14 Next-list rebuild). Where an augment has several measured items (augmentItems: Ethereal Weapon -> Nashor's Tooth, Lich Bane, Blade of the Ruined King, Dusk and Dawn; Dual Wield, Double Tap, Overflow, Armored Impact, Steel Your Heart) or a converter several passing items (converterItems), the most-built one (or the list's first) gives way to another that passes the same checks when it has a clear real lead over it on this champion (clearLead: CLEAR_LEAD_MARGIN plus twice the combined error, 300+ games each); the best-scored of those. No lead or too few games: as before." },
   augmentItemsOwn: { source: "data", on: true, why: "An item an augment brings in (augmentItems, augmentShift) must be one this champion's own players build (bought: 1,000+ games and 0.5%+ of its games, the ownStyleBuild bar). The augment -> item patterns are measured over all champions, so First-Aid Kit put Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) and Windspeaker's Blessing put Moonstone and Dawncore into Mordekaiser (31 and 63). Nico 2026-11-30: 'The tag-only flips don't look right either.' Upgrade augments and the owner's picks are unaffected." },
-  augmentCloseCall: { source: "data", on: true, why: "With an augment held, a close call between two items goes to the one that does better with that augment in real games (Nico 2026-12-22 on Tooth Fairy: survival items 'sounds right'; built as one general rule, no augment or item named). augment-item-points.json: per augment and item, the points the item wins above or below its usual on the same champion, the augment's own lift taken out, pooled over champions (data/cn/augment_item_points.py). A planned legendary you haven't bought gives way when another item's gain over it with the held augments beats its real lead (itemScore) by more than AUGMENT_CLOSE_MARGIN points plus twice the combined standard error, the clearLead form. The other item must be on the champion's own list in 2%+ of its games, fit the kit, be of the same damage type and usually be bought within one slot of the planned one. Must-have items, items an augment or quest put in the path, an item you hold a part of, and a build an augment switched to another style stay. An item that would itself switch the build once bought (nicheIntent: it is on the list of another style of the champion's own that a held augment points to) is left out: Bard with Windspeaker's Blessing was told Moonstone Renewer first on his AP path, and buying it turned the build into his enchanter one (interaction sweep 2026-12-23). Held-out (points from 16.23, the engine's own swaps scored on 16.24): +2.9 [2.5, 3.5] points, better on 91% of 232 swaps; the same on champions left out of the points; 35 augments pass, 9 unclear, 0 fail (research/synergy-scan/README.md)." },
+  augmentCloseCall: { source: "data", on: true, why: "With an augment held, a close call between two items goes to the one that does better with that augment in real games (Nico 2026-12-22 on Tooth Fairy: survival items 'sounds right'; built as one general rule, no augment or item named). augment-item-points.json: per augment and item, the points the item wins above or below its usual on the same champion, the augment's own lift taken out, pooled over champions, and the champion's own row first where its games say something else (since 2026-12-24: about half of what an augment does to an item is the champion's own, and it repeats on the next patch; held-out 463 swaps scored instead of 277, +2.2 points a swap, better in 87%) (data/cn/augment_item_points.py). A planned legendary you haven't bought gives way when another item's gain over it with the held augments beats its real lead (itemScore) by more than AUGMENT_CLOSE_MARGIN points plus twice the combined standard error, the clearLead form. The other item must be on the champion's own list in 2%+ of its games, fit the kit, be of the same damage type and usually be bought within one slot of the planned one. Must-have items, items an augment or quest put in the path, every item of a held quest's set (Sett with Ultra Hydra lost the Titanic Hydra his own build already had, 2026-12-24), an item you hold a part of, and a build an augment switched to another style stay. An item that would itself switch the build once bought (nicheIntent: it is on the list of another style of the champion's own that a held augment points to) is left out: Bard with Windspeaker's Blessing was told Moonstone Renewer first on his AP path, and buying it turned the build into his enchanter one (interaction sweep 2026-12-23). Held-out (points from 16.23, the engine's own swaps scored on 16.24): +2.9 [2.5, 3.5] points, better on 91% of 232 swaps; the same on champions left out of the points; 35 augments pass, 9 unclear, 0 fail (research/synergy-scan/README.md)." },
   augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
   augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
   shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield: champions that shield a lot (simulator shield per fight on their usual build, top fifth; match data has no shield stat; Riot's Enchanter class only for a champion not measured yet or whose kit shield the simulator doesn't produce yet; archive: Serpent's Fang buyers lose nothing where this fires (49.3 vs 49.3) and 4.9 pts where it doesn't, the class count split them the other way; Nico 2026-12-11, no class generalizations) or owners of shield items. Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
@@ -302,6 +303,8 @@ export type OverlayChamp = {
   /** The Weapon of Destiny pick's item id when it is the holders' own best (DeepScore, MIN_GAMES real games; site
    *  lib/weapon-of-destiny.ts): destinySwitch follows it to the champion's build of its damage type. */
   destinyReal?: number;
+  /** destinyBound: each Weapon's real lift as this champion's Weapon over its Weapon of Destiny average, in points. */
+  destinyLift?: Record<string, number>;
   /** Weapon of Destiny options the simulator weighs against the enemy team (site lib/weapon-of-destiny.ts, estimated):
    *  `magic` is the usual enemy damage share that's magic (enemyMagic's scale), each option's `gain` its simulated
    *  gain vs usual enemies (% of the role outcome) and `shift` its change at each full tested enemy shift. */
@@ -510,6 +513,8 @@ export type RankedAugment = {
   styled?: number;
   /** headlinerAnvils: real points a True Damage game's Stat Anvils add to this augment (estimated). */
   anvils?: number;
+  /** destinyBound: Weapon of Destiny's points for the Legendary it would bind (part of score); absent when 0. */
+  bound?: number;
   /** Transmute/Pandora's Box (transmuteDraw): points added (or taken) for what is left to draw and, for Pandora's,
    *  what you hold. Estimated. */
   draw?: number;
@@ -780,7 +785,9 @@ export function rankAugments(
   taken: number[],
   opts: { lucky?: boolean; seen?: number[]; headliner?: string; tier?: string; stickers?: Record<string, number>; empower?: string | null; items?: number[];
     /** The build style your plan follows when it isn't the champion's default (plan().switched / luckyStyle): styleAugShift. */
-    style?: string | null } & ExtraPicks = {},
+    style?: string | null;
+    /** destinyBound: Weapon of Destiny's score change for the Legendary it would bind (destinyBoundPoints). */
+    destinyBound?: number } & ExtraPicks = {},
 ): RankedAugment[] {
   const ck = keyIn(picks.champions, champ);
   const own = ck ? picks.champions[ck] : [];
@@ -836,9 +843,10 @@ export function rankAugments(
       }
       const styled = RULES.styleAugShift.on && opts.style ? STYLE_AUG_SHIFT[champKey(champ)]?.[opts.style]?.[String(id)] ?? 0 : 0;
       const anvils = RULES.headlinerAnvils.on && headlinerKey(opts.headliner) === "truedamage" ? TRUE_DAMAGE_ANVILS[String(id)] ?? 0 : 0;
-      const baseScore = score * 100 + bonus + (RULES.heartsteelStickers.on ? opts.stickers?.[id] ?? 0 : 0) + styled + anvils;
+      const bound = RULES.destinyBound.on && id === WEAPON_OF_DESTINY ? opts.destinyBound ?? 0 : 0;
+      const baseScore = score * 100 + bonus + (RULES.heartsteelStickers.on ? opts.stickers?.[id] ?? 0 : 0) + styled + anvils + bound;
       const conflict = augmentConflict(picks, taken, id);
-      return { id, score: baseScore + potential, boost: est ? baseScore : null, potential, combo, mate, deep, ...(bonus ? { held: bonus } : {}), ...(styled ? { styled } : {}), ...(anvils ? { anvils } : {}), ...(conflict ? { conflict } : {}) } as RankedAugment;
+      return { id, score: baseScore + potential, boost: est ? baseScore : null, potential, combo, mate, deep, ...(bonus ? { held: bonus } : {}), ...(styled ? { styled } : {}), ...(anvils ? { anvils } : {}), ...(bound ? { bound } : {}), ...(conflict ? { conflict } : {}) } as RankedAugment;
     });
   // only pairs with an augment you hold move a draw
   if (RULES.transmuteDraw.on) transmuteDraw(picks, own, pairs.filter(([a, b]) => taken.includes(a) || taken.includes(b)), taken, gone, ranked);
@@ -1919,10 +1927,24 @@ export function slotCue(
   if (taken.includes(KING_ME))
     return cue(upgrade, `${augName(KING_ME)} upgrades your first Legendary when you enter the enemy gate`, true);
   if (!RULES.slotAlways.on) return null;
-  if (!taken.includes(WEAPON_OF_DESTINY) && taken.length < 2 && destiny !== null && eligible.includes(destiny))
+  // K/DA's extra screen (between the 2nd and 3rd regular ones) can offer it too (Nico 2026-12-24; his K/DA Zeri game
+  // 2026-12-20 had it as her 3rd pick), so it stays possible until three augments are taken there
+  const destinyScreens = headlinerKey(game.headliner) === "kda" ? 3 : 2;
+  if (!taken.includes(WEAPON_OF_DESTINY) && taken.length < destinyScreens && destiny !== null && eligible.includes(destiny))
     return cue(destiny, `In case ${augName(WEAPON_OF_DESTINY)} is offered: it upgrades your first Legendary (slots 1-6)`, true);
   if (!me && ornn && ornn.level < 13) return cue(upgrade, "Ornn's Masterwork (his levels 14-17) upgrades your first Legendary (slots 1-6)", true);
   return cue(upgrade, `In case of ${augName(KING_ME)} or an ally Ornn: they upgrade your first Legendary (slots 1-6)`, true);
+}
+/**
+ * destinyBound: what Weapon of Destiny's offer is worth more or less for the Legendary it would bind, in points: the
+ * first finished Legendary in slots 1-6 (`items` in slot order), at its real lift as the champion's Weapon. 0 with no
+ * Legendary finished (the Weapon is still yours to pick) or no data for the item.
+ */
+export function destinyBoundPoints(champ: Pick<OverlayChamp, "destinyLift"> | null | undefined, items: number[], k: Kinds | null): number {
+  if (!RULES.destinyBound.on || !k || !champ?.destinyLift) return 0;
+  const boots = new Set(k.boots ?? []);
+  const first = items.map(ownedId).find((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !boots.has(i));
+  return first === undefined ? 0 : champ.destinyLift[String(first)] ?? 0;
 }
 /** augment -> item -> [build, early, holders, builders, z build, z early]: build = extra share of holders who finish
  *  the item, early = extra share with it as 1st/2nd legendary, both EB-shrunk (tools/augment_item_shift.py, DeepARAM-PC). */
@@ -2586,8 +2608,10 @@ export function dataVeto(champ: string, id: number, planned: number): boolean {
   return RULES.dataVeto.on && scoreBeats(champ, planned, id);
 }
 
-/** augmentCloseCall: [points, standard error] an item gains next to an augment (augment-item-points.json). */
-const AUGMENT_ITEM_POINTS = (augmentItemPointsData as unknown as { augments: Record<string, Record<string, [number, number]>> }).augments;
+/** augmentCloseCall: [points, standard error] an item gains next to an augment (augment-item-points.json): on this
+ *  champion where its own games say something else, else over all champions. */
+type AugmentItemRows = Record<string, Record<string, [number, number]>>;
+const { augments: AUGMENT_ITEM_POINTS, champions: AUGMENT_ITEM_OWN } = augmentItemPointsData as unknown as { augments: AugmentItemRows; champions: Record<string, AugmentItemRows> };
 /** Points by which an item's gain with the held augments must beat the planned item's real lead, past twice the combined error. */
 export const AUGMENT_CLOSE_MARGIN = 1;
 /** augmentCloseCall: how clearly item `alt` beats the planned `base` once the held augments count: the points past the
@@ -2599,7 +2623,9 @@ export function augmentCloseCall(champ: string, taken: number[], alt: number, ba
   let gain = 0, v = 0, by = -1, most = 0;
   for (const a of taken) {
     const t = AUGMENT_ITEM_POINTS[String(a)] ?? AUGMENT_ITEM_POINTS[String(a + 1000)];
-    const p = t?.[String(ownedId(alt))], q = t?.[String(ownedId(base))];
+    const own = AUGMENT_ITEM_OWN[champKey(champ)], o = own?.[String(a)] ?? own?.[String(a + 1000)];
+    const row = (i: number) => o?.[String(ownedId(i))] ?? t?.[String(ownedId(i))];
+    const p = row(alt), q = row(base);
     if (!p || !q) continue;
     gain += p[0] - q[0];
     v += p[1] * p[1] + q[1] * q[1];
@@ -3781,15 +3807,17 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const claimed = new Set([...[...rushed, ...converted].map((r) => r.item), ...(destined ? [destined] : []), ...questAt.keys(), ...beatsWhy.keys()]);
     const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
     const signals = nicheSignals(picks, game.champ, taken, baseStyle);
+    // a held quest's set comes whole or not at all (questItems): never one of its items out or in here
+    const questSet = new Set(RULES.questItems.on ? taken.flatMap((a) => QUEST_ITEMS[a] ?? []) : []);
     for (let round = 0; round < 6; round++) {
       const ids = build.slice(0, 6).map(idOf);
       const crits = ids.filter(crit).length;
       let best: { j: number; id: number; over: number; by: number } | null = null;
       for (const [j, p] of ids.entries()) {
-        if (owned.has(p) || bootIds.has(p) || must.has(p) || claimed.has(build[j]) || (k.recipes[String(p)]?.[1] ?? 0) < 2000) continue;
+        if (owned.has(p) || bootIds.has(p) || must.has(p) || questSet.has(p) || claimed.has(build[j]) || (k.recipes[String(p)]?.[1] ?? 0) < 2000) continue;
         if (partsOf(p).some((x) => owned.has(x) && (k.recipes[String(x)]?.[1] ?? 0) >= 1000)) continue;
         for (const id of list) {
-          if (ids.includes(id) || owned.has(id) || bootIds.has(id) || signals.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2000 || pureC(id) !== pureC(p)) continue;
+          if (ids.includes(id) || owned.has(id) || bootIds.has(id) || signals.has(id) || questSet.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2000 || pureC(id) !== pureC(p)) continue;
           const at = slotOf(id), was = slotOf(p);
           if (at === undefined || was === undefined || Math.abs(at - was) > 1) continue;
           const call = augmentCloseCall(game.champ, taken, id, p);

@@ -238,6 +238,7 @@ def main():
     ap.add_argument("--version", default=None)
     ap.add_argument("--every", type=int, default=0, help="skip when this patch's file was fetched fewer than EVERY days ago")
     ap.add_argument("--raw", default=None, help="also save every list fetched (research; ~6 MB) to this path")
+    ap.add_argument("--ask-games", type=int, default=ASK_GAMES, help="ask for augments with this many games of the champion's too (for augment_item_points.py: 50000, about 12,000 calls)")
     ap.add_argument("--from-raw", default=None, help="rebuild the file from a --raw save instead of fetching")
     args = ap.parse_args()
     version = args.version or live_version()
@@ -247,7 +248,7 @@ def main():
     with open(os.path.join(HERE, "augment_perf", f"{version}.json"), encoding="utf-8") as f:
         perf = json.load(f)["champions"]
     asks = [(cid, 255) for cid in perf] + [
-        (cid, a) for cid, c in perf.items() for a, games, *_ in c["augments"] if games / c["games"] >= ASK_SHARE or games >= ASK_GAMES
+        (cid, a) for cid, c in perf.items() for a, games, *_ in c["augments"] if games / c["games"] >= ASK_SHARE or games >= args.ask_games
     ]
     if args.from_raw:
         with open(args.from_raw, encoding="utf-8") as f:
