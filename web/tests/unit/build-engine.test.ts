@@ -1094,6 +1094,21 @@ describe("build engine", () => {
     expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
   }, 60_000);
 
+  it("an item an augment's holders adopt keeps a place after an off-path buy, over a kept item fewer players finish (holderKeptSlot: Lulu)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    // Nico 2026-12-25: Enchanting Butterflies (Dawncore 54% of holders, 36.5% without), Sword of Blossoming Dawn bought
+    // off the path at 8 minutes: the path lost Dawncore and kept Staff of Flowing Water; he bought Dawncore 4th anyway
+    const at = () => plan({ champ: champs.find((x) => x.id === "Lulu")!, kinds, picks, fit: null, game: { champ: "Lulu", items: [2530, 6617, 124011], enemies: [], level: 11 }, taken: [3163, 1388] } as never);
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => ownedId(itemId(x.icon ?? "")));
+    const p = at();
+    expect(ids(p)).toContain(6621);
+    expect(ids(p)).not.toContain(6616);
+    expect(p.rules).toContain("holderKeptSlot");
+    RULES.holderKeptSlot.on = false;
+    try { expect(ids(at())).not.toContain(6621); } finally { RULES.holderKeptSlot.on = true; }
+  }, 120_000);
+
   it("a counter still gets a slot once the whole path is core (swapCoreFallback, every champion three items in)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
