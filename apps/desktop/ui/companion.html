@@ -607,7 +607,7 @@
     /** @param {CompItem} it */
     const once = (it) => { const k = (it.id ?? 0) % 10000; if (seen.has(k)) return false; seen.add(k); return true; };
     /** @param {CompItem | CompSpell} it */
-    const ic = (it, pre = "") => `<img src="${SITE}${it.icon}" alt="" title="${pre}${esc(it.name)}" data-drop>`;
+    const ic = (it, pre = "") => `<img src="${itemArt(it.icon)}" alt="" title="${pre}${esc(it.name)}" data-drop>`;
     const coreItems = plan ? plan.items.filter(once) : [];
     const restItems = plan ? (plan.full ?? []).filter(once).slice(0, Math.max(0, 6 - coreItems.length)) : [];
     const planHtml = plan ? `<div class="box plan">
@@ -750,6 +750,12 @@
   const itemImg = (id, cls = "ii") => { const ex = exactIcon(id); if (ex) return `<img class="${cls}" src="${ex}" alt="" data-drop>`;
     if (!iconPrefix) return ""; const b = (iconPrefix.startsWith("http") ? "" : SITE) + iconPrefix, m = id < 10000 ? 220000 + id : id, plain = m % 10000;
     return `<img class="${cls}" src="${b}${m}.png" data-alt="${b}${plain}.png" alt="" data-drop>`; };
+  // Any picture by its path (an engine icon, a plan item, a spell): items get the site's exact art when it's known. The engine
+  // writes an item's Mayhem art id (22xxxx), but some items only have art under another id (Staff of Flowing Water, an
+  // augment's item on Lulu: only 326616), and each redraw started the 404 chain below over, so the tile stayed an empty box.
+  /** @param {string | null | undefined} u */
+  const itemArt = (u) => { const s = u ?? ""; const ex = /\/img\/item\/\d+\.png$/.test(s) ? exactIcon(itemId(s)) : "";
+    return ex || (s.startsWith("http") ? s : SITE + s); };
   // The enemy team's physical/magic split as a bar, with their portraits: reads at a glance, no text to parse.
   /** @param {number} magic */
   function splitBar(magic) {
@@ -1885,8 +1891,7 @@
     // One full six-item path (Nico, 2026-11-23): the core, then the 4th/5th/6th picks, as icons labelled with their
     // slot. A real swap (an augment's item, or a counter that passed its test) takes the slot it replaces, with a
     // thin dashed ring; other lit situational items are options under the path. Owned items fade; next is ringed in gold.
-    /** @param {string} u */
-    const src = (u) => (u.startsWith("http") ? u : SITE + u);
+    const src = itemArt;
     const nextId = p.next[0] ? itemId(/** @type {string} */ (p.next[0].icon)) : -1;
     const seenIds = new Set();
     lastNext = nextId;
@@ -2323,7 +2328,7 @@
     /** @type {{ start: CompNamed[], augment: number | null, rich?: boolean, filled?: boolean }} */
     const st = E.startFor ? E.startFor(b, getTaken(g), g.gold, k) : { start: b.start ?? [], augment: null };
     if (!st.start.length) return "";
-    const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
+    const src = itemArt;
     const why = st.filled ? "You have extra gold: spend it on these parts" : st.augment ? "Changed by your first augment" : st.rich ? "You have extra gold to start" : "Buy these first";
     return `<div class="startbox" data-buy="${st.start.map((it) => itemId(it.icon ?? "") % 10000).join(",")}" title="${why}"><span class="lbl">Start</span>${st.start.map((it) => `<span class="st"><img src="${src(it.icon)}" alt="" data-drop><span>${esc(it.name)}</span></span>`).join("")}</div>` + startList(b, st.start, k, path);
   }
@@ -2381,7 +2386,7 @@
     const top = list.slice(0, START_ROWS), late = list.slice(START_ROWS).find((o) => o.rare);
     const rows = (late ? [...top.slice(0, -1), late] : top).sort((x, y) => place(y) - place(x));
     if (!rows.length) return "";
-    const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
+    const src = itemArt;
     const own = all.find((o) => key(o.start) === key(shown));
     /** @param {typeof rows[number]} o */
     const arrow = (o) => `<span class="to">→${o.into.map((x) => `<img class="ii" src="${src(x.icon)}" alt="" data-drop>`).join("")}</span>`;
@@ -2639,8 +2644,7 @@
     if (!c) { box.innerHTML = `<p class="note">No quick build for this champion yet.</p>`; return; }
     const b0 = (c.builds ?? []).length > 1 ? { ...c, .../** @type {NonNullable<typeof c.builds>} */ (c.builds)[0] } : c;
     const b = planSkills ? { ...b0, ...planSkills } : b0;
-    /** @param {string | null | undefined} u */
-    const src = (u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
+    const src = itemArt;
     // The start moved to the top of the Items box (startBox, Nico 2026-12-06).
     box.innerHTML = `<div class="quick">
       <div class="keys"${b.skillSplit ? ` title="${b.skillSplit.weak ? "Your pick, weaker evidence" : "Your pick, estimated"}"` : ""}>${b.skillSplit ? `<span class="key">${esc(b.skillSplit.first)}</span><span class="why">to ${b.skillSplit.points}, then</span>` : ""}${(b.skills ?? []).map((k, i) => `${i ? `<span class="why">›</span>` : ""}<span class="key" data-k="${esc(k)}">${esc(k)}</span>`).join("")}</div>
@@ -2808,7 +2812,8 @@
     if (im.dataset.alt) { const a = im.dataset.alt; im.dataset.alt = ""; im.dataset.tried = (im.src.match(/(\d+)\.png$/) ?? [])[1] ?? ""; im.src = a; return; }
     const m = im.src.match(/^(.*\/img\/item\/)(\d+)\.png$/);
     if (m) { const b = Number(m[2]) % 10000, tried = (im.dataset.tried ?? "").split(",").concat(m[2]);
-      const next = [220000 + b, b, 320000 + b, 770000 + b, 660000 + b, 120000 + b, ODD_ART[b] ?? b].map(String).find((v) => !tried.includes(v));
+      const exact = (exactIcon(itemId(im.src)).match(/(\d+)\.png$/) ?? [])[1]; // the site's own art for it first
+      const next = [exact ?? "", 220000 + b, b, 320000 + b, 770000 + b, 660000 + b, 120000 + b, ODD_ART[b] ?? b].map(String).find((v) => v && !tried.includes(v));
       if (next) { im.dataset.tried = tried.join(","); im.src = `${m[1]}${next}.png`; return; } }
     im.remove(); }, true);
   // Esc leaves full screen, F11 flips it.
@@ -3254,8 +3259,7 @@
     const [d, k, p] = await Promise.all([loadBuilds(), loadKinds(), loadPicks()]);
     const champ = d?.champions?.find((c) => c.id.toLowerCase() === g.champ.toLowerCase());
     const prefix = (champ?.items?.[0]?.icon ?? "").replace(/\d+\.png$/, "");
-    /** @param {string} u */
-    const src = (u) => (u.startsWith("http") ? u : SITE + u);
+    const src = itemArt;
     // Free upgrades the shop never sells (Diadem of Songs, Lux 2026-12-11) count too: they come from k.upgrades.
     /** @param {number} i @returns {[string, number] | undefined} */
     const itemOf = (i) => { const r = k?.recipes[i % 10000]; return r ? [r[0], r[1]] : /** @type {{ upgrades?: Record<number, [string, number]> } | null} */ (k)?.upgrades?.[i % 10000]; };
