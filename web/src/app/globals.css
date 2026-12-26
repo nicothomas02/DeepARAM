@@ -3760,6 +3760,28 @@ html[data-motion="reduce"] .btn:hover {
   margin-left: 0;
 }
 
+/* The "Show all" button of ShowMore.tsx, shared by the champion pages' ranked lists and the augment pages'
+   champion pool. Only Simple view cuts some lists, so Detailed view hides their button (cp-more-simple). */
+.cp-more {
+  display: block;
+  width: calc(100% - 2rem);
+  margin: 0.5rem 1rem 0.75rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cp-more:hover {
+  background: var(--hover);
+}
+html:not([data-view="simple"]) .cp-more-simple {
+  display: none;
+}
+
 .pool-cut {
   color: var(--bad);
   font-weight: 700;

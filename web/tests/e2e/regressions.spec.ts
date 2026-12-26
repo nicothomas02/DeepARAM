@@ -89,6 +89,18 @@ test("champion page: Simple view folds, section links open them, Detailed shows 
   await expect(page.locator(".cp-fold-btn").first()).toBeHidden();
 });
 
+// Augment pages' "Not offered to" card listed every champion icon (up to ~70), the biggest part of the page's weight on
+// a phone: it shows one row and fetches the rest only once "Show all" opens it.
+test("augment page: the champion pool waits behind Show all", async ({ page }) => {
+  await page.goto("/augments/goliath");
+  const pool = page.locator("#pool");
+  await pool.scrollIntoViewIfNeeded();
+  await expect(pool.locator("img")).toHaveCount(8);
+  await pool.getByRole("button").click();
+  expect(await pool.locator("img").count()).toBeGreaterThan(8);
+  await expect(pool.getByRole("button")).toHaveAttribute("aria-expanded", "true");
+});
+
 // The Tier List on a phone: the champion table fits the screen (win rate in view without scrolling sideways),
 // sorts from its column headers, and a tap anywhere on a row opens the champion.
 test("tier list table fits a phone", async ({ page }, info) => {
