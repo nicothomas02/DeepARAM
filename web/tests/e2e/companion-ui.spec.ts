@@ -747,6 +747,48 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("Next list: the first row says why it's first when a later row scores higher, and only then", async ({ page, baseURL, request }) => {
+    // Nico card 2026-12-26 "Add a short why": Collector 41 on top of Nashor's Tooth 74 on Shaco read like a mistake. The
+    // order stays the engine's; row 1 gets a few words from the plan's own reason ("First: planned core") when its
+    // score, or its item's own DeepScore, is below a later row's.
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const overlay = await (await request.get("/data/overlay.json")).json();
+    type C = { id: string; itemScores?: Record<string, number>; items?: { id?: number }[] };
+    const champs = (overlay.champions as C[]).filter((c) => c.itemScores && [...OWNER_CHAMPS, "Riven", "Akali", "Vayne", "Lulu", "Ahri", "Garen", "Ezreal", "Nami", "Brand", "Zed"].includes(c.id));
+    const bad: string[] = [];
+    let said = 0, quiet = 0;
+    for (const [n, c] of champs.entries()) {
+      const own = Object.fromEntries(Object.entries(c.itemScores!).map(([i, d]) => [Number(i) % 10000, d]));
+      const first = (c.items ?? []).map((x) => (x.id ?? 0) % 10000).filter((i) => i && !BOOTS.has(i))[0];
+      for (const items of [[], [first, 3020]]) {
+        await page.evaluate((x) => (window as unknown as W).showGame(x), { champ: c.id, t: 900 + n, level: 9, skills: [5, 3, 1], kda: [0, 0, 0], headliner: null, enemies: [], allies: [], items, dead: true, gold: 1800 });
+        if (!n) await page.locator("#items .rk").first().waitFor({ timeout: 90_000 });
+        await settle(page);
+        const rows = await page.locator('#items .rank:has(.rankh:text-is("Next item")) .rk').evaluateAll((ls) => ls.map((l) => ({
+          id: Number((l as HTMLElement).dataset.item ?? -1),
+          ds: Number(l.querySelector(".ds")?.textContent) || -1,
+          why: l.querySelector(".fw")?.textContent ?? "",
+          wl: (l.querySelector(".wl") as HTMLElement | null)?.innerText ?? "",
+          tag: l.querySelector(".tg")?.textContent ?? "",
+        })));
+        if (rows.length < 2 || rows[0].tag !== "Planned") continue;
+        const at = `${c.id} (${items.length} items)`;
+        const lower = rows.slice(1).some((r) => r.ds > rows[0].ds || (typeof own[r.id] === "number" && typeof own[rows[0].id] === "number" && own[r.id] > own[rows[0].id]));
+        if (lower && !/^First\b/.test(rows[0].why)) bad.push(`${at}: a later row scores higher, but row 1 says nothing about why it's first`);
+        if (!lower && rows[0].why) bad.push(`${at}: row 1 says "${rows[0].why}" with nothing scoring higher below it`);
+        if (rows.slice(1).some((r) => r.why)) bad.push(`${at}: a row other than the first says why it's first`);
+        if (rows[0].why && !rows[0].wl.startsWith(rows[0].why)) bad.push(`${at}: the why isn't at the start of row 1's line: ${rows[0].wl}`);
+        if (lower) said++;
+        else quiet++;
+      }
+    }
+    expect(said, "lists where a later row scores higher").toBeGreaterThan(0);
+    expect(quiet, "lists where nothing below scores higher").toBeGreaterThan(0);
+    expect(bad).toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("Next list: an AP build sees Serpent's Fang below the planned item against 4+ shielding enemies, not against 3", async ({ page, baseURL }) => {
     // Nico 2026-12-23, card "Show it as a note" (engine apShieldNote). The list drops items of the other damage type,
     // so the engine's note must be let through, and it must never lead the list.
