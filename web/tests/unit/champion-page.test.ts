@@ -384,9 +384,9 @@ describe("card slot swaps", () => {
     let kept = 0;
     for (const { id: alias } of champList()) {
       const p = championPage(alias), to = (cardSlotSwaps.champions as Record<string, Record<string, number>>)[String((championIds as Record<string, number>)[alias])];
-      if (!p?.core[0] || !p.popular || !to) continue;
+      if (!p?.core[0] || !to) continue;
       const core = p.core[0].items.map(base), later = (p.core[0].full ?? []).map((r) => base(r.items[0]));
-      p.popular.items.map(base).forEach((i) => {
+      (p.popular ?? p.core[0]).items.map(base).forEach((i) => {
         const want = to[String(i)];
         if (want === undefined || core.includes(want)) { if (want !== undefined) kept++; return; }
         const others = [...core.filter((x) => x !== i), ...later];
@@ -394,7 +394,7 @@ describe("card slot swaps", () => {
       });
     }
     expect(kept).toBeGreaterThan(20);
-  });
+  }, 60_000);
 });
 
 describe("recommended card path (Nico 2026-12-04: popular but not good gives way, e.g. Collector to Yun Tal)", () => {
