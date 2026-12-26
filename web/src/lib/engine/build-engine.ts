@@ -3200,6 +3200,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
   };
   let forced: { style: string; because: string; magic: boolean; type?: "ap" | "ad"; ahead: number } | null = null;
+  // augmentRush: an item ownedReplan would count as evidence for the other damage type once bought (of the other type than
+  // the path's lists read: off them, or on them outside the core), so a rush never makes buying Next switch the build
+  let pivotItem: ((i: number) => boolean) | null = null;
   if (RULES.ownedReplan.on && k && picks) {
     const listed = new Set([...(champ?.items ?? []), ...(champ?.rest ?? []), ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts])].map((it) => ownedId(itemId(it.icon))));
     const fin = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
@@ -3243,6 +3246,13 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // Camille to AP, Witchful Thinking on Braum to a mage build). AP Zeri passes (4.9% of her buys).
     const ownShare = champ0?.typeShare?.[want];
     const typeOk = ownShare === undefined || ownShare >= TYPE_MIN;
+    if (pathTyped) pivotItem = (i: number) => {
+      const id = ownedId(i);
+      if (pure(id) !== want) return false;
+      // listed outside the core: evidence once owned (ownedTypeEvidence), as above
+      if (listed.has(id)) return RULES.ownedTypeEvidence.on && !coreIds.has(id) && !questPulled(i);
+      return RULES.pulledEvidence.on && !converting ? !questPulled(i) : !augPulled(i);
+    };
     if (pathTyped && offTyped.length + switches.length > inPath) {
       const magic = want === "ap";
       const ck = keyIn(picks.builds, game.champ);
@@ -3640,7 +3650,11 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       const pathAp = build.filter((x) => (k.items[String(itemId(x.icon))] ?? []).includes("ap") && !(k.items[String(itemId(x.icon))] ?? []).includes("ad")).length;
       const pathAd = build.filter((x) => (k.items[String(itemId(x.icon))] ?? []).includes("ad") && !(k.items[String(itemId(x.icon))] ?? []).includes("ap")).length;
       const wrongType = (t.includes("ap") && !t.includes("ad") && pathAd > pathAp) || (t.includes("ad") && !t.includes("ap") && pathAp > pathAd);
-      if (wrongType && !taken.includes(ADAPT)) continue;
+      // nor one that would switch the build once bought (ownedReplan reads the path's lists, alternatives too: Shyvana's
+      // path with Overlord's Bloodmail, Riftmaker, Shadowflame and Death's Dance tied, so Upgrade Ravenous Hydra rushed
+      // Ravenous Hydra, and buying it switched her to AD)
+      const pivots = !picked.style && !!pivotItem?.(id);
+      if ((wrongType || pivots) && !taken.includes(ADAPT)) continue;
       const at = build.findIndex((it) => itemId(it.icon) === id);
       const it: Named = at >= 0 ? build[at] : { name: k.recipes[top[0]][0], icon: `${prefix}${220000 + id}.png` };
       if (at >= 0) build.splice(at, 1);
