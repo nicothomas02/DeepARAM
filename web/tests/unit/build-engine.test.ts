@@ -1069,10 +1069,17 @@ describe("build engine", () => {
     // most players keep held their core places, which pushed Manamune one slot later)
     const adLegs = ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).map((x) => itemId(x.icon) % 10000);
     expect(adLegs.indexOf(3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot!);
+    // a swap whose buyers' slot is that one doesn't push it later (swapsInPath keeps simulator-timed converter slots;
+    // 2026-12-26 item slots: Hextech Gunblade's ADAPt swap takes the 3rd legendary by its buyers' slot)
+    if (adLegs.includes(3146)) expect(adLegs.indexOf(3146)).toBeGreaterThan(adLegs.indexOf(3004));
     RULES.simConverterSlot.on = false;
     try {
-      // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28)
-      expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
+      // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28). A swap may
+      // still bring one (2026-12-26 item slots: Hextech Gunblade "Instead of Stormsurge", its holders' swap, placed at
+      // the core's end by augmentItemsEarly): only the converter's own placement is judged here
+      const off = run([1205]);
+      const conv = off.path.slice(0, off.coreLen + 2).filter((x, i) => !/Instead of /.test(off.why[i] ?? "")).map((x) => itemId(x.icon));
+      expect(conv.some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
       expect(run([1205]).rules).toContain("augmentItemsEarly");
     } finally { RULES.simConverterSlot.on = true; }
     // No Mana, No Problem follows the simulator too (Nico 2026-12-06): Orianna's Rod of Ages pays from the 1st item, so
