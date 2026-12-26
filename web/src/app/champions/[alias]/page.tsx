@@ -436,7 +436,7 @@ export default async function ChampionPage({
             </li>
           )}
           {/* One path, no Core box (Nico 2026-11-28, same as the apps): the hover still says how many players finish a
-              core item most of them skip (mustCore, data/estimates/core_strictness.py). */}
+              core item most of them skip (data/estimates/core_strictness.py). */}
           {cardBuyOrder(buildOrder(core), (i) => i === core.boots).map((id) => {
             const cs = (coreStrictness as { champions: Record<string, { must: number[]; hold: Record<string, number> }> }).champions[c.alias];
             const flex = !!cs && id !== core.boots && !cs.must.includes(id % 10000);

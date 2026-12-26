@@ -78,21 +78,26 @@ bool data_veto(const std::string& champ, double id, double planned) { return rul
 /** augmentCloseCall (TS AUGMENT_CLOSE_MARGIN): points by which an item's gain with the held augments must beat the
  *  planned item's real lead, past twice the combined error. */
 constexpr double AUGMENT_CLOSE_MARGIN = 0.5;
+/** augmentItemPoints (TS): the points [value, error] held augment `aug` adds to item `id` on this champion: the champion's
+ *  own row first, where its games say something else than all champions together, else the pooled one. `pair`: from the
+ *  finished boots' own tables; `pooled` false leaves out all champions' rows. */
+Val augment_item_points(const std::string& champ, double aug, double id, bool pair = false, bool pooled = true) {
+  static const Val v = data("augment-item-points");
+  const Val own = v.get(pair ? "bootsOwn" : "champions").get(champ_key(champ));
+  const Val o = js::coalesce(own.get(aug), own.get(aug + 1000)).get(owned_id(id));
+  if (!o.nullish() || (pair && !pooled)) return o;
+  const Val all = v.get(pair ? "boots" : "augments");
+  return js::coalesce(all.get(aug), all.get(aug + 1000)).get(owned_id(id));
+}
 /** augmentCloseCall (TS): how far past the bar `alt` beats the planned `base` once the held augments count, and the
  *  augment behind most of it; nothing without a row for both, or when no augment favours `alt`. `pair`: two finished
- *  boots, on the boots' own points and real leads; `pooled` reads all champions' rows too ("" names no table). */
+ *  boots, on the boots' own points and real leads; `pooled` reads all champions' rows too. */
 std::optional<std::pair<double, double>> augment_close_call(const std::string& champ, const Ids& taken, double alt, double base, bool pair = false, bool pooled = true) {
-  static const Val v = data("augment-item-points");
   const auto x = pair ? boots_score(champ, alt) : item_score(champ, alt), y = pair ? boots_score(champ, base) : item_score(champ, base);
-  const char* all = pair ? (pooled ? "boots" : "") : "augments";
   if (!x || !y) return std::nullopt;
   double gain = 0, var = 0, by = -1, most = 0;
-  const Val own = v.get(pair ? "bootsOwn" : "champions").get(champ_key(champ));
   for (double a : taken) {
-    const Val t = js::coalesce(v.get(all).get(a), v.get(all).get(a + 1000));
-    // this champion's own rows first, where its games say something else than all champions together
-    const Val o = js::coalesce(own.get(a), own.get(a + 1000));
-    const Val p = js::coalesce(o.get(owned_id(alt)), t.get(owned_id(alt))), q = js::coalesce(o.get(owned_id(base)), t.get(owned_id(base)));
+    const Val p = augment_item_points(champ, a, alt, pair, pooled), q = augment_item_points(champ, a, base, pair, pooled);
     if (!p.truthy() || !q.truthy()) continue;
     const double d = p.get(0).num() - q.get(0).num();
     gain += d;
@@ -102,6 +107,18 @@ std::optional<std::pair<double, double>> augment_close_call(const std::string& c
   if (by < 0) return std::nullopt;
   const double lead = js::max_of({0, y->first - x->first});
   return std::make_pair(gain - lead - AUGMENT_CLOSE_MARGIN - 2 * std::sqrt(var + x->second * x->second + y->second * y->second), by);
+}
+/** itemWorth (TS): what an item is worth to this champion with the held augments: its real lead plus the points each
+ *  augment adds to it; nothing when the champion has no row for it. */
+std::optional<double> item_worth(const std::string& champ, const Ids& taken, double id) {
+  const auto own = item_score(champ, id);
+  if (!own) return std::nullopt;
+  double sum = own->first;
+  for (double a : taken) {
+    const Val p = augment_item_points(champ, a, id);
+    if (p.truthy()) sum += p.get(0).num();
+  }
+  return sum;
 }
 /** augmentCloseCall (TS ONE_BUILD_SHARE): the share one kind of item and one build style must reach before a champion's boots
  *  results speak for the build being played. */
@@ -387,7 +404,6 @@ struct PlanRun {
   // Weapon of Destiny's item when destiny_core added it to the path (kept in the path like a rush)
   Val destined;
   bool hasDestined = false;
-  NumSet must;
   NumSet ownIds;
   bool noMana = false, melee = false;
   NumSet boughtIds;
@@ -630,14 +646,9 @@ struct PlanRun {
     }
     return false;
   }
-  // `but`: augments left out (swapKeepsPulled asks whether another augment calls for the item)
-  bool aug_pulled(double i, const Ids& but = {}) {
+  bool aug_pulled(double i) {
     const double id = owned_id(i);
-    Ids kept;
-    if (!but.empty())
-      for (double a : taken) if (!includes(but, a) && !includes(but, a + 1000) && !includes(but, a - 1000)) kept.push_back(a);
-    const Ids& held = but.empty() ? taken : kept;
-    for (double a : held) {
+    for (double a : taken) {
       const Val o = open_of(a);
       if (!o.truthy()) continue;
       // [o.item, ...o.alts].includes(id)
@@ -645,8 +656,8 @@ struct PlanRun {
       append(c, o.get("alts"));
       if (val_includes(Val(std::move(c)), id)) return true;
     }
-    if (rule("destinyFirst") && includes(held, WEAPON_OF_DESTINY) && champ0.get("destiny").truthy() && iid(champ0.get("destiny")) == id) return true;
-    for (double a : held) {
+    if (rule("destinyFirst") && includes(taken, WEAPON_OF_DESTINY) && champ0.get("destiny").truthy() && iid(champ0.get("destiny")) == id) return true;
+    for (double a : taken) {
       const Ids* q = quest_items(a);
       if (q && includes(*q, id)) return true;
       const auto qr = quest_reward(a);
@@ -663,7 +674,7 @@ struct PlanRun {
         for (const Val& x : each(AUGMENT_ITEMS()))
           if (num_eq(x.get("augment"), a) && owned_id(x.get("item").num()) == id) return true;
     }
-    return rule("augmentShift") && !held.empty() && shift_of(held, id).build >= SHIFT_SWAP_MIN;
+    return rule("augmentShift") && !taken.empty() && shift_of(taken, id).build >= SHIFT_SWAP_MIN;
   }
   bool needs_mana(double i) const {
     // (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS)
@@ -732,12 +743,12 @@ struct PlanRun {
     const auto qr = quest_reward(a);
     return qr && *qr == i;
   }
-  /** [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned && !boots && !claimed && !must) */
+  /** [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned && !boots && !claimed) */
   std::optional<size_t> last_core_free(const RefSet& claimed) const {
     const size_t end = rel_index(coreLen, build.size());
     for (size_t x = end; x-- > 0;) {
       const double id = iid(build[x]);
-      if (!owned.has(id) && !bootIds.has(id) && !claimed.has(build[x]) && !must.has(id)) return x;
+      if (!owned.has(id) && !bootIds.has(id) && !claimed.has(build[x])) return x;
     }
     return std::nullopt;
   }
@@ -833,11 +844,10 @@ struct PlanRun {
   void path_order();
   void owned_in_path();
   void role_pairs();
-  Arr give_way(const Arr& items);
   void first_buys();
   void tear_and_bought();
   void situ();
-  Val target(double id, const RefSet& taken0, bool aug = false, const Ids& by = {});
+  Val target(double id, const RefSet& taken0, bool aug = false);
   void swap_list();
   void swaps_in_path();
   void full_build_swap();
@@ -1721,7 +1731,6 @@ void PlanRun::stick_to_type() {
 
 void PlanRun::prep_rush() {
   coreLen = js::coalesce(picked.get("core"), Val(static_cast<double>(champ.get("items").size()))).num();
-  must = must_have(gchamp);
   // Kit fit (kitFit): what an augment adds must suit the champion
   {
     Arr bs{champ0};
@@ -1806,23 +1815,9 @@ void PlanRun::augment_rush() {
         if (!owned.has(iid(build[j])) && !bootIds.has(iid(build[j]))) { drop = j; break; }
       if (drop) splice(build, static_cast<double>(*drop), 1);
     }
-    // a must-have core item keeps its core place (mustCore): the rush takes the last flexible one, or goes right after
-    std::optional<size_t> flex;
-    {
-      const size_t end = rel_index(coreLen, build.size());
-      for (size_t j = end; j-- > 0;) {
-        const double bj = iid(build[j]);
-        if (!must.has(bj) && !owned.has(bj) && !bootIds.has(bj)) { flex = j; break; }
-      }
-    }
-    double pos;
-    if (flex) pos = static_cast<double>(*flex);
-    else {
-      bool mustInCore = false;
-      if (must.size()) for (const Val& x : slice(build, 0, coreLen)) if (must.has(iid(x))) { mustInCore = true; break; }
-      pos = must.size() && mustInCore ? coreLen : coreLen - 1;
-    }
-    if (!flex && pos == coreLen) applied("mustCore");
+    double pos = coreLen - 1;
+    for (size_t j = rel_index(coreLen, build.size()); j-- > 0;)
+      if (!owned.has(iid(build[j])) && !bootIds.has(iid(build[j]))) { pos = static_cast<double>(j); break; }
     insert_at(build, std::min(std::max(pos, 0.0), static_cast<double>(build.size())), it);
     rushed.push_back({it, a, timed.truthy() && num_eq(timed.get("item"), Val(top->key).num_coerce())});
     applied("augmentRush");
@@ -1996,8 +1991,6 @@ void PlanRun::converters() {
     // it takes the last core place you haven't bought and no other augment claimed; that item moves just past the core
     const RefSet claimed = claimed_items();
     const auto j = last_core_free(claimed);
-    bool mustInCore = false;
-    if (!j) for (const Val& x : slice(build, 0, coreLen)) if (must.has(iid(x))) { mustInCore = true; break; }
     // converterTiming: an item the simulator times past every core legendary joins right after the core
     const Val simAt = conv_pays(a, *id);
     double coreLegs = 0;
@@ -2005,9 +1998,6 @@ void PlanRun::converters() {
     if (simAt.is_num() && simAt.num() > coreLegs) {
       insert_after_core(it);
       applied("converterTiming");
-    } else if (!j && mustInCore) {
-      insert_after_core(it);
-      applied("mustCore");
     } else if (!j) {
       build.push_back(it);
     } else {
@@ -2080,7 +2070,7 @@ void PlanRun::converters() {
     }
     if (swap) {
       const RefSet claimed = claimed_items();
-      if (claimed.has(build[*vsAt]) || must.has(idl[*vsAt])) continue;
+      if (claimed.has(build[*vsAt])) continue;
       std::swap(build[*vsAt], build[*lateAt]);
       const auto [at, late] = open_at(a, o.get("item").num(), o.get("slot"));
       converted.push_back({build[*vsAt], a, opens_does(a, o), at, late, o.get("projected").truthy()});
@@ -2123,16 +2113,14 @@ void PlanRun::converters() {
     const double ovs = o.get("vs").num();
     double vs = -1;
     for (size_t x = 0; x < build.size(); ++x)
-      if (iid(build[x]) == ovs && !owned.has(ovs) && !claimed.has(build[x]) && !must.has(ovs)) { vs = static_cast<double>(x); break; }
+      if (iid(build[x]) == ovs && !owned.has(ovs) && !claimed.has(build[x])) { vs = static_cast<double>(x); break; }
     std::optional<size_t> j;
     if (vs >= 0) j = static_cast<size_t>(vs);
     else j = last_core_free(claimed);
     // the planned item it replaces in place: the next item's first alternative (nextAlts)
     const Val was = vs >= 0 ? build[static_cast<size_t>(vs)] : Val();
-    // a core of must-haves only (Karthus): it joins right after the core, as a converter item does (mustCore)
     if (!j) {
       insert_after_core(it);
-      applied("mustCore");
     } else if (vs >= 0) {
       // a later slot's pick is replaced the same way, keeping the planned item as its option (opensLaterSlot)
       Val row;
@@ -2196,7 +2184,7 @@ void PlanRun::holder_items() {
       for (const auto& r : adopted) claimed.add(r.item);
       if (destined.truthy()) claimed.add(destined);
       for (const auto& it : build) if (questAt.has(it) || beatsWhy.has(it)) claimed.add(it);
-      auto open = [&](size_t x) { return !owned.has(ids[x]) && !bootIds.has(ids[x]) && !claimed.has(build[x]) && !must.has(ids[x]); };
+      auto open = [&](size_t x) { return !owned.has(ids[x]) && !bootIds.has(ids[x]) && !claimed.has(build[x]); };
       long j = -1;
       auto kept = [&](size_t x) {
         for (const Val& v : each(stays)) if (v.num() == ids[x]) return true;
@@ -2336,7 +2324,7 @@ void PlanRun::quests() {
       if (bad) continue;
     }
     const RefSet claimed = claimed_items();
-    // the quest outranks must-have core items, never boots, an owned item, another augment's rush or converter item, or
+    // the quest outranks core items, never boots, an owned item, another augment's rush or converter item, or
     // the item another held augment upgrades
     auto upgraded = [&](double id) {
       for (double b : taken) {
@@ -2351,10 +2339,6 @@ void PlanRun::quests() {
       const Val bj = j >= 0 && j < static_cast<double>(build.size()) ? build[static_cast<size_t>(j)] : Val();
       const double id = idOf(bj);
       return !owned.has(id) && !bootIds.has(id) && !includes(req, id) && !claimed.has(bj) && !upgraded(id);
-    };
-    auto loose = [&](double j) {
-      const Val bj = j >= 0 && j < static_cast<double>(build.size()) ? build[static_cast<size_t>(j)] : Val();
-      return free(j) && !must.has(idOf(bj));
     };
     // all of them or none: a quest left one item short pays nothing. Finished items and boots you own that the path
     // doesn't list yet take their slots later (ownedOffPath), so the set has to fit beside them
@@ -2383,8 +2367,7 @@ void PlanRun::quests() {
         std::vector<double> back;
         for (size_t j = std::min<size_t>(roomN, build.size()); j-- > 0;) back.push_back(static_cast<double>(j));
         std::optional<double> drop;
-        for (double j : back) if (j >= coreLen && loose(j)) { drop = j; break; }
-        if (!drop) for (double j : back) if (loose(j)) { drop = j; break; }
+        for (double j : back) if (j >= coreLen && free(j)) { drop = j; break; }
         if (!drop) for (double j : back) if (free(j)) { drop = j; break; }
         if (!drop) break;
         splice(build, *drop, 1);
@@ -2555,7 +2538,7 @@ void PlanRun::augment_close_calls() {
     std::optional<Best> best;
     for (size_t j = 0; j < idl.size(); ++j) {
       const double p = idl[j];
-      if (owned.has(p) || must.has(p) || questSet.has(p) || claimed.has(build[j])) continue;
+      if (owned.has(p) || questSet.has(p) || claimed.has(build[j])) continue;
       const bool pair = finished(p);
       for (double id : rivals(p, idl)) {
         if (signals.has(id)) continue;
@@ -2804,14 +2787,15 @@ void PlanRun::next_timing() {
     next = fixed;
     next.insert(next.end(), sorted.begin(), sorted.end());
   }
-  // augmentRealGate (1): an item the holders' pull or rush (not the simulator's, not an Upgrade's) moved to Next gives
-  // way to the item it moved ahead of when real games clearly favour that one
+  // augmentRealGate (1): an item the holders' pull or a rush moved to Next gives way to the item it moved ahead of when
+  // that one is worth more with the augments you hold (item_worth)
   if (rule("augmentRealGate") && next.size() > 1 && nextBase0.truthy() && !same(next[0], nextBase0)) {
     const Val moved = next[0];
     bool byPull = softTimed.has(moved);
-    for (const auto& r : rushed) if (!r.sim && !UPGRADES().find(r.by) && iid(r.item) == iid(moved)) { byPull = true; break; }
+    for (const auto& r : rushed) if (iid(r.item) == iid(moved)) { byPull = true; break; }
     const double idx = ref_index(next, nextBase0);
-    if (byPull && idx > 0 && !picked.get("style").truthy() && real_clearly_better(gkey, iid(nextBase0), iid(moved))) {
+    const auto mine = item_worth(gchamp, taken, iid(moved)), theirs = item_worth(gchamp, taken, iid(nextBase0));
+    if (byPull && idx > 0 && !picked.get("style").truthy() && mine && theirs && *theirs > *mine) {
       Arr n2{nextBase0};
       for (size_t i = 0; i < next.size(); ++i) if (static_cast<double>(i) != idx) n2.push_back(next[i]);
       next = std::move(n2);
@@ -3007,36 +2991,17 @@ void PlanRun::path_order() {
   Arr sorted;
   for (size_t i : open0) sorted.push_back(path[i]);
   js::sort_by(sorted, [&](const Val& x, const Val& y) { return or_num(at(x) - at(y), ref_index(path, x) - ref_index(path, y)); });
-  // with an augment, must-have items you haven't bought stay core (mustCore)
-  Arr mustIn;
-  if (!taken.empty())
-    for (const Val& it : path) if (must.has(iid(it)) && !is_owned(it)) mustIn.push_back(it);
   bool moved = false;
   for (size_t n = 0; n < sorted.size(); ++n) if (!same(sorted[n], path[open0[n]])) { moved = true; break; }
   if (moved) {
     for (size_t n = 0; n < open0.size(); ++n) path[open0[n]] = sorted[n];
     applied("pathOrder");
   }
-  std::vector<double> ends{static_cast<double>(coreItems.size())};
-  for (const Val& it : mustIn) ends.push_back(ref_index(path, it) + 1);
-  coreItems = slice(path, 0, js::max_of(ends));
+  coreItems = slice(path, 0, static_cast<double>(coreItems.size()));
   rest = slice(path, static_cast<double>(coreItems.size()));
   // Next is the path's first unbought items, so it never names an item the path doesn't show
   const Arr fromPath = open_sorted(at);
   next = slice(fromPath, 0, 2);
-}
-
-// Which unbought item gives way when one must (ownedDropLeast): the one the champion's own players finish least, ties
-// and the rule off going to the later one; items without 1,000+ games give way only after the rest
-Arr PlanRun::give_way(const Arr& items) {
-  Arr late(items.rbegin(), items.rend());
-  if (!rule("ownedDropLeast")) return late;
-  const double inf = std::numeric_limits<double>::infinity();
-  auto n = [&](const Val& it) { return ownGames.get_or(owned_id(iid(it)), inf); };
-  Arr order = late;
-  js::sort_by(order, [&](const Val& x, const Val& y) { return n(x) - n(y); });
-  if (!order.empty() && !same(order[0], late[0]) && n(order[0]) != inf) applied("ownedDropLeast");
-  return order;
 }
 
 // Every finished item you own stays in the path (ownedOffPath)
@@ -3056,10 +3021,7 @@ void PlanRun::owned_in_path() {
     std::optional<size_t> j;
     for (size_t x : open1) if (rules.clash(iid(path[x]), i)) { j = x; break; }
     if (!j && path.size() >= 6) {
-      Arr opens;
-      for (size_t x : open1) opens.push_back(path[x]);
-      const Arr gw = give_way(opens);
-      if (!gw.empty()) j = static_cast<size_t>(ref_index(path, gw[0]));
+      if (!open1.empty()) j = open1.back();
       else if (!bootsOpen.empty()) j = bootsOpen.back();
     }
     if (!j && path.size() >= 6) break;
@@ -3328,7 +3290,7 @@ void PlanRun::situ() {
   for (const Val& it : rest) if (!is_owned(it) && !same(it, next.empty() ? Val() : next[0])) open.push_back(it);
 }
 
-Val PlanRun::target(double id, const RefSet& taken0, bool aug, const Ids& by) {
+Val PlanRun::target(double id, const RefSet& taken0, bool aug) {
   Arr unbought;
   for (const Val& p : path) if (!is_owned(p) && !taken0.has(p)) unbought.push_back(p);
   Val clashP;
@@ -3375,34 +3337,7 @@ Val PlanRun::target(double id, const RefSet& taken0, bool aug, const Ids& by) {
     for (const Val& p : path) if (!is_owned(p) && !same(p, next.empty() ? Val() : next[0])) slots.push_back(p);
   if (open.empty() && !slots.empty()) applied("swapCoreFallback");
   Arr free;
-  if (open.empty()) { for (const Val& p : give_way(slots)) if (!taken0.has(p)) free.push_back(p); }
-  else for (size_t i = slots.size(); i-- > 0;) if (!taken0.has(slots[i])) free.push_back(slots[i]);
-  // the last open slot is a display rule, so an augment's swap doesn't push out an item another augment calls for
-  if (rule("swapKeepsPulled") && aug) {
-    // ...another augment: the swap's own augment calling for an open item keeps it only when that item is a
-    // confirmed pair of the augment followed more than the swap (swapOwnAugment)
-    const Ids own = rule("swapOwnAugment") && rule("augmentItems") ? by : Ids{};
-    auto pair_of = [&](double i) {
-      double m = 0;
-      for (const Val& x : each(AUGMENT_ITEMS())) {
-        const double xa = x.get("augment").num();
-        bool mine = false;
-        for (double a : own) if (xa == a || xa == a + 1000 || xa == a - 1000) { mine = true; break; }
-        if (mine && owned_id(x.get("item").num()) == owned_id(i)) { const double r = x.get("rate").num(); if (r > m) m = r; }
-      }
-      return m;
-    };
-    auto kept = [&](const Val& p) { return aug_pulled(iid(p), own) || pair_of(iid(p)) > pair_of(id); };
-    Val keep;
-    for (const Val& p : free) if (!kept(p)) { keep = p; break; }
-    if (!own.empty()) {
-      Val plain;
-      for (const Val& p : free) if (!aug_pulled(iid(p))) { plain = p; break; }
-      if (!same(keep, plain)) applied("swapOwnAugment");
-    }
-    if (!same(keep, free.empty() ? Val() : free[0])) applied("swapKeepsPulled");
-    return js::coalesce(keep, Val(nullptr));
-  }
+  for (size_t i = slots.size(); i-- > 0;) if (!taken0.has(slots[i])) free.push_back(slots[i]);
   return js::coalesce(free.empty() ? Val() : free[0], Val(nullptr));
 }
 
@@ -3569,9 +3504,7 @@ void PlanRun::swap_list() {
       continue;
     }
     if (!bootsLoss && (isAug || proven || kit) && swaps.size() - offType + bootsHeld < 2) {
-      Ids by;
-      for (const Val& a : each(it.get("augments"))) by.push_back(a.num());
-      const Val r = target(id, claimed, isAug && !proven && !kit, by);
+      const Val r = target(id, claimed, isAug && !proven && !kit);
       // dataVeto: a counter or kit swap gives way where the champion's own real games clearly favour what it replaces
       // (headlinerSwap: real games carry no headliner, so their scores don't speak for this game's)
       if (!isAug && r.truthy() && !hlForced(it) && data_veto(gchamp, id, iid(r))) { applied("dataVeto"); continue; }
@@ -3754,18 +3687,20 @@ void PlanRun::swaps_in_path() {
       for (size_t j = 0; j < path.size(); ++j) xs.push_back(is_owned(path[j]) ? static_cast<double>(j + 1) : 0);
       at = js::max_of(xs);
     }
-    // augmentItemsEarly: an augment's swap takes a core place only when the augment's holders build it earlier
+    // augmentItemsEarly: an augment's swap takes a core place only when it's worth at least the weakest core legendary
+    // still to buy with the augments you hold (item_worth); otherwise it waits until the core is done
     // counterInCore: an augment's item that also answers this game takes a core place
     const bool isAug = s.get("kind").is_str() && s.get("kind").str() == "augment";
     const std::string answers = isAug ? counterNow(owned_id(id)) : "";
     if (isAug && rule("augmentItemsEarly") && at < static_cast<double>(core0.size()) && answers.empty()) {
-      bool early = false;
-      const Val augs = js::coalesce(s.get("item").get("augments"), Val::arr());
-      for (const Val& a : each(augs)) {
-        const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(sv(a)), AUGMENT_SHIFT().get(a.num_coerce() + 1000)), Val::obj());
-        const Val v = tbl.get(owned_id(id));
-        if (v.truthy() && rush_pass(a.num_coerce(), owned_id(id), v)) { early = true; break; }
+      const auto mine = item_worth(gchamp, taken, id);
+      double weakest = std::numeric_limits<double>::infinity();
+      for (const Val& p : path) {
+        if (!core0.has(p) || is_owned(p) || bootIds.has(iid(p))) continue;
+        const auto w = item_worth(gchamp, taken, iid(p));
+        if (w) weakest = std::min(weakest, *w);
       }
+      const bool early = mine && *mine >= weakest;
       if (!early) {
         at = std::min(static_cast<double>(core0.size()), static_cast<double>(path.size()));
         applied("augmentItemsEarly");
@@ -3964,11 +3899,11 @@ void PlanRun::full_build_swap() {
   Arr ownedPath, legs;
   for (const Val& p : path) if (have.has(iid(p)) && price(iid(p)) > 0) ownedPath.push_back(p);
   for (const Val& p : ownedPath) if (!bootIds.has(iid(p)) && price(iid(p)) >= 2000) legs.push_back(p);
-  // what you keep: items that grow while held, must-have core items, items a held augment or quest calls for, and an
+  // what you keep: items that grow while held, items a held augment or quest calls for, and an
   // item that answers this game itself
   auto kept = [&](const Val& p) {
     const double i = owned_id(iid(p));
-    return must.has(i) || STACKING.has(i) || FIRST_BUYS.has(i) || aug_pulled(i) || questLive.has(i) || swapClaimed.has(p) || reason(p).truthy();
+    return STACKING.has(i) || FIRST_BUYS.has(i) || aug_pulled(i) || questLive.has(i) || swapClaimed.has(p) || reason(p).truthy();
   };
   // the best answer to the same threat that fits the build (TS bestAnswer): highest real lead among the legendaries with
   // the threat's stat, of the build's own damage type, no mana for a manaless champion, never a role pair of an owned item
@@ -4048,10 +3983,7 @@ void PlanRun::full_build_swap() {
       if (bootIds.has(id)) {
         for (const Val& p : ownedPath) if (bootIds.has(iid(p))) { tgt = p; break; }
       } else {
-        Arr free;
-        for (const Val& p : legs) if (!kept(p)) free.push_back(p);
-        const Arr gw = give_way(free);
-        if (!gw.empty()) tgt = gw[0];
+        for (size_t x = legs.size(); x-- > 0;) if (!kept(legs[x])) { tgt = legs[x]; break; }
       }
     }
     if (!tgt.truthy()) continue;
@@ -4490,7 +4422,7 @@ void PlanRun::sell_mismatch() {
   }
   Ids off;
   for (double i : owned.list()) {
-    if (!(cost(i) >= 2000 && !bootIds.has(i) && !type.empty() && !pure(i).empty() && pure(i) != type && !known.has(i) && !styleItems.has(base(i)) && !(aug_pulled(i) && kit_fit(i)) &&
+    if (!(cost(i) >= 2000 && !bootIds.has(i) && !type.empty() && !pure(i).empty() && pure(i) != type && !known.has(i) && !styleItems.has(base(i)) && !(aug_pulled(i) && kit_fit(i)) && !questLive.has(i) &&
           !opens(i) && !(critAug && has_str(tags(i), "crit"))))
       continue;
     // nor a quest's reward: the quest items are gone, the reward is what they became
