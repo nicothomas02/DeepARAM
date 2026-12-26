@@ -89,6 +89,8 @@
      score's own parts; every other card and item has it as the first line of its hover. */
   .wl { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wl .i { width: 12px; height: 12px; flex: none; } .wl span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* why the Next list's first row is first when a later row scores higher (Nico card 2026-12-26 "Add a short why") */
+  .wl .fw { color: var(--gold); font-weight: 600; }
   .cue .key.inl { font-size: 17px; min-width: 28px; height: 28px; border-radius: 8px; }
   h2.now { font-size: 16px; }
   @media (min-width: 900px) { .cue { font-size: 18px; } .cue .ii { width: 24px; height: 24px; } }
@@ -2223,6 +2225,43 @@
       const pic = exactIcon(sid) ? `<img class="ip" src="${exactIcon(sid)}" alt="" data-drop>` : "";
       return `<span class="parts${now ? "" : " later"}" title="${esc(now ? `Sell ${sold.name} and buy this now` : `Sell ${sold.name} for it once your gold plus its sell value (70%) covers it`)}">${now ? ico("up") : ""}<span>Sell</span>${pic}<span>${esc(sold.name)}</span></span>`;
     };
+    // Why the first row is first when a later row has the higher score (Nico card 2026-12-26 "Add a short why": Collector
+    // 41 on top of Nashor's Tooth 74 on Shaco read like a mistake). The row order stays the engine's (Nico 12-13); the
+    // number on each row is the build's score and never rises down the list, but the item's own DeepScore (hover, the
+    // replay report) can, so either one counts. The reason is the plan's own, said in a few words: an augment that
+    // opened it or moved it earlier, the situation that lit it, an augment its holders build it with, parts you hold,
+    // then the path's slot reason (core, switched style, usual slot, finishes the build); else just the planned order.
+    /** @param {number} id @param {number | undefined} ds */
+    const firstWhy = (id, ds) => {
+      const later = nextRanked.slice(1).map((x) => itemId(x.icon ?? "") % 10000);
+      const own = itemDs[id];
+      const beaten = later.some((i) => (typeof ds === "number" && typeof scoreOf(i)?.score === "number" && /** @type {number} */ (scoreOf(i)?.score) > ds)
+        || (typeof own === "number" && typeof itemDs[i] === "number" && itemDs[i] > own));
+      if (!beaten) return "";
+      const op = (p.opened ?? []).find((o) => o.id % 10000 === id);
+      if (op) return `First: ${augName(picks, op.by)} opened it`;
+      const pi = p.path.findIndex((x) => itemId(x.icon ?? "") % 10000 === id);
+      const slotWhy = pi >= 0 ? String(p.why?.[pi] ?? "") : "";
+      const early = slotWhy.match(/(?:^|\s)Earlier: (.+?)\.(?:\s|$)/)?.[1];
+      if (early) return /^(.+?) upgrades it$/.test(early) ? `First: ${early}` : `First for ${early.split(":")[0]}`;
+      const lit = litLabel(p, id);
+      const is = (/** @type {CompNamed | null | undefined} */ x) => itemId(x?.icon ?? "") % 10000 === id;
+      const litAug = String(p.swaps.find((x) => is(x.item))?.why ?? (p.pointers ?? []).find((x) => is(x.item))?.why ?? "").match(/^With (.+?)[,:] /)?.[1];
+      if (lit) return litAug ? `First for ${litAug}` : `First: ${lit}`;
+      const wb = E.whyBest ? E.whyBest(id, /** @type {CompGame} */ (game).champ, "", getTaken(/** @type {CompGame} */ (game)), whyData, mechData, /** @type {any} */ (champ)?.typeShare) : null;
+      const aug = wb?.kind === "augment" ? String(wb.text).match(/^With (.+?), /)?.[1] : undefined;
+      if (aug) return `First for ${aug}`;
+      if (partsOwned(id) > 0) return "First: you hold its parts";
+      if (/Core: /.test(slotWhy)) return "First: planned core";
+      const sw = slotWhy.match(/Switched to (.+?)(?: for |: |\.)/)?.[1];
+      if (sw) return `First: ${sw} build`;
+      const slot = slotWhy.match(/(\w+) item: players usually buy it \1/)?.[1];
+      if (slot) return `First: players buy it ${slot}`;
+      if (/Usually finishes this build/.test(slotWhy)) return "First: finishes the build";
+      const route = slotWhy.match(/^([^:.]+): (?:reaches|heads for|Ability Haste)/)?.[1];
+      if (route) return `First for ${route}`;
+      return "First: planned order";
+    };
     const rankLine = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
       const id = itemId(x.icon ?? "") % 10000;
       const planned = id === plannedId;
@@ -2231,9 +2270,10 @@
       const sc = scoreOf(id);
       const ds = sc?.score;
       const w = itemWhy(x);
+      const fw = j === 0 && planned && !sold ? firstWhy(id, ds) : "";
       const xn = BECOMES[id] ? `${x.name} → ${BECOMES[id][1]}` : x.name;
       const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} (50 is average).${typeof itemDs[id] === "number" ? ` The item alone on ${champ?.name ?? "this champion"}: ${itemDs[id]}.` : ""}`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
-      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${xn}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}): ${sc?.how}${typeof itemDs[id] === "number" ? `. The item alone: ${itemDs[id]}` : ""}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${sold ? `<span class="nmt">${esc(xn)}</span>${whyLine(w)}${sellFor(sold)}` : j === 0 && w ? `<span class="nmt">${esc(xn)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(xn)}</span>${partsFor(id)}` : esc(xn)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
+      return `<li class="rk${j ? "" : " top"}" data-item="${id}" title="${esc(`${j + 1}. ${xn}${fw ? ` (${fw.replace(/^First:? /, "first: ")})` : ""}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}): ${sc?.how}${typeof itemDs[id] === "number" ? `. The item alone: ${itemDs[id]}` : ""}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${sold ? `<span class="nmt">${esc(xn)}</span>${whyLine(w)}${sellFor(sold)}` : fw ? `<span class="nmt">${esc(xn)}</span><div class="wl">${ico("info")}<span><span class="fw">${esc(fw)}</span>${w ? ` · ${esc(/planned core/.test(fw) ? w.replace(/^Core of the /, "") : w)}` : ""}</span></div>${partsFor(id)}` : j === 0 && w ? `<span class="nmt">${esc(xn)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(xn)}</span>${partsFor(id)}` : esc(xn)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
     // Weapon of Destiny taken (Nico 2026-12-11: "Want to see list of best weapon of destiny options in order when
     // augment is taken"), or its card on screen (so the pick can weigh them): its item options best first
