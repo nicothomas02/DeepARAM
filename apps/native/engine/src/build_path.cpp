@@ -1317,7 +1317,7 @@ double style_shift(const std::string& champ, const Ids& taken, const Val& cur0, 
 }
 
 Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::string& champ, const Ids& taken, const ItemSet& owned,
-               const ItemRules& rules, const Val& forced, const Val& base_style, const Val& bought) {
+               const ItemRules& rules, const Val& forced, const Val& base_style, const Val& bought, const NumSet& planned) {
   auto none = [&]() { return Val::obj({{"list", base0}, {"style", nullptr}, {"core", nullptr}}); };
   if (!k.truthy() || !picks.truthy()) return none();
   if (!forced.truthy() && (!(rule("augmentReplan") || rule("measuredReplan")) || taken.empty())) return none();
@@ -1333,6 +1333,8 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
     for (const auto& i : s0.get(3).items()) mainItems.add(owned_id(i.num()));
     for (const auto& i : s0.get(4).items()) mainItems.add(owned_id(i.num()));
   }
+  // the main build is the one the app follows: the path itself counts too (TS `planned`; Olaf's Infinity Edge)
+  for (double i : planned) mainItems.add(i);
   // an item one of your augments calls for itself (quest, upgrade, rush) is no second signal (TS pickBuild `pulled`)
   auto pulled = [&](double i) {
     for (double a : taken) {

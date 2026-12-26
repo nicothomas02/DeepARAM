@@ -153,6 +153,32 @@ describe("engine interaction sweep (every champion, its pool augments)", () => {
     }
     expect(rushed).toBeGreaterThan(0);
   }, 300_000);
+
+  // 2026-12-26: Olaf's fighter path holds Infinity Edge (a card swap); with Upgrade Collector, which triggers his crit niche
+  // build, buying that Infinity Edge counted as the second sign of crit and switched him to it. An item the path itself
+  // lists is never that sign: with any augment that triggers one of the champion's niche builds, buying Next keeps the build.
+  it("buying Next while holding a niche build's trigger never switches the build (nicheIntent)", async () => {
+    const { k, picks, fit } = await sweep();
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
+    let bought = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const styles = picks.builds?.[Object.keys(picks.builds ?? {}).find((x) => x.toLowerCase() === c.id.toLowerCase()) ?? ""] ?? [];
+      const triggers = [...new Set(styles.flatMap((st) => st[5] ?? []))];
+      const core = (c.items ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0 && legend(i));
+      for (const a of triggers) for (const items of [[], core.slice(0, 1)]) {
+        const game: GameState = { champ: c.id, items, level: 6 + items.length * 3, t: 300 + items.length * 300, gold: 0 };
+        const o1 = plan({ champ: c, kinds: k, picks, fit, game, taken: [a] });
+        const nx = o1.next[0] ? itemId(o1.next[0].icon) : 0;
+        if (!nx || !legend(nx)) continue;
+        bought++;
+        const o2 = plan({ champ: c, kinds: k, picks, fit, game: { ...game, items: [...items, nx] }, taken: [a] });
+        expect(o2.switched?.style ?? null, `${c.id} taken ${a} items ${items} bought ${nx}`).toBe(o1.switched?.style ?? null);
+      }
+    }
+    expect(bought).toBeGreaterThan(50);
+  }, 300_000);
 });
 
 describe("Mercury's Treads vs a magic-heavy team (mercuryVsMagic)", () => {

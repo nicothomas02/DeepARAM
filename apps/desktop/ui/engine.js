@@ -38759,7 +38759,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.167";
+  var ENGINE_VERSION = "1.4.168";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -38792,7 +38792,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
     luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
     nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
-    nicheIntent: { source: "data", on: true, why: "A niche build's trigger augment switches the build alone only when it converts one damage type into the other (ADAPt, escAPADe) or most of its holders across champions switch type (typeSwitchAlone, over 50%); any other trigger needs a second signal: a second trigger of that style, or an item of that style's own list (its core or its later items) you own that the main build doesn't list (Nico 2026-12-11, Lux with Wee Woo Wee Woo: the build waited for Ardent Censer while he already held Moonstone Renewer and the path mixed mage and enchanter items; archive: players whose first two legendaries hold one of a niche style's later items build more of that style after 59% of the time, a core item 62%, neither 10%, 7,624 players, research/style-gaps/commit_signal.py). Nico 2026-11-30 chose 'Converters or most holders flip' ('Killing time and magic missile on Akshan work effectively the same'; Fiora's gunblade: 'Why would augments besides escapade indicate gunblade'; Hecarim: 'roa and archangel make sense with escapade, but the other augments listed by themselves don't'). Simulator check (research/augment-builds/niche_sim.py, gap shift with vs without each trigger): escAPADe +24.5 on Fiora, +17.7 on Akshan, +9.6 on Hecarim; It's Killing Time +2.1 and Purist - Caster +2.9 on Fiora, Magic Missile +0.4 on Akshan." },
+    nicheIntent: { source: "data", on: true, why: "A niche build's trigger augment switches the build alone only when it converts one damage type into the other (ADAPt, escAPADe) or most of its holders across champions switch type (typeSwitchAlone, over 50%); any other trigger needs a second signal: a second trigger of that style, or an item of that style's own list (its core or its later items) you own that the main build doesn't list (the main build is the most played style's lists and the path the app shows: an item the path told you to buy is no sign; Olaf's fighter path holds Infinity Edge through a card swap and buying it with Upgrade Collector switched him to crit, 2026-12-26) (Nico 2026-12-11, Lux with Wee Woo Wee Woo: the build waited for Ardent Censer while he already held Moonstone Renewer and the path mixed mage and enchanter items; archive: players whose first two legendaries hold one of a niche style's later items build more of that style after 59% of the time, a core item 62%, neither 10%, 7,624 players, research/style-gaps/commit_signal.py). Nico 2026-11-30 chose 'Converters or most holders flip' ('Killing time and magic missile on Akshan work effectively the same'; Fiora's gunblade: 'Why would augments besides escapade indicate gunblade'; Hecarim: 'roa and archangel make sense with escapade, but the other augments listed by themselves don't'). Simulator check (research/augment-builds/niche_sim.py, gap shift with vs without each trigger): escAPADe +24.5 on Fiora, +17.7 on Akshan, +9.6 on Hecarim; It's Killing Time +2.1 and Purist - Caster +2.9 on Fiora, Magic Missile +0.4 on Akshan." },
     measuredReplan: { source: "data", on: true, why: "Ethereal Weapon switches to the champion's own on-hit build (+25.9 pts on-hit build share). Only measured switches." },
     destinyFirst: { source: "data", on: true, why: "The champion's Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path). The item is players' best from real games with the augment (Nico chose the hybrid 2026-12-03, after the simulator's own pick matched real results only about half the time); destinyEnemy may switch it per game." },
     destinySwitch: { source: "data", on: true, why: "Holding Weapon of Destiny, when the champion's holders' own best Weapon (AramHex Weapon of Destiny games: best DeepScore with 1,000+ games) is of the other damage type than the path, the plan takes the champion's own build of the Weapon's type (its best-DeepScore style tab with at least TYPE_MIN of its styled buys) before any other legendary is finished, so the Weapon isn't left out (destinyFirst keeps an off-type item out of a path). Nico 2026-12-13 card 'Switch build'. Archive: of 219 holders, the ones whose first legendary was an off-type Weapon built its type afterwards (Jax Endless Hunger then Trinity Force and Death's Dance; Kog'Maw Blade of the Ruined King then Guinsoo's; Miss Fortune Serpent's Fang then crit), and only 1 of 219 stayed on the other type; 2 of 404 Endless Hunger buyers did so in a mostly-AP build. AramHex Weapon lift (16.23): Jax Endless Hunger +4.0 pts (75k games), Kog'Maw Blade of the Ruined King +2.2 (92k), Kai'Sa +2.6 (20k), Miss Fortune Serpent's Fang +5.4 (10k)." },
@@ -40170,13 +40170,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     if (!cur || !hs?.styles[cur] || !hs.styles[to]) return 0;
     return 100 * taken.map((a) => hs.augments[String(a)]).reduce((n, r) => r?.[cur] && r[to] ? n + r[to][0] - r[cur][0] : n, 0);
   }
-  function pickBuild(base0, picks, k, champ, taken, owned, rules, forced = null, baseStyle = null, bought) {
+  function pickBuild(base0, picks, k, champ, taken, owned, rules, forced = null, baseStyle = null, bought, planned = /* @__PURE__ */ new Set()) {
     if (!k || !picks) return { list: base0, style: null, core: null };
     if (!forced && (!(RULES.augmentReplan.on || RULES.measuredReplan.on) || !taken.length)) return { list: base0, style: null, core: null };
     const ck = keyIn(picks.builds, champ);
     const styles = ck ? picks.builds[ck] : [];
     const votes = {}, because = {};
-    const mainItems = new Set(styles[0] ? [...styles[0][3], ...styles[0][4]].map(ownedId) : []);
+    const mainItems = /* @__PURE__ */ new Set([...styles[0] ? [...styles[0][3], ...styles[0][4]].map(ownedId) : [], ...planned]);
     const pulled = (i) => taken.some((a) => !!QUEST_ITEMS[a]?.includes(i) || QUEST_REWARDS[a] === i || !!UPGRADES[a]?.includes(i) || (TO_AP.has(a) || TO_AD.has(a)) && !!CONVERTERS[String(a)]?.items.includes(i) || (() => {
       const v = AUGMENT_SHIFT[String(a)]?.[String(i)];
       return !!v && rushPass(a, i, v) && v[0] >= RUSH_LIFT;
@@ -40590,13 +40590,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const [kind, share] = REAL_LEAD.kinds[REAL_LEAD.keys[champKey(champ)] ?? ""] ?? ["", 0];
     return share >= ONE_BUILD_SHARE && (kind === "none" || Math.max(0, ...Object.values(styleShare ?? {})) >= ONE_BUILD_SHARE);
   }
-  function nicheSignals(picks, champ, taken, follow) {
+  function nicheSignals(picks, champ, taken, follow, planned = /* @__PURE__ */ new Set()) {
     const out = /* @__PURE__ */ new Set();
     if (!RULES.nicheBuilds.on || !RULES.nicheIntent.on || !picks) return out;
     const ck = keyIn(picks.builds, champ);
     const styles = ck ? picks.builds[ck] : [];
     if (!styles[0]) return out;
-    const main = new Set([...styles[0][2], ...styles[0][3], ...styles[0][4]].map(ownedId));
+    const main = /* @__PURE__ */ new Set([...[...styles[0][2], ...styles[0][3], ...styles[0][4]].map(ownedId), ...planned]);
     for (const [st, , boots, core, later, triggers2] of styles) {
       if (st === (follow ?? styles[0][0]) || !taken.some((a) => triggers2?.includes(a))) continue;
       for (const i of [...boots, ...core, ...later].map(ownedId)) if (!main.has(i)) out.add(i);
@@ -40976,6 +40976,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         }
       }
     }
+    const planned = new Set([...champ?.items ?? [], ...slotRows ? slotRows.map((r) => r.it) : champ?.rest ?? []].map((it) => ownedId(itemId(it.icon))));
     if (slotRows && k && RULES.ownedOffPath.on) {
       const listed = new Set([...champ?.items ?? [], ...slotRows.map((r) => r.it)].map((it) => ownedId(itemId(it.icon))));
       const prefix = ((champ?.items ?? []).find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -41051,7 +41052,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       used.delete("ownStyleBuild");
       applied("styleWorth");
     }
-    const picked = pickBuild(baseList, picks, k, game.champ, taken, owned, rules, forced, baseStyle, champ0?.bought);
+    const picked = pickBuild(baseList, picks, k, game.champ, taken, owned, rules, forced, baseStyle, champ0?.bought, planned);
     const followStyle = picked.style ? Object.keys(STYLE_NAMES).find((st) => STYLE_NAMES[st] === picked.style) ?? picked.style : baseStyle;
     if (picked.style) {
       slotRows = null;
@@ -41522,7 +41523,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const partsOf2 = (i) => (k.recipes[String(i)]?.[2] ?? []).flatMap((p) => [p, ...partsOf2(p)]);
       const claimed2 = /* @__PURE__ */ new Set([...[...rushed, ...converted].map((r) => r.item), ...destined ? [destined] : [], ...questAt.keys(), ...beatsWhy.keys()]);
       const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
-      const signals = nicheSignals(picks, game.champ, taken, baseStyle);
+      const signals = nicheSignals(picks, game.champ, taken, baseStyle, planned);
       const questSet = new Set(RULES.questItems.on ? taken.flatMap((a) => QUEST_ITEMS[a] ?? []) : []);
       const finished2 = [...bootIds].filter((i) => !TIER1_BOOTS.has(i)), haveBoots = finished2.some((i) => owned.has(i));
       const oneWay = oneBuild(game.champ, champ0?.styleShare, champ0?.builds);
