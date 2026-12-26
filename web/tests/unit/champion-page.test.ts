@@ -376,6 +376,25 @@ describe("card slot swaps", () => {
     const out = slotSwaps([row(3053), row(3302)], [row(3302)], irelia).map((r) => r.items[0]);
     expect(out).toEqual([3053, 3302]);
   });
+  it("leaves out only the core swap that clashes with a later item, never the core's other swaps", async () => {
+    // Ashe 2026-12-26: Shadowflame, already her 6th item, also was the swap for Imperial Mandate, and that dropped Luden's
+    // Echo and Nashor's Tooth from her AP core too, so her crit path took the card's lead over it
+    const { clashWith } = await import("@/lib/item-limits");
+    const base = (i: number) => i % 10000;
+    let kept = 0;
+    for (const { id: alias } of champList()) {
+      const p = championPage(alias), to = (cardSlotSwaps.champions as Record<string, Record<string, number>>)[String((championIds as Record<string, number>)[alias])];
+      if (!p?.core[0] || !to) continue;
+      const core = p.core[0].items.map(base), later = (p.core[0].full ?? []).map((r) => base(r.items[0]));
+      (p.popular ?? p.core[0]).items.map(base).forEach((i) => {
+        const want = to[String(i)];
+        if (want === undefined || core.includes(want)) { if (want !== undefined) kept++; return; }
+        const others = [...core.filter((x) => x !== i), ...later];
+        expect(others.includes(want) || clashWith(want, others) !== undefined, `${alias}: ${i} -> ${want}`).toBe(true);
+      });
+    }
+    expect(kept).toBeGreaterThan(20);
+  }, 60_000);
 });
 
 describe("recommended card path (Nico 2026-12-04: popular but not good gives way, e.g. Collector to Yun Tal)", () => {
