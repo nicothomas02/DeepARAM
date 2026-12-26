@@ -3811,6 +3811,20 @@ void PlanRun::swaps_in_path() {
       for (size_t j = 0; j < path.size(); ++j)
         if (num_eq(penNow.get("id"), owned_id(iid(path[j])))) { if (at <= static_cast<double>(j)) at = static_cast<double>(j + 1); break; }
     }
+    // a converter item timed by the simulator (simConverterSlot, converterTiming) keeps its slot the same way
+    // (boots swapped for boots take no legendary slot: they keep the replaced boots' turn, so they're left alone)
+    for (const Converted& c : converted) {
+      if (bootIds.has(iid(item))) break;
+      if (c.late) continue;
+      const Val simAt = conv_pays(c.by, iid(c.item));
+      if (!simAt.is_num()) continue;
+      double ci = -1;
+      for (size_t j = 0; j < path.size(); ++j) if (iid(path[j]) == iid(c.item)) { ci = static_cast<double>(j); break; }
+      if (ci < 0 || is_owned(path[static_cast<size_t>(ci)])) continue;
+      double legSlot = 0;
+      for (size_t j = 0; j <= static_cast<size_t>(ci); ++j) if (!bootIds.has(iid(path[j]))) legSlot += 1;
+      if (legSlot <= simAt.num() && at <= ci) at = ci + 1;
+    }
     insert_at(path, at, item);
     swapAt.set(item, sv(s.get("why")) + (answers.empty() ? "" : " " + answers) + " Instead of " + sv(rep.get("name")) + ".");
     s.set("at", Val(at));
