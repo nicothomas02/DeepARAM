@@ -3268,30 +3268,6 @@ button.cp-avoid-tag {
     width: 28px;
     height: 28px;
   }
-  /* One item (boots): the icon beside its name, not over it. The rank number gives way (the order still reads top to
-     bottom) and the number columns fit their numbers, so a name like "Gluttonous Greaves" wraps between its words. */
-  .cp-th.cp-single,
-  .cp-row.cp-single {
-    grid-template-columns: minmax(0, 1fr) 2.6rem 4.3rem 3.3rem;
-    gap: 0.3rem;
-  }
-  .cp-th.cp-single > :first-child,
-  .cp-row.cp-single > .cp-rk {
-    display: none;
-  }
-  .cp-row.cp-single .cp-what {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .cp-row.cp-single .cp-icon {
-    width: 26px;
-    height: 26px;
-  }
-  .cp-row.cp-single .cp-name {
-    font-size: 0.875rem;
-    hyphens: manual;
-  }
 }
 @media (max-width: 560px) {
   /* Item names under the full build's icons get a third line, so "Lord Dominik's Regards" shows whole in the narrow
@@ -3377,11 +3353,6 @@ button.cp-avoid-tag {
   .cp-style-whole .cp-best-later .cp-slot-row h5 {
     margin: 0;
   }
-}
-/* Boots at every width: the icon beside its name (it sat over the name, making each row twice as tall). */
-.cp-row.cp-single .cp-what {
-  flex-wrap: nowrap;
-  align-items: center;
 }
 @media (max-width: 560px) {
   /* Augment synergies without numbers (public view): the pair takes the row's whole width, and each pair sits in
