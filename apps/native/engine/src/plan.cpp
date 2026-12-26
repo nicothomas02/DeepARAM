@@ -385,6 +385,9 @@ struct PlanRun {
   NumSet hlSwap;
   Val slotRows;  // null or an array of {slot, it, alts}
   Val forced = Val(nullptr);
+  // augmentRush: an item ownedReplan would count as evidence for the other damage type once bought (of the other type than
+  // the path's lists read: off them, or on them outside the core), so a rush never makes buying Next switch the build
+  std::function<bool(double)> pivotItem;
 
   // crit cap
   double critNow = 0;
@@ -1165,6 +1168,14 @@ void PlanRun::owned_replan() {
     if (listed.has(i) && !includes(listedTyped, i)) inPath0 += !rule("ownedTypeEvidence") || !pure(i).empty() ? 1.0 : OWNED_NEUTRAL;
   const Val ownShare = champ0.get("typeShare").get(want);
   const bool typeOk = ownShare.is_undef() || ownShare.num() >= TYPE_MIN;
+  if (pathTyped)
+    pivotItem = [this, listed, coreIds, want, converting, quest_pulled](double i) {
+      const double id = owned_id(i);
+      if (pure(id) != want) return false;
+      // listed outside the core: evidence once owned (ownedTypeEvidence), as above
+      if (listed.has(id)) return rule("ownedTypeEvidence") && !coreIds.has(id) && !quest_pulled(i);
+      return rule("pulledEvidence") && !converting ? !quest_pulled(i) : !aug_pulled(i);
+    };
   if (!(pathTyped && static_cast<double>(offTyped.size() + switches.size()) > inPath0)) return;
   const bool magic = want == "ap";
   const Val builds = picks.get("builds");
@@ -1800,7 +1811,9 @@ void PlanRun::augment_rush() {
       if (has_str(tx, "ad") && !has_str(tx, "ap")) pathAd++;
     }
     const bool wrongType = (has_str(t, "ap") && !has_str(t, "ad") && pathAd > pathAp) || (has_str(t, "ad") && !has_str(t, "ap") && pathAp > pathAd);
-    if (wrongType && !taken_has(ADAPT)) continue;
+    // nor one that would switch the build once bought (ownedReplan reads the path's lists, alternatives too)
+    const bool pivots = !picked.get("style").truthy() && pivotItem && pivotItem(id);
+    if ((wrongType || pivots) && !taken_has(ADAPT)) continue;
     double at = -1;
     for (size_t j = 0; j < build.size(); ++j) if (iid(build[j]) == id) { at = static_cast<double>(j); break; }
     const Val it = at >= 0 ? build[static_cast<size_t>(at)] : named(k.get("recipes").get(top->key).get(0), prefix + js::num_str(220000 + id) + ".png");

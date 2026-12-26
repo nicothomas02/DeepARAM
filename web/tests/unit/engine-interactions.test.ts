@@ -3,7 +3,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, bootsCost, itemWorth, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, bootsCost, itemWorth, itemId, ownedId, itemRules, QUEST_ITEMS, UPGRADES, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
 import augmentShift from "@/data/augment-item-shift.json";
 import augmentItemPoints from "@/data/augment-item-points.json";
@@ -127,6 +127,31 @@ describe("engine interaction sweep (every champion, its pool augments)", () => {
       expect(o2.tips.filter((t) => t.kind === "sell" && ownedId(t.item!) === ownedId(nx)), at).toEqual([]);
       expect(o2.switched?.style ?? null, at).toBe(s.out.switched?.style ?? null);
     }
+  }, 300_000);
+
+  // 2026-12-26 data: Upgrade Ravenous Hydra rushed Ravenous Hydra into Shyvana's path (its build list then held Overlord's
+  // Bloodmail, Riftmaker, Shadowflame and Death's Dance, a tie) and buying it switched her to AD; Upgrade augments did
+  // the same on Dr. Mundo and Poppy (Enchanter). A rush never makes buying Next switch the build, for every champion.
+  it("buying an item an Upgrade augment rushed never switches the build (augmentRush)", async () => {
+    const { k, picks, fit } = await sweep();
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
+    let rushed = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const core = (c.items ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0 && legend(i));
+      for (const a of Object.keys(UPGRADES).map(Number)) for (const items of [[], core.slice(0, 1)]) {
+        const game: GameState = { champ: c.id, items, level: 6 + items.length * 3, t: 300 + items.length * 300, gold: 0 };
+        const o1 = plan({ champ: c, kinds: k, picks, fit, game, taken: [a] });
+        const nx = o1.next[0] ? itemId(o1.next[0].icon) : 0;
+        // (Next the item the augment upgrades, the one it rushed)
+        if (!nx || !legend(nx) || !o1.rules.includes("augmentRush") || !UPGRADES[a].includes(ownedId(nx))) continue;
+        rushed++;
+        const o2 = plan({ champ: c, kinds: k, picks, fit, game: { ...game, items: [...items, nx] }, taken: [a] });
+        expect(o2.switched?.style ?? null, `${c.id} taken ${a} items ${items} bought ${nx}`).toBe(o1.switched?.style ?? null);
+      }
+    }
+    expect(rushed).toBeGreaterThan(0);
   }, 300_000);
 });
 
