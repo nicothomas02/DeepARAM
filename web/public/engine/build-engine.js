@@ -42253,7 +42253,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         }
         const penAt = penWhy ? path.findIndex((p) => ownedId(itemId(p.icon)) === penNow?.id) : -1;
         if (penAt >= 0 && at <= penAt) at = penAt + 1;
-        for (const c of converted) {
+        for (const c of bootIds.has(id) ? [] : converted) {
           if (c.late) continue;
           const simAt = convPays(c.by, itemId(c.item.icon));
           if (typeof simAt !== "number") continue;
@@ -42740,7 +42740,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "699d59e8be10";
+  var hash = "bbefd688cb4e";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

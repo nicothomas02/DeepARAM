@@ -42253,7 +42253,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         }
         const penAt = penWhy ? path.findIndex((p) => ownedId(itemId(p.icon)) === penNow?.id) : -1;
         if (penAt >= 0 && at <= penAt) at = penAt + 1;
-        for (const c of converted) {
+        for (const c of bootIds.has(id) ? [] : converted) {
           if (c.late) continue;
           const simAt = convPays(c.by, itemId(c.item.icon));
           if (typeof simAt !== "number") continue;

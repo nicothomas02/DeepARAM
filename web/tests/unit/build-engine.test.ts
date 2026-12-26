@@ -2168,6 +2168,25 @@ describe("build engine", () => {
     expect(on.next.map((x) => x.name)).toEqual(off.next.map((x) => x.name)); // and keep their turn in the buy order
   }, 60_000);
 
+  it("boots swapped for boots keep the replaced boots' turn past a simulator-timed converter item (swapsInPath)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Annie with ADAPt against five magic damage champions: Mercury's Treads replace Sorcerer's Shoes, and Manamune is
+    // timed by the simulator (simConverterSlot). Boots take no legendary slot, so the converter guard leaves them where
+    // the replaced boots were: the path and Next agree on when to buy them (Codex review of #1563)
+    const enemies = ["Syndra", "Lux", "Brand", "Karthus", "Veigar"].map((champ) => ({ champ, level: 6, items: [] }));
+    const p = plan({ champ: champs.find((c) => c.id === "Annie")!, kinds: k, picks: p0, fit: null, game: { champ: "Annie", items: [], enemies } as never, taken: [1205] });
+    expect(p.rules).toContain("simConverterSlot");
+    const swap = p.swaps.find((s) => s.replaces && (k.boots ?? []).includes(itemId(s.item.icon)! % 10000) && (k.boots ?? []).includes(itemId(s.replaces.icon)! % 10000));
+    expect(swap, "a boots-for-boots swap").toBeDefined();
+    const id = itemId(swap!.item.icon);
+    const inPath = p.path.findIndex((x) => itemId(x.icon) === id), inNext = p.next.findIndex((x) => itemId(x.icon) === id);
+    expect(inNext).toBeGreaterThanOrEqual(0);
+    expect(inPath).toBe(inNext);
+    const mana = p.path.findIndex((x) => itemId(x.icon)! % 10000 === 3004);
+    if (mana >= 0) expect(inPath).toBeLessThan(mana);
+  }, 60_000);
+
   it("a close item call never breaks up a held quest's set (Sett's own Titanic Hydra with Ultra Hydra)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;

@@ -4758,7 +4758,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       // a converter item timed by the simulator (simConverterSlot, converterTiming) keeps its slot the same way: a swap
       // whose buy slot is that one or earlier lands after it, so the swap's archive slot doesn't push it a slot later
       // (Orianna with ADAPt: Hextech Gunblade's swap at the 3rd legendary had moved Manamune from the simulator's 3rd to 4th)
-      for (const c of converted) {
+      // (boots swapped for boots take no legendary slot: they keep the replaced boots' turn, so they're left alone)
+      for (const c of bootIds.has(id) ? [] : converted) {
         if (c.late) continue;
         const simAt = convPays(c.by, itemId(c.item.icon));
         if (typeof simAt !== "number") continue;

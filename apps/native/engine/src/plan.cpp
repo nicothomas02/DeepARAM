@@ -3812,7 +3812,9 @@ void PlanRun::swaps_in_path() {
         if (num_eq(penNow.get("id"), owned_id(iid(path[j])))) { if (at <= static_cast<double>(j)) at = static_cast<double>(j + 1); break; }
     }
     // a converter item timed by the simulator (simConverterSlot, converterTiming) keeps its slot the same way
+    // (boots swapped for boots take no legendary slot: they keep the replaced boots' turn, so they're left alone)
     for (const Converted& c : converted) {
+      if (bootIds.has(iid(item))) break;
       if (c.late) continue;
       const Val simAt = conv_pays(c.by, iid(c.item));
       if (!simAt.is_num()) continue;
