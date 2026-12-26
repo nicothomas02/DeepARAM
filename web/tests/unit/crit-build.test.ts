@@ -137,8 +137,8 @@ describe("crit path", () => {
     expect(swapped.length).toBeGreaterThan(0);
     expect(swapped.every((s) => s.cap && isCrit(s.was!.id))).toBe(true);
     expect(slots.map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(path.map((c) => c.id));
-    // every crit item that lands past 100% (50% + 25% for each crit item ahead of it) stays or is that cap swap, Lord
-    // Dominik's among them
+    // every crit item that lands past 100% (50% + 25% for each crit item ahead of it) stays or is that cap swap (Lord
+    // Dominik's until the 2026-12-26 card swaps gave his slot to Hexoptics C44, another crit item)
     let ahead = 0;
     const over: number[] = [];
     for (const c of path) {
@@ -146,7 +146,7 @@ describe("crit path", () => {
       if (0.5 + 0.25 * ahead >= 0.995) over.push(c.id);
       ahead++;
     }
-    expect(over).toContain(3036);
+    expect(over.length).toBeGreaterThan(0);
     expect(slots.filter((s) => s.kept || s.cap).map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(over);
     // with two Gold shards more, the earlier crit items land past 100% too. Past 100% live crit the champion's own games
     // decide (critOvercapData, #1500; critFourthData: Draven's 4-crit full builds trail his 3-crit ones, so the
@@ -155,7 +155,7 @@ describe("crit path", () => {
     const more = critPath(d, null, path, [1047], 0, 2)!;
     const moreSwaps = more.filter((s) => s.was);
     expect(moreSwaps.every((s) => s.cap && isCrit(s.was!.id) && !isCrit(s.id % 10000))).toBe(true);
-    expect(moreSwaps.map((s) => s.was!.id % 10000)).toEqual(expect.arrayContaining([3031, 3036]));
+    expect(moreSwaps.map((s) => s.was!.id % 10000)).toEqual(expect.arrayContaining(over));
     expect(more.filter((s) => !s.was).map((s) => s.id % 10000)).toEqual(path.filter((c) => !moreSwaps.some((s) => s.was!.id % 10000 === c.id)).map((c) => c.id));
     expect(more.filter((s) => !s.was && isCrit(s.id % 10000) && over.includes(s.id % 10000) && !s.kept)).toEqual([]);
   });
