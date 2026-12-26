@@ -499,7 +499,10 @@ describe("build engine", () => {
     expect(ids(both)).not.toContain(6672);
     expect(ids(both)).not.toContain(3153);
     expect(both.rules).toContain("augmentSwapType");
-    expect(ids(at([1225]))).toContain(6672); // Dual Wield alone on the AD build keeps Kraken Slayer
+    // Dual Wield alone on the AD build still offers Kraken Slayer (in the path or as a swap, as the card has room)
+    const alone = at([1225]);
+    expect([...ids(alone), ...alone.swaps.map((x) => itemId(x.item.icon) % 10000)]).toContain(6672);
+    expect(alone.rules).not.toContain("augmentSwapType");
     // ADAPt converts AD into AP under either of its ids (Codex review 2026-12-25: 205 was not recognized)
     for (const adapt of [1205, 205]) expect(at([2087, 1225, adapt]).rules).not.toContain("augmentSwapType");
     RULES.augmentSwapType.on = false;
@@ -1106,10 +1109,13 @@ describe("build engine", () => {
     const game = { champ: "Lux", items: [2503, 3147, 2508, 3112, 3008], level: 12, gold: 750, t: 577, dead: false,
       allies: ["Udyr", "Morgana", "Maokai", "MonkeyKing"].map((c) => ({ champ: c, level: 12 })),
       enemies: [e("Kaisa", [6668]), e("TahmKench", [3084, 3070, 3111, 3083]), e("Thresh", [3084, 3121, 3158, 1033, 1033]), e("Shen", [3084, 1001, 3748]), e("Sett", [2031, 3111, 6631, 2501])] };
-    // Lux's own enemyAnswers (Liandry's vs high health) would bring Liandry's in first: off here, this checks the fallback
+    // Lux's own enemyAnswers (Liandry's vs high health) would bring Liandry's in first: off here, this checks the counter
+    // itself. dataVeto off too: the last open item is her passed-over Luden's Echo, which her own games put clearly above
+    // Liandry's, so the live plan keeps it (replay 2026-12-26: moving such counters to another slot showed no gain)
     RULES.enemyAnswers.on = false;
+    RULES.dataVeto.on = false;
     let p: ReturnType<typeof plan>;
-    try { p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] }); } finally { RULES.enemyAnswers.on = true; }
+    try { p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] }); } finally { RULES.enemyAnswers.on = true; RULES.dataVeto.on = true; }
     expect(p.swaps.some((w) => itemId(w.item.icon) % 10000 === 6653 && w.kind === "proven" && w.replaces)).toBe(true);
     expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
   }, 60_000);

@@ -393,15 +393,30 @@ describe("recommended card path (Nico 2026-12-04: popular but not good gives way
     expect((rec.core.deepScore ?? 0)).toBeGreaterThanOrEqual(p.core[0].deepScore ?? 0);
   });
   it("Most popular shows the core as players build it; Recommended the balanced one the apps use, or a better core", () => {
-    // Master Yi: players build The Collector, the card slot swap puts Yun Tal in its place (Xayah's swap, PR 1054, left
-    // in the weekly re-check of 2026-12-23: Yun Tal leads The Collector by 0.1 pts on her today)
-    const p = championPage("MasterYi")!;
-    expect(p.popular?.items.map((i) => i % 10000)).toContain(6676); // The Collector
-    const rec = p.recommended!.core.items.map((i) => i % 10000);
-    expect(rec).not.toContain(6676);
-    expect(rec).toContain(3032); // Yun Tal Wildarrows
-    expect(p.recommended!.core.deepScore ?? 0).toBeGreaterThanOrEqual(p.popular?.deepScore ?? 0);
-  });
+    // every champion whose card core takes a card slot swap (Xayah's swap, PR 1054). Not one named champion: the weekly
+    // re-check moves the swaps (Master Yi's was the example until the 2026-12-26 swaps)
+    const swaps = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
+    const base = (xs: number[]) => xs.map((i) => i % 10000);
+    const wrong: string[] = [];
+    let seen = 0, balanced = 0;
+    for (const alias of Object.keys(championIds)) {
+      const own = swaps[String((championIds as Record<string, number>)[alias])];
+      const p = own ? championPage(alias) : null;
+      if (!p?.popular) continue;
+      seen++;
+      const real = base(p.popular.items), card = base(p.core[0].items), rec = p.recommended ? base(p.recommended.core.items) : null;
+      const out = real.filter((i) => !card.includes(i));
+      if (!out.length || !out.every((i) => own[String(i)] && card.includes(own[String(i)] % 10000))) wrong.push(`${alias}: ${real} vs card ${card}`);
+      if (!rec) { wrong.push(`${alias}: no Recommended core`); continue; }
+      if (p.builds.some((b) => b.contends)) continue; // another style's own path leads there (styleContender)
+      // Recommended is the card's balanced core; any other core (the popular one included) leads only by winning more
+      if ([...rec].sort().join() === [...card].sort().join()) balanced++;
+      else if (p.recommended!.core.winRate <= p.core[0].winRate) wrong.push(`${alias}: Recommended ${rec} wins no more than the card's core`);
+    }
+    expect(wrong).toEqual([]);
+    expect(seen).toBeGreaterThan(10);
+    expect(balanced).toBeGreaterThan(seen / 2);
+  }, 120_000);
   it("fills its later slots only with items at least 2% of players build (Nico: Mercurial Scimitar is situational)", () => {
     // ...unless a card slot swap put it there: those were vetted offline (real games clearly ahead in that slot and the
     // calibrated simulator agreeing) and need only the own-players bar (Nico's card 2026-12-11, "Swap when real + sim

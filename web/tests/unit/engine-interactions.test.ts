@@ -446,6 +446,8 @@ describe("what an item is worth with the augments held (itemWorth, code review 2
       if (!out.rules.includes("augmentItemsEarly")) continue;
       const swaps = out.swaps.filter((s) => s.kind === "augment" && s.replaces);
       if (swaps.length < 2) continue;
+      // a converter's own item add reports the same rule for its timing, with no swap held back
+      if (taken.some((a) => CONVERTERS[String(a)])) continue;
       const worth = (i: number) => itemWorth(champ.id, taken, i);
       const core = new Set((champ.items ?? []).map((x) => ownedId(itemId(x.icon))));
       const left = out.path.map((p) => ownedId(itemId(p.icon))).filter((i) => core.has(i) && !game.items!.includes(i) && !k.boots.includes(i));
