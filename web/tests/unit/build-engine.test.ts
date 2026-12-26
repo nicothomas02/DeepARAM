@@ -1833,7 +1833,8 @@ describe("build engine", () => {
     // resist shred items join where the archive agrees they come late (Bloodletter's yes; Black Cleaver, Malignance no)
     const shred = Object.entries(dd.data).filter(([i, v]) => Number(i) < 100000 && v.maps?.["12"] !== false && v.gold.purchasable && v.gold.total >= 2200 && /reduc\w*\s+(their|the target.s)?\s*(Magic Resist|Armor)/i.test(v.description.replace(/<[^>]+>/g, " "))).map(([i]) => Number(i)).filter((i) => share(i, 2) <= 0.1);
     expect([...LATE_BUYS].sort()).toEqual([...new Set([...pen, ...shred])].sort());
-    for (const i of LATE_BUYS) expect(share(i, 2)).toBeLessThanOrEqual(0.1);
+    // cap 11% (Nico card 2026-12-26 "Raise cap to 11%"): LDR sat at 10.07% after the 12-26 buy-slot refresh
+    for (const i of LATE_BUYS) expect(share(i, 2)).toBeLessThanOrEqual(0.11);
     // growing items: the text says they grow, and 80%+ of buyers make them the first legendary
     expect(text(3084)).toMatch(/max Health/);
     expect(text(3032)).toMatch(/permanently/);
