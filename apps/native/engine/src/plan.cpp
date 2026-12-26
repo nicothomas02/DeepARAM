@@ -3162,7 +3162,10 @@ void PlanRun::ally_attackers() {
   const bool more = shift > DATA_VETO_MARGIN, fewer = shift < -DATA_VETO_MARGIN;
   auto id_of = [&](const Val& it) { return owned_id(iid(it)); };
   auto beats = [&](double a, double b) { return score_beats(gkey, a, b, DATA_VETO_MARGIN - (aura(a) ? shift : 0) + (aura(b) ? shift : 0)); };
-  auto open = [&](const Val& it) { return !is_owned(it) && !bootIds.has(iid(it)); };
+  // an item a held augment timed keeps its slot (Weapon of Destiny binds the first legendary; a converter waits for its slot)
+  auto open = [&](const Val& it) { return !is_owned(it) && !bootIds.has(iid(it)) && !timed_item(it) && !convSlot.has(it); };
+  const Val subs = rule("substitutes") ? k.get("substitutes") : Val();
+  auto pairs = [&](const Val& a, const Val& b) { return rule("rolePairs") && role_pair(gkey, id_of(a), id_of(b), subs); };
   auto slot_of = [&](const Val& it) {
     const double* p = order.find(iid(it));
     return p ? std::optional<double>(*p) : std::nullopt;
@@ -3209,7 +3212,7 @@ void PlanRun::ally_attackers() {
         const double id = id_of(x);
         if (held.has(id) || owned.has(id) || bootIds.has(iid(x)) || rare.has(id) || !beats(id, id_of(it))) continue;
         bool bad = false;
-        for (size_t n = 0; n < path.size(); ++n) if (n != j && rules.clash(iid(path[n]), iid(x))) { bad = true; break; }
+        for (size_t n = 0; n < path.size(); ++n) if (n != j && (rules.clash(iid(path[n]), iid(x)) || pairs(path[n], x))) { bad = true; break; }
         if (bad) continue;
         const auto at0 = slot_of(it);
         path[j] = x;
@@ -3222,7 +3225,16 @@ void PlanRun::ally_attackers() {
   if (!changed) return;
   coreItems = slice(path, 0, static_cast<double>(coreItems.size()));
   rest = slice(path, static_cast<double>(coreItems.size()));
-  next = slice(open_sorted([this](const Val& it) { return order_at(it); }), 0, 2);
+  Arr others;
+  for (const Val& it : open_sorted([this](const Val& x) { return order_at(x); })) if (!(timed_item(it) && ref_index(next, it) >= 0)) others.push_back(it);
+  Arr n2;
+  size_t used = 0;
+  for (const Val& it : next) {
+    if (timed_item(it)) n2.push_back(it);
+    else if (used < others.size()) n2.push_back(others[used++]);
+  }
+  while (used < others.size()) n2.push_back(others[used++]);
+  next = slice(n2, 0, 2);
   applied("allyAttackers");
 }
 
