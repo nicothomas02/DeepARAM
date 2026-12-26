@@ -2,7 +2,9 @@
   "_note": "Chef Specials, one per day (Nico, 2026-10-17: The Kitchen shows only Chef Specials). Each build's `chef` date is the day it was served; never remove or redate one, since every dated build is the archive. build_data.py adds augment text and icons and writes data.js, chef.js and chefs-special.json.",
   "augment_text": {
     "With Haste": "Gain Move Speed equal to a share of your Ability Haste.",
-    "Overloaded": "Using another Ability resets the cooldown of the chosen ability."
+    "Overloaded": "Using another Ability resets the cooldown of the chosen ability.",
+    "Protein Shake": "Gain 25% Heal and Shield Power, plus 35% for every 100 bonus Armor or Magic Resist.",
+    "Windspeaker's Blessing": "Your Healing and Shielding also increases the target's Armor and Magic Resist by 30 to 60 for 3 seconds."
   },
   "builds": [
     {
@@ -1297,6 +1299,44 @@
       ],
       "play": "Max W first: the refund only reaches half at rank 5. Devour a teammate, dive into their back line, spit them out and keep diving on anyone you can hit.",
       "chef": "2026-12-18"
+    },
+    {
+      "id": "lux-prismatic-barrier-to-entry",
+      "champion": "Lux",
+      "title": "Prismatic Barrier to Entry",
+      "tagline": "Lux in full plate armor, powered entirely by her teammates",
+      "augments": [
+        "Empowered By The Faithful",
+        "Protein Shake",
+        "Windspeaker's Blessing",
+        "Impassable"
+      ],
+      "core": 4,
+      "items": [
+        "Jak'Sho, The Protean",
+        "Frozen Heart",
+        "Randuin's Omen",
+        "Force of Nature",
+        "Kaenic Rookern",
+        "Locket of the Iron Solari"
+      ],
+      "why": "Lux puts the laser away and becomes a walking toy that runs on teammates: Prismatic Barrier blesses her allies, their hits charge a giant shockwave, and her own armor decides how much Health it deletes.",
+      "how": [
+        [
+          "Prismatic Barrier",
+          "The wand shields every ally it passes on the way out and again on the way back, so one good throw blesses everybody. At rank 5 with 25 Ability Haste it's ready every 8 seconds, exactly as long as a blessing lasts."
+        ],
+        [
+          "Augments",
+          "Empowered By The Faithful fires a shockwave once blessed allies have hit enemy champions 50 times, and it executes anyone left below a quarter of her Heal and Shield Power. Protein Shake pays 35% of that power per 100 bonus Armor or Magic Resist, and Windspeaker's Blessing and Impassable pile on more of both."
+        ],
+        [
+          "Items",
+          "Six tank items, no Ability Power and no boots. Once Jak'Sho, The Protean and Force of Nature are fully going, the shockwave executes below about 60% Health. Frozen Heart and Locket of the Iron Solari bring the Ability Haste, and Locket shields the team too."
+        ]
+      ],
+      "play": "Max W, stand in the middle of your team and throw the wand through everyone the moment it's ready. When the charge gets close to 50, land Light Binding so the shockwave goes off while Impassable has you at your tankiest.",
+      "chef": "2026-12-25"
     }
   ]
 }

@@ -693,5 +693,15 @@
  "A 1.35-second swim that knocks up everyone where he surfaces. Hitting a champion refunds half the cooldown at rank 5, and a Devoured ally rides along.": "游动1.35秒，在他浮出的位置把所有人击飞。命中英雄在5级时返还一半冷却时间，被大快朵颐吞下的队友也一起走。",
  "Dashing gives the dive 175 Ability Haste and Bread And Jam 100 more, so with items a 17-second cooldown drops to about 3.5 before the refund halves it. Ultimate Awakening resets it every time he Devours, and Slap Around turns each knock-up into Adaptive Force that stacks forever.": "全凭身法给深渊潜航175技能急速，面包和果酱再加100，所以有装备时17秒冷却会降到约3.5秒，然后再被返还减半。终极唤醒会在他每次大快朵颐时重置它，扇巴掌把每次击飞都变成无限叠加的适应之力。",
  "Every dive costs mana, so Seraph's Embrace, Malignance and Blackfire Torch are the air tank. Cosmic Drive, Cryptbloom and Ionian Boots of Lucidity add the rest of the Ability Haste.": "每次潜水都要花法力，所以炽天使之拥、残疫和黯炎火炬就是氧气瓶。星界驱驰、蜕生和明朗之靴补上剩下的技能急速。",
- "Your dash, leap, blink, or teleport Abilities gain 175 Ability Haste.": "你的冲刺、跳跃、闪现或传送技能获得175技能急速。"
+ "Your dash, leap, blink, or teleport Abilities gain 175 Ability Haste.": "你的冲刺、跳跃、闪现或传送技能获得175技能急速。",
+ "Prismatic Barrier to Entry": "曲光屏障，市场准入壁垒",
+ "Lux puts the laser away and becomes a walking toy that runs on teammates: Prismatic Barrier blesses her allies, their hits charge a giant shockwave, and her own armor decides how much Health it deletes.": "拉克丝收起激光，变成一个靠队友驱动的行走玩具：曲光屏障祝福队友，队友的攻击为一道巨型冲击波充能，而她自己的护甲决定这道冲击波能抹掉多少生命值。",
+ "Max W, stand in the middle of your team and throw the wand through everyone the moment it's ready. When the charge gets close to 50, land Light Binding so the shockwave goes off while Impassable has you at your tankiest.": "主升W，站在队伍正中间，一转好就把法杖扔过所有人。充能接近50时命中光之束缚，让冲击波在不动如山把你变得最肉的时候爆发。",
+ "Lux in full plate armor, powered entirely by her teammates": "全身重甲的拉克丝，全靠队友供电",
+ "Prismatic Barrier": "曲光屏障",
+ "The wand shields every ally it passes on the way out and again on the way back, so one good throw blesses everybody. At rank 5 with 25 Ability Haste it's ready every 8 seconds, exactly as long as a blessing lasts.": "法杖飞出去时为穿过的每个友军提供护盾，飞回来时再给一次，所以扔得好一下就能祝福所有人。5级且有25技能急速时每8秒就能转好，正好等于一次祝福的持续时间。",
+ "Empowered By The Faithful fires a shockwave once blessed allies have hit enemy champions 50 times, and it executes anyone left below a quarter of her Heal and Shield Power. Protein Shake pays 35% of that power per 100 bonus Armor or Magic Resist, and Windspeaker's Blessing and Impassable pile on more of both.": "被祝福的友军命中敌方英雄50次后，信念者的强化会放出一道冲击波，并处决生命值百分比低于她治疗和护盾强度四分之一的敌人。蛋白粉奶昔每100额外护甲或额外魔法抗性提供35%的治疗和护盾强度，风语者的祝福和不动如山则再叠上更多双抗。",
+ "Six tank items, no Ability Power and no boots. Once Jak'Sho, The Protean and Force of Nature are fully going, the shockwave executes below about 60% Health. Frozen Heart and Locket of the Iron Solari bring the Ability Haste, and Locket shields the team too.": "六件坦克装备，没有法术强度，也没有鞋子。等千变者贾修和自然之力全部生效后，冲击波会处决生命值低于约60%的敌人。冰霜之心和钢铁烈阳之匣提供技能急速，钢铁烈阳之匣还能给全队护盾。",
+ "Gain 25% Heal and Shield Power, plus 35% for every 100 bonus Armor or Magic Resist.": "获得25%治疗和护盾强度，每100额外护甲或额外魔法抗性再获得35%。",
+ "Your Healing and Shielding also increases the target's Armor and Magic Resist by 30 to 60 for 3 seconds.": "你的治疗和护盾还会使目标的护甲和魔法抗性提升30到60，持续3秒。"
 }
