@@ -1,1 +1,1 @@
-window.COOK_CHEF = {"id": "tahmkench-synchronized-abyssal-diving", "title": "Synchronized Abyssal Diving", "champion": "TahmKench", "champion_name": "Tahm Kench", "chef": "2026-12-18", "count": 36};
+window.COOK_CHEF = {"id": "lux-prismatic-barrier-batteries", "title": "Prismatic Barrier, Batteries Not Included", "champion": "Lux", "champion_name": "Lux", "chef": "2026-12-25", "count": 37};

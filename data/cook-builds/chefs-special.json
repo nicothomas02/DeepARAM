@@ -1,627 +1,627 @@
 {
-  "id": "tahmkench-synchronized-abyssal-diving",
-  "title": "Synchronized Abyssal Diving",
-  "champion": "TahmKench",
-  "champion_name": "Tahm Kench",
-  "chef": "2026-12-18",
-  "why": "Tahm Kench quits tanking and becomes a submarine: Abyssal Dive comes back so fast that he spends most of the fight underground, popping up under the enemy team with a teammate in his belly.",
-  "play": "Max W first: the refund only reaches half at rank 5. Devour a teammate, dive into their back line, spit them out and keep diving on anyone you can hit.",
+  "id": "lux-prismatic-barrier-batteries",
+  "title": "Prismatic Barrier, Batteries Not Included",
+  "champion": "Lux",
+  "champion_name": "Lux",
+  "chef": "2026-12-25",
+  "why": "Lux puts the laser away and becomes a walking toy that runs on teammates: Prismatic Barrier blesses her allies, their hits charge a giant shockwave, and her own armor decides how much Health it deletes.",
+  "play": "Max W, stand in the middle of your team and throw the wand through everyone the moment it's ready. When the charge gets close to 50, land Light Binding so the shockwave goes off while Impassable has you at your tankiest.",
   "items": [
-    "Seraph's Embrace",
-    "Malignance",
-    "Blackfire Torch",
-    "Cosmic Drive",
-    "Cryptbloom",
-    "Ionian Boots of Lucidity"
+    "Jak'Sho, The Protean",
+    "Frozen Heart",
+    "Randuin's Omen",
+    "Force of Nature",
+    "Kaenic Rookern",
+    "Locket of the Iron Solari"
   ],
   "core": 4,
-  "tagline": "He goes under, comes up beneath your whole team, and he brought a friend",
+  "tagline": "Lux in full plate armor, powered entirely by her teammates",
   "how": [
     [
-      "Abyssal Dive",
-      "A 1.35-second swim that knocks up everyone where he surfaces. Hitting a champion refunds half the cooldown at rank 5, and a Devoured ally rides along."
+      "Prismatic Barrier",
+      "The wand shields every ally it passes on the way out and again on the way back, so one good throw blesses everybody. At rank 5 with 25 Ability Haste it's ready every 8 seconds, exactly as long as a blessing lasts."
     ],
     [
       "Augments",
-      "Dashing gives the dive 175 Ability Haste and Bread And Jam 100 more, so with items a 17-second cooldown drops to about 3.5 before the refund halves it. Ultimate Awakening resets it every time he Devours, and Slap Around turns each knock-up into Adaptive Force that stacks forever."
+      "Empowered By The Faithful fires a shockwave once blessed allies have hit enemy champions 50 times, and it executes anyone left below a quarter of her Heal and Shield Power. Protein Shake pays 35% of that power per 100 bonus Armor or Magic Resist, and Windspeaker's Blessing and Impassable pile on more of both."
     ],
     [
       "Items",
-      "Every dive costs mana, so Seraph's Embrace, Malignance and Blackfire Torch are the air tank. Cosmic Drive, Cryptbloom and Ionian Boots of Lucidity add the rest of the Ability Haste."
+      "Six tank items, no Ability Power and no boots. Once Jak'Sho, The Protean and Force of Nature are fully going, the shockwave executes below about 60% Health. Frozen Heart and Locket of the Iron Solari bring the Ability Haste, and Locket shields the team too."
     ]
   ],
-  "champion_icon": "/embed/fun/cook-builds/icons/champions/223.png",
+  "champion_icon": "/embed/fun/cook-builds/icons/champions/99.png",
   "augments": [
     {
-      "name": "Dashing",
+      "name": "Empowered By The Faithful",
       "rarity": "Prismatic",
       "core": true,
-      "text": "Your dash, leap, blink, or teleport Abilities gain 175 Ability Haste.",
-      "icon": "/embed/fun/cook-builds/icons/augments/dashing.png",
-      "id": 1019
+      "text": "Healing or Shielding allies blesses them, causing their damage to fill you with devotion. When you have enough devotion, unleash a shockwave dealing magic damage and executes low health enemies.",
+      "icon": "/embed/fun/cook-builds/icons/augments/empowered-by-the-faithful.png",
+      "id": 2004
     },
     {
-      "name": "Bread And Jam",
+      "name": "Protein Shake",
+      "rarity": "Prismatic",
+      "core": true,
+      "text": "Gain 25% Heal and Shield Power, plus 35% for every 100 bonus Armor or Magic Resist.",
+      "icon": "/embed/fun/cook-builds/icons/augments/protein-shake.png",
+      "id": 1324
+    },
+    {
+      "name": "Windspeaker's Blessing",
+      "rarity": "Prismatic",
+      "core": true,
+      "text": "Your Healing and Shielding also increases the target's Armor and Magic Resist by 30 to 60 for 3 seconds.",
+      "icon": "/embed/fun/cook-builds/icons/augments/windspeaker-s-blessing.png",
+      "id": 1095
+    },
+    {
+      "name": "Impassable",
       "rarity": "Gold",
       "core": true,
-      "text": "Your W gains 100 Ability Haste.",
-      "icon": "/embed/fun/cook-builds/icons/augments/bread-and-jam.png",
-      "id": 1150
-    },
-    {
-      "name": "Ultimate Awakening",
-      "rarity": "Prismatic",
-      "core": true,
-      "text": "Gain 30 Ultimate Ability Haste. After using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
-      "icon": "/embed/fun/cook-builds/icons/augments/ultimate-awakening.png",
-      "id": 1349
-    },
-    {
-      "name": "Slap Around",
-      "rarity": "Silver",
-      "core": true,
-      "text": "Each time you Immobilize or Ground an enemy, gain a stack granting 10 Adaptive Force. Lose 50% stacks on death.",
-      "icon": "/embed/fun/cook-builds/icons/augments/slap-around.png",
-      "id": 1136
+      "text": "Gain the Aftershock and Glacial Augment Keystone Runes. Aftershock: After Immobilizing an enemy champion, gain defenses and later deal a burst of magic damage around you. Glacial Augment: Immobilizing an enemy champion will spawn 3 glacial rays that Slow nearby enemies and reduce their damage to your allies.",
+      "icon": "/embed/fun/cook-builds/icons/augments/impassable.png",
+      "id": 1149
     }
   ],
   "href": "/kitchen#chefs-special",
   "archive_href": "/kitchen#chef-archive",
-  "share_href": "/kitchen/2026-12-18",
-  "share_image": "/embed/fun/cook-builds/share/tahmkench-synchronized-abyssal-diving.png",
+  "share_href": "/kitchen/2026-12-25",
+  "share_image": "/embed/fun/cook-builds/share/lux-prismatic-barrier-batteries.png",
   "item_ids": [
-    3040,
-    3118,
-    2503,
-    4629,
-    3137,
-    3158
+    6665,
+    3110,
+    3143,
+    4401,
+    2504,
+    3190
   ],
   "i18n": {
     "ar": {
-      "title": "القفز المتزامن إلى الهاوية",
-      "why": "تام كينش يترك دور التانك ويتحول إلى غواصة: القفز إلى الهاوية يرجع بسرعة جنونية، فيقضي معظم المعركة تحت الأرض ثم يطلع فجأة تحت فريق الأعداء وفي بطنه زميل.",
-      "play": "ابدأ بتطوير W: الاسترجاع ما يوصل للنصف إلا عند المستوى 5. افترس زميلًا، اقفز إلى خلف صفوفهم، ابصقه، وكمّل قفزًا على أي أحد تقدر تصيبه.",
-      "tagline": "يغطس، ويطلع تحت فريقكم كله، وجاب معه صاحبه",
+      "title": "الحاجز الموشوري، البطاريات غير مرفقة",
+      "why": "تضع لكس الليزر جانبًا وتصبح لعبة متنقلة تعمل بزملاء الفريق: الحاجز الموشوري يبارك حلفاءها، وضرباتهم تشحن موجة صدمة عملاقة، ودرعها هي يحدد كم من الصحة ستمحو.",
+      "play": "ارفع W إلى الحد الأقصى، وقف وسط فريقك وارمِ العصا عبر الجميع فور جاهزيتها. عندما يقترب الشحن من 50، أصب بـ«غلاف الضوء» لتنطلق موجة الصدمة بينما يجعلك «لا يمكن العبور» في أقصى صلابتك.",
+      "tagline": "لكس بدرع كامل، وطاقتها كلها من زملائها",
       "how": [
         [
-          "القفز إلى الهاوية",
-          "سباحة مدتها 1.35 ثانية تطرح في الهواء كل من يطلع تحتهم. إصابة بطل ترجع نصف وقت التهدئة عند المستوى 5، والحليف المفترس يركب معه."
+          "الحاجز الموشوري",
+          "تمنح العصا درعًا واقيًا لكل حليف تمر به في الذهاب ومرة أخرى في العودة، فرمية واحدة جيدة تبارك الجميع. في المستوى 5 مع 25 تسريع القدرات تصبح جاهزة كل 8 ثوانٍ، وهي مدة البركة بالضبط."
         ],
         [
           "التعزيزات",
-          "الاندفاع يمنح القفز 175 تسريع القدرات، وخبز ومربى 100 إضافية، فمع القطع ينزل وقت التهدئة من 17 ثانية إلى حوالي 3.5 قبل أن يقسمه الاسترجاع للنصف. الصحوة الخارقة تصفّره كل مرة يفترس فيها، واضرب من حولك يحوّل كل طرحة في الهواء إلى قوة متكيفة تتراكم بلا حد."
+          "«بركة الأوفياء» تطلق موجة صدمة بعد أن يصيب الحلفاء المباركون أبطال العدو 50 مرة، وتُعدم كل من تبقى تحت ربع قوة العلاج والدروع لديها. يمنح «مشروب البروتين» 35% من هذه القوة لكل 100 من الدرع الإضافي أو مقاومة السحر الإضافية، ويضيف «بركة مناجي الرياح» و«لا يمكن العبور» المزيد من كليهما."
         ],
         [
           "العتاد",
-          "كل قفزة تكلّف مانا، فعناق سيراف والخبث ومشعل النار السوداء هم خزان الأكسجين. الحافز الكوني وازدهار السرداب وحذاء الوعي الأيوني يكملون تسريع القدرات."
+          "ستة عناصر دبابة، بلا قوة قدرات وبلا حذاء. حين يعمل «جاكشو، المتلون» و«قوة الطبيعة» بكامل طاقتهما، تُعدم موجة الصدمة من هم تحت 60% تقريبًا من الصحة. «القلب المتجمد» و«قلادة سولاري الحديدي» يجلبان تسريع القدرات، و«قلادة سولاري الحديدي» تحمي الفريق أيضًا."
         ]
       ],
       "augments": [
-        "قدراتك الاندفاعية أو القفزية أو الوميضية أو الانتقالية تكسب 175 تسريع القدرات.",
-        "تكسب قدرة W تسريع قدرات بمقدار 100.",
-        "تكسب 30 تسارع قدرة خارقة. بعد استخدام القدرة الخارقة، تجدد قدراتك الأساسية وتكسب 300 تسارع قدرة أساسية لمدة 15ث. (فترة تبريد 20ث)",
-        "في كل مرة تشلّ فيها حركة عدو أو تثبّته أرضًا، تحصل على شحنة تمنح 10 قوة متكيفة. تفقد 50% من الشحنات عند الموت."
+        "علاج الحلفاء أو منحهم دروعًا يباركهم، فيملؤك ضررهم بالتفاني. عندما يكفي تفانيك، تطلق موجة صدمة تُلحق ضررًا سحريًا وتُجهز على الأعداء منخفضي الصحة.",
+        "اكسب 25% من قوة العلاج والدروع، إضافة إلى 35% لكل 100 من الدرع الإضافي أو مقاومة السحر الإضافية.",
+        "علاجك ودروعك الواقية تزيد أيضًا درع الهدف ومقاومته للسحر بمقدار 30 إلى 60 لمدة 3 ثوانٍ.",
+        "تحصل على الرونين الأساسيين الهزة الارتدادية والتعزيز الجليدي. الهزة الارتدادية: بعد شلّ حركة بطل معادٍ، تكتسب دفاعات ثم تُطلق انفجارًا من الضرر السحري حولك. التعزيز الجليدي: شلّ حركة بطل معادٍ يُطلق 3 أشعة جليدية تبطئ الأعداء القريبين وتقلل ضررهم على حلفائك."
       ]
     },
     "cs": {
-      "title": "Synchronizované Ponoření do hlubiny",
-      "why": "Tahm Kench končí s tankováním a mění se v ponorku: Ponoření do hlubiny se mu vrací tak rychle, že většinu souboje stráví pod zemí a vynoří se pod nepřátelským týmem s kámošem v břiše.",
-      "play": "Nejdřív max W: vrácení cooldownu dosáhne poloviny až na ranku 5. Sněz spoluhráče, ponoř se do zadní linie, vyplivni ho a ponořuj se dál na každého, koho trefíš.",
-      "tagline": "Ponoří se, vynoří se pod celým vaším týmem a přivedl si kámoše",
+      "title": "Světlolomná bariéra, baterie nejsou součástí balení",
+      "why": "Lux odloží laser a stane se chodící hračkou na spoluhráče: Světlolomná bariéra žehná spojencům, jejich zásahy nabíjejí obří rázovou vlnu a její vlastní zbroj rozhoduje, kolik zdraví ta vlna smaže.",
+      "play": "Maxuj W, stůj uprostřed týmu a házej hůlku skrz všechny, jakmile je připravená. Když se náboj blíží k 50, tref Světelné pouto, ať vlna vyletí ve chvíli, kdy ti Neprůchodnost dává největší odolnost.",
+      "tagline": "Lux v plné plátové zbroji, poháněná výhradně spoluhráči",
       "how": [
         [
-          "Ponoření do hlubiny",
-          "1,35sekundové plavání, které vyhodí do vzduchu všechny v místě vynoření. Zásah šampiona vrátí polovinu cooldownu na ranku 5 a snězený spojenec jede s ním."
+          "Světlolomná bariéra",
+          "Hůlka dá štít každému spojenci, kterým proletí, a cestou zpátky ještě jednou, takže jeden dobrý hod požehná všem. Na 5. úrovni s 25 zrychlení schopností je připravená každých 8 sekund, přesně tak dlouho, jak požehnání vydrží."
         ],
         [
           "Augmenty",
-          "Mrštný sprint dává ponoření 175 zrychlení schopností a Chléb vezdejší dalších 100, takže s předměty klesne 17sekundový cooldown na zhruba 3,5, než ho vrácení zpolovičí. Ultimátní probuzení ho resetuje při každém Obřím soustu a Podrážení mění každé vyhození do vzduchu na adaptivní sílu, která se stackuje donekonečna."
+          "Posílení věrnými vyšle rázovou vlnu, jakmile požehnaní spojenci zasáhnou nepřátelské šampiony 50krát, a popraví každého, kdo má méně zdraví než čtvrtinu její síly léčení a štítů. Proteinový koktejl dává 35 % této síly za každých 100 bonusové zbroje nebo magické odolnosti a Požehnání zaříkávače větru a Neprůchodnost přihodí od obojího ještě víc."
         ],
         [
           "Předměty",
-          "Každé ponoření stojí manu, takže Andělská náruč, Zhoubnost a Černá pochodeň jsou vzduchová láhev. Kosmický pohon, Hřbitovní květ a Ionské boty jasnosti přidají zbytek zrychlení schopností."
+          "Šest tankovských předmětů, žádná síla schopností a žádné boty. Jakmile Proměnlivý Jak'Sho a Síla přírody jedou naplno, vlna popravuje pod zhruba 60 % zdraví. Ledové srdce a Medailónek železných Solari přidávají zrychlení schopností a Medailónek železných Solari dá štít i týmu."
         ]
       ],
       "augments": [
-        "Tvoje schopnosti typu výpad, skok, blink nebo teleport získají 175 zrychlení schopností.",
-        "Tvé W získá 100 zrychlení schopností.",
-        "Získáš 30 ke zrychlení ultimátní schopnosti. Po použití ultimátky se ti obnoví základní schopnosti a na 15 sek. získáš 300 ke zrychlení základních schopností. (Přebíjecí doba 20 sek.)",
-        "Pokaždé když znehybníš nebo uzemníš nepřítele, získáš zásek, který přidává 10 adaptivní síly. Při smrti přijdeš o 50 % záseků."
+        "Léčení nebo štíty na spojence jim požehnají a jejich poškození tě plní oddaností. Když máš dost oddanosti, vypustíš rázovou vlnu, která způsobí magické poškození a popraví nepřátele s nízkým zdravím.",
+        "Získáš 25 % síly léčení a štítů a dalších 35 % za každých 100 bonusové zbroje nebo magické odolnosti.",
+        "Tvoje léčení a štíty také na 3 sekundy zvýší zbroj a magickou odolnost cíle o 30 až 60.",
+        "Získáš klíčové runy Dozvuk a Ledové zesílení. Dozvuk: po znehybnění nepřátelského šampiona získáš obranu a poté kolem sebe způsobíš výbuch magického poškození. Ledové zesílení: znehybnění nepřátelského šampiona vytvoří 3 ledové paprsky, které zpomalí okolní nepřátele a sníží jejich poškození vůči tvým spojencům."
       ]
     },
     "de": {
-      "title": "Synchron-Tauchgang in den Abgrund",
-      "why": "Tahm Kench hängt das Tanken an den Nagel und wird zum U-Boot: Tauchgang in den Abgrund ist so schnell wieder da, dass er den Großteil des Kampfes unter der Erde verbringt und dann mitten im Gegnerteam auftaucht – mit einem Teammitglied im Bauch.",
-      "play": "Erst W maxen: Die Erstattung erreicht erst auf Rang 5 die Hälfte. Verschling einen Teamkollegen, tauch in die gegnerische Backline, spuck ihn aus und tauch weiter auf alles, was du triffst.",
-      "tagline": "Er taucht ab, kommt unter eurem ganzen Team wieder hoch und hat einen Kumpel dabei",
+      "title": "Prismatische Barriere, Batterien nicht enthalten",
+      "why": "Lux räumt den Laser weg und wird zum laufenden Spielzeug, das mit Teamkameraden betrieben wird: Prismatische Barriere segnet ihre Verbündeten, deren Treffer laden eine riesige Schockwelle auf, und ihre eigene Rüstung bestimmt, wie viel Leben die löscht.",
+      "play": "Maximiere W, stell dich mitten in dein Team und wirf den Stab durch alle durch, sobald er bereit ist. Wenn die Ladung kurz vor 50 steht, triff mit Lichtfessel, damit die Schockwelle losgeht, während Unpassierbar dich am zähesten macht.",
+      "tagline": "Lux in voller Plattenrüstung, komplett betrieben von ihren Teamkameraden",
       "how": [
         [
-          "Tauchgang in den Abgrund",
-          "Ein 1,35-sekündiger Schwimmzug, der alle an der Auftauchstelle hochschleudert. Einen Champion zu treffen erstattet auf Rang 5 die halbe Abklingzeit, und ein verschlungener Verbündeter fährt mit."
+          "Prismatische Barriere",
+          "Der Stab schildet jeden Verbündeten, den er auf dem Hinweg berührt, und auf dem Rückweg gleich noch mal, also segnet ein guter Wurf alle. Auf Rang 5 mit 25 Fähigkeitstempo ist er alle 8 Sekunden bereit, genau so lange, wie ein Segen hält."
         ],
         [
           "Augments",
-          "Ungestüm gibt dem Tauchgang 175 Fähigkeitstempo und Das A und W weitere 100, sodass mit Items aus 17 Sekunden Abklingzeit etwa 3,5 werden, bevor die Erstattung sie halbiert. Ultimatives Erwachen setzt sie bei jedem Verschlingen zurück, und Prügelknabe verwandelt jedes Hochschleudern in adaptive Kraft, die sich unbegrenzt stapelt."
+          "„Verstärkt durch die Gläubigen“ feuert eine Schockwelle ab, sobald gesegnete Verbündete gegnerische Champions 50-mal getroffen haben, und richtet jeden hin, der unter einem Viertel ihrer Heil- und Schildstärke liegt. „Protein-Shake“ zahlt 35 % davon pro 100 zusätzlicher Rüstung oder Magieresistenz, und „Segen des Windflüsterers“ und „Unpassierbar“ legen von beidem noch was drauf."
         ],
         [
           "Gegenstände",
-          "Jeder Tauchgang kostet Mana, deshalb sind Umarmung des Seraphen, Bösartigkeit und Schwarzfeuer-Fackel der Sauerstofftank. Kosmischer Antrieb, Kryptablume und Ionische Stiefel der Deutlichkeit liefern den Rest an Fähigkeitstempo."
+          "Sechs Tank-Gegenstände, keine Fähigkeitsstärke und keine Stiefel. Sobald Jak'Sho, der Proteaner und Naturgewalt voll laufen, richtet die Schockwelle unter etwa 60 % Leben hin. Gefrorenes Herz und Amulett der eisernen Solari bringen das Fähigkeitstempo, und Amulett der eisernen Solari schildet auch noch das Team."
         ]
       ],
       "augments": [
-        "Deine Fähigkeiten mit Sturmangriff, Sprung, Blinzeln oder Teleport erhalten 175 Fähigkeitstempo.",
-        "Deine W erhält 100 Fähigkeitstempo.",
-        "Erhalte 30 ultimatives Fähigkeitstempo. Nach dem Einsatz deiner ultimativen Fähigkeit werden deine Basisfähigkeiten aufgefrischt und du erhältst 15 Sek. lang 300 Fähigkeitstempo für Basisfähigkeiten. (20 Sek. Abklingzeit)",
-        "Jedes Mal, wenn du einen Gegner bewegungsunfähig machst oder festhältst, erhältst du eine Steigerung, die 10 adaptive Kraft gewährt. Beim Tod verlierst du 50 % der Steigerungen."
+        "Verbündete zu heilen oder abzuschirmen segnet sie, wodurch ihr Schaden dich mit Hingabe füllt. Hast du genug Hingabe, entfesselst du eine Schockwelle, die magischen Schaden verursacht und Gegner mit wenig Leben exekutiert.",
+        "Erhalte 25 % Heil- und Schildstärke plus 35 % pro 100 zusätzlicher Rüstung oder Magieresistenz.",
+        "Deine Heilungen und Schilde erhöhen außerdem 3 Sekunden lang Rüstung und Magieresistenz des Ziels um 30 bis 60.",
+        "Erhalte die Schlüsselrunen Nachbeben und Gletscherverstärkung. Nachbeben: Nachdem du einen gegnerischen Champion bewegungsunfähig gemacht hast, erhältst du Verteidigung und fügst danach in deiner Umgebung einen Ausbruch magischen Schadens zu. Gletscherverstärkung: Wenn du einen gegnerischen Champion bewegungsunfähig machst, entstehen 3 Gletscherstrahlen, die Gegner in der Nähe verlangsamen und ihren Schaden an deinen Verbündeten verringern."
       ]
     },
     "el": {
-      "title": "Συγχρονισμένη Βουτιά στην Άβυσσο",
-      "why": "Ο Ταμ Κεντς παρατάει το tanking και γίνεται υποβρύχιο: η Βουτιά στην Άβυσσο γυρίζει τόσο γρήγορα που περνάει τη μισή μάχη υπόγεια και βγαίνει κάτω από την εχθρική ομάδα με έναν συμπαίκτη στην κοιλιά του.",
-      "play": "Πρώτα max το W: η επιστροφή φτάνει μόνο στο μισό στο επίπεδο 5. Καταβρόχθισε έναν συμπαίκτη, βούτα στα πίσω των αντιπάλων, φτύσ' τον και συνέχισε να βουτάς σε όποιον πετύχεις.",
-      "tagline": "Βουτάει, βγαίνει κάτω από όλη την ομάδα σου και έφερε και παρέα",
+      "title": "Πρισματικό Φράγμα, οι μπαταρίες δεν περιλαμβάνονται",
+      "why": "Η Λουξ αφήνει το λέιζερ και γίνεται ένα παιχνίδι που περπατάει και δουλεύει με συμπαίκτες: η ικανότητα «Πρισματικό Φράγμα» ευλογεί τους συμμάχους, τα χτυπήματά τους φορτίζουν ένα τεράστιο ωστικό κύμα και η δική της Πανοπλία αποφασίζει πόση Ζωή θα σβήσει.",
+      "play": "Μεγιστοποίησε το W, στάσου στη μέση της ομάδας και πέτα το ραβδί μέσα από όλους μόλις είναι έτοιμο. Όταν η φόρτιση πλησιάσει το 50, πέτυχε με «Δεσμά Φωτός» ώστε το κύμα να σκάσει όσο το «Αδιαπέραστο Εμπόδιο» σε κάνει πιο ανθεκτικό από ποτέ.",
+      "tagline": "Η Λουξ με πλήρη πανοπλία, τροφοδοτείται αποκλειστικά από τους συμπαίκτες της",
       "how": [
         [
-          "Βουτιά στην Άβυσσο",
-          "Μια κολύμβηση 1.35 δευτερολέπτων που εκτοξεύει στον αέρα όλους εκεί που βγαίνει. Αν χτυπήσει ήρωα, επιστρέφει το μισό Χρόνο Επαναφοράς στο επίπεδο 5, και ένας Καταβροχθισμένος σύμμαχος κάνει παρέα."
+          "Πρισματικό Φράγμα",
+          "Το ραβδί δίνει ασπίδα σε κάθε σύμμαχο που διαπερνά στον πηγαιμό και άλλη μία στον γυρισμό, άρα μία καλή βολή ευλογεί τους πάντες. Στο επίπεδο 5 με 25 Επιτάχυνση Ικανοτήτων είναι έτοιμο κάθε 8 δευτερόλεπτα, ακριβώς όσο κρατάει μια ευλογία."
         ],
         [
           "Ενισχύσεις",
-          "Η Εφορμώντας δίνει στη βουτιά 175 Επιτάχυνση Ικανοτήτων και το Ψωμί με Μαρμελάδα άλλες 100, οπότε με αντικείμενα ο Χρόνος Επαναφοράς των 17 δευτερολέπτων πέφτει στα 3.5 περίπου πριν η επιστροφή τον μισώσει. Η Υπέρτατη Αφύπνιση τον μηδενίζει κάθε φορά που καταβροχθίζει, και οι Ανελέητες Σφαλιάρες μετατρέπουν κάθε εκτίναξη στον αέρα σε Προσαρμοστική Δύναμη που στοιβάζεται επ' άπειρον."
+          "Το «Αντλώντας Δύναμη από τους Πιστούς» εξαπολύει ωστικό κύμα μόλις οι ευλογημένοι σύμμαχοι χτυπήσουν αντίπαλους Ήρωες 50 φορές και εκτελεί όποιον έχει μείνει κάτω από το ένα τέταρτο της Δύναμης Θεραπείας και Ασπίδας της. Το «Πρωτεϊνούχο Ρόφημα» δίνει 35% αυτής της δύναμης για κάθε 100 μπόνους Πανοπλία ή Αντίσταση Μαγείας, και τα «Ευλογία του Γητευτή των Ανέμων» και «Αδιαπέραστο Εμπόδιο» προσθέτουν κι άλλο και από τα δύο."
         ],
         [
           "Αντικείμενα",
-          "Κάθε βουτιά κοστίζει Μάνα, οπότε η Προστασία των Σεραφείμ, η Κακοήθεια και ο Πυρσός Μαύρου Πυρός είναι η φιάλη οξυγόνου. Η Κοσμική Ενέργεια, το Άνθος της Κρύπτης και οι Ιόνιες Μπότες της Διαύγειας προσθέτουν την υπόλοιπη Επιτάχυνση Ικανοτήτων."
+          "Έξι αντικείμενα για τανκ, μηδέν Δύναμη Ικανοτήτων και καθόλου μπότες. Όταν τα «Τζακ'Σο, Ο Πολυμορφικός» και «Δύναμη της Φύσης» δουλεύουν στο φουλ, το κύμα εκτελεί κάτω από περίπου 60% Ζωή. Τα «Παγωμένη Καρδιά» και «Έμβλημα των Σιδηρών Σολάρι» φέρνουν την Επιτάχυνση Ικανοτήτων, και το «Έμβλημα των Σιδηρών Σολάρι» δίνει ασπίδα και στην ομάδα."
         ]
       ],
       "augments": [
-        "Οι ικανότητές σου με εφόρμηση, άλμα, αναλαμπή ή τηλεμεταφορά κερδίζουν 175 Επιτάχυνση Ικανοτήτων.",
-        "Το W σου παίρνει 100 Επιτάχυνση Ικανοτήτων.",
-        "Αποκτάτε 30 Επιτάχυνση Υπέρτατης Ικανότητας. Αφού χρησιμοποιήσετε την Υπέρτατη Ικανότητά σας, ανανεώνετε τις βασικές ικανότητές σας και αποκτάτε 300 Επιτάχυνση βασικών ικανοτήτων για 15 δευτ. (Χρόνος Επαναφόρτισης: 20 δευτ.)",
-        "Κάθε φορά που ακινητοποιείς ή καθηλώνεις έναν αντίπαλο, κερδίζεις μια στοίβα που δίνει 10 Προσαρμοστική Δύναμη. Χάνεις το 50% των στοιβών όταν πεθαίνεις."
+        "Η θεραπεία ή η ασπίδα σε συμμάχους τους ευλογεί, και η ζημιά τους σε γεμίζει αφοσίωση. Όταν έχεις αρκετή αφοσίωση, απελευθερώνεις ένα ωστικό κύμα που προκαλεί μαγική ζημιά και εκτελεί εχθρούς με χαμηλή Ζωή.",
+        "Παίρνεις 25% Δύναμη Θεραπείας και Ασπίδας, συν 35% για κάθε 100 μπόνους Πανοπλία ή Αντίσταση Μαγείας.",
+        "Οι θεραπείες και οι ασπίδες σου αυξάνουν επίσης την Πανοπλία και την Αντίσταση Μαγείας του στόχου κατά 30 έως 60 για 3 δευτερόλεπτα.",
+        "Κερδίζεις τους Βασικούς Ρούνους Μετασεισμός και Παγετώδης Ενίσχυση. Μετασεισμός: Αφού ακινητοποιήσεις έναν αντίπαλο ήρωα, κερδίζεις άμυνες και μετά προκαλείς μια έκρηξη μαγικής ζημιάς γύρω σου. Παγετώδης Ενίσχυση: Η ακινητοποίηση ενός αντίπαλου ήρωα δημιουργεί 3 παγετώδεις ακτίνες που επιβραδύνουν τους κοντινούς αντιπάλους και μειώνουν τη ζημιά τους στους συμμάχους σου."
       ]
     },
     "es-MX": {
-      "title": "Clavados sincronizados: Inmersión Abisal",
-      "why": "Tahm Kench deja de tanquear y se vuelve submarino: Inmersión Abisal regresa tan rápido que pasa casi toda la pelea bajo tierra, saliendo debajo del equipo enemigo con un aliado en la panza.",
-      "play": "Primero sube la W al máximo: el reembolso solo llega a la mitad en el rango 5. Devora a un aliado, sumérgete en su retaguardia, escúpelo y sigue sumergiéndote en quien puedas pegarle.",
-      "tagline": "Se hunde, sale debajo de todo tu equipo y trajo un amigo",
+      "title": "Barrera Prismática, pilas no incluidas",
+      "why": "Lux guarda el láser y se vuelve un juguete andante que funciona con compañeros: Barrera Prismática bendice a sus aliados, sus golpes cargan una onda expansiva gigante y su propia armadura decide cuánta vida borra.",
+      "play": "Sube la W al máximo, quédate en medio de tu equipo y lanza la varita a través de todos en cuanto esté lista. Cuando la carga se acerque a 50, acierta Hechizo Luminoso para que la onda expansiva salga mientras Infranqueable te tiene en tu punto más resistente.",
+      "tagline": "Lux con armadura completa, alimentada solo por sus compañeros",
       "how": [
         [
-          "Inmersión Abisal",
-          "Un nado de 1.35 segundos que lanza por los aires a todos donde sale. Pegarle a un campeón reembolsa la mitad del enfriamiento en el rango 5, y un aliado Devorado se va de aventón."
+          "Barrera Prismática",
+          "La varita le da un escudo a cada aliado que atraviesa de ida y otra vez de regreso, así que un buen lanzamiento bendice a todos. En rango 5 con 25 de aceleración de habilidad está lista cada 8 segundos, justo lo que dura una bendición."
         ],
         [
           "Aumentos",
-          "Destellante le da a la inmersión 175 de aceleración de habilidad y Pan y mermelada 100 más, así que con objetos un enfriamiento de 17 segundos baja a unos 3.5 antes de que el reembolso lo parta a la mitad. Despertar Definitivo lo reinicia cada vez que Devora, y A Bofetadas convierte cada lanzamiento por los aires en fuerza adaptable que se acumula sin límite."
+          "Poder de los Seguidores lanza una onda expansiva cuando los aliados bendecidos golpearon 50 veces a campeones enemigos, y ejecuta a quien quede por debajo de un cuarto de su poder de curación y escudo. Batido de Proteínas da 35% de ese poder por cada 100 de armadura o resistencia mágica adicional, y Bendición del Portavientos e Infranqueable suman todavía más de ambas."
         ],
         [
           "Objetos",
-          "Cada inmersión cuesta maná, así que Abrazo del Serafín, Maldad y Antorcha de Fuegoscuro son el tanque de oxígeno. Impulso Cósmico, Criptorretoño y Botas Jonias de la Lucidez aportan el resto de la aceleración de habilidad."
+          "Seis objetos de tanque, cero poder de habilidad y nada de botas. Con Jak'Sho, el Proteico y Fuerza de la Naturaleza al máximo, la onda expansiva ejecuta por debajo de un 60% de vida, más o menos. Corazón de Hielo y Relicario de los Solari de Hierro dan la aceleración de habilidad, y Relicario de los Solari de Hierro también le da escudo al equipo."
         ]
       ],
       "augments": [
-        "Tus habilidades de embestida, salto, parpadeo o teletransportación obtienen 175 de aceleración de habilidad.",
-        "Tu W obtiene 100 de Velocidad de habilidades.",
-        "Obtienes 30 de velocidad de habilidades definitivas. Después de usar tu definitiva, se reinician tus habilidades básicas y obtienes 300 de velocidad de habilidades básicas por 15 s. (20 s de enfriamiento)",
-        "Cada vez que inmovilizas o dejas en el suelo a un enemigo, obtienes una acumulación que otorga 10 de fuerza adaptable. Pierdes el 50 % de las acumulaciones al morir."
+        "Curar o dar escudo a tus aliados los bendice, y su daño te llena de devoción. Cuando tienes suficiente devoción, liberas una onda expansiva que inflige daño mágico y ejecuta a los enemigos con poca vida.",
+        "Obtén 25% de poder de curación y escudo, más 35% por cada 100 de armadura o resistencia mágica adicional.",
+        "Tus curaciones y escudos también aumentan la armadura y la resistencia mágica del objetivo entre 30 y 60 por 3 segundos.",
+        "Obtienes las runas clave Réplica y Aumento glacial. Réplica: después de inmovilizar a un campeón enemigo, ganas defensas y luego infliges una explosión de daño mágico a tu alrededor. Aumento glacial: inmovilizar a un campeón enemigo genera 3 rayos glaciales que ralentizan a los enemigos cercanos y reducen el daño que les hacen a tus aliados."
       ]
     },
     "es": {
-      "title": "Saltos sincronizados: Inmersión abisal",
-      "why": "Tahm Kench deja de tanquear y se hace submarino: Inmersión abisal vuelve tan rápido que se pasa casi toda la pelea bajo tierra, y aparece debajo del equipo enemigo con un aliado en la barriga.",
-      "play": "Sube primero la W: el reembolso solo llega a la mitad en el rango 5. Devora a un aliado, sumérgete en su retaguardia, escúpelo y sigue sumergiéndote en cualquiera a quien puedas alcanzar.",
-      "tagline": "Se sumerge, sale justo debajo de todo tu equipo y se ha traído a un colega",
+      "title": "Barrera prismática, pilas no incluidas",
+      "why": "Lux guarda el láser y se convierte en un juguete andante que funciona con compañeros: Barrera prismática bendice a sus aliados, sus golpes cargan una onda expansiva gigante y su propia armadura decide cuánta vida borra.",
+      "play": "Sube la W al máximo, quédate en medio de tu equipo y lanza la varita a través de todos en cuanto esté lista. Cuando la carga se acerque a 50, acierta Enlace de luz para que la onda expansiva salte mientras Intransitable te tiene en tu punto más resistente.",
+      "tagline": "Lux con armadura completa, alimentada solo por sus compañeros",
       "how": [
         [
-          "Inmersión abisal",
-          "Una nadada de 1.35 segundos que lanza por los aires a todos donde emerge. Alcanzar a un campeón reembolsa la mitad del enfriamiento en el rango 5, y un aliado devorado se sube al viaje."
+          "Barrera prismática",
+          "La varita da un escudo a cada aliado que atraviesa a la ida y otra vez a la vuelta, así que un buen lanzamiento bendice a todos. Al rango 5 con 25 de velocidad de habilidades está lista cada 8 segundos, justo lo que dura una bendición."
         ],
         [
           "Aumentos",
-          "Deslizamiento da a la inmersión 175 de velocidad de habilidades y Pan con tomate 100 más, así que con objetos un enfriamiento de 17 segundos baja a unos 3.5 antes de que el reembolso lo parta por la mitad. Despertar definitivo lo reinicia cada vez que devora, y A cachetazo limpio convierte cada lanzamiento por los aires en fuerza adaptable que se acumula sin límite."
+          "El poder de la fe lanza una onda expansiva cuando los aliados bendecidos han golpeado 50 veces a campeones enemigos, y ejecuta a quien quede por debajo de un cuarto de su poder de curación y escudo. Batido de proteína da un 35 % de ese poder por cada 100 de armadura o resistencia mágica adicional, y Bendición de hablavientos e Intransitable suman todavía más de ambas."
         ],
         [
           "Objetos",
-          "Cada inmersión gasta maná, así que Abrazo del serafín, Malignidad y Antorcha de fuego negro son la botella de oxígeno. Impulso cósmico, Florescencia sepulcral y Botas jonias de la lucidez aportan el resto de velocidad de habilidades."
+          "Seis objetos de tanque, cero poder de habilidad y nada de botas. Con Jak'Sho el Proteico y Fuerza de la naturaleza a tope, la onda expansiva ejecuta por debajo de un 60 % de vida, más o menos. Corazón de hielo y Medallón de los Solari de Hierro aportan la velocidad de habilidades, y Medallón de los Solari de Hierro también da escudo al equipo."
         ]
       ],
       "augments": [
-        "Tus habilidades de embestida, salto, parpadeo o teletransporte obtienen 175 de velocidad de habilidades.",
-        "Tu W obtiene 100 de velocidad de habilidades.",
-        "Obtienes 30 de velocidad de habilidades definitivas. Tras usar tu definitiva, se reinician tus habilidades básicas y obtienes 300 de velocidad de habilidades básicas durante 15 s. (20 s de enfriamiento)",
-        "Cada vez que inmovilizas o inmovilizas en el suelo a un enemigo, obtienes una acumulación que otorga 10 de fuerza adaptable. Pierdes el 50 % de las acumulaciones al morir."
+        "Curar o proteger con escudo a tus aliados los bendice, y su daño te llena de devoción. Cuando tienes suficiente devoción, liberas una onda expansiva que inflige daño mágico y ejecuta a los enemigos con poca vida.",
+        "Obtén un 25 % de poder de curación y escudo, más un 35 % por cada 100 de armadura o resistencia mágica adicional.",
+        "Tus curaciones y escudos también aumentan la armadura y la resistencia mágica del objetivo entre 30 y 60 durante 3 segundos.",
+        "Obtienes las runas clave Réplica y Aumento glacial. Réplica: tras inmovilizar a un campeón enemigo, ganas defensas y luego infliges una explosión de daño mágico a tu alrededor. Aumento glacial: inmovilizar a un campeón enemigo genera 3 rayos glaciales que ralentizan a los enemigos cercanos y reducen el daño que hacen a tus aliados."
       ]
     },
     "fr": {
-      "title": "Plongeon synchronisé : Plongée abyssale",
-      "why": "Tahm Kench arrête de tanker et devient sous-marin : Plongée abyssale revient si vite qu'il passe presque tout le combat sous terre, avant de resurgir sous l'équipe ennemie avec un coéquipier dans le ventre.",
-      "play": "Monte d'abord le W : le remboursement n'atteint la moitié qu'au rang 5. Dévore un allié, plonge dans leur backline, recrache-le et continue de plonger sur tout ce que tu peux toucher.",
-      "tagline": "Il plonge, ressurgit sous toute votre équipe, et il a ramené un copain",
+      "title": "Barrière prismatique, piles non incluses",
+      "why": "Lux range le laser et devient un jouet ambulant qui marche aux coéquipiers : Barrière prismatique bénit ses alliés, leurs coups chargent une onde de choc géante, et sa propre armure décide combien de PV elle efface.",
+      "play": "Montez le W au max, restez au milieu de l'équipe et lancez la baguette à travers tout le monde dès qu'elle est prête. Quand la charge approche de 50, touchez avec Entrave de lumière pour que l'onde de choc parte pendant que Après-glacial vous rend le plus résistant possible.",
+      "tagline": "Lux en armure complète, alimentée uniquement par ses coéquipiers",
       "how": [
         [
-          "Plongée abyssale",
-          "Une nage de 1.35 seconde qui projette en l'air tous ceux à l'endroit où il émerge. Toucher un champion rembourse la moitié du délai de récupération au rang 5, et un allié dévoré fait le trajet avec lui."
+          "Barrière prismatique",
+          "La baguette protège chaque allié qu'elle traverse à l'aller, puis encore au retour, donc un bon lancer bénit tout le monde. Au rang 5 avec 25 d'accélération de compétence, elle est prête toutes les 8 secondes, exactement la durée d'une bénédiction."
         ],
         [
           "Augments",
-          "Ruée des braves donne 175 d'accélération de compétence à la plongée et Maîtrise du Z 100 de plus, donc avec les objets un délai de 17 secondes tombe à environ 3.5 avant que le remboursement ne le divise par deux. Éveil ultime le réinitialise à chaque Dévoration, et Immobilisations en puissance transforme chaque projection en force adaptative qui se cumule à l'infini."
+          "Dévotion déclenche une onde de choc quand les alliés bénis ont touché des champions ennemis 50 fois, et exécute ceux qui restent sous un quart de sa puissance des soins et boucliers. Boisson énergisante en donne 35% par tranche de 100 d'armure ou de résistance magique bonus, et Bénédiction de l'aéromancien et Après-glacial en rajoutent une couche."
         ],
         [
           "Objets",
-          "Chaque plongée coûte du mana, donc Étreinte du séraphin, Malfaisance et Torche noire sont la bouteille d'oxygène. Volonté cosmique, Fleur de crypte et Bottes de lucidité apportent le reste de l'accélération de compétence."
+          "Six objets de tank, zéro puissance et pas de bottes. Une fois Jak'Sho, le Protéiforme et Force de la nature à plein régime, l'onde de choc exécute sous environ 60% des PV. Cœur gelé et Médaillon de l'Iron Solari apportent l'accélération de compétence, et Médaillon de l'Iron Solari protège aussi l'équipe."
         ]
       ],
       "augments": [
-        "Vos compétences de ruée, de bond, de clignotement ou de téléportation gagnent 175 d'accélération de compétence.",
-        "Ton W gagne 100 d'accélération de compétence.",
-        "Gagnez 30 d'accélération de compétence ultime. Après avoir utilisé votre ultime, vos compétences de base sont réinitialisées et vous gagnez 300 d'accélération de compétence de base pendant 15 s. (20 s de délai de récupération)",
-        "Chaque fois que vous immobilisez ou clouez au sol un ennemi, gagnez une charge qui octroie 10 de force adaptative. Vous perdez 50 % des charges en mourant."
+        "Soigner ou protéger des alliés les bénit : leurs dégâts vous remplissent de dévotion. Quand vous avez assez de dévotion, vous libérez une onde de choc qui inflige des dégâts magiques et exécute les ennemis à faibles PV.",
+        "Gagne 25% de puissance des soins et boucliers, plus 35% par tranche de 100 d'armure ou de résistance magique bonus.",
+        "Vos soins et boucliers augmentent aussi l'armure et la résistance magique de la cible de 30 à 60 pendant 3 secondes.",
+        "Obtenez les runes clés Répercussion et Augmentation glaciale. Répercussion : après avoir immobilisé un champion ennemi, gagnez des défenses puis infligez une explosion de dégâts magiques autour de vous. Augmentation glaciale : immobiliser un champion ennemi crée 3 rayons glaciaux qui ralentissent les ennemis proches et réduisent leurs dégâts contre vos alliés."
       ]
     },
     "hu": {
-      "title": "Szinkron Mélységi merülés",
-      "why": "Tahm Kench felhagy a tankolással, és tengeralattjáróvá válik: a Mélységi merülés olyan gyorsan újratöltődik, hogy a harc nagy részét a föld alatt tölti, majd az ellenséges csapat alatt bukkan fel, a hasában egy csapattárssal.",
-      "play": "Először a W-t maxold: a visszatérítés csak az 5. szinten éri el a felet. Falj fel egy csapattársat, merülj az ellenséges hátsó sorba, köpd ki, és merülj tovább mindenkire, akit csak elérsz.",
-      "tagline": "Lemerül, a ti egész csapatotok alatt bukkan fel, és hozott magával egy haverot",
+      "title": "Spektrumpajzs, az elem nem tartozék",
+      "why": "Lux elteszi a lézert, és csapattárssal működő két lábon járó játékká válik: a(z) „Spektrumpajzs” megáldja a szövetségeseit, az ő találataik feltöltenek egy óriási lökéshullámot, és Lux saját páncélja dönti el, mennyi életerőt töröl.",
+      "play": "Maxold a W-t, állj a csapat közepére, és dobd át a pálcát mindenkin, amint kész. Amikor a töltés közelít az 50-hez, találj be ezzel: „Fénycsapda”, hogy a lökéshullám akkor süljön el, amikor a(z) „Áthághatatlan” miatt a legszívósabb vagy.",
+      "tagline": "Lux teljes páncélban, kizárólag csapattársakkal működik",
       "how": [
         [
-          "Mélységi merülés",
-          "1,35 másodperces úszás, ami mindenkit feldob, ahol felbukkan. Ha bajnokot talál el, az 5. szinten a töltési idő felét visszaadja, és a felfalt szövetséges is utazik vele."
+          "Spektrumpajzs",
+          "A pálca minden szövetségesnek pajzsot ad, akin áthalad, visszafelé pedig még egyszer, így egy jó dobás mindenkit megáld. 5. szinten 25 képességgyorsítással 8 másodpercenként kész, pontosan addig tart egy áldás is."
         ],
         [
           "Bővítések",
-          "A Rámenős 175 képességgyorsítást ad a merülésnek, a Lekváros kenyér pedig további 100-at, így itemekkel a 17 másodperces töltési idő nagyjából 3,5-re csökken, mielőtt a visszatérítés megfelezi. A Végső ébredés minden Lakománál visszaállítja, a Pofozkodás pedig minden feldobást adaptív erővé alakít, ami örökre halmozódik."
+          "A(z) „Felemelő hit” lökéshullámot indít, amint a megáldott szövetségesek 50-szer eltalálták az ellenséges hősöket, és kivégzi azt, akinek az életereje a gyógyítás- és pajzserő negyede alatt van. A(z) „Fehérjeital” ebből 35%-ot ad minden 100 bónusz páncél vagy varázsellenállás után, a(z) „A szélharcos áldása” és a(z) „Áthághatatlan” pedig mindkettőből rátesz még."
         ],
         [
           "Tárgyak",
-          "Minden merülés manába kerül, így A szeráf ölelése, a Rosszindulat és a Fekete fáklya a légzőpalack. A Kozmikus hajtómű, a Kriptavirág és az Ioniai fénycipő hozza a többi képességgyorsítást."
+          "Hat tanktárgy, nulla képességerő és semmi csizma. Ha a(z) „Jak'Sho, a váltakozó” és a(z) „A természet ereje” teljes gőzzel megy, a lökéshullám nagyjából 60% életerő alatt végez ki. A képességgyorsítást a(z) „Fagyos szív” és a(z) „Az iron solarik medálja” adja, az utóbbi a csapatnak is pajzsot ad."
         ]
       ],
       "augments": [
-        "A rohanó, ugró, villanó vagy teleportáló képességeid 175 képességgyorsítást kapnak.",
-        "A W-d 100 képességgyorsítást kap.",
-        "30 végsőképesség-gyorsítást kapsz. A végső képességed használata után minden alapképességed töltési ideje visszaáll, és 15 másodpercre 300 alapképesség-gyorsítást kapsz. (20 mp. töltési idő)",
-        "Valahányszor mozgásképtelenné teszel vagy földhöz szegezel egy ellenfelet, kapsz egy töltetet, amely 10 adaptív erőt ad. Halálkor a töltetek 50%-át elveszíted."
+        "A szövetségesek gyógyítása vagy pajzzsal védése megáldja őket, így sebzésük odaadással tölt fel. Ha elég odaadást gyűjtöttél, lökéshullámot szabadítasz fel, ami mágikus sebzést okoz, és kivégzi az alacsony életerejű ellenfeleket.",
+        "25% gyógyítás- és pajzserőt kapsz, plusz 35%-ot minden 100 bónusz páncél vagy varázsellenállás után.",
+        "A gyógyításaid és pajzsaid 3 másodpercre 30-60 ponttal a célpont páncélját és varázsellenállását is növelik.",
+        "Megkapod az Utórezgés és a Jeges felerősítés kulcsrúnát. Utórezgés: miután mozgásképtelenné tettél egy ellenséges hőst, védelmet kapsz, majd mágikus sebzést okozó robbanást váltasz ki magad körül. Jeges felerősítés: ha mozgásképtelenné teszel egy ellenséges hőst, 3 jeges sugár jön létre, amelyek lelassítják a közeli ellenfeleket, és csökkentik a szövetségeseidnek okozott sebzésüket."
       ]
     },
     "id": {
-      "title": "Synchronized Abyssal Diving",
-      "why": "Tahm Kench berhenti jadi tank dan berubah jadi kapal selam: Abyssal Dive balik begitu cepat sampai dia menghabiskan sebagian besar fight di bawah tanah, muncul di bawah tim musuh dengan teammate di dalam perutnya.",
-      "play": "Max W duluan: refund-nya baru mencapai setengah di rank 5. Devour teammate, dive ke backline musuh, muntahkan mereka, lalu terus dive ke siapa pun yang bisa kena.",
-      "tagline": "Dia masuk ke bawah tanah, muncul tepat di bawah seluruh timmu, dan bawa teman",
+      "title": "Prismatic Barrier, Baterai Tidak Termasuk",
+      "why": "Lux menyimpan lasernya dan jadi mainan berjalan bertenaga rekan tim: Prismatic Barrier memberkati sekutunya, hit mereka mengisi shockwave raksasa, dan Armor miliknya sendiri menentukan seberapa banyak Health yang dihapus.",
+      "play": "Maksimalkan W, berdiri di tengah tim, dan lempar tongkatnya menembus semua orang begitu siap. Saat isinya mendekati 50, kenai Light Binding supaya shockwave meledak ketika Impassable bikin kamu paling keras.",
+      "tagline": "Lux pakai zirah lengkap, tenaganya murni dari rekan tim",
       "how": [
         [
-          "Abyssal Dive",
-          "Berenang 1,35 detik yang melempar ke udara semua orang di tempat dia muncul. Kena champion me-refund setengah cooldown di rank 5, dan ally yang di-Devour ikut terbawa."
+          "Prismatic Barrier",
+          "Tongkatnya memberi shield ke setiap sekutu yang dilewati saat pergi dan sekali lagi saat kembali, jadi satu lemparan bagus memberkati semuanya. Di rank 5 dengan 25 Ability Haste, skill ini siap tiap 8 detik, persis selama durasi berkatnya."
         ],
         [
           "Augment",
-          "Dashing memberi dive 175 Ability Haste dan Bread And Jam 100 lagi, jadi dengan item cooldown 17 detik turun jadi sekitar 3,5 sebelum refund memotongnya setengah. Ultimate Awakening me-reset-nya setiap kali dia Devour, dan Slap Around mengubah tiap knock-up jadi Adaptive Force yang menumpuk tanpa batas."
+          "Empowered By The Faithful menembakkan shockwave setelah sekutu yang diberkati mengenai champion musuh 50 kali, dan mengeksekusi siapa pun yang Health-nya di bawah seperempat Heal and Shield Power miliknya. Protein Shake memberi 35% dari power itu per 100 bonus Armor atau Magic Resist, lalu Windspeaker's Blessing dan Impassable menambah lagi keduanya."
         ],
         [
           "Item",
-          "Setiap dive memakan mana, jadi Seraph's Embrace, Malignance, dan Blackfire Torch adalah tabung oksigennya. Cosmic Drive, Cryptbloom, dan Ionian Boots of Lucidity menambah sisa Ability Haste."
+          "Enam item tank, nol Ability Power, dan tanpa sepatu. Begitu Jak'Sho, The Protean dan Force of Nature aktif penuh, shockwave mengeksekusi di bawah sekitar 60% Health. Frozen Heart dan Locket of the Iron Solari membawa Ability Haste, dan Locket of the Iron Solari juga memberi shield ke tim."
         ]
       ],
       "augments": [
-        "Ability dash, leap, blink, atau teleport kamu mendapat 175 Ability Haste.",
-        "W-mu mendapat 100 Ability Haste.",
-        "Dapatkan 30 Ultimate Ability Haste. Setelah memakai Ultimate, segarkan ability dasarmu dan dapatkan 300 Ability Haste dasar selama 15 detik. (Cooldown 20 detik)",
-        "Setiap kali kamu meng-Immobilize atau meng-Ground musuh, dapatkan stack yang memberi 10 Adaptive Force. Kehilangan 50% stack saat mati."
+        "Heal atau shield ke ally akan memberkati mereka, dan damage mereka mengisi devosimu. Saat devosi cukup, lepaskan gelombang kejut yang memberi magic damage dan mengeksekusi musuh dengan Health rendah.",
+        "Dapatkan 25% Heal and Shield Power, plus 35% per 100 bonus Armor atau Magic Resist.",
+        "Heal dan shield kamu juga menambah Armor dan Magic Resist target sebanyak 30 sampai 60 selama 3 detik.",
+        "Dapatkan Keystone Rune Aftershock dan Glacial Augment. Aftershock: Setelah meng-Immobilize champion musuh, dapatkan pertahanan lalu beri ledakan magic damage di sekitarmu. Glacial Augment: Meng-Immobilize champion musuh memunculkan 3 sinar es yang memberi Slow ke musuh di sekitar dan mengurangi damage mereka ke sekutumu."
       ]
     },
     "it": {
-      "title": "Tuffi sincronizzati nell'abisso",
-      "why": "Tahm Kench smette di fare il tank e diventa un sommergibile: Tuffo nell'abisso torna così in fretta che passa quasi tutto lo scontro sottoterra, spuntando sotto la squadra nemica con un alleato nella pancia.",
-      "play": "Prima W al massimo: il rimborso arriva a metà solo al rango 5. Divora un alleato, tuffati sulla backline nemica, sputalo fuori e continua a tuffarti su chiunque tu riesca a colpire.",
-      "tagline": "Si immerge, spunta sotto tutta la tua squadra e si è portato un amico",
+      "title": "Barriera prismatica, batterie non incluse",
+      "why": "Lux mette via il laser e diventa un giocattolo ambulante che va a compagni di squadra: Barriera prismatica benedice gli alleati, i loro colpi caricano un'onda d'urto gigante e la sua armatura decide quanta salute cancella.",
+      "play": "Massimizza la W, stai in mezzo alla squadra e lancia la bacchetta attraverso tutti appena è pronta. Quando la carica si avvicina a 50, metti a segno Prigione luminosa così l'onda d'urto parte mentre Invalicabile ti rende più resistente che mai.",
+      "tagline": "Lux in armatura completa, alimentata solo dai suoi compagni",
       "how": [
         [
-          "Tuffo nell'abisso",
-          "Una nuotata di 1,35 secondi che lancia in aria tutti dove emerge. Colpire un campione rimborsa metà del tempo di recupero al rango 5, e un alleato Divorato viene trasportato insieme a lui."
+          "Barriera prismatica",
+          "La bacchetta dà uno scudo a ogni alleato che attraversa all'andata e di nuovo al ritorno, quindi un buon lancio benedice tutti. Al grado 5 con 25 di velocità abilità è pronta ogni 8 secondi, esattamente quanto dura una benedizione."
         ],
         [
           "Potenziamenti",
-          "Impetuoso dà al tuffo 175 di velocità abilità e Pane e marmellata altri 100, quindi con gli oggetti un tempo di recupero di 17 secondi scende a circa 3,5 prima che il rimborso lo dimezzi. Risveglio supremo lo azzera ogni volta che Divora, e Sberle trasforma ogni lancio in aria in forza adattiva che si accumula all'infinito."
+          "Con la forza dei fedeli scatena un'onda d'urto quando gli alleati benedetti hanno colpito i campioni nemici 50 volte e giustizia chi resta sotto un quarto del suo potere di cure e scudi. Frullato proteico ne dà il 35% ogni 100 di armatura o resistenza magica bonus, e Benedizione del cantore del vento e Invalicabile ne aggiungono ancora di entrambe."
         ],
         [
           "Oggetti",
-          "Ogni tuffo costa mana, quindi Abbraccio serafico, Malignità e Torcia del fuoco tetro sono la bombola d'aria. Spirito cosmico, Bocciolo della cripta e Stivali dell'acume di Ionia aggiungono il resto della velocità abilità."
+          "Sei oggetti da tank, zero potere magico e niente stivali. Con Jak'Sho, il Mutevole e Forza della natura a pieno regime, l'onda d'urto giustizia sotto circa il 60% di salute. Fulcro dei geli e Medaglione dei Solari di ferro danno la velocità abilità, e Medaglione dei Solari di ferro protegge anche la squadra."
         ]
       ],
       "augments": [
-        "Le tue abilità di scatto, balzo, blink o teletrasporto ottengono 175 di velocità abilità.",
-        "La tua W ottiene 100 di velocità abilità.",
-        "Ottieni 30 di velocità abilità suprema. Dopo aver usato la tua suprema, le tue abilità base vengono ripristinate e ottieni 300 di velocità abilità base per 15 s. (20 s di ricarica)",
-        "Ogni volta che immobilizzi o blocchi a terra un nemico, ottieni una carica che conferisce 10 forza adattiva. Perdi il 50% delle cariche alla morte."
+        "Curare o proteggere con uno scudo gli alleati li benedice, e i loro danni ti riempiono di devozione. Quando hai abbastanza devozione, scateni un'onda d'urto che infligge danni magici e giustizia i nemici con poca salute.",
+        "Ottieni il 25% di potere di cure e scudi, più il 35% ogni 100 di armatura o resistenza magica bonus.",
+        "Le tue cure e i tuoi scudi aumentano anche l'armatura e la resistenza magica del bersaglio da 30 a 60 per 3 secondi.",
+        "Ottieni le rune chiave Scossa di assestamento e Potenziamento glaciale. Scossa di assestamento: dopo aver immobilizzato un campione nemico, ottieni difese e poi infliggi un'esplosione di danni magici intorno a te. Potenziamento glaciale: immobilizzare un campione nemico genera 3 raggi glaciali che rallentano i nemici vicini e riducono i loro danni ai tuoi alleati."
       ]
     },
     "ja": {
-      "title": "シンクロ川潜り",
-      "why": "タム・ケンチはタンクをやめて潜水艦になる。川潜りの再使用がとにかく速くて、戦闘のほとんどを地中で過ごし、味方を腹に入れたまま敵チームの真下から飛び出してくる。",
-      "play": "まずWを最優先。リファンドは5レベルでやっと半分になる。味方を丸呑みして敵のバックラインに潜り、吐き出して、当てられる相手には潜り続けよう。",
-      "tagline": "潜って、味方全員の真下から出てきて、しかも友達連れ",
+      "title": "プリズムバリア（電池は別売り）",
+      "why": "ラックスはレーザーをしまい、味方で動く歩くおもちゃになる。プリズムバリアで味方を祝福し、その攻撃が巨大な衝撃波をチャージし、どれだけ体力を消し飛ばすかは彼女自身の防御力が決める。",
+      "play": "Wを最優先で上げ、味方の真ん中に立ち、使えるようになったらすぐ全員を貫くように杖を投げる。チャージが50に近づいたら「ライトバインド」を当て、「通行不可」で一番硬くなっている間に衝撃波を発動させよう。",
+      "tagline": "フルアーマーのラックス、動力源は味方だけ",
       "how": [
         [
-          "川潜り",
-          "1.35秒間泳いで、浮上した地点の全員をノックアップする。チャンピオンに当たるとレベル5で再使用時間の半分を返還し、丸呑みした味方も一緒に運ぶ。"
+          "プリズムバリア",
+          "杖は行きに通り抜けた味方全員にシールドを与え、帰りにもう一度与えるので、うまく投げれば一投で全員を祝福できる。ランク5でスキルヘイスト25なら8秒ごとに使え、祝福の効果時間とぴったり同じ。"
         ],
         [
           "オーグメント",
-          "疾走が川潜りにスキルヘイスト175、パンとジャムがさらに100を与えるので、アイテムがあれば17秒のクールダウンは返還で半分になる前に約3.5秒まで縮む。究極の目覚めは丸呑みするたびにリセットし、叩きまくれはノックアップのたびにアダプティブフォースに変えて、永遠に積み上がる。"
+          "「信ずる者の加護」は祝福された味方が敵チャンピオンに50回ダメージを与えると衝撃波を放ち、残り体力の割合が自分の回復・シールド効果の4分の1を下回る敵を処刑する。「プロテインシェイク」は増加物理防御または増加魔法防御100ごとにその効果を35%与え、「風詠みの祝福」と「通行不可」が両方をさらに上乗せする。"
         ],
         [
           "アイテム",
-          "潜るたびにマナを消費するので、セラフ エンブレイス、マリグナンス、黒炎のトーチが酸素ボンベ代わり。コズミック ドライブ、クリプトブルーム、アイオニア ブーツで残りのスキルヘイストを補おう。"
+          "タンクアイテム6つ、魔力ゼロ、ブーツもなし。「変幻自在のジャック＝ショー」と「自然の力」がフル稼働すれば、衝撃波は体力約60%以下を処刑する。スキルヘイストは「フローズン ハート」と「ソラリのロケット」が担当し、「ソラリのロケット」は味方全体にもシールドを配る。"
         ]
       ],
       "augments": [
-        "ダッシュ、リープ、ブリンク、テレポートのスキルにスキルヘイスト175を得る。",
-        "Wのスキルヘイストが100増加する。",
-        "アルティメットスキルヘイスト30を獲得。アルティメット使用後、通常スキルをリフレッシュし、15秒間通常スキルのスキルヘイスト300を獲得する。(クールダウン20秒)",
-        "敵にスネアまたはグラウンドを与えるたびに、10のアダプティブフォースを得るスタックを獲得する。キルされるとスタックの50%を失う。"
+        "味方を回復またはシールドで守ると祝福を与え、その味方が与えたダメージで自身に信仰が溜まる。信仰が十分に溜まると衝撃波を放って魔法ダメージを与え、体力の低い敵をキルする。",
+        "回復・シールド効果を25%得て、さらに増加物理防御または増加魔法防御100ごとに35%得る。",
+        "自分の回復とシールドは、対象の物理防御と魔法防御も3秒間30～60増加させる。",
+        "キーストーンルーンのアフターショックとグレイシャーオーグメントを獲得する。アフターショック: 敵チャンピオンを行動不能にした後、防御力を得て、その後周囲に魔法ダメージの爆発を起こす。グレイシャーオーグメント: 敵チャンピオンを行動不能にすると3本の氷の光線が発生し、周囲の敵をスロウにして味方への与ダメージを低下させる。"
       ]
     },
     "ko": {
-      "title": "싱크로나이즈드 심연 잠수",
-      "why": "탐 켄치가 탱킹을 그만두고 잠수함이 됩니다. 심연 잠수가 너무 빨리 돌아와서 교전 대부분을 땅속에서 보내다가, 아군을 배 속에 넣은 채 적 팀 한가운데서 튀어나옵니다.",
-      "play": "W부터 마스터하세요. 환급은 5레벨에서야 절반이 됩니다. 아군을 집어삼키고, 적 후열로 잠수해서 뱉어낸 다음, 맞힐 수 있는 상대에게 계속 잠수하세요.",
-      "tagline": "잠수해서 아군 전체 발밑에서 튀어나오는데, 친구까지 데려왔다",
+      "title": "프리즘 보호막 (건전지 별매)",
+      "why": "럭스가 레이저를 치워 두고 팀원으로 작동하는 걸어 다니는 장난감이 됩니다. 프리즘 보호막으로 아군을 축복하면 아군의 공격이 거대한 충격파를 충전하고, 체력을 얼마나 지울지는 럭스 자신의 방어력이 정합니다.",
+      "play": "W를 먼저 마스터하고 팀 한가운데 서서 준비될 때마다 모두를 꿰뚫도록 지팡이를 던지세요. 충전이 50에 가까워지면 빛의 속박을 맞혀서 넘을 수 없는 벽 덕분에 가장 단단할 때 충격파가 터지게 하세요.",
+      "tagline": "풀 아머를 입은 럭스, 동력은 오직 팀원",
       "how": [
         [
-          "심연 잠수",
-          "1.35초 동안 헤엄치고, 떠오른 곳의 모두를 공중에 띄웁니다. 챔피언을 맞히면 5레벨에서 재사용 대기시간의 절반을 돌려받고, 집어삼킨 아군도 함께 이동합니다."
+          "프리즘 보호막",
+          "지팡이는 날아가면서 지나친 모든 아군에게 보호막을 주고, 돌아오면서 한 번 더 줍니다. 잘 던지면 한 번에 모두를 축복합니다. 5레벨에 스킬 가속 25면 8초마다 쓸 수 있는데, 축복 지속시간과 정확히 같습니다."
         ],
         [
           "증강",
-          "돌진이 잠수에 스킬 가속 175를, 빵과 잼이 100을 더 주기 때문에, 아이템을 갖추면 17초 재사용 대기시간이 환급으로 절반이 되기 전에 약 3.5초까지 줄어듭니다. 궁극의 각성은 집어삼킬 때마다 초기화하고, 우당탕탕은 띄우기마다 적응형 능력치로 바꿔 무한히 쌓입니다."
+          "신념을 통한 강화: 축복받은 아군이 적 챔피언을 50번 맞히면 충격파를 쏘고, 남은 체력 비율이 럭스의 체력 회복 및 보호막 효과의 4분의 1보다 낮은 적을 처형합니다. 프로틴 음료: 추가 방어력이나 추가 마법 저항력 100당 그 효과를 35% 줍니다. 바람전달자의 축복, 넘을 수 없는 벽: 두 능력치를 더 얹어 줍니다."
         ],
         [
           "아이템",
-          "잠수할 때마다 마나가 들기 때문에 대천사의 포옹, 악의, 어둠불꽃 횃불이 산소통 역할을 합니다. 우주의 추진력, 무덤꽃, 명석함의 아이오니아 장화가 나머지 스킬 가속을 채워 줍니다."
+          "탱커 아이템 여섯 개, 주문력 0, 신발도 없습니다. 해신 작쇼, 대자연의 힘 효과가 최대로 돌아가면 충격파가 체력 약 60% 아래를 처형합니다. 얼어붙은 심장, 강철의 솔라리 펜던트: 스킬 가속을 담당하고, 펜던트는 팀에게 보호막도 줍니다."
         ]
       ],
       "augments": [
-        "돌진, 도약, 점멸, 순간이동 스킬이 스킬 가속 175를 얻습니다.",
-        "W의 스킬 가속이 100 증가합니다.",
-        "궁극기 스킬 가속 30을 얻는다. 궁극기를 쓴 후 기본 스킬을 초기화하고 15초 동안 기본 스킬 가속 300을 얻는다. (재사용 대기시간 20초)",
-        "적을 이동 불가 또는 속박 상태로 만들 때마다 적응형 능력치 10을 주는 중첩을 얻습니다. 사망 시 중첩의 50%를 잃습니다."
+        "아군을 회복시키거나 보호막을 씌우면 축복을 내려, 그 아군이 입힌 피해로 신앙심이 쌓입니다. 신앙심이 충분히 쌓이면 충격파를 방출해 마법 피해를 입히고 체력이 낮은 적을 처형합니다.",
+        "체력 회복 및 보호막 효과를 25% 얻고, 추가 방어력이나 추가 마법 저항력 100당 35%를 더 얻습니다.",
+        "체력 회복과 보호막이 3초 동안 대상의 방어력과 마법 저항력도 30~60 높여 줍니다.",
+        "핵심 룬 여진과 빙결 강화를 얻습니다. 여진: 적 챔피언을 이동 불가 상태로 만든 후 방어력을 얻고, 잠시 후 주변에 마법 피해 폭발을 일으킵니다. 빙결 강화: 적 챔피언을 이동 불가 상태로 만들면 빙결 광선 3개가 생겨 주변 적을 둔화시키고 아군에게 주는 피해를 줄입니다."
       ]
     },
     "pl": {
-      "title": "Synchroniczny Nur w Otchłań",
-      "why": "Tahm Kench przestaje tankować i zamienia się w łódź podwodną: Nur w Otchłań wraca tak szybko, że większość walki spędza pod ziemią, wyskakując pod wrogą drużyną z sojusznikiem w brzuchu.",
-      "play": "Najpierw maksuj W: zwrot dochodzi do połowy dopiero na 5. poziomie. Pożrej sojusznika, nurkuj w tylną linię wroga, wypluj go i nurkuj dalej w każdego, kogo trafisz.",
-      "tagline": "Znika pod ziemią, wynurza się pod całą waszą drużyną i jeszcze zabrał kumpla",
+      "title": "Pryzmatyczna Bariera, baterie sprzedawane osobno",
+      "why": "Lux odkłada laser i zmienia się w chodzącą zabawkę na sojuszników: Pryzmatyczna Bariera błogosławi drużynę, trafienia sojuszników ładują gigantyczną falę uderzeniową, a pancerz Lux decyduje, ile zdrowia ta fala skasuje.",
+      "play": "Maksuj W, stań w środku drużyny i rzucaj różdżką przez wszystkich, gdy tylko jest gotowa. Gdy ładunek zbliża się do 50, traf umiejętnością Związanie Światłem, żeby fala wystrzeliła, kiedy Nie do Przeskoczenia daje ci najwięcej wytrzymałości.",
+      "tagline": "Lux w pełnej zbroi płytowej, zasilana wyłącznie przez drużynę",
       "how": [
         [
-          "Nur w Otchłań",
-          "Pływanie trwające 1,35 sekundy, które podbija wszystkich w miejscu wynurzenia. Trafienie bohatera zwraca połowę czasu odnowienia na 5. poziomie, a pożarty sojusznik płynie razem z nim."
+          "Pryzmatyczna Bariera",
+          "Różdżka daje tarczę każdemu sojusznikowi, przez którego przeleci, a potem jeszcze raz w drodze powrotnej, więc jeden dobry rzut błogosławi wszystkich. Na 5. poziomie z 25 przyspieszenia umiejętności jest gotowa co 8 sekund, czyli dokładnie tyle, ile trwa błogosławieństwo."
         ],
         [
           "Wzmocnienia",
-          "Skoczność daje nurkowi 175 przyspieszenia umiejętności, a Bułka z Dżemem kolejne 100, więc z przedmiotami czas odnowienia 17 sekund spada do ok. 3,5, zanim zwrot go przetnie na pół. Ostateczne Przebudzenie resetuje go przy każdym Pożarciu, a Sponiewieranie zamienia każde podbicie w adaptacyjną siłę, która kumuluje się bez końca."
+          "Wzmocnienie Wiarą Wiernych wystrzeliwuje falę uderzeniową, gdy pobłogosławieni sojusznicy trafią wrogich bohaterów 50 razy, i dobija każdego, kto ma mniej zdrowia niż jedna czwarta jej siły leczenia i tarcz. Shake Proteinowy daje 35% tej siły za każde 100 dodatkowego pancerza lub odporności na magię, a Błogosławieństwo Piewcy Wiatrów i Nie do Przeskoczenia dorzucają jeszcze więcej jednego i drugiego."
         ],
         [
           "Przedmioty",
-          "Każdy nur kosztuje manę, więc Uścisk Serafina, Złowrogość i Pochodnia Mrocznego Ognia to butla z tlenem. Kosmiczny Impuls, Kryptokwiat i Ioniańskie Buty Jasności Umysłu dokładają resztę przyspieszenia umiejętności."
+          "Sześć przedmiotów dla tanka, zero mocy umiejętności i żadnych butów. Gdy Jak'Sho Zmienny i Siła Natury działają na pełnych obrotach, fala dobija poniżej około 60% zdrowia. Mroźne Serce i Naszyjnik Żelaznych Solari dają przyspieszenie umiejętności, a Naszyjnik Żelaznych Solari osłania też drużynę."
         ]
       ],
       "augments": [
-        "Twoje umiejętności przemieszczające, skoki, blinki i teleporty zyskują 175 przyspieszenia umiejętności.",
-        "Twoje W zyskuje 100 przyspieszenia umiejętności.",
-        "Zyskujesz 30 jedn. przyspieszenia superumiejętności. Po użyciu swojej superumiejętności odświeżasz umiejętności podstawowe i zyskujesz 300 jedn. przyspieszenia podstawowych umiejętności na 15 sek. (20 sek. odnowienia).",
-        "Za każdym razem, gdy unieruchomisz lub uziemisz wroga, zyskujesz ładunek dający 10 pkt. adaptacyjnej siły. Po śmierci tracisz 50% ładunków."
+        "Leczenie lub osłanianie tarczą sojuszników błogosławi ich, a ich obrażenia napełniają cię oddaniem. Gdy masz dość oddania, uwalniasz falę uderzeniową, która zadaje obrażenia magiczne i dobija wrogów z niskim zdrowiem.",
+        "Zyskaj 25% siły leczenia i tarcz oraz 35% za każde 100 dodatkowego pancerza lub odporności na magię.",
+        "Twoje leczenie i tarcze zwiększają też pancerz i odporność na magię celu o 30 do 60 na 3 sekundy.",
+        "Zyskujesz kluczowe runy Wstrząs i Lodowe Wzmocnienie. Wstrząs: po unieruchomieniu wrogiego bohatera zyskujesz odporności, a następnie zadajesz wokół siebie wybuch obrażeń magicznych. Lodowe Wzmocnienie: unieruchomienie wrogiego bohatera tworzy 3 lodowe promienie, które spowalniają pobliskich wrogów i zmniejszają ich obrażenia zadawane twoim sojusznikom."
       ]
     },
     "pt-BR": {
-      "title": "Mergulho Abissal Sincronizado",
-      "why": "Tahm Kench larga o papel de tank e vira submarino: o Mergulho Abissal volta tão rápido que ele passa a maior parte da luta debaixo da terra, surgindo embaixo do time inimigo com um aliado na barriga.",
-      "play": "Maximize o W primeiro: o reembolso só chega à metade no rank 5. Devore um aliado, mergulhe na retaguarda inimiga, cuspa ele e continue mergulhando em quem você conseguir acertar.",
-      "tagline": "Ele some, aparece embaixo do seu time inteiro e ainda trouxe um amigo",
+      "title": "Barreira Prismática, Pilhas Não Inclusas",
+      "why": "Lux guarda o laser e vira um brinquedo ambulante movido a companheiros de equipe: Barreira Prismática abençoa os aliados, os golpes deles carregam uma onda de choque gigante, e a armadura dela decide quanta Vida ela apaga.",
+      "play": "Maximize o W, fique no meio da equipe e jogue a varinha através de todo mundo assim que estiver pronta. Quando a carga chegar perto de 50, acerte Ligação da Luz para a onda de choque sair enquanto Insuperável deixa você no auge da resistência.",
+      "tagline": "Lux de armadura completa, movida só pelos companheiros de equipe",
       "how": [
         [
-          "Mergulho Abissal",
-          "Uma nadada de 1,35 segundo que arremessa para o ar todo mundo onde ele emerge. Acertar um campeão reembolsa metade da recarga no rank 5, e um aliado Devorado vai junto."
+          "Barreira Prismática",
+          "A varinha dá escudo a cada aliado que atravessa na ida e de novo na volta, então um bom arremesso abençoa todo mundo. No nível 5 com 25 de Aceleração de Habilidade, ela fica pronta a cada 8 segundos, exatamente o tempo que uma bênção dura."
         ],
         [
           "Aumentos",
-          "Avançar dá 175 de Aceleração de Habilidade ao mergulho e Pão com Geleia mais 100, então com itens uma recarga de 17 segundos cai para cerca de 3,5 antes de o reembolso cortá-la pela metade. Despertar Supremo reinicia a cada Devorar, e Pancada Sucessiva transforma cada arremesso para o ar em Força Adaptativa que acumula para sempre."
+          "Poder da Devoção dispara uma onda de choque quando os aliados abençoados acertam campeões inimigos 50 vezes, e executa quem ficar abaixo de um quarto do Poder de Cura e Escudo dela. Shake Proteico dá 35% desse poder a cada 100 de Armadura ou Resistência Mágica adicional, e Bênção da Voz do Vento e Insuperável colocam ainda mais das duas."
         ],
         [
           "Itens",
-          "Cada mergulho gasta mana, então Abraço de Seraph, Malevolência e Tocha de Chamas Negras são o cilindro de oxigênio. Ímpeto Cósmico, Criptoflora e Botas Ionianas da Lucidez completam a Aceleração de Habilidade."
+          "Seis itens de tanque, zero Poder de Habilidade e nada de botas. Com Jak'Sho, o Inconstante e Força da Natureza no máximo, a onda de choque executa abaixo de uns 60% de Vida. Coração Congelado e Medalhão dos Solari de Ferro trazem a Aceleração de Habilidade, e Medalhão dos Solari de Ferro também dá escudo para a equipe."
         ]
       ],
       "augments": [
-        "Suas habilidades de investida, salto, blink ou teletransporte ganham 175 de Aceleração de Habilidade.",
-        "Seu W ganha 100 de Aceleração de Habilidade.",
-        "Ganhe 30 de Aceleração de Habilidade suprema. Depois de usar sua suprema, suas habilidades básicas são renovadas e você ganha 300 de Aceleração de Habilidade básica por 15s. (20s de Recarga)",
-        "Cada vez que você Imobiliza ou Prende ao chão um inimigo, ganha um acúmulo que concede 10 de Força Adaptativa. Perde 50% dos acúmulos ao morrer."
+        "Curar ou dar escudo a aliados os abençoa, e o dano deles enche você de devoção. Quando você tem devoção suficiente, libera uma onda de choque que causa dano mágico e executa inimigos com pouca Vida.",
+        "Ganhe 25% de Poder de Cura e Escudo, mais 35% a cada 100 de Armadura ou Resistência Mágica adicional.",
+        "Suas curas e escudos também aumentam a Armadura e a Resistência Mágica do alvo em 30 a 60 por 3 segundos.",
+        "Ganhe as Runas Principais Pós-choque e Aprimoramento Glacial. Pós-choque: depois de Imobilizar um campeão inimigo, ganhe defesas e depois cause uma explosão de dano mágico ao seu redor. Aprimoramento Glacial: Imobilizar um campeão inimigo cria 3 raios glaciais que Lentificam inimigos próximos e reduzem o dano deles contra seus aliados."
       ]
     },
     "ro": {
-      "title": "Scufundare abisală sincronizată",
-      "why": "Tahm Kench lasă tankatul și devine submarin: Scufundarea abisală se reîncarcă atât de repede că petrece cea mai mare parte a luptei sub pământ, apărând sub echipa inamică cu un aliat în burtă.",
-      "play": "Maximizează W primul: rambursarea ajunge la jumătate abia la rangul 5. Devorare pe un aliat, scufundă-te în backline-ul lor, scuipă-l afară și continuă să te scufunzi pe oricine poți lovi.",
-      "tagline": "Se scufundă, iese chiar sub toată echipa ta și a adus un prieten",
+      "title": "Barieră prismatică, bateriile nu sunt incluse",
+      "why": "Lux pune laserul deoparte și devine o jucărie ambulantă care merge pe coechipieri: Barieră prismatică îi binecuvântează aliații, loviturile lor încarcă o undă de șoc uriașă, iar propria armură decide câtă viață șterge.",
+      "play": "Maximizează W, stai în mijlocul echipei și aruncă bagheta prin toți imediat ce e gata. Când încărcarea se apropie de 50, nimerește Capcană de lumină ca unda de șoc să pornească în timp ce De netrecut te face cel mai rezistent.",
+      "tagline": "Lux în armură completă, alimentată exclusiv de coechipieri",
       "how": [
         [
-          "Scufundare abisală",
-          "O înot de 1,35 secunde care aruncă în aer pe toți de unde iese la suprafață. Lovirea unui campion rambursează jumătate din timpul de reîncărcare la rangul 5, iar un aliat devorat vine la pachet."
+          "Barieră prismatică",
+          "Bagheta îi dă scut fiecărui aliat prin care trece la dus și încă o dată la întors, așa că o aruncare bună îi binecuvântează pe toți. La rangul 5, cu 25 grabă abilități, e gata la fiecare 8 secunde, exact cât ține o binecuvântare."
         ],
         [
           "Augmentări",
-          "Năpustire dă scufundării 175 Grabă abilități, iar În al treilea rând încă 100, așa că cu iteme o reîncărcare de 17 secunde scade la aproximativ 3,5 înainte ca rambursarea s-o înjumătățească. Trezire supremă o resetează de fiecare dată când Devorează, iar Încăierare transformă fiecare aruncare în aer în Forță adaptivă care se cumulează la nesfârșit."
+          "Puterea credincioșilor declanșează o undă de șoc după ce aliații binecuvântați lovesc campionii inamici de 50 de ori și îi execută pe cei rămași sub un sfert din puterea ei de vindecare și scuturi. Shake proteic dă 35% din această putere la fiecare 100 armură sau rezistență magică bonus, iar Binecuvântarea vântului și De netrecut mai adaugă din amândouă."
         ],
         [
           "Obiecte",
-          "Fiecare scufundare costă mană, așa că Îmbrățișarea serafimului, Nocivitate și Torța focului negru sunt butelia de oxigen. Avânt cosmic, Florile din criptă și Cizme ioniene pentru luciditate adaugă restul de Grabă abilități."
+          "Șase obiecte de tanc, zero putere a abilităților și fără ghete. Când Jak'Sho cel schimbător și Forța naturii merg la maximum, unda de șoc execută sub aproximativ 60% viață. Inimă înghețată și Blazonul solarilor de fier aduc graba abilităților, iar Blazonul solarilor de fier dă scut și echipei."
         ]
       ],
       "augments": [
-        "Abilitățile tale de tip năvală, săritură, blink sau teleportare primesc 175 Grabă abilități.",
-        "W-ul tău primește 100 de Grabă a abilităților.",
-        "Primești 30 de grabă a abilităților supreme. După ce folosești abilitatea supremă, abilitățile de bază se reîmprospătează și primești 300 de grabă a abilităților de bază timp de 15 s. (20 s timp de reîncărcare)",
-        "De fiecare dată când imobilizezi sau țintuiești la sol un inamic, primești un cumul care oferă 10 forță adaptivă. Pierzi 50% din cumuluri la moarte."
+        "Vindecarea sau protejarea aliaților cu scuturi îi binecuvântează, iar daunele lor te umplu de devotament. Când ai destul devotament, eliberezi o undă de șoc care provoacă daune magice și execută inamicii cu viață puțină.",
+        "Primești 25% putere de vindecare și scuturi, plus 35% la fiecare 100 armură sau rezistență magică bonus.",
+        "Vindecările și scuturile tale cresc și armura și rezistența magică ale țintei cu 30 până la 60 timp de 3 secunde.",
+        "Primești runele-cheie Replica și Augmentare glaciară. Replica: după ce imobilizezi un campion inamic, primești apărare și apoi provoci o explozie de daune magice în jurul tău. Augmentare glaciară: imobilizarea unui campion inamic creează 3 raze glaciare care încetinesc inamicii din apropiere și le reduc daunele împotriva aliaților tăi."
       ]
     },
     "ru": {
-      "title": "Синхронный Подводный рывок",
-      "why": "Таам Кенч бросает танкование и становится подлодкой: Подводный рывок откатывается так быстро, что он почти весь бой проводит под землёй и всплывает под вражеской командой с союзником в животе.",
-      "play": "Сначала качай W: возврат откатывается лишь наполовину на 5 ранге. Проглоти союзника с помощью Хватай-глотай, нырни в тыл врагов, выплюни его и продолжай нырять под любого, до кого дотянешься.",
-      "tagline": "Он уходит под воду, всплывает под всей вашей командой, и не один",
+      "title": "Призматический барьер: батарейки в комплект не входят",
+      "why": "Люкс убирает лазер и становится ходячей игрушкой на союзниках: Призматический барьер благословляет команду, попадания союзников заряжают гигантскую ударную волну, а броня самой Люкс решает, сколько здоровья она сотрет.",
+      "play": "Качайте W, стойте в центре команды и бросайте жезл сквозь всех, как только он готов. Когда заряд подойдет к 50, попадите умением «Сковывание света», чтобы волна сработала, пока «Сама невозмутимость» делает вас максимально крепким.",
+      "tagline": "Люкс в полных латах, работает исключительно на союзниках",
       "how": [
         [
-          "Подводный рывок",
-          "Заплыв на 1,35 секунды подбрасывает всех там, где он всплывает. Попадание по чемпиону возвращает половину перезарядки на 5 ранге, а проглоченный союзник едет с ним."
+          "Призматический барьер",
+          "Жезл дает щит каждому союзнику, через которого пролетает, и еще раз на обратном пути, так что один хороший бросок благословляет всех. На 5-м уровне с 25 ускорения умений он готов каждые 8 секунд, ровно столько длится благословение."
         ],
         [
           "Аугменты",
-          "Стремительность даёт рывку 175 ускорения умений, а Хлеб с вареньем ещё 100, так что с предметами перезарядка в 17 секунд падает примерно до 3,5, а потом возврат режет её вдвое. Абсолютное пробуждение сбрасывает её при каждом Хватай-глотай, а Большая взбучка превращает каждое подбрасывание в адаптивную силу, которая копится бесконечно."
+          "«Сила верных» выпускает ударную волну, когда благословленные союзники попадут по вражеским чемпионам 50 раз, и казнит всех, у кого здоровья меньше четверти ее силы лечения и щитов. «Протеиновый коктейль» дает 35% этой силы за каждые 100 бонусной брони или магического сопротивления, а «Благословение ветра» и «Сама невозмутимость» докидывают и того, и другого."
         ],
         [
           "Предметы",
-          "Каждый рывок стоит маны, так что Объятья серафима, Пагубность и Факел темного огня — это баллон с воздухом. Космический ускоритель, Могильный цветок и Ионийские сапоги просветления добавляют остальное ускорение умений."
+          "Шесть танковых предметов, ноль силы умений и никаких ботинок. Когда «Жак'Шо Многоликий» и «Сила природы» работают на полную, волна казнит ниже примерно 60% здоровья. «Ледяное сердце» и «Медальон Железных Солари» дают ускорение умений, а «Медальон Железных Солари» еще и прикрывает щитом команду."
         ]
       ],
       "augments": [
-        "Ваши умения-рывки, прыжки, блинки и телепорты получают 175 ускорения умений.",
-        "Ваше W получает 100 ускорения умений.",
-        "Вы получаете 30 ускорения абсолютного умения. После применения абсолютного умения перезарядка всех ваших базовых умений сбрасывается, и вы получаете 300 ускорения базовых умений на 15 сек. Перезарядка: 20 сек.",
-        "Каждый раз, когда вы обездвиживаете или приземляете врага, вы получаете заряд, дающий 10 адаптивной силы. При смерти теряется 50% зарядов."
+        "Лечение или щиты на союзников благословляют их, и их урон наполняет вас преданностью. Когда преданности достаточно, вы высвобождаете ударную волну, которая наносит магический урон и добивает врагов с низким здоровьем.",
+        "Вы получаете 25% силы лечения и щитов и еще 35% за каждые 100 бонусной брони или магического сопротивления.",
+        "Ваше лечение и щиты также повышают броню и магическое сопротивление цели на 30-60 на 3 сек.",
+        "Вы получаете ключевые руны «Дрожь земли» и «Ледяной нарост». «Дрожь земли»: после того как вы обездвижили вражеского чемпиона, вы получаете защиту, а затем наносите вокруг себя всплеск магического урона. «Ледяной нарост»: обездвиживание вражеского чемпиона создает 3 ледяных луча, которые замедляют врагов поблизости и снижают их урон по вашим союзникам."
       ]
     },
     "th": {
-      "title": "Synchronized Abyssal Dive กระโดดน้ำซิงโครไนซ์",
-      "why": "Tahm Kench เลิกเป็นแทงก์แล้วกลายเป็นเรือดำน้ำ: Abyssal Dive คูลดาวน์กลับมาไวมากจนเขาอยู่ใต้ดินเกือบทั้งไฟต์ แล้วโผล่ใต้ทีมศัตรูพร้อมเพื่อนร่วมทีมในท้อง",
-      "play": "อัป W ก่อน: คืนคูลดาวน์ได้แค่ครึ่งเดียวที่แรงก์ 5 กิน Devour เพื่อนร่วมทีม ดำน้ำเข้าไปแบ็คไลน์ศัตรู คายเพื่อนออกมา แล้วดำต่อใส่ใครก็ได้ที่โดน",
-      "tagline": "ลงใต้ดิน โผล่ใต้ทีมคุณทั้งทีม แถมพาเพื่อนมาด้วย",
+      "title": "Prismatic Barrier (ไม่รวมแบตเตอรี่)",
+      "why": "Lux เก็บเลเซอร์แล้วกลายเป็นของเล่นเดินได้ที่ใช้เพื่อนร่วมทีมเป็นถ่าน: Prismatic Barrier อวยพรเพื่อน การโจมตีของพวกเขาชาร์จคลื่นกระแทกยักษ์ และเกราะของเธอเองเป็นตัวกำหนดว่าจะลบเลือดได้แค่ไหน",
+      "play": "อัป W ให้เต็มก่อน ยืนกลางทีมแล้วขว้างคทาทะลุทุกคนทันทีที่พร้อม พอชาร์จใกล้ 50 ให้ปา Light Binding ให้โดน เพื่อให้คลื่นกระแทกออกตอนที่ Impassable ทำให้คุณถึกที่สุด",
+      "tagline": "Lux ใส่เกราะเต็มยศ ใช้พลังงานจากเพื่อนร่วมทีมล้วนๆ",
       "how": [
         [
-          "Abyssal Dive",
-          "ว่ายน้ำ 1.35 วินาที ลอยทุกคนตรงจุดที่เขาโผล่ขึ้นมา โดนแชมเปี้ยนคืนคูลดาวน์ครึ่งหนึ่งที่แรงก์ 5 และเพื่อนที่ถูก Devour ก็ติดไปด้วย"
+          "Prismatic Barrier",
+          "คทาให้โล่กับเพื่อนทุกคนที่มันพุ่งผ่านทั้งขาไปและขากลับ ขว้างดีๆ ครั้งเดียวก็อวยพรได้ทุกคน ที่แรงก์ 5 กับ Ability Haste 25 มันพร้อมใช้ทุก 8 วินาที เท่ากับระยะเวลาของพรพอดี"
         ],
         [
           "Augment",
-          "Dashing ให้ Abyssal Dive มี Ability Haste 175 และ Bread And Jam เพิ่มอีก 100 พอใส่ของแล้วคูลดาวน์ 17 วินาทีจะเหลือประมาณ 3.5 ก่อนที่การคืนคูลดาวน์จะลดลงครึ่งหนึ่ง Ultimate Awakening รีเซ็ตทุกครั้งที่เขา Devour และ Slap Around เปลี่ยนทุกการลอยเป็น Adaptive Force ที่สะสมไม่สิ้นสุด"
+          "Empowered By The Faithful ปล่อยคลื่นกระแทกเมื่อเพื่อนที่ได้รับพรโจมตีโดนแชมเปี้ยนศัตรูครบ 50 ครั้ง และประหารทุกคนที่เลือดต่ำกว่าหนึ่งในสี่ของพลังฮีลและโล่ของเธอ Protein Shake ให้พลังนั้น 35% ต่อเกราะหรือต้านทานเวทโบนัสทุก 100 ส่วน Windspeaker's Blessing กับ Impassable เติมทั้งสองอย่างเพิ่มเข้าไปอีก"
         ],
         [
           "ไอเทม",
-          "ดำทุกครั้งเสียมานา Seraph's Embrace, Malignance และ Blackfire Torch เลยเป็นถังอากาศ ส่วน Cosmic Drive, Cryptbloom และ Ionian Boots of Lucidity เพิ่ม Ability Haste ที่เหลือ"
+          "ไอเทมแทงค์หกชิ้น ไม่มี Ability Power และไม่มีรองเท้า พอ Jak'Sho, The Protean กับ Force of Nature ทำงานเต็มที่ คลื่นกระแทกจะประหารที่เลือดต่ำกว่าราว 60% ส่วน Frozen Heart กับ Locket of the Iron Solari ให้ Ability Haste และ Locket of the Iron Solari ยังให้โล่ทั้งทีมด้วย"
         ]
       ],
       "augments": [
-        "สกิลพุ่ง กระโดด บลิงก์ หรือเทเลพอร์ตของคุณได้รับ Ability Haste 175",
-        "W ของคุณได้รับ Ability Haste 100",
-        "รับ Ultimate Ability Haste 30 หลังใช้อัลติเมต รีเฟรชสกิลพื้นฐานและรับ Ability Haste สกิลพื้นฐาน 300 เป็นเวลา 15 วินาที (คูลดาวน์ 20 วินาที)",
-        "ทุกครั้งที่ทำให้ศัตรูขยับไม่ได้หรือติดพื้น จะได้รับสแตกที่ให้ Adaptive Force 10 เสียสแตก 50% เมื่อตาย"
+        "การฮีลหรือให้โล่แก่เพื่อนร่วมทีมจะอวยพรพวกเขา และดาเมจของพวกเขาจะเติมศรัทธาให้คุณ เมื่อมีศรัทธาพอ จะปล่อยคลื่นกระแทกที่สร้างดาเมจเวทและประหารศัตรูที่เลือดน้อย",
+        "ได้รับพลังฮีลและโล่ 25% และอีก 35% ต่อเกราะหรือต้านทานเวทโบนัสทุก 100",
+        "การฮีลและโล่ของคุณยังเพิ่มเกราะและต้านทานเวทของเป้าหมาย 30 ถึง 60 เป็นเวลา 3 วินาที",
+        "ได้รับคีย์สโตนรูน Aftershock และ Glacial Augment Aftershock: หลังทำให้แชมเปี้ยนศัตรูขยับไม่ได้ จะได้รับพลังป้องกันแล้วปล่อยระเบิดความเสียหายเวทรอบตัว Glacial Augment: การทำให้แชมเปี้ยนศัตรูขยับไม่ได้จะสร้างลำแสงน้ำแข็ง 3 เส้นที่สโลว์ศัตรูใกล้เคียงและลดความเสียหายที่พวกมันทำต่อพันธมิตรของคุณ"
       ]
     },
     "tr": {
-      "title": "Senkronize Lezzet Yolculuğu",
-      "why": "Tahm Kench tanklığı bırakıp denizaltıya dönüşüyor: Lezzet Yolculuğu o kadar hızlı geri geliyor ki savaşın çoğunu yerin altında geçiriyor ve karnında bir takım arkadaşıyla düşman takımın altından çıkıyor.",
-      "play": "Önce W'yu maksimumla: iade 5. seviyede ancak yarıya ulaşıyor. Bir takım arkadaşını Ham Yap ile ye, düşmanın arka hattına dal, onu tükür ve vurabildiğin herkese dalmaya devam et.",
-      "tagline": "Dalıyor, bütün takımının altından çıkıyor ve yanında bir arkadaş getirmiş",
+      "title": "Prizmatik Bariyer, Piller Dahil Değildir",
+      "why": "Lux lazeri kenara bırakıp takım arkadaşıyla çalışan yürüyen bir oyuncağa dönüşüyor: Prizmatik Bariyer dostlarını kutsuyor, onların vuruşları dev bir şok dalgasını dolduruyor ve ne kadar canı sileceğine Lux'ün kendi zırhı karar veriyor.",
+      "play": "W'yu fulle, takımının ortasında dur ve asa hazır olur olmaz herkesin içinden geçir. Yük 50'ye yaklaşınca Işık Bağı isabet ettir ki Geçilmez seni en dayanıklı hâle getirmişken şok dalgası patlasın.",
+      "tagline": "Tam zırhlı Lux, enerjisini sadece takım arkadaşlarından alıyor",
       "how": [
         [
-          "Lezzet Yolculuğu",
-          "Çıktığı yerdeki herkesi havaya uçuran 1,35 saniyelik bir yüzüş. Bir şampiyona vurmak 5. seviyede bekleme süresinin yarısını iade eder ve Ham Yap ile yutulan müttefik de yanında gelir."
+          "Prizmatik Bariyer",
+          "Asa giderken içinden geçtiği her dosta, dönerken de bir kez daha kalkan verir, yani iyi bir atış herkesi kutsar. 5. seviyede 25 Yetenek Hızı ile her 8 saniyede bir hazır, tam da kutsamanın sürdüğü kadar."
         ],
         [
           "Güçlendirmeler",
-          "Atılgan dalışa 175, Reçelli Ekmek ise 100 Yetenek Hızı daha verir; yani eşyalarla 17 saniyelik bekleme süresi, iade onu yarıya indirmeden önce yaklaşık 3,5'a düşer. Ulti Uyanışı onu her Ham Yap'ta sıfırlar, Eylemsizlik Kanunu ise her havaya kaldırmayı sonsuza kadar yığılan Uyarlanabilir Kuvvet'e çevirir."
+          "Kudret, kutsanmış dostlar rakip şampiyonlara 50 kez vurunca bir şok dalgası gönderir ve canı Lux'ün İyileştirme ve Kalkan Gücünün dörtte birinin altında kalan herkesi infaz eder. Protein İçeceği her 100 bonus Zırh veya Büyü Direnci için bu gücün %35'ini verir, Rüzgâra Fısıldayan'ın Lütfu ve Geçilmez ikisinden de biraz daha ekler."
         ],
         [
           "Eşyalar",
-          "Her dalış mana harcar, bu yüzden Seraph'ın Şefkati, Habaset ve Siyahateş Meşalesi hava tüpü görevi görür. Kozmik Hızlandırıcı, Makber Çiçeği ve Ionia Çizmeleri kalan Yetenek Hızı'nı ekler."
+          "Altı tank eşyası, sıfır Yetenek Gücü ve çizme yok. Şahbaz Jak'Sho ve Doğanın Kudreti tam güce ulaşınca şok dalgası yaklaşık %60 canın altını infaz eder. Yetenek Hızı Donmuş Yürek ve Demir Solari'nin Broşu ile gelir, Demir Solari'nin Broşu takıma da kalkan verir."
         ]
       ],
       "augments": [
-        "Atılma, zıplama, ışınlanma veya teleport yeteneklerin 175 Yetenek Hızı kazanır.",
-        "W'n 100 Yetenek Hızı kazanır.",
-        "30 Ulti Hızı kazanırsın. Ultini kullandıktan sonra temel yeteneklerinin bekleme süreleri sıfırlanır ve 15 saniyeliğine 300 Temel Yetenek Hızı kazanırsın (20 sn. bekleme süresi).",
-        "Bir rakibi her hareketsiz bıraktığında veya yere çaktığında 10 uyarlanabilir kuvvet veren bir yük kazanırsın. Ölünce yüklerin %50'sini kaybedersin."
+        "Müttefikleri iyileştirmek veya kalkanla korumak onları kutsar ve onların hasarı seni bağlılıkla doldurur. Yeterli bağlılığa ulaştığında büyü hasarı veren ve düşük canlı düşmanları infaz eden bir şok dalgası salarsın.",
+        "%25 İyileştirme ve Kalkan Gücü kazan, ayrıca her 100 bonus Zırh veya Büyü Direnci için %35 daha.",
+        "İyileştirmelerin ve kalkanların hedefin Zırhını ve Büyü Direncini de 3 saniyeliğine 30 ila 60 artırır.",
+        "Artçı Sarsıntı ve Buzul Güçlendirmesi ana rünlerini kazanırsın. Artçı Sarsıntı: Bir rakip şampiyonu hareketsiz bıraktıktan sonra savunma kazanır, ardından etrafına büyü hasarı veren bir patlama yaparsın. Buzul Güçlendirmesi: Bir rakip şampiyonu hareketsiz bırakmak, yakındaki rakipleri yavaşlatan ve müttefiklerine verdikleri hasarı azaltan 3 buzul ışını oluşturur."
       ]
     },
     "vi": {
-      "title": "Nhảy Cầu Đồng Bộ: Du Ngoạn Thủy Vực",
-      "why": "Tahm Kench bỏ nghề đỡ đòn và hóa thành tàu ngầm: Du Ngoạn Thủy Vực hồi nhanh đến mức anh ta ở dưới lòng đất gần hết giao tranh, rồi trồi lên giữa đội địch với một đồng đội trong bụng.",
-      "play": "Tối đa W trước: hoàn lại chỉ được một nửa ở cấp 5. Đánh Chén một đồng đội, lặn vào hàng sau của địch, nhả đồng đội ra rồi cứ thế lặn vào bất kỳ ai bạn đánh trúng.",
-      "tagline": "Anh ta lặn xuống, trồi lên ngay dưới cả đội bạn, và còn dắt theo một người bạn",
+      "title": "Lăng Kính Phòng Hộ, Không Kèm Pin",
+      "why": "Lux cất tia laser đi và biến thành món đồ chơi biết đi chạy bằng đồng đội: Lăng Kính Phòng Hộ ban phước cho đồng minh, đòn đánh của họ sạc một làn sóng xung kích khổng lồ, còn giáp của chính cô quyết định nó xóa bao nhiêu máu.",
+      "play": "Nâng tối đa W, đứng giữa đội và ném gậy xuyên qua mọi người ngay khi hồi xong. Khi điểm sạc gần 50, ném trúng Khóa Ánh Sáng để sóng xung kích nổ đúng lúc Không Thể Vượt Qua giúp bạn trâu nhất.",
+      "tagline": "Lux mặc giáp kín người, chạy hoàn toàn bằng đồng đội",
       "how": [
         [
-          "Du Ngoạn Thủy Vực",
-          "Bơi 1,35 giây rồi hất tung mọi người ở chỗ anh ta trồi lên. Trúng tướng hoàn lại một nửa thời gian hồi ở cấp 5, và đồng minh bị Đánh Chén đi cùng."
+          "Lăng Kính Phòng Hộ",
+          "Cây gậy tạo khiên cho mọi đồng minh nó bay qua lúc đi và thêm lần nữa lúc về, nên một cú ném chuẩn ban phước cho tất cả. Ở cấp 5 với 25 Điểm Hồi Kỹ Năng, chiêu hồi mỗi 8 giây, đúng bằng thời gian một lần ban phước."
         ],
         [
           "Lõi nâng cấp",
-          "Thân Thủ Lả Lướt cho Du Ngoạn Thủy Vực 175 Điểm Hồi Kỹ Năng, Bánh Mỳ & Mứt thêm 100 nữa, nên với trang bị thời gian hồi 17 giây giảm còn khoảng 3,5 trước khi hoàn lại cắt đi một nửa. Thức Tỉnh Tối Thượng đặt lại nó mỗi lần anh ta Đánh Chén, còn Quăng Quật biến mỗi lần hất tung thành Sức Mạnh Thích Ứng cộng dồn vô hạn."
+          "Đức Tin Tiếp Sức phóng sóng xung kích khi đồng minh được ban phước đánh trúng tướng địch 50 lần, và kết liễu ai còn dưới một phần tư Sức Mạnh Hồi Máu và Lá Chắn của cô. Tăng Cường Thể Lực cho 35% sức mạnh đó với mỗi 100 Giáp hoặc Kháng Phép cộng thêm, còn Phong Ngôn Chúc Phúc và Không Thể Vượt Qua chất thêm cả hai."
         ],
         [
           "Trang bị",
-          "Mỗi lần lặn tốn năng lượng, nên Quyền Trượng Đại Thiên Sứ, Hỏa Khuẩn và Đuốc Lửa Đen là bình khí. Động Cơ Vũ Trụ, Hoa Tử Linh và Giày Khai Sáng Ionia thêm phần Điểm Hồi Kỹ Năng còn lại."
+          "Sáu món đỡ đòn, không Sức Mạnh Phép Thuật và không giày. Khi Jak'Sho, Vỏ Bọc Thích Nghi và Giáp Thiên Nhiên chạy hết công suất, sóng xung kích kết liễu ở dưới khoảng 60% máu. Tim Băng và Dây Chuyền Iron Solari lo Điểm Hồi Kỹ Năng, Dây Chuyền Iron Solari còn tạo khiên cho cả đội."
         ]
       ],
       "augments": [
-        "Các kỹ năng lướt, nhảy, chớp hoặc dịch chuyển của bạn nhận 175 Điểm Hồi Kỹ Năng.",
-        "W của bạn nhận 100 Điểm Hồi Kỹ Năng.",
-        "Nhận 30 Gia Tốc Chiêu Cuối. Sau khi dùng Chiêu Cuối, làm mới các kỹ năng cơ bản và nhận 300 gia tốc kỹ năng cơ bản trong 15 giây. (Hồi chiêu 20 giây)",
-        "Mỗi lần Bất Động hoặc Trói Chân một kẻ địch, nhận một cộng dồn cho 10 Sức Mạnh Thích Ứng. Mất 50% cộng dồn khi chết."
+        "Hồi máu hoặc tạo lá chắn cho đồng minh sẽ ban phước cho họ, và sát thương họ gây ra tích lòng sùng kính cho bạn. Khi đủ lòng sùng kính, bạn giải phóng một làn sóng xung kích gây sát thương phép và kết liễu kẻ địch thấp máu.",
+        "Nhận 25% Sức Mạnh Hồi Máu và Lá Chắn, cộng 35% với mỗi 100 Giáp hoặc Kháng Phép cộng thêm.",
+        "Hồi máu và khiên của bạn còn tăng 30 đến 60 Giáp và Kháng Phép cho mục tiêu trong 3 giây.",
+        "Nhận Ngọc Chủ Chốt Dư Chấn và Nâng Cấp Băng Giá. Dư Chấn: Sau khi Bất Động một tướng địch, nhận thêm phòng thủ rồi gây một vụ nổ sát thương phép quanh bạn. Nâng Cấp Băng Giá: Bất Động một tướng địch tạo ra 3 tia băng làm Chậm kẻ địch xung quanh và giảm sát thương chúng gây lên đồng minh của bạn."
       ]
     },
     "zh-CN": {
-      "title": "双人深渊潜航",
-      "why": "河流之王不当坦克改当潜艇了：深渊潜航冷却得飞快，他大半场团战都在地下，然后带着一个队友在肚子里，从敌方队伍脚下冒出来。",
-      "play": "先点满W：5级时返还只有一半。用大快朵颐吞掉队友，潜进对面后排，把队友吐出来，然后对每个能打到的人继续潜。",
-      "tagline": "他潜下去，从你整个队伍脚下冒出来，还带了个朋友",
+      "title": "曲光屏障，电池需另购",
+      "why": "拉克丝收起激光，变成一个靠队友驱动的行走玩具：曲光屏障祝福队友，队友的攻击为一道巨型冲击波充能，而她自己的护甲决定这道冲击波能抹掉多少生命值。",
+      "play": "主升W，站在队伍正中间，一转好就把法杖扔过所有人。充能接近50时命中光之束缚，让冲击波在不动如山把你变得最肉的时候爆发。",
+      "tagline": "全身重甲的拉克丝，全靠队友供电",
       "how": [
         [
-          "深渊潜航",
-          "游动1.35秒，在他浮出的位置把所有人击飞。命中英雄在5级时返还一半冷却时间，被大快朵颐吞下的队友也一起走。"
+          "曲光屏障",
+          "法杖飞出去时为穿过的每个友军提供护盾，飞回来时再给一次，所以扔得好一下就能祝福所有人。5级且有25技能急速时每8秒就能转好，正好等于一次祝福的持续时间。"
         ],
         [
           "海克斯强化",
-          "全凭身法给深渊潜航175技能急速，面包和果酱再加100，所以有装备时17秒冷却会降到约3.5秒，然后再被返还减半。终极唤醒会在他每次大快朵颐时重置它，扇巴掌把每次击飞都变成无限叠加的适应之力。"
+          "被祝福的友军命中敌方英雄50次后，信念者的强化会放出一道冲击波，并处决生命值百分比低于她治疗和护盾强度四分之一的敌人。蛋白粉奶昔每100额外护甲或额外魔法抗性提供35%的治疗和护盾强度，风语者的祝福和不动如山则再叠上更多双抗。"
         ],
         [
           "装备",
-          "每次潜水都要花法力，所以炽天使之拥、残疫和黯炎火炬就是氧气瓶。星界驱驰、蜕生和明朗之靴补上剩下的技能急速。"
+          "六件坦克装备，没有法术强度，也没有鞋子。等千变者贾修和自然之力全部生效后，冲击波会处决生命值低于约60%的敌人。冰霜之心和钢铁烈阳之匣提供技能急速，钢铁烈阳之匣还能给全队护盾。"
         ]
       ],
       "augments": [
-        "你的冲刺、跳跃、闪现或传送技能获得175技能急速。",
-        "你的W获得100技能急速。",
-        "获得30终极技能急速。使用终极技能后，刷新你的基础技能，并在15秒内获得300基础技能急速。（20秒冷却）",
-        "每次定身或禁锢一名敌人，获得一层提供10点自适应之力的效果。死亡时失去50%层数。"
+        "治疗友军或为其提供护盾会祝福他们，他们造成的伤害会为你积攒信仰。信仰足够时，释放一道冲击波，造成魔法伤害并处决低生命值敌人。",
+        "获得25%治疗和护盾强度，每100额外护甲或额外魔法抗性再获得35%。",
+        "你的治疗和护盾还会使目标的护甲和魔法抗性提升30到60，持续3秒。",
+        "获得余震和冰川增幅基石符文。余震：定身一名敌方英雄后，获得双抗，随后在你周围造成一次魔法伤害爆发。冰川增幅：定身一名敌方英雄会生成3道冰川射线，减速附近敌人并降低他们对你友军造成的伤害。"
       ]
     },
     "zh-TW": {
-      "title": "雙人遨遊深淵",
-      "why": "貪啃奇不坦了，改當潛水艇：遨遊深淵冷卻得飛快，他大半場團戰都在地下，然後帶著一個隊友在肚子裡，從敵方隊伍腳下冒出來。",
-      "play": "先點滿W：5級時返還只有一半。用大快朵頤吞掉隊友，潛進對面後排，把隊友吐出來，然後對每個能打到的人繼續潛。",
-      "tagline": "他潛下去，從你整個隊伍腳下冒出來，還帶了個朋友",
+      "title": "稜光障壁，電池需另購",
+      "why": "拉克絲收起雷射，變成一個靠隊友驅動的行走玩具：稜光障壁祝福隊友，隊友的攻擊替一道巨型衝擊波充能，而她自己的護甲決定這道衝擊波能抹掉多少生命。",
+      "play": "主點W，站在隊伍正中間，一轉好就把法杖丟過所有人。充能接近50時命中光明束縛，讓衝擊波在不可通行把你變得最硬的時候爆發。",
+      "tagline": "全身重甲的拉克絲，全靠隊友供電",
       "how": [
         [
-          "遨遊深淵",
-          "游動1.35秒，在他浮出的位置把所有人擊飛。命中英雄在5級時返還一半冷卻時間，被大快朵頤吞下的隊友也一起走。"
+          "稜光障壁",
+          "法杖飛出去時替穿過的每個友軍上護盾，飛回來時再上一次，所以丟得好一下就能祝福所有人。5級且有25技能加速時每8秒就能轉好，剛好等於一次祝福的持續時間。"
         ],
         [
           "強化",
-          "衝鋒給遨遊深淵175技能加速，土司和果醬再加100，所以有裝備時17秒冷卻會降到約3.5秒，然後再被返還減半。大絕覺醒會在他每次大快朵頤時重置它，痛打一頓把每次擊飛都變成無限疊加的適性之力。"
+          "被祝福的友軍命中敵方英雄50次後，因信得力會放出一道衝擊波，並處決生命百分比低於她治療與護盾強度四分之一的敵人。蛋白飲每100額外護甲或額外魔法防禦提供35%的治療與護盾強度，風語者的祝福和不可通行再疊上更多雙防。"
         ],
         [
           "裝備",
-          "每次潛水都要花魔力，所以熾天使的擁抱、惡意和黑焰火炬就是氧氣瓶。星河馳騁、死墓之花和愛歐尼亞之靴補上剩下的技能加速。"
+          "六件坦克裝備，沒有魔法攻擊，也沒有鞋子。等千變萬化之賈克修和自然之力全部生效後，衝擊波會處決生命低於約60%的敵人。冰霜之心和日輪的加冕提供技能加速，日輪的加冕還能替全隊上護盾。"
         ]
       ],
       "augments": [
-        "你的衝刺、跳躍、閃現或傳送技能獲得175技能加速。",
-        "你的W獲得100技能加速。",
-        "獲得30終極技能加速。使用終極技能後，刷新你的基礎技能，並在15秒內獲得300基礎技能加速。（20秒冷卻）",
-        "每次定身或禁錮一名敵人，獲得一層提供10點適性之力的效果。死亡時失去50%層數。"
+        "治療友軍或為其提供護盾會祝福他們，他們造成的傷害會為你累積信仰。信仰足夠時，釋放一道衝擊波，造成魔法傷害並處決低生命敵人。",
+        "獲得25%治療與護盾強度，每100額外護甲或額外魔法防禦再獲得35%。",
+        "你的治療和護盾還會使目標的護甲和魔法防禦提升30到60，持續3秒。",
+        "獲得餘震與冰川增幅基石符文。餘震：定身一名敵方英雄後，獲得雙抗，隨後在你周圍造成一次魔法傷害爆發。冰川增幅：定身一名敵方英雄會產生3道冰川射線，緩速附近敵人並降低他們對你隊友造成的傷害。"
       ]
     }
   }
