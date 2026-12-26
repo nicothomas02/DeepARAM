@@ -6507,22 +6507,22 @@ window.COOK_DATA = {
      "champion_is_best": false
     },
     {
-     "name": "Impassable",
-     "id": 1149,
-     "rarity": "Gold",
-     "text": "Gain the Aftershock and Glacial Augment Keystone Runes. Aftershock: After Immobilizing an enemy champion, gain defenses and later deal a burst of magic damage around you. Glacial Augment: Immobilizing an enemy champion will spawn 3 glacial rays that Slow nearby enemies and reduce their damage to your allies.",
+     "name": "Overloaded",
+     "id": 2123,
+     "rarity": "Prismatic",
+     "text": "Using another Ability resets the cooldown of the chosen ability.",
      "core": true,
-     "icon": "icons/augments/impassable.png",
-     "win_rate": 0.4818,
-     "pick_rate": 0.041,
-     "win_rank": 175,
+     "icon": "icons/augments/overloaded.png",
+     "win_rate": 0.4773,
+     "pick_rate": 0.138,
+     "win_rank": 189,
      "best_champions": [
-      "Thresh",
-      "Nautilus",
-      "Galio",
-      "Alistar",
-      "Chogath",
-      "Leona"
+      "Ryze",
+      "Qiyana",
+      "TwistedFate",
+      "Smolder",
+      "Morgana",
+      "Brand"
      ],
      "champion_is_best": false
     }
@@ -6540,18 +6540,18 @@ window.COOK_DATA = {
    "how": [
     [
      "Prismatic Barrier",
-     "The wand shields every ally it passes on the way out and again on the way back, so one good throw blesses everybody. At rank 5 with 25 Ability Haste it's ready every 8 seconds, exactly as long as a blessing lasts."
+     "The wand shields every ally it passes on the way out and again on the way back, so one good throw blesses everybody for 8 seconds."
     ],
     [
      "Augments",
-     "Empowered By The Faithful fires a shockwave once blessed allies have hit enemy champions 50 times, and it executes anyone left below a quarter of her Heal and Shield Power. Protein Shake pays 35% of that power per 100 bonus Armor or Magic Resist, and Windspeaker's Blessing and Impassable pile on more of both."
+     "Empowered By The Faithful fires a shockwave once blessed allies have hit enemy champions 50 times, and it executes anyone left below a quarter of her Heal and Shield Power. Protein Shake pays 35% of that power per 100 bonus Armor or Magic Resist. Overloaded on Prismatic Barrier resets it whenever she casts another ability, so Windspeaker's Blessing keeps its bonus Armor and Magic Resist on her almost nonstop."
     ],
     [
      "Items",
-     "Six tank items, no Ability Power and no boots. Once Jak'Sho, The Protean and Force of Nature are fully going, the shockwave executes below about 60% Health. Frozen Heart and Locket of the Iron Solari bring the Ability Haste, and Locket shields the team too."
+     "Six tank items, no Ability Power and no boots. Once Jak'Sho, The Protean and Force of Nature are fully going with Windspeaker's Blessing up, the shockwave executes below about 75% Health. Frozen Heart brings the mana for all those throws, and Locket of the Iron Solari shields the team too."
     ]
    ],
-   "play": "Max W, stand in the middle of your team and throw the wand through everyone the moment it's ready. When the charge gets close to 50, land Light Binding so the shockwave goes off while Impassable has you at your tankiest.",
+   "play": "Max W, and take Overloaded only when it lands on Prismatic Barrier. Stand in the middle of your team and throw the wand, cast Light Binding, throw it again, cast Lucent Singularity, throw it again. Save it for real fights: nonstop casting empties your mana in about 20 seconds.",
    "chef": "2026-12-25",
    "champion_name": "Lux",
    "item_ids": [
@@ -6566,16 +6566,16 @@ window.COOK_DATA = {
    "champion_win_rate": 0.4903,
    "champion_pick_rate": 0.0618,
    "champion_win_rank": 96,
-   "core_win_rate": 0.519,
+   "core_win_rate": 0.5179,
    "tier": "Holds up",
    "core_usual": 0,
-   "core_pick_rate": 0.0309,
+   "core_pick_rate": 0.0552,
    "sim": {
-    "dps": 64,
-    "survival": 0.038,
+    "dps": 71,
+    "survival": 0.036,
     "best_dps": 1446,
     "best_survival": 0.007,
-    "pct_of_best": 0.044,
+    "pct_of_best": 0.049,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
