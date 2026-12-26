@@ -22,8 +22,8 @@ champion or item named anywhere:
   - an item that only pays off against one enemy team stays an in-game option, not a card swap
   - bought next to it, not in its place (Nico 2026-12-24, Jinx: Hexoptics C44 had taken Infinity Edge's slot, but 81% of
     her Hexoptics buyers kept Infinity Edge): when most of the replacement's buyers also own the card item, beyond noise
-    (95% lower bound of the share above CO_OWN; owner archive, co_own.py: the champion's own buyers when it has 8+, else
-    every champion's 20+), its lead was earned as an
+    (95% lower bound of the share above CO_OWN; owner archive, co_own.py: the champion's own buyers (8+) on top of
+    every champion's share weighted as CO_OWN_PRIOR buyers, else every champion's 20+), its lead was earned as an
     extra item, so the card item stays and the replacement moves to the card item it beats by the most where it does
     pass every gate (never one its buyers also mostly keep), else it leaves
   - same role or game limit: the replacement never sits next to a same-role item (role-pairs.json, item-substitutes.json)
@@ -56,6 +56,8 @@ LOG = P("research", "card-slots", "recheck-log.json")
 PICK, LOW_PICK, RARE_Z, RARE_GAP, MARGIN, SES = 0.02, 0.01, 3, 2, 1, 2
 LED_SHARE, DRIVER_SHARE, DRIVER_LIFT, DRIVER_Z = 0.4, 0.14, 4, 5
 CO_OWN = 0.5
+# every champion's co-own share counts as this many of the champion's own buyers (co_own.py's pooled minimum)
+CO_OWN_PRIOR = 20
 # an augment screen hit doesn't drop a replacement that leads the card item in AUG_GROUPS_SHARE of the champion's own
 # augment groups (AUG_GROUPS_MIN or more, weighted lead above 0) on both of aug-groups.json's patches (aug_groups.py)
 AUG_GROUPS_MIN, AUG_GROUPS_SHARE = 4, 0.8
@@ -150,11 +152,17 @@ def main(cards_path, dry=False):
         return "; ".join(f"leads in {e[p][1]} of {e[p][0]} of its augment groups on {p} ({e[p][2]:+.1f})" for p in ag_patches)
 
     def co_own(cid, f, l):
-        """(share of the replacement's buyers who also own the card item, buyers, scope) or None (too few buyers)."""
-        for scope, d in (("its", co["champions"].get(cid, {})), ("all champions'", co["pooled"])):
-            r = d.get(str(b(l)))
-            if r: return r[1].get(str(b(f)), 0) / r[0], r[0], scope
-        return None
+        """(share of the replacement's buyers who also own the card item, buyers, scope) or None (too few buyers).
+        The champion's own buyers count on top of every champion's share, weighted as CO_OWN_PRIOR buyers: a few own
+        buyers move it only a little (2026-12-26: Yunara's 9 Hexoptics C44 buyers, 6 with Infinity Edge, had let the
+        swap through for want of evidence although 176 of every champion's 203 keep Infinity Edge), many decide it."""
+        own, pooled = co["champions"].get(cid, {}).get(str(b(l))), co["pooled"].get(str(b(l)))
+        has = lambda r: r[1].get(str(b(f)), 0)
+        if own and pooled:
+            p = has(pooled) / pooled[0]
+            return (has(own) + CO_OWN_PRIOR * p) / (own[0] + CO_OWN_PRIOR), own[0] + CO_OWN_PRIOR, "its and all champions'"
+        r, scope = (own, "its") if own else (pooled, "all champions'")
+        return (has(r) / r[0], r[0], scope) if r else None
 
     def check(cid, f, l):
         """(verdict, why, numbers): verdict "keep" or "drop"."""

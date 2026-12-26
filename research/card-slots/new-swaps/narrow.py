@@ -38,6 +38,19 @@ src = src.replace('    rows, out = [], {}\n    for cid, m in cur["champions"].it
 src = src.replace('if __name__ == "__main__":', 'if False:')
 g = {'__file__': os.path.join(R, 'research/card-slots/recheck_swaps.py'), '__name__': 'rs'}
 exec(compile(src, 'rs', 'exec'), g)
+# AG_CACHE=<file>: augment groups fetched for candidate pairs are kept in that file (seeded from aug-groups.json) and saved
+# after each fetch, so a run cut short resumes instead of fetching every pair again (each takes ~15 s)
+if os.environ.get('AG_CACHE'):
+    _AG = g['AG']
+    if not os.path.exists(os.environ['AG_CACHE']):
+        import shutil; shutil.copy(_AG.OUT, os.environ['AG_CACHE'])
+    _AG.OUT = os.environ['AG_CACHE']
+    _refresh = _AG.refresh
+    def _saving(pairs, by_champ, patches):
+        left = _refresh(pairs, by_champ, patches); _AG.save(pairs, patches); return left
+    _AG.refresh = _saving
+    # AG_OFFLINE=1: no fetches; a pair with no cached groups gets no augment-group waiver (stays dropped as augment-led)
+    if os.environ.get('AG_OFFLINE'): _AG.refresh = lambda pairs, by_champ, patches: list(by_champ)
 g['main'](CARDS, True)
 CHECK, LEAD, PICKS, CLASH, NAME, ALIAS, CARD = (g[k] for k in ('check', 'lead', 'picks', 'clash', 'name', 'alias_of', 'card_of'))
 AF, SLOT, ROLE_OF = g['AF'], g['slot'], g['role_of']
@@ -56,21 +69,24 @@ for cid, card in CARD.items():
     have = cur.get(cid, {})
     for f in card:
         if not leg(f) or str(f) in have: continue
-        best = None
+        passing = []
         for l, pk in PICKS.get(cid, {}).items():
             if l in card or not leg(l) or pk < 0.01: continue
             v, why, num = CHECK(cid, f, l)
             if v != 'keep': continue
             on = [i for i in card if i != f]
             if any(CLASH(ALIAS.get(cid, cid), l, o) for o in on): continue
-            if not best or num['gap'] > best[2]['gap']: best = (l, why, num)
-        if best:
-            l, why, num = best
+            passing.append((l, why, num))
+        # best real gap first (max() keeps the first of equal gaps, as the old loop did); the rest wait for NEXT_BEST
+        passing.sort(key=lambda x: -x[2]['gap'])
+        if passing:
+            l, why, num = passing[0]
             fse = free_se(cid, f, l, num['se'])
             cands.append(dict(cid=cid, champion=ALIAS.get(cid, cid), f=b(f), l=b(l), card_item=NAME(f), replacement=NAME(l),
                               pick=num['pick'], gap=num['gap'], se=num['se'], z=num['z'], free_gap=num['free_gap'],
                               free_se=round(fse, 2), free_z=round(num['free_gap'] / fse, 1) if fse else None,
-                              slot_card=num['slots'][0], slot_rep=num['slots'][1], fate='', why=''))
+                              slot_card=num['slots'][0], slot_rep=num['slots'][1], fate='', why='',
+                              alts=[b(x[0]) for x in passing[1:]]))
 counts = {'0 candidates (addcheck.py)': len(cands)}
 print('step 0:', len(cands), 'candidates on', len({c['cid'] for c in cands}), 'champions')
 
@@ -200,25 +216,24 @@ counts['3 after who/when (own slot, situational)'] = len(alive())
 # BotRK from hidden-issues round5 missed-items). The 330 and their verdicts stay as they are; each extra goes through
 # recheck_swaps.py's check(), step 1, step 2 against the card with its existing swaps AND the survivors above, then step 3.
 extras = []
-for x in filter(None, os.environ.get('EXTRA', '').split(',')):
-    cid, f, l = x.split(':'); f, l = b(f), b(l)
+def gate_one(cid, f, l, tag='extra'):
     v, why, num = CHECK(cid, f, l)
     fse = free_se(cid, f, l, num['se']) if 'se' in num else None
     c = dict(cid=cid, champion=ALIAS.get(cid, cid), f=f, l=l, card_item=NAME(f), replacement=NAME(l), pick=num['pick'],
              gap=num.get('gap'), se=num.get('se'), z=num.get('z'), free_gap=num.get('free_gap'), free_se=round(fse, 2) if fse else None,
              free_z=round(num['free_gap'] / fse, 1) if fse else None, slot_card=(num.get('slots') or [None, None])[0],
-             slot_rep=(num.get('slots') or [None, None])[1], fate='', why='', extra=True)
+             slot_rep=(num.get('slots') or [None, None])[1], fate='', why='', extra=tag)
     extras.append(c)
-    if v != 'keep': drop(c, '0 keep-gates (recheck_swaps.py)', why); measures(c); continue
+    if v != 'keep': drop(c, '0 keep-gates (recheck_swaps.py)', why); measures(c); return c
     if c['pick'] < 2 and not (c['free_z'] >= 3 and c['free_gap'] >= 2 and c['z'] >= 3):
-        drop(c, '1 pick floor', '1-2% of games without 3 SE + 2 pts augment-free'); measures(c); continue
+        drop(c, '1 pick floor', '1-2% of games without 3 SE + 2 pts augment-free'); measures(c); return c
     card = CARD[cid]; alias = ALIAS.get(cid, cid); have = cur.get(cid, {})
     kinds = [k for i in card for k in dmg(i)]
     card_kind = {max(set(kinds), key=kinds.count)} if kinds else set()
     attack = any(roles(i) & {'crit', 'onhit', 'ap_onhit'} for i in card)
     support_card = sum(roles(i) == {'support'} for i in card) * 2 > len(card)
     swapped = {int(k): b(v2) for k, v2 in have.items()}
-    for k in alive():
+    for k in alive() + [e for e in extras if not e['fate'] and e is not c]:
         if k['cid'] == cid: swapped[k['f']] = k['l']
     r2 = None
     if l in card or l in swapped.values(): r2 = 'replacement already on the card (card item or a swap)'
@@ -235,7 +250,21 @@ for x in filter(None, os.environ.get('EXTRA', '').split(',')):
     c['step2_card_with_swaps'] = [NAME(swapped.get(i, i)) for i in card]
     if r2: drop(c, '2 generator gates', r2)
     measures(c)
-    print('extra:', c['champion'], c['card_item'], '->', c['replacement'], c['fate'] or 'passes 0-3', c['why'], num)
+    print(f'{tag}:', c['champion'], c['card_item'], '->', c['replacement'], c['fate'] or 'passes 0-3', c['why'], num)
+    return c
+for x in filter(None, os.environ.get('EXTRA', '').split(',')):
+    cid, f, l = x.split(':')
+    gate_one(cid, b(f), b(l))
+# NEXT_BEST=1 (2026-12-26): a card item whose best replacement failed steps 1-3 tries its next-best one, in order of real
+# gap, through the same gates against the card with its swaps and every survivor so far, until one passes. Step 0 alone
+# took the best gap per card item, so Annie's Rylai's Crystal Scepter for Shadowflame (+2.4, 22.6% of games) was never
+# tried: Bloodletter's Curse led for Shadowflame and failed, already the replacement of Annie's Stormsurge.
+# Card-item-level failures (stacks the simulator undercounts) end the search.
+if os.environ.get('NEXT_BEST'):
+    for c in list(cands):
+        if not c['fate'] or 'stacks the simulator undercounts' in c['why']: continue
+        for l in c.get('alts', []):
+            if gate_one(c['cid'], c['f'], l, tag='next')['fate'] == '': break
 cands += extras
 
 # ---- step 4: held-out archive before/after
