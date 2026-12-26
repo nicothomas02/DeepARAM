@@ -109,3 +109,51 @@ def test_a_pull_request_paused_while_preparing_lets_the_next_one_start(pr, monke
     monkeypatch.setattr(queue, "kick", lambda: done.append("kick"))
     queue.prepare(1)
     assert done == [("claude", f"Merging main conflicts in `{APP}`."), "kick"]
+
+
+SWAPS = "web/src/data/card-slot-swaps.json"
+
+
+def test_a_changed_build_list_or_stat_starts_an_engine_change_over(pr):
+    """PR 1554's card swaps landed while PR 1535 waited (12-26): nothing tested the two together and main went red."""
+    assert moved(pr, {LOG: log("main"), SWAPS: "{}\n"}) == "stale"
+
+
+@pytest.mark.parametrize("path, state", [(SWAPS, "stale"), ("data/cn/builds/1.json", "stale"),
+                                         ("data/aramhex/patches/16.24/items.json", "stale"),
+                                         ("data/cn/README.md", "fresh"), ("data/cook-builds/builds.json", "fresh")])
+def test_which_data_counts_as_a_build_input(pr, path, state):
+    assert moved(pr, {path: "x\n"}) == state
+
+
+def test_a_change_that_touches_no_builds_does_not_wait_for_them(pr):
+    base, _ = pr
+    git("checkout", "-q", "-b", "sim", base)
+    head = commit({"simulator/src/x.cpp": "a\n"})
+    git("checkout", "-q", "main")
+    main = commit({SWAPS: "{}\n"})
+    assert queue.main_moved(base, main, head, queue.changed_files(main, head)) == "fresh"
+
+
+def test_the_replayed_pages_and_all_they_import_are_found(monkeypatch):
+    monkeypatch.chdir(REPO)
+    code = queue.build_code()
+    assert set(queue.BUILD_PAGES) <= code
+    assert {"web/src/lib/champion-page.ts", "web/src/lib/overlay-champion.ts", SWAPS, ENGINE} <= code
+    assert not [f for f in code if f.startswith("web/src/components/")]
+
+
+def test_the_archive_check_compares_with_the_main_the_head_was_built_on(pr, monkeypatch):
+    base, head = pr
+    git("remote", "add", "origin", ".")
+    commit({"web/src/lib/site.ts": "b\n"})
+    git("fetch", "-q", "origin")
+    p = {"number": 1, "labels": [], "head": {"sha": head, "ref": "pr", "repo": {"full_name": queue.REPO}}}
+    monkeypatch.setattr(queue, "queued_prs", lambda: [p])
+    monkeypatch.setattr(queue, "statuses", lambda sha: {
+        queue.CTX_PREPARED: {"state": "success", "description": f"main {base[:12]} at 1"}})
+    monkeypatch.setattr(queue, "ci_state", lambda *a: "ok")
+    used = []
+    monkeypatch.setattr(queue, "gate_step", lambda pr, head, base_main, token: used.append(base_main) or "wait")
+    assert queue.decide_once()["action"] == "wait"
+    assert used == [base]
