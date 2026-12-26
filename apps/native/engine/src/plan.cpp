@@ -2197,6 +2197,22 @@ void PlanRun::holder_items() {
       for (size_t x = 0; x < ids.size(); ++x) if (open(x) && rules.clash(ids[x], id) && !kept(x)) { j = static_cast<long>(x); break; }
       if (j < 0)
         for (size_t x = ids.size(); x-- > 0;) if (open(x) && !kept(x)) { j = static_cast<long>(x); break; }
+      // every still-to-buy item is one holders keep, because an item you bought took its place: the one the champion's players finish least gives way if the
+      // holders build this item more often than they finish that one (holderKeptSlot)
+      bool boughtOver = false;  // an item you own that holders don't keep took the place
+      for (size_t x = 0; x < ids.size(); ++x) if (owned.has(ids[x]) && !bootIds.has(ids[x]) && !kept(x)) { boughtOver = true; break; }
+      if (j < 0 && rule("holderKeptSlot") && ids.size() >= 6 && boughtOver) {
+        const double inf = std::numeric_limits<double>::infinity();
+        const double games = usual > 0 ? ownGames.get_or(id, 0) / usual : 0;
+        auto rate = [&](size_t x) { return ownGames.has(ids[x]) && games > 0 ? ownGames.get_or(ids[x], 0) / games : inf; };
+        long least = -1;
+        for (size_t x = 0; x < ids.size(); ++x) {
+          if (!open(x)) continue;
+          // lowest rate, ties to the later item
+          if (least < 0 || rate(x) <= rate(static_cast<size_t>(least))) least = static_cast<long>(x);
+        }
+        if (least >= 0 && rate(static_cast<size_t>(least)) < share) { j = least; applied("holderKeptSlot"); }
+      }
       if (j < 0) continue;
       bool other = false;
       for (size_t x = 0; x < ids.size(); ++x) if (static_cast<long>(x) != j && rules.clash(ids[x], id)) { other = true; break; }
