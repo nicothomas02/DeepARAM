@@ -1301,6 +1301,21 @@ Build2 own_build(const Val& bought, const Val& picks, const Val& k, const ItemRu
   return std::nullopt;
 }
 
+double style_shift(const std::string& champ, const Ids& taken, const Val& cur0, const std::string& to) {
+  static const Val HS = data("holder-style").get("champions");
+  if (!cur0.is_str()) return 0;
+  const auto hk = key_in(HS, champ);
+  const Val hs = HS.get(hk ? *hk : std::string());
+  const std::string cur = cur0.str();
+  if (!hs.truthy() || !hs.get("styles").get(cur).truthy() || !hs.get("styles").get(to).truthy()) return 0;
+  double shift = 0;
+  for (double a : taken) {
+    const Val r = hs.get("augments").get(key(a));
+    if (r.truthy() && r.get(cur).truthy() && r.get(to).truthy()) shift = shift + r.get(to).get(0).num() - r.get(cur).get(0).num();
+  }
+  return 100 * shift;
+}
+
 Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::string& champ, const Ids& taken, const ItemSet& owned,
                const ItemRules& rules, const Val& forced, const Val& base_style, const Val& bought) {
   auto none = [&]() { return Val::obj({{"list", base0}, {"style", nullptr}, {"core", nullptr}}); };
@@ -1504,9 +1519,11 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
   js::Arr fresh;
   for (const auto& idv : cat({slice((*plan)[0], 0, 1), (*plan)[1], (*plan)[2]}))
     if (auto m = mk(idv.num())) fresh.push_back(*m);
+  // plain Boots and Slightly Magical Boots are tier 1: holding them still leaves the new style's boots to buy (TS pickBuild)
   js::Arr kept;
   if (by_items) {
     for (double i : owned.list()) {
+      if (TIER1_BOOTS.has(i)) continue;
       if (!(js::coalesce(recipes.get(i).get(1), Val(0)).num() >= 2000 || has_num(kboots, i))) continue;
       const Val* f = nullptr;
       for (const auto& it : base0.items()) if (owned_id(item_id(it.get("icon"))) == i) { f = &it; break; }
@@ -1514,9 +1531,9 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
       else if (auto m = mk(i)) kept.push_back(*m);
     }
   } else {
-    for (const auto& it : base0.items()) if (owned.has(item_id(it.get("icon")))) kept.push_back(it);
+    for (const auto& it : base0.items()) if (owned.has(item_id(it.get("icon"))) && !TIER1_BOOTS.has(item_id(it.get("icon")))) kept.push_back(it);
     for (double i : owned.list()) {
-      if (!has_num(kboots, i)) continue;
+      if (TIER1_BOOTS.has(i) || !has_num(kboots, i)) continue;
       bool in_base = false;
       for (const auto& it : base0.items()) if (item_id(it.get("icon")) == i) { in_base = true; break; }
       if (in_base) continue;

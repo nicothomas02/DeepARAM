@@ -40,6 +40,8 @@ import {
   CLEAR_LEAD_MARGIN,
   clearLead,
   augmentCloseCall,
+  AUGMENT_CLOSE_MARGIN,
+  oneBuild,
   nicheSignals,
   leadPick,
   situational,
@@ -1068,6 +1070,21 @@ describe("build engine", () => {
     expect(p.rules).toContain("tankConverter");
   }, 60_000);
 
+  it("a style switch with plain Boots held still plans the new style's boots (Kai'Sa AP with Ethereal Weapon)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // plain Boots are tier 1 (a part of every boots): the switched path kept them as its sixth item and never planned
+    // Sorcerer's Shoes, as the unswitched path plans Gluttonous Greaves on top of them
+    const ids = (items: number[]) => plan({ champ: champs.find((x) => x.id === "Kaisa")!, kinds: k, picks: p0, fit: null,
+      game: { champ: "Kaisa", items, level: 9, gold: 1200, t: 500, dead: true, enemies: [] }, taken: [1029] }).path.map((x) => itemId(x.icon) % 10000);
+    for (const held of [[1001], [1001, 3115]]) {
+      const p = ids(held);
+      expect(p).not.toContain(1001);
+      expect(p.filter((i) => k.boots.includes(i))).toHaveLength(1);
+    }
+    expect(ids([1001])).toEqual(ids([]));
+  }, 60_000);
+
   it("a high-health team gets the champion's own %-health counter even unfiled, with a slot once all is core (hpCounters, swapCoreFallback: Lux)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -1084,6 +1101,21 @@ describe("build engine", () => {
     expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
     expect(p.rules).toContain("swapCoreFallback");
   }, 60_000);
+
+  it("an item an augment's holders adopt keeps a place after an off-path buy, over a kept item fewer players finish (holderKeptSlot: Lulu)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    // Nico 2026-12-25: Enchanting Butterflies (Dawncore 54% of holders, 36.5% without), Sword of Blossoming Dawn bought
+    // off the path at 8 minutes: the path lost Dawncore and kept Staff of Flowing Water; he bought Dawncore 4th anyway
+    const at = () => plan({ champ: champs.find((x) => x.id === "Lulu")!, kinds, picks, fit: null, game: { champ: "Lulu", items: [2530, 6617, 124011], enemies: [], level: 11 }, taken: [3163, 1388] } as never);
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => ownedId(itemId(x.icon ?? "")));
+    const p = at();
+    expect(ids(p)).toContain(6621);
+    expect(ids(p)).not.toContain(6616);
+    expect(p.rules).toContain("holderKeptSlot");
+    RULES.holderKeptSlot.on = false;
+    try { expect(ids(at())).not.toContain(6621); } finally { RULES.holderKeptSlot.on = true; }
+  }, 120_000);
 
   it("an off-path buy pushes out the unbought item players finish least, not just the last one (ownedDropLeast: Lux)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
@@ -1216,7 +1248,11 @@ describe("build engine", () => {
       // another champion planning the same boots keeps them
       const other = champs.find((c) => !row.champions!.includes(c.id.toLowerCase().replace(/[^a-z]/g, ""))
         && ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] })).includes(row.replaces));
-      if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
+      // (with augmentCloseCall off: real games may still change them, Darius with Armored Impact)
+      RULES.augmentCloseCall.on = false;
+      try {
+        if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
+      } finally { RULES.augmentCloseCall.on = true; }
     }
     expect(checked).toBeGreaterThan(0);
   }, 60_000);
@@ -1966,11 +2002,18 @@ describe("build engine", () => {
     const type = (i: number) => { const t = K.items[String(i)] ?? []; return `${t.includes("ad")}${t.includes("ap")}`; };
     let changed = 0;
     for (const c of o.champions) {
-      const run = (items: number[], taken = [TF]) => plan({ champ: c, kinds: K, picks: P, fit: null, game: { ...game([]), champ: c.id, items }, taken });
+      // holderItems comes after and may trade a different item once a swap is in (Blitzcrank's Heartsteel): off, to see
+      // the swaps alone
+      const run = (items: number[], taken = [TF]) => {
+        RULES.holderItems.on = false;
+        try { return plan({ champ: c, kinds: K, picks: P, fit: null, game: { ...game([]), champ: c.id, items }, taken }); } finally { RULES.holderItems.on = true; }
+      };
       RULES.augmentCloseCall.on = false;
       let off: number[];
       try { off = ids(run([])); } finally { RULES.augmentCloseCall.on = true; }
-      const on = ids(run([])), out = off.filter((i) => !on.includes(i)), into = on.filter((i) => !off.includes(i));
+      // the boots half of the rule has its own test below
+      const item = (i: number) => !(K.boots ?? []).includes(i);
+      const on = ids(run([])), out = off.filter((i) => item(i) && !on.includes(i)), into = on.filter((i) => item(i) && !off.includes(i));
       if (!into.length) continue;
       changed++;
       expect(into.length, c.id).toBe(out.length);
@@ -1989,12 +2032,60 @@ describe("build engine", () => {
     expect(augmentCloseCall("Vayne", [TF], 999999, 3046)).toBeNull();
   }, 60_000);
 
+  it("the boots follow a held augment only where they fit the build being played (augmentCloseCall)", async () => {
+    const o = (await overlayJSON()) as { champions: OverlayChamp[] }, K = (await kindsJSON()) as Kinds, P = (await picksJSON()) as Picks;
+    const pairs = new Set(K.boots ?? []), TIER1 = [1001, 2422], RESIST = [3047, 3111];
+    const boots = (p: { path: { icon: string | null }[] }) => p.path.map((it) => ownedId(itemId(it.icon))).filter((i) => pairs.has(i));
+    const run = (c: OverlayChamp, taken: number[], items: number[] = [], enemies: string[] = [], on = true) => {
+      RULES.augmentCloseCall.on = on;
+      try {
+        return plan({ champ: c, kinds: K, picks: P, fit: null, game: { ...game([]), champ: c.id, items, enemies: enemies.map((champ) => ({ ...game([]).enemies?.[0], champ, level: 6, items: [] })) } as never, taken });
+      } finally { RULES.augmentCloseCall.on = true; }
+    };
+    let resist = 0, other = 0;
+    for (const a of [3049, 3265, 2083, 1098]) for (const c of o.champions) { // Armored Impact, Fortified, Tooth Fairy, With Haste
+      const [was] = boots(run(c, [a], [], [], false)), [now] = boots(run(c, [a]));
+      if (was === now) continue;
+      const both = RESIST.includes(was) && RESIST.includes(now);
+      if (both) resist++; else { other++; expect(oneBuild(c.id, c.styleShare, c.builds), `${c.id} ${a}`).toBe(true); }
+      expect(augmentCloseCall(c.id, [a], now, was, { pooled: both })!.over, `${c.id} ${a}`).toBeGreaterThan(0);
+      // finished boots stay, plain Boots don't stop the change
+      expect(boots(run(c, [a], [was])), `${c.id} ${a} owned`).toEqual([was]);
+      for (const t of TIER1.slice(0, 1)) expect(boots(run(c, [a], [t])), `${c.id} ${a} with Boots`).toContain(now);
+    }
+    expect(resist).toBeGreaterThan(5);
+    expect(other).toBeGreaterThan(5);
+    // Ashe's caster players buy Ionian Boots with ADAPt, Karma has an enchanter build and an AP one, Diana a tank one
+    for (const id of ["Ashe", "Karma", "Diana", "Malphite"]) { const c = o.champions.find((x) => x.id === id)!; expect(oneBuild(id, c.styleShare, c.builds), id).toBe(false); }
+    // Dr. Mundo with Armored Impact: Steelcaps, but Mercury's Treads stay against five magic damage champions, and
+    // take no swap place from the other answers
+    const mundo = o.champions.find((c) => c.id === "DrMundo")!, ap = ["Syndra", "Lux", "Brand", "Karthus", "Veigar"];
+    expect(boots(run(mundo, [3049]))).toEqual([3047]);
+    const on = run(mundo, [3049], [], ap), off = run(mundo, [3049], [], ap, false);
+    expect(boots(on)).toEqual([3111]);
+    expect(on.swaps.map((s) => s.item.name)).toEqual(off.swaps.map((s) => s.item.name));
+    expect(on.next.map((x) => x.name)).toEqual(off.next.map((x) => x.name)); // and keep their turn in the buy order
+  }, 60_000);
+
   it("a close item call never breaks up a held quest's set (Sett's own Titanic Hydra with Ultra Hydra)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const p = plan({ champ: champs.find((c) => c.id === "Sett")!, kinds: k, picks: p0, fit: null, game: { champ: "Sett", items: [] }, taken: [2141] });
     const path = p.path.map((x) => itemId(x.icon)! % 10000);
     expect(path).toEqual(expect.arrayContaining([3074, 6698, 3748]));
+  }, 60_000);
+
+  it("an item swapped into the core stays in the path when another augment item pushes it out (Aatrox)", async () => {
+    const o = (await overlayJSON()) as { champions: OverlayChamp[] }, K = (await kindsJSON()) as Kinds, P = (await picksJSON()) as Picks;
+    // augmentCloseCall fills a core place, then holderItems puts Heartsteel first: the swapped item is in neither the core
+    // nor the later slots any more, and 34 of 39,098 plans had five items
+    let both = 0;
+    for (const id of ["Aatrox", "Darius", "Diana", "Nunu", "Pantheon", "Gnar"]) for (const a of [1001, 1015, 1041, 1181, 1353, 2102, 3086]) {
+      const p = plan({ champ: o.champions.find((c) => c.id === id)!, kinds: K, picks: P, fit: null, game: { ...game([]), champ: id, items: [] }, taken: [a] });
+      if (p.rules?.includes("augmentCloseCall") && p.rules.includes("holderItems")) both++;
+      expect(p.path, `${id} ${a}`).toHaveLength(6);
+    }
+    expect(both).toBeGreaterThan(5);
   }, 60_000);
 
   it("a close item call reads the champion's own result beside the augment first, then all champions' (augmentCloseCall)", () => {
@@ -2013,7 +2104,7 @@ describe("build engine", () => {
         if (gain <= 0) { expect(call, `${champ} ${a} ${i} ${j}`).toBeNull(); continue; }
         const x = score.get(i)!, y = score.get(j)!;
         const se = Math.sqrt(p[1] ** 2 + q[1] ** 2 + x.se ** 2 + y.se ** 2);
-        if (Math.abs(call!.over - (gain - Math.max(0, y.score - x.score) - 1 - 2 * se)) > 1e-9) throw new Error(`${champ} ${a} ${i} ${j}`);
+        if (Math.abs(call!.over - (gain - Math.max(0, y.score - x.score) - AUGMENT_CLOSE_MARGIN - 2 * se)) > 1e-9) throw new Error(`${champ} ${a} ${i} ${j}`);
         if (rows[j]) own++; else mixed++;
       }
     }
@@ -3117,6 +3208,34 @@ describe("augment holders' builds (holderStyle, holderItems, ownedTypeEvidence)"
     // at the legendary slot Jak'Sho's buyers usually buy it in (4th), not pulled forward by how many holders own it
     expect(senna.path.map(id).filter((i) => !kinds.boots.includes(i)).indexOf(6665)).toBe(3);
     expect(senna.rules).toContain("holderItems");
+  }, 120_000);
+
+  // Nico 2026-12-24 (Ezreal, 5703686339): one Lich Bane re-planned his whole build to AP, though holders of The Boom and
+  // the Bass, BEES!!! and Still Here win 2 to 5 points more with AD items.
+  it("one off-type item keeps the build the held augments' holders win more with; a second item, or no such augment, switches (styleWorth)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    const at = (c: string, taken: number[], items: number[]) =>
+      plan({ champ: champs.find((x) => x.id === c)!, kinds, picks, fit: null, game: { champ: c, items, enemies: [], level: 9 }, taken } as never);
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => ownedId(itemId(x.icon ?? "")));
+    const held = [3078, 3086, 3131];
+    const kept = at("Ezreal", held, [3100]);
+    expect(ids(kept)).toContain(3004);
+    expect(ids(kept)).not.toContain(3089);
+    expect(kept.rules).toContain("styleWorth");
+    expect(kept.rules).not.toContain("ownStyleBuild");
+    // your own switch stands: a second AP item, no augment that says otherwise, or an augment that moves the build itself
+    for (const p of [at("Ezreal", held, [3100, 3089]), at("Ezreal", [], [3100])]) {
+      expect(ids(p)).toContain(3118);
+      expect(p.rules).not.toContain("styleWorth");
+    }
+    expect(ids(at("Kaisa", [1029], [3089]))).not.toContain(6672);
+    RULES.styleWorth.on = false;
+    try {
+      expect(ids(at("Ezreal", held, [3100]))).toContain(3089);
+    } finally {
+      RULES.styleWorth.on = true;
+    }
   }, 120_000);
 });
 
