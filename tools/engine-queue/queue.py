@@ -50,6 +50,11 @@ CTX_GATE = "engine-queue/gate"
 ENGINE_PREFIXES = ("web/src/lib/engine/", "apps/native/engine/", "web/public/engine/", "apps/desktop/ui/engine.js",
                    "web/src/lib/team-fit-score.ts")
 SIM_PREFIXES = ("simulator/src/", "simulator/data/", "simulator/Makefile", "simulator/CMakeLists.txt")
+# What the builds the engine is judged on are made from, besides the engine itself: the hand-kept and generated lists,
+# the stats, and the site code behind the pages the before/after check replays (build_code follows its imports).
+BUILD_DATA = ("web/src/data/", "data/aramhex/patches/", "data/cn/", "data/estimates/", "data/official/")
+BUILD_PAGES = ("web/src/app/data/overlay.json/route.ts", "web/src/app/data/damage-types.json/route.ts",
+               "web/src/app/data/augment-picks.json/route.ts", "web/src/app/data/team-fit.json/route.ts")
 # Nico's own OK is needed before these change (snapshot re-pins and locked verdicts, project rule since 11-29).
 LOCKED = ("tests/simulator/snapshots.json", "tests/simulator/build_verdicts.json",
           "tests/simulator/practice_settled.json", "tests/simulator/verified_interactions.json")
@@ -171,6 +176,34 @@ def engine_data_files():
     return {"web/src/data/" + m for m in re.findall(r"\$\{ENGINE_WEB_DATA\}/([\w.-]+)", cm)}
 
 
+def build_code():
+    """The site code the replayed builds come from: BUILD_PAGES and everything they import, from the working tree."""
+    seen, todo = set(), list(BUILD_PAGES)
+    while todo:
+        f = todo.pop()
+        if f in seen or not os.path.isfile(f):
+            continue
+        seen.add(f)
+        if not f.endswith((".ts", ".tsx")):
+            continue
+        for a, b in re.findall(r"""\bfrom\s*["']([^"']+)["']|\bimport\s*\(?\s*["']([^"']+)["']""", open(f).read()):
+            i = a or b
+            if i.startswith("@/"):
+                path = "web/src/" + i[2:]
+            elif i.startswith("."):
+                path = os.path.normpath(os.path.join(os.path.dirname(f), i))
+            else:
+                continue
+            todo += [path + e for e in ("", ".ts", ".tsx", "/index.ts")]
+    return {f for f in seen if not f.startswith(("web/src/components/", "web/src/content/", "web/src/i18n/"))}
+
+
+def build_inputs(files):
+    """The files among these that can change a build without touching the engine."""
+    code = build_code()
+    return {f for f in files if f in code or (f.startswith(BUILD_DATA) and f.endswith((".json", ".csv")))}
+
+
 def conflicting_files(main, head):
     r = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", main, head],
                        capture_output=True, text=True)
@@ -183,12 +216,17 @@ def main_moved(prepared, main, head, files):
     """What main's commits since `prepared` mean for a pull request built on it (`files`: what the PR changes).
       "fresh"   the build and its checks still stand, and GitHub can merge the head as it is
       "settle"  they still stand, but both sides added a changelog row in the same place: merge() keeps both rows
-      "stale"   prepare again: main changed the engine or the simulator, another file conflicts, or, next to a
-                changelog conflict, main and the PR changed the same file
+      "stale"   prepare again: main changed the engine or the simulator, main changed what builds are made from and
+                the PR changes builds too, another file conflicts, or, next to a changelog conflict, main and the PR
+                changed the same file
     Every PR adds its row at the top of the changelog, so nearly every one conflicts there. Until 2026-12-25 that alone
-    sent the PR back to prepare: PR 1518 started over four times in two hours without main touching the engine."""
+    sent the PR back to prepare: PR 1518 started over four times in two hours without main touching the engine.
+    Build inputs count since 2026-12-26: PR 1554's 43 card swaps landed while PR 1535 waited, nothing tested the two
+    together, and main went red. Of the 49 queue merges since 12-14, 7 had such a change land in between."""
     moved = changed_files(prepared, main)
     if kinds_of(moved) & {"engine", "sim"}:
+        return "stale"
+    if build_inputs(moved) and ("engine" in kinds_of(files) or build_inputs(files)):
         return "stale"
     conflicts = conflicting_files(main, head)
     if not conflicts:
@@ -381,7 +419,8 @@ def decide_once():
             block(pr, "claude", f"CI on `{head[:12]}`: {ci.split(':', 1)[1]} ({ci.split(':', 1)[0]}).")
             continue
         if "engine" in kinds:
-            g = gate_step(pr, head, main, token)
+            # Against the main this head was built on: main's own later changes would count as this pull request's.
+            g = gate_step(pr, head, sh("git", "rev-parse", prepared_main.group(1)).strip(), token)
             if g == "wait":
                 return dict(action="wait", pr=pr)
             if g == "blocked":
