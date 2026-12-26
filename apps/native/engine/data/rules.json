@@ -374,6 +374,11 @@
   "on": true,
   "why": "An augment's style vote (measuredReplan, augmentReplan, nicheBuilds) is dropped once the finished items you own of the other damage type outnumber those of the style's type: Ethereal Weapon's on-hit build kept AP Kai'Sa on Kraken Slayer and Guinsoo's after Dusk and Dawn and Rabadon's. Nico 2026-12-21: the app \"usually keeps pushing original build rather than adjusting\"; no augment- or champion-specific rule (\"see what data supports\"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise)."
  },
+ "staleSkippedLast": {
+  "source": "data",
+  "on": true,
+  "why": "Among the path items you've passed over (ownedReplan), one now 2+ Legendary slots later than where players usually buy it (BUY_SLOT_OWN, else BUY_SLOT) goes behind the ones still close to their usual slot (passed boots stay last, as ownedReplan puts them): a 4th-5th item that's usually a first or second buy is what players skip for good. Nico 2026-12-24: predict real buys from match history and fix what doesn't match (research/build-prediction-2026-12-24, 1,418 games, 65,852 buys by the other nine players): at 14% of Legendary buys (half of 4th-5th items) the app named an item usually bought 2+ slots earlier and players took it 9.5% of the time; a situation model's pick beat it by +6.1 +- 2.8 win pts. Replayed over all buys this ordering (with stale items behind passed boots too) changed 2,367 moments, buyers of the new pick vs the old one 450 : 194; win effect at those moments +4.4 +- 6.8 (noise). Buying an early item late isn't bad in itself (-0.2 +- 0.9), so it moves back, it isn't removed."
+ },
  "skippedRescore": {
   "source": "data",
   "on": true,
