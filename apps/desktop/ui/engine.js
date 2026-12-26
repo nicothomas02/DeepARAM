@@ -22,6 +22,9 @@ var DeepEngine = (() => {
   // src/lib/engine/build-engine.ts
   var build_engine_exports = {};
   __export(build_engine_exports, {
+    ALLY_ATTACK_POINTS: () => ALLY_ATTACK_POINTS,
+    ALLY_ATTACK_SPEED: () => ALLY_ATTACK_SPEED,
+    ALLY_ATTACK_USUAL: () => ALLY_ATTACK_USUAL,
     ALLY_AUGMENTS: () => ALLY_AUGMENTS,
     ANTI_HEAL: () => ANTI_HEAL,
     ANTI_SHIELD: () => ANTI_SHIELD,
@@ -142,6 +145,7 @@ var DeepEngine = (() => {
     UPGRADES: () => UPGRADES,
     WEAPON_OF_DESTINY: () => WEAPON_OF_DESTINY,
     allyAntiHeal: () => allyAntiHeal,
+    allyAttackShift: () => allyAttackShift,
     allyFit: () => allyFit,
     attackerCount: () => attackerCount,
     augmentCloseCall: () => augmentCloseCall,
@@ -38771,6 +38775,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
     enemyAnswers: { source: "data", on: true, why: "A rare item whose real-game buyers face one kind of enemy team is a real swap for its card item when this game's enemies are that team (Nico 2026-12-11: rare high-win-rate items that pay off vs one kind of enemy go in game, not on the card). Per champion: web/src/data/enemy-answers.json, from research/rare-items/circumstances.py (same-role owner-archive buyers vs each champion's own players: enemy magic damage share z 3+ and +3 pts -> Vs magic damage, enemy marksmen z 3+ -> Vs auto attacks, enemy tanks z 3+ -> Vs high health), real games clearly ahead of the card item overall (1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages, marksmen or tanks; research/rare-items/cond_sim.py). 33 answers on 27 champions, e.g. Kai'Sa Banshee's Veil for Horizon Focus vs magic (simulator +2.2), Quinn Randuin's Omen for Rapid Firecannon vs marksmen (+5.8), Trundle Lord Dominik's for Spirit Visage vs tanks (+4.1). No per-champion picks (Nico: his notes are observations to test). dataVeto still stops a swap the champion's own real games clearly disfavour. The swap takes the card item's place." },
     rolePairs: { source: "data", on: true, why: "Two items one champion's players treat as either-or don't share a path (Nico 2026-12-10: 'items that are typically bought at certain slot or is mutually exclusive with another ... like stormrazor or yuntal on Zeri first, or Ahri starting blackfire or luden'; card 2026-12-10, 'Block unless clearly better'). Pairs: web/src/data/role-pairs.json (research/role-subs/flag.py: same stat kind, median buy slots within one, and built together by a champion's players under 35% as often as chance, pooled within champion over the archive's 12,490 players: 41 pairs, e.g. Mortal Reminder / Lord Dominik's 9 vs 124 expected, Moonstone / Luden's 16 vs 54) plus the role substitutes (item-substitutes.json, Blackfire / Luden's). A champion whose own players combine a pair (2+ holders, 80%+ of chance) is exempt, and so is an item a held augment quests for or upgrades (Wooglet's Witchcap's Rabadon's). With one item of a pair owned or earlier in the path, the later unbought one gives way to that slot's next option that fits (its slot row's alternatives, then the champion's later items), unless the champion's real games clearly favour it over that option (scoreBeats with dataVeto's margin: more than DATA_VETO_MARGIN points plus twice the combined standard error; the leads are over all the champion's games, not games that already hold the pair's other item, and with AramHex's sample sizes a 0.1-point gap already clears two standard errors, so the margin keeps small leads from undoing the pair rule). Replay of 56,730 archived moments on engine 1.4.99: 4.0% of paths held a pair; site cards Kayle (Guinsoo's + Shadowflame), Nunu and Rumble (Riftmaker + Stormsurge)." },
+    allyAttackers: { source: "data", on: true, why: "An item that gives allies attack speed (item text: Ardent Censer, Bandlepipes) is scored for this team: its value follows how many teammates fight with attacks, by what they built (attackerCount; the class only before their first legendary). Its usual score mixes all teams. Recorded games, buyers of these two against other legendaries bought by the same champion at the same point, controls for gold lead, minute and team: the first attacker matters most, each further one half as much, +31 +- 8 win-rate points from none to many (423 buys; other players only +31 +- 12; same term on other support items +1 +- 2 per attacker; predicting games it wasn't fitted on, 0.9 of the fitted size held). Pulled toward no effect for the small sample (to 21.5), so against the usual team: -10.5 with none, 0 with one, +5.6 with two, +8.3 with three. It goes behind the planned items that clearly lead it on this team; with one attacker that is its own score, where Staff of Flowing Water clearly leads on 10 enchanters (Karma, Lulu, Nami, Soraka, Sona, Janna, Milio, Yuumi, Renata, Ivern) and is about even on Senna and Seraphine (Nico's card 2026-12-24, 'Staff first with one attacker': Karma's and Lulu's most played cores had Ardent first). With no attacker it can also give its place to the champion's first later pick that leads it; with two or more it goes ahead of the later picks it now clearly leads. Items an augment calls for keep their place. Nico 2026-12-25 (card 'Ship, then count attackers'), after 'Remember not to make specific rules': the same test over every item that helps allies found nothing for the rest (0 +- 2 per ally who can use it). Not confirmed by the replay itself: where the plan changes, too few players bought either item (138) to tell." },
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
@@ -40518,6 +40523,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     if (!x || !y) return false;
     return x.score - y.score > margin + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
   }
+  var ALLY_ATTACK_SPEED = /* @__PURE__ */ new Set([3504, 2524]);
+  var ALLY_ATTACK_POINTS = 21.5;
+  var ALLY_ATTACK_USUAL = 0.49;
+  var allyAttackShift = (n) => ALLY_ATTACK_POINTS * (1 - 0.5 ** n - ALLY_ATTACK_USUAL);
   var ROLE_PAIRS = role_pairs_default;
   var pairKey = (a, b) => `${Math.min(base2(a), base2(b))}-${Math.max(base2(a), base2(b))}`;
   var ROLE_SET = new Set(ROLE_PAIRS.pairs.map(([a, b]) => pairKey(a, b)));
@@ -41923,6 +41932,52 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         rest = path.slice(coreItems.length);
         const at = (it) => order.get(itemId(it.icon)) ?? Infinity;
         next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
+      }
+    }
+    if (RULES.allyAttackers.on && k && game.allies?.length) {
+      const arch2 = (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
+      const shift = allyAttackShift(attackerCount(game.allies, k, arch2));
+      const idOf = (it) => ownedId(itemId(it.icon));
+      const beats = (a, b) => scoreBeats(game.champ, a, b, DATA_VETO_MARGIN - (ALLY_ATTACK_SPEED.has(a) ? shift : 0) + (ALLY_ATTACK_SPEED.has(b) ? shift : 0));
+      const open2 = (it) => !isOwned(it) && !bootIds.has(itemId(it.icon));
+      let changed = false;
+      const more = shift > DATA_VETO_MARGIN, fewer = shift < -DATA_VETO_MARGIN;
+      for (const aura of path.filter((it) => open2(it) && ALLY_ATTACK_SPEED.has(idOf(it)))) {
+        const slots = [...path.keys()].filter((j) => open2(path[j]));
+        const from = slots.indexOf(path.indexOf(aura));
+        let to = from;
+        if (!more) slots.forEach((j, n) => {
+          if (n > from && beats(idOf(path[j]), idOf(aura))) to = n;
+        });
+        else while (to > 0 && slots[to - 1] >= coreItems.length && beats(idOf(aura), idOf(path[slots[to - 1]]))) to--;
+        if (to !== from) {
+          const items = slots.map((j) => path[j]), orders = items.map((it) => order.get(itemId(it.icon)));
+          items.splice(to, 0, ...items.splice(from, 1));
+          slots.forEach((j, n) => {
+            path[j] = items[n];
+            if (orders[n] !== void 0) order.set(itemId(items[n].icon), orders[n]);
+            else order.delete(itemId(items[n].icon));
+          });
+          changed = true;
+        }
+        if (fewer && to === slots.length - 1) {
+          const j = slots[to], held = new Set(path.map(idOf));
+          const rareIds = new Set((champ?.rareItems ?? []).map(ownedId));
+          const it0 = [...champ?.full ?? [], ...(champ?.laterSlots ?? []).flatMap((r) => r.items)].find((it) => it.icon && !held.has(idOf(it)) && !owned.has(idOf(it)) && !bootIds.has(itemId(it.icon)) && !rareIds.has(idOf(it)) && beats(idOf(it), idOf(aura)) && !path.some((p, n) => n !== j && rules.clash(itemId(p.icon), itemId(it.icon))));
+          if (it0) {
+            const at0 = order.get(itemId(aura.icon));
+            path[j] = it0;
+            if (at0 !== void 0) order.set(itemId(it0.icon), at0);
+            changed = true;
+          }
+        }
+      }
+      if (changed) {
+        coreItems = path.slice(0, coreItems.length);
+        rest = path.slice(coreItems.length);
+        const at = (it) => order.get(itemId(it.icon)) ?? Infinity;
+        next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
+        applied("allyAttackers");
       }
     }
     if (RULES.firstBuys.on && !finished && !timing.length && next[0] && !FIRST_BUYS.has(ownedId(itemId(next[0].icon)))) {

@@ -833,6 +833,7 @@ struct PlanRun {
   void path_order();
   void owned_in_path();
   void role_pairs();
+  void ally_attackers();
   Arr give_way(const Arr& items);
   void first_buys();
   void tear_and_bought();
@@ -3149,6 +3150,82 @@ void PlanRun::role_pairs() {
   }
 }
 
+// Attack speed for allies (allyAttackers, TS rule text): the item's score on this team decides its place
+void PlanRun::ally_attackers() {
+  constexpr double POINTS = 21.5, USUAL = 0.49;
+  auto aura = [](double id) { return id == 3504 || id == 2524; };
+  if (!(rule("allyAttackers") && k.truthy() && game.get("allies").get(0).truthy())) return;
+  double left = 1;
+  for (double n = attacker_count(game.get("allies"), k, fit); n > 0; --n) left *= 0.5;
+  const double shift = POINTS * (1 - left - USUAL);
+  // more attackers than usual, fewer, or (neither) the usual team, where the item's own score decides
+  const bool more = shift > DATA_VETO_MARGIN, fewer = shift < -DATA_VETO_MARGIN;
+  auto id_of = [&](const Val& it) { return owned_id(iid(it)); };
+  auto beats = [&](double a, double b) { return score_beats(gkey, a, b, DATA_VETO_MARGIN - (aura(a) ? shift : 0) + (aura(b) ? shift : 0)); };
+  auto open = [&](const Val& it) { return !is_owned(it) && !bootIds.has(iid(it)); };
+  auto slot_of = [&](const Val& it) {
+    const double* p = order.find(iid(it));
+    return p ? std::optional<double>(*p) : std::nullopt;
+  };
+  Arr auras;
+  for (const Val& it : path) if (open(it) && aura(id_of(it))) auras.push_back(it);
+  bool changed = false;
+  for (const Val& it : auras) {
+    std::vector<size_t> slots;
+    size_t from = 0;
+    for (size_t j = 0; j < path.size(); ++j) if (open(path[j])) {
+      if (same(path[j], it)) from = slots.size();
+      slots.push_back(j);
+    }
+    size_t to = from;
+    if (!more) {
+      for (size_t n = from + 1; n < slots.size(); ++n) if (beats(id_of(path[slots[n]]), id_of(it))) to = n;
+    }
+    else while (to > 0 && slots[to - 1] >= coreItems.size() && beats(id_of(it), id_of(path[slots[to - 1]]))) --to;
+    if (to != from) {
+      Arr items;
+      std::vector<std::optional<double>> orders;
+      for (size_t j : slots) { items.push_back(path[j]); orders.push_back(slot_of(path[j])); }
+      const Val moved = items[from];
+      items.erase(items.begin() + static_cast<std::ptrdiff_t>(from));
+      items.insert(items.begin() + static_cast<std::ptrdiff_t>(to), moved);
+      for (size_t n = 0; n < slots.size(); ++n) {
+        path[slots[n]] = items[n];
+        if (orders[n]) order.set(iid(items[n]), *orders[n]); else order.erase(iid(items[n]));
+      }
+      changed = true;
+    }
+    // still last with fewer attackers: the champion's first later pick that leads it takes its place
+    if (fewer && to + 1 == slots.size()) {
+      const size_t j = slots[to];
+      NumSet held, rare;
+      for (const Val& p : path) held.add(id_of(p));
+      for (const Val& i : each(champ.get("rareItems"))) rare.add(owned_id(i.num()));
+      Arr cands;
+      append(cands, champ.get("full"));
+      for (const Val& r : each(champ.get("laterSlots"))) append(cands, r.get("items"));
+      for (const Val& x : cands) {
+        if (!x.get("icon").truthy()) continue;
+        const double id = id_of(x);
+        if (held.has(id) || owned.has(id) || bootIds.has(iid(x)) || rare.has(id) || !beats(id, id_of(it))) continue;
+        bool bad = false;
+        for (size_t n = 0; n < path.size(); ++n) if (n != j && rules.clash(iid(path[n]), iid(x))) { bad = true; break; }
+        if (bad) continue;
+        const auto at0 = slot_of(it);
+        path[j] = x;
+        if (at0) order.set(iid(x), *at0);
+        changed = true;
+        break;
+      }
+    }
+  }
+  if (!changed) return;
+  coreItems = slice(path, 0, static_cast<double>(coreItems.size()));
+  rest = slice(path, static_cast<double>(coreItems.size()));
+  next = slice(open_sorted([this](const Val& it) { return order_at(it); }), 0, 2);
+  applied("allyAttackers");
+}
+
 // First buys (firstBuys): an item players buy as their first legendary 80%+ of the time is Next while you have none.
 void PlanRun::first_buys() {
   if (!(rule("firstBuys") && !finished && timing.empty() && !next.empty() && next[0].truthy() && !FIRST_BUYS.has(owned_id(iid(next[0]))))) return;
@@ -4784,6 +4861,7 @@ Val plan(const Val& input) {
   p.path_order();
   p.owned_in_path();
   p.role_pairs();
+  p.ally_attackers();
   p.first_buys();
   p.tear_and_bought();
   p.situ();
