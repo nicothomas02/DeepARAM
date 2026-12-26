@@ -831,6 +831,18 @@ describe("build engine", () => {
     expect(ids(p.next)[0]).not.toBe(3006);
   });
 
+  it("a passed item now 2+ slots past its usual one goes behind the other passed items, boots still last (staleSkippedLast)", () => {
+    // Statikk Shiv is usually a 1st item (item-buy-slot.json), Infinity Edge a 3rd: with three Legendaries owned, both
+    // were passed, and the 4th slot is IE's to fill, not Shiv's (build-prediction 2026-12-24)
+    const c2 = { ...champ, items: [item(3087), item(3006), item(3031)] };
+    const g = game([], { items: [3036, 3094, 6333] });
+    const p = plan({ champ: c2, kinds, picks, fit, game: g, taken: [] });
+    expect(ids(p.next).slice(0, 2)).toEqual([3031, 3087]);
+    expect(p.rules).toContain("staleSkippedLast");
+    RULES.staleSkippedLast.on = false;
+    try { expect(ids(plan({ champ: c2, kinds, picks, fit, game: g, taken: [] }).next)[0]).toBe(3087); } finally { RULES.staleSkippedLast.on = true; }
+  });
+
   it("off-path buys re-plan: an item you skip stops being Next; an off-path buy takes one slot, not the whole path", () => {
     // bought the 4th item first: the 2nd (the one it took the place of) moves behind the rest
     const p = plan({ champ, kinds, picks, fit, game: game([], { items: [3006, 3036] }), taken: [] });
