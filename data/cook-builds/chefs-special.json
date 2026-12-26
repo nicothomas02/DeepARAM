@@ -1,6 +1,6 @@
 {
-  "id": "lux-prismatic-barrier-batteries",
-  "title": "Prismatic Barrier, Batteries Not Included",
+  "id": "lux-prismatic-barrier-to-entry",
+  "title": "Prismatic Barrier to Entry",
   "champion": "Lux",
   "champion_name": "Lux",
   "chef": "2026-12-25",
@@ -68,7 +68,7 @@
   "href": "/kitchen#chefs-special",
   "archive_href": "/kitchen#chef-archive",
   "share_href": "/kitchen/2026-12-25",
-  "share_image": "/embed/fun/cook-builds/share/lux-prismatic-barrier-batteries.png",
+  "share_image": "/embed/fun/cook-builds/share/lux-prismatic-barrier-to-entry.png",
   "item_ids": [
     6665,
     3110,
@@ -79,7 +79,7 @@
   ],
   "i18n": {
     "ar": {
-      "title": "الحاجز الموشوري، البطاريات غير مرفقة",
+      "title": "الحاجز الموشوري أمام دخول السوق",
       "why": "تضع لكس الليزر جانبًا وتصبح لعبة متنقلة تعمل بزملاء الفريق: الحاجز الموشوري يبارك حلفاءها، وضرباتهم تشحن موجة صدمة عملاقة، ودرعها هي يحدد كم من الصحة ستمحو.",
       "play": "ارفع W إلى الحد الأقصى، وقف وسط فريقك وارمِ العصا عبر الجميع فور جاهزيتها. عندما يقترب الشحن من 50، أصب بـ«غلاف الضوء» لتنطلق موجة الصدمة بينما يجعلك «لا يمكن العبور» في أقصى صلابتك.",
       "tagline": "لكس بدرع كامل، وطاقتها كلها من زملائها",
@@ -105,7 +105,7 @@
       ]
     },
     "cs": {
-      "title": "Světlolomná bariéra, baterie nejsou součástí balení",
+      "title": "Světlolomná bariéra vstupu na trh",
       "why": "Lux odloží laser a stane se chodící hračkou na spoluhráče: Světlolomná bariéra žehná spojencům, jejich zásahy nabíjejí obří rázovou vlnu a její vlastní zbroj rozhoduje, kolik zdraví ta vlna smaže.",
       "play": "Maxuj W, stůj uprostřed týmu a házej hůlku skrz všechny, jakmile je připravená. Když se náboj blíží k 50, tref Světelné pouto, ať vlna vyletí ve chvíli, kdy ti Neprůchodnost dává největší odolnost.",
       "tagline": "Lux v plné plátové zbroji, poháněná výhradně spoluhráči",
@@ -131,7 +131,7 @@
       ]
     },
     "de": {
-      "title": "Prismatische Barriere, Batterien nicht enthalten",
+      "title": "Prismatische Markteintrittsbarriere",
       "why": "Lux räumt den Laser weg und wird zum laufenden Spielzeug, das mit Teamkameraden betrieben wird: Prismatische Barriere segnet ihre Verbündeten, deren Treffer laden eine riesige Schockwelle auf, und ihre eigene Rüstung bestimmt, wie viel Leben die löscht.",
       "play": "Maximiere W, stell dich mitten in dein Team und wirf den Stab durch alle durch, sobald er bereit ist. Wenn die Ladung kurz vor 50 steht, triff mit Lichtfessel, damit die Schockwelle losgeht, während Unpassierbar dich am zähesten macht.",
       "tagline": "Lux in voller Plattenrüstung, komplett betrieben von ihren Teamkameraden",
@@ -157,7 +157,7 @@
       ]
     },
     "el": {
-      "title": "Πρισματικό Φράγμα, οι μπαταρίες δεν περιλαμβάνονται",
+      "title": "Πρισματικό Φράγμα Εισόδου στην Αγορά",
       "why": "Η Λουξ αφήνει το λέιζερ και γίνεται ένα παιχνίδι που περπατάει και δουλεύει με συμπαίκτες: η ικανότητα «Πρισματικό Φράγμα» ευλογεί τους συμμάχους, τα χτυπήματά τους φορτίζουν ένα τεράστιο ωστικό κύμα και η δική της Πανοπλία αποφασίζει πόση Ζωή θα σβήσει.",
       "play": "Μεγιστοποίησε το W, στάσου στη μέση της ομάδας και πέτα το ραβδί μέσα από όλους μόλις είναι έτοιμο. Όταν η φόρτιση πλησιάσει το 50, πέτυχε με «Δεσμά Φωτός» ώστε το κύμα να σκάσει όσο το «Αδιαπέραστο Εμπόδιο» σε κάνει πιο ανθεκτικό από ποτέ.",
       "tagline": "Η Λουξ με πλήρη πανοπλία, τροφοδοτείται αποκλειστικά από τους συμπαίκτες της",
@@ -183,7 +183,7 @@
       ]
     },
     "es-MX": {
-      "title": "Barrera Prismática, pilas no incluidas",
+      "title": "Barrera Prismática de Entrada",
       "why": "Lux guarda el láser y se vuelve un juguete andante que funciona con compañeros: Barrera Prismática bendice a sus aliados, sus golpes cargan una onda expansiva gigante y su propia armadura decide cuánta vida borra.",
       "play": "Sube la W al máximo, quédate en medio de tu equipo y lanza la varita a través de todos en cuanto esté lista. Cuando la carga se acerque a 50, acierta Hechizo Luminoso para que la onda expansiva salga mientras Infranqueable te tiene en tu punto más resistente.",
       "tagline": "Lux con armadura completa, alimentada solo por sus compañeros",
@@ -209,7 +209,7 @@
       ]
     },
     "es": {
-      "title": "Barrera prismática, pilas no incluidas",
+      "title": "Barrera prismática de entrada",
       "why": "Lux guarda el láser y se convierte en un juguete andante que funciona con compañeros: Barrera prismática bendice a sus aliados, sus golpes cargan una onda expansiva gigante y su propia armadura decide cuánta vida borra.",
       "play": "Sube la W al máximo, quédate en medio de tu equipo y lanza la varita a través de todos en cuanto esté lista. Cuando la carga se acerque a 50, acierta Enlace de luz para que la onda expansiva salte mientras Intransitable te tiene en tu punto más resistente.",
       "tagline": "Lux con armadura completa, alimentada solo por sus compañeros",
@@ -235,7 +235,7 @@
       ]
     },
     "fr": {
-      "title": "Barrière prismatique, piles non incluses",
+      "title": "Barrière prismatique à l'entrée",
       "why": "Lux range le laser et devient un jouet ambulant qui marche aux coéquipiers : Barrière prismatique bénit ses alliés, leurs coups chargent une onde de choc géante, et sa propre armure décide combien de PV elle efface.",
       "play": "Montez le W au max, restez au milieu de l'équipe et lancez la baguette à travers tout le monde dès qu'elle est prête. Quand la charge approche de 50, touchez avec Entrave de lumière pour que l'onde de choc parte pendant que Après-glacial vous rend le plus résistant possible.",
       "tagline": "Lux en armure complète, alimentée uniquement par ses coéquipiers",
@@ -261,7 +261,7 @@
       ]
     },
     "hu": {
-      "title": "Spektrumpajzs, az elem nem tartozék",
+      "title": "Spektrumpajzs mint piacra lépési korlát",
       "why": "Lux elteszi a lézert, és csapattárssal működő két lábon járó játékká válik: a(z) „Spektrumpajzs” megáldja a szövetségeseit, az ő találataik feltöltenek egy óriási lökéshullámot, és Lux saját páncélja dönti el, mennyi életerőt töröl.",
       "play": "Maxold a W-t, állj a csapat közepére, és dobd át a pálcát mindenkin, amint kész. Amikor a töltés közelít az 50-hez, találj be ezzel: „Fénycsapda”, hogy a lökéshullám akkor süljön el, amikor a(z) „Áthághatatlan” miatt a legszívósabb vagy.",
       "tagline": "Lux teljes páncélban, kizárólag csapattársakkal működik",
@@ -287,7 +287,7 @@
       ]
     },
     "id": {
-      "title": "Prismatic Barrier, Baterai Tidak Termasuk",
+      "title": "Prismatic Barrier to Entry",
       "why": "Lux menyimpan lasernya dan jadi mainan berjalan bertenaga rekan tim: Prismatic Barrier memberkati sekutunya, hit mereka mengisi shockwave raksasa, dan Armor miliknya sendiri menentukan seberapa banyak Health yang dihapus.",
       "play": "Maksimalkan W, berdiri di tengah tim, dan lempar tongkatnya menembus semua orang begitu siap. Saat isinya mendekati 50, kenai Light Binding supaya shockwave meledak ketika Impassable bikin kamu paling keras.",
       "tagline": "Lux pakai zirah lengkap, tenaganya murni dari rekan tim",
@@ -313,7 +313,7 @@
       ]
     },
     "it": {
-      "title": "Barriera prismatica, batterie non incluse",
+      "title": "Barriera prismatica all'ingresso",
       "why": "Lux mette via il laser e diventa un giocattolo ambulante che va a compagni di squadra: Barriera prismatica benedice gli alleati, i loro colpi caricano un'onda d'urto gigante e la sua armatura decide quanta salute cancella.",
       "play": "Massimizza la W, stai in mezzo alla squadra e lancia la bacchetta attraverso tutti appena è pronta. Quando la carica si avvicina a 50, metti a segno Prigione luminosa così l'onda d'urto parte mentre Invalicabile ti rende più resistente che mai.",
       "tagline": "Lux in armatura completa, alimentata solo dai suoi compagni",
@@ -339,7 +339,7 @@
       ]
     },
     "ja": {
-      "title": "プリズムバリア（電池は別売り）",
+      "title": "プリズムバリアという名の参入障壁",
       "why": "ラックスはレーザーをしまい、味方で動く歩くおもちゃになる。プリズムバリアで味方を祝福し、その攻撃が巨大な衝撃波をチャージし、どれだけ体力を消し飛ばすかは彼女自身の防御力が決める。",
       "play": "Wを最優先で上げ、味方の真ん中に立ち、使えるようになったらすぐ全員を貫くように杖を投げる。チャージが50に近づいたら「ライトバインド」を当て、「通行不可」で一番硬くなっている間に衝撃波を発動させよう。",
       "tagline": "フルアーマーのラックス、動力源は味方だけ",
@@ -365,7 +365,7 @@
       ]
     },
     "ko": {
-      "title": "프리즘 보호막 (건전지 별매)",
+      "title": "프리즘 보호막이라는 진입 장벽",
       "why": "럭스가 레이저를 치워 두고 팀원으로 작동하는 걸어 다니는 장난감이 됩니다. 프리즘 보호막으로 아군을 축복하면 아군의 공격이 거대한 충격파를 충전하고, 체력을 얼마나 지울지는 럭스 자신의 방어력이 정합니다.",
       "play": "W를 먼저 마스터하고 팀 한가운데 서서 준비될 때마다 모두를 꿰뚫도록 지팡이를 던지세요. 충전이 50에 가까워지면 빛의 속박을 맞혀서 넘을 수 없는 벽 덕분에 가장 단단할 때 충격파가 터지게 하세요.",
       "tagline": "풀 아머를 입은 럭스, 동력은 오직 팀원",
@@ -391,7 +391,7 @@
       ]
     },
     "pl": {
-      "title": "Pryzmatyczna Bariera, baterie sprzedawane osobno",
+      "title": "Pryzmatyczna Bariera Wejścia na Rynek",
       "why": "Lux odkłada laser i zmienia się w chodzącą zabawkę na sojuszników: Pryzmatyczna Bariera błogosławi drużynę, trafienia sojuszników ładują gigantyczną falę uderzeniową, a pancerz Lux decyduje, ile zdrowia ta fala skasuje.",
       "play": "Maksuj W, stań w środku drużyny i rzucaj różdżką przez wszystkich, gdy tylko jest gotowa. Gdy ładunek zbliża się do 50, traf umiejętnością Związanie Światłem, żeby fala wystrzeliła, kiedy Nie do Przeskoczenia daje ci najwięcej wytrzymałości.",
       "tagline": "Lux w pełnej zbroi płytowej, zasilana wyłącznie przez drużynę",
@@ -417,7 +417,7 @@
       ]
     },
     "pt-BR": {
-      "title": "Barreira Prismática, Pilhas Não Inclusas",
+      "title": "Barreira Prismática de Entrada",
       "why": "Lux guarda o laser e vira um brinquedo ambulante movido a companheiros de equipe: Barreira Prismática abençoa os aliados, os golpes deles carregam uma onda de choque gigante, e a armadura dela decide quanta Vida ela apaga.",
       "play": "Maximize o W, fique no meio da equipe e jogue a varinha através de todo mundo assim que estiver pronta. Quando a carga chegar perto de 50, acerte Ligação da Luz para a onda de choque sair enquanto Insuperável deixa você no auge da resistência.",
       "tagline": "Lux de armadura completa, movida só pelos companheiros de equipe",
@@ -443,7 +443,7 @@
       ]
     },
     "ro": {
-      "title": "Barieră prismatică, bateriile nu sunt incluse",
+      "title": "Barieră prismatică la intrarea pe piață",
       "why": "Lux pune laserul deoparte și devine o jucărie ambulantă care merge pe coechipieri: Barieră prismatică îi binecuvântează aliații, loviturile lor încarcă o undă de șoc uriașă, iar propria armură decide câtă viață șterge.",
       "play": "Maximizează W, stai în mijlocul echipei și aruncă bagheta prin toți imediat ce e gata. Când încărcarea se apropie de 50, nimerește Capcană de lumină ca unda de șoc să pornească în timp ce De netrecut te face cel mai rezistent.",
       "tagline": "Lux în armură completă, alimentată exclusiv de coechipieri",
@@ -469,7 +469,7 @@
       ]
     },
     "ru": {
-      "title": "Призматический барьер: батарейки в комплект не входят",
+      "title": "Призматический барьер входа на рынок",
       "why": "Люкс убирает лазер и становится ходячей игрушкой на союзниках: Призматический барьер благословляет команду, попадания союзников заряжают гигантскую ударную волну, а броня самой Люкс решает, сколько здоровья она сотрет.",
       "play": "Качайте W, стойте в центре команды и бросайте жезл сквозь всех, как только он готов. Когда заряд подойдет к 50, попадите умением «Сковывание света», чтобы волна сработала, пока «Сама невозмутимость» делает вас максимально крепким.",
       "tagline": "Люкс в полных латах, работает исключительно на союзниках",
@@ -495,7 +495,7 @@
       ]
     },
     "th": {
-      "title": "Prismatic Barrier (ไม่รวมแบตเตอรี่)",
+      "title": "Prismatic Barrier กำแพงกั้นคนเข้าตลาด",
       "why": "Lux เก็บเลเซอร์แล้วกลายเป็นของเล่นเดินได้ที่ใช้เพื่อนร่วมทีมเป็นถ่าน: Prismatic Barrier อวยพรเพื่อน การโจมตีของพวกเขาชาร์จคลื่นกระแทกยักษ์ และเกราะของเธอเองเป็นตัวกำหนดว่าจะลบเลือดได้แค่ไหน",
       "play": "อัป W ให้เต็มก่อน ยืนกลางทีมแล้วขว้างคทาทะลุทุกคนทันทีที่พร้อม พอชาร์จใกล้ 50 ให้ปา Light Binding ให้โดน เพื่อให้คลื่นกระแทกออกตอนที่ Impassable ทำให้คุณถึกที่สุด",
       "tagline": "Lux ใส่เกราะเต็มยศ ใช้พลังงานจากเพื่อนร่วมทีมล้วนๆ",
@@ -521,7 +521,7 @@
       ]
     },
     "tr": {
-      "title": "Prizmatik Bariyer, Piller Dahil Değildir",
+      "title": "Prizmatik Pazara Giriş Bariyeri",
       "why": "Lux lazeri kenara bırakıp takım arkadaşıyla çalışan yürüyen bir oyuncağa dönüşüyor: Prizmatik Bariyer dostlarını kutsuyor, onların vuruşları dev bir şok dalgasını dolduruyor ve ne kadar canı sileceğine Lux'ün kendi zırhı karar veriyor.",
       "play": "W'yu fulle, takımının ortasında dur ve asa hazır olur olmaz herkesin içinden geçir. Yük 50'ye yaklaşınca Işık Bağı isabet ettir ki Geçilmez seni en dayanıklı hâle getirmişken şok dalgası patlasın.",
       "tagline": "Tam zırhlı Lux, enerjisini sadece takım arkadaşlarından alıyor",
@@ -547,7 +547,7 @@
       ]
     },
     "vi": {
-      "title": "Lăng Kính Phòng Hộ, Không Kèm Pin",
+      "title": "Lăng Kính Phòng Hộ, Rào Cản Gia Nhập",
       "why": "Lux cất tia laser đi và biến thành món đồ chơi biết đi chạy bằng đồng đội: Lăng Kính Phòng Hộ ban phước cho đồng minh, đòn đánh của họ sạc một làn sóng xung kích khổng lồ, còn giáp của chính cô quyết định nó xóa bao nhiêu máu.",
       "play": "Nâng tối đa W, đứng giữa đội và ném gậy xuyên qua mọi người ngay khi hồi xong. Khi điểm sạc gần 50, ném trúng Khóa Ánh Sáng để sóng xung kích nổ đúng lúc Không Thể Vượt Qua giúp bạn trâu nhất.",
       "tagline": "Lux mặc giáp kín người, chạy hoàn toàn bằng đồng đội",
@@ -573,7 +573,7 @@
       ]
     },
     "zh-CN": {
-      "title": "曲光屏障，电池需另购",
+      "title": "曲光屏障，市场准入壁垒",
       "why": "拉克丝收起激光，变成一个靠队友驱动的行走玩具：曲光屏障祝福队友，队友的攻击为一道巨型冲击波充能，而她自己的护甲决定这道冲击波能抹掉多少生命值。",
       "play": "主升W，站在队伍正中间，一转好就把法杖扔过所有人。充能接近50时命中光之束缚，让冲击波在不动如山把你变得最肉的时候爆发。",
       "tagline": "全身重甲的拉克丝，全靠队友供电",
@@ -599,7 +599,7 @@
       ]
     },
     "zh-TW": {
-      "title": "稜光障壁，電池需另購",
+      "title": "稜光障壁，市場進入障壁",
       "why": "拉克絲收起雷射，變成一個靠隊友驅動的行走玩具：稜光障壁祝福隊友，隊友的攻擊替一道巨型衝擊波充能，而她自己的護甲決定這道衝擊波能抹掉多少生命。",
       "play": "主點W，站在隊伍正中間，一轉好就把法杖丟過所有人。充能接近50時命中光明束縛，讓衝擊波在不可通行把你變得最硬的時候爆發。",
       "tagline": "全身重甲的拉克絲，全靠隊友供電",

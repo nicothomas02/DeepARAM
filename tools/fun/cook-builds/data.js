@@ -6441,9 +6441,9 @@ window.COOK_DATA = {
    }
   },
   {
-   "id": "lux-prismatic-barrier-batteries",
+   "id": "lux-prismatic-barrier-to-entry",
    "champion": "Lux",
-   "title": "Prismatic Barrier, Batteries Not Included",
+   "title": "Prismatic Barrier to Entry",
    "tagline": "Lux in full plate armor, powered entirely by her teammates",
    "augments": [
     {
