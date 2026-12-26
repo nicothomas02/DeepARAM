@@ -462,6 +462,14 @@ describe("build engine", () => {
     const held = at([4005, 2503, 3147, 2508, 1001]);
     expect(ownedId(itemId(held.next[0].icon))).toBe(6653);
     expect(held.rules).toContain("heldPartSticky");
+    // Imperial Mandate, off the path, takes the place of another later pick, not of the item those parts build
+    // (ownedOffPath; the feed's order of the two late picks doesn't matter)
+    const full = shaco.full!;
+    for (const order of [full, [...full].reverse()]) {
+      const p = plan({ champ: { ...shaco, full: order }, kinds: k2, picks, fit, game: { champ: "Shaco", items: [4005, 2503, 3147, 2508, 1001], enemies, gold: 900, level: 10, t: 540, dead: true }, taken: [] });
+      expect(p.path.map((x) => ownedId(itemId(x.icon)))).toEqual(expect.arrayContaining([4005, 6653]));
+      expect(p.path).toHaveLength(6);
+    }
     // a small part (Amplifying Tome, 400) leaves the boots first
     const small = at([4005, 2503, 1052, 1001]);
     expect(k2.boots).toContain(ownedId(itemId(small.next[0].icon)));

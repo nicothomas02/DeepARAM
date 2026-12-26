@@ -613,11 +613,16 @@ export function realFullPicks<T extends ItemRow>(
     const k = slots?.findIndex((s) => s.items.some((r) => n(r.items[0]) === n(i))) ?? -1;
     return k < 0 ? 99 : k;
   };
+  // Two items usually bought in the same slot go best DeepScore first, as in the slot's own list. The feed lists a
+  // six-item build's items by id, so a tie used to put the lower id first (Ardent Censer 3504 before Staff of Flowing
+  // Water 6616; Nico 2026-12-24).
+  const rowOf = (i: number) => single.find((r) => r.items.length === 1 && n(r.items[0]) === n(i));
+  const scoreOf = (i: number) => rowOf(i)?.deepScore ?? 0;
   return pick.items
     .filter((i) => !core.items.some((c) => n(c) === n(i)) && !isBoots(i))
-    .sort((a, b) => slotOf(a) - slotOf(b))
+    .sort((a, b) => slotOf(a) - slotOf(b) || scoreOf(b) - scoreOf(a))
     .slice(0, room)
-    .map((i) => single.find((r) => r.items.length === 1 && n(r.items[0]) === n(i)) ?? ({ items: [i], winRate: NaN, pickRate: 0, lift: 0 } as unknown as T));
+    .map((i) => rowOf(i) ?? ({ items: [i], winRate: NaN, pickRate: 0, lift: 0 } as unknown as T));
 }
 
 /** Below this many sampling SEs, a list's lead over the next row is a "Close call" (research/confidence/lead_holds.py,
