@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTabStyles, championPage, pathStyle, tabDeepCore, tabPath } from "@/lib/champion-page";
+import { buildTabStyles, championPage, pathStyle, tabDeepCore, tabPath, variantTabKey } from "@/lib/champion-page";
 import { itemRoles, labelRoles, styleRoles } from "@/lib/items";
 import ids from "@/data/champion-ids.json";
 
@@ -50,10 +50,11 @@ describe("build tab styles follow their items", () => {
         const want = k === 0 && p.recommended ? (recAt === i ? p.recommended.style : p.popularStyle) : (p.builds[i].itemStyle ?? p.builds[i].style);
         if (shown[i] !== want) out.push(`${a} ${p.builds[i].style}: shown ${shown[i]}`);
       });
-      // one tab per style, niche builds too (Nico 2026-12-06: "Show single best option for each champ build style")
-      const names = order.map((i) => `${shown[i]}`);
+      // one tab per style, niche builds too (Nico 2026-12-06: "Show single best option for each champ build style"); a
+      // played variant is its own tab (Nico 2026-12-06, "Own playstyle tab"), told apart by its own key
+      const names = order.map((i) => variantTabKey(p.builds[i], shown[i]));
       const plain = order.filter((i, k) => k > 0 && !(p.recommended === null && i === buildTabStyles(p).mostPlayed));
-      const plainNames = plain.map((i) => `${shown[i]}`);
+      const plainNames = plain.map((i) => variantTabKey(p.builds[i], shown[i]));
       if (plainNames.some((n) => names.filter((m) => m === n).length > 1)) out.push(`${a}: repeated ${names}`);
       return out;
     });

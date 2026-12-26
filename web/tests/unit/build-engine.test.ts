@@ -2137,7 +2137,13 @@ describe("build engine", () => {
       } finally { RULES.augmentCloseCall.on = true; }
     };
     let resist = 0, other = 0;
-    for (const a of [3049, 3265, 2083, 1098]) for (const c of o.champions) { // Armored Impact, Fortified, Tooth Fairy, With Haste
+    // Armored Impact, Fortified, Tooth Fairy, With Haste, and every augment with its own boots rows on 30 or more champions:
+    // a champion whose players already buy the boots its augment favours shows no change (Akali's Gluttonous Greaves with
+    // Tooth Fairy from the 2026-12-26 data), so four augments alone left the count at the data's mercy
+    const bootsOwn = (augmentItemPoints as unknown as { bootsOwn: Record<string, Record<string, unknown>> }).bootsOwn, wide = new Map<number, number>();
+    for (const rows of Object.values(bootsOwn)) for (const a of Object.keys(rows)) wide.set(Number(a), (wide.get(Number(a)) ?? 0) + 1);
+    const augs = [...new Set([3049, 3265, 2083, 1098, ...[...wide].filter(([, n]) => n >= 30).map(([a]) => a)])];
+    for (const a of augs) for (const c of o.champions) {
       const [was] = boots(run(c, [a], [], [], false)), [now] = boots(run(c, [a]));
       if (was === now) continue;
       const both = RESIST.includes(was) && RESIST.includes(now);
@@ -2775,8 +2781,14 @@ describe("build engine", () => {
       const d = c.destinyReal!;
       if (!ids(p.path).map((i) => ownedId(i!)).includes(d)) bad.push(`${c.id}: ${d} not in ${ids(p.path)}`);
       if (typeOf(ids(p.path).map((i) => ownedId(i!))) !== pure(d)) bad.push(`${c.id}: path ${ids(p.path)} not ${pure(d)}`);
-      // the path is one of the champion's own style tabs
-      if (!(c.builds ?? []).some((b) => ids(b.items ?? []).every((i) => ids(p.path).includes(i)))) bad.push(`${c.id}: path ${ids(p.path)} is not a tab's core`);
+      // the path is one of the champion's own style tabs, before augmentCloseCall trades a core item for one that does
+      // better with a held augment (its own test above): Miss Fortune's AP tab, Rabadon's for Banshee's Veil with
+      // Weapon of Destiny from the 2026-12-26 data
+      RULES.augmentCloseCall.on = false;
+      let tab: ReturnType<typeof plan>;
+      try { tab = plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [3081] }); } finally { RULES.augmentCloseCall.on = true; }
+      if (!tab.rules.includes("destinySwitch")) bad.push(`${c.id}: no switch without augmentCloseCall`);
+      if (!(c.builds ?? []).some((b) => ids(b.items ?? []).every((i) => ids(tab.path).includes(i)))) bad.push(`${c.id}: path ${ids(tab.path)} is not a tab's core`);
       // another legendary finished first: no switch
       const other = ids(c.items ?? []).find((i) => (k.recipes[i!]?.[1] ?? 0) >= 2000 && !k.boots.includes(i!) && ownedId(i!) !== d);
       if (other && plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [other] }, taken: [3081] }).rules.includes("destinySwitch")) bad.push(`${c.id}: switched after ${other}`);

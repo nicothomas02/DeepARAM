@@ -397,6 +397,11 @@ export function buildStyles(ro: string[]): string[] {
   return [...itemStyles(ro), ...(r.has("tank") || r.has("ap_tank") ? ["tank"] : []), ...(r.has("support") ? ["enchanter"] : [])];
 }
 
+/** The key a build tab is told apart by (buildTabStyles): the style it names, or a played variant's own style key. */
+export function variantTabKey(b: Pick<BuildOption, "variant" | "style">, shown: string | null): string {
+  return b.variant ? b.style : `${shown}`;
+}
+
 /**
  * The champion page's build style tabs, in order (`order`: indexes into builds), with the style each names. The first
  * is the card's own build (main). Each tab names the style of the path it opens on (pathStyle over tabPath; page review
@@ -404,7 +409,8 @@ export function buildStyles(ro: string[]): string[] {
  * The Recommended path (p.recommended) opens on the main tab, which it names, unless its items read as another tab's
  * style: then it opens on that tab (`recAt`; Ashe's Recommended Yun Tal, Runaan's and Infinity Edge sat on her AP tab)
  * and the main tab keeps its players' path and name. A tab whose items read the same as another's is left out, so no two
- * tabs say "Tank" (a niche build neither); the main and Recommended tabs always stay, else the earlier one does.
+ * tabs say "Tank" (a niche build neither); the main and Recommended tabs always stay, else the earlier one does. A
+ * played variant (played_variants.json) never takes the Recommended path and is told apart by its own key.
  */
 export function buildTabStyles(p: Pick<ChampionPage, "builds" | "recommended" | "popularStyle">): { order: number[]; mostPlayed: number; shown: (string | null)[]; recAt: number } {
   const b = p.builds;
@@ -415,14 +421,18 @@ export function buildTabStyles(p: Pick<ChampionPage, "builds" | "recommended" | 
   const rec = p.recommended?.style ?? null;
   const own = (i: number) => b[i].itemStyle ?? b[i].style;
   // the tab whose own items read as Recommended's style, when that isn't the main tab's (a usual style first)
-  const home = !p.recommended || !rec || rec === p.popularStyle ? -1 : (first.find((i) => i !== main && !b[i].niche && own(i) === rec) ?? first.find((i) => i !== main && own(i) === rec) ?? -1);
+  // (never a played variant's: its tab is its own path around its signature item, never the default; played_variants.json)
+  const home = !p.recommended || !rec || rec === p.popularStyle ? -1
+    : (first.find((i) => i !== main && !b[i].niche && own(i) === rec) ?? first.find((i) => i !== main && !b[i].variant && own(i) === rec) ?? -1);
   const recAt = p.recommended && b.length ? (home >= 0 ? home : main) : -1;
   const styleOf = (i: number) => (i === main && p.recommended ? (recAt === main ? rec : p.popularStyle) : own(i));
   // A tab that always stays: the main one, Recommended's, and Most popular without a Recommended path.
   const fixed = (i: number) => i === first[0] || i === recAt || (!p.recommended && i === mostPlayed);
   const beats = (j: number, i: number) => (fixed(j) !== fixed(i) ? fixed(j) : first.indexOf(j) < first.indexOf(i));
-  // One tab per style (Nico 2026-12-06: "Show single best option for each champ build style"), niche ones too.
-  const order = first.filter((i) => fixed(i) || !first.some((j) => j !== i && styleOf(j) === styleOf(i) && beats(j, i)));
+  // One tab per style (Nico 2026-12-06: "Show single best option for each champ build style"), niche ones too. A played
+  // variant is its own tab (Nico 2026-12-06, "Own playstyle tab"; its tab shows its signature item), so it is told apart
+  // by its own key (variantTabKey) and stays beside a tab of the style its items read as.
+  const order = first.filter((i) => fixed(i) || !first.some((j) => j !== i && variantTabKey(b[j], styleOf(j)) === variantTabKey(b[i], styleOf(i)) && beats(j, i)));
   return { order, mostPlayed, shown: b.map((_, i) => styleOf(i)), recAt };
 }
 

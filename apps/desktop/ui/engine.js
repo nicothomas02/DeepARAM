@@ -38759,7 +38759,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.166";
+  var ENGINE_VERSION = "1.4.167";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -40913,6 +40913,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
     };
     let forced = null;
+    let pivotItem = null;
     if (RULES.ownedReplan.on && k && picks) {
       const listed = new Set([...champ?.items ?? [], ...champ?.rest ?? [], ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts])].map((it) => ownedId(itemId(it.icon))));
       const fin = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i));
@@ -40938,6 +40939,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       const inPath2 = RULES.ownedTypeEvidence.on ? fin.filter((i) => listed.has(i) && !listedTyped.includes(i)).reduce((n, i) => n + (pure(i) ? 1 : OWNED_NEUTRAL), 0) : fin.filter((i) => listed.has(i)).length;
       const ownShare = champ0?.typeShare?.[want];
       const typeOk = ownShare === void 0 || ownShare >= TYPE_MIN;
+      if (pathTyped) pivotItem = (i) => {
+        const id = ownedId(i);
+        if (pure(id) !== want) return false;
+        if (listed.has(id)) return RULES.ownedTypeEvidence.on && !coreIds.has(id) && !questPulled(i);
+        return RULES.pulledEvidence.on && !converting2 ? !questPulled(i) : !augPulled(i);
+      };
       if (pathTyped && offTyped.length + switches.length > inPath2) {
         const magic = want === "ap";
         const ck = keyIn(picks.builds, game.champ);
@@ -41261,7 +41268,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         const pathAp = build.filter((x) => (k.items[String(itemId(x.icon))] ?? []).includes("ap") && !(k.items[String(itemId(x.icon))] ?? []).includes("ad")).length;
         const pathAd = build.filter((x) => (k.items[String(itemId(x.icon))] ?? []).includes("ad") && !(k.items[String(itemId(x.icon))] ?? []).includes("ap")).length;
         const wrongType = t.includes("ap") && !t.includes("ad") && pathAd > pathAp || t.includes("ad") && !t.includes("ap") && pathAp > pathAd;
-        if (wrongType && !taken.includes(ADAPT)) continue;
+        const pivots = !picked.style && !!pivotItem?.(id);
+        if ((wrongType || pivots) && !taken.includes(ADAPT)) continue;
         const at = build.findIndex((it2) => itemId(it2.icon) === id);
         const it = at >= 0 ? build[at] : { name: k.recipes[top[0]][0], icon: `${prefix}${22e4 + id}.png` };
         if (at >= 0) build.splice(at, 1);
