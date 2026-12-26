@@ -1069,10 +1069,17 @@ describe("build engine", () => {
     // most players keep held their core places, which pushed Manamune one slot later)
     const adLegs = ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).map((x) => itemId(x.icon) % 10000);
     expect(adLegs.indexOf(3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot!);
+    // a swap whose buyers' slot is that one doesn't push it later (swapsInPath keeps simulator-timed converter slots;
+    // 2026-12-26 item slots: Hextech Gunblade's ADAPt swap takes the 3rd legendary by its buyers' slot)
+    if (adLegs.includes(3146)) expect(adLegs.indexOf(3146)).toBeGreaterThan(adLegs.indexOf(3004));
     RULES.simConverterSlot.on = false;
     try {
-      // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28)
-      expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
+      // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28). A swap may
+      // still bring one (2026-12-26 item slots: Hextech Gunblade "Instead of Stormsurge", its holders' swap, placed at
+      // the core's end by augmentItemsEarly): only the converter's own placement is judged here
+      const off = run([1205]);
+      const conv = off.path.slice(0, off.coreLen + 2).filter((x, i) => !/Instead of /.test(off.why[i] ?? "")).map((x) => itemId(x.icon));
+      expect(conv.some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
       expect(run([1205]).rules).toContain("augmentItemsEarly");
     } finally { RULES.simConverterSlot.on = true; }
     // No Mana, No Problem follows the simulator too (Nico 2026-12-06): Orianna's Rod of Ages pays from the 1st item, so
@@ -1826,7 +1833,8 @@ describe("build engine", () => {
     // resist shred items join where the archive agrees they come late (Bloodletter's yes; Black Cleaver, Malignance no)
     const shred = Object.entries(dd.data).filter(([i, v]) => Number(i) < 100000 && v.maps?.["12"] !== false && v.gold.purchasable && v.gold.total >= 2200 && /reduc\w*\s+(their|the target.s)?\s*(Magic Resist|Armor)/i.test(v.description.replace(/<[^>]+>/g, " "))).map(([i]) => Number(i)).filter((i) => share(i, 2) <= 0.1);
     expect([...LATE_BUYS].sort()).toEqual([...new Set([...pen, ...shred])].sort());
-    for (const i of LATE_BUYS) expect(share(i, 2)).toBeLessThanOrEqual(0.1);
+    // cap 11% (Nico card 2026-12-26 "Raise cap to 11%"): LDR sat at 10.07% after the 12-26 buy-slot refresh
+    for (const i of LATE_BUYS) expect(share(i, 2)).toBeLessThanOrEqual(0.11);
     // growing items: the text says they grow, and 80%+ of buyers make them the first legendary
     expect(text(3084)).toMatch(/max Health/);
     expect(text(3032)).toMatch(/permanently/);
@@ -2165,6 +2173,25 @@ describe("build engine", () => {
     expect(boots(on)).toEqual([3111]);
     expect(on.swaps.map((s) => s.item.name)).toEqual(off.swaps.map((s) => s.item.name));
     expect(on.next.map((x) => x.name)).toEqual(off.next.map((x) => x.name)); // and keep their turn in the buy order
+  }, 60_000);
+
+  it("boots swapped for boots keep the replaced boots' turn past a simulator-timed converter item (swapsInPath)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Annie with ADAPt against five magic damage champions: Mercury's Treads replace Sorcerer's Shoes, and Manamune is
+    // timed by the simulator (simConverterSlot). Boots take no legendary slot, so the converter guard leaves them where
+    // the replaced boots were: the path and Next agree on when to buy them (Codex review of #1563)
+    const enemies = ["Syndra", "Lux", "Brand", "Karthus", "Veigar"].map((champ) => ({ champ, level: 6, items: [] }));
+    const p = plan({ champ: champs.find((c) => c.id === "Annie")!, kinds: k, picks: p0, fit: null, game: { champ: "Annie", items: [], enemies } as never, taken: [1205] });
+    expect(p.rules).toContain("simConverterSlot");
+    const swap = p.swaps.find((s) => s.replaces && (k.boots ?? []).includes(itemId(s.item.icon)! % 10000) && (k.boots ?? []).includes(itemId(s.replaces.icon)! % 10000));
+    expect(swap, "a boots-for-boots swap").toBeDefined();
+    const id = itemId(swap!.item.icon);
+    const inPath = p.path.findIndex((x) => itemId(x.icon) === id), inNext = p.next.findIndex((x) => itemId(x.icon) === id);
+    expect(inNext).toBeGreaterThanOrEqual(0);
+    expect(inPath).toBe(inNext);
+    const mana = p.path.findIndex((x) => itemId(x.icon)! % 10000 === 3004);
+    if (mana >= 0) expect(inPath).toBeLessThan(mana);
   }, 60_000);
 
   it("a close item call never breaks up a held quest's set (Sett's own Titanic Hydra with Ultra Hydra)", async () => {
