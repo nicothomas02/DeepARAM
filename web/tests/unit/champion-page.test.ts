@@ -142,7 +142,10 @@ describe("DeepScore ranking of build lists", () => {
     const path = [...core, ...(p.core[0].full ?? []).map((r) => r.items[0] % 10000)];
     const must = (coreStrictness.champions as Record<string, { must: number[] }>).Yasuo.must;
     expect(must).toContain(3430);
-    expect(path).toEqual(expect.arrayContaining(must));
+    // a card slot swap that passed the real-data gates may take a must-have's place (2026-12-26: Phantom Dancer for Blade
+    // of the Ruined King, Nico's card "Ship the 43 that keep style"); the must-have then shows as its replacement
+    const swaps = (cardSlotSwaps.champions as Record<string, Record<string, number>>)[String((championIds as Record<string, number>).Yasuo)] ?? {};
+    expect(path).toEqual(expect.arrayContaining(must.map((m) => (path.includes(m % 10000) ? m % 10000 : (swaps[String(m % 10000)] ?? m) % 10000))));
     expect(new Set(path).size).toBe(path.length);
     // The start builds into the card: Cloak of Agility, or since the boots veto (2026-12-04: the simulator has Mercury's,
     // Steelcaps, Swiftness and Ionian behind his Berserker's) Long Sword + Berserker's Greaves.
