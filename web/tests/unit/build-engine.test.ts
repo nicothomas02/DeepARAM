@@ -92,7 +92,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats, roundPoints, ownedItemPoints, AUGMENT_ROUND, AUGMENT_ITEM_CHAMP } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount, enemyStats, hasFightStats, ALLY_ATTACK_SPEED, allyAttackShift, roundPoints, ownedItemPoints, AUGMENT_ROUND, AUGMENT_ITEM_CHAMP } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 import augmentItemPoints from "@/data/augment-item-points.json";
 import buySlot from "@/data/item-buy-slot.json";
@@ -572,6 +572,57 @@ describe("build engine", () => {
     expect(ownedId(itemId(short.next[0].icon))).toBe(boots);
     RULES.goldOverBoots.on = false;
     try { expect(ownedId(itemId(at(3600).next[0].icon))).toBe(boots); } finally { RULES.goldOverBoots.on = true; }
+  }, 60_000);
+
+  it("attack speed for allies is worth what the team's attackers make of it (allyAttackers)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds;
+    const ARDENT = 3504, STAFF = 6616;
+    const [marksman, mage, tank] = [[3031, 3094], [3089, 4645], [3084, 3068]];
+    const team = (n: number) => Array.from({ length: 4 }, (_, i) => ({ champ: ["Jinx", "Ashe", "Lux", "Ornn"][i], items: i < n ? marksman : i % 2 ? tank : mage, level: 14 }));
+    const at = (id: string, allies: ReturnType<typeof team>, champ = champs.find((c) => c.id === id)!, taken: number[] = []) => {
+      const p = plan({ champ, kinds: k2, picks, fit, game: { champ: id, items: [], enemies: [], allies, gold: 500, level: 6, t: 300, dead: true }, taken });
+      return { ids: p.path.map((x) => ownedId(itemId(x.icon))), rules: p.rules, next: p.next.map((x) => ownedId(itemId(x.icon))), timing: p.timing.map((t) => ownedId(itemId(t.item.icon))) };
+    };
+    for (const id of ["Karma", "Lulu", "Nami", "Soraka", "Sona"]) {
+      const none = at(id, team(0)).ids;
+      // nobody attacks: Ardent Censer is behind Staff of Flowing Water or gone, and the path keeps six items
+      expect(none, id).toContain(STAFF);
+      if (none.includes(ARDENT)) expect(none.indexOf(ARDENT), id).toBeGreaterThan(none.indexOf(STAFF));
+      expect(new Set(none).size, id).toBe(6);
+      // one attacker is the usual team: the item's own score decides, so Staff still leads (Karma's and Lulu's most
+      // played cores hold Ardent), and no item leaves the path
+      const one = at(id, team(1)).ids, usual = at(id, []).ids;
+      expect([...one].sort(), id).toEqual([...usual].sort());
+      if (one.includes(ARDENT)) expect(one.indexOf(ARDENT), id).toBeGreaterThan(one.indexOf(STAFF));
+    }
+    // three attackers: ahead of the later pick it now leads
+    const many = at("Soraka", team(3)).ids;
+    expect(many.indexOf(ARDENT)).toBeLessThan(many.indexOf(STAFF));
+    // an item a held augment timed keeps its slot: Ardent Censer as the Weapon of Destiny pick stays Next with no attackers
+    const karma = champs.find((c) => c.id === "Karma")!, ardent = Object.values(karma).flat().find((x) => !!(x as { icon?: string })?.icon && ownedId(itemId((x as { icon: string }).icon)) === ARDENT) as OverlayChamp["destiny"];
+    expect(ardent).toBeTruthy();
+    const bound = at("Karma", team(0), { ...karma, destiny: ardent, destinyReal: undefined }, [WEAPON_OF_DESTINY]);
+    expect(bound.timing).toContain(ARDENT);
+    expect(bound.next[0]).toBe(ARDENT);
+    expect(bound.ids[0]).toBe(ARDENT);
+    // the item that takes its place never makes a same-role pair with one in the path (rolePairs)
+    for (const c of champs) {
+      const { ids, rules } = at(c.id, team(0));
+      if (!rules.includes("allyAttackers")) continue;
+      const usual = at(c.id, []).ids;
+      for (const x of ids.filter((i) => !usual.includes(i))) expect(ids.filter((y) => y !== x && rolePair(c.id, x, y, k2.substitutes ?? [])), `${c.id} ${x}`).toEqual([]);
+    }
+    // each further attacker adds half as much as the one before
+    expect(allyAttackShift(2) - allyAttackShift(1)).toBeCloseTo((allyAttackShift(1) - allyAttackShift(0)) / 2);
+    expect(Math.abs(allyAttackShift(1))).toBeLessThan(1);
+    // the list is what the live items say: every buyable item whose text gives allies attack speed
+    const live = (await import("../../public/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/v1/items.json")).default as { id: number; description: string; priceTotal: number }[];
+    const gives = live.filter((i) => i.id < 10000 && i.priceTotal >= 2000 && k2.recipes[i.id]).filter((i) => {
+      const t = i.description.replace(/<[^>]+>/g, " ");
+      return /\b(ally|allies)\b[^.]*\b(granting|gain)\b[^.]*attack\s*speed/i.test(t);
+    }).map((i) => i.id);
+    expect(gives.sort()).toEqual([...ALLY_ATTACK_SPEED].sort());
   }, 60_000);
 
   it("the app's feed carries Katarina's and Kayn's 3 points in Q (skillSplits)", async () => {
