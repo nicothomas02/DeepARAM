@@ -1,9 +1,9 @@
 {
  "version": "16.24",
  "previous": "16.23",
- "date": "20261223",
+ "date": "20261225",
  "missing": {
-  "count": 247,
+  "count": 254,
   "top": [
    {
     "a": 3049,
@@ -15,7 +15,19 @@
     "lift": 4.8,
     "range": 1.0,
     "champions": 16,
-    "games": 33793
+    "games": 38251
+   },
+   {
+    "a": 2083,
+    "b": 3049,
+    "names": [
+     "Tooth Fairy",
+     "Armored Impact"
+    ],
+    "lift": 4.5,
+    "range": 0.8,
+    "champions": 25,
+    "games": 106336
    },
    {
     "a": 3016,
@@ -27,19 +39,7 @@
     "lift": 4.3,
     "range": 0.6,
     "champions": 14,
-    "games": 144618
-   },
-   {
-    "a": 2083,
-    "b": 3049,
-    "names": [
-     "Tooth Fairy",
-     "Armored Impact"
-    ],
-    "lift": 4.4,
-    "range": 0.8,
-    "champions": 24,
-    "games": 92948
+    "games": 164237
    },
    {
     "a": 1041,
@@ -51,7 +51,7 @@
     "lift": 3.7,
     "range": 0.2,
     "champions": 72,
-    "games": 2172757
+    "games": 2473546
    },
    {
     "a": 2141,
@@ -62,8 +62,8 @@
     ],
     "lift": 3.9,
     "range": 0.4,
-    "champions": 36,
-    "games": 110545
+    "champions": 37,
+    "games": 125138
    },
    {
     "a": 1002,
@@ -75,7 +75,19 @@
     "lift": 3.6,
     "range": 0.2,
     "champions": 63,
-    "games": 491169
+    "games": 559338
+   },
+   {
+    "a": 1029,
+    "b": 1379,
+    "names": [
+     "Ethereal Weapon",
+     "Upgrade Sword of Blossoming Dawn"
+    ],
+    "lift": 4.2,
+    "range": 0.9,
+    "champions": 4,
+    "games": 5039
    },
    {
     "a": 1048,
@@ -87,7 +99,7 @@
     "lift": 3.7,
     "range": 0.4,
     "champions": 26,
-    "games": 2551486
+    "games": 2905246
    },
    {
     "a": 1152,
@@ -98,8 +110,8 @@
     ],
     "lift": 3.6,
     "range": 0.3,
-    "champions": 61,
-    "games": 393158
+    "champions": 62,
+    "games": 447698
    },
    {
     "a": 1029,
@@ -111,7 +123,7 @@
     "lift": 3.9,
     "range": 0.6,
     "champions": 57,
-    "games": 348506
+    "games": 393937
    },
    {
     "a": 1353,
@@ -123,7 +135,7 @@
     "lift": 3.5,
     "range": 0.2,
     "champions": 63,
-    "games": 812656
+    "games": 925445
    },
    {
     "a": 1134,
@@ -132,10 +144,22 @@
      "Draw Your Sword",
      "Glass Cannon"
     ],
-    "lift": 3.3,
+    "lift": 3.2,
     "range": 0.5,
     "champions": 11,
-    "games": 19340
+    "games": 21928
+   },
+   {
+    "a": 1001,
+    "b": 1324,
+    "names": [
+     "Titan's Resolve",
+     "Protein Shake"
+    ],
+    "lift": 3.3,
+    "range": 0.6,
+    "champions": 4,
+    "games": 11514
    },
    {
     "a": 1041,
@@ -147,7 +171,7 @@
     "lift": 2.9,
     "range": 0.2,
     "champions": 62,
-    "games": 430516
+    "games": 490424
    },
    {
     "a": 1388,
@@ -156,22 +180,10 @@
      "Infinite Recursion",
      "Mosh Monster"
     ],
-    "lift": 3.3,
-    "range": 0.6,
-    "champions": 9,
-    "games": 12457
-   },
-   {
-    "a": 1001,
-    "b": 1324,
-    "names": [
-     "Titan's Resolve",
-     "Protein Shake"
-    ],
     "lift": 3.2,
     "range": 0.6,
-    "champions": 4,
-    "games": 10133
+    "champions": 9,
+    "games": 14229
    },
    {
     "a": 2140,
@@ -183,7 +195,7 @@
     "lift": 3.0,
     "range": 0.4,
     "champions": 44,
-    "games": 210151
+    "games": 237032
    },
    {
     "a": 1030,
@@ -194,8 +206,8 @@
     ],
     "lift": 2.8,
     "range": 0.2,
-    "champions": 76,
-    "games": 848091
+    "champions": 77,
+    "games": 962205
    },
    {
     "a": 1379,
@@ -207,19 +219,7 @@
     "lift": 3.3,
     "range": 0.8,
     "champions": 13,
-    "games": 35328
-   },
-   {
-    "a": 1030,
-    "b": 3132,
-    "names": [
-     "Eureka",
-     "Heavy Is The Crown"
-    ],
-    "lift": 2.7,
-    "range": 0.3,
-    "champions": 70,
-    "games": 483971
+    "games": 41435
    },
    {
     "a": 1152,
@@ -231,7 +231,19 @@
     "lift": 2.6,
     "range": 0.2,
     "champions": 65,
-    "games": 2650657
+    "games": 3017827
+   },
+   {
+    "a": 1030,
+    "b": 3132,
+    "names": [
+     "Eureka",
+     "Heavy Is The Crown"
+    ],
+    "lift": 2.6,
+    "range": 0.3,
+    "champions": 72,
+    "games": 553981
    },
    {
     "a": 1156,
@@ -243,7 +255,7 @@
     "lift": 2.5,
     "range": 0.2,
     "champions": 57,
-    "games": 279498
+    "games": 316468
    },
    {
     "a": 1138,
@@ -255,7 +267,7 @@
     "lift": 2.7,
     "range": 0.5,
     "champions": 23,
-    "games": 126218
+    "games": 143333
    },
    {
     "a": 3049,
@@ -267,7 +279,19 @@
     "lift": 2.5,
     "range": 0.3,
     "champions": 37,
-    "games": 474319
+    "games": 538799
+   },
+   {
+    "a": 1152,
+    "b": 1319,
+    "names": [
+     "Steel Your Heart",
+     "Upgrade Immolate"
+    ],
+    "lift": 2.4,
+    "range": 0.2,
+    "champions": 60,
+    "games": 815130
    },
    {
     "a": 1015,
@@ -276,10 +300,10 @@
      "Circle of Death",
      "Erosion"
     ],
-    "lift": 2.6,
-    "range": 0.5,
+    "lift": 2.7,
+    "range": 0.6,
     "champions": 14,
-    "games": 36354
+    "games": 41607
    },
    {
     "a": 1015,
@@ -291,7 +315,7 @@
     "lift": 2.5,
     "range": 0.4,
     "champions": 29,
-    "games": 384882
+    "games": 439688
    },
    {
     "a": 1025,
@@ -303,19 +327,43 @@
     "lift": 2.2,
     "range": 0.1,
     "champions": 78,
-    "games": 939510
+    "games": 1066839
    },
    {
-    "a": 1152,
-    "b": 1319,
+    "a": 1088,
+    "b": 2065,
     "names": [
-     "Steel Your Heart",
-     "Upgrade Immolate"
+     "Ultimate Revolution",
+     "Terror"
+    ],
+    "lift": 2.7,
+    "range": 0.6,
+    "champions": 5,
+    "games": 13928
+   },
+   {
+    "a": 1386,
+    "b": 3049,
+    "names": [
+     "Spin Me Right Round",
+     "Armored Impact"
+    ],
+    "lift": 2.5,
+    "range": 0.4,
+    "champions": 27,
+    "games": 35741
+   },
+   {
+    "a": 2102,
+    "b": 2127,
+    "names": [
+     "Pressure Cooker",
+     "Forged By The Master"
     ],
     "lift": 2.4,
     "range": 0.3,
-    "champions": 60,
-    "games": 715099
+    "champions": 36,
+    "games": 171564
    },
    {
     "a": 2127,
@@ -327,7 +375,19 @@
     "lift": 2.3,
     "range": 0.2,
     "champions": 46,
-    "games": 221305
+    "games": 249544
+   },
+   {
+    "a": 1028,
+    "b": 2102,
+    "names": [
+     "Erosion",
+     "Pressure Cooker"
+    ],
+    "lift": 2.4,
+    "range": 0.4,
+    "champions": 30,
+    "games": 71668
    },
    {
     "a": 1071,
@@ -339,31 +399,7 @@
     "lift": 2.4,
     "range": 0.4,
     "champions": 23,
-    "games": 148171
-   },
-   {
-    "a": 1386,
-    "b": 3049,
-    "names": [
-     "Spin Me Right Round",
-     "Armored Impact"
-    ],
-    "lift": 2.5,
-    "range": 0.5,
-    "champions": 27,
-    "games": 31602
-   },
-   {
-    "a": 2102,
-    "b": 2127,
-    "names": [
-     "Pressure Cooker",
-     "Forged By The Master"
-    ],
-    "lift": 2.4,
-    "range": 0.4,
-    "champions": 36,
-    "games": 151266
+    "games": 168105
    },
    {
     "a": 1015,
@@ -375,19 +411,7 @@
     "lift": 2.3,
     "range": 0.3,
     "champions": 28,
-    "games": 590315
-   },
-   {
-    "a": 2141,
-    "b": 3086,
-    "names": [
-     "Ultra Hydra",
-     "BEES!!!"
-    ],
-    "lift": 2.3,
-    "range": 0.3,
-    "champions": 76,
-    "games": 327035
+    "games": 675398
    },
    {
     "a": 1087,
@@ -396,22 +420,10 @@
      "Typhoon",
      "Ultra Hydra"
     ],
-    "lift": 2.2,
+    "lift": 2.3,
     "range": 0.3,
-    "champions": 36,
-    "games": 89946
-   },
-   {
-    "a": 1088,
-    "b": 2065,
-    "names": [
-     "Ultimate Revolution",
-     "Terror"
-    ],
-    "lift": 2.7,
-    "range": 0.8,
-    "champions": 5,
-    "games": 12328
+    "champions": 41,
+    "games": 104100
    },
    {
     "a": 1156,
@@ -423,7 +435,7 @@
     "lift": 2.1,
     "range": 0.2,
     "champions": 72,
-    "games": 1057461
+    "games": 1197946
    },
    {
     "a": 1344,
@@ -434,8 +446,8 @@
     ],
     "lift": 2.1,
     "range": 0.2,
-    "champions": 101,
-    "games": 222583
+    "champions": 105,
+    "games": 253766
    },
    {
     "a": 2018,
@@ -446,20 +458,20 @@
     ],
     "lift": 2.2,
     "range": 0.3,
-    "champions": 109,
-    "games": 803860
+    "champions": 110,
+    "games": 925965
    },
    {
-    "a": 1028,
-    "b": 2102,
+    "a": 2141,
+    "b": 3086,
     "names": [
-     "Erosion",
-     "Pressure Cooker"
+     "Ultra Hydra",
+     "BEES!!!"
     ],
-    "lift": 2.3,
-    "range": 0.4,
-    "champions": 28,
-    "games": 62181
+    "lift": 2.2,
+    "range": 0.3,
+    "champions": 76,
+    "games": 368414
    },
    {
     "a": 1054,
@@ -471,25 +483,25 @@
     "lift": 2.5,
     "range": 0.6,
     "champions": 16,
-    "games": 204074
-   },
-   {
-    "a": 1115,
-    "b": 3049,
-    "names": [
-     "Scopiest Weapons",
-     "Armored Impact"
-    ],
-    "lift": 2.4,
-    "range": 0.5,
-    "champions": 23,
-    "games": 126065
+    "games": 231726
    }
   ]
  },
  "clash": {
-  "count": 443,
+  "count": 457,
   "top": [
+   {
+    "a": 1030,
+    "b": 2141,
+    "names": [
+     "Eureka",
+     "Ultra Hydra"
+    ],
+    "lift": -6.4,
+    "range": 1.3,
+    "champions": 6,
+    "games": 3925
+   },
    {
     "a": 1152,
     "b": 1156,
@@ -499,8 +511,8 @@
     ],
     "lift": -5.8,
     "range": 0.7,
-    "champions": 24,
-    "games": 45849
+    "champions": 25,
+    "games": 52922
    },
    {
     "a": 1361,
@@ -512,19 +524,7 @@
     "lift": -7.6,
     "range": 2.6,
     "champions": 5,
-    "games": 4293
-   },
-   {
-    "a": 1030,
-    "b": 2141,
-    "names": [
-     "Eureka",
-     "Ultra Hydra"
-    ],
-    "lift": -6.3,
-    "range": 1.4,
-    "champions": 5,
-    "games": 3012
+    "games": 4844
    },
    {
     "a": 1156,
@@ -536,7 +536,7 @@
     "lift": -6.3,
     "range": 1.5,
     "champions": 14,
-    "games": 18976
+    "games": 21461
    },
    {
     "a": 1361,
@@ -545,10 +545,22 @@
      "Icathia's Fall",
      "Ultra Hydra"
     ],
-    "lift": -5.2,
+    "lift": -5.1,
     "range": 0.6,
     "champions": 22,
-    "games": 24801
+    "games": 28087
+   },
+   {
+    "a": 1401,
+    "b": 3063,
+    "names": [
+     "Growth Spurt",
+     "Gift of the Drowned"
+    ],
+    "lift": -5.2,
+    "range": 1.0,
+    "champions": 6,
+    "games": 8904
    },
    {
     "a": 2102,
@@ -557,10 +569,10 @@
      "Pressure Cooker",
      "Ultra Hydra"
     ],
-    "lift": -4.9,
+    "lift": -4.8,
     "range": 0.6,
-    "champions": 27,
-    "games": 41377
+    "champions": 30,
+    "games": 48489
    },
    {
     "a": 1156,
@@ -572,7 +584,7 @@
     "lift": -5.3,
     "range": 1.2,
     "champions": 4,
-    "games": 3138
+    "games": 3582
    },
    {
     "a": 2102,
@@ -581,22 +593,10 @@
      "Pressure Cooker",
      "Gift of the Drowned"
     ],
-    "lift": -6.3,
-    "range": 2.2,
-    "champions": 7,
-    "games": 8243
-   },
-   {
-    "a": 1401,
-    "b": 3063,
-    "names": [
-     "Growth Spurt",
-     "Gift of the Drowned"
-    ],
-    "lift": -5.1,
-    "range": 1.1,
-    "champions": 6,
-    "games": 7929
+    "lift": -6.2,
+    "range": 2.1,
+    "champions": 8,
+    "games": 9859
    },
    {
     "a": 1156,
@@ -605,10 +605,10 @@
      "Wooglet's Witchcap",
      "Upgrade Immolate"
     ],
-    "lift": -4.9,
+    "lift": -5.0,
     "range": 1.0,
-    "champions": 10,
-    "games": 11330
+    "champions": 11,
+    "games": 13506
    },
    {
     "a": 1156,
@@ -617,10 +617,10 @@
      "Wooglet's Witchcap",
      "Pressure Cooker"
     ],
-    "lift": -4.8,
-    "range": 0.9,
-    "champions": 9,
-    "games": 8306
+    "lift": -4.9,
+    "range": 1.0,
+    "champions": 10,
+    "games": 9988
    },
    {
     "a": 1152,
@@ -631,8 +631,8 @@
     ],
     "lift": -4.2,
     "range": 0.4,
-    "champions": 46,
-    "games": 163029
+    "champions": 47,
+    "games": 185319
    },
    {
     "a": 1181,
@@ -641,10 +641,10 @@
      "Heavy Hitter",
      "Gift of the Drowned"
     ],
-    "lift": -4.5,
+    "lift": -4.6,
     "range": 0.8,
-    "champions": 22,
-    "games": 33359
+    "champions": 23,
+    "games": 38178
    },
    {
     "a": 1225,
@@ -655,20 +655,20 @@
     ],
     "lift": -4.7,
     "range": 1.0,
-    "champions": 19,
-    "games": 61545
+    "champions": 20,
+    "games": 70586
    },
    {
-    "a": 1030,
-    "b": 3049,
+    "a": 1319,
+    "b": 3063,
     "names": [
-     "Eureka",
-     "Armored Impact"
+     "Upgrade Immolate",
+     "Gift of the Drowned"
     ],
-    "lift": -5.1,
-    "range": 1.4,
-    "champions": 17,
-    "games": 57756
+    "lift": -6.2,
+    "range": 2.5,
+    "champions": 6,
+    "games": 5570
    },
    {
     "a": 1319,
@@ -679,20 +679,8 @@
     ],
     "lift": -4.4,
     "range": 0.8,
-    "champions": 17,
-    "games": 15543
-   },
-   {
-    "a": 1007,
-    "b": 3058,
-    "names": [
-     "Blunt Force",
-     "Tickle Monster"
-    ],
-    "lift": -4.0,
-    "range": 0.4,
-    "champions": 30,
-    "games": 148674
+    "champions": 19,
+    "games": 18682
    },
    {
     "a": 1156,
@@ -703,32 +691,32 @@
     ],
     "lift": -4.6,
     "range": 1.0,
-    "champions": 13,
-    "games": 22001
+    "champions": 14,
+    "games": 25590
    },
    {
-    "a": 3048,
+    "a": 1030,
+    "b": 3049,
+    "names": [
+     "Eureka",
+     "Armored Impact"
+    ],
+    "lift": -4.9,
+    "range": 1.4,
+    "champions": 18,
+    "games": 66311
+   },
+   {
+    "a": 1007,
     "b": 3058,
     "names": [
-     "Bouncing Bees",
+     "Blunt Force",
      "Tickle Monster"
     ],
-    "lift": -4.6,
-    "range": 1.0,
-    "champions": 14,
-    "games": 55319
-   },
-   {
-    "a": 1319,
-    "b": 3063,
-    "names": [
-     "Upgrade Immolate",
-     "Gift of the Drowned"
-    ],
-    "lift": -6.3,
-    "range": 2.8,
-    "champions": 4,
-    "games": 4051
+    "lift": -3.9,
+    "range": 0.4,
+    "champions": 31,
+    "games": 169556
    },
    {
     "a": 1152,
@@ -738,9 +726,21 @@
      "Upgrade Infinity Edge"
     ],
     "lift": -4.0,
-    "range": 0.6,
-    "champions": 6,
-    "games": 19976
+    "range": 0.5,
+    "champions": 7,
+    "games": 23347
+   },
+   {
+    "a": 3048,
+    "b": 3058,
+    "names": [
+     "Bouncing Bees",
+     "Tickle Monster"
+    ],
+    "lift": -4.5,
+    "range": 1.0,
+    "champions": 14,
+    "games": 62561
    },
    {
     "a": 1206,
@@ -749,10 +749,10 @@
      "escAPADe",
      "Upgrade Stormsurge"
     ],
-    "lift": -4.5,
-    "range": 1.1,
+    "lift": -4.6,
+    "range": 1.2,
     "champions": 9,
-    "games": 13843
+    "games": 15683
    },
    {
     "a": 1152,
@@ -763,8 +763,8 @@
     ],
     "lift": -3.6,
     "range": 0.4,
-    "champions": 32,
-    "games": 57027
+    "champions": 34,
+    "games": 65576
    },
    {
     "a": 2141,
@@ -776,7 +776,19 @@
     "lift": -3.8,
     "range": 0.7,
     "champions": 18,
-    "games": 79232
+    "games": 89118
+   },
+   {
+    "a": 1007,
+    "b": 1030,
+    "names": [
+     "Blunt Force",
+     "Eureka"
+    ],
+    "lift": -3.9,
+    "range": 0.9,
+    "champions": 14,
+    "games": 51059
    },
    {
     "a": 1152,
@@ -787,8 +799,8 @@
     ],
     "lift": -3.6,
     "range": 0.6,
-    "champions": 49,
-    "games": 95931
+    "champions": 51,
+    "games": 110833
    },
    {
     "a": 3049,
@@ -800,7 +812,31 @@
     "lift": -4.5,
     "range": 1.5,
     "champions": 17,
-    "games": 34287
+    "games": 38828
+   },
+   {
+    "a": 1030,
+    "b": 3048,
+    "names": [
+     "Eureka",
+     "Bouncing Bees"
+    ],
+    "lift": -5.1,
+    "range": 2.1,
+    "champions": 9,
+    "games": 15471
+   },
+   {
+    "a": 1026,
+    "b": 3132,
+    "names": [
+     "Don't Blink",
+     "Heavy Is The Crown"
+    ],
+    "lift": -3.6,
+    "range": 0.7,
+    "champions": 6,
+    "games": 10180
    },
    {
     "a": 1181,
@@ -812,7 +848,19 @@
     "lift": -3.6,
     "range": 0.7,
     "champions": 5,
-    "games": 10523
+    "games": 11951
+   },
+   {
+    "a": 1205,
+    "b": 2141,
+    "names": [
+     "ADAPt",
+     "Ultra Hydra"
+    ],
+    "lift": -4.2,
+    "range": 1.3,
+    "champions": 14,
+    "games": 21207
    },
    {
     "a": 1015,
@@ -824,55 +872,7 @@
     "lift": -3.3,
     "range": 0.4,
     "champions": 11,
-    "games": 125135
-   },
-   {
-    "a": 1205,
-    "b": 2141,
-    "names": [
-     "ADAPt",
-     "Ultra Hydra"
-    ],
-    "lift": -4.3,
-    "range": 1.4,
-    "champions": 14,
-    "games": 18739
-   },
-   {
-    "a": 1152,
-    "b": 3018,
-    "names": [
-     "Steel Your Heart",
-     "Big Shot"
-    ],
-    "lift": -3.7,
-    "range": 0.9,
-    "champions": 5,
-    "games": 16821
-   },
-   {
-    "a": 1320,
-    "b": 2102,
-    "names": [
-     "Upgrade Collector",
-     "Pressure Cooker"
-    ],
-    "lift": -4.4,
-    "range": 1.6,
-    "champions": 5,
-    "games": 3973
-   },
-   {
-    "a": 1007,
-    "b": 1030,
-    "names": [
-     "Blunt Force",
-     "Eureka"
-    ],
-    "lift": -3.8,
-    "range": 1.0,
-    "champions": 14,
-    "games": 44797
+    "games": 142125
    },
    {
     "a": 1152,
@@ -881,34 +881,22 @@
      "Steel Your Heart",
      "Upgrade Zhonya's"
     ],
-    "lift": -3.4,
-    "range": 0.6,
-    "champions": 17,
-    "games": 25203
-   },
-   {
-    "a": 1001,
-    "b": 3063,
-    "names": [
-     "Titan's Resolve",
-     "Gift of the Drowned"
-    ],
-    "lift": -3.6,
-    "range": 0.9,
-    "champions": 17,
-    "games": 21536
-   },
-   {
-    "a": 1026,
-    "b": 3132,
-    "names": [
-     "Don't Blink",
-     "Heavy Is The Crown"
-    ],
     "lift": -3.5,
-    "range": 0.8,
-    "champions": 6,
-    "games": 8847
+    "range": 0.6,
+    "champions": 19,
+    "games": 29790
+   },
+   {
+    "a": 1152,
+    "b": 3018,
+    "names": [
+     "Steel Your Heart",
+     "Big Shot"
+    ],
+    "lift": -3.8,
+    "range": 0.9,
+    "champions": 5,
+    "games": 19157
    },
    {
     "a": 1115,
@@ -920,31 +908,43 @@
     "lift": -3.7,
     "range": 1.0,
     "champions": 22,
-    "games": 64214
+    "games": 73174
    },
    {
-    "a": 1152,
-    "b": 3150,
+    "a": 1311,
+    "b": 3059,
     "names": [
-     "Steel Your Heart",
-     "Upgrade Stormsurge"
+     "Overflow",
+     "No Mana, No Problem"
     ],
-    "lift": -3.6,
-    "range": 0.9,
-    "champions": 27,
-    "games": 51079
+    "lift": -3.2,
+    "range": 0.5,
+    "champions": 34,
+    "games": 124750
    },
    {
-    "a": 1030,
-    "b": 3048,
+    "a": 1015,
+    "b": 3063,
     "names": [
-     "Eureka",
-     "Bouncing Bees"
+     "Circle of Death",
+     "Gift of the Drowned"
     ],
-    "lift": -4.8,
-    "range": 2.1,
-    "champions": 8,
-    "games": 13122
+    "lift": -4.6,
+    "range": 1.9,
+    "champions": 5,
+    "games": 7442
+   },
+   {
+    "a": 1320,
+    "b": 2102,
+    "names": [
+     "Upgrade Collector",
+     "Pressure Cooker"
+    ],
+    "lift": -4.3,
+    "range": 1.6,
+    "champions": 5,
+    "games": 4502
    },
    {
     "a": 1030,
@@ -953,10 +953,10 @@
      "Eureka",
      "Icathia's Fall"
     ],
-    "lift": -3.6,
-    "range": 1.0,
-    "champions": 13,
-    "games": 14691
+    "lift": -3.5,
+    "range": 0.9,
+    "champions": 14,
+    "games": 17472
    },
    {
     "a": 1105,
@@ -967,8 +967,8 @@
     ],
     "lift": -3.1,
     "range": 0.5,
-    "champions": 17,
-    "games": 13853
+    "champions": 19,
+    "games": 16768
    }
   ]
  },
