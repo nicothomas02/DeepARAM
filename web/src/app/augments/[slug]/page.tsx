@@ -33,6 +33,7 @@ import DeepScore from "@/components/DeepScore";
 import { itemPages } from "@/lib/item-pages";
 import { augmentPool, latestPoolPatch } from "@/lib/pool-change";
 import { champName } from "@/lib/highlights";
+import ShowMore from "@/components/champion/ShowMore";
 
 // The right-items value's items (lib/augment-tiers.ts rightItems), those with a page and an icon.
 function rightItemIcons(ids: number[]) {
@@ -43,8 +44,10 @@ function rightItemIcons(ids: number[]) {
   });
 }
 
-// One page per augment, so each can be found in search (lib/augments.ts).
+// Champion icons shown before "Show all" in the Not offered to / Only offered to card (one row on a phone).
+const POOL_SHOWN = 8;
 
+// One page per augment, so each can be found in search (lib/augments.ts).
 export const dynamicParams = false;
 export const generateStaticParams = () => augmentPages().map((a) => ({ slug: a.slug }));
 
@@ -103,6 +106,12 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
   const pool = poolPatch ? augmentPool(String(a.id), poolPatch) : null;
   const poolOnly = pool && pool.notOffered.length > 0 && pool.offered.length < pool.notOffered.length;
   const poolList = pool ? (poolOnly ? pool.offered : pool.notOffered) : [];
+  const poolIcon = (c: string) => (
+    <Link key={c} href={`/champions/${c}`} className={`pool-champ ${poolOnly ? "pool-back" : "pool-cut"}`} title={champName(c)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/icons/champions/${c}.webp`} alt={champName(c)} width={28} height={28} loading="lazy" />
+    </Link>
+  );
   return (
     <>
       <Breadcrumbs
@@ -402,14 +411,11 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                 </T>
               </span>
             </div>
-            <div className="pool-champs pool-page">
-              {poolList.map((c) => (
-                <Link key={c} href={`/champions/${c}`} className={`pool-champ ${poolOnly ? "pool-back" : "pool-cut"}`} title={champName(c)}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/icons/champions/${c}.webp`} alt={champName(c)} width={28} height={28} loading="lazy" />
-                </Link>
-              ))}
-            </div>
+            {/* The first icons only, the rest behind "Show all" (ShowMore.tsx): a full list here is up to ~70
+                icons, the biggest part of the page's weight on a phone. */}
+            <ShowMore className="pool-champs pool-page" total={poolList.length} limit={POOL_SHOWN} rest={poolList.slice(POOL_SHOWN).map(poolIcon)}>
+              {poolList.slice(0, POOL_SHOWN).map(poolIcon)}
+            </ShowMore>
           </section>
         )}
         {stages && (
