@@ -1110,18 +1110,21 @@ export function championPage(alias: string): ChampionPage | null {
     // the card's core takes its card slot swaps too (a real core of the champion's, research/card-slots)
     const c = { ...c0, items: coreSwaps(c0.items, id, (b) => single.find((r) => r.items[0] % 10000 === b)?.items[0] ?? b) };
     const base = (i: number) => i % 10000;
-    const to = new Map<number, number>(c0.items.map((i, k): [number, number] => [base(i), c.items[k]]).filter(([f, l]) => f !== base(l)));
+    const wanted = new Map<number, number>(c0.items.map((i, k): [number, number] => [base(i), c.items[k]]).filter(([f, l]) => f !== base(l)));
     const real = finish(c0, must);
-    if (!to.size) return real;
     // The 5th/6th picks come from the real core (real six-item builds hold it; picked from the swapped core, Ahri's
     // Shadowflame came back as a 5th item and pushed Void Staff out), then the swap takes the core item's place. A swap
-    // whose item is already one of those picks, or shares a limit group with one, is left out.
+    // whose item is already one of those picks, or shares a limit group with one (lib/item-limits.ts: Aatrox's Profane
+    // Hydra and a 5th-item Stridebreaker), is left out; the core's other swaps stay. Until 2026-12-26 one such swap
+    // dropped them all: Ashe's Shadowflame, already her 6th item, took Luden's Echo and Nashor's Tooth with it.
+    const picks = (real.full ?? []).map((r) => r.items[0]);
+    const to = new Map([...wanted].filter(([, l]) => !picks.some((i) => base(i) === base(l)) && clashWith(l, picks) === undefined));
+    if (!to.size) return real;
     const swappedIn = new Set([...to.values()].map(base));
     const items = real.items.map((i) => to.get(base(i)) ?? i);
     const added = items.filter((i) => swappedIn.has(base(i)));
-    const picks = (real.full ?? []).map((r) => r.items[0]);
-    // never two items of one limit group (lib/item-limits.ts): Aatrox's Profane Hydra and a 5th-item Stridebreaker
-    if (picks.some((i) => swappedIn.has(base(i))) || added.some((i) => clashWith(i, picks) !== undefined)) return real;
+    // a swap kept without its partner can't join a limit group the core still holds
+    if (added.some((i) => clashWith(i, items.filter((x) => x !== i)) !== undefined)) return real;
     const fitsSwap = (r: ItemRow) => !swappedIn.has(base(r.items[0])) && added.every((i) => clashWith(i, [r.items[0]]) === undefined);
     const later = (real.later ?? []).filter(fitsSwap);
     const slots = real.slots?.map((x) => ({ ...x, items: x.items.filter(fitsSwap) }));
