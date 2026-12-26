@@ -272,6 +272,8 @@
   .deadshop { display: flex; gap: 6px; padding: 6px; margin-bottom: 6px; border: 2px solid var(--good); border-radius: 10px; align-items: center; } .deadshop img { width: 56px; height: 56px; border-radius: 6px; }
   .deadshop .lbl, .startbox .lbl { font-size: 15px; font-weight: 700; margin-right: 6px; display: flex; align-items: center; gap: 4px; }
   .deadshop .lbl { color: var(--good); }
+  /* a box whose every picture failed to load (and dropped itself) says nothing to buy: no bare "Buy now" (Shaco, respawn) */
+  .deadshop:not(:has(> img)) { display: none; }
   /* The Buy now box again, slim, above the augment cards: in a narrow window the cards move to the top during an offer
      and push the build (and its Buy now box) below the fold, while 72% of his augment rounds come in a shop window. */
   #augShop { display: none; } #augShop .deadshop img { width: 36px; height: 36px; } #augShop .deadshop .lbl { font-size: 13px; }
@@ -1908,7 +1910,7 @@
       // a full-build swap is sold and bought in one visit: the Sell tip leads, and no part is bought before it
       if (fullSwap) return "";
       // a finished build has no next item: any path icon gives the folder
-      const base = src(p.next[0]?.icon ?? p.path[0]?.icon ?? "").replace(/\d+\.png$/, "");
+      const base = src(p.next[0]?.icon ?? p.path[0]?.icon ?? iconPrefix).replace(/\d+\.png$/, "");
       /** @param {number} id */
       const cost = (id) => k.recipes[id]?.[1] ?? 0;
       // The engine's own buy tips and nothing else: when it names no part, none fits (six items) or the gold goes

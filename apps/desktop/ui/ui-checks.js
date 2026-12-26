@@ -75,6 +75,14 @@
         add("empty-block", "error", `An empty ${el.className || el.tagName.toLowerCase()} (no words, no picture)`, el);
     }
 
+    // 2b. A labelled box of pictures with none left: "Buy now" and nothing after it (Shaco at respawn, 2026-12-26). A
+    // picture that fails every fallback removes itself, so the box's word stood alone.
+    for (const el of doc.body.querySelectorAll(".deadshop")) {
+      if (!visible(el) || !text(el)) continue;
+      if (![...el.children].some((c) => c.tagName === "IMG" && visible(c)))
+        add("label-no-item", "error", `"${text(el).slice(0, 40)}" with no item after it`, el);
+    }
+
     // 3. Pictures that didn't load (a hole where an icon should be). Images with a fallback (data-alt/data-drop)
     // have had their chance once the page settled.
     for (const img of doc.body.querySelectorAll("img")) {
