@@ -322,7 +322,7 @@
  "ownedOffPath": {
   "source": "game data",
   "on": true,
-  "why": "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)."
+  "why": "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many). An item you hold 1,600+ gold of parts for (HELD_OVER_BOOTS) keeps its slot while another is open: 94% of archived players holding that much finish it first."
  },
  "stickToType": {
   "source": "data",
