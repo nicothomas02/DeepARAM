@@ -839,6 +839,18 @@ describe("build engine", () => {
     expect(ids(p.next)[0]).not.toBe(3006);
   });
 
+  it("a passed item now 2+ slots past its usual one goes behind the other passed items, boots still last (staleSkippedLast)", () => {
+    // Statikk Shiv is usually a 1st item (item-buy-slot.json), Infinity Edge a 3rd: with three Legendaries owned, both
+    // were passed, and the 4th slot is IE's to fill, not Shiv's (build-prediction 2026-12-24)
+    const c2 = { ...champ, items: [item(3087), item(3006), item(3031)] };
+    const g = game([], { items: [3036, 3094, 6333] });
+    const p = plan({ champ: c2, kinds, picks, fit, game: g, taken: [] });
+    expect(ids(p.next).slice(0, 2)).toEqual([3031, 3087]);
+    expect(p.rules).toContain("staleSkippedLast");
+    RULES.staleSkippedLast.on = false;
+    try { expect(ids(plan({ champ: c2, kinds, picks, fit, game: g, taken: [] }).next)[0]).toBe(3087); } finally { RULES.staleSkippedLast.on = true; }
+  });
+
   it("off-path buys re-plan: an item you skip stops being Next; an off-path buy takes one slot, not the whole path", () => {
     // bought the 4th item first: the 2nd (the one it took the place of) moves behind the rest
     const p = plan({ champ, kinds, picks, fit, game: game([], { items: [3006, 3036] }), taken: [] });
@@ -1066,6 +1078,21 @@ describe("build engine", () => {
     expect(p.rules).toContain("tankConverter");
   }, 60_000);
 
+  it("a style switch with plain Boots held still plans the new style's boots (Kai'Sa AP with Ethereal Weapon)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // plain Boots are tier 1 (a part of every boots): the switched path kept them as its sixth item and never planned
+    // Sorcerer's Shoes, as the unswitched path plans Gluttonous Greaves on top of them
+    const ids = (items: number[]) => plan({ champ: champs.find((x) => x.id === "Kaisa")!, kinds: k, picks: p0, fit: null,
+      game: { champ: "Kaisa", items, level: 9, gold: 1200, t: 500, dead: true, enemies: [] }, taken: [1029] }).path.map((x) => itemId(x.icon) % 10000);
+    for (const held of [[1001], [1001, 3115]]) {
+      const p = ids(held);
+      expect(p).not.toContain(1001);
+      expect(p.filter((i) => k.boots.includes(i))).toHaveLength(1);
+    }
+    expect(ids([1001])).toEqual(ids([]));
+  }, 60_000);
+
   it("a high-health team gets the champion's own %-health counter even unfiled, with a slot once all is core (hpCounters, swapCoreFallback: Lux)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -1082,6 +1109,21 @@ describe("build engine", () => {
     expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
     expect(p.rules).toContain("swapCoreFallback");
   }, 60_000);
+
+  it("an item an augment's holders adopt keeps a place after an off-path buy, over a kept item fewer players finish (holderKeptSlot: Lulu)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    // Nico 2026-12-25: Enchanting Butterflies (Dawncore 54% of holders, 36.5% without), Sword of Blossoming Dawn bought
+    // off the path at 8 minutes: the path lost Dawncore and kept Staff of Flowing Water; he bought Dawncore 4th anyway
+    const at = () => plan({ champ: champs.find((x) => x.id === "Lulu")!, kinds, picks, fit: null, game: { champ: "Lulu", items: [2530, 6617, 124011], enemies: [], level: 11 }, taken: [3163, 1388] } as never);
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => ownedId(itemId(x.icon ?? "")));
+    const p = at();
+    expect(ids(p)).toContain(6621);
+    expect(ids(p)).not.toContain(6616);
+    expect(p.rules).toContain("holderKeptSlot");
+    RULES.holderKeptSlot.on = false;
+    try { expect(ids(at())).not.toContain(6621); } finally { RULES.holderKeptSlot.on = true; }
+  }, 120_000);
 
   it("an off-path buy pushes out the unbought item players finish least, not just the last one (ownedDropLeast: Lux)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
