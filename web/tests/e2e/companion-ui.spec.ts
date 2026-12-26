@@ -429,6 +429,30 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  // 2026-12-26 (Shaco at respawn): an item picture that fails every fallback removes itself, and the green box was left
+  // saying "Buy now" with nothing after it. The box hides once it has no picture, and the screen check catches a bare label.
+  test("a Buy now box whose pictures all failed hides instead of showing the bare label", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const g = { champ: "Jinx", level: 6, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] };
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300, items: [1055, 1036], dead: true, gold: 900 });
+    await settle(page);
+    const shop = page.locator("#items .deadshop");
+    await expect(shop).toBeVisible();
+    await page.evaluate(() => document.querySelectorAll("#items .deadshop > img").forEach((i) => i.remove()));
+    await expect(shop).toBeHidden();
+    expect((await check(page)).filter((f) => f.level === "error"), "screen checks").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+    // the check itself: a visible box with its word and no picture is an error, one with its picture isn't
+    const bare = async (html: string) => {
+      await page.setContent(`<main><section id="items">${html}</section></main>`);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      return (await check(page)).filter((f) => f.rule === "label-no-item");
+    };
+    expect(await bare(`<div class="deadshop"><span class="lbl">Buy now</span></div>`)).toHaveLength(1);
+    expect(await bare(`<div class="deadshop"><span class="lbl">Buy now</span><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40" alt=""></div>`)).toEqual([]);
+  });
+
   test("shopping: what the screen says to buy is one list that fits the gold and six slots", async ({ page, baseURL, request }) => {
     // Nico 2026-12-22: "a thread pretend to use app as a player relying on app to make decisions". His recorded games had
     // two different start lists (60 of 60), the same gold spent twice (215 of 764 shop visits) and a part that a full

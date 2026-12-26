@@ -38,7 +38,7 @@
     "jsdom": "^26.1.0",
     "typescript": "^5",
     "vitest": "^3.2.4",
-    "wrangler": "4.176.0"
+    "wrangler": "4.177.0"
   },
   "browserslist": [
     "chrome >= 111",
