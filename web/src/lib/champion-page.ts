@@ -1110,18 +1110,19 @@ export function championPage(alias: string): ChampionPage | null {
     // the card's core takes its card slot swaps too (a real core of the champion's, research/card-slots)
     const c = { ...c0, items: coreSwaps(c0.items, id, (b) => single.find((r) => r.items[0] % 10000 === b)?.items[0] ?? b) };
     const base = (i: number) => i % 10000;
-    const to = new Map<number, number>(c0.items.map((i, k): [number, number] => [base(i), c.items[k]]).filter(([f, l]) => f !== base(l)));
     const real = finish(c0, must);
-    if (!to.size) return real;
     // The 5th/6th picks come from the real core (real six-item builds hold it; picked from the swapped core, Ahri's
     // Shadowflame came back as a 5th item and pushed Void Staff out), then the swap takes the core item's place. A swap
-    // whose item is already one of those picks, or shares a limit group with one, is left out.
+    // whose item is already one of those picks, or shares a limit group with one, is left out; the core's other swaps
+    // stay (2026-12-26: Master Yi's Death's Dance, already a pick, had dropped his Yun Tal swap too)
+    const picks = (real.full ?? []).map((r) => r.items[0]);
+    // never two items of one limit group (lib/item-limits.ts): Aatrox's Profane Hydra and a 5th-item Stridebreaker
+    const collides = (l: number) => picks.some((i) => base(i) === base(l)) || clashWith(l, picks) !== undefined;
+    const to = new Map<number, number>(c0.items.map((i, k): [number, number] => [base(i), c.items[k]]).filter(([f, l]) => f !== base(l) && !collides(l)));
+    if (!to.size) return real;
     const swappedIn = new Set([...to.values()].map(base));
     const items = real.items.map((i) => to.get(base(i)) ?? i);
     const added = items.filter((i) => swappedIn.has(base(i)));
-    const picks = (real.full ?? []).map((r) => r.items[0]);
-    // never two items of one limit group (lib/item-limits.ts): Aatrox's Profane Hydra and a 5th-item Stridebreaker
-    if (picks.some((i) => swappedIn.has(base(i))) || added.some((i) => clashWith(i, picks) !== undefined)) return real;
     const fitsSwap = (r: ItemRow) => !swappedIn.has(base(r.items[0])) && added.every((i) => clashWith(i, [r.items[0]]) === undefined);
     const later = (real.later ?? []).filter(fitsSwap);
     const slots = real.slots?.map((x) => ({ ...x, items: x.items.filter(fitsSwap) }));
