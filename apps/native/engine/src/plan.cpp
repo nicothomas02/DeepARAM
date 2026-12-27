@@ -446,6 +446,7 @@ struct PlanRun {
   Arr pointers;
   RefMap<std::string> swapAt;
   // swap_list's claimed set and candidate order, which full_build_swap reuses (TS: one scope)
+  RefMap<std::string> heldWhy;  // heldOffPath's reason line, by path item
   RefSet swapClaimed;
   Arr swapOrdered;
   // fullBuildSwap: the lit counter that takes an owned item's place, the item sold and 70% of its price
@@ -857,6 +858,8 @@ struct PlanRun {
   void swap_list();
   void swaps_in_path();
   void full_build_swap();
+  void held_off_path();
+  double held_gold(double id);
   void held_part_sticky();
   void gold_over_boots();
   std::string why_of(const Val& it, size_t i);
@@ -3900,28 +3903,14 @@ void PlanRun::swaps_in_path() {
 }
 
 // fullBuildSwap (build-engine.ts): every path item is bought, so a lit proven counter takes an owned item's place
-// heldPartSticky (rule text): a part you hold keeps Next on the unbought path item it builds into
-void PlanRun::held_part_sticky() {
-  if (!(rule("heldPartSticky") && k.truthy() && !fullSwap && !next.empty())) return;
+// the gold the shop would take off an item's price (TS heldGoldOf): each held item once (repeats too), at the highest
+// recipe level it fits, so a part inside a held intermediate isn't counted again; a Tear counts once the whole comes to
+// HELD_OVER_BOOTS
+double PlanRun::held_gold(double id) {
   auto part = [&](double i) { return !bootIds.has(i) && i != TEAR_OF_THE_GODDESS && cost(i) > 0 && cost(i) < 2000; };
-  Ids held;
-  for (double i : owned.list()) if (part(i)) held.push_back(i);
-  // the inventory with repeats (two Long Swords are two parts to the shop)
-  Ids heldAll;
-  for (double i : gitems) if (part(owned_id(i))) heldAll.push_back(owned_id(i));
-  auto uses = [&](const Val& it) {
-    const NumSet& ps = parts_of(iid(it));
-    for (double h : held) if (ps.has(h)) return true;
-    return false;
-  };
-  const Val n0 = next[0];
-  // boots as Next give way only to parts worth HELD_OVER_BOOTS gold or more (as plan: Shaco's Liandry's parts)
-  const bool bootsNext = bootIds.has(iid(n0));
-  if (held.empty()) return;
-  // the gold the shop would take off its price: each held item once (repeats too), at the highest recipe level it fits
-  // (as buyNow), so a part inside a held intermediate isn't counted again
-  auto heldGold = [&](const Val& it) {
-    std::vector<double> pool(heldAll.begin(), heldAll.end());
+  auto gold_of = [&](bool tear) {
+    std::vector<double> pool;
+    for (double i : gitems) { const double o = owned_id(i); if (part(o) || (tear && o == TEAR_OF_THE_GODDESS)) pool.push_back(o); }
     auto take = [&](double c) {
       const auto f = std::find(pool.begin(), pool.end(), c);
       if (f == pool.end()) return false;
@@ -3938,8 +3927,92 @@ void PlanRun::held_part_sticky() {
       for (size_t j = 0; j < kids.size(); ++j) if (!got[j]) sum += grow(kids[j]);
       return sum;
     };
-    return grow(owned_id(iid(it)));
+    return grow(owned_id(id));
   };
+  const double all0 = gold_of(true);
+  return all0 >= HELD_OVER_BOOTS ? all0 : gold_of(false);
+}
+
+// heldOffPath (rule text): the item you hold most of the parts for takes a place in the path
+void PlanRun::held_off_path() {
+  if (!(rule("heldOffPath") && k.truthy() && !path.empty())) return;
+  bool any = false;
+  for (double i : gitems) { const double o = owned_id(i); if (!bootIds.has(o) && o != TEAR_OF_THE_GODDESS && cost(o) > 0 && cost(o) < 2000) any = true; }
+  if (!any) return;
+  NumSet rare, onPath;
+  for (const Val& i : each(champ0.get("rareItems"))) rare.add(owned_id(i.num()));
+  NumMap<double> buys;
+  for (const Val& row : each(champ0.get("bought"))) {
+    const double b = owned_id(row.get(0).num());
+    const double* had = buys.find(b);
+    buys.set(b, (had ? *had : 0) + row.get(1).num());
+  }
+  auto bought = [&](double i) { const double* n = buys.find(i); return n ? *n : 0.0; };
+  double most = 0;
+  for (const Val& it : path) {
+    onPath.add(owned_id(iid(it)));
+    if (!is_owned(it) && !bootIds.has(iid(it))) most = std::max(most, held_gold(iid(it)));
+  }
+  double pick = 0, gold = 0;
+  if (champ0.get("itemScores").is_obj())
+    for (const auto& key0 : champ0.get("itemScores").keys()) {
+      const double i = owned_id(std::stod(key0));
+      if (onPath.has(i) || owned.has(i) || rare.has(i) || bootIds.has(i) || cost(i) < 2000) continue;
+      const double g = held_gold(i);
+      if (g < HELD_OVER_BOOTS || g <= most || g < gold || (g == gold && bought(i) <= bought(pick))) continue;
+      if (clash_any(owned.list(), i) || (sealed && dead_kind(js::coalesce(k.get("items").get(i), Val::arr()))) || crit_blocked(i)) continue;
+      pick = i;
+      gold = g;
+    }
+  if (!pick) return;
+  auto fixed = [&](const Val& p) { return swapClaimed.has(p) || aug_pulled(iid(p)) || is_pen(p); };
+  std::optional<size_t> j, freeLast, plainLast;
+  for (size_t x = 0; x < path.size(); ++x) {
+    if (is_owned(path[x]) || bootIds.has(iid(path[x]))) continue;
+    if (!j && rules.clash(iid(path[x]), pick)) j = x;
+    if (fixed(path[x])) continue;
+    freeLast = x;
+    if (!reason(path[x]).truthy() && !swapAt.has(path[x])) plainLast = x;
+  }
+  if (!j) j = path.size() < 6 ? std::optional<size_t>(path.size()) : plainLast ? plainLast : freeLast;
+  if (!j || (*j < path.size() && fixed(path[*j]))) return;
+  const Val it = named(recipe(pick).get(0), prefix_of(path) + js::num_str(220000 + pick) + ".png");
+  Val out;
+  if (*j < path.size()) { out = path[*j]; path[*j] = it; } else path.push_back(it);
+  if (out.truthy()) {
+    Arr keep;
+    for (const Val& s : swaps) if (iid(s.get("item")) != iid(out)) keep.push_back(s);
+    swaps = keep;
+    Arr l2;
+    for (const Val& x : lit) if (!same(x.get("item"), out)) l2.push_back(x);
+    lit = l2;
+  }
+  coreItems = slice(path, 0, static_cast<double>(coreItems.size()));
+  rest = slice(path, static_cast<double>(coreItems.size()));
+  Arr nx;
+  for (const Val& x : next) if (!out.truthy() || !same(x, out)) nx.push_back(x);
+  nx.push_back(it);
+  next = slice(nx, 0, 2);
+  heldWhy.set(it, "You hold " + js::num_str(gold) + " of its " + js::num_str(cost(pick)) + " gold in parts, so finishing it costs less than starting another item.");
+  applied("heldOffPath");
+}
+
+// heldPartSticky (rule text): a part you hold keeps Next on the unbought path item it builds into
+void PlanRun::held_part_sticky() {
+  if (!(rule("heldPartSticky") && k.truthy() && !fullSwap && !next.empty())) return;
+  auto part = [&](double i) { return !bootIds.has(i) && i != TEAR_OF_THE_GODDESS && cost(i) > 0 && cost(i) < 2000; };
+  Ids held;
+  for (double i : owned.list()) if (part(i)) held.push_back(i);
+  auto uses = [&](const Val& it) {
+    const NumSet& ps = parts_of(iid(it));
+    for (double h : held) if (ps.has(h)) return true;
+    return false;
+  };
+  const Val n0 = next[0];
+  // boots as Next give way only to parts worth HELD_OVER_BOOTS gold or more (as plan: Shaco's Liandry's parts)
+  const bool bootsNext = bootIds.has(iid(n0));
+  if (held.empty()) return;
+  auto heldGold = [&](const Val& it) { return held_gold(iid(it)); };
   // heldPartMost (rule text): the item you hold the most gold of first
   const bool most = rule("heldPartMost");
   auto ds = [&](const Val& it) { const auto r = item_score(gchamp, owned_id(iid(it))); return r ? r->first : -INF; };
@@ -3959,12 +4032,14 @@ void PlanRun::held_part_sticky() {
   const bool moreHeld = most && uses(n0) && !same(cand, n0) && heldGold(cand) > heldGold(n0);
   if (uses(n0) && !moreHeld) return;
   if (bootsNext && heldGold(cand) < HELD_OVER_BOOTS) return;
-  auto strong = [&](const Val& it) { return reason(it).truthy() || is_pen(it) || aug_pulled(owned_id(iid(it))); };
+  // most of its price is paid (HELD_OVER_BOOTS): it's finished before anything else (rule text)
+  const bool paid = heldGold(cand) >= HELD_OVER_BOOTS;
+  auto strong = [&](const Val& it) { return !paid && (reason(it).truthy() || is_pen(it) || aug_pulled(owned_id(iid(it)))); };
   if (strong(n0) && !reason(cand).truthy()) return;
   // ...or to one the champion's real games clearly favour over it (clearLeadBar)
-  if (rule("clearLeadBar") && clear_lead(gchamp, owned_id(iid(n0)), owned_id(iid(cand)))) { applied("clearLeadBar"); return; }
+  if (!paid && rule("clearLeadBar") && clear_lead(gchamp, owned_id(iid(n0)), owned_id(iid(cand)))) { applied("clearLeadBar"); return; }
   // ...and to an item an augment you hold rushes over a held part's item that only answers the game (rushBeatsParts)
-  if (rule("rushBeatsParts")) {
+  if (!paid && rule("rushBeatsParts")) {
     bool n0Rush = false, candRush = false;
     for (const auto& r : rushed) {
       if (!r.sim && iid(r.item) == iid(n0)) n0Rush = true;
@@ -4178,6 +4253,7 @@ std::string PlanRun::why_of(const Val& it, size_t i0) {
   if (const std::string* sw = swapAt.find(it)) return *sw;
   if (is_owned(it)) return "You have it.";
   if (is_pen(it)) return penWhy;
+  if (const std::string* hw = heldWhy.find(it)) return *hw;
   const Val r = reason(it);
   Val tm;
   for (const Val& t : timing) if (same(t.get("item"), it)) { tm = t; break; }
@@ -4852,6 +4928,7 @@ Val plan(const Val& input) {
   p.situ();
   p.swap_list();
   p.swaps_in_path();
+  p.held_off_path();
   p.full_build_swap();
   p.held_part_sticky();
   p.gold_over_boots();

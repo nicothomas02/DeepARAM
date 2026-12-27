@@ -3,7 +3,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, bootsCost, itemWorth, itemId, ownedId, itemRules, QUEST_ITEMS, UPGRADES, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, bootsCost, itemWorth, itemId, ownedId, itemRules, HELD_OVER_BOOTS, QUEST_ITEMS, UPGRADES, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
 import augmentShift from "@/data/augment-item-shift.json";
 import augmentItemPoints from "@/data/augment-item-points.json";
@@ -178,6 +178,44 @@ describe("engine interaction sweep (every champion, its pool augments)", () => {
       }
     }
     expect(bought).toBeGreaterThan(50);
+  }, 300_000);
+});
+
+describe("an item you hold most of the parts for (heldOffPath)", () => {
+  // Item check of the 2026-12-26 games: Sivir held B. F. Sword and Pickaxe (2,175 of Infinity Edge's 3,500 gold) and her
+  // path went on to Blade of the Ruined King; Rammus held 2,100 gold of Jak'Sho's parts and it was never in his path.
+  it("goes into the path and is Next, on every champion, for every item of its own list", async () => {
+    const { k, picks, fit } = await sweep();
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const price = (i: number) => k.recipes[String(i)]?.[1] ?? 0;
+    const kids = (i: number) => (k.recipes[String(i)]?.[2] ?? []).map(ownedId);
+    // the gold of an item's price these parts cover, parts of its parts included (Slingshot's Daggers)
+    const uses = (o: number, held: number[]): number => {
+      const got = kids(o).map((x) => { const j = held.indexOf(x); if (j >= 0) held.splice(j, 1); return j >= 0; });
+      return kids(o).reduce((n, x, j) => n + (got[j] ? price(x) : uses(x, held)), 0);
+    };
+    let off = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const run = (items: number[]) => plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items, level: 9, t: 500, gold: 0 }, taken: [] });
+      const path = run([]).path.map((x) => ownedId(itemId(x.icon)));
+      const rare = new Set((c.rareItems ?? []).map(ownedId));
+      const listed = [...new Set(Object.keys(c.itemScores ?? {}).map((x) => ownedId(Number(x))))].filter((i) => price(i) >= 2000 && !k.boots.includes(i) && !rare.has(i));
+      const most = (c.bought ?? []).map(([i]) => ownedId(i)).filter((i) => listed.includes(i) && !path.includes(i)).slice(0, 4);
+      for (const i of most) {
+        const parts = kids(i).filter((x) => !k.boots.includes(x) && x !== 3070);
+        const gold = (x: number[]) => x.reduce((n, y) => n + price(y), 0);
+        // these parts say this item, and no other of the champion's list or path uses as much of them
+        if (gold(parts) < HELD_OVER_BOOTS || [...listed, ...path].some((o) => o !== i && uses(o, [...parts]) >= HELD_OVER_BOOTS)) continue;
+        off++;
+        const p = run(parts);
+        const at = `${c.id} holds ${parts} of ${i}: ${p.path.map((x) => itemId(x.icon))}`;
+        expect(p.path.map((x) => ownedId(itemId(x.icon))), at).toContain(i);
+        expect(p.next[0] ? ownedId(itemId(p.next[0].icon)) : 0, at).toBe(i);
+        expect(p.path.length, at).toBeLessThanOrEqual(6);
+      }
+    }
+    expect(off).toBeGreaterThan(200);
   }, 300_000);
 });
 
