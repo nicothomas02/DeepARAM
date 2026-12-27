@@ -5252,7 +5252,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // The path drop doesn't wait on other sell tips either: an inventory-full tip (which needs the gold for the next
   // item) had skipped it, so 2,000 more gold put the off-type item back (archive check 2026-12-01, 15 moments).
   const sellTipBefore = tips.some((t) => t.kind === "sell");
-  if (RULES.sellMismatch.on && k && next[0] && !picked.style) {
+  // One sale at a time: fullBuildSwap already names what to sell for Next (Tahm Kench with a full build was told to sell
+  // Spirit Visage and Titanic Hydra for the same Bandlepipes, archive check 2026-12-27).
+  if (RULES.sellMismatch.on && k && next[0] && !picked.style && !fullSwap) {
     const pure = (id: number) => { const t = k.items[String(id)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
     // the champion's type only when every build style's core agrees (Volibear's Riftmaker builds make him neither)
     const cores = [champ0?.items ?? [], ...(champ0?.builds ?? []).map((b) => b.items ?? [])];

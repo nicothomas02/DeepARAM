@@ -42633,7 +42633,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       }
     }
     const sellTipBefore = tips.some((t) => t.kind === "sell");
-    if (RULES.sellMismatch.on && k && next[0] && !picked.style) {
+    if (RULES.sellMismatch.on && k && next[0] && !picked.style && !fullSwap) {
       const pure = (id) => {
         const t = k.items[String(id)] ?? [];
         return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : "";

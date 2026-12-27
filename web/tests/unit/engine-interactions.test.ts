@@ -660,3 +660,20 @@ describe("how tanky the enemies read (enemyStats)", () => {
     expect(off.length, off.join(" ")).toBeLessThan(20);
   });
 });
+
+describe("one item to sell at a time (fullBuildSwap, sellMismatch)", () => {
+  // Archive check 2026-12-27: with a full build the swap said to sell Spirit Visage for Bandlepipes, and the off-type
+  // rule said to sell Titanic Hydra for the same Bandlepipes.
+  it("names one owned item to sell for Next, whatever your gold", async () => {
+    const champ = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "TahmKench")!;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const items = [3084, 3111, 3065, 4633, 3068, 3748];
+    const foes: [string, number[]][] = [["Lux", [6617, 6621, 3006, 3504, 6032]], ["Malphite", [3084, 6664, 3153, 2504, 3006, 3067]], ["Tristana", [3153, 3008, 6675, 3036, 6672, 3072]], ["Vi", [6676, 3084, 2501, 3036, 3153, 6672]], ["Leblanc", [6655, 3158, 4645, 3089, 3137, 3102]]];
+    const enemies = foes.map(([c, l]) => ({ champ: c, items: l, level: 18 }));
+    for (const gold of [0, 500, 1000, 1500, 2000, 2110, 2500, 3500]) {
+      const out = plan({ champ, kinds, picks, fit, taken: [1353, 1329, 1041, 1053], game: { champ: champ.id, items, level: 18, t: 1200, gold, enemies } });
+      const sold = new Set([...out.tips.filter((t) => t.kind === "sell").map((t) => t.item!), ...out.swaps.map((s) => (s.replaces ? ownedId(itemId(s.replaces.icon)) : 0)).filter((i) => items.includes(i))]);
+      expect(sold.size, `${gold} gold: ${[...sold]}`).toBeLessThanOrEqual(1);
+    }
+  }, 300_000);
+});

@@ -4569,7 +4569,7 @@ void PlanRun::sell_mismatch() {
   // only the new sell tip itself waits on them
   bool sellTipBefore = false;
   for (const Val& t : tips) if (t.get("kind").is_str() && t.get("kind").str() == "sell") { sellTipBefore = true; break; }
-  if (!(rule("sellMismatch") && k.truthy() && !next.empty() && next[0].truthy() && !picked.get("style").truthy())) return;
+  if (!(rule("sellMismatch") && k.truthy() && !fullSwap && !next.empty() && next[0].truthy() && !picked.get("style").truthy())) return;
   // the champion's type only when every build style's core agrees
   std::vector<std::string> own0;
   {
