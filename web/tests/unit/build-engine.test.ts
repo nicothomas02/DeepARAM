@@ -3404,6 +3404,17 @@ describe("augment items real games decide (opensRealGate, questItems vs Upgrade 
     }
   }, 120_000);
 
+  it("a tanky enemy team doesn't reopen what the augment's own holders contradict (Yasuo with Double Tap: Blade of the Ruined King)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    const enemies = ["Ornn", "Sion", "Chogath", "Maokai", "TahmKench"].map((champ) => ({ champ, level: 14, items: [3084, 3068, 3083] }));
+    const s = enemyStats(enemies)!;
+    expect(s.got[0]).toBeGreaterThan(1.3 * s.usual[0]);
+    expect(AUGMENT_OPENS["2010"].yasuo.item).toBe(3153);
+    const p = plan({ champ: champs.find((x) => x.id === "Yasuo")!, kinds, picks, fit: null, game: { champ: "Yasuo", items: [], level: 9, enemies }, taken: [2010] } as never);
+    expect(p.rules).toContain("opensRealGate");
+  }, 120_000);
+
   it("a quest's set never pushes out the item another held augment upgrades (Jinx: Ultra Hydra and Upgrade Infinity Edge)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;

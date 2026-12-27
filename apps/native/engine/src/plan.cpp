@@ -623,12 +623,12 @@ struct PlanRun {
       }
     }
     // opensRealGate: a simulator-only opening gives way where the champion's real games clearly favour the item it was
-    // measured against; Nico's own calls stay
-    if (rule("opensRealGate") && !o.get("nico").truthy() && !hp_case()) {
+    // measured against; Nico's own calls stay. A tanky enemy team lifts only the second test, not holders who say no
+    if (rule("opensRealGate") && !o.get("nico").truthy()) {
       static const Val HO = data("holder-opens").get("augments");
       const Val said = HO.get(a).get(gkey);
       const double v = said.is_undef() ? 0 : said.num();
-      if (v == -1 || (v != 1 && o.get("projected").truthy() && score_beats(gchamp, o.get("vs").num(), o.get("item").num(), 0))) { applied("opensRealGate"); return Val(); }
+      if (v == -1 || (v != 1 && o.get("projected").truthy() && !hp_case() && score_beats(gchamp, o.get("vs").num(), o.get("item").num(), 0))) { applied("opensRealGate"); return Val(); }
     }
     return o;
   }
