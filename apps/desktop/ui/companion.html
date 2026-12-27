@@ -994,8 +994,9 @@
   // knownTiers (Nico 2026-12-27): every player gets the same rarity in a round, and a Tab row shows a player's augments
   // in the order picked, so an augment read in slot s on anyone's row gives round s+1's rarity (the rarity most reads in
   // that slot share: a hacked reroll or Transmute can leave one off).
+  /** @param {CompPicks} d */
   const roundTiers = (d) => {
-    const slots = /** @type {[number, number][]} */ (game?.tabSlots ?? []);
+    const slots = game?.tabSlots ?? [];
     const out = [];
     for (let s = 0; s < 4; s++) {
       const n = /** @type {Record<string, number>} */ ({});
