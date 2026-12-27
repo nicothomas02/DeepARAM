@@ -375,7 +375,15 @@ async function main() {
       kinds = await fetch(`${origin}/data/damage-types.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     }
     if (!kinds?.recipes) console.log("ui-review: no item prices, so the shop checks are skipped");
-    const names = Object.fromEntries(Object.entries(picks.augments ?? {}).map(([k, v]) => [k, v[0]]));
+    // An augment without ranking data (King Me) is only in the full name list, which the page falls back to as well
+    // (companion.html allNames): without it the review called King Me "#1337" and reported a screen error.
+    const localNames = localSite("/data/game-names.json");
+    let allNames = localNames ? JSON.parse(readFileSync(localNames, "utf8")) : null;
+    for (const origin of ORIGINS) {
+      if (allNames) break;
+      allNames = await fetch(`${origin}/data/game-names.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    }
+    const names = { ...(allNames?.augments ?? {}), ...Object.fromEntries(Object.entries(picks.augments ?? {}).map(([k, v]) => [k, v[0]])) };
     for (const { d } of ids) {
       guard();
       const r = await reviewGame(browser, d, names, kinds?.recipes ?? null);

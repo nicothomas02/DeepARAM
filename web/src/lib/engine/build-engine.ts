@@ -71,7 +71,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.169";
+export const ENGINE_VERSION = "1.4.170";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -88,6 +88,9 @@ export const TEAR_ITEMS = new Set([3003, 3004, 3119, 2526]);
  *  209); boots first did no better (-5.4 +- 3.5 vs -1.2 +- 0.9 pts against the champion's average). Below 1,600 it's
  *  70/30 with no difference (+1.6 +- 2.3 vs +1.3 +- 1.5), so boots keep Next there. */
 export const HELD_OVER_BOOTS = 1600;
+/** heldOffPath, heldPartSticky: held parts push the plan aside only when they are worth more than this over what the
+ * planned item uses itself (400: about one Tear). Below that nearly the same parts build both, so the plan loses little. */
+export const HELD_LEAD = 400;
 /** skippedRescore: the Legendary slot from which a skipped item is scored again against that slot's options. */
 export const SKIPPED_RESCORE_SLOT = 4;
 const CONSUMABLES = new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
@@ -251,7 +254,8 @@ export const RULES: Record<string, Rule> = {
   rushBeatsParts: { source: "assumption", on: true, why: "An item an augment you hold rushes (augmentRush: its real holders build it far more and earlier) keeps Next over the item a held part builds into (heldPartSticky), even when that item answers this game (a lit counter), which then comes right after it. Nico approved (card 2026-12-13, 'Augment item first'; Irelia with Steel Your Heart: Next named Blade of the Ruined King from held Vampiric Scepter and Dagger, lit vs high health, before Heartsteel). Archive (13,270 player-games): 99% of Steel Your Heart holders build Heartsteel and 91% buy it as their first legendary; holders who bought it 2nd won 40% (35) vs 54.6% (427) as 1st, confounded by when the augment came. Stranding a held part costs only on the first legendary (research/next-list-rebuild, strand_archive2.py)." },
   heldPartMost: { source: "data", on: true, why: "Of the unbought path items your held parts build into, Next names the one you hold the most gold of (the gold the shop would take off its price: each held item once, repeats included, at the highest recipe level it fits, as the Buy now box counts it), even when Next already names another item one of your parts builds into (heldPartSticky picked the first such item and stopped once Next used any held part). Nico's Ashe game 2026-12-24: holding B.F. Sword, Next said Infinity Edge; buying Cloak of Agility (also an Infinity Edge part, 1,900 of its gold held) flipped Next to Runaan's Hurricane (600 held through the Cloak). Archive timelines (all players, 25,751 finishes where held parts fed 2+ of the player's later legendaries with different gold): 96.3% finished the one they held the most gold of first. Ties keep heldPartSticky's order." },
   goldOverBoots: { source: "data", on: true, why: "Boots as Next give way to the path's next Legendary when the gold in hand finishes it (buyNow: its whole price less the parts you hold); the boots come right after (Nico 2026-12-24: 'if I back with enough gold for a legendary it should be compared to boots for best gold use; usually item order including boots is from average games where one may die more often'). Archive, all ten players, 1,451 games (research/hidden-issues/gold-in-hand): of 10,734 shop visits with gold for the next Legendary and no upgraded boots yet, 79% finished the Legendary, 19% bought both, 0.5% (50) bought only boots; win rate against the champion's average: Legendary -0.1 +- 0.5, both +1.1 +- 1.1, boots only +2.3 +- 7.1 (too few to say boots first is better). Gold for both: Legendary only +3.1 +- 1.5 vs both +1.2 +- 1.2; against the most crowd control (top quarter of enemy teams) +6.8 +- 3.0 vs +7.7 +- 2.6, slow champions +4.7 +- 2.5 vs +2.1 +- 2.1, so no case where boots first does better. The recorded games' app named boots in 118 of 745 such shop moments (Riven Gluttonous Greaves at 3,382 gold with Death's Dance at 3,300). Not boots a held augment calls for (augPulled)." },
-  heldPartSticky: { source: "data", on: true, why: "Once you hold a part of an unbought item in the path, Next keeps naming that item first (Nico 2026-12-13: 'Stop changing item recommended if different component'). Of several, the one Next would reach first (else the best DeepScore on the champion). It gives way only to an item with a strong reason this game, the full-build swap's bar: a lit counter or answer for this game (situational), the passed pen breakpoint (penSecond), or an augment that calls for it, and only when the held part's item doesn't answer this game itself. Parts of boots and Tear of the Goddess (bought to stack) don't hold Next. Boots that are Next give way to it only when the held parts are worth 1,600+ gold (HELD_OVER_BOOTS; archive: 94% of players holding that much finish the item first, boots first did no better)." },
+  heldPartSticky: { source: "data", on: true, why: "Once you hold a part of an unbought item in the path, Next keeps naming that item first (Nico 2026-12-13: 'Stop changing item recommended if different component'). Of several, the one Next would reach first (else the best DeepScore on the champion). It gives way only to an item with a strong reason this game, the full-build swap's bar: a lit counter or answer for this game (situational), the passed pen breakpoint (penSecond), or an augment that calls for it, and only when the held part's item doesn't answer this game itself. Parts of boots and Tear of the Goddess (bought to stack) don't hold Next. Boots that are Next give way to it only when the held parts are worth 1,600+ gold (HELD_OVER_BOOTS; archive: 94% of players holding that much finish the item first, boots first did no better). At that much, and over 400 gold more than the item Next names uses (HELD_LEAD), the strong reasons, a clear lead and an augment's rush give way too: in 3,045 archive trips where one of them kept Next on another path item, 89% of players finished the held one and 1% the item Next named, and finishing it won about the same (+0.5 +- 3.1)." },
+  heldOffPath: { source: "data", on: true, why: "An item you already hold 1,600+ gold of parts for (HELD_OVER_BOOTS) belongs in the path, like a finished item you own (ownedOffPath). Before, parts only counted once their item was on the path, so the path could drop an item you were in the middle of building, or never list it, and Next sent you to start another one (Sivir 2026-12-26: 2,175 of Infinity Edge's 3,500 gold in hand, and Next said Blade of the Ruined King). When the unbought item you hold the most gold of isn't in the path and uses over 400 gold more than any path item does (HELD_LEAD), it takes the last place still open; an item an augment, quest or converter calls for keeps its place, one that answers this game goes last, and of several equal ones the champion's most bought is taken. Archive, all players, shop trips with such an item: in 11,062 of them 94% finished it as their next legendary and under 1% the item Next named, which cost 1,900 gold more at the median; those who finished it won about as often as those who didn't (+0.1 +- 2.0). With a smaller lead the same parts build both (a Tear and a Giant's Belt: Winter's Approach or Heartsteel), 23% of the players who finished either one chose the planned item, against under 1% above that, and they didn't win less, so the plan stays. It must be on the champion's own list in 2%+ of its games: players who finished a rarer one won less (-12.0 +- 5.6 points, 234 vs 86)." },
   fullBuildSwap: { source: "data", on: true, why: "With every path item bought (Nico 2026-12-13: 'See if app can recommend item changes even after full build'), a proven counter this game lights (provenCounters: MR vs magic-heavy teams, armor vs auto attackers) still takes an owned item's place, as the best answer to that threat that fits the build (Nico 2026-12-13: 'make sure items being recommended actually synergize/make sense with current build/items'): among the legendaries with the threat's stat (MR, armor), the one the champion's own real games score highest (itemScore) of the build's own damage type, switching from the card's answer only on a clear lead (clearLead) (a damage build takes no legendary answer of neither type; a build of neither type takes neither), never in place of an item that already has that stat, no mana on a manaless champion, never a role pair of an owned item; Xayah vs 73% magic gets Mercury's Treads for her Greaves: Mercurial Scimitar's 0.8-pt lead over Kaenic Rookern isn't a clear one. It replaces the owned item it can't be held with or substitutes for, else the enemy answer's card item, else boots for boots, else the last owned legendary of the path. Never an item that grows while held, one a held augment or quest calls for, one that answers this game itself, or boots for a legendary (archive: selling boots late -2.6 +- 2.4). The champion's real games must not clearly favour the owned item (dataVeto). Next names it and the sell tip fires once its 70% sell value plus your gold buys it whole (no parts: that would drop the owned item's stats for a part). Replay of 12,917 archived full-build moments (3,252 players, research/full-build-swaps): it fires for 41% of players; the 16 who made that swap won +14 +- 12 pts vs their champion's average, other late swaps -6 +- 3 (the card's own answer instead: 15, +21 +- 12). A late swap to an item with a higher real lead alone, with no threat, is not supported: those swaps did -8.6 +- 6.2 vs -8.1 +- 4.6 for lower-lead ones (222 swaps), so the rule needs a lit proven threat even when gold is plentiful. Kit answers (anti-heal, Serpent's Fang) and augment items stay off once the build is done: their followers did -7 +- 25 and -15 +- 10." },
   counterLast: { source: "data", on: true, why: "With one item to go, a proven counter that fullBuildSwap would sell that item for as soon as it's bought is named instead of it (Nico 2026-12-22, card: 'Name the counter directly'; his Akali game: Lich Bane, then at once 'sell Lich Bane for Zhonya's Hourglass'). 100 of 3,497 archived moments with five finished items; the resale loses 900 gold at the median, worth about 0.4 win-rate points per fight as Stat Bonuses against 1.7 for a finished item (simulator values, estimated). Nico the same day: 'sometimes early/mid game power is important': so in the shop with the gold to finish the planned item but not the counter, the planned item stays. In simulated timings of those 100 moments that is never worse than before (+0.2 points on average). Win rates can't tell (20 counter builders there, noise)." },
   shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
@@ -4722,6 +4726,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // replacement when that is the dropped item's slot, else the rest of the build moves back or forward. Past that
   // slot already, it's the next buy. Items without enough buyers take the dropped item's place.
   const swapAt = new Map<Named, string>();
+  // heldOffPath's reason line, by path item
+  const heldWhy = new Map<Named, string>();
   // counterInCore: what an augment's item answers in this game, "" when nothing (rule text above)
   const counterNow = (id: number): string => {
     if (!RULES.counterInCore.on || !k) return "";
@@ -4814,6 +4820,61 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
         return after ? (order.get(itemId(after.icon)) ?? Infinity) - 0.5 : Infinity; };
       next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
       lit.splice(0, lit.length, ...path.map((it) => ({ item: it, why: swapAt.get(it) ?? (isPen(it) ? penWhy : reason(it)?.why ?? "") })).filter((x) => x.why));
+    }
+  }
+
+  // parts in hand: not boots parts, nor Tear of the Goddess (bought to stack)
+  const isPart = (i: number) => !bootIds.has(i) && i !== TEAR_OF_THE_GODDESS && (k?.recipes[i]?.[1] ?? 0) > 0 && (k?.recipes[i]?.[1] ?? 0) < 2000;
+  // the inventory with repeats (two Long Swords are two parts to the shop)
+  const heldAll = game.items.map(ownedId).filter((i) => isPart(i) || i === TEAR_OF_THE_GODDESS), heldParts = heldAll.filter(isPart);
+  // the gold the shop would take off an item's price: each held item once (repeats too), at the highest recipe level it fits
+  // (as buyNow), so a part inside a held intermediate isn't counted again (a held Zeal's Cloak of Agility toward Phantom
+  // Dancer) and two held Long Swords both count toward Ravenous Hydra. A Tear counts once the whole comes to
+  // HELD_OVER_BOOTS: on its own it's bought to stack, not to finish its item next
+  const goldOf = (id: number, parts: number[]) => {
+    const pool = [...parts];
+    const take = (c: number) => { const j = pool.indexOf(c); if (j < 0) return false; pool.splice(j, 1); return true; };
+    const grow = (i: number): number => {
+      const kids = (k?.recipes[i]?.[2] ?? []).map(ownedId);
+      const got = kids.map(take);
+      return kids.reduce((sum, c, j) => sum + (got[j] ? k?.recipes[c]?.[1] ?? 0 : 0), 0) + kids.reduce((sum, c, j) => sum + (got[j] ? 0 : grow(c)), 0);
+    };
+    return grow(ownedId(id));
+  };
+  const heldGoldOf = (id: number) => { const all = goldOf(id, heldAll); return all >= HELD_OVER_BOOTS ? all : goldOf(id, heldParts); };
+  // heldOffPath (rule text): the item you hold most of the parts for takes a place in the path
+  if (RULES.heldOffPath.on && k && heldParts.length && path.length) {
+    const rare = new Set((champ0?.rareItems ?? []).map(ownedId));
+    const buys = new Map<number, number>();
+    for (const [b, n] of champ0?.bought ?? []) buys.set(ownedId(b), (buys.get(ownedId(b)) ?? 0) + n);
+    const onPath = new Set(path.map((it) => ownedId(itemId(it.icon))));
+    const most = Math.max(0, ...path.filter((it) => !isOwned(it) && !bootIds.has(itemId(it.icon))).map((it) => heldGoldOf(itemId(it.icon))));
+    let pick = 0, gold = 0;
+    for (const i of new Set(Object.keys(champ0?.itemScores ?? {}).map((x) => ownedId(Number(x))))) {
+      if (onPath.has(i) || owned.has(i) || rare.has(i) || bootIds.has(i) || (k.recipes[i]?.[1] ?? 0) < 2000) continue;
+      const g = heldGoldOf(i);
+      if (g < HELD_OVER_BOOTS || g <= most + HELD_LEAD || g < gold || (g === gold && (buys.get(i) ?? 0) <= (buys.get(pick) ?? 0))) continue;
+      if ([...owned].some((o) => rules.clash(o, i)) || (sealed && deadKind(k.items[String(i)] ?? [])) || critBlocked(i)) continue;
+      pick = i; gold = g;
+    }
+    if (pick) {
+      const open = [...path.keys()].filter((j) => !isOwned(path[j]) && !bootIds.has(itemId(path[j].icon)));
+      const fixed = (p: Named) => claimed.has(p) || augPulled(itemId(p.icon)) || isPen(p);
+      const free = open.filter((j) => !fixed(path[j]));
+      const j = open.find((x) => rules.clash(itemId(path[x].icon), pick)) ?? (path.length < 6 ? path.length : free.filter((x) => !reason(path[x]) && !swapAt.has(path[x])).at(-1) ?? free.at(-1));
+      if (j !== undefined && !(j < path.length && fixed(path[j]))) {
+        const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+        const it: Named = { name: k.recipes[pick][0], icon: `${prefix}${220000 + pick}.png` };
+        const out = path[j];
+        path[j] = it;
+        for (let x = swaps.length - 1; x >= 0; x--) if (out && itemId(swaps[x].item.icon) === itemId(out.icon)) swaps.splice(x, 1);
+        coreItems = path.slice(0, coreItems.length);
+        rest = path.slice(coreItems.length);
+        next = [...next.filter((x) => x !== out), it].slice(0, 2);
+        heldWhy.set(it, `You hold ${gold} of its ${k.recipes[pick][1]} gold in parts, so finishing it costs less than starting another item.`);
+        lit.splice(0, lit.length, ...lit.filter((x) => x.item !== out));
+        applied("heldOffPath");
+      }
     }
   }
 
@@ -4920,28 +4981,13 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
 
   // heldPartSticky (rule text): a part you hold keeps Next on the unbought path item it builds into
   if (RULES.heldPartSticky.on && k && !fullSwap && next.length) {
-    const part = (i: number) => !bootIds.has(i) && i !== TEAR_OF_THE_GODDESS && (k.recipes[i]?.[1] ?? 0) > 0 && (k.recipes[i]?.[1] ?? 0) < 2000;
-    const held = [...owned].filter(part);
-    // the inventory with repeats (two Long Swords are two parts to the shop)
-    const heldAll = game.items.map(ownedId).filter(part);
+    const held = [...owned].filter(isPart);
     const uses = (it: Named) => { const ps = partsOf(itemId(it.icon)); return held.some((h) => ps.has(h)); };
     const n0 = next[0];
     // Boots as Next give way only to parts worth HELD_OVER_BOOTS gold or more (Nico's Shaco game 2026-12-24: Haunting
     // Guise and Fated Ashes, 2,600 of Liandry's 3,000 gold, and Next said Sorcerer's Shoes)
     const bootsNext = bootIds.has(itemId(n0.icon));
-    // the gold the shop would take off its price: each held item once (repeats too), at the highest recipe level it fits
-    // (as buyNow), so a part inside a held intermediate isn't counted again (a held Zeal's Cloak of Agility toward Phantom
-    // Dancer) and two held Long Swords both count toward Ravenous Hydra
-    const heldGold = (it: Named) => {
-      const pool = [...heldAll];
-      const take = (c: number) => { const j = pool.indexOf(c); if (j < 0) return false; pool.splice(j, 1); return true; };
-      const grow = (i: number): number => {
-        const kids = (k.recipes[i]?.[2] ?? []).map(ownedId);
-        const got = kids.map(take);
-        return kids.reduce((sum, c, j) => sum + (got[j] ? k.recipes[c]?.[1] ?? 0 : 0), 0) + kids.reduce((sum, c, j) => sum + (got[j] ? 0 : grow(c)), 0);
-      };
-      return grow(ownedId(itemId(it.icon)));
-    };
+    const heldGold = (it: Named) => heldGoldOf(itemId(it.icon));
     const most = RULES.heldPartMost.on;
     const at = (it: Named) => order.get(itemId(it.icon)) ?? Infinity;
     const ds = (it: Named) => itemScore(game.champ, ownedId(itemId(it.icon)))?.score ?? -Infinity;
@@ -4952,12 +4998,14 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (held.length && (!uses(n0) || moreHeld)) {
       const cand0 = cands[0];
       const cand = cand0 && (!bootsNext || heldGold(cand0) >= HELD_OVER_BOOTS) ? cand0 : undefined;
-      const strong = (it: Named) => !!reason(it) || isPen(it) || augPulled(ownedId(itemId(it.icon)));
+      // most of its price is paid (HELD_OVER_BOOTS): it's finished before anything else (rule text)
+      const paid = !!cand && heldGold(cand) >= HELD_OVER_BOOTS && heldGold(cand) > heldGold(n0) + HELD_LEAD;
+      const strong = (it: Named) => !paid && (!!reason(it) || isPen(it) || augPulled(ownedId(itemId(it.icon))));
       // ...or to one the champion's real games clearly favour over it (clearLeadBar)
-      const lead = !!cand && RULES.clearLeadBar.on && clearLead(game.champ, ownedId(itemId(n0.icon)), ownedId(itemId(cand.icon)));
+      const lead = !!cand && !paid && RULES.clearLeadBar.on && clearLead(game.champ, ownedId(itemId(n0.icon)), ownedId(itemId(cand.icon)));
       // ...and to an item an augment you hold rushes (augmentRush, real holders' data) over a held part's item that only
       // answers the game (rushBeatsParts)
-      const rushFirst = RULES.rushBeatsParts.on && !!cand && rushed.some((r) => !r.sim && itemId(r.item.icon) === itemId(n0.icon))
+      const rushFirst = RULES.rushBeatsParts.on && !!cand && !paid && rushed.some((r) => !r.sim && itemId(r.item.icon) === itemId(n0.icon))
         && !rushed.some((r) => itemId(r.item.icon) === itemId(cand.icon));
       if (cand && rushFirst && !(strong(n0) && !reason(cand)) && !lead) {
         // the held part's item comes right after it
@@ -4989,6 +5037,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (swapAt.has(it)) return swapAt.get(it)!;
     if (isOwned(it)) return "You have it.";
     if (isPen(it)) return penWhy;
+    if (heldWhy.has(it)) return heldWhy.get(it)!;
     const r = reason(it);
     const tm = timing.find((t) => t.item === it);
     const b = beatsWhy.has(it) ? beatsWhy.get(it)! : convWhy.has(it) ? convWhy.get(it)! : typeWhy.has(it) ? typeWhy.get(it)! : route && !picked.style
