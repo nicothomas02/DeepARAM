@@ -20,6 +20,7 @@ file at build time only; the public pages get the bait/sleeper flags (web/src/li
 """
 import argparse
 import csv
+import http.client
 import json
 import os
 import sys
@@ -35,11 +36,11 @@ FIELDS = ["augment_id", "games", "lift", "low", "high"]
 
 
 def odp(endpoint, params, tries=4):
-    """fetch_cn.odp with retries: the backend now and then times out a handshake."""
+    """fetch_cn.odp with retries: the backend now and then times out a handshake or cuts a reply short."""
     for i in range(tries):
         try:
             return odp_once(endpoint, params)
-        except OSError:
+        except (OSError, http.client.HTTPException):
             if i == tries - 1:
                 raise
             time.sleep(5 * (i + 1))
