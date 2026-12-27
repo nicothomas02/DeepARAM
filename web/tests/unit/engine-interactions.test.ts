@@ -3,7 +3,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, bootsCost, itemWorth, itemId, ownedId, itemRules, HELD_OVER_BOOTS, QUEST_ITEMS, UPGRADES, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, bootsCost, itemWorth, itemId, ownedId, itemRules, HELD_LEAD, HELD_OVER_BOOTS, QUEST_ITEMS, UPGRADES, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
 import augmentShift from "@/data/augment-item-shift.json";
 import augmentItemPoints from "@/data/augment-item-points.json";
@@ -216,6 +216,42 @@ describe("an item you hold most of the parts for (heldOffPath)", () => {
       }
     }
     expect(off).toBeGreaterThan(200);
+  }, 300_000);
+
+  // Queue check of 2026-12-27: with a Tear and a Giant's Belt the Tear alone made Winter's Approach "the most held", over
+  // a planned Heartsteel that uses the same Belt. Parts that build both items don't push the plan aside.
+  it("only when it uses over 400 gold more of the parts than any planned item", async () => {
+    const { k, picks, fit } = await sweep();
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const price = (i: number) => k.recipes[String(i)]?.[1] ?? 0;
+    const kids = (i: number) => (k.recipes[String(i)]?.[2] ?? []).map(ownedId);
+    const uses = (o: number, held: number[]): number => {
+      const got = kids(o).map((x) => { const j = held.indexOf(x); if (j >= 0) held.splice(j, 1); return j >= 0; });
+      return kids(o).reduce((n, x, j) => n + (got[j] ? price(x) : uses(x, held)), 0);
+    };
+    let ran = 0, close = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const run = (items: number[]) => plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items, level: 9, t: 500, gold: 0 }, taken: [] });
+      const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => ownedId(itemId(x.icon)));
+      const before = ids(run([]));
+      const listed = [...new Set((c.bought ?? []).map(([i]) => ownedId(i)))].filter((i) => price(i) >= 2000 && !k.boots.includes(i) && !before.includes(i)).slice(0, 12);
+      for (const i of listed) {
+        const parts = kids(i).filter((x) => !k.boots.includes(x));
+        const mine = uses(i, [...parts]);
+        if (mine < HELD_OVER_BOOTS) continue;
+        const p = run(parts);
+        const rival = Math.max(0, ...before.filter((o) => !k.boots.includes(o)).map((o) => uses(o, [...parts])));
+        if (mine - rival <= HELD_LEAD) close++;
+        if (!p.rules?.includes("heldOffPath")) continue;
+        ran++;
+        const at = `${c.id} holds ${parts}: ${ids(p)}`;
+        const by = ids(p).filter((x) => !k.boots.includes(x)).map((x) => uses(x, [...parts])).sort((a, b) => b - a);
+        expect(by[0] - (by[1] ?? 0), at).toBeGreaterThan(HELD_LEAD);
+      }
+    }
+    expect(ran).toBeGreaterThan(200);
+    expect(close).toBeGreaterThan(20);
   }, 300_000);
 });
 

@@ -3959,7 +3959,7 @@ void PlanRun::held_off_path() {
       const double i = owned_id(std::stod(key0));
       if (onPath.has(i) || owned.has(i) || rare.has(i) || bootIds.has(i) || cost(i) < 2000) continue;
       const double g = held_gold(i);
-      if (g < HELD_OVER_BOOTS || g <= most || g < gold || (g == gold && bought(i) <= bought(pick))) continue;
+      if (g < HELD_OVER_BOOTS || g <= most + HELD_LEAD || g < gold || (g == gold && bought(i) <= bought(pick))) continue;
       if (clash_any(owned.list(), i) || (sealed && dead_kind(js::coalesce(k.get("items").get(i), Val::arr()))) || crit_blocked(i)) continue;
       pick = i;
       gold = g;
@@ -4033,7 +4033,7 @@ void PlanRun::held_part_sticky() {
   if (uses(n0) && !moreHeld) return;
   if (bootsNext && heldGold(cand) < HELD_OVER_BOOTS) return;
   // most of its price is paid (HELD_OVER_BOOTS): it's finished before anything else (rule text)
-  const bool paid = heldGold(cand) >= HELD_OVER_BOOTS;
+  const bool paid = heldGold(cand) >= HELD_OVER_BOOTS && heldGold(cand) > heldGold(n0) + HELD_LEAD;
   auto strong = [&](const Val& it) { return !paid && (reason(it).truthy() || is_pen(it) || aug_pulled(owned_id(iid(it)))); };
   if (strong(n0) && !reason(cand).truthy()) return;
   // ...or to one the champion's real games clearly favour over it (clearLeadBar)
