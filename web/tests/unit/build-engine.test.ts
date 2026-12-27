@@ -159,12 +159,24 @@ describe("build engine", () => {
     expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs shields", "Vs high health"]);
   });
 
-  it("counts enemies who fight with auto attacks by what they built, the Marksman class only before their first legendary (attackerCount)", () => {
-    const arch = (c: string) => (fit.champions[c]?.[1] ?? []) as string[];
-    // Nico 2026-12-11 (no class generalizations): a crit-built fighter counts, an AP-built marksman doesn't
-    expect(attackerCount([{ champ: "Garen", items: [3031, 3046] }, { champ: "Jinx", items: [3003] }], kinds, arch)).toBe(1);
-    expect(attackerCount([{ champ: "Jinx", items: [] }, { champ: "Ashe", items: [] }], kinds, arch)).toBe(2);
-    expect(triggers(kinds, fit, [{ champ: "Garen", items: [3031, 3046] }, { champ: "Lux", items: [3046, 3094] }])["Vs auto attacks"]).toBe("2 enemies fight with auto attacks.");
+  it("counts who will fight with auto attacks by their champion's usual builds and what they hold (attackerCount)", () => {
+    const n = (...l: [string, number[]][]) => attackerCount(l.map(([champ, items]) => ({ champ, items })), kinds);
+    // before any legendary: champions whose players mostly build attack speed or crit, Marksman class or not
+    expect(n(["Jinx", []], ["Ashe", []])).toBe(2);
+    expect(n(["Yasuo", []], ["MasterYi", []])).toBe(2);
+    expect(n(["Lux", []], ["Leona", []], ["Zoe", []], ["Sion", []])).toBe(0);
+    // Nico 2026-12-11 (no class generalizations): a crit-built fighter counts, a marksman without attack items doesn't
+    expect(n(["Garen", [3031, 3046]])).toBe(1);
+    expect(n(["KogMaw", [3003, 3075]])).toBe(0);
+    // one early item doesn't change a champion's usual build
+    expect(n(["Jinx", [3003]], ["Jinx", []])).toBe(2);
+    expect(attackerCount([], kinds)).toBe(0);
+    expect(triggers(kinds, fit, [{ champ: "Garen", items: [3031, 3046] }, { champ: "Yasuo", items: [3046] }, { champ: "Lux", items: [] }])["Vs auto attacks"]).toBe("2 enemies fight with auto attacks.");
+  });
+
+  it("has every live champion's usual share of auto attackers", async () => {
+    const { attackers, champions } = (await import("@/data/breakpoints.json")).default;
+    expect(Object.keys(champions).filter((c) => !(c in attackers.habit))).toEqual([]);
   });
 
   it("counts shielders by measured shielding, not Riot's Enchanter class (shieldCount, Nico 2026-12-11)", () => {

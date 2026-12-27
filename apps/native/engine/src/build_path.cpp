@@ -145,32 +145,29 @@ int defensive_build(const std::vector<double>& items, const Val& k) {
   return def * 2 >= legs ? 1 : 0;
 }
 
-/** TS attackerCount: enemies whose finished legendaries are mostly attack speed or crit; class (Marksman) before one. */
-double attacker_count(const Val& enemies, const Val& k, const Val& fit) {
-  const Val champs = fit.truthy() ? fit.get("champions") : Val();
+/** TS attackerCount: how many of these players will fight with auto attacks for the rest of the game: each one's chance
+ *  to end with mostly attack-speed or crit legendaries (breakpoints.json `attackers`), added up. */
+double attacker_count(const Val& players, const Val& k) {
+  static const Val data_ = data("breakpoints").get("attackers");
+  const Val habit = data_.get("habit"), any = data_.get("any"), fits = data_.get("fit");
   NumSet boots;
   if (k.truthy()) for (const auto& b : arr_or_empty(k.get("boots")).items()) boots.add(b.num());
   double n = 0;
-  for (const auto& e : enemies.items()) {
-    double legs = 0, atk = 0;
+  for (const auto& p : players.items()) {
+    double legs = 0, hits = 0;
     if (k.truthy())
-      for (const auto& x : arr_or_empty(e.get("items")).items()) {
+      for (const auto& x : arr_or_empty(p.get("items")).items()) {
         const double i = owned_id(x.num());
         if (js::coalesce(k.get("recipes").get(i).get(1), Val(0)).num() < 2000 || boots.has(base(i))) continue;
         legs++;
         for (const auto& t : tags_of(k, base(i)).items())
-          if (t.is_str() && (t.str() == "as" || t.str() == "crit")) { atk++; break; }
+          if (t.is_str() && (t.str() == "as" || t.str() == "crit")) { hits++; break; }
       }
-    bool hit;
-    if (legs == 0) {
-      hit = false;
-      if (champs.truthy())
-        for (const auto& a : arr_or_empty(champs.get(key_in_or(champs, js::to_string(e.get("champ")))).get(1)).items())
-          if (a.is_str() && a.str() == "Marksman") { hit = true; break; }
-    } else hit = atk * 2 > legs;
-    if (hit) n++;
+    const Val fit = fits.get(std::min(legs, static_cast<double>(fits.items().size()) - 1));
+    const double usual = js::coalesce(habit.get(champ_key(js::to_string(p.get("champ")))), any).num();
+    n += 1 / (1 + std::exp(-(fit.get(0).num() * usual + fit.get(1).num() * (2 * hits - legs) + fit.get(2).num())));
   }
-  return n;
+  return std::floor(n + 0.5);
 }
 
 /** TS frontCount: enemy frontliners by what they built; class (Warden/Vanguard/Juggernaut) before a legendary. */
@@ -366,7 +363,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
   // 2026-11-30); kitHealers adds champions that heal a lot, measured from the archive (heal-profile.json)
   for (const auto& e : list) if (owns(e, SUSTAIN_ITEMS)) healers += 1;
   shielders = shield_count(Val(list), arch, [&](const Val& e) { return owns(e, SHIELD_ITEMS); });
-  marksmen = attacker_count(Val(list), k, fit);
+  marksmen = attacker_count(Val(list), k);
   const Val magic_v = enemy_magic(k, Val(list));
   const bool has_magic = !magic_v.is_null();
   const double magic = has_magic ? magic_v.num() : 0;

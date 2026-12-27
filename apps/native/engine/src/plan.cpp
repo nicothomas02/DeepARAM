@@ -3147,7 +3147,7 @@ void PlanRun::ally_attackers() {
   auto aura = [](double id) { return id == 3504 || id == 2524; };
   if (!(rule("allyAttackers") && k.truthy() && game.get("allies").get(0).truthy())) return;
   double left = 1;
-  for (double n = attacker_count(game.get("allies"), k, fit); n > 0; --n) left *= 0.5;
+  for (double n = attacker_count(game.get("allies"), k); n > 0; --n) left *= 0.5;
   const double shift = POINTS * (1 - left - USUAL);
   // more attackers than usual, fewer, or (neither) the usual team, where the item's own score decides
   const bool more = shift > DATA_VETO_MARGIN, fewer = shift < -DATA_VETO_MARGIN;
@@ -3762,7 +3762,7 @@ void PlanRun::swaps_in_path() {
     if (!rule("counterInCore") || !k.truthy()) return "";
     std::vector<Val> foes;
     for (const Val& e : each(js::coalesce(game.get("enemies"), Val::arr()))) if (e.get("champ").truthy()) foes.push_back(e);
-    const double marksmen = attacker_count(Val(js::Arr(foes.begin(), foes.end())), k, fit);
+    const double marksmen = attacker_count(Val(js::Arr(foes.begin(), foes.end())), k);
     if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies fight with auto attacks, so its armor counts now.";
     const double healers = healer_count(Val(js::Arr(foes.begin(), foes.end())));
     const bool allyCut = ally_anti_heal(game.get("allies"));
