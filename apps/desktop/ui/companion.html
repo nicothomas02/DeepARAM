@@ -2228,15 +2228,16 @@
     // Why the first row is first when a later row has the higher score (Nico card 2026-12-26 "Add a short why": Collector
     // 41 on top of Nashor's Tooth 74 on Shaco read like a mistake). The row order stays the engine's (Nico 12-13); the
     // number on each row is the build's score and never rises down the list, but the item's own DeepScore (hover, the
-    // replay report) can, so either one counts. The reason is the plan's own, said in a few words: an augment that
+    // replay report) can, so either one counts, and only when it is a whole tier higher (Nico card 2026-12-27 "Only on
+    // big gaps": any higher score put the note on 81% of lists). The reason is the plan's own, said in a few words: an augment that
     // opened it or moved it earlier, the situation that lit it, an augment its holders build it with, parts you hold,
     // then the path's slot reason (core, switched style, usual slot, finishes the build); else just the planned order.
     /** @param {number} id @param {number | undefined} ds */
     const firstWhy = (id, ds) => {
       const later = nextRanked.slice(1).map((x) => itemId(x.icon ?? "") % 10000);
       const own = itemDs[id];
-      const beaten = later.some((i) => (typeof ds === "number" && typeof scoreOf(i)?.score === "number" && /** @type {number} */ (scoreOf(i)?.score) > ds)
-        || (typeof own === "number" && typeof itemDs[i] === "number" && itemDs[i] > own));
+      const tierUp = (/** @type {number | null | undefined} */ hi, /** @type {number | null | undefined} */ lo) => typeof hi === "number" && typeof lo === "number" && hi > lo && deepTier(hi) !== deepTier(lo);
+      const beaten = later.some((i) => tierUp(scoreOf(i)?.score, ds) || tierUp(itemDs[i], own));
       if (!beaten) return "";
       const op = (p.opened ?? []).find((o) => o.id % 10000 === id);
       if (op) return `First: ${augName(picks, op.by)} opened it`;

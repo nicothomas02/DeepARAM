@@ -747,10 +747,12 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
-  test("Next list: the first row says why it's first when a later row scores higher, and only then", async ({ page, baseURL, request }) => {
+  test("Next list: the first row says why it's first when a later row scores a tier higher, and only then", async ({ page, baseURL, request }) => {
     // Nico card 2026-12-26 "Add a short why": Collector 41 on top of Nashor's Tooth 74 on Shaco read like a mistake. The
     // order stays the engine's; row 1 gets a few words from the plan's own reason ("First: planned core") when its
-    // score, or its item's own DeepScore, is below a later row's.
+    // score, or its item's own DeepScore, is a whole tier below a later row's (card 2026-12-27 "Only on big gaps").
+    const tier = (d: number) => (d >= 70 ? 4 : d >= 59 ? 3 : d >= 44 ? 2 : d >= 32 ? 1 : 0);
+    const tierUp = (hi?: number, lo?: number) => typeof hi === "number" && typeof lo === "number" && tier(Math.round(hi)) > tier(Math.round(lo));
     const errors = await openCompanion(page, baseURL!, true);
     type W = { showGame: (g: unknown) => void };
     const overlay = await (await request.get("/data/overlay.json")).json();
@@ -774,17 +776,17 @@ test.describe("companion screen, read by a pretend player", () => {
         })));
         if (rows.length < 2 || rows[0].tag !== "Planned") continue;
         const at = `${c.id} (${items.length} items)`;
-        const lower = rows.slice(1).some((r) => r.ds > rows[0].ds || (typeof own[r.id] === "number" && typeof own[rows[0].id] === "number" && own[r.id] > own[rows[0].id]));
-        if (lower && !/^First\b/.test(rows[0].why)) bad.push(`${at}: a later row scores higher, but row 1 says nothing about why it's first`);
-        if (!lower && rows[0].why) bad.push(`${at}: row 1 says "${rows[0].why}" with nothing scoring higher below it`);
+        const lower = rows.slice(1).some((r) => (rows[0].ds >= 0 && tierUp(r.ds, rows[0].ds)) || tierUp(own[r.id], own[rows[0].id]));
+        if (lower && !/^First\b/.test(rows[0].why)) bad.push(`${at}: a later row scores a tier higher, but row 1 says nothing about why it's first`);
+        if (!lower && rows[0].why) bad.push(`${at}: row 1 says "${rows[0].why}" with nothing a tier higher below it`);
         if (rows.slice(1).some((r) => r.why)) bad.push(`${at}: a row other than the first says why it's first`);
         if (rows[0].why && !rows[0].wl.startsWith(rows[0].why)) bad.push(`${at}: the why isn't at the start of row 1's line: ${rows[0].wl}`);
         if (lower) said++;
         else quiet++;
       }
     }
-    expect(said, "lists where a later row scores higher").toBeGreaterThan(0);
-    expect(quiet, "lists where nothing below scores higher").toBeGreaterThan(0);
+    expect(said, "lists where a later row scores a tier higher").toBeGreaterThan(0);
+    expect(quiet, "lists where nothing below scores a tier higher").toBeGreaterThan(0);
     expect(bad).toEqual([]);
     expect(errors, "script errors").toEqual([]);
   });
