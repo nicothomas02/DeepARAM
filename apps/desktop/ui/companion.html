@@ -1055,7 +1055,7 @@
     // augments are about even, should spend reroll").
     if (a.cards) {
       const rr = Object.entries(a.cards).filter(([, c]) => c === "reroll").map(([id]) => Number(id));
-      const best = d.augments[a.best]?.[0] ?? `#${a.best}`;
+      const best = d.augments[a.best]?.[0] ?? allNames[a.best] ?? `#${a.best}`;
       // The best card itself marked Reroll (its own reroll is worth it, engine rerollAll): it won't be there to take
       // afterwards, so the line can't say "then take" it (caught by the pretend-player screen test, 2026-12-03).
       const gamble = rr.includes(a.best);
@@ -1074,7 +1074,7 @@
     }
     // In game only a glance (Nico 2026-11-24: a few seconds per alt-tab): the cue, with the reason on hover.
     /** @param {number} id */
-    const plain = (id) => d.augments[id]?.[0] ?? `#${id}`;
+    const plain = (id) => d.augments[id]?.[0] ?? allNames[id] ?? `#${id}`;
     // Reroll: the card's own badge says it (reason on its hover). Keep: one line under the cards.
     return a.action === "reroll"
       ? { card: a.card, html: "", why: `${pct(a.beats)} of ${label(/** @type {CompGame} */ (game).champ)}'s ${a.rarity ?? ""} augments beat ${plain(a.best)}, worth about +${a.gain.toFixed(1)} on average.` }
