@@ -629,6 +629,11 @@
   "on": true,
   "why": "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + OFFER_SLOPE x (its pick-rate percentile at that tier - 0.5). Refit 2026-12-13 on the opt-in shared offers (1,462 drawn cards, 88 games, 6 players, cards attached to the wrong game dropped): slope 0.57 (95% CI 0.40-0.74; 0.84 before, from the first 232 cards), same in every leave-one-player-out fit (0.55-0.58) and on 16.24 games alone (0.43, CI 0.08-0.77); drawn cards' pick-rate percentile 0.542 vs 0.494 for the pool; lowest pick-rate fifth came up 237 times vs 301 for an even draw, top fifth 356 vs 287. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')."
  },
+ "knownTiers": {
+  "source": "data",
+  "on": true,
+  "why": "A later round's rarity counts as known once someone in the game has picked in it: every player gets the same rarity in a round (archive 16.21+: 96% of player-rounds in 370 games match the round's rarity; the rest are Command Line's hacked rerolls, Transmute, Pandora's and extra screens), and the Tab screen shows each player's augments in the order picked, so a player who levels faster shows your later rounds (Nico 2026-12-27). Such a round counts at that rarity, not at the tier odds, in a reroll's burn charge and in a combo partner's chance to be offered (partnerOdds, partnerPicks); the round after it follows it (TIER_ODDS.next). The app passes roundTiers from the Tab augments it has read."
+ },
  "rerollBurn": {
   "source": "assumption",
   "on": true,

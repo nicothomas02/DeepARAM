@@ -790,11 +790,15 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         .collect();
     // Owner build only, as the Tab scoreboard reads are: the augments read off each enemy's scoreboard row (augment
     // ids, tabaugs.rs), for the engine's enemy-augment rules (Serpent's Fang vs Big Brain, anti-heal vs Still Here).
+    // The slot of every augment read on Tab, both teams: a later round's rarity shows there once a faster player has
+    // picked in it (engine knownTiers; the companion works out roundTiers).
+    let mut tab_slots: Vec<[i64; 2]> = Vec::new();
     if app.path().app_data_dir().is_ok_and(|d| crate::owner_dir(&d)) {
+        let tab = app.state::<ingame::Shared>().lock().unwrap().tab.clone();
         if let Some(side) = crate::tabaugs::enemy_side(&team) {
-            let rows = app.state::<ingame::Shared>().lock().unwrap().tab.rows(side);
-            crate::tabaugs::attach(&mut enemies, &rows);
+            crate::tabaugs::attach(&mut enemies, &tab.rows(side));
         }
+        tab_slots = tab.slots();
     }
     // Teammates' champions, items and levels: Ornn's Masterwork upgrades (the slot-1 cue), and an ally's anti-heal
     // counting toward yours (the engine ignores items where it doesn't use them). A regular teammate also carries their
@@ -842,6 +846,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         "dead": row.get("isDead").and_then(Value::as_bool).unwrap_or(false),
         "items": items,
         "enemies": enemies,
+        "tabSlots": tab_slots,
         "allies": allies,
         "gold": data.get("activePlayer").and_then(|p| p.get("currentGold")?.as_f64()).unwrap_or(0.0),
         // Elixirs running now (item ids, from the gold and stat jumps: ingame.rs), so the shop advice skips them.
