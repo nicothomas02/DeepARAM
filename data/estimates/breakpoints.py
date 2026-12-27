@@ -10,8 +10,8 @@ Both sides are measured on recorded shop moments (2026-12-27):
   included. Before, only finished items counted for the typical team while everything counted for this game's enemies, so
   39-59% of teams read as tanky in the first 4 minutes against 18% later, and the last item flipped back and forth.
 - `habit` and `fade`: how far each champion's items usually end over typical, and how much of that is still to come. What
-  an enemy holds says little about the rest of the game early on (R2 under 2,000 gold: 0.13 for armor, 0.05 for magic
-  resist); with its champion's habit it says 0.41 and 0.38 (health 0.49 -> 0.71). The item you pick has to work for the
+  an enemy holds says little about the rest of the game early on (R2 under 2,000 gold: health 0.32, armor 0.06, magic
+  resist 0.02); with its champion's habit it says 0.73, 0.42 and 0.37. The item you pick has to work for the
   rest of the game, not at this second.
 - `later`: how many levels and how much item gold are still to come on average over the rest of the game. Both teams are
   compared there, so a champion's late items aren't held against a level 3 body.
