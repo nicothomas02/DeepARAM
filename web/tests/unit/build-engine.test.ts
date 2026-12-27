@@ -1440,9 +1440,11 @@ describe("build engine", () => {
     // Echoes of Helia: the engine counts the opening as planned when its item or any alternative is on the path.)
     // augmentCloseCall is off here, to see the openings alone: since each champion's own results count there, it gives
     // Yuumi Echoes of Helia for Ardent Censer (62.3% against 59.7% beside this augment on 16.24, the same on 16.23).
+    // holderItems is off for the same reason: since the 12-27 stats Senna's own path plans Ardent Censer, and the items
+    // her holders adopt put Dawncore in its place.
     const opens = (AUGMENT_OPENS["3163"] ?? {}) as Record<string, { item: number; vs: number; alts: number[] }>;
     expect(Object.keys(opens).length).toBeGreaterThan(0);
-    RULES.augmentCloseCall.on = false;
+    RULES.augmentCloseCall.on = RULES.holderItems.on = false;
     try { for (const [key, o] of Object.entries(opens)) {
       const c = champs.find((x) => x.id.toLowerCase() === key)!.id;
       const base = ids(c, []), held = ids(c, [3163]);
@@ -1453,7 +1455,7 @@ describe("build engine", () => {
         expect(held, c).not.toContain(o.vs % 10000);
         expect(held.some((i) => ownItems.includes(i)), c).toBe(true);
       } else expect(held, c).toEqual(base);
-    } } finally { RULES.augmentCloseCall.on = true; }
+    } } finally { RULES.augmentCloseCall.on = RULES.holderItems.on = true; }
   }, 60_000);
 
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
