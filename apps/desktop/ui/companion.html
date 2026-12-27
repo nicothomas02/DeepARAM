@@ -992,16 +992,24 @@
   let kdaX = null;
   const kdaPicks = () => (kdaX ? { extraScreen: !!kdaX.screen, extraTaken: kdaX.taken || 0 } : {});
   // knownTiers (Nico 2026-12-27): every player gets the same rarity in a round, and a Tab row shows a player's augments
-  // in the order picked, so an augment read in slot s on anyone's row gives round s+1's rarity (the rarity most reads in
-  // that slot share: a hacked reroll or Transmute can leave one off).
+  // in the order picked, so slot s on everyone's row gives round s+1's rarity. The app reads it off Tab's icon colours
+  // (tabTiers, tabtiers.rs: 5+ players' icons, 80%+ agreeing); else from augments hovered on Tab, when 2+ reads in that
+  // slot agree (one fast player's icon was the wrong rarity 23% of the time: extra headliner screens put players ahead).
+  // Pentakill puts its headliner icon in everyone's first slot (no rarity), so rounds then start one slot later.
   /** @param {CompPicks} d */
   const roundTiers = (d) => {
+    const isTier = (/** @type {unknown} */ t) => t === "silver" || t === "gold" || t === "prismatic";
     const slots = game?.tabSlots ?? [];
+    const from = slots.some(([slot, id]) => slot === 0 && !isTier(d?.augments?.[id]?.[1])) ? 1 : 0;
+    const colour = game?.tabTiers ?? [];
     const out = [];
     for (let s = 0; s < 4; s++) {
+      if (isTier(colour[s])) { out.push(/** @type {string} */ (colour[s])); continue; }
       const n = /** @type {Record<string, number>} */ ({});
-      for (const [slot, id] of slots) { const t = slot === s ? d?.augments?.[id]?.[1] : ""; if (t === "silver" || t === "gold" || t === "prismatic") n[t] = (n[t] ?? 0) + 1; }
-      out.push(Object.keys(n).sort((a, b) => n[b] - n[a])[0] ?? "");
+      for (const [slot, id] of slots) { const t = slot === s + from ? d?.augments?.[id]?.[1] : ""; if (isTier(t)) n[/** @type {string} */ (t)] = (n[/** @type {string} */ (t)] ?? 0) + 1; }
+      const [top] = Object.keys(n).sort((a, b) => n[b] - n[a]);
+      const total = Object.values(n).reduce((a, b) => a + b, 0);
+      out.push(top && n[top] >= 2 && n[top] >= 0.8 * total ? top : "");
     }
     return out.some((t) => t) ? { roundTiers: out } : {};
   };

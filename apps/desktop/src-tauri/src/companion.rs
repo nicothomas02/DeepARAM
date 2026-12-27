@@ -793,8 +793,14 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     // The slot of every augment read on Tab, both teams: a later round's rarity shows there once a faster player has
     // picked in it (engine knownTiers; the companion works out roundTiers).
     let mut tab_slots: Vec<[i64; 2]> = Vec::new();
+    // Each round's rarity as Tab's icon colours show it, "" where unknown (tabtiers.rs).
+    let mut tab_tiers: [&str; 4] = [""; 4];
     if app.path().app_data_dir().is_ok_and(|d| crate::owner_dir(&d)) {
-        let tab = app.state::<ingame::Shared>().lock().unwrap().tab.clone();
+        let (tab, tiers) = {
+            let s = app.state::<ingame::Shared>().lock().unwrap();
+            (s.tab.clone(), s.tab_rounds)
+        };
+        tab_tiers = tiers;
         if let Some(side) = crate::tabaugs::enemy_side(&team) {
             crate::tabaugs::attach(&mut enemies, &tab.rows(side));
         }
@@ -847,6 +853,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         "items": items,
         "enemies": enemies,
         "tabSlots": tab_slots,
+        "tabTiers": tab_tiers,
         "allies": allies,
         "gold": data.get("activePlayer").and_then(|p| p.get("currentGold")?.as_f64()).unwrap_or(0.0),
         // Elixirs running now (item ids, from the gold and stat jumps: ingame.rs), so the shop advice skips them.

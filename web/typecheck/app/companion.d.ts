@@ -55,6 +55,8 @@ interface CompGame {
   skins?: { mine: string; others: string[] } | null;
   /** Owner build only: [slot, augment id] for each augment read on Tab (slot 0-5 = pick order), for the rarity of later rounds (knownTiers). */
   tabSlots?: [number, number][];
+  /** Owner build only: each augment round's rarity read off Tab's icon colours (tabtiers.rs), "" where unknown. */
+  tabTiers?: string[];
 }
 
 /** What the engine plans on: one game update and the augments held then. */
