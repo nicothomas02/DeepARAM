@@ -797,7 +797,8 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     let mut tab_tiers: [&str; 4] = [""; 4];
     if app.path().app_data_dir().is_ok_and(|d| crate::owner_dir(&d)) {
         let (tab, tiers) = {
-            let s = app.state::<ingame::Shared>().lock().unwrap();
+            let state = app.state::<ingame::Shared>();
+            let s = state.lock().unwrap();
             (s.tab.clone(), s.tab_rounds)
         };
         tab_tiers = tiers;
