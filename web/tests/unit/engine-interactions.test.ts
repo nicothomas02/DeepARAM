@@ -1,10 +1,12 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, bootsCost, itemWorth, itemId, ownedId, itemRules, HELD_LEAD, HELD_OVER_BOOTS, QUEST_ITEMS, UPGRADES, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, triggers, enemyStats, bootsCost, itemWorth, itemId, ownedId, itemRules, HELD_LEAD, HELD_OVER_BOOTS, QUEST_ITEMS, UPGRADES, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
+import breakpointData from "@/data/breakpoints.json";
 import augmentShift from "@/data/augment-item-shift.json";
 import augmentItemPoints from "@/data/augment-item-points.json";
 
@@ -604,4 +606,57 @@ describe("a quest's items are never sold while the path finishes it (sellMismatc
     expect(seen).toBeGreaterThan(100);
     expect(sold).toEqual([]);
   }, 300_000);
+});
+
+describe("how tanky the enemies read (enemyStats)", () => {
+  // Nico's Briar game 2026-12-27: the same enemy team crossed the health bar four times in seven minutes, and
+  // the last item with it, because a typical team was counted without its starting items, parts and boots.
+  const team = (...e: [string, number, number[]][]) => e.map(([champ, level, items]) => ({ champ, level, items }));
+  const SEEN = [
+    team(["Leona", 3, [6660, 1028, 1029]], ["Warwick", 3, [1011, 1028]], ["Draven", 3, [3134, 1001, 2003]], ["Malzahar", 1, []], ["Varus", 1, []]),
+    team(["Leona", 5, [6660, 1028, 1031]], ["Warwick", 5, [1011, 1028, 1028]], ["Draven", 5, [3134, 1001]], ["Malzahar", 5, [3802, 1052]], ["Varus", 5, [1053, 1043]]),
+    team(["Leona", 6, [3068, 3111]], ["Warwick", 6, [3084]], ["Draven", 6, [3134, 1001, 1037, 1018]], ["Malzahar", 6, [3802, 2508]], ["Varus", 6, [3153]]),
+    team(["Leona", 7, [3068, 3111, 1011, 1028]], ["Warwick", 7, [3084, 1043, 1036]], ["Draven", 7, [6676, 3006]], ["Malzahar", 7, [2503, 1052]], ["Varus", 8, [3153]]),
+    team(["Leona", 9, [3068, 3111, 1011, 1011]], ["Warwick", 9, [3084, 3153]], ["Draven", 10, [6676, 3006, 1038, 1018]], ["Malzahar", 9, [2503, 6653]], ["Varus", 9, [3153, 3087]]),
+  ];
+
+  it("keeps every champion's build the same against a team that only got older", async () => {
+    const { k, picks, fit } = await sweep();
+    const lit = SEEN.map((e) => !!triggers(k, null, e)["Vs high health"]);
+    expect(new Set(lit).size).toBe(1);
+    for (const c of ((await overlayJSON()) as { champions: OverlayChamp[] }).champions) {
+      await new Promise((r) => setImmediate(r));
+      const paths = SEEN.map((enemies) => plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 6, t: 200, gold: 0, enemies }, taken: [] }));
+      const tank = paths.map((p) => p.swaps.some((x) => x.label === "Vs tanks"));
+      expect(new Set(tank).size, `${c.id}: ${tank}`).toBe(1);
+    }
+  }, 300_000);
+
+  it("reads every champion about as tanky at the start as with the build it usually ends on", () => {
+    const names = Object.keys(breakpointData.habit);
+    expect(names.length).toBeGreaterThan(170);
+    for (const champ of names) {
+      const at = (level: number, items: number[]) => { const s = enemyStats([{ champ, level, items }])!; return s.got[0] / s.usual[0]; };
+      const early = at(1, []), parts = at(4, [1036, 1042, 1001]);
+      // attack parts say a little less health is coming, never a different kind of champion
+      expect(Math.abs(early - parts), `${champ}: ${early} ${parts}`).toBeLessThan(0.12);
+      const end = breakpointData.habit[champ as "ahri"][0];
+      // who ends 600+ health over a typical enemy's items reads tanky from the first minute, a glass cannon never does
+      if (end > 600) expect(early, champ).toBeGreaterThan(1.05);
+      if (end < -400) expect(early, champ).toBeLessThan(1);
+    }
+  });
+
+  it("knows each item's health, armor and magic resist in the live mode, not another mode's copy", () => {
+    const STAT = ["FlatHPPoolMod", "FlatArmorMod", "FlatSpellBlockMod"] as const;
+    const at = (p: string) => new URL(`../../public/assets/${p}`, import.meta.url);
+    const version = (JSON.parse(readFileSync(at("manifest.json"), "utf8")) as { ddragon_version: string }).ddragon_version;
+    const live = (JSON.parse(readFileSync(at(`dd/${version}/data/en_US/item.json`), "utf8")) as { data: Record<string, { stats: Record<string, number> }> }).data;
+    const rows = breakpointData.items as unknown as Record<string, number[]>;
+    const known = Object.keys(live).filter((id) => Number(id) < 10_000 && rows[id]);
+    const off = known.filter((id) => STAT.some((s, j) => (live[id].stats[s] ?? 0) !== rows[id][j]));
+    expect(known.length).toBeGreaterThan(200);
+    // a new patch moves a few items until the file is rebuilt; another mode's copies were off on 50
+    expect(off.length, off.join(" ")).toBeLessThan(20);
+  });
 });

@@ -336,9 +336,10 @@ describe("build engine", () => {
     const plain = enemyStats([{ champ: "Garen", items: [3065], level: 18 }])!;
     const jak = enemyStats([{ champ: "Garen", items: [6665], level: 18 }])!;
     const forted = enemyStats([{ champ: "Garen", items: [3065], level: 18, augments: [3265] }])!;
-    // Jak'Sho raises bonus armor and MR for the share of a fight it is up; the usual team stays items only
+    // Jak'Sho raises bonus armor and MR for the share of a fight it is up; an item is compared with what an
+    // average enemy holds for the same gold, so a different item moves the usual team only by its price
     expect(jak.got[1]).toBeGreaterThan(enemyStats([{ champ: "Garen", items: [], level: 18 }])!.got[1]);
-    expect(jak.usual).toEqual(plain.usual);
+    expect(jak.usual[1]).toBeCloseTo(plain.usual[1], -1);
     // Force of Nature: +70 magic resist once its 8 stacks are up, for the rest of an average fight
     const fon = enemyStats([{ champ: "Garen", items: [4401], level: 18 }])!, bare = enemyStats([{ champ: "Garen", items: [], level: 18 }])!;
     expect(fon.got[2]).toBeGreaterThan(bare.got[2] + 55 + 30);
@@ -1857,7 +1858,7 @@ describe("build engine", () => {
     // ...unless the enemy team passes the health breakpoint (Nico 2026-12-04: not restrictive)
     const on = run(tanky);
     expect(on.rules).not.toContain("opensType");
-    expect(triggers(k, null, tanky)["Vs high health"]).toMatch(/^Enemy health about \d+ \(tanky from \d+\)\.$/);
+    expect(triggers(k, null, tanky)["Vs high health"]).toMatch(/^Enemy health heading for about \d+ \(tanky from \d+\)\.$/);
     expect(triggers(k, null, squishy)["Vs high health"]).toBe("");
   }, 30_000);
 
