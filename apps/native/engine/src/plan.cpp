@@ -396,6 +396,7 @@ struct PlanRun {
   Val overcapTable;
 
   Arr baseList;
+  NumSet planned;  // the path as planned, before the items you own take slots in it (TS `planned`)
   Val picked;
   std::string followStyle;  // the style key of the build the path follows (swapsInPath's style slot)
   Arr build;
@@ -822,6 +823,7 @@ struct PlanRun {
   // ---- the blocks, in the TS order ----
   void setup();
   void owned_replan();
+  void note_planned();
   void owned_off_path();
   void crit_cap();
   void crit_cap_path();
@@ -1268,6 +1270,15 @@ void PlanRun::owned_replan() {
   }
 }
 
+// the path as planned, before the items you own take slots in it: what the app told you to buy (pickBuild's main build)
+void PlanRun::note_planned() {
+  Arr l;
+  append(l, champ.get("items"));
+  if (slotRows.truthy()) for (const Val& r : each(slotRows)) l.push_back(r.get("it"));
+  else append(l, champ.get("rest"));
+  for (const Val& it : l) planned.add(owned_id(iid(it)));
+}
+
 // Finished items you own that the path doesn't list take the first later slots you haven't filled.
 void PlanRun::owned_off_path() {
   if (!(slotRows.truthy() && k.truthy() && rule("ownedOffPath"))) return;
@@ -1460,7 +1471,7 @@ void PlanRun::pick() {
     used.erase("ownStyleBuild");
     applied("styleWorth");
   }
-  picked = pick_build(Val(baseList), picks, k, gchamp, taken, owned, rules, forced, baseStyle, champ0.get("bought"));
+  picked = pick_build(Val(baseList), picks, k, gchamp, taken, owned, rules, forced, baseStyle, champ0.get("bought"), planned);
   // the style key of the build the path follows (swapsInPath's style slot): the switched style, else the path's own
   if (picked.get("style").truthy()) {
     const std::string shown = picked.get("style").str();
@@ -2453,6 +2464,8 @@ NumSet PlanRun::niche_signals() {
     const Val styles = picks.get("builds").get(*ck), s0 = styles.get(0);
     NumSet mainItems;
     for (int col : {2, 3, 4}) for (const auto& i : s0.get(col).items()) mainItems.add(owned_id(i.num()));
+    // the path the app follows counts as the main build too (TS nicheSignals `planned`)
+    for (double i : planned) mainItems.add(i);
     const Val follow = js::coalesce(baseStyle, s0.get(0));
     for (const auto& row : styles.items()) {
       if (js::to_string(row.get(0)) == js::to_string(follow)) continue;
@@ -4808,6 +4821,7 @@ Val plan(const Val& input) {
   PlanRun p(input);
   p.setup();
   p.owned_replan();
+  p.note_planned();
   p.owned_off_path();
   p.crit_cap();
   p.path_once();

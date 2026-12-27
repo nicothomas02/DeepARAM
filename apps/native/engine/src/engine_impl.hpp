@@ -296,7 +296,8 @@ Build2 own_build(const Val& bought, const Val& picks, const Val& k, const ItemRu
 double style_shift(const std::string& champ, const Ids& taken, const Val& cur, const std::string& to);
 /** pickBuild(): BuildPick as a JS object. `forced` is {style, because, magic, type?} or null; base_style a string or null. */
 Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::string& champ, const Ids& taken, const ItemSet& owned,
-               const ItemRules& rules, const Val& forced = nullptr, const Val& base_style = nullptr, const Val& bought = Val());
+               const ItemRules& rules, const Val& forced = nullptr, const Val& base_style = nullptr, const Val& bought = Val(),
+               const NumSet& planned = NumSet());
 /** laterPicks(): [{slot, it, alts}] or null. */
 Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules);
 Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, const std::string& champ = "", bool anti_heal = false,
