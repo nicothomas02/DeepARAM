@@ -15,10 +15,12 @@
     {"file": "patch-day.yml", "name": "Patch day", "latest_must_pass": true, "grace_hours": 12},
     {"file": "site-check.yml", "name": "Site check (every page, browser pass, error reports)", "branch": "main", "max_hours": 54, "latest_must_pass": true, "grace_hours": 6},
     {"file": "elixir-values.yml", "name": "Elixir values (daily)", "branch": "main", "max_hours": 54, "latest_must_pass": true, "grace_hours": 6},
+    {"file": "simulator-patch.yml", "name": "Simulator patch data", "branch": "main", "latest_must_pass": true, "grace_hours": 12},
+    {"file": "simulator-rebuild.yml", "name": "Simulator rebuild after patch", "branch": "main", "latest_must_pass": true, "grace_hours": 6},
     {"file": "backup.yml", "name": "Database backup (weekly, encrypted)", "max_hours": 200},
     {"file": "app-live-check.yml", "name": "App check (app screens and buttons on the live site)", "branch": "main", "max_hours": 30, "latest_must_pass": true, "grace_hours": 6}
   ],
-  "checks": ["live_patch", "app_data", "engine_data"],
+  "checks": ["live_patch", "stats_day", "sim_patch", "app_data", "engine_data"],
   "engine_data": {
     "_doc": "check_engine_data (hidden-issue sweep 2026-12-14). rebuild: engine tables built only from committed data, rebuilt and compared on every run (script, the function returning the table, extra import paths). scripts: where a patch-labelled file comes from, for the issue text. accept: files allowed to name an older patch, with the reason.",
     "dirs": ["web/src/data", "data/estimates"],
