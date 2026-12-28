@@ -5,7 +5,7 @@
   "n": 173,
   "ci95": [
    0.512,
-   0.726
+   0.725
   ]
  },
  "taken_vs_tank_share": {
@@ -18,7 +18,7 @@
  },
  "role_adjusted": {
   "spearman": {
-   "rho": 0.685,
+   "rho": 0.684,
    "n": 173,
    "ci95": [
     0.575,
@@ -68,7 +68,7 @@
    },
    {
     "n": 35,
-    "predicted": 22.73,
+    "predicted": 22.72,
     "real": 21.22,
     "real_ci95": [
      20.67,
@@ -101,7 +101,7 @@
      0.721
     ]
    },
-   "raw_bias": 0.074,
+   "raw_bias": 0.075,
    "raw_bias_se": 0.054,
    "resid_sd": 0.078
   },
@@ -161,9 +161,9 @@
      0.968
     ]
    },
-   "raw_bias": -0.3,
+   "raw_bias": -0.299,
    "raw_bias_se": 0.098,
-   "resid_sd": 0.231
+   "resid_sd": 0.23
   },
   {
    "role": "tank",
@@ -236,7 +236,7 @@
    "residual": 0.19,
    "factor": 1.21,
    "real_share": 14.3,
-   "sim_dps": 399
+   "sim_dps": 405
   },
   {
    "champion": "Sion",
@@ -249,7 +249,7 @@
   {
    "champion": "Senna",
    "role": "support",
-   "residual": 0.18,
+   "residual": 0.19,
    "factor": 1.2,
    "real_share": 17.4,
    "sim_dps": 972
@@ -407,7 +407,7 @@
   "Karma": 0.74,
   "Karthus": 1.24,
   "Kassadin": 1.04,
-  "Katarina": 1.17,
+  "Katarina": 1.18,
   "Kayle": 0.7,
   "Kayn": 1.24,
   "Kennen": 1.04,
@@ -466,7 +466,7 @@
   "Senna": 1.2,
   "Seraphine": 1.25,
   "Sett": 1.11,
-  "Shaco": 0.9,
+  "Shaco": 0.89,
   "Shen": 0.97,
   "Shyvana": 1.0,
   "Singed": 1.16,
@@ -768,9 +768,9 @@
   "spearman": 0.632,
   "ci95": [
    0.512,
-   0.726
+   0.725
   ],
-  "role_adjusted": 0.685,
+  "role_adjusted": 0.684,
   "taken": 0.864,
   "n": 173
  }
