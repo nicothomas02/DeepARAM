@@ -35,6 +35,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - run: pip install numpy   # simulator/tools/calibration.py, read by sim_elixir_values.py
       - uses: actions/setup-node@v7
         with:
           node-version: 22
