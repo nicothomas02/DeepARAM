@@ -182,6 +182,17 @@ const Val& TIER_ODDS() {
   return t;
 }
 
+/** knownTier(regular, k, x) (knownTiers): the known rarity of the regular screen k places after the one on offer, or "". */
+std::string known_tier(double regular, double k, const Val& x) {
+  if (!rule("knownTiers")) return "";
+  const Val rt = x.get("roundTiers");
+  if (rt.nullish()) return "";
+  const Val t = rt.get(AUGMENT_SCREENS - regular + k);
+  if (!t.is_str()) return "";
+  const std::string s = js::to_string(t);
+  return s == "silver" || s == "gold" || s == "prismatic" ? s : "";
+}
+
 /** partnerOdds(taken, rarity, pool, opts) */
 double partner_odds(double taken, const std::string& rarity, double pool, const Val& opts) {
   if (rarity.empty() || pool <= 0) return 0;
@@ -204,12 +215,18 @@ double partner_odds(double taken, const std::string& rarity, double pool, const 
   // roundGates: `rounds` are the regular rounds the partner can be offered in
   const RoundGate gate = round_gate(regular, opts.get("rounds"));
   for (double k = 0; k < regular; k++) {
+    // knownTiers: a round whose rarity is known comes at that rarity; the one after it follows it
+    const std::string known = known_tier(regular, k, opts);
+    const std::string before = k > 0 ? known_tier(regular, k - 1, opts) : "";
     Val t = T.get("later");
     if (k == 0 && first_next) {
       const std::string tk = js::to_string(tier);
       t = js::coalesce(regular_taken == 0 ? T.get("second").get(tk) : T.get("next").get(tk), T.get("later"));
+    } else if (!before.empty()) {
+      t = js::coalesce(T.get("next").get(before), T.get("later"));
     }
-    screens.push_back({gate.at(k) ? odds(t) : 0, 1});
+    const double p = !gate.at(k) ? 0 : !known.empty() ? (hl == "commandline" && rarity == "prismatic" ? 0 : known == rarity ? 1 : 0) : odds(t);
+    screens.push_back({p, 1});
   }
   const double extra = picks_left(taken, opts.get("headliner"), opts) - regular;
   if (extra > 0 && gate.extra()) screens.push_back({odds(T.get("later")), extra});
@@ -233,8 +250,18 @@ double partner_picks(double taken, const std::string& rarity, const Val& opts) {
     second = gate.at(0);
     n = reg + (gate.extra() ? js::max_of({0, n - regular}) : 0);
   }
-  if (rule("screenTiers") && taken == 0 && !opts.get("extraScreen").truthy() && str_is(opts.get("tier"), "silver") && rarity == "silver" && second)
+  if (rule("screenTiers") && taken == 0 && !opts.get("extraScreen").truthy() && str_is(opts.get("tier"), "silver") && rarity == "silver" && second &&
+      known_tier(regular_left(taken, opts), 0, opts).empty())
     n = js::max_of({0, n - 1});
+  // knownTiers: a round known to come at another rarity can't show it
+  {
+    const double regular = regular_left(taken, opts);
+    const RoundGate gate = round_gate(regular, opts.get("rounds"));
+    for (double k = 0; k < regular; k++) {
+      const std::string known = known_tier(regular, k, opts);
+      if (!known.empty() && known != rarity && gate.at(k)) n = js::max_of({0, n - 1});
+    }
+  }
   if (hl == "commandline" && rarity == "prismatic") n = 0;
   if (hl == "maestro") n = n * (MAESTRO_CARDS / 3);
   return n;
@@ -1016,7 +1043,7 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
     if (!rule("rerollBurn") || hacked) return 0;
     if (const double* m = burn_memo.find(tier)) return *m;
     const std::vector<Draw> draw = pool_at(tier, 0);
-    const Val odds = Val::obj({{"tier", Val(r)}, {"headliner", opts.get("headliner")}, {"extraTaken", opts.get("extraTaken")}, {"extraScreen", opts.get("extraScreen")}});
+    const Val odds = Val::obj({{"tier", Val(r)}, {"headliner", opts.get("headliner")}, {"extraTaken", opts.get("extraTaken")}, {"extraScreen", opts.get("extraScreen")}, {"roundTiers", opts.get("roundTiers")}});
     double c = 0;
     if (draw.size() >= 5 && picks_left(static_cast<double>(taken.size()), opts.get("headliner"), opts) > 0) {
       // the best of the other draws on a later screen: P(max of n draws <= y) = F(y)^n, F from this pool's weights

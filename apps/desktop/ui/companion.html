@@ -991,6 +991,28 @@
   /** @type {CompExtraPicks | null} */
   let kdaX = null;
   const kdaPicks = () => (kdaX ? { extraScreen: !!kdaX.screen, extraTaken: kdaX.taken || 0 } : {});
+  // knownTiers (Nico 2026-12-27): every player gets the same rarity in a round, and a Tab row shows a player's augments
+  // in the order picked, so slot s on everyone's row gives round s+1's rarity. The app reads it off Tab's icon colours
+  // (tabTiers, tabtiers.rs: 5+ players' icons, 80%+ agreeing); else from augments hovered on Tab, when 2+ reads in that
+  // slot agree (one fast player's icon was the wrong rarity 23% of the time: extra headliner screens put players ahead).
+  // Pentakill puts its headliner icon in everyone's first slot (no rarity), so rounds then start one slot later.
+  /** @param {CompPicks} d */
+  const roundTiers = (d) => {
+    const isTier = (/** @type {unknown} */ t) => t === "silver" || t === "gold" || t === "prismatic";
+    const slots = game?.tabSlots ?? [];
+    const from = slots.some(([slot, id]) => slot === 0 && !isTier(d?.augments?.[id]?.[1])) ? 1 : 0;
+    const colour = game?.tabTiers ?? [];
+    const out = [];
+    for (let s = 0; s < 4; s++) {
+      if (isTier(colour[s])) { out.push(/** @type {string} */ (colour[s])); continue; }
+      const n = /** @type {Record<string, number>} */ ({});
+      for (const [slot, id] of slots) { const t = slot === s + from ? d?.augments?.[id]?.[1] : ""; if (isTier(t)) n[/** @type {string} */ (t)] = (n[/** @type {string} */ (t)] ?? 0) + 1; }
+      const [top] = Object.keys(n).sort((a, b) => n[b] - n[a]);
+      const total = Object.values(n).reduce((a, b) => a + b, 0);
+      out.push(top && n[top] >= 2 && n[top] >= 0.8 * total ? top : "");
+    }
+    return out.some((t) => t) ? { roundTiers: out } : {};
+  };
   window.setExtraPicks = (x) => { kdaX = x && typeof x === "object" ? x : null; if (game) renderAugments(); };
   const resetTrack = () => { seen = new Set(); rerolled = new Set(); lastScreen = []; kdaX = null; roundCards = []; };
   // Best augments filters (Nico 2026-12-03): rarity ("auto" follows the cards on screen, as before) and round (the
@@ -1012,7 +1034,7 @@
   // the bound-item points the shown ranking used: a different Legendary moved into the first slot re-ranks (showGame)
   let rankedBound = 0;
   /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
-  const rankAugments = (d, ck, taken, tier) => { rankedBound = destinyBound(); return E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}), destinyBound: rankedBound }); };
+  const rankAugments = (d, ck, taken, tier) => { rankedBound = destinyBound(); return E.rankAugments(d, ck, taken, { seen: [...seen], tier, ...(COMBO_CHASE ? { lucky: true } : {}), headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}), destinyBound: rankedBound, ...roundTiers(d) }); };
   // HEARTSTEEL stickers on the cards on offer, read off the screen ({augment id: band member}, Nico 2026-12-11: the app
   // had never read them), and their estimated value in points for the ranking (engine heartsteelStickers, stickerValue).
   /** @type {Record<string, string>} */
@@ -1047,7 +1069,7 @@
   };
   /** @param {CompPicks} d @param {CompRanked[]} all @param {CompOffered[]} offered @param {number[]} taken @returns {{ html: string, card: number | null, why?: string, cards?: Record<number, string>, best?: number }} */
   function rerollAdvice(d, all, offered, taken) {
-    const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], champ: game?.champ, ...kdaPicks() });
+    const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], champ: game?.champ, ...kdaPicks(), ...roundTiers(d) });
     if (!a) return { html: "", card: null };
     // rerollAll (engine): one call per card on offer: "reroll" (free: the best card stays either way), "take", "done",
     // or "keep" (rerollBurn: its reroll would burn more from later rounds than it can add now).
