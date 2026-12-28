@@ -683,3 +683,14 @@ def test_augment_boots_points_leave_out_lists_the_engine_never_reads(tmp_path, m
 def test_augment_pair_and_item_files_stay_small(folder):
     for path in glob.glob(os.path.join(REPO, "data", "cn", folder, "*.json")):
         assert os.path.getsize(path) < 1_500_000, path  # read into the site build; the raw fetch is ~25 MB
+
+
+def test_round_points_leave_out_picks_an_augment_is_rarely_taken_at():
+    m = load_module("data/cn/augment_timing.py", "deeparam_cn_augment_timing")
+    # Bread And Butter: normally offered at picks 3 and 4; 2% of its picks read as pick 2, 7 points better
+    bread = m.round_points([[2, 465_548, 0.55, 0.05], [3, 12_000_000, 0.48, -0.02], [4, 12_000_000, 0.476, -0.024]])
+    assert bread == [0.2, 0.2, 0.2, -0.2]
+    # taken at every pick: each pick keeps its own points
+    assert m.round_points([[r, 1_000_000, 0.5, x] for r, x in ((1, -0.03), (2, -0.01), (3, 0.01), (4, 0.03))]) == [-3, -1, 1, 3]
+    # one usual pick only (Hand of Baron at pick 4): nothing to compare
+    assert m.round_points([[2, 10_000, 0.6, 0.1], [3, 216_315, 0.68, 0.18], [4, 3_300_000, 0.53, 0.03]]) is None
