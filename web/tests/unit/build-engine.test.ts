@@ -3461,9 +3461,11 @@ describe("augment cards follow the game (augmentRound, ownedItemAugments)", () =
     expect(roundPoints(999999, 2)).toBe(0);
   });
   it("gives a pick the card is rarely taken at its nearest usual pick's points (the Breads at pick 2)", () => {
-    for (const bread of ["2070", "2071", "2072", "1070", "1071", "1072"]) {
-      const r = AUGMENT_ROUND[bread];
-      if (r) expect(Math.abs(r[1]! - r[2]!), bread).toBeLessThan(2);
+    for (const bread of ["1103", "1150", "1151"]) {
+      const r = AUGMENT_ROUND[bread]!;
+      expect(r, bread).toBeDefined();
+      expect(Math.abs(r[1]!), bread).toBeLessThan(1);
+      expect(r[1], bread).toBe(r[2]);
     }
   });
   it("counts each owned finished item once, only clear rows", () => {

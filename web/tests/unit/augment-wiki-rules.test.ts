@@ -95,11 +95,12 @@ describe("Flashbang is never drawn without Flashy", () => {
 
   it("a reroll's expected draw leaves Flashbang out until Flashy is taken", () => {
     const offered = [{ id: 1022 }, { id: 1007 }, { id: 1037 }];
-    const without = rerollAdvice(picks, rankAugments(picks, "ashe", []), offered, []);
-    const withFlashy = rerollAdvice(picks, rankAugments(picks, "ashe", [1116]), offered, [1116]);
-    expect(without && withFlashy).toBeTruthy();
-    // Only Flashy's holder can draw the 20-point card, so only they gain much from a reroll.
-    expect(withFlashy!.gain).toBeGreaterThan(without!.gain + 1);
+    // the same screens with Flashbang out of the pool, so nothing but Flashbang differs (each pick has its own bonuses)
+    const none = { ...picks, champions: { ashe: picks.champions.ashe.filter(([id]) => id !== 1187) } } as unknown as Picks;
+    const gain = (p: Picks, held: number[]) => rerollAdvice(p, rankAugments(p, "ashe", held), offered, held)!.gain;
+    expect(gain(picks, [])).toBeCloseTo(gain(none, []), 6);
+    // Only Flashy's holder can draw the 20-point card, so only they gain from its being there.
+    expect(gain(picks, [1116])).toBeGreaterThan(gain(none, [1116]) + 1);
   });
 });
 
