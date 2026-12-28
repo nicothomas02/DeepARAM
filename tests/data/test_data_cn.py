@@ -577,6 +577,18 @@ def test_pair_points_pull_thin_results_toward_the_pairs_average():
     assert not any(3170 in key for c in by.values() for key in c)  # Pentakill's Empowers aren't picks
 
 
+def test_pair_points_count_the_patch_before_and_fill_champions_with_too_few_games():
+    m = _points()
+    table = {(1, 2): {str(c): (-3.0, 0.5, 5000) for c in range(8)}, (1, 3): {str(c): (3.0, 0.5, 5000) for c in range(8)},
+             (1, 4): {"0": (0.0, 9.0, 400)}}
+    assert (1, 4) not in m.points(table)[1]  # one champion, and nothing from the patch before
+    by, average = m.points(table, [[1, 2, -3.0, 0.3, 20, 90000], [1, 4, -4.0, 0.3, 20, 90000], [1, 5, 2.5, 0.3, 9, 9000], [1, 3170, 9.0, 0.3, 9, 9000]])
+    assert average[(1, 4)] < -3 and by["0"][(1, 4)] < -2 and average[(1, 5)] > 2 and (1, 3170) not in average
+    got = {(a, b): p for a, b, p in m.rows(by["0"], average, set(), pool={1, 2, 5})}
+    assert got[(1, 5)] > 2  # too few games of its own: what the pair does on other champions
+    assert (1, 5) not in {(a, b) for a, b, _ in m.rows(by["0"], average, set(), pool={1, 2})}  # its players don't take 5
+
+
 def test_pair_points_rows_keep_what_matters_and_answer_every_hand_rule():
     m = _points()
     got = m.rows({(1, 2): 2.04, (1, 3): 0.4, (1, 4): -0.02, (1, 5): -1.3}, {(1, 6): 0.7, (1, 7): 3.0}, {(1, 4), (1, 6), (8, 9)})
@@ -589,7 +601,7 @@ def test_pair_points_files_cover_the_roster():
         d = json.load(open(path, encoding="utf-8"))
         assert d["fields"] == ["a", "b", "points"] and len(d["champions"]) > 160
         assert all(a < b and abs(p) < 40 for rows in d["champions"].values() for a, b, p in rows)
-        assert os.path.getsize(path) < 2_500_000, path  # read into the site build
+        assert os.path.getsize(path) < 4_000_000, path  # read into the site build
 
 
 def test_augment_perf_keeps_a_champion_the_backend_left_out_this_time():
