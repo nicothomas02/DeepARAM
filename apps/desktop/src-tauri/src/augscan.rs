@@ -741,6 +741,9 @@ mod win {
         saver().try_send(Picture { path: path.to_owned(), px, w: w as u32, h: h as u32 }).is_ok()
     }
 
+    /// 90 and up keeps full colour detail (no chroma subsampling), so coloured card text stays readable.
+    const JPEG_QUALITY: u8 = 92;
+
     /// A copied picture on its way to disk.
     struct Picture {
         path: std::path::PathBuf,
@@ -749,9 +752,46 @@ mod win {
         h: u32,
     }
 
+    /// One picture to its file: JPEG for a .jpg name, else PNG.
+    fn write_picture(p: &Picture) {
+        if p.path.extension().is_some_and(|e| e == "jpg") {
+            let (Ok(w), Ok(h)) = (u16::try_from(p.w), u16::try_from(p.h)) else { return };
+            if let Ok(enc) = jpeg_encoder::Encoder::new_file(&p.path, JPEG_QUALITY) {
+                let _ = enc.encode(&p.px, w, h, jpeg_encoder::ColorType::Bgra);
+            }
+            return;
+        }
+        let rgb: Vec<u8> = p.px.as_chunks::<4>().0.iter().flat_map(|c| [c[2], c[1], c[0]]).collect();
+        let Ok(file) = std::fs::File::create(&p.path) else { return };
+        let mut enc = png::Encoder::new(std::io::BufWriter::new(file), p.w, p.h);
+        enc.set_color(png::ColorType::Rgb);
+        enc.set_depth(png::BitDepth::Eight);
+        enc.set_compression(png::Compression::Fast);
+        let _ = enc.write_header().and_then(|mut wr| wr.write_image_data(&rgb));
+    }
+
+    #[cfg(test)]
+    mod picture_tests {
+        use super::*;
+
+        #[test]
+        fn a_picture_is_saved_as_its_name_says() {
+            let dir = std::env::temp_dir().join(format!("deeparam-pictures-{}", std::process::id()));
+            std::fs::create_dir_all(&dir).unwrap();
+            for (name, magic) in [("1-partial.jpg", &[0xFF, 0xD8, 0xFF][..]), ("1-tab-left.png", &b"\x89PNG"[..])] {
+                let path = dir.join(name);
+                write_picture(&Picture { path: path.clone(), px: vec![128; 30 * 20 * 4], w: 30, h: 20 });
+                assert!(std::fs::read(&path).unwrap().starts_with(magic), "{name}");
+            }
+            let _ = std::fs::remove_dir_all(&dir);
+        }
+    }
+
     /// The thread that writes the owner's recordings, at Windows' background priority (processor, disk and memory), so
-    /// packing a full-screen PNG never competes with the game or holds up the reader that asked for it. At most four
-    /// wait; one more is dropped, and its log line says no picture.
+    /// packing a full-screen picture never competes with the game or holds up the reader that asked for it. At most four
+    /// wait; one more is dropped, and its log line says no picture. A .jpg name is saved as JPEG (full screens: about a
+    /// quarter of the PNG's size, at a quality that keeps card text sharp), anything else as PNG (the small icon crops,
+    /// which are matched pixel by pixel).
     fn saver() -> &'static SyncSender<Picture> {
         static SAVER: OnceLock<SyncSender<Picture>> = OnceLock::new();
         SAVER.get_or_init(|| {
@@ -761,13 +801,7 @@ mod win {
                     let _ = SetThreadPriority(GetCurrentThread(), THREAD_MODE_BACKGROUND_BEGIN);
                 }
                 for p in rx {
-                    let rgb: Vec<u8> = p.px.as_chunks::<4>().0.iter().flat_map(|c| [c[2], c[1], c[0]]).collect();
-                    let Ok(file) = std::fs::File::create(&p.path) else { continue };
-                    let mut enc = png::Encoder::new(std::io::BufWriter::new(file), p.w, p.h);
-                    enc.set_color(png::ColorType::Rgb);
-                    enc.set_depth(png::BitDepth::Eight);
-                    enc.set_compression(png::Compression::Fast);
-                    let _ = enc.write_header().and_then(|mut wr| wr.write_image_data(&rgb));
+                    write_picture(&p);
                 }
             });
             tx

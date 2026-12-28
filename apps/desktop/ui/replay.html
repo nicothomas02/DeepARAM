@@ -156,7 +156,7 @@
   /** @type {[string, string, (f: string[]) => boolean][]} */
   const KINDS = [["stats", "Post-game stats", (f) => f.includes("match.json") || f.includes("eog.json")],
     ["reads", "Augment screens read", (f) => f.includes("offers.jsonl")],
-    ["pics", "Screenshots", (f) => f.some((n) => n.endsWith(".png"))],
+    ["pics", "Screenshots", (f) => f.some((n) => /\.(png|jpg)$/.test(n))],
     ["app", "App view recording", (f) => f.includes("screens.jsonl")],
     ["calls", "What the app told you", (f) => f.includes("shown.jsonl")]];
   const has = (/** @type {AppReplayGame} */ g) => Object.fromEntries(KINDS.map(([k, , t]) => [k, t(g.files ?? [])]));
@@ -265,7 +265,7 @@
       else if (e.late || e.hud) (cur ?? out[out.length - 1])?.marks.push(e);
     }
     if (cur) out.push(cur);
-    const partials = d.files.filter((n) => n.endsWith("-partial.png")).map((n) => /** @type {[number, string]} */ ([parseInt(n), n])).sort((a, b) => a[0] - b[0]);
+    const partials = d.files.filter((n) => /-partial\.(png|jpg)$/.test(n)).map((n) => /** @type {[number, string]} */ ([parseInt(n), n])).sort((a, b) => a[0] - b[0]);
     let prevEnd = 0;
     return out.map((r) => {
       const end = r.closed ? r.closed.t : r.start;

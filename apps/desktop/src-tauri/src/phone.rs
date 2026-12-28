@@ -111,7 +111,7 @@ pub fn file_last_game(app: &AppHandle) {
             || name == "shadow.jsonl"
             || name == "shadow-readers.jsonl"
             || name == "eog.json"
-            || name.ends_with(".png");
+            || crate::replay::picture_type(&name).is_some();
         if keep && e.path().is_file() {
             let _ = std::fs::rename(e.path(), to.join(&name));
         }

@@ -168,9 +168,25 @@ fn list_files(dir: &Path) -> Vec<String> {
     v
 }
 
+/// A recorded picture's type by its name: full screens are .jpg (.png before 2026-12-27), icon crops .png. None for
+/// any other file.
+pub(crate) fn picture_type(name: &str) -> Option<&'static str> {
+    if name.ends_with(".jpg") {
+        Some("image/jpeg")
+    } else if name.ends_with(".png") {
+        Some("image/png")
+    } else {
+        None
+    }
+}
+
 /// When a game without post-game stats was played: its first recorded moment (file names are wall-clock ms).
 fn first_moment(files: &[String]) -> Option<i64> {
-    files.iter().filter_map(|f| f.strip_suffix(".png")?.split('-').next()?.parse::<i64>().ok()).min()
+    files
+        .iter()
+        .filter(|f| picture_type(f).is_some())
+        .filter_map(|f| f.split(['-', '.']).next()?.parse::<i64>().ok())
+        .min()
 }
 
 /// Every game on this PC, newest first. Saves any missing post-game stats first (League client open).
@@ -236,25 +252,25 @@ pub fn replay_game(app: AppHandle, id: String) -> Value {
     })
 }
 
-/// One saved offer picture's bytes (only .png names inside the game's folder).
+/// One saved offer picture's bytes (only picture names inside the game's folder).
 pub fn png_bytes(app: &AppHandle, id: &str, name: &str) -> Option<Vec<u8>> {
     let dir = game_dir(app, id)?;
-    let safe = name.ends_with(".png")
+    let safe = picture_type(name).is_some()
         && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.');
     safe.then(|| fs::read(dir.join(name)).ok()).flatten()
 }
 
-/// One saved offer picture, as a data URL (only .png names inside the game's folder).
+/// One saved offer picture, as a data URL (only picture names inside the game's folder).
 #[tauri::command(async)]
 pub fn replay_png(app: AppHandle, id: String, name: String) -> Option<String> {
     let dir = game_dir(&app, &id)?;
-    let safe = name.ends_with(".png")
-        && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.');
+    let kind = picture_type(&name)?;
+    let safe = name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.');
     if !safe {
         return None;
     }
     let bytes = fs::read(dir.join(&name)).ok()?;
-    Some(format!("data:image/png;base64,{}", crate::sharing::base64(&bytes)))
+    Some(format!("data:{kind};base64,{}", crate::sharing::base64(&bytes)))
 }
 
 /// One query value, percent-decoded for the plain ids and file names the replay sends.
@@ -268,7 +284,7 @@ fn arg(query: &str, key: &str) -> String {
 }
 
 /// What the replay page asks for when it isn't in the app's own window: its `call` falls back to `invoke/<cmd>` over
-/// HTTP (replay.html), and its offer pictures are `png/<game>/<name>.png` beside it. One answer for both places that
+/// HTTP (replay.html), and its offer pictures are `png/<game>/<name>` beside it. One answer for both places that
 /// serve the page: the phone companion (phone.rs, on the home network) and My Stats' local address (stats.rs, for the
 /// account page's Replays tab, Nico 2026-12-13), so the tray window, the phone and the profile show the same page.
 /// (status, type, body); None when `file` is none of these.
@@ -283,7 +299,7 @@ pub fn http(app: &AppHandle, file: &str, query: &str) -> Option<(u16, &'static s
     }
     let (id, name) = file.strip_prefix("png/")?.split_once('/').unwrap_or(("", ""));
     Some(match png_bytes(app, id, name) {
-        Some(b) => (200, "image/png", b),
+        Some(b) => (200, picture_type(name).unwrap_or("image/png"), b),
         None => (404, "text/plain", b"not found".to_vec()),
     })
 }
@@ -449,5 +465,11 @@ mod tests {
     fn dates_a_game_by_its_first_picture() {
         let files = vec!["offers.jsonl".into(), "1795844950931.png".into(), "1795844671738-partial.png".into()];
         assert_eq!(first_moment(&files), Some(1_795_844_671_738));
+        // Full screens are JPEG since 2026-12-27; a game can hold both.
+        let files = vec!["offers.jsonl".into(), "1795844950931.png".into(), "1795844671738-partial.jpg".into()];
+        assert_eq!(first_moment(&files), Some(1_795_844_671_738));
+        assert_eq!(picture_type("1795844950931.jpg"), Some("image/jpeg"));
+        assert_eq!(picture_type("1795844950931-tab-left.png"), Some("image/png"));
+        assert_eq!(picture_type("offers.jsonl"), None);
     }
 }

@@ -246,7 +246,7 @@ fn partial_read(app: &AppHandle, now: f64, lines: &[augscan::Line]) {
         }
         if now - last.0 >= 5.0 && last.1 < 24 {
             let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
-            let name = format!("{ms}-partial.png");
+            let name = format!("{ms}-partial.jpg");
             if augscan::save_game_frame(&base.join("offers").join(&name)) {
                 png = Some(name);
             }
@@ -468,7 +468,7 @@ fn record(app: &AppHandle, e: &augtrack::Event) {
     let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
     let line = match e {
         augtrack::Event::Offer(ids) => {
-            let png = format!("{ms}.png");
+            let png = format!("{ms}.jpg");
             let saved = augscan::save_game_frame(&dir.join(&png));
             serde_json::json!({"t": ms, "offer": ids, "png": saved.then_some(png)})
         }

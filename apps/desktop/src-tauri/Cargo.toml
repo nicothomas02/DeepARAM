@@ -35,8 +35,10 @@ flate2 = "1"
 [target.'cfg(windows)'.dependencies]
 # Checks a downloaded update against the release's SHA-256 before it runs (already in the build through Tauri).
 sha2 = "0.10"
-# Owner test recording: offer screens saved as PNG (already in the build through Tauri's image-png).
+# Owner test recording: small icon crops saved as PNG (already in the build through Tauri's image-png), full screens
+# as JPEG (pure Rust, no dependencies of its own).
 png = "0.17"
+jpeg-encoder = "0.6"
 windows = { version = "0.62", features = [
   "Foundation",
   "Foundation_Collections",
