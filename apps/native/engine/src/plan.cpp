@@ -857,6 +857,7 @@ struct PlanRun {
   Val target(double id, const RefSet& taken0, bool aug = false);
   void swap_list();
   void swaps_in_path();
+  std::string counter_now(double id);
   void full_build_swap();
   void held_off_path();
   double held_gold(double id);
@@ -3754,21 +3755,22 @@ void PlanRun::swap_list() {
   }
 }
 
+// counterInCore: what an augment's item answers in this game, "" when nothing (TS counterNow)
+std::string PlanRun::counter_now(double id) {
+  if (!rule("counterInCore") || !k.truthy()) return "";
+  std::vector<Val> foes;
+  for (const Val& e : each(js::coalesce(game.get("enemies"), Val::arr()))) if (e.get("champ").truthy()) foes.push_back(e);
+  const double marksmen = attacker_count(Val(js::Arr(foes.begin(), foes.end())), k);
+  if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies fight with auto attacks, so its armor counts now.";
+  const double healers = healer_count(Val(js::Arr(foes.begin(), foes.end())));
+  const bool allyCut = ally_anti_heal(game.get("allies"));
+  if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally applies anti-heal often yet.";
+  return "";
+}
+
 // Swaps go into the path itself (swapsInPath)
 void PlanRun::swaps_in_path() {
   if (!rule("swapsInPath")) return;
-  // counterInCore: what an augment's item answers in this game, "" when nothing (TS counterNow)
-  auto counterNow = [&](double id) -> std::string {
-    if (!rule("counterInCore") || !k.truthy()) return "";
-    std::vector<Val> foes;
-    for (const Val& e : each(js::coalesce(game.get("enemies"), Val::arr()))) if (e.get("champ").truthy()) foes.push_back(e);
-    const double marksmen = attacker_count(Val(js::Arr(foes.begin(), foes.end())), k);
-    if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies fight with auto attacks, so its armor counts now.";
-    const double healers = healer_count(Val(js::Arr(foes.begin(), foes.end())));
-    const bool allyCut = ally_anti_heal(game.get("allies"));
-    if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally applies anti-heal often yet.";
-    return "";
-  };
   RefSet core0;
   for (const Val& it : coreItems) core0.add(it);
   for (const Val& s : swaps) {
@@ -3809,7 +3811,7 @@ void PlanRun::swaps_in_path() {
     // still to buy with the augments you hold (item_worth); otherwise it waits until the core is done
     // counterInCore: an augment's item that also answers this game takes a core place
     const bool isAug = s.get("kind").is_str() && s.get("kind").str() == "augment";
-    const std::string answers = isAug ? counterNow(owned_id(id)) : "";
+    const std::string answers = isAug ? counter_now(owned_id(id)) : "";
     if (isAug && rule("augmentItemsEarly") && at < static_cast<double>(core0.size()) && answers.empty()) {
       const auto mine = item_worth(gchamp, taken, id);
       double weakest = std::numeric_limits<double>::infinity();
@@ -4104,10 +4106,15 @@ void PlanRun::full_build_swap() {
   for (const Val& p : path) if (have.has(iid(p)) && price(iid(p)) > 0) ownedPath.push_back(p);
   for (const Val& p : ownedPath) if (!bootIds.has(iid(p)) && price(iid(p)) >= 2000) legs.push_back(p);
   // what you keep: items that grow while held, items a held augment or quest calls for, and an
-  // item that answers this game itself
+  // item that answers this game itself, and the build's only penetration item (TS pens)
+  // ... and the team's only anti-heal while enemies heal a lot (TS cuts, counterNow)
+  Arr pens, cuts;
+  for (const Val& p : legs) if (pen_stat(owned_id(iid(p)))) pens.push_back(p);
+  for (const Val& p : legs) if (ANTI_HEAL.has(owned_id(iid(p)))) cuts.push_back(p);
   auto kept = [&](const Val& p) {
     const double i = owned_id(iid(p));
-    return STACKING.has(i) || FIRST_BUYS.has(i) || aug_pulled(i) || questLive.has(i) || swapClaimed.has(p) || reason(p).truthy();
+    return STACKING.has(i) || FIRST_BUYS.has(i) || aug_pulled(i) || questLive.has(i) || swapClaimed.has(p) || reason(p).truthy() || (pens.size() == 1 && same(pens[0], p)) ||
+           (cuts.size() == 1 && same(cuts[0], p) && !counter_now(i).empty());
   };
   // the best answer to the same threat that fits the build (TS bestAnswer): highest real lead among the legendaries with
   // the threat's stat, of the build's own damage type, no mana for a manaless champion, never a role pair of an owned item
@@ -4187,7 +4194,15 @@ void PlanRun::full_build_swap() {
       if (bootIds.has(id)) {
         for (const Val& p : ownedPath) if (bootIds.has(iid(p))) { tgt = p; break; }
       } else {
-        for (size_t x = legs.size(); x-- > 0;) if (!kept(legs[x])) { tgt = legs[x]; break; }
+        // the item the champion's own real games score lowest, the later one on a tie (TS weakest); counterLast: the last one
+        double low = 0;
+        for (size_t x = legs.size(); x-- > 0;) {
+          if (kept(legs[x])) continue;
+          const auto r = item_score(gchamp, owned_id(iid(legs[x])));
+          const double worth = r ? r->first : INF;
+          if (tgt.nullish() || worth < low) { tgt = legs[x]; low = worth; }
+          if (atLast) break;
+        }
       }
     }
     if (!tgt.truthy()) continue;

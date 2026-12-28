@@ -403,16 +403,17 @@ describe("build engine", () => {
     } finally { RULES.enemyAnswers.on = true; row["3139"] = saved; }
     expect(ids(close.next)).toEqual([3139]);
     expect(close.rules).toContain("fullBuildSwap");
-    // the best-scoring MR answer of the build's own damage type takes Death's Dance's place and is Next, not the card's
-    // Spirit Visage (neither type: an AD crit build keeps its damage); the path never changes with gold
+    // the best-scoring MR answer of the build's own damage type takes the place of the item her real games score lowest
+    // (never Lord Dominik's Regards, her only penetration item) and is Next, not the card's Spirit Visage (neither type: an AD crit build keeps its damage); the path never changes with gold
     expect(ids(poor.next)).toEqual([3139]);
-    expect([...ids(poor.path)].sort()).toEqual([3006, 3031, 3036, 3046, 3094, 3139]);
+    const weakest = full.filter((i) => i !== 3006 && i !== 3036).reduce((a, b) => ((row[String(b)]?.[0] ?? Infinity) < (row[String(a)]?.[0] ?? Infinity) ? b : a));
+    expect([...ids(poor.path)].sort()).toEqual([...full.filter((i) => i !== weakest), 3139].sort());
     expect(ids(rich.path)).toEqual(ids(poor.path));
     expect(poor.rules).toContain("fullBuildSwap");
     expect(poor.why[ids(poor.path).indexOf(3139)]).toMatch(/ Sell .+ for it\.$/);
-    // no parts while short: selling first would drop Death's Dance for a part
+    // no parts while short: selling first would drop a finished item for a part
     expect(poor.tips.filter((t) => t.kind === "sell" || t.kind === "buy")).toEqual([]);
-    expect(rich.tips.filter((t) => t.kind === "sell").map((t) => t.item)).toEqual([6333]);
+    expect(rich.tips.filter((t) => t.kind === "sell").map((t) => t.item)).toEqual([weakest]);
     expect(rich.tips.filter((t) => t.kind === "buy").map((t) => t.item)).toEqual([3139]);
     // no MR item of the build's type to buy: Spirit Visage alone doesn't replace a damage item
     expect(neutral.rules).not.toContain("fullBuildSwap");
