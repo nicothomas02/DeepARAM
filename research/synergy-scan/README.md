@@ -6,6 +6,7 @@ stat conversion augments more value". The automatic part is `data/cn/synergy_lea
 | Script | Question |
 |---|---|
 | `pair_policy.py` | Does the app pick better cards with real pair results (`data/cn/pair_points.py`, live since 2026-12-22) than with its hand pair rules? Learns on one patch, scored on the next: +0.075 +- 0.011 points a screen, better on 173 of 173 champions, another card on 7.2% of screens |
+| `pair_average.py` | Does a pair's result on other champions hold on a champion with too few games of it? Yes, one to one (see below) |
 | `residual.py` | Which pair lifts are left after build style (holders moving to the same items) is taken out |
 | `anvil_proxy.py` | Headliners leave no mark in match data. Stats! / Stats on Stats! / Stats on Stats on Stats! hand out the same anvils True Damage drops, Donation the same gold Debonair and Space Groove pay: which augments gain next to them |
 | `pentakill_marker.py` | Pentakill is marked (augment 3176 on every player). Its table measures PICK TIMING, not Pentakill (see the trap below) |
@@ -21,6 +22,28 @@ early-against-late lift (slope 0.96, R2 0.79 over 190 augments), and how often X
 0.99, R2 0.97). With Haste's -2.3 there is timing (-2.2 predicted), not a Pentakill effect, and so is the Bread
 augments' +8. Ordinary pairs barely move (95% within 0.3 points, no sign flips above 1 point), but pairs with an Empower
 (3170-3176) move up to 2.4: `NOT_PICKS` leaves them out.
+
+## Pairs a champion has too few games of (2026-12-27)
+
+Nico: Don't Blink was the top card on Ekko while holding Heavy Is The Crown, "which made damage bonus almost never proc".
+Don't Blink pays 1% damage per 10 move speed over the target; Heavy Is The Crown takes move speed away in combat. Real games
+show it (-4.0 +- 0.5 on 16.23, -2.1 +- 0.6 on 16.24), but only on the champions with 300+ games of the two. Ekko had fewer, so
+the pair wasn't in his file and read as no effect. Every pair had this gap unless a hand rule named it.
+
+Now such a champion gets the pair's average over champions, pulled toward zero by its noise, with the previous patch counted
+in. `pair_average.py`, the average of the other champions on 16.23 against the champion's own result on 16.24:
+
+| | Champion pairs | Slope | Said -1 or worse | Real |
+|---|---|---|---|---|
+| Own games 300 to 400 | 38,018 | 0.96 +- 0.02 | -1.58 | -1.51 +- 0.06 |
+| No result of its own on 16.23 | 12,811 | 1.12 +- 0.02 | -1.51 | -1.44 +- 0.07 |
+
+In Nico's 509 logged rounds with something held, 45 had a card with a clear average (1+ point) the app couldn't see, and 18
+get another top card.
+
+Same question for items: not the same gap. `augment-item-points.json` already falls back to all champions' row. Of the
+swaps the engine still leaves out (one better holder item for one planned item, chosen on 16.23), most of the gain on 16.24
+is there without the augment too (+3.3 with it, +1.8 without), so it is late items looking better. Nothing changed there.
 
 ## Close item calls with an augment (2026-12-23, rule `augmentCloseCall`)
 
