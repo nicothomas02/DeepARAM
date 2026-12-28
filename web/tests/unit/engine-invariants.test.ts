@@ -133,7 +133,7 @@ describe("engine regression suite (every champion, seeded games)", () => {
       for (const l of out.lit) expect(l.why.length, at).toBeGreaterThan(0);
       for (const p of out.pointers) expect(p.why.length, at).toBeGreaterThan(0);
       for (const b of out.breakpoints) {
-        expect(b.why, at).toMatch(/^Enemy (armor|magic resist|health) about \d+/);
+        expect(b.why, at).toMatch(/^Enemy (armor|magic resist|health) heading for about \d+/);
         expect(b.passed, at).toBe(b.value >= b.threshold);
       }
       if (out.breakpoints.some((b) => b.passed)) expect(out.rules, at).toContain("breakpoints");

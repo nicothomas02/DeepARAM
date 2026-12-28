@@ -402,7 +402,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
       const auto st = enemy_stats(Val(list));
       if (st) {
         const double v = js::math_round(st->got[0]), cut = js::math_round(st->usual[0] * data("breakpoints").get("cut").get("hp").num());
-        if (v >= cut) hp_why = "Enemy health about " + js::num_str(v) + " (tanky from " + js::num_str(cut) + ").";
+        if (v >= cut) hp_why = "Enemy health heading for about " + js::num_str(v) + " (tanky from " + js::num_str(cut) + ").";
       }
     }
     proven.set("Vs high health", hp_why);
@@ -1964,6 +1964,24 @@ bool has_fight_stats(const Val& enemies, double level) {
   return false;
 }
 
+namespace {
+/** typicalItems(gold): what an average enemy's items give at this much item gold */
+std::array<double, 3> typical_items(double gold) {
+  const Val k = BP().get("typical").get("gold"), stats = BP().get("typical").get("stats");
+  const int size = static_cast<int>(k.items().size());
+  const double g = std::min(k.get(size - 1).num(), gold);
+  int i = 0;
+  while (i < size - 2 && g >= k.get(i + 1).num()) ++i;
+  const double f = (g - k.get(i).num()) / (k.get(i + 1).num() - k.get(i).num());
+  std::array<double, 3> out{};
+  for (int j = 0; j < 3; ++j) {
+    const double x = stats.get(i).get(j).num();
+    out[j] = x + f * (stats.get(i + 1).get(j).num() - x);
+  }
+  return out;
+}
+}  // namespace
+
 std::optional<EnemyStats> enemy_stats(const Val& enemies, double level) {
   const Val champs = BP().get("champions");
   js::Arr list;
@@ -1972,23 +1990,31 @@ std::optional<EnemyStats> enemy_stats(const Val& enemies, double level) {
   if (list.empty()) return std::nullopt;
   EnemyStats s;
   const double len = static_cast<double>(list.size());
-  const Val avg = BP().get("avgChampion"), ref = BP().get("refItems"), items = BP().get("items");
+  const Val avg = BP().get("avgChampion"), items = BP().get("items"), aug = BP().get("refAugment"), fade = BP().get("fade"),
+            more_level = BP().get("later").get("level"), more_gold = BP().get("later").get("gold"), knots = BP().get("typical").get("gold");
+  const double last = knots.get(static_cast<int>(knots.items().size()) - 1).num();
   for (const auto& e : list) {
-    const Val c = champs.get(champ_key(js::to_string(e.get("champ"))));
-    const double lvl = js::coalesce(e.get("level"), Val(level)).num();
+    const std::string who = champ_key(js::to_string(e.get("champ")));
+    const Val c = champs.get(who), habit = BP().get("habit").get(who);
+    const double now = js::coalesce(e.get("level"), Val(level)).num();
     std::array<double, 3> own{0, 0, 0};
+    double spent = 0;
     for (const auto& i : e.get("items").items()) {
       const Val row = items.get(key(base(i.num())));
       for (int j = 0; j < 3; ++j) own[j] = own[j] + js::coalesce(row.get(j), Val(0)).num();
+      spent += js::coalesce(row.get(3), Val(0)).num();
     }
-    double fin = 0;
-    for (const auto& i : e.get("items").items()) if (BP_FINISHED().has(base(i.num()))) fin += 1;
-    const double n = std::min(6.0, fin);
+    const double gold = std::min(last, spent);
+    const double lvl = std::min(18.0, now + std::max(0.0, more_level.get(0).num() + more_level.get(1).num() * now));
+    const auto typ = typical_items(gold), then = typical_items(gold + std::max(0.0, more_gold.get(0).num() + more_gold.get(1).num() * gold));
     const auto fx = fight_stats(e, lvl, own);
+    const double read = rule("enemyFightStats") ? static_cast<double>(arr_or_empty(e.get("augments")).items().size()) : 0;
     for (int j = 0; j < 3; ++j) {
-      const double mine = grow_stat(c.get(j).num(), c.get(j + 3).num(), lvl) + own[j] + fx[j];
+      const double rest = then[j] + own[j] - typ[j] + js::coalesce(habit.get(j), Val(0)).num() * (fade.get(j).get(0).num() + (fade.get(j).get(1).num() * gold) / last);
+      const double mine = grow_stat(c.get(j).num(), c.get(j + 3).num(), lvl) + rest + fx[j];
+      const double a1 = aug.get(0).get(j).num(), a18 = aug.get(1).get(j).num(), add = a1 + (a18 - a1) * ((lvl - 1) / 17);
       s.got[j] += (j == 0 ? mine * (1 + fx[3]) : mine) / len;
-      s.usual[j] += (grow_stat(avg.get(j).num(), avg.get(j + 3).num(), lvl) + ref.get(n).get(j).num()) / len;
+      s.usual[j] += (grow_stat(avg.get(j).num(), avg.get(j + 3).num(), lvl) + then[j] + read * add) / len;
     }
   }
   return s;
@@ -2019,14 +2045,14 @@ Val pen_second(const Val& game, const Ids& ids, double finished, const std::func
     for (double s = from; s < d; s++)
       if (clear(s) && q >= cut && wins(s))
         return Val::obj({{"id", id}, {"slot", s},
-                         {"why", "Enemy " + name + " about " + js::num_str(js::math_round(got)) + ": it beats your planned item as your " +
+                         {"why", "Enemy " + name + " heading for about " + js::num_str(js::math_round(got)) + ": it beats your planned item as your " +
                                      js::to_string(ORD().get(s - 1)) + " item from about " + js::to_string(w.get(s - 1)) + " (simulator, estimated)."}});
     if (d <= 6 && clear(d) && !wins(d))
       // a later slot only up to the path's last legendary
       for (double s = d + 1; s <= std::min(6.0, last); s++)
         if (wins(s))
           return Val::obj({{"id", id}, {"slot", s},
-                           {"why", "Enemy " + name + " only about " + js::num_str(js::math_round(got)) + ": your planned item does more as your " +
+                           {"why", "Enemy " + name + " heading for only about " + js::num_str(js::math_round(got)) + ": your planned item does more as your " +
                                        js::to_string(ORD().get(d - 1)) + "; this wins as your " + js::to_string(ORD().get(s - 1)) + " (simulator, estimated)."}});
   }
   return Val(nullptr);
@@ -2060,7 +2086,7 @@ Val breakpoints(const Val& enemies, double level, bool magic, const NumSet& know
     return Val::obj({{"value", value},
                      {"threshold", threshold},
                      {"passed", value >= threshold},
-                     {"why", "Enemy " + std::string(word) + " about " + js::num_str(value) + " (tanky from " + js::num_str(threshold) + ", usual " +
+                     {"why", "Enemy " + std::string(word) + " heading for about " + js::num_str(value) + " (tanky from " + js::num_str(threshold) + ", usual " +
                                  js::num_str(js::math_round(st->usual[i])) + ")"}});
   };
   js::Arr out;

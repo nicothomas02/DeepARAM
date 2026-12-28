@@ -336,9 +336,10 @@ describe("build engine", () => {
     const plain = enemyStats([{ champ: "Garen", items: [3065], level: 18 }])!;
     const jak = enemyStats([{ champ: "Garen", items: [6665], level: 18 }])!;
     const forted = enemyStats([{ champ: "Garen", items: [3065], level: 18, augments: [3265] }])!;
-    // Jak'Sho raises bonus armor and MR for the share of a fight it is up; the usual team stays items only
+    // Jak'Sho raises bonus armor and MR for the share of a fight it is up; an item is compared with what an
+    // average enemy holds for the same gold, so a different item moves the usual team only by its price
     expect(jak.got[1]).toBeGreaterThan(enemyStats([{ champ: "Garen", items: [], level: 18 }])!.got[1]);
-    expect(jak.usual).toEqual(plain.usual);
+    expect(jak.usual[1]).toBeCloseTo(plain.usual[1], -1);
     // Force of Nature: +70 magic resist once its 8 stacks are up, for the rest of an average fight
     const fon = enemyStats([{ champ: "Garen", items: [4401], level: 18 }])!, bare = enemyStats([{ champ: "Garen", items: [], level: 18 }])!;
     expect(fon.got[2]).toBeGreaterThan(bare.got[2] + 55 + 30);
@@ -1439,9 +1440,11 @@ describe("build engine", () => {
     // Echoes of Helia: the engine counts the opening as planned when its item or any alternative is on the path.)
     // augmentCloseCall is off here, to see the openings alone: since each champion's own results count there, it gives
     // Yuumi Echoes of Helia for Ardent Censer (62.3% against 59.7% beside this augment on 16.24, the same on 16.23).
+    // holderItems is off for the same reason: since the 12-27 stats Senna's own path plans Ardent Censer, and the items
+    // her holders adopt put Dawncore in its place.
     const opens = (AUGMENT_OPENS["3163"] ?? {}) as Record<string, { item: number; vs: number; alts: number[] }>;
     expect(Object.keys(opens).length).toBeGreaterThan(0);
-    RULES.augmentCloseCall.on = false;
+    RULES.augmentCloseCall.on = RULES.holderItems.on = false;
     try { for (const [key, o] of Object.entries(opens)) {
       const c = champs.find((x) => x.id.toLowerCase() === key)!.id;
       const base = ids(c, []), held = ids(c, [3163]);
@@ -1452,7 +1455,7 @@ describe("build engine", () => {
         expect(held, c).not.toContain(o.vs % 10000);
         expect(held.some((i) => ownItems.includes(i)), c).toBe(true);
       } else expect(held, c).toEqual(base);
-    } } finally { RULES.augmentCloseCall.on = true; }
+    } } finally { RULES.augmentCloseCall.on = RULES.holderItems.on = true; }
   }, 60_000);
 
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
@@ -1857,7 +1860,7 @@ describe("build engine", () => {
     // ...unless the enemy team passes the health breakpoint (Nico 2026-12-04: not restrictive)
     const on = run(tanky);
     expect(on.rules).not.toContain("opensType");
-    expect(triggers(k, null, tanky)["Vs high health"]).toMatch(/^Enemy health about \d+ \(tanky from \d+\)\.$/);
+    expect(triggers(k, null, tanky)["Vs high health"]).toMatch(/^Enemy health heading for about \d+ \(tanky from \d+\)\.$/);
     expect(triggers(k, null, squishy)["Vs high health"]).toBe("");
   }, 30_000);
 
