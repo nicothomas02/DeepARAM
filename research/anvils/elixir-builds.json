@@ -9,7 +9,7 @@
 "deaths_dance",
 "endless_hunger",
 "seryldas",
-"shojin"
+"voltaic"
 ],
 "augs": [
 "ravenous_bind",
@@ -22,10 +22,10 @@
 "items": [
 "blackfire",
 "gluttonous",
-"shadowflame",
+"archangels",
 "rabadons",
-"void_staff",
-"stormsurge"
+"stormsurge",
+"lich_bane"
 ],
 "augs": [
 "eureka",
@@ -40,8 +40,8 @@
 "sorcerers",
 "shadowflame",
 "rabadons",
-"stormsurge",
-"void_staff"
+"malignance",
+"stormsurge"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -56,8 +56,8 @@
 "berserkers",
 "infinity_edge",
 "axiom_arc",
-"endless_hunger",
-"botrk"
+"botrk",
+"endless_hunger"
 ],
 "augs": [
 "jeweled_bracelet",
@@ -88,7 +88,7 @@
 "gluttonous",
 "deaths_dance",
 "endless_hunger",
-"shojin",
+"voltaic",
 "axiom_arc"
 ],
 "augs": [
@@ -101,7 +101,7 @@
 "Amumu": {
 "items": [
 "heartsteel",
-"plated",
+"mercurys",
 "warmogs",
 "unending_despair",
 "jaksho",
@@ -135,8 +135,8 @@
 "malignance",
 "sorcerers",
 "liandrys",
-"shadowflame",
-"rabadons",
+"blackfire",
+"rylais",
 "bloodletters"
 ],
 "augs": [
@@ -153,7 +153,7 @@
 "infinity_edge",
 "lord_dominiks",
 "bloodthirster",
-"botrk"
+"runaans"
 ],
 "augs": [
 "upgrade_infinity_edge",
@@ -184,8 +184,8 @@
 "gluttonous",
 "rylais",
 "liandrys",
-"rabadons",
-"bloodletters"
+"bloodletters",
+"rabadons"
 ],
 "augs": [
 "warlock_juicebox",
@@ -217,7 +217,7 @@
 "shadowflame",
 "rabadons",
 "void_staff",
-"zhonyas"
+"rylais"
 ],
 "augs": [
 "marksmage",
@@ -232,7 +232,7 @@
 "sorcerers",
 "lich_bane",
 "rabadons",
-"stormsurge",
+"nashors",
 "shadowflame"
 ],
 "augs": [
@@ -280,8 +280,8 @@
 "gluttonous",
 "liandrys",
 "rylais",
-"bloodletters",
-"riftmaker"
+"riftmaker",
+"bloodletters"
 ],
 "augs": [
 "infernal_conduit",
@@ -296,8 +296,8 @@
 "plated",
 "warmogs",
 "unending_despair",
-"thornmail",
-"jaksho"
+"jaksho",
+"thornmail"
 ],
 "augs": [
 "tank_engine",
@@ -308,12 +308,12 @@
 },
 "Briar": {
 "items": [
-"collector",
+"hubris",
 "gluttonous",
 "deaths_dance",
-"infinity_edge",
-"lord_dominiks",
-"endless_hunger"
+"overlords_bloodmail",
+"shojin",
+"maw"
 ],
 "augs": [
 "still_here",
@@ -325,11 +325,11 @@
 "Caitlyn": {
 "items": [
 "collector",
-"gluttonous",
+"berserkers",
 "voltaic",
 "edge_of_night",
-"bloodthirster",
-"yuntal"
+"hexoptics",
+"bloodthirster"
 ],
 "augs": [
 "jeweled_bracelet",
@@ -343,7 +343,7 @@
 "trinity",
 "gluttonous",
 "deaths_dance",
-"endless_hunger",
+"shojin",
 "ravenous",
 "maw"
 ],
@@ -388,7 +388,7 @@
 },
 "Corki": {
 "items": [
-"collector",
+"hexoptics",
 "gluttonous",
 "infinity_edge",
 "axiom_arc",
@@ -425,7 +425,7 @@
 "winters_approach",
 "jaksho",
 "rabadons",
-"void_staff"
+"rod_of_ages"
 ],
 "augs": [
 "warlock_juicebox",
@@ -456,7 +456,7 @@
 "gluttonous",
 "essence_reaver",
 "infinity_edge",
-"lord_dominiks",
+"hexoptics",
 "axiom_arc"
 ],
 "augs": [
@@ -488,8 +488,8 @@
 "sorcerers",
 "shadowflame",
 "rabadons",
-"stormsurge",
-"ludens"
+"ludens",
+"stormsurge"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -504,8 +504,8 @@
 "gluttonous",
 "shadowflame",
 "rabadons",
-"cryptbloom",
-"banshees"
+"stormsurge",
+"void_staff"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -553,7 +553,7 @@
 "shadowflame",
 "rabadons",
 "void_staff",
-"zhonyas"
+"stormsurge"
 ],
 "augs": [
 "dashing",
@@ -568,8 +568,8 @@
 "mercurys",
 "unending_despair",
 "warmogs",
-"spirit_visage",
-"abyssal_mask"
+"abyssal_mask",
+"spirit_visage"
 ],
 "augs": [
 "tank_engine",
@@ -585,7 +585,7 @@
 "collector",
 "deaths_dance",
 "voltaic",
-"endless_hunger"
+"axiom_arc"
 ],
 "augs": [
 "jeweled_bracelet",
@@ -598,7 +598,7 @@
 "items": [
 "stridebreaker",
 "berserkers",
-"phantom_dancer",
+"voltaic",
 "infinity_edge",
 "endless_hunger",
 "youmuus"
@@ -632,8 +632,8 @@
 "sorcerers",
 "shadowflame",
 "rabadons",
-"blackfire",
-"stormsurge"
+"stormsurge",
+"blackfire"
 ],
 "augs": [
 "chain_reaction",
@@ -648,8 +648,8 @@
 "gluttonous",
 "infinity_edge",
 "axiom_arc",
-"endless_hunger",
-"youmuus"
+"lord_dominiks",
+"endless_hunger"
 ],
 "augs": [
 "jeweled_bracelet",
@@ -664,8 +664,8 @@
 "gluttonous",
 "void_staff",
 "rabadons",
-"nashors",
-"riftmaker"
+"riftmaker",
+"nashors"
 ],
 "augs": [
 "warlock_juicebox",
@@ -678,7 +678,7 @@
 "items": [
 "hubris",
 "gluttonous",
-"deaths_dance",
+"seryldas",
 "axiom_arc",
 "manamune",
 "shojin"
@@ -712,8 +712,8 @@
 "gluttonous",
 "liandrys",
 "rod_of_ages",
-"bloodletters",
-"shadowflame"
+"shadowflame",
+"stormsurge"
 ],
 "augs": [
 "infernal_conduit",
@@ -725,11 +725,11 @@
 "Illaoi": {
 "items": [
 "heartsteel",
-"gluttonous",
+"mercurys",
 "warmogs",
 "overlords_bloodmail",
-"spirit_visage",
-"steraks"
+"unending_despair",
+"endless_hunger"
 ],
 "augs": [
 "tank_engine",
@@ -760,8 +760,8 @@
 "ionian",
 "whispering_circlet",
 "dawncore",
-"knights_vow",
-"flowing_water"
+"blossoming_dawn",
+"knights_vow"
 ],
 "augs": [
 "enchanting_butterflies",
@@ -776,8 +776,8 @@
 "ionian",
 "whispering_circlet",
 "dawncore",
-"ardent_censer",
-"flowing_water"
+"flowing_water",
+"ardent_censer"
 ],
 "augs": [
 "enchanting_butterflies",
@@ -822,10 +822,10 @@
 "items": [
 "hubris",
 "gluttonous",
-"collector",
-"infinity_edge",
-"lord_dominiks",
-"endless_hunger"
+"manamune",
+"endless_hunger",
+"deaths_dance",
+"youmuus"
 ],
 "augs": [
 "one_hit_wonder",
@@ -839,9 +839,9 @@
 "collector",
 "gluttonous",
 "infinity_edge",
+"lord_dominiks",
 "axiom_arc",
-"hexoptics",
-"edge_of_night"
+"hexoptics"
 ],
 "augs": [
 "upgrade_infinity_edge",
@@ -855,9 +855,9 @@
 "collector",
 "gluttonous",
 "runaans",
-"hexoptics",
-"yuntal",
-"bloodthirster"
+"infinity_edge",
+"bloodthirster",
+"botrk"
 ],
 "augs": [
 "jeweled_bracelet",
@@ -868,11 +868,11 @@
 },
 "KSante": {
 "items": [
-"winters_approach",
-"plated",
-"iceborn",
+"heartsteel",
+"mercurys",
 "unending_despair",
 "warmogs",
+"thornmail",
 "jaksho"
 ],
 "augs": [
@@ -904,8 +904,8 @@
 "botrk",
 "runaans",
 "rageblade",
-"wits_end",
-"terminus"
+"terminus",
+"wits_end"
 ],
 "augs": [
 "still_here",
@@ -917,11 +917,11 @@
 "Karma": {
 "items": [
 "moonstone",
-"whispering_circlet",
 "ionian",
-"ardent_censer",
+"whispering_circlet",
+"dawncore",
 "flowing_water",
-"dawncore"
+"ardent_censer"
 ],
 "augs": [
 "enchanting_butterflies",
@@ -932,12 +932,12 @@
 },
 "Karthus": {
 "items": [
+"malignance",
 "blackfire",
-"liandrys",
 "shadowflame",
-"rylais",
 "stormsurge",
-"malignance"
+"rylais",
+"void_staff"
 ],
 "augs": [
 "arcane_axiom",
@@ -984,8 +984,8 @@
 "statikk",
 "dusk_and_dawn",
 "rabadons",
-"riftmaker",
-"shadowflame"
+"shadowflame",
+"riftmaker"
 ],
 "augs": [
 "marksmage",
@@ -1000,8 +1000,8 @@
 "gluttonous",
 "deaths_dance",
 "endless_hunger",
-"shojin",
-"axiom_arc"
+"axiom_arc",
+"shojin"
 ],
 "augs": [
 "spin_to_win",
@@ -1017,7 +1017,7 @@
 "shadowflame",
 "rabadons",
 "void_staff",
-"blackfire"
+"malignance"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -1031,7 +1031,7 @@
 "hubris",
 "gluttonous",
 "axiom_arc",
-"endless_hunger",
+"infinity_edge",
 "lord_dominiks",
 "deaths_dance"
 ],
@@ -1048,8 +1048,8 @@
 "gluttonous",
 "infinity_edge",
 "endless_hunger",
-"bloodthirster",
-"runaans"
+"runaans",
+"botrk"
 ],
 "augs": [
 "scopier_weapons",
@@ -1064,8 +1064,8 @@
 "gluttonous",
 "warmogs",
 "overlords_bloodmail",
-"steraks",
-"titanic"
+"titanic",
+"deaths_dance"
 ],
 "augs": [
 "still_here",
@@ -1077,11 +1077,11 @@
 "KogMaw": {
 "items": [
 "gluttonous",
-"blackfire",
-"liandrys",
-"shadowflame",
-"rite_of_ruin",
-"banshees"
+"botrk",
+"statikk",
+"rageblade",
+"terminus",
+"runaans"
 ],
 "augs": [
 "lil_extra_help",
@@ -1096,8 +1096,8 @@
 "gluttonous",
 "shadowflame",
 "rabadons",
-"void_staff",
-"stormsurge"
+"stormsurge",
+"banshees"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -1112,7 +1112,7 @@
 "gluttonous",
 "deaths_dance",
 "endless_hunger",
-"maw",
+"eclipse",
 "gunblade"
 ],
 "augs": [
@@ -1128,8 +1128,8 @@
 "plated",
 "warmogs",
 "unending_despair",
-"sunfire",
-"thornmail"
+"hollow_radiance",
+"jaksho"
 ],
 "augs": [
 "tank_engine",
@@ -1160,8 +1160,8 @@
 "sorcerers",
 "shadowflame",
 "rabadons",
-"stormsurge",
-"zhonyas"
+"void_staff",
+"stormsurge"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -1176,8 +1176,8 @@
 "gluttonous",
 "shadowflame",
 "rabadons",
-"banshees",
-"stormsurge"
+"stormsurge",
+"void_staff"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -1224,7 +1224,7 @@
 "sorcerers",
 "shadowflame",
 "rabadons",
-"rod_of_ages",
+"malignance",
 "stormsurge"
 ],
 "augs": [
@@ -1237,11 +1237,11 @@
 "Malphite": {
 "items": [
 "heartsteel",
-"sorcerers",
+"plated",
 "unending_despair",
 "warmogs",
 "overlords_bloodmail",
-"jaksho"
+"randuins"
 ],
 "augs": [
 "armored_impact",
@@ -1270,10 +1270,10 @@
 "items": [
 "blackfire",
 "sorcerers",
-"malignance",
+"liandrys",
 "rabadons",
-"shadowflame",
-"liandrys"
+"lich_bane",
+"shadowflame"
 ],
 "augs": [
 "tank_engine",
@@ -1288,8 +1288,8 @@
 "berserkers",
 "infinity_edge",
 "lord_dominiks",
-"endless_hunger",
-"essence_reaver"
+"deaths_dance",
+"endless_hunger"
 ],
 "augs": [
 "mystic_punch",
@@ -1304,7 +1304,7 @@
 "gluttonous",
 "liandrys",
 "rabadons",
-"void_staff",
+"stormsurge",
 "shadowflame"
 ],
 "augs": [
@@ -1320,8 +1320,8 @@
 "ionian",
 "whispering_circlet",
 "dawncore",
-"ardent_censer",
-"flowing_water"
+"flowing_water",
+"ardent_censer"
 ],
 "augs": [
 "enchanting_butterflies",
@@ -1350,8 +1350,8 @@
 "items": [
 "deaths_dance",
 "gluttonous",
-"lord_dominiks",
 "infinity_edge",
+"lord_dominiks",
 "essence_reaver",
 "collector"
 ],
@@ -1364,12 +1364,12 @@
 },
 "Mordekaiser": {
 "items": [
-"riftmaker",
+"dusk_and_dawn",
 "gluttonous",
+"warmogs",
+"riftmaker",
 "spirit_visage",
-"liandrys",
-"rylais",
-"jaksho"
+"unending_despair"
 ],
 "augs": [
 "tank_engine",
@@ -1385,7 +1385,7 @@
 "liandrys",
 "rabadons",
 "rylais",
-"shadowflame"
+"lich_bane"
 ],
 "augs": [
 "shrink_engine",
@@ -1400,7 +1400,7 @@
 "gluttonous",
 "axiom_arc",
 "deaths_dance",
-"seryldas",
+"endless_hunger",
 "profane_hydra"
 ],
 "augs": [
@@ -1446,7 +1446,7 @@
 "items": [
 "heartsteel",
 "plated",
-"warmogs",
+"abyssal_mask",
 "unending_despair",
 "spirit_visage",
 "jaksho"
@@ -1460,12 +1460,12 @@
 },
 "Neeko": {
 "items": [
-"malignance",
+"ludens",
 "sorcerers",
 "shadowflame",
 "rabadons",
-"stormsurge",
-"blackfire"
+"malignance",
+"stormsurge"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -1481,7 +1481,7 @@
 "shadowflame",
 "rabadons",
 "stormsurge",
-"lich_bane"
+"horizon_focus"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -1529,7 +1529,7 @@
 "riftmaker",
 "jaksho",
 "void_staff",
-"banshees"
+"zhonyas"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -1540,12 +1540,12 @@
 },
 "Olaf": {
 "items": [
-"stridebreaker",
-"gluttonous",
 "infinity_edge",
+"gluttonous",
 "deaths_dance",
-"steraks",
-"spirit_visage"
+"endless_hunger",
+"botrk",
+"stridebreaker"
 ],
 "augs": [
 "still_here",
@@ -1560,8 +1560,8 @@
 "gluttonous",
 "shadowflame",
 "rabadons",
-"stormsurge",
-"cryptbloom"
+"void_staff",
+"stormsurge"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -1577,7 +1577,7 @@
 "overlords_bloodmail",
 "unending_despair",
 "jaksho",
-"hollow_radiance"
+"kaenic"
 ],
 "augs": [
 "tank_engine",
@@ -1592,8 +1592,8 @@
 "gluttonous",
 "deaths_dance",
 "lord_dominiks",
-"endless_hunger",
-"voltaic"
+"infinity_edge",
+"collector"
 ],
 "augs": [
 "back_to_basics",
@@ -1608,8 +1608,8 @@
 "plated",
 "unending_despair",
 "warmogs",
-"jaksho",
-"sunfire"
+"spirit_visage",
+"overlords_bloodmail"
 ],
 "augs": [
 "armored_impact",
@@ -1625,7 +1625,7 @@
 "axiom_arc",
 "voltaic",
 "youmuus",
-"profane_hydra"
+"seryldas"
 ],
 "augs": [
 "shrink_engine",
@@ -1641,7 +1641,7 @@
 "voltaic",
 "endless_hunger",
 "deaths_dance",
-"youmuus"
+"shojin"
 ],
 "augs": [
 "one_hit_wonder",
@@ -1672,8 +1672,8 @@
 "mercurys",
 "warmogs",
 "unending_despair",
-"kaenic",
-"winters_approach"
+"jaksho",
+"kaenic"
 ],
 "augs": [
 "tank_engine",
@@ -1687,9 +1687,9 @@
 "heartsteel",
 "plated",
 "thornmail",
+"warmogs",
 "protoplasm",
-"randuins",
-"sunfire"
+"jaksho"
 ],
 "augs": [
 "armored_impact",
@@ -1705,7 +1705,7 @@
 "unending_despair",
 "spirit_visage",
 "warmogs",
-"overlords_bloodmail"
+"jaksho"
 ],
 "augs": [
 "tank_engine",
@@ -1720,8 +1720,8 @@
 "plated",
 "warmogs",
 "unending_despair",
-"hollow_radiance",
-"jaksho"
+"jaksho",
+"kaenic"
 ],
 "augs": [
 "tank_engine",
@@ -1736,8 +1736,8 @@
 "plated",
 "whispering_circlet",
 "ardent_censer",
-"imperial_mandate",
-"malignance"
+"flowing_water",
+"dawncore"
 ],
 "augs": [
 "enchanting_butterflies",
@@ -1748,12 +1748,12 @@
 },
 "Renekton": {
 "items": [
-"hubris",
-"mercurys",
 "deaths_dance",
+"mercurys",
+"shojin",
 "endless_hunger",
-"seryldas",
-"shojin"
+"steraks",
+"black_cleaver"
 ],
 "augs": [
 "crimson_cobalt",
@@ -1766,10 +1766,10 @@
 "items": [
 "hubris",
 "gluttonous",
-"deaths_dance",
-"infinity_edge",
+"collector",
+"youmuus",
 "lord_dominiks",
-"endless_hunger"
+"deaths_dance"
 ],
 "augs": [
 "the_boom_and_the_bass",
@@ -1780,12 +1780,12 @@
 },
 "Riven": {
 "items": [
-"hubris",
-"gluttonous",
 "deaths_dance",
+"gluttonous",
 "endless_hunger",
-"axiom_arc",
-"seryldas"
+"shojin",
+"black_cleaver",
+"eclipse"
 ],
 "augs": [
 "the_boom_and_the_bass",
@@ -1830,10 +1830,10 @@
 "items": [
 "collector",
 "gluttonous",
-"phantom_dancer",
+"infinity_edge",
 "endless_hunger",
 "bloodthirster",
-"shieldbow"
+"phantom_dancer"
 ],
 "augs": [
 "soul_siphon",
@@ -1848,8 +1848,8 @@
 "plated",
 "warmogs",
 "unending_despair",
-"thornmail",
-"hollow_radiance"
+"hollow_radiance",
+"thornmail"
 ],
 "augs": [
 "tank_engine",
@@ -1860,12 +1860,12 @@
 },
 "Senna": {
 "items": [
-"statikk",
-"ionian",
 "blossoming_dawn",
-"dawncore",
-"echoes_of_helia",
-"flowing_water"
+"ionian",
+"whispering_circlet",
+"moonstone",
+"ardent_censer",
+"dawncore"
 ],
 "augs": [
 "scopier_weapons",
@@ -1879,9 +1879,9 @@
 "blackfire",
 "sorcerers",
 "rylais",
-"rabadons",
 "liandrys",
-"void_staff"
+"rod_of_ages",
+"lich_bane"
 ],
 "augs": [
 "shrink_engine",
@@ -1910,10 +1910,10 @@
 "items": [
 "blackfire",
 "sorcerers",
-"void_staff",
+"liandrys",
 "rabadons",
 "shadowflame",
-"liandrys"
+"stormsurge"
 ],
 "augs": [
 "shadow_runner",
@@ -1928,7 +1928,7 @@
 "plated",
 "unending_despair",
 "warmogs",
-"spirit_visage",
+"titanic",
 "hollow_radiance"
 ],
 "augs": [
@@ -1940,12 +1940,12 @@
 },
 "Shyvana": {
 "items": [
-"dusk_and_dawn",
+"deaths_dance",
 "gluttonous",
-"liandrys",
-"shadowflame",
-"rabadons",
-"riftmaker"
+"overlords_bloodmail",
+"shojin",
+"endless_hunger",
+"hullbreaker"
 ],
 "augs": [
 "tank_engine",
@@ -1961,7 +1961,7 @@
 "rylais",
 "liandrys",
 "riftmaker",
-"cosmic_drive"
+"force_of_nature"
 ],
 "augs": [
 "ethereal_weapon",
@@ -2004,12 +2004,12 @@
 },
 "Skarner": {
 "items": [
+"liandrys",
+"gluttonous",
 "winters_approach",
-"plated",
+"spirit_visage",
 "warmogs",
-"unending_despair",
-"abyssal_mask",
-"thornmail"
+"riftmaker"
 ],
 "augs": [
 "tank_engine",
@@ -2022,10 +2022,10 @@
 "items": [
 "essence_reaver",
 "gluttonous",
-"hexoptics",
+"infinity_edge",
 "lord_dominiks",
 "endless_hunger",
-"shojin"
+"hexoptics"
 ],
 "augs": [
 "vulnerability",
@@ -2040,7 +2040,7 @@
 "whispering_circlet",
 "ionian",
 "dawncore",
-"ardent_censer",
+"blossoming_dawn",
 "flowing_water"
 ],
 "augs": [
@@ -2056,8 +2056,8 @@
 "ionian",
 "whispering_circlet",
 "dawncore",
-"ardent_censer",
-"flowing_water"
+"flowing_water",
+"ardent_censer"
 ],
 "augs": [
 "enchanting_butterflies",
@@ -2070,10 +2070,10 @@
 "items": [
 "rod_of_ages",
 "gluttonous",
+"rylais",
 "spirit_visage",
 "riftmaker",
-"blackfire",
-"liandrys"
+"unending_despair"
 ],
 "augs": [
 "tank_engine",
@@ -2104,8 +2104,8 @@
 "gluttonous",
 "shadowflame",
 "rabadons",
-"void_staff",
-"rod_of_ages"
+"rod_of_ages",
+"void_staff"
 ],
 "augs": [
 "eureka",
@@ -2120,8 +2120,8 @@
 "mercurys",
 "warmogs",
 "dusk_and_dawn",
-"unending_despair",
-"riftmaker"
+"riftmaker",
+"rabadons"
 ],
 "augs": [
 "tank_engine",
@@ -2136,8 +2136,8 @@
 "gluttonous",
 "liandrys",
 "rabadons",
-"void_staff",
-"shadowflame"
+"shadowflame",
+"void_staff"
 ],
 "augs": [
 "back_to_basics",
@@ -2165,7 +2165,7 @@
 "Taric": {
 "items": [
 "heartsteel",
-"plated",
+"mercurys",
 "warmogs",
 "unending_despair",
 "spirit_visage",
@@ -2180,12 +2180,12 @@
 },
 "Teemo": {
 "items": [
-"malignance",
+"dusk_and_dawn",
 "sorcerers",
 "liandrys",
 "rabadons",
 "shadowflame",
-"blackfire"
+"void_staff"
 ],
 "augs": [
 "shrink_engine",
@@ -2200,8 +2200,8 @@
 "plated",
 "unending_despair",
 "warmogs",
-"randuins",
-"jaksho"
+"kaenic",
+"abyssal_mask"
 ],
 "augs": [
 "armored_impact",
@@ -2212,12 +2212,12 @@
 },
 "Tristana": {
 "items": [
-"yuntal",
-"berserkers",
+"phantom_dancer",
+"gluttonous",
 "infinity_edge",
-"lord_dominiks",
 "bloodthirster",
-"collector"
+"botrk",
+"hexoptics"
 ],
 "augs": [
 "lil_extra_help",
@@ -2229,11 +2229,11 @@
 "Trundle": {
 "items": [
 "trinity",
-"gluttonous",
+"mercurys",
+"botrk",
 "deaths_dance",
-"endless_hunger",
 "ravenous",
-"botrk"
+"endless_hunger"
 ],
 "augs": [
 "terraind",
@@ -2245,10 +2245,10 @@
 "Tryndamere": {
 "items": [
 "profane_hydra",
-"berserkers",
+"gluttonous",
 "deaths_dance",
 "infinity_edge",
-"bloodthirster",
+"axiom_arc",
 "lord_dominiks"
 ],
 "augs": [
@@ -2264,7 +2264,7 @@
 "gluttonous",
 "shadowflame",
 "rabadons",
-"lich_bane",
+"void_staff",
 "stormsurge"
 ],
 "augs": [
@@ -2279,9 +2279,9 @@
 "collector",
 "gluttonous",
 "hexoptics",
-"infinity_edge",
-"bloodthirster",
-"axiom_arc"
+"hexplate",
+"botrk",
+"bloodthirster"
 ],
 "augs": [
 "upgrade_infinity_edge",
@@ -2297,7 +2297,7 @@
 "shadowflame",
 "rabadons",
 "void_staff",
-"stormsurge"
+"blackfire"
 ],
 "augs": [
 "upgrade_stormsurge",
@@ -2312,7 +2312,7 @@
 "mercurys",
 "steraks",
 "overlords_bloodmail",
-"unending_despair",
+"black_cleaver",
 "warmogs"
 ],
 "augs": [
@@ -2326,10 +2326,10 @@
 "items": [
 "statikk",
 "berserkers",
+"lord_dominiks",
 "botrk",
-"rageblade",
-"terminus",
-"runaans"
+"runaans",
+"infinity_edge"
 ],
 "augs": [
 "jeweled_gauntlet",
@@ -2374,10 +2374,10 @@
 "items": [
 "blackfire",
 "gluttonous",
-"liandrys",
+"shadowflame",
 "rabadons",
-"rod_of_ages",
-"shadowflame"
+"liandrys",
+"rod_of_ages"
 ],
 "augs": [
 "eureka",
@@ -2392,8 +2392,8 @@
 "gluttonous",
 "shadowflame",
 "rabadons",
-"void_staff",
-"horizon_focus"
+"horizon_focus",
+"cryptbloom"
 ],
 "augs": [
 "eureka",
@@ -2440,8 +2440,8 @@
 "gluttonous",
 "liandrys",
 "rabadons",
-"void_staff",
-"shadowflame"
+"shadowflame",
+"void_staff"
 ],
 "augs": [
 "eureka",
@@ -2452,12 +2452,12 @@
 },
 "Vladimir": {
 "items": [
-"blackfire",
+"shadowflame",
 "sorcerers",
-"riftmaker",
 "rabadons",
-"overlords_bloodmail",
-"warmogs"
+"void_staff",
+"riftmaker",
+"cosmic_drive"
 ],
 "augs": [
 "tank_engine",
@@ -2484,12 +2484,12 @@
 },
 "Warwick": {
 "items": [
-"statikk",
+"kraken",
 "gluttonous",
-"sundered_sky",
 "botrk",
 "terminus",
-"deaths_dance"
+"deaths_dance",
+"wits_end"
 ],
 "augs": [
 "still_here",
@@ -2553,7 +2553,7 @@
 "rite_of_ruin",
 "deaths_dance",
 "phantom_dancer",
-"botrk"
+"infinity_edge"
 ],
 "augs": [
 "the_boom_and_the_bass",
@@ -2582,10 +2582,10 @@
 "items": [
 "heartsteel",
 "mercurys",
-"warmogs",
-"overlords_bloodmail",
+"sundered_sky",
 "iceborn",
-"thornmail"
+"overlords_bloodmail",
+"unending_despair"
 ],
 "augs": [
 "minionmancer",
@@ -2615,9 +2615,9 @@
 "moonstone",
 "whispering_circlet",
 "dawncore",
-"ardent_censer",
 "flowing_water",
-"redemption"
+"ardent_censer",
+"echoes_of_helia"
 ],
 "augs": [
 "enchanting_butterflies",
@@ -2632,7 +2632,7 @@
 "gluttonous",
 "deaths_dance",
 "endless_hunger",
-"spirit_visage",
+"shojin",
 "sundered_sky"
 ],
 "augs": [
@@ -2648,8 +2648,8 @@
 "mercurys",
 "spirit_visage",
 "unending_despair",
-"abyssal_mask",
-"jaksho"
+"jaksho",
+"abyssal_mask"
 ],
 "augs": [
 "tank_engine",
@@ -2680,8 +2680,8 @@
 "gluttonous",
 "runaans",
 "infinity_edge",
-"hexoptics",
-"bloodthirster"
+"bloodthirster",
+"hexoptics"
 ],
 "augs": [
 "upgrade_infinity_edge",
@@ -2728,7 +2728,7 @@
 "gluttonous",
 "rabadons",
 "shadowflame",
-"stormsurge",
+"void_staff",
 "lich_bane"
 ],
 "augs": [
