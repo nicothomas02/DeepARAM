@@ -80,15 +80,44 @@ def check_live_patch():
     site = json.load(open(os.path.join(ROOT, "web/public/assets/manifest.json")))["patch"]
     if live == site:
         return []
-    released = None
-    with open(os.path.join(ROOT, "data/cn/history/patches.csv")) as f:
-        for row in csv.DictReader(f):
-            if row["patch"] == live:
-                released = dt.datetime.fromisoformat(row["released"]).replace(tzinfo=dt.timezone.utc)
+    released = patch_released(live)
     if released and (NOW - released).total_seconds() < 30 * 3600:
         return []  # patch day itself: the Patch day workflow has until the next day
     return [("patch:" + live, f"**Live patch**: the game is on {live} but the site's game assets are still {site} "
              f"(Patch day refreshes them; check its latest run)")]
+
+
+def patch_released(patch):
+    """When a client patch went live (data/cn/history/patches.csv), or None."""
+    with open(os.path.join(ROOT, "data/cn/history/patches.csv")) as f:
+        for row in csv.DictReader(f):
+            if row["patch"] == patch:
+                return dt.datetime.fromisoformat(row["released"]).replace(tzinfo=dt.timezone.utc)
+    return None
+
+
+def check_stats_day(max_days=4):
+    """The hourly Mayhem stats job also passes when it finds nothing new or can't reach its source, so a green job
+    doesn't prove the numbers move: the newest day in data/cn/champions.json must be recent too. Days come out one or
+    two days late and some are skipped, hence max_days."""
+    day = json.load(open(os.path.join(ROOT, "data/cn/champions.json")))["meta"]["champion_stat_date"]
+    age = (NOW.date() - dt.datetime.strptime(day, "%Y%m%d").date()).days
+    if age <= max_days:
+        return []
+    return [("data:stats_day", f"**Mayhem stats**: the newest day in the data is {day}, {age} days old, though the hourly job may be green "
+             "(check its latest runs)")]
+
+
+def check_sim_patch(max_days=3):
+    """The Simulator should be rebuilt for the live patch within days: "Simulator rebuild after patch" opens a pull
+    request that waits for Nico's merge, and simulator/data/tuned_patch.txt moves when it lands."""
+    site = json.load(open(os.path.join(ROOT, "web/public/assets/manifest.json")))["patch"]
+    tuned = open(os.path.join(ROOT, "simulator/data/tuned_patch.txt")).read().strip()
+    released = patch_released(site)
+    if tuned == site or (released and (NOW - released).total_seconds() < max_days * 86400):
+        return []
+    return [("patch:sim", f"**Simulator**: still built for {tuned} while the site is on {site}. Merge the \"Simulator rebuilt for patch {site}\" "
+             "pull request, or check the latest \"Simulator rebuild after patch\" run if there is none")]
 
 
 def check_engine_data(cfg):
@@ -262,6 +291,12 @@ def main():
             problems += check_live_patch()
         except Exception as e:
             problems.append(("error:live_patch", f"**Live patch**: could not be checked ({str(e)[:120]})"))
+    for key, name, fn in (("stats_day", "Mayhem stats day", check_stats_day), ("sim_patch", "Simulator patch", check_sim_patch)):
+        if key in cfg.get("checks", []):
+            try:
+                problems += fn()
+            except Exception as e:
+                problems.append((f"error:{key}", f"**{name}**: could not be checked ({str(e)[:120]})"))
     if "app_data" in cfg.get("checks", []):
         try:
             problems += check_app_data()
