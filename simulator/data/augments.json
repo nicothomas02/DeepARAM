@@ -164,7 +164,7 @@
   "scopier_weapons": {"id": 1071, "name": "Scopier Weapons", "rarity": "gold", "effects": {"range_melee": 150, "range_ranged": 100}, "confidence": "verified"},
   "scopiest_weapons": {"id": 1115, "name": "Scopiest Weapons", "rarity": "prismatic", "effects": {"range_melee": 250, "range_ranged": 150}, "confidence": "verified"},
   "searing_dawn": {"id": 1072, "name": "Searing Dawn", "rarity": "gold", "note": "No effect in the simulator: it depends on allies"},
-  "shadow_runner": {"id": 1073, "name": "Shadow Runner", "rarity": "silver", "note": "No effect in the simulator: it depends on movement or brush"},
+  "shadow_runner": {"id": 1073, "name": "Shadow Runner", "rarity": "silver", "effects": {"dash_ms": 300, "dash_ms_duration": 2}, "confidence": "approx", "note": "After a dash, leap or blink ability, or as your stealth ends; a new one restarts the time"},
   "shark_bait": {"id": 2032, "name": "Shark Bait", "rarity": "gold", "note": "No effect in the simulator: it depends on dying, reviving or takedowns"},
   "shrink_engine": {"id": 1373, "name": "Shrink Engine", "rarity": "gold", "stats": {"ah": 80}, "effects": {"ms_pct": 0.1}, "confidence": "approx", "note": "10 takedowns assumed"},
   "shrink_ray": {"id": 1074, "name": "Shrink Ray", "rarity": "gold", "effects": {"shrink": 0.15, "shrink_duration": 3}, "confidence": "verified"},
