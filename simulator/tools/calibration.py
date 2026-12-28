@@ -13,8 +13,9 @@ healing, shielding, heal_shield_out, cc, ally_gain: the damage allies gain from 
 centred within the champion and kind (items, augments), so only differences between a champion's own options count.
 
 Model, per role: real gap in win-rate points = sum over results of beta x the result's change (ridge, weighted by
-games, ridge strength picked by held-out error). Per champion: a multiplier on the prediction, shrunk toward 1 by
-how many pairs the champion has (n / (n + SHRINK)); it corrects a kit the simulator misjudges in every build (one
+games, ridge strength picked by held-out error). Items and augments share most of each beta and keep a small deviation
+of their own (KIND_RIDGE; beta_item and beta_augment beside the shared beta). Per champion: a multiplier on the
+prediction, shrunk toward 1 by how many pairs the champion has (n / (n + SHRINK)); it corrects a kit the simulator misjudges in every build (one
 whose damage it rates too high scales down).
 
 Whole builds (graded, not fitted): each champion's top 3-item cores from the last two patches with cores (AramHex
@@ -31,7 +32,7 @@ Graded held out (the weekly accuracy check reads this):
     python3 simulator/tools/calibration.py [--trials 400] [--set k=v] [--out simulator/analysis/calibration.json]
 
 Use it from Python: `from calibration import predict` (tools/ on sys.path), predict(champion, role, with_results,
-without_results) -> expected gap in win-rate points; or read beta and the multipliers from the JSON.
+without_results, kind="item" or "augment") -> expected gap in win-rate points; or read beta and the multipliers from the JSON.
 Writes only aggregates (public AramHex data and simulator output).
 """
 import argparse
@@ -84,6 +85,12 @@ FOLDS, RIDGE, SHRINK = 5, (0.0, 0.3, 1.0, 3.0, 10.0, 30.0), 12.0
 # 300+ games), simulated as boots + the core, graded held out against the role score. They are graded only, not
 # fitted (FIT_KINDS), until they carry their own evidence; --fit-cores fits on them too.
 FIT_KINDS = ("item", "augment")
+# Items and augments partly get their own coefficients (2026-12-28): the same simulated gain goes with different real
+# points from an item than from an augment (why is not known; an item also costs gold and a slot). Each role keeps one
+# shared beta plus a deviation, + for items and - for augments, held near zero by this extra ridge. Held out, 300 vs
+# none: error 1.431 -> 1.411 (95% -0.032 to -0.008), direction 67.0% -> 67.5% (-0.2 to +1.2 points, not clear alone);
+# the error also falls on 16.23 and 16.22 real games. 100 and 1000 help too. None = one beta for both.
+KIND_RIDGE = 300.0
 MIN_CORES, CORE_PATCHES = 3, 2  # cores from the latest CORE_PATCHES patches that have them (different games each)
 # A result's change is capped at this share of the champion's typical value: healing and shielding changes run to
 # several times it for champions who barely heal, and those few pairs otherwise set the size of every prediction
@@ -198,9 +205,16 @@ _CAL = None
 SCALE_FLOOR = 0.25  # a champion's scale for a result is at least this share of its role's typical scale
 
 
-def predict(champion, role, with_results, without_results, cal=None):
+def beta_of(role_fit, kind=None):
+    """A role's coefficients for an "item" or "augment" change; the shared ones for anything else (whole builds)."""
+    key = {"item": "beta_item", "augment": "beta_augment"}.get(kind)
+    return role_fit.get(key) or role_fit["beta"]
+
+
+def predict(champion, role, with_results, without_results, cal=None, kind=None):
     """Expected real win-rate gap, in points, of the build with `with_results` over the one with `without_results`
-    (both simulator summaries or results_of() dicts), for this champion and role."""
+    (both simulator summaries or results_of() dicts), for this champion and role. `kind`: "item" or "augment" when
+    that is all that differs between the two builds."""
     global _CAL
     cal = cal or _CAL or json.load(open(DEFAULT_OUT))
     _CAL = cal
@@ -209,7 +223,7 @@ def predict(champion, role, with_results, without_results, cal=None):
     typical = cal.get("role_scales", {}).get(role, {})
     floor = cal.get("scale_floor", 0)
     scale = cal["scales"].get(champion) or {m: max(abs(o[m]), floor * typical.get(m, 0), 1e-9) for m in RESULTS}
-    beta = cal["roles"][role]["beta"]
+    beta = beta_of(cal["roles"][role], kind)
     raw = sum(beta.get(m, 0.0) * x for m, x in zip(RESULTS, change(w, o, scale, cal.get("clip"))))
     return raw * cal["champion_multiplier"].get(champion, 1.0)
 
@@ -349,18 +363,28 @@ def role_typical(scales, role_of):
     return out
 
 
-def fit(ds, alpha, cols=None, y_off=None):
-    """Ridge beta on the result columns `cols` (default all), on y minus y_off (the shared results' part)."""
+def fit(ds, alpha, cols=None, y_off=None, kind_ridge=None):
+    """Ridge beta on the result columns `cols` (default all), on y minus y_off (the shared results' part). With
+    kind_ridge, the shared beta followed by the item deviation (the augment one is its opposite)."""
     cols = list(range(len(RESULTS))) if cols is None else cols
     X = np.array([[d["x"][i] for i in cols] for d in ds])
+    pen = np.full(len(cols), float(alpha))
+    if kind_ridge is not None:
+        X = np.hstack([X, X * np.array([kind_sign(d) for d in ds])[:, None]])
+        pen = np.concatenate([pen, pen + kind_ridge])
     y = np.array([d["y"] for d in ds]) - (np.array(y_off) if y_off is not None else 0.0)
     w = np.array([1.0 / (d["se_pts"] ** 2 + 1.0) for d in ds])  # 1 point of real noise beyond sampling
     sd = X.std(axis=0)
     sd[sd == 0] = 1.0
     Z = X / sd
-    A = Z.T @ (Z * w[:, None]) + alpha * w.sum() / len(ds) * np.eye(len(cols))
+    A = Z.T @ (Z * w[:, None]) + np.diag(pen * w.sum() / len(ds))
     b = np.linalg.solve(A, Z.T @ (w * y))
     return b / sd
+
+
+def kind_sign(d):
+    """+1 item, -1 augment, 0 a whole build (its items stand in for each other, so it reads the shared beta)."""
+    return {"item": 1.0, "augment": -1.0}.get(d["kind"], 0.0)
 
 
 def fit_shared(ds):
@@ -573,6 +597,7 @@ def main():
     ap.add_argument("--sim", help="simulator to run (default simulator/mayhem_sim), e.g. a wrapper that adds --rules")
     ap.add_argument("--rows", help="cache of the simulator runs: read if it exists, else written (for refitting only)")
     ap.add_argument("--pairs-out", help="also write every held-out pair (champion, option, real and predicted gap, points) here")
+    ap.add_argument("--kind-ridge", type=float, default=KIND_RIDGE, help="how firmly items and augments share one beta (-1 = fully)")
     ap.add_argument("--fit-cores", action="store_true", help="fit on the core comparisons too (an experiment; default grade only)")
     a = ap.parse_args()
     fit_kinds = FIT_KINDS + (("core",) if a.fit_cores else ())
@@ -586,6 +611,7 @@ def main():
         patch, rows = pairs(a.trials, extra)
         if a.rows:
             json.dump([patch, rows], open(a.rows, "w"))
+    kr = None if a.kind_ridge < 0 else a.kind_ridge
     site = {role: r["weights"] for role, r in json.load(open(os.path.join(R, "web", "src", "data", "item-purpose.json")))["roles"].items()}
 
     def fit_roles(ds):
@@ -603,6 +629,17 @@ def main():
 
         def shared_part(d, b):
             return float(sum(v * d["x"][i] for v, i in zip(b, sh)))
+
+        def own_beta(b, sign):  # shared part + sign x item deviation
+            return b if kr is None else b[:len(own)] + sign * b[len(own):]
+
+        def full(b, sign):
+            out = [0.0] * len(RESULTS)
+            for v, i in zip(own_beta(b, sign), own):
+                out[i] = v
+            for v, i in zip(shared_all, sh):
+                out[i] = v
+            return {m: round(float(v), 4) for m, v in zip(RESULTS, out)}
         for role in sorted({d["role"] for d in ds}):
             rd = [d for d in ds if d["role"] == role]
             champs = sorted({d["champ"] for d in rd})
@@ -613,25 +650,20 @@ def main():
                     train = [d for d in rd if fold[d["champ"]] != f and d["kind"] in fit_kinds]
                     if len(train) < 3 * len(own):
                         continue
-                    b = fit(train, alpha, own, [shared_part(d, shared_f[f]) for d in train])
+                    b = fit(train, alpha, own, [shared_part(d, shared_f[f]) for d in train], kr)
                     for i, d in enumerate(rd):
                         if fold[d["champ"]] == f:
-                            pred[i] = float(np.dot(b, [d["x"][j] for j in own])) + shared_part(d, shared_f[f])
+                            pred[i] = float(np.dot(own_beta(b, kind_sign(d)), [d["x"][j] for j in own])) + shared_part(d, shared_f[f])
                 err = float(np.mean([abs(p - d["y"]) for p, d in zip(pred, rd) if d["kind"] in FIT_KINDS]))
                 if best is None or err < best[0]:
                     best = (err, alpha, pred)
             _, alpha, pred = best
             rf = [d for d in rd if d["kind"] in fit_kinds]
-            b_own = fit(rf, alpha, own, [shared_part(d, shared_all) for d in rf])
-            b = [0.0] * len(RESULTS)
-            for v, i in zip(b_own, own):
-                b[i] = v
-            for v, i in zip(shared_all, sh):
-                b[i] = v
+            b = fit(rf, alpha, own, [shared_part(d, shared_all) for d in rf], kr)
             sw = site.get(role) or {}
             site_pred = [sum(sw.get(m, 0.0) * x for m, x in zip(RESULTS, d["x"])) for d in rd]
             gi = [i for i, d in enumerate(rd) if d["kind"] in FIT_KINDS]
-            roles[role] = {"beta": {m: round(float(v), 4) for m, v in zip(RESULTS, b)}, "ridge": alpha,
+            roles[role] = {"beta": full(b, 0.0), **({} if kr is None else {"beta_item": full(b, 1.0), "beta_augment": full(b, -1.0)}), "ridge": alpha,
                            "pairs": len(gi), "champions": len(champs), "held_out": grade([rd[i] for i in gi], [pred[i] for i in gi]),
                            "site_score_held_out": grade([rd[i] for i in gi], [site_pred[i] for i in gi])}
             held_pred += pred
@@ -652,7 +684,7 @@ def main():
     held_ds, held_pred, held_site = [held_ds[i] for i in keep], [held_pred[i] for i in keep], [held_site[i] for i in keep]
     ds = [d for d in ds if d["kind"] in FIT_KINDS]
     out = {"version": 2, "patch": patch, "date": datetime.date.today().isoformat(), "trials": a.trials, "set": a.set, "results": RESULTS,
-           "clip": clip, "shared": list(SHARED), "shared_ridge": SHARED_RIDGE, "pairs": len(ds), "champions": len({d["champ"] for d in ds}), "roles": roles, "held_out": {},
+           "clip": clip, "shared": list(SHARED), "shared_ridge": SHARED_RIDGE, "kind_ridge": kr, "pairs": len(ds), "champions": len({d["champ"] for d in ds}), "roles": roles, "held_out": {},
            "champion_multiplier": {}, "scales": {c: {m: round(v, 4) for m, v in s.items()} for c, s in scales.items()},
            "role_scales": {r: {m: round(v, 4) for m, v in s.items()} for r, s in role_scales.items()}, "scale_floor": SCALE_FLOOR,
            "clip_errors": {str(f[2]): round(f[0], 4) for f in fits}}
@@ -683,7 +715,7 @@ def main():
     # Per-champion multipliers on the role prediction (in-sample beta: the multiplier corrects a kit, not the fit),
     # shrunk toward 1; checked across kinds (fitted on items, tested on augments, and the other way).
     def mult(dd):
-        p = np.array([float(np.dot([out["roles"][d["role"]]["beta"][m] for m in RESULTS], d["x"])) for d in dd])
+        p = np.array([float(np.dot([beta_of(out["roles"][d["role"]], d["kind"])[m] for m in RESULTS], d["x"])) for d in dd])
         y = np.array([d["y"] for d in dd])
         if p @ p <= 0:
             return 1.0
@@ -700,7 +732,7 @@ def main():
             for fit_on, test in ((it, au), (au, it)):
                 m = mult(fit_on)
                 for d in test:
-                    base = float(np.dot([out["roles"][d["role"]]["beta"][k] for k in RESULTS], d["x"]))
+                    base = float(np.dot([beta_of(out["roles"][d["role"]], d["kind"])[k] for k in RESULTS], d["x"]))
                     cross_without.append((d, base))
                     cross_with.append((d, base * m))
     if cross_with:
