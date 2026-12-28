@@ -1953,9 +1953,16 @@ private:
     const Enemy& P() const { return enemies_[static_cast<size_t>(primary_)]; }
     bool hasPrimary() const { return primary_ >= 0 && enemies_[static_cast<size_t>(primary_)].alive; }
     Vec me_;
+    // Shadow Runner: flat move speed for a while after a dash, leap or blink ability, and after your stealth ends.
+    double dashMs_ = 0, dashMsFor_ = 0, dashMsUntil_ = -1;
+    bool dashMsOn() const {
+        return posClock_ < dashMsUntil_ ||
+               (stealthFrom_ >= 0 && posClock_ >= stealthUntil_ && posClock_ < stealthUntil_ + dashMsFor_);
+    }
     // Move speed after the game's soft caps: past 415 only 80% of the rest counts, past 490 only 50%.
     double effMs() const {
-        double ms = posClock_ < slowUntil_ ? moveSpeed_ * (1.0 - slow_) : moveSpeed_;
+        double ms = moveSpeed_ + (dashMs_ > 0 && dashMsOn() ? dashMs_ : 0.0);
+        if (posClock_ < slowUntil_) ms *= 1.0 - slow_;
         if (ms > 490) ms = 415 + 0.8 * 75 + 0.5 * (ms - 490);
         else if (ms > 415) ms = 415 + 0.8 * (ms - 415);
         return ms;
@@ -2593,6 +2600,9 @@ private:
         msFlat_ = ch_.moveSpeed + FX("ms") + FX("ms_per_ah") * ah_;
         moveSpeed_ = msFlat_ * (sc_.onFire ? 1.0 + rules_.fireMs : 1.0);
         moveSpeed_ *= 1.0 + FX("ms_pct") + sword * FX("sword_ms");
+        dashMs_ = FX("dash_ms") * moveSpeed_ / msFlat_;  // flat, so share bonuses multiply it too
+        dashMsFor_ = FX("dash_ms_duration");
+        dashMsUntil_ = -1;
         updateAs();
         execute_ = FX("execute");
         if (FX("exec_flat") > 0)  // Dropkick: a threshold that grows with bonus Health and base AD
@@ -8195,6 +8205,7 @@ private:
     }
     void afterCast(size_t i) {
         const Ability& a = ch_.abilities[i];
+        if (dashMs_ > 0 && a.geo.move != Move::None) dashMsUntil_ = t_ + dashMsFor_;  // Shadow Runner
         if (a.slot == 'R' && FX("r_refresh_cd") > 0 && t_ >= rRefreshReady_) {  // Ultimate Revolution
             rRefreshReady_ = t_ + FX("r_refresh_cd");
             readyAt_[i] = t_ + 1.0;

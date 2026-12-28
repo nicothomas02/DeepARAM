@@ -162,6 +162,8 @@ SPEC = {
                    "the second, 1 on the third, reading the archive's augment order as pick order). Offered only to "
                    "champions with such stacks (its pool); not augment or item stacks (patch 26.14)"},
     1092: {"stats": {"crit": dv("CritChance")}, "effects": {"item_crit_damage": dv("CritDamage"), "item_crit_cd": dv("SpellIDCD")}},
+    1073: {"effects": {"dash_ms": dv("MSAmount"), "dash_ms_duration": dv("BuffDuration")},
+           "note": "after a dash, leap or blink ability, or as your stealth ends; a new one restarts the time"},
     1098: {"effects": {"ms_per_ah": dv("AbilityHasteToMSConversion")}},
     1103: {"effects": {"ah_q": dv("QAbilityHaste")}},
     1112: {"effects": {"r_unstoppable": dv("UnstoppableDuration"), "r_unstoppable_cd": dv("Cooldown")}},
@@ -693,6 +695,6 @@ NOT_MODELED = {
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3121, 2026, 2031, 2032, 1400],
-    "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
+    "movement or brush": [1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "abilities the simulator can't tell apart": [1154, 2064, 2078, 2096, 2126, 2148],
 }
