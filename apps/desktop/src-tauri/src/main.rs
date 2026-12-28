@@ -26,6 +26,7 @@ mod review;
 mod sharing;
 mod stats;
 mod tabaugs;
+mod tabtiers;
 mod tooltip;
 mod updater;
 

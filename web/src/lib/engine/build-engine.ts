@@ -237,6 +237,7 @@ export const RULES: Record<string, Rule> = {
   rerollOrder: { source: "game data", on: true, why: "The best card's own reroll waits until every other card on the screen has used its reroll: rerolling the others first loses nothing (you keep the best card either way) and shows what you'd keep, so the best card's call is made on the screen you'd really have (math: rerolling others first can copy any order and do no worse). Captures 2026-11-28: in 12 of the 13 moments the app said to reroll the best card, other cards still had their reroll. Augment reroll review 2026-11-28." },
   rerollConflicts: { source: "game data", on: true, why: "A card that can't work with an augment you took (augmentConflicts: Back To Basics and ultimate augments, a third summoner spell) is never the card to keep, and a reroll that draws one is worth nothing more than what you hold. Before, its full score could make it the best card ('Take') while a working card was marked Reroll. Augment reroll review 2026-11-28." },
   offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + OFFER_SLOPE x (its pick-rate percentile at that tier - 0.5). Refit 2026-12-13 on the opt-in shared offers (1,462 drawn cards, 88 games, 6 players, cards attached to the wrong game dropped): slope 0.57 (95% CI 0.40-0.74; 0.84 before, from the first 232 cards), same in every leave-one-player-out fit (0.55-0.58) and on 16.24 games alone (0.43, CI 0.08-0.77); drawn cards' pick-rate percentile 0.542 vs 0.494 for the pool; lowest pick-rate fifth came up 237 times vs 301 for an even draw, top fifth 356 vs 287. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
+  knownTiers: { source: "data", on: true, why: "A later round's rarity counts as known once someone in the game has picked in it: every player gets the same rarity in a round (archive 16.21+: 96% of player-rounds in 370 games match the round's rarity; the rest are Command Line's hacked rerolls, Transmute, Pandora's and extra screens), and the Tab screen shows each player's augments in the order picked, so a player who levels faster shows your later rounds (Nico 2026-12-27). Such a round counts at that rarity, not at the tier odds, in a reroll's burn charge and in a combo partner's chance to be offered (partnerOdds, partnerPicks); the round after it follows it (TIER_ODDS.next). The app passes roundTiers from the Tab augments it has read." },
   rerollBurn: { source: "assumption", on: true, why: "Every card shown and not taken is gone for the rest of the game (seenAugments), so a reroll also burns the card it draws. A reroll is charged that loss: for each augment it can draw, the chance it would be offered again on a later screen (partnerOdds: tier odds, SCREEN_DRAWS cards a screen, offer weights) times how much it would beat the best of that screen's other draws (the expected (score - best of SCREEN_DRAWS - 1 draws)+ from this pool). A card says Reroll only when the expected gain now beats that charge; when no card does, the screen says Take now, no rerolls. The last screen burns nothing, so it stays free. Not on Command Line's hacked reroll (hackedWeakest). Nico decides (2026-12-06): 'indicate when augment should be taken immediately without rerolling others if it's a best in slot to minimize risk of eliminating another good augment from pool'. Estimated." },
   roundGates: { source: "data", on: true, why: "Some augments are only offered in certain regular rounds (first screen, then levels 7, 11, 15): Phenomenal Evil, Infinite Recursion, Tooth Fairy, Steel Your Heart, Wooglet's Witchcap, Weapon of Destiny and other stackers only on the first two; the item upgrades (Infinity Edge, Zhonya's, Sheen, Collector...) never on the last; the Bread trio and Donation never on the first. A reroll on a screen draws only from the augments that round can offer (so a late pool no longer counts the strong early stackers, and an early one no longer counts the late Bread cards), a combo partner counts only the screens left that can show it, and a reroll that burns an early-only card costs nothing from screens that could never show it again. Data (web/src/data/augment-rounds.json): owner archive picks 16.12+ (players with exactly 4 augments: pick order is the round) and shared offer reads (Dec 2026, by level); a round is left out only where both see (almost) nothing (Poisson log10 P <= -4). Nico asked 2026-12-13 ('consider strong early augments that are only offered first couple rounds when rerolling, same with late'). K/DA and Superfans extra screens keep every augment (not known)." },
   weakBestNow: { source: "assumption", on: true, why: "rerollOrder holds the best card's reroll until the other cards have used theirs, so on a weak screen the best card shows Take first and Reroll only at the end. When the best card sits below this champion's average draw at its tier by the minimum gain (rerollMinGain) after its burn (rerollBurn), it says Reroll at once: judged by the score gap to the pool, not by rank. Not on the last screen. Replay of Nico's 38 games (Dec 7-10, 132 screens): the app called the weak best card's reroll at the end on 14 of 18 screens under 50 DeepScore; Nico took a weak best card before rerolling the others once. Nico approved 2026-12-10 ('gamble the best card sooner', 'value each augment's score rather than ranking'). Estimated." },
@@ -645,6 +646,16 @@ export const headlinerKey = (h?: string | null): string => (h ?? "").toLowerCase
  *  at the next death once the 4 Photocards are in, between the regular rounds), and `extraScreen` says the screen on
  *  offer is one. */
 export type ExtraPicks = { extraTaken?: number; extraScreen?: boolean };
+/** knownTiers: each regular round's rarity where it is already known, round 1 first ("" or absent = not known). Every
+ *  player gets the same rarity in a round, so a later round's rarity shows on the Tab screen as soon as anyone who
+ *  levels faster has picked in it (Nico 2026-12-27). */
+export type RoundTiers = { roundTiers?: string[] };
+/** The known rarity of the regular screen `k` places after the one on offer (k = 0 is the next one), or "". */
+export function knownTier(regular: number, k: number, x: RoundTiers = {}): string {
+  if (!RULES.knownTiers.on || !x.roundTiers) return "";
+  const t = x.roundTiers[AUGMENT_SCREENS - regular + k] ?? "";
+  return t === "silver" || t === "gold" || t === "prismatic" ? t : "";
+}
 
 /** Regular screens still to come after the one being made (extraRound: K/DA's extra pick isn't a round). */
 export function regularLeft(taken: number, x: ExtraPicks = {}): number {
@@ -694,7 +705,7 @@ export const SCREEN_DRAWS = 6;
  * champion's augments left at that tier). `tier` is the screen on offer. Command Line screens are only Silver or Gold;
  * Maestro shows 8 cards.
  */
-export function partnerOdds(taken: number, rarity: string, pool: number, opts: { tier?: string; headliner?: string; rounds?: number[] } & ExtraPicks = {}): number {
+export function partnerOdds(taken: number, rarity: string, pool: number, opts: { tier?: string; headliner?: string; rounds?: number[] } & ExtraPicks & RoundTiers = {}): number {
   if (!rarity || pool <= 0) return 0;
   const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
   const draws = hl === "maestro" ? SCREEN_DRAWS * (MAESTRO_CARDS / 3) : SCREEN_DRAWS;
@@ -712,8 +723,11 @@ export function partnerOdds(taken: number, rarity: string, pool: number, opts: {
   // roundGates: `rounds` are the regular rounds the partner can be offered in; a screen outside them can't show it
   const gate = roundGate(regular, opts.rounds);
   for (let k = 0; k < regular; k++) {
-    const t = k === 0 && firstNext ? (regularTaken === 0 ? TIER_ODDS.second[opts.tier!] : TIER_ODDS.next[opts.tier!]) ?? TIER_ODDS.later : TIER_ODDS.later;
-    screens.push({ p: gate.at(k) ? odds(t) : 0, w: 1 });
+    // knownTiers: a round whose rarity is known comes at that rarity; the one after it follows it
+    const known = knownTier(regular, k, opts), before = k > 0 ? knownTier(regular, k - 1, opts) : "";
+    const t = k === 0 && firstNext ? (regularTaken === 0 ? TIER_ODDS.second[opts.tier!] : TIER_ODDS.next[opts.tier!]) ?? TIER_ODDS.later
+      : before ? TIER_ODDS.next[before] ?? TIER_ODDS.later : TIER_ODDS.later;
+    screens.push({ p: !gate.at(k) ? 0 : known ? (hl === "commandline" && rarity === "prismatic" ? 0 : known === rarity ? 1 : 0) : odds(t), w: 1 });
   }
   const extra = picksLeft(taken, opts.headliner, opts) - regular;
   if (extra > 0 && gate.extra) screens.push({ p: odds(TIER_ODDS.later), w: extra });
@@ -729,7 +743,7 @@ export const MAESTRO_CARDS = 4;
  * the picks left, minus the second screen for a Silver one when the first screen (`tier`) is Silver; none for a
  * Prismatic one under Command Line; 4/3 as many under Maestro.
  */
-export function partnerPicks(taken: number, rarity: string | undefined, opts: { tier?: string; headliner?: string; rounds?: number[] } & ExtraPicks = {}): number {
+export function partnerPicks(taken: number, rarity: string | undefined, opts: { tier?: string; headliner?: string; rounds?: number[] } & ExtraPicks & RoundTiers = {}): number {
   let n = picksLeft(taken, opts.headliner, opts);
   const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
   // roundGates: only the screens left that can show the partner (rounds), the extra screens only while a round of its is ahead
@@ -742,7 +756,13 @@ export function partnerPicks(taken: number, rarity: string | undefined, opts: { 
     second = gate.at(0);
     n = reg + (gate.extra ? Math.max(0, n - regular) : 0);
   }
-  if (RULES.screenTiers.on && taken === 0 && !opts.extraScreen && opts.tier === "silver" && rarity === "silver" && second) n = Math.max(0, n - 1);
+  if (RULES.screenTiers.on && taken === 0 && !opts.extraScreen && opts.tier === "silver" && rarity === "silver" && second && !knownTier(regularLeft(taken, opts), 0, opts)) n = Math.max(0, n - 1);
+  // knownTiers: a round known to come at another rarity can't show it
+  const regular = regularLeft(taken, opts), gate = roundGate(regular, opts.rounds);
+  for (let k = 0; k < regular; k++) {
+    const known = knownTier(regular, k, opts);
+    if (known && known !== rarity && gate.at(k)) n = Math.max(0, n - 1);
+  }
   if (hl === "commandline" && rarity === "prismatic") n = 0;
   if (hl === "maestro") n *= MAESTRO_CARDS / 3;
   return n;
@@ -808,7 +828,7 @@ export function rankAugments(
     /** The build style your plan follows when it isn't the champion's default (plan().switched / luckyStyle): styleAugShift. */
     style?: string | null;
     /** destinyBound: Weapon of Destiny's score change for the Legendary it would bind (destinyBoundPoints). */
-    destinyBound?: number } & ExtraPicks = {},
+    destinyBound?: number } & ExtraPicks & RoundTiers = {},
 ): RankedAugment[] {
   const ck = keyIn(picks.champions, champ);
   const own = ck ? picks.champions[ck] : [];
@@ -1143,7 +1163,7 @@ export function rerollAdvice(
   ranked: RankedAugment[],
   offered: { id: number; score?: number | null; gold?: number | null }[],
   taken: number[],
-  opts: { seen?: number[]; rerolled?: number[]; headliner?: string; champ?: string; items?: number[]; team?: { allies: string[]; fit: Fit | null } } & ExtraPicks = {},
+  opts: { seen?: number[]; rerolled?: number[]; headliner?: string; champ?: string; items?: number[]; team?: { allies: string[]; fit: Fit | null } } & ExtraPicks & RoundTiers = {},
 ): RerollAdvice | null {
   if (!offered.length) return null;
   const tierOf = (id: number) => picks.augments[id]?.[1] ?? "";
@@ -1185,7 +1205,7 @@ export function rerollAdvice(
     const memo = burnMemo.get(tier);
     if (memo !== undefined) return memo;
     const draw = poolAt(tier);
-    const odds = { tier: r, headliner: opts.headliner, extraTaken: opts.extraTaken, extraScreen: opts.extraScreen };
+    const odds = { tier: r, headliner: opts.headliner, extraTaken: opts.extraTaken, extraScreen: opts.extraScreen, roundTiers: opts.roundTiers };
     let c = 0;
     if (draw.length >= 5 && picksLeft(taken.length, opts.headliner, opts) > 0) {
       // the best of the other draws on a later screen: P(max of n draws <= y) = F(y)^n, F from this pool's weights

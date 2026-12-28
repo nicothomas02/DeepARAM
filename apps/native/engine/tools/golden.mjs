@@ -130,6 +130,8 @@ function playGame(champ) {
     if (headliner === "K/DA" && screen >= 2) { opts.extraTaken = rnd() < 0.5 ? 1 : 0; opts.extraScreen = rnd() < 0.3; }
     if (headliner === "HEARTSTEEL" && rnd() < 0.6) opts.stickers = Object.fromEntries(sample((picks.champions[ck] ?? []).map((r) => r[0]), 2).map((id) => [id, Math.round(rnd() * 200) / 100]));
     if (headliner === "Pentakill" && rnd() < 0.5) opts.empower = p?.empower ?? pick(["Q", "W", "E"]);
+    // knownTiers: later rounds' rarities read off Tab now and then ("" = not known)
+    if (rnd() < 0.4) opts.roundTiers = [0, 1, 2, 3].map((r) => (r <= screen ? "" : rnd() < 0.5 ? pick(TIERS) : ""));
     const ranked = call("rankAugments", [P, ck, [...taken], opts]);
     const pool = ranked.filter((a) => tierOf(a.id) === tier && !seen.includes(a.id));
     if (pool.length < 3) break;
@@ -138,6 +140,7 @@ function playGame(champ) {
     for (let r = 0; r < 3; r++) {
       const aopts = { seen: [...seen], rerolled: [...rerolled], headliner, items: [...items], champ: champ.id, ...(rnd() < 0.5 ? { team: { allies, fit: F } } : {}) };
       if (headliner === "K/DA") { aopts.extraTaken = opts.extraTaken; aopts.extraScreen = opts.extraScreen; }
+      if (opts.roundTiers) aopts.roundTiers = opts.roundTiers;
       const adv = call("rerollAdvice", [P, ranked, offered, [...taken], aopts]);
       if (!adv || adv.action !== "reroll") break;
       const before = offered.map((o) => o.id);

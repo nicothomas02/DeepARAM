@@ -2687,6 +2687,27 @@ describe("build engine", () => {
     expect(partnerOdds(0, "gold", 60, { headliner: "Maestro" })).toBeGreaterThan(partnerOdds(0, "gold", 60));
   });
 
+  it("counts a later round's rarity read off Tab as certain (knownTiers, Nico 2026-12-27)", () => {
+    // Screen 2 (one pick taken) on offer at Gold; rounds 3 and 4 still to come, 10% of the pool shown a screen.
+    const unknown = partnerOdds(1, "gold", 60, { tier: "gold" });
+    // Round 3 known Gold: that screen surely comes at Gold, round 4 follows a Gold round
+    expect(partnerOdds(1, "gold", 60, { tier: "gold", roundTiers: ["silver", "gold", "gold", ""] })).toBeCloseTo(1 - (1 - 0.1) * (1 - 0.478 * 0.1));
+    expect(partnerOdds(1, "gold", 60, { tier: "gold", roundTiers: ["silver", "gold", "gold", ""] })).toBeGreaterThan(unknown);
+    // Round 3 known Prismatic: no Gold there
+    expect(partnerOdds(1, "gold", 60, { tier: "gold", roundTiers: ["", "", "prismatic", ""] })).toBeCloseTo(0.431 * 0.1);
+    // both known, neither Gold: none
+    expect(partnerOdds(1, "gold", 60, { tier: "gold", roundTiers: ["", "", "prismatic", "silver"] })).toBe(0);
+    expect(partnerPicks(1, "gold", { tier: "gold", roundTiers: ["", "", "prismatic", "silver"] })).toBe(0);
+    expect(partnerPicks(1, "gold", { tier: "gold", roundTiers: ["", "", "gold", ""] })).toBe(2);
+    const was = RULES.knownTiers.on;
+    try {
+      RULES.knownTiers.on = false;
+      expect(partnerOdds(1, "gold", 60, { tier: "gold", roundTiers: ["", "", "prismatic", "silver"] })).toBeCloseTo(unknown);
+    } finally {
+      RULES.knownTiers.on = was;
+    }
+  });
+
   it("puts augments that can't work with what you took last, with the reason (wiki)", () => {
     const aug = { ...picks.augments, "1004": ["Back To Basics", "prismatic"], "1349": ["Ultimate Awakening", "prismatic"], "1205": ["ADAPt", "silver"], "1206": ["EscAPADe", "silver"],
       "2088": ["Snowday", "silver"], "1006": ["Blade Waltz", "prismatic"], "3004": ["Get Jinxed", "gold"], "1401": ["Growth Spurt", "gold"] } as Picks["augments"];
