@@ -7,7 +7,6 @@ import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
 import { canLead, MIN_FOLLOWING } from "@/lib/card-score";
-import { readRepoJson } from "@/lib/repo-data";
 import coreStrictness from "@/data/core-strictness.json";
 import { readRepoJson } from "@/lib/repo-data";
 
