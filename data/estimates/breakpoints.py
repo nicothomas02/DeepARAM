@@ -15,6 +15,9 @@ Both sides are measured on recorded shop moments (2026-12-27):
   rest of the game, not at this second.
 - `later`: how many levels and how much item gold are still to come on average over the rest of the game. Both teams are
   compared there, so a champion's late items aren't held against a level 3 body.
+- `attackers`: how likely a player ends as an auto attacker (attackerCount: most finished legendaries give attack speed
+  or crit), from how often the champion's players do and the legendaries held so far. Until 2026-12-27 the Marksman
+  class stood in before the first legendary: wrong for 18% of players there against 8%.
 - item stats are the live mode's plain ids. Until 2026-12-27 another mode's copies overwrote them (Thornmail with 100
   armor and no health, Warmog's with 920 health, Heartsteel with 500).
 
@@ -85,6 +88,57 @@ def main(players_path):
     bp.update(about=__doc__.split("\n\n")[0], champions=ch,  # key -> [hp, armor, mr, hp/lvl, armor/lvl, mr/lvl]
               finished=sorted(fin), avgChampion=[round(statistics.mean(r[j] for r in rows), 2) for j in range(6)])
     json.dump(bp, open(OUT, "w"), separators=(",", ":"))
+
+
+def attackers(states_path):
+    """`attackers`: habit (log-odds that a champion's player ends as an auto attacker) and fit, per finished legendaries
+    held (0-4+): [weight of the habit, of attack-speed/crit legendaries minus the others, constant]."""
+    import numpy as np
+    dd = json.load(open(os.path.join(DD, "item.json")))["data"]
+    hits = {int(i) for i, x in dd.items() if x.get("stats", {}).get("PercentAttackSpeedMod") or x.get("stats", {}).get("FlatCritChanceMod")}
+    full = {int(i) for i, x in dd.items() if x.get("gold", {}).get("total", 0) >= 2000 and "Boots" not in x.get("tags", [])}
+    ids = {int(c["key"]): c for c in json.load(open(os.path.join(DD, "champion.json")))["data"].values()}
+    tags = {v["id"]: v for v in json.load(open(os.path.join(ROOT, "champions/tags.json")))["champions"].values()}
+    marksman = lambda c: "Marksman" in ((tags.get(c) or {}).get("subclasses") or (tags.get(c) or {}).get("classes") or [])
+    seen = collections.defaultdict(dict)
+    for line in open(states_path):
+        s = json.loads(line)
+        for e in s["allies"] + s["enemies"]:
+            legs = [base(i) for i in e["items"] if base(i) in full]
+            seen[(s["g"], e["champion_id"])][s["t"]] = (len(legs), sum(i in hits for i in legs))
+    players = []  # game, champion, the (legendaries, attack ones) it held on the way, ended as an attacker (3+ legendaries)
+    for (g, c), at in seen.items():
+        n, a = at[max(at)]
+        if n >= 3 and c in ids:
+            players.append((g, c, set(at.values()), 2 * a > n))
+    by, cls = collections.defaultdict(list), collections.defaultdict(list)
+    for g, c, _, y in players:
+        by[c].append((g % 5, y))
+        cls[marksman(c)].append(y)
+    prior = {m: statistics.mean(v) for m, v in cls.items()}  # worth 8 games: what stands in for a champion with few games
+
+    def odds(c, without=None):
+        ys = [y for f, y in by[c] if f != without]
+        p = (sum(ys) + 8 * prior[marksman(c)]) / (len(ys) + 8)
+        return math.log(p / (1 - p))
+
+    # each game is read with a habit taken from the other games, as a new game will be
+    rows = np.array([(min(n, 4), odds(c, g % 5), 2 * a - n, 1, y) for g, c, held, y in players for n, a in held], float)
+    fit = []
+    for n in range(5):
+        x, y = rows[rows[:, 0] == n, 1:4], rows[rows[:, 0] == n, 4]
+        w = np.zeros(3)
+        for _ in range(30):
+            p = 1 / (1 + np.exp(-x @ w))
+            w += np.linalg.solve((x * (p * (1 - p))[:, None]).T @ x + 1e-3 * np.eye(3), x.T @ (y - p))
+        fit.append(w.round(2).tolist())
+        print(n, "legendaries:", len(y), "states, wrong", round(float(np.mean((p > 0.5) != y)), 3), fit[-1])
+    share = statistics.mean(y for *_, y in players)
+    bp = json.load(open(OUT))
+    bp["attackers"] = {"habit": {n: round(odds(i), 2) for i, c in ids.items() for n in sorted({key(c["id"]), key(c["name"])})},
+                       "any": round(math.log(share / (1 - share)), 2), "fit": fit}
+    json.dump(bp, open(OUT, "w"), separators=(",", ":"))
+    print("players", len(players), "attackers", round(share, 3), "class shares", prior)
 
 
 def typical(states_path):
@@ -169,4 +223,8 @@ def typical(states_path):
 
 
 if __name__ == "__main__":
-    typical(sys.argv[2]) if sys.argv[1] == "--typical" else main(sys.argv[1])
+    if sys.argv[1] == "--typical":
+        typical(sys.argv[2])
+        attackers(sys.argv[2])
+    else:
+        main(sys.argv[1])

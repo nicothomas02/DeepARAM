@@ -160,7 +160,7 @@ double healer_count(const Val& enemies);
 /** defensiveBuild(items, k): -1 none, 0 no, 1 yes; frontCount(enemies, k, arch). Nico 2026-12-11: builds, not class. */
 int defensive_build(const std::vector<double>& items, const Val& k);
 double front_count(const Val& enemies, const Val& k, const Val& fit);
-double attacker_count(const Val& enemies, const Val& k, const Val& fit);
+double attacker_count(const Val& players, const Val& k);
 bool ally_anti_heal(const Val& allies);
 /** situational(): LitItem[]. `skip` is plan()'s OwnedItems. */
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,

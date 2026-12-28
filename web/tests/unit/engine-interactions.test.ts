@@ -4,7 +4,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, triggers, enemyStats, bootsCost, itemWorth, itemId, ownedId, itemRules, HELD_LEAD, HELD_OVER_BOOTS, QUEST_ITEMS, UPGRADES, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, triggers, enemyStats, bootsCost, itemWorth, itemScore, itemId, ownedId, itemRules, HELD_LEAD, HELD_OVER_BOOTS, QUEST_ITEMS, UPGRADES, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
 import breakpointData from "@/data/breakpoints.json";
 import augmentShift from "@/data/augment-item-shift.json";
@@ -659,4 +659,48 @@ describe("how tanky the enemies read (enemyStats)", () => {
     // a new patch moves a few items until the file is rebuilt; another mode's copies were off on 50
     expect(off.length, off.join(" ")).toBeLessThan(20);
   });
+});
+
+describe("one item to sell at a time (fullBuildSwap, sellMismatch)", () => {
+  // Archive check 2026-12-27: with a full build the swap said to sell Spirit Visage for Bandlepipes, and the off-type
+  // rule said to sell Titanic Hydra for the same Bandlepipes.
+  it("names one owned item to sell for Next, whatever your gold", async () => {
+    const champ = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "TahmKench")!;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const items = [3084, 3111, 3065, 4633, 3068, 3748];
+    const foes: [string, number[]][] = [["Lux", [6617, 6621, 3006, 3504, 6032]], ["Malphite", [3084, 6664, 3153, 2504, 3006, 3067]], ["Tristana", [3153, 3008, 6675, 3036, 6672, 3072]], ["Vi", [6676, 3084, 2501, 3036, 3153, 6672]], ["Leblanc", [6655, 3158, 4645, 3089, 3137, 3102]]];
+    const enemies = foes.map(([c, l]) => ({ champ: c, items: l, level: 18 }));
+    for (const gold of [0, 500, 1000, 1500, 2000, 2110, 2500, 3500]) {
+      const out = plan({ champ, kinds, picks, fit, taken: [1353, 1329, 1041, 1053], game: { champ: champ.id, items, level: 18, t: 1200, gold, enemies } });
+      const sold = new Set([...out.tips.filter((t) => t.kind === "sell").map((t) => t.item!), ...out.swaps.map((s) => (s.replaces ? ownedId(itemId(s.replaces.icon)) : 0)).filter((i) => items.includes(i))]);
+      expect(sold.size, `${gold} gold: ${[...sold]}`).toBeLessThanOrEqual(1);
+    }
+  }, 300_000);
+});
+
+describe("what a full build sells for a counter (fullBuildSwap)", () => {
+  // Both were told on the same enemies to sell the item their path listed last: Ahri her only magic penetration (Void
+  // Staff), Mordekaiser his Rabadon's Deathcap (Nico's game, 2026-12-28)
+  const foes: [string, number[]][] = [["Smolder", [6697, 3508, 3161, 3031, 3072]], ["Zac", [3084, 3065, 3916, 2502, 3008, 6665]], ["Sion", [3084, 3111, 3068, 2502, 3075, 6665]], ["Fizz", [3100, 4645, 3118, 3157, 3089]], ["Renata", [4005, 6620, 3158, 2530, 3165, 3504]]];
+  const ahri = [2503, 3008, 3089, 3042, 3135, 3165], ahriAugs = [1004, 1180, 3060, 1205];
+  const sells = async (id: string, items: number[], taken: number[], allies: { champ: string; items: number[]; level: number }[] = []) => {
+    const champ = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions.find((c) => c.id === id)!;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const out = plan({ champ, kinds, picks, fit, taken, game: { champ: id, items, level: 18, t: 1100, gold: 4000, dead: true, allies, enemies: foes.map(([c, l]) => ({ champ: c, items: l, level: 18 })) } });
+    return out.tips.filter((t) => t.kind === "sell").map((t) => t.item!);
+  };
+  const score = (id: string, i: number) => itemScore(id, i)?.score ?? Infinity;
+  it("sells the item the champion's own games score lowest", async () => {
+    const items = [3116, 3111, 4633, 3089, 3146, 2510];
+    const sold = await sells("Mordekaiser", items, [2005, 2077, 3116, 1044]);
+    expect(sold).toHaveLength(1);
+    for (const i of items.filter((x) => x !== 3111)) expect(score("Mordekaiser", sold[0]), `sold ${sold[0]} over ${i}`).toBeLessThanOrEqual(score("Mordekaiser", i));
+  }, 300_000);
+  it("never sells the only penetration item, nor the team's only anti-heal against healers", async () => {
+    const alone = await sells("Ahri", ahri, ahriAugs);
+    expect(alone).not.toContain(3135);
+    expect(alone).not.toContain(3165);
+    // a teammate's Morellonomicon covers the team: hers, her lowest-scoring item, can go
+    expect(await sells("Ahri", ahri, ahriAugs, [{ champ: "Lux", items: [3165], level: 18 }])).toEqual([3165]);
+  }, 300_000);
 });

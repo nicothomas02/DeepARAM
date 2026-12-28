@@ -159,12 +159,24 @@ describe("build engine", () => {
     expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs shields", "Vs high health"]);
   });
 
-  it("counts enemies who fight with auto attacks by what they built, the Marksman class only before their first legendary (attackerCount)", () => {
-    const arch = (c: string) => (fit.champions[c]?.[1] ?? []) as string[];
-    // Nico 2026-12-11 (no class generalizations): a crit-built fighter counts, an AP-built marksman doesn't
-    expect(attackerCount([{ champ: "Garen", items: [3031, 3046] }, { champ: "Jinx", items: [3003] }], kinds, arch)).toBe(1);
-    expect(attackerCount([{ champ: "Jinx", items: [] }, { champ: "Ashe", items: [] }], kinds, arch)).toBe(2);
-    expect(triggers(kinds, fit, [{ champ: "Garen", items: [3031, 3046] }, { champ: "Lux", items: [3046, 3094] }])["Vs auto attacks"]).toBe("2 enemies fight with auto attacks.");
+  it("counts who will fight with auto attacks by their champion's usual builds and what they hold (attackerCount)", () => {
+    const n = (...l: [string, number[]][]) => attackerCount(l.map(([champ, items]) => ({ champ, items })), kinds);
+    // before any legendary: champions whose players mostly build attack speed or crit, Marksman class or not
+    expect(n(["Jinx", []], ["Ashe", []])).toBe(2);
+    expect(n(["Yasuo", []], ["MasterYi", []])).toBe(2);
+    expect(n(["Lux", []], ["Leona", []], ["Zoe", []], ["Sion", []])).toBe(0);
+    // Nico 2026-12-11 (no class generalizations): a crit-built fighter counts, a marksman without attack items doesn't
+    expect(n(["Garen", [3031, 3046]])).toBe(1);
+    expect(n(["KogMaw", [3003, 3075]])).toBe(0);
+    // one early item doesn't change a champion's usual build
+    expect(n(["Jinx", [3003]], ["Jinx", []])).toBe(2);
+    expect(attackerCount([], kinds)).toBe(0);
+    expect(triggers(kinds, fit, [{ champ: "Garen", items: [3031, 3046] }, { champ: "Yasuo", items: [3046] }, { champ: "Lux", items: [] }])["Vs auto attacks"]).toBe("2 enemies fight with auto attacks.");
+  });
+
+  it("has every live champion's usual share of auto attackers", async () => {
+    const { attackers, champions } = (await import("@/data/breakpoints.json")).default;
+    expect(Object.keys(champions).filter((c) => !(c in attackers.habit))).toEqual([]);
   });
 
   it("counts shielders by measured shielding, not Riot's Enchanter class (shieldCount, Nico 2026-12-11)", () => {
@@ -391,16 +403,17 @@ describe("build engine", () => {
     } finally { RULES.enemyAnswers.on = true; row["3139"] = saved; }
     expect(ids(close.next)).toEqual([3139]);
     expect(close.rules).toContain("fullBuildSwap");
-    // the best-scoring MR answer of the build's own damage type takes Death's Dance's place and is Next, not the card's
-    // Spirit Visage (neither type: an AD crit build keeps its damage); the path never changes with gold
+    // the best-scoring MR answer of the build's own damage type takes the place of the item her real games score lowest
+    // (never Lord Dominik's Regards, her only penetration item) and is Next, not the card's Spirit Visage (neither type: an AD crit build keeps its damage); the path never changes with gold
     expect(ids(poor.next)).toEqual([3139]);
-    expect([...ids(poor.path)].sort()).toEqual([3006, 3031, 3036, 3046, 3094, 3139]);
+    const weakest = full.filter((i) => i !== 3006 && i !== 3036).reduce((a, b) => ((row[String(b)]?.[0] ?? Infinity) < (row[String(a)]?.[0] ?? Infinity) ? b : a));
+    expect([...ids(poor.path)].sort()).toEqual([...full.filter((i) => i !== weakest), 3139].sort());
     expect(ids(rich.path)).toEqual(ids(poor.path));
     expect(poor.rules).toContain("fullBuildSwap");
     expect(poor.why[ids(poor.path).indexOf(3139)]).toMatch(/ Sell .+ for it\.$/);
-    // no parts while short: selling first would drop Death's Dance for a part
+    // no parts while short: selling first would drop a finished item for a part
     expect(poor.tips.filter((t) => t.kind === "sell" || t.kind === "buy")).toEqual([]);
-    expect(rich.tips.filter((t) => t.kind === "sell").map((t) => t.item)).toEqual([6333]);
+    expect(rich.tips.filter((t) => t.kind === "sell").map((t) => t.item)).toEqual([weakest]);
     expect(rich.tips.filter((t) => t.kind === "buy").map((t) => t.item)).toEqual([3139]);
     // no MR item of the build's type to buy: Spirit Visage alone doesn't replace a damage item
     expect(neutral.rules).not.toContain("fullBuildSwap");
@@ -3411,6 +3424,17 @@ describe("augment items real games decide (opensRealGate, questItems vs Upgrade 
     } finally {
       RULES.opensRealGate.on = true;
     }
+  }, 120_000);
+
+  it("a tanky enemy team doesn't reopen what the augment's own holders contradict (Yasuo with Double Tap: Blade of the Ruined King)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks;
+    const enemies = ["Ornn", "Sion", "Chogath", "Maokai", "TahmKench"].map((champ) => ({ champ, level: 14, items: [3084, 3068, 3083] }));
+    const s = enemyStats(enemies)!;
+    expect(s.got[0]).toBeGreaterThan(1.3 * s.usual[0]);
+    expect(AUGMENT_OPENS["2010"].yasuo.item).toBe(3153);
+    const p = plan({ champ: champs.find((x) => x.id === "Yasuo")!, kinds, picks, fit: null, game: { champ: "Yasuo", items: [], level: 9, enemies }, taken: [2010] } as never);
+    expect(p.rules).toContain("opensRealGate");
   }, 120_000);
 
   it("a quest's set never pushes out the item another held augment upgrades (Jinx: Ultra Hydra and Upgrade Infinity Edge)", async () => {
