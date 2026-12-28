@@ -27,11 +27,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "augment_timing")
 MIN_GAMES = 100
 FIELDS = ["round", "games", "win_rate", "lift"]
-# augmentRound (engine): rebuilt by hand with --engine-only (engine data changes go through the engine queue). What taking a card at this round adds to its usual lift. Rounds under ENGINE_GAMES are left at 0
+# augmentRound (engine): rebuilt by hand with --engine-only (engine data changes go through the engine queue). What taking a card at this round adds to its usual lift. Rounds under ENGINE_GAMES don't count
 # (web/src/lib/augment-timing.ts ROUND_MIN_GAMES); Pentakill's marker and Empowers aren't picks (their rounds differ).
 ENGINE_OUT = os.path.join(HERE, "..", "..", "web", "src", "data", "augment-round-lift.json")
 ENGINE_GAMES = 20_000
 NOT_PICKS = {3170, 3171, 3172, 3173, 3176}
+# A round counts as one of the augment's own when it is taken there at least this share as often as at its most common
+# round. The table's round is the pick's place in the player's augment list, and Pentakill's two cards fill the first two
+# places: a Pentakill player's first real pick is listed as the 3rd. In 371 recorded games (16.22-16.24) 79% of the picks
+# outside an augment's own rounds were Pentakill players', so those rows describe the headliner or another odd game, not
+# the card at that pick (the three Breads, normally offered at picks 3 and 4, all read +7 to +8 at pick 2). Every patch
+# has an empty gap from 11% to 22%; 15% sits in it. web/src/lib/augment-timing.ts USUAL_SHARE is the same cut.
+USUAL_SHARE = 0.15
 
 
 def augment_ids(version):
@@ -55,21 +62,31 @@ def timing(version, augment_id):
     return date, rows
 
 
+def usual(rows):
+    """The rows of the augment's own rounds (USUAL_SHARE), with enough games."""
+    top = max((g for _, g, *_ in rows), default=0)
+    return [r for r in rows if r[1] >= ENGINE_GAMES and r[1] >= USUAL_SHARE * top]
+
+
+def round_points(rows):
+    """[points at round 1..4]: the round's lift minus the augment's lift over its own rounds (games-weighted), in win-rate
+    points to a hundredth. A round outside them takes the nearest own round's points: hiding an augment's first or last
+    round, that misses its real points by 0.8 on average, 0 misses by 1.4 (three patches). None under two own rounds."""
+    own = usual(rows)
+    if len(own) < 2:
+        return None
+    flat = sum(g * lift for _, g, _, lift in own) / sum(g for _, g, *_ in own)
+    at = {r: round(100 * (lift - flat), 2) + 0.0 for r, _, _, lift in own}
+    return [at[min(at, key=lambda r: abs(r - k))] for k in (1, 2, 3, 4)]
+
+
 def engine_rounds(out):
-    """{augment: [points at round 1..4]}: the round's lift minus the augment's lift over all rounds (games-weighted), in
-    win-rate points to a hundredth; null where the round has under ENGINE_GAMES games."""
-    rounds = {}
-    for a, rows in out["augments"].items():
-        rows = [r for r in rows if r[1] >= ENGINE_GAMES]
-        if int(a) in NOT_PICKS or len(rows) < 2:
-            continue
-        flat = sum(g * lift for _, g, _, lift in rows) / sum(g for _, g, *_ in rows)
-        at = {r: round(100 * (lift - flat), 2) + 0.0 for r, _, _, lift in rows}
-        rounds[a] = [at.get(r) for r in (1, 2, 3, 4)]
+    """augment-round-lift.json: {augment: round_points} for every augment with two rounds of its own."""
+    rounds = {a: p for a, rows in out["augments"].items() if int(a) not in NOT_PICKS and (p := round_points(rows))}
     with open(ENGINE_OUT, "w", encoding="utf-8") as f:
-        json.dump({"about": "augmentRound: win-rate points a card's lift at augment pick 1-4 sits above (or below) its lift over all picks, all "
-                            "champions together (data/cn/augment_timing.py); null = too few games at that pick", "version": out["version"],
-                   "date": out["date"], "augments": rounds}, f, separators=(",", ":"))
+        json.dump({"about": "augmentRound: win-rate points a card's lift at augment pick 1-4 sits above (or below) its lift over all its usual "
+                            "picks, all champions together (data/cn/augment_timing.py); a pick it is rarely taken at has its nearest usual pick's",
+                   "version": out["version"], "date": out["date"], "augments": rounds}, f, separators=(",", ":"))
         f.write("\n")
     print(f"augment-round-lift.json {out['version']}: {len(rounds)} augments")
 

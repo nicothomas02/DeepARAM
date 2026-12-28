@@ -24,6 +24,14 @@ describe("early / late marks", () => {
     expect(timingOf([[1, ROUND_MIN_GAMES * 10, 0.55, 0.05]])).toBeUndefined(); // one round only
   });
 
+  it("leaves out a round the augment is rarely taken at (Pentakill's cards shift the count)", () => {
+    // Bread And Butter on 16.24: 2% of its picks are at pick 2, with a lift 7 points over its usual rounds'
+    const bread: RoundRow[] = [[2, 465_548, 0.55, 0.05], [3, 12_240_000, 0.48, -0.02], [4, 10_570_000, 0.476, -0.024]];
+    expect(timingOf(bread)).toBeUndefined();
+    expect(roundSlope(bread)!.slope).toBeCloseTo(-0.004, 6);
+    expect(timingOf([[2, 200_000, 0.55, 0.05], [3, 1_000_000, 0.48, -0.02]])).toBe("early"); // 20% of the usual round's: counted
+  });
+
   it("marks Bouncing Bees early and With Haste late on the live patch, never a Pentakill Empower", () => {
     if (!augmentRounds(BOUNCING_BEES).length) return; // no file for the live patch yet (patch day)
     expect(augmentTiming(BOUNCING_BEES)).toBe("early");
