@@ -26,6 +26,9 @@ pub const ROWS: usize = 5;
 pub struct Board {
     /// (side, row, augment, reads, order of its first read)
     seen: Vec<(u8, u8, i64, u32, usize)>,
+    /// (slot, augment) for every read, both sides: a row shows a player's augments in the order picked, so the slot is
+    /// the round, and every player gets the same rarity in a round (knownTiers, Nico 2026-12-27).
+    slots: Vec<(u8, i64)>,
 }
 
 impl Board {
@@ -34,6 +37,10 @@ impl Board {
         let (side, row, _) = cell;
         if side > 1 || usize::from(row) >= ROWS {
             return;
+        }
+        let slot = cell.2;
+        if !self.slots.contains(&(slot, id)) {
+            self.slots.push((slot, id));
         }
         let order = self.seen.len();
         match self.seen.iter_mut().find(|s| (s.0, s.1, s.2) == (side, row, id)) {
@@ -58,6 +65,14 @@ impl Board {
             }
         }
         out
+    }
+}
+
+impl Board {
+    /// Every augment read with the slot it sat in ([slot, id]), any player: the companion turns them into the rarity of
+    /// each round (engine roundTiers).
+    pub fn slots(&self) -> Vec<[i64; 2]> {
+        self.slots.iter().map(|&(s, id)| [i64::from(s), id]).collect()
     }
 }
 
@@ -90,6 +105,15 @@ pub fn cell_of(v: &Value) -> Option<Cell> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn slots_keep_each_read_once_from_both_sides() {
+        let mut b = Board::default();
+        b.saw((1, 2, 3), 1300);
+        b.saw((1, 2, 3), 1300);
+        b.saw((0, 1, 2), 1205);
+        assert_eq!(b.slots(), vec![[3, 1300], [2, 1205]]);
+    }
 
     #[test]
     fn a_read_goes_to_that_row_of_that_side() {

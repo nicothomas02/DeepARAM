@@ -273,8 +273,13 @@ describe("champion card builds by style", () => {
     expect(pantheon.builds.length).toBeGreaterThanOrEqual(2);
     // AramHex's top three are all AP on Miss Fortune; her crit build (a quarter of her legendary buys) stays
     expect(championPage("MissFortune")!.builds.map((b) => b.style)).toEqual(expect.arrayContaining(["ap", "crit"]));
-    const crit = pantheon.builds.find((b) => b.style === "crit")!;
-    expect(crit.games).toBeLessThan(50000);
+    // Each build carries its own cores' games (a niche crit core once took 8% of all his games). The 2026-12-28 data
+    // made Hubris + Opportunity + Lord Dominik's his top core (crit, 233k games), so check against the data, not a fixed cap.
+    const own = readRepoJson<{ champions: Record<string, { style: string; games: number }[]> }>("data/estimates/build_archetypes.json")!.champions["80"];
+    for (const b of pantheon.builds) {
+      const a = own.find((x) => x.style === b.style);
+      if (a) expect(b.games).toBe(a.games);
+    }
   });
 });
 

@@ -94,6 +94,10 @@ pub struct State {
     tab_saved: (f64, u32),
     /// Augments named by a tooltip on a Tab scoreboard cell this game, for the enemies' augments (tabaugs.rs).
     pub tab: crate::tabaugs::Board,
+    /// Each augment round's rarity as Tab's icon colours show it this game ("" unknown; tabtiers.rs), and when Tab was
+    /// last read for it (app clock).
+    pub tab_rounds: [&'static str; 4],
+    tab_read: f64,
     /// Owner recording of the HUD after a click while dead (save_panel): when the last was saved (app clock), how many.
     panel_saved: (f64, u32),
     /// The game time of the last tick (game seconds), for tooltips read between ticks (watch_tips).
@@ -550,6 +554,8 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.tip_seen = None;
         s.slot_named = [None; 6];
         s.tab_saved = (f64::NEG_INFINITY, 0);
+        s.tab_rounds = [""; 4];
+        s.tab_read = f64::NEG_INFINITY;
         // "12 times a game" (save_panel): kept for the whole session, the first game used them up, and this game's
         // clock, starting again from 0, stayed under the last save time. The clicked-stats captures came only from the
         // first game after the app started: 58 of the 68 games since the first capture had none.
@@ -735,6 +741,7 @@ pub fn stop(app: &AppHandle) {
         // opened with them, e.g. the last game's Lissandra augments on this game's Galio), and an Elixir of Wrath
         // drunk near the end showed as running at the next game's start (5699691082).
         s.tab = crate::tabaugs::Board::default();
+        s.tab_rounds = [""; 4];
         s.elixirs.clear();
         (
             std::mem::take(&mut s.in_game),
@@ -959,6 +966,17 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
                         let gt = game_time.max(0.0).round() as u64;
                         input_log(app, serde_json::json!({"now": now, "anvil_pick": key, "from": from, "jump": jump}));
                         record_anvil(app, gt, lvl, &key, from, &jump);
+                    }
+                }
+            }
+        }
+        // later rounds' rarity off the scoreboard's icon colours, at most every 5 s while Tab is held: two small copies
+        if tab && now - s.tab_read >= 5.0 {
+            s.tab_read = now;
+            if let Some(read) = augscan::tab_rounds() {
+                for (k, t) in read.into_iter().enumerate() {
+                    if !t.is_empty() {
+                        s.tab_rounds[k] = t;
                     }
                 }
             }

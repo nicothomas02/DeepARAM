@@ -305,6 +305,15 @@ pub fn copies() -> (u32, u64, u64) {
     (0, 0, 0)
 }
 
+/// Later rounds' rarity read off the Tab scoreboard's augment cells by colour (tabtiers.rs): one small copy of each
+/// side's cells. Call it while Tab is held. None while League is minimized.
+pub fn tab_rounds() -> Option<[&'static str; 4]> {
+    #[cfg(windows)]
+    return win::tab_rounds();
+    #[cfg(not(windows))]
+    None
+}
+
 /// The Tab key is down (the scoreboard is up). Only that key's state is asked for.
 pub fn tab_held() -> bool {
     #[cfg(windows)]
@@ -729,6 +738,20 @@ mod win {
     pub fn save_game_frame(path: &std::path::Path) -> bool {
         let Some((x, y, w, h)) = game_window() else { return false };
         save_area(path, (x, y, w, h))
+    }
+
+    pub fn tab_rounds() -> Option<[&'static str; 4]> {
+        let (gx, gy, gw, gh) = game_window()?;
+        if gw < 640 {
+            return None;
+        }
+        let mut px = Vec::new();
+        for (l, t, w, h) in crate::tooltip::tab_strips(gw, gh) {
+            px.push((capture(gx + l, gy + t, w, h, w, h)?, w as usize, h as usize));
+        }
+        let strips: Vec<crate::tabtiers::Strip> =
+            px.iter().map(|(p, w, h)| crate::tabtiers::Strip { px: p, w: *w, h: *h }).collect();
+        Some(crate::tabtiers::rounds(&strips, gh))
     }
 
     pub fn save_window_part(path: &std::path::Path, (l, t, w, h): (i32, i32, i32, i32)) -> bool {
