@@ -292,7 +292,8 @@ if A and FB:
     bp = json.load(open(os.path.join(R, "web/src/data/breakpoints.json")))
     ANTI = {3076, 3075, 3033, 3123, 3165, 3916, 6609}
     b10 = lambda i: i % 10000 if i >= 100000 else i
-    grow = lambda b, per, lvl: b + per * (lvl - 1) * (0.7025 + 0.0175 * (lvl - 1))
+    sys.path.insert(0, os.path.join(R, "data", "estimates"))
+    from breakpoints import rest_of_game  # the engine's enemyStats
     first = {json.loads(l)["game"]: json.loads(l)["first"] for l in open(FB)}
     rows = []
     for f in sorted(os.listdir(os.path.join(A, "games"))):
@@ -315,11 +316,10 @@ if A and FB:
                 if not cb: continue
                 s = p["stats"]; lvl = s.get("champLevel", 18)
                 its = [b10(s.get(f"item{k}", 0)) for k in range(6) if s.get(f"item{k}")]
-                own = [sum(bp["items"].get(str(i), [0, 0, 0])[j] for i in its) for j in range(3)]
-                fin = min(6, sum(1 for i in its if i in set(bp["finished"])))
+                g3, u3 = rest_of_game(bp, key, lvl, its)
                 for j in range(3):
-                    got[j] += grow(cb[j], cb[j + 3], lvl) + own[j]
-                    usual[j] += grow(bp["avgChampion"][j], bp["avgChampion"][j + 3], lvl) + bp["refItems"][fin][j]
+                    got[j] += g3[j]
+                    usual[j] += u3[j]
                 n += 1
             phys = sum(p["stats"].get("physicalDamageDealtToChampions", 0) for p in en)
             tot = sum(p["stats"].get("totalDamageDealtToChampions", 0) for p in en) or 1

@@ -5,8 +5,8 @@ Mechanism test like cc_counter_test.py: for each boots / legendary purchase in t
 takedowns (kills + assists) over the next 5 minutes, as a share of the buyer's team's kills (the archived timelines
 carry no per-minute damage). Effect = buyer of the
 %-health item minus matched buyers of something else (same slot, same class, minute +-1, team win chance +-0.06, another
-game, same enemy-health bucket). Enemy health at the purchase = the enemy team's health from champions, levels and held
-items over a typical team's (web/src/data/breakpoints.json, as the engine's enemyStats). The rule holds when the item's
+game, same enemy-health bucket). Enemy health at the purchase = the enemy team's health over the rest of the game against
+a typical team's (web/src/data/breakpoints.json, as the engine's enemyStats). The rule holds when the item's
 damage gain is clearly bigger against the high-health third than the low-health third (difference-in-differences,
 game-clustered bootstrap). Placebo: the same for the 5 minutes BEFORE the purchase.
 
@@ -48,17 +48,12 @@ sig = lambda z: 1 / (1 + math.exp(-z))
 BP = json.load(open(os.path.join(REPO, "web/src/data/breakpoints.json")))
 BPFIN = set(BP["finished"])
 CKEY = {int(v["key"]): v["id"].lower() for v in json.load(open(os.path.join(REPO, "web/public/assets/dd/16.23.1/data/en_US/champion.json")))["data"].values()}
-grow = lambda b, p, l: b + p * (l - 1) * (0.7025 + 0.0175 * (l - 1))
+sys.path.insert(0, os.path.join(REPO, "data", "estimates"))
+from breakpoints import rest_of_game  # noqa: E402  the engine's enemyStats (2026-12-27: over the rest of the game)
 def hp_ratio(foes):
-    """foes: [(championId, level, items)] -> enemy health over a typical team's at the same levels and item counts."""
-    got = us = 0
-    for cid, l, its in foes:
-        c = BP["champions"].get(CKEY.get(cid, ""))
-        if not c: continue
-        own = sum((BP["items"].get(str(i)) or [0])[0] for i in its)
-        k = min(6, sum(1 for i in its if i in BPFIN))
-        got += grow(c[0], c[3], l) + own; us += grow(BP["avgChampion"][0], BP["avgChampion"][3], l) + BP["refItems"][k][0]
-    return got / us if us else None
+    """foes: [(championId, level, items)] -> enemy health over a typical team's."""
+    both = [rest_of_game(BP, CKEY[cid], l, its) for cid, l, its in foes if CKEY.get(cid) in BP["champions"]]
+    return sum(g[0] for g, _ in both) / sum(u[0] for _, u in both) if both else None
 
 rows = []
 for gp in sorted(glob.glob(os.path.join(A.archive, "games", "*.json.gz"))):
