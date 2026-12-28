@@ -4,8 +4,8 @@
   "covered": 0,
   "no_owner_data": 34,
   "no_number": 2317,
-  "consistent": 175,
-  "mismatch": 254
+  "consistent": 176,
+  "mismatch": 256
  },
  "mismatches": [
   {
@@ -1319,6 +1319,18 @@
    "note": "During Cyclone, Wukong and his clone's attack ranges are reducedto 50."
   },
   {
+   "key": "713b60964959",
+   "kind": "champion",
+   "owner": "Viego",
+   "where": "E Harrowed Path",
+   "weight": 0.0462,
+   "not_in_data": [
+    "20",
+    "20"
+   ],
+   "note": "Despite the buff tooltips, the movement speed bonus is tied to the camouflage buff (20px|link= Lord of the Mist), rather than the attack speed buff (20px|link= Harrowed Path)."
+  },
+  {
    "key": "5921e2a17d47",
    "kind": "champion",
    "owner": "Viego",
@@ -1328,6 +1340,17 @@
     "90"
    ],
    "note": "If Viego possesses an enemy Bel'Veth, his attack speed cap will be modified to 90 permanently. [bug]"
+  },
+  {
+   "key": "f8ae950e4385",
+   "kind": "champion",
+   "owner": "Viego",
+   "where": "R Heartbreaker",
+   "weight": 0.0462,
+   "not_in_data": [
+    "1.5 seconds"
+   ],
+   "note": "Upon gaining I, Heartbreaker's cooldown is set to 1.5 seconds, with the previous remaining cooldown saved as a snapshot. When the possession ends, Heartbreaker will go on a cooldown equal to the snapshotted value minus the possession's elapsed time."
   },
   {
    "key": "3d13417bd0bc",
@@ -1422,21 +1445,18 @@
    "note": "If multiple Tentacles hit simultaneously, the received healing is calculated iteratively based on the new amount of missing health, as per this formula: (maximum healthcurrent health)(10.95<sup>n</sup>), with 'n' the number of Tentacle hits."
   },
   {
-   "key": "7f2921becfef",
+   "key": "65963c5baca0",
    "kind": "champion",
    "owner": "Illaoi",
    "where": "P Prophet of an Elder God",
    "weight": 0.0459,
    "not_in_data": [
-    "200%",
     "0.66 s",
-    "200",
-    "2%",
-    "200",
-    "2%",
-    "1.77252e+09"
+    "0.66 s",
+    "0.66 s",
+    "0.66 s"
    ],
-   "note": "The expectation would instead be for slam damage to follow the formula (200%damage% of slams in the last 0.66s)2, which would result in the successive slam from the above example to be reduced from 100% to (200-25)/2% damage - reducing the damage by 100-(200-25)/2% with a contribution of 25%.|affectedEffects=Illaoi I|estimatedPatchOrigin=V5.23|wikiUploadTimestamp=1772521429|pagename=Template:Data Illaoi/Prophet of an Elder God"
+   "note": "The expectation would be for the damage to, as a minimum, return to the base status quo. With the above existing sequence of <code>(100-50-(25)-50-25-25)</code>, it could be expected to either increase it to <code>(100-50-(25)-75-50-25)</code>, or the base status quo could be reduced from <code>(2 tentacle hits within 0.66s)-(0 tentacle hits for 0.66s)-(100-50-25-25)</code> to <code>(2 tentacle hits within 0.66s)-(0 tentacle hits for 0.66s)-(extra 25 pre-apply)-(50-25-25-25)</code>, ensuring no "
   },
   {
    "key": "76793ee3472e",

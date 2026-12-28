@@ -1,6 +1,6 @@
 {
  "counts": {
-  "todo": 2780
+  "todo": 2783
  },
  "unread": [],
  "notes": [
@@ -3773,6 +3773,16 @@
    "status": "todo",
    "by": "",
    "weight": 0.093
+  },
+  {
+   "key": "9719e50bb2c4",
+   "kind": "champion",
+   "owner": "Senna",
+   "where": "A Basic Attack",
+   "note": "Infinity Edge % bonus critical strike damage is multiplied by 75% (to %, for % AD total) instead of her critical damage modifier's %. [bug]",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0896
   },
   {
    "key": "46f2d17f5513",
@@ -13725,6 +13735,16 @@
    "weight": 0.0462
   },
   {
+   "key": "713b60964959",
+   "kind": "champion",
+   "owner": "Viego",
+   "where": "E Harrowed Path",
+   "note": "Despite the buff tooltips, the movement speed bonus is tied to the camouflage buff (20px|link= Lord of the Mist), rather than the attack speed buff (20px|link= Harrowed Path).",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0462
+  },
+  {
    "key": "8d93a3e9005c",
    "kind": "champion",
    "owner": "Viego",
@@ -14015,6 +14035,26 @@
    "weight": 0.0462
   },
   {
+   "key": "f8ae950e4385",
+   "kind": "champion",
+   "owner": "Viego",
+   "where": "R Heartbreaker",
+   "note": "Upon gaining I, Heartbreaker's cooldown is set to 1.5 seconds, with the previous remaining cooldown saved as a snapshot. When the possession ends, Heartbreaker will go on a cooldown equal to the snapshotted value minus the possession's elapsed time.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0462
+  },
+  {
+   "key": "9811f46fbf61",
+   "kind": "champion",
+   "owner": "Viego",
+   "where": "R Heartbreaker",
+   "note": "Consequently, any current cooldown reductions that occur during possession (e.g. Axiom Arcanist, Q, and I) will have no effect on Heartbreaker's cooldown.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0462
+  },
+  {
    "key": "3d13417bd0bc",
    "kind": "champion",
    "owner": "Viego",
@@ -14215,21 +14255,21 @@
    "weight": 0.0459
   },
   {
-   "key": "1fa0aa35adbd",
+   "key": "af66744c6139",
    "kind": "champion",
    "owner": "Illaoi",
    "where": "P Prophet of an Elder God",
-   "note": "A slam that extends the damage reduction window to reduce the damage of a successive slam that would otherwise not have been reduced, can have its contribution of damage effectivelly negated or even outweighted by the window extension. For example, a slam reduced to 25% damage may be the cause of a successive slam being reduced from 100% to 50% damage - reducing the damage by 50% with only a contribution of 25%. [https://www.youtube.com/watch?v=0LZq1K93P40] [https://www.youtube.com/watch?v=GYSZi",
+   "note": "A slam that extends the damage reduction window to reduce the damage of a successive slam that would otherwise not have been reduced, can have its contribution of damage effectivelly outweighted by the window extension. For example, a slam reduced to 25% damage may be the cause of a successive slam being reduced from 100% to 50% damage - reducing the damage by 50% with only a contribution of 25%. [https://www.youtube.com/watch?v=0LZq1K93P40] [https://www.youtube.com/watch?v=GYSZiIaCleE] [bug]",
    "status": "todo",
    "by": "",
    "weight": 0.0459
   },
   {
-   "key": "7f2921becfef",
+   "key": "65963c5baca0",
    "kind": "champion",
    "owner": "Illaoi",
    "where": "P Prophet of an Elder God",
-   "note": "The expectation would instead be for slam damage to follow the formula (200%damage% of slams in the last 0.66s)2, which would result in the successive slam from the above example to be reduced from 100% to (200-25)/2% damage - reducing the damage by 100-(200-25)/2% with a contribution of 25%.|affectedEffects=Illaoi I|estimatedPatchOrigin=V5.23|wikiUploadTimestamp=1772521429|pagename=Template:Data Illaoi/Prophet of an Elder God",
+   "note": "The expectation would be for the damage to, as a minimum, return to the base status quo. With the above existing sequence of <code>(100-50-(25)-50-25-25)</code>, it could be expected to either increase it to <code>(100-50-(25)-75-50-25)</code>, or the base status quo could be reduced from <code>(2 tentacle hits within 0.66s)-(0 tentacle hits for 0.66s)-(100-50-25-25)</code> to <code>(2 tentacle hits within 0.66s)-(0 tentacle hits for 0.66s)-(extra 25 pre-apply)-(50-25-25-25)</code>, ensuring no ",
    "status": "todo",
    "by": "",
    "weight": 0.0459
@@ -14650,6 +14690,16 @@
    "owner": "Urgot",
    "where": "E Disdain",
    "note": "Displacement immunity will not resist the application of the stun.",
+   "status": "todo",
+   "by": "",
+   "weight": 0.0428
+  },
+  {
+   "key": "f2e0408004e1",
+   "kind": "champion",
+   "owner": "Urgot",
+   "where": "E Disdain",
+   "note": "Urgot can cast Purge right after he starts the Disdain dash, even if the total mana cost is higher than his current mana. Because Disdain does not deduct its mana cost immediately, casting Purge during this brief delay instantly decreases his mana by its cost. Even if his remaining mana is not enough for Disdain, it will still be cast, reducing his total mana to 0.",
    "status": "todo",
    "by": "",
    "weight": 0.0428
@@ -20899,7 +20949,7 @@
    "kind": "champion",
    "owner": "K'Sante",
    "where": "E Footwork",
-   "note": "The shield will not refresh if K'sante casts Footwork while the shield is already active, nor will it always refresh for a short duration after the shield expires. [bug]",
+   "note": "The shield will not refresh if K'Sante casts Footwork while the shield is already active, nor will it always refresh for a short duration after the shield expires. [bug]",
    "status": "todo",
    "by": "",
    "weight": 0.0181
@@ -23665,41 +23715,21 @@
    "weight": 0.0
   },
   {
-   "key": "a19dcafcbcc7",
+   "key": "701956ba6af2",
    "kind": "item",
    "owner": "Black Cleaver",
    "where": "",
-   "note": "If a Carve stack is applied through an instance of basic damage, that instance will <u>not</u> benefit from the armor reduction of its Carve stack.",
+   "note": "If a Carve stack is applied through an instance of basic damage, that instance will benefit from the armor reduction of its Carve stack.",
    "status": "todo",
    "by": "",
    "weight": 0.0
   },
   {
-   "key": "3ad1be7a768c",
+   "key": "e9b9e1e39c8f",
    "kind": "item",
    "owner": "Black Cleaver",
    "where": "",
-   "note": "The damage dealt is calculated first, and then the armor reduction debuff is applied afterwards.",
-   "status": "todo",
-   "by": "",
-   "weight": 0.0
-  },
-  {
-   "key": "aa6b69b61915",
-   "kind": "item",
-   "owner": "Black Cleaver",
-   "where": "",
-   "note": "This means that every instance of basic damage dealt benefits only from the armor reduction of the previous stacks.",
-   "status": "todo",
-   "by": "",
-   "weight": 0.0
-  },
-  {
-   "key": "e7bc359692d8",
-   "kind": "item",
-   "owner": "Black Cleaver",
-   "where": "",
-   "note": "However, if a Carve stack is applied through a non-basic damage instance, that instance will benefit from the armor reduction of its own Carve stack. [bug]",
+   "note": "However, if a Carve stack is applied through a non-basic damage instance, that instance will not benefit from the armor reduction of its own Carve stack. [bug]",
    "status": "todo",
    "by": "",
    "weight": 0.0
