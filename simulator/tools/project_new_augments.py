@@ -105,7 +105,7 @@ def main():
             def gap(k):
                 rest = [x for x in augs if x != k][:3]
                 without, with_ = sim(c["id"], base, rest, a.trials, []), sim(c["id"], base, rest + [k], a.trials, [])
-                return None if not without or not with_ else predict(c["id"], c["role"], with_, without, cal)
+                return None if not without or not with_ else predict(c["id"], c["role"], with_, without, cal, kind="augment")
             mine = [(g, lift, gap(k)) for g, k, lift in own]
             mine = [m for m in mine if m[2] is not None]
             if len(mine) < MIN_OWN:

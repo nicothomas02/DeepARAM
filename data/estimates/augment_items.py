@@ -289,7 +289,7 @@ def main():
                 b, f = run_sim(champ, base, augs, seed, sets), run_sim(champ, base + [k], augs, seed, sets)
                 if not b or not f:
                     return None
-                r[tag] = predict(champ, role, f, b)
+                r[tag] = predict(champ, role, f, b, kind="item")
             per.append((r["with"], r["without"]))
         boosts = [w - o for w, o in per]
         return {"augment": a, "champion": champ, "games": g, "item": k, "with": st.mean(w for w, _ in per),
