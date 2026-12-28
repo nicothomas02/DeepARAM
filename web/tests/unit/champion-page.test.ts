@@ -7,6 +7,7 @@ import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
 import { canLead, MIN_FOLLOWING } from "@/lib/card-score";
+import { readRepoJson } from "@/lib/repo-data";
 import coreStrictness from "@/data/core-strictness.json";
 import { readRepoJson } from "@/lib/repo-data";
 
@@ -273,8 +274,13 @@ describe("champion card builds by style", () => {
     expect(pantheon.builds.length).toBeGreaterThanOrEqual(2);
     // AramHex's top three are all AP on Miss Fortune; her crit build (a quarter of her legendary buys) stays
     expect(championPage("MissFortune")!.builds.map((b) => b.style)).toEqual(expect.arrayContaining(["ap", "crit"]));
-    const crit = pantheon.builds.find((b) => b.style === "crit")!;
-    expect(crit.games).toBeLessThan(50000);
+    // Each build carries its own cores' games (a niche crit core once took 8% of all his games). The 2026-12-28 data
+    // made Hubris + Opportunity + Lord Dominik's his top core (crit, 233k games), so check against the data, not a fixed cap.
+    const own = readRepoJson<{ champions: Record<string, { style: string; games: number }[]> }>("data/estimates/build_archetypes.json")!.champions["80"];
+    for (const b of pantheon.builds) {
+      const a = own.find((x) => x.style === b.style);
+      if (a) expect(b.games).toBe(a.games);
+    }
   });
 });
 
