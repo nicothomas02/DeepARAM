@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { buildOrder, buildTabStyles, championPage, OWN_ITEM_SHARE, PICK_FLOOR_BUFFER, previousShare, RECOMMENDED_MIN_PICK, recommendedFloor, scoreRows, STYLE_CONTEND_SHARE, situationOffset } from "@/lib/champion-page";
 import cardSlotSwaps from "@/data/card-slot-swaps.json";
 import championIds from "@/data/champion-ids.json";
@@ -129,7 +130,7 @@ describe("DeepScore ranking of build lists", () => {
     expect(rec.start?.items.map((i) => i % 10000)).toContain(1038);
   });
 
-  it("takes Yasuo's core from his best real build holding his must-haves, in a real buying order, with a start that builds into it", () => {
+  it("takes Yasuo's core from his best real build holding his must-haves, in a real buying order, with a start that builds into it", async () => {
     const p = championPage("Yasuo")!;
     // build first (2026-11-28): the core comes from his best real six-item build holding every must-have, as the most
     // played real buying order inside it. Which order that is moves with the day's data (2026-11-29 refresh: Yun Tal,
@@ -147,9 +148,14 @@ describe("DeepScore ranking of build lists", () => {
     const swaps = (cardSlotSwaps.champions as Record<string, Record<string, number>>)[String((championIds as Record<string, number>).Yasuo)] ?? {};
     expect(path).toEqual(expect.arrayContaining(must.map((m) => (path.includes(m % 10000) ? m % 10000 : (swaps[String(m % 10000)] ?? m) % 10000))));
     expect(new Set(path).size).toBe(path.length);
-    // The start builds into the card: Cloak of Agility, or since the boots veto (2026-12-04: the simulator has Mercury's,
-    // Steelcaps, Swiftness and Ionian behind his Berserker's) Long Sword + Berserker's Greaves.
-    expect(p.cardStart?.items.some((i) => [1018, 3006].includes(i % 10000))).toBe(true);
+    // The start builds into the card. Which start leads moves with the day's data (Cloak of Agility, then Long Sword +
+    // Berserker's Greaves, then since the 12-27 stats B. F. Sword for Yun Tal), so the rule is pinned: each of its items
+    // is the card's boots or a part of a card item.
+    const { recipes } = (await kindsGET().json()) as { recipes: Record<string, [string, number, number[]]> };
+    const parts = (i: number): number[] => [i, ...(recipes[String(i)]?.[2] ?? []).flatMap((c) => parts(c % 10000))];
+    const card = new Set([...path, (p.core[0].boots ?? 0) % 10000].flatMap(parts));
+    expect(p.cardStart?.items.length).toBeGreaterThan(0);
+    expect(p.cardStart!.items.filter((i) => !card.has(i % 10000))).toEqual([]);
   });
 
   it("matches tear cores to six-item builds by the form players end with (Ryze: Archangel's Staff = Seraph's Embrace)", () => {

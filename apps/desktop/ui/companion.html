@@ -1549,9 +1549,9 @@
   /** @type {[CompCause["kind"], (keyof CompGame)[]][]} */
   const CAUSE_PARTS = [["gold", ["gold", "dead", "elixirs", "kda", "live"]], ["time", ["t"]], ["allies", ["allies"]],
     ["stats", ["stats"]], ["level", ["level", "skills"]], ["headliner", ["headliner"]], ["enemies", ["enemies"]], ["items", ["items"]]];
-  /** The engine's breakpoint sentence without its workings: "Enemy health about 1545 (tanky from 1479, usual 1348)
-   *  (estimated, simulator math)" reads "Enemy HP 1,545, usual 1,348". @param {string} w */
-  const shortLit = (w) => w.replace(/^Enemy (health|armor|magic resist) about (\d+) \(\w+ from (\d+)(?:, usual (\d+))?\).*$/, (_m, s, a, from, usual) => `Enemy ${s === "health" ? "HP" : s === "armor" ? s : "MR"} ${Number(a).toLocaleString("en-US")}, ${usual ? `usual ${Number(usual).toLocaleString("en-US")}` : `high from ${Number(from).toLocaleString("en-US")}`}`).replace(/\.$/, "");
+  /** The engine's breakpoint sentence without its workings: "Enemy health heading for about 2945 (tanky from 2879, usual 2596)
+   *  (estimated, simulator math)" reads "Enemy HP heading for 2,945, usual 2,596". @param {string} w */
+  const shortLit = (w) => w.replace(/^Enemy (health|armor|magic resist) heading for about (\d+) \(\w+ from (\d+)(?:, usual (\d+))?\).*$/, (_m, s, a, from, usual) => `Enemy ${s === "health" ? "HP" : s === "armor" ? s : "MR"} heading for ${Number(a).toLocaleString("en-US")}, ${usual ? `usual ${Number(usual).toLocaleString("en-US")}` : `high from ${Number(from).toLocaleString("en-US")}`}`).replace(/\.$/, "");
   /** @param {CompGame} g */
   const fullCrit = (g) => ((g.stats ?? [])[0] ?? 0) >= 0.995;
   /** Which differences between two updates the new advice needs: the plan is run again with parts of the old update put
