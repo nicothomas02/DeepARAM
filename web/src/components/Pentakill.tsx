@@ -14,6 +14,7 @@ export default function Pentakill({ rows }: { rows: PentakillRow[] }) {
   const ability = (champion: string, slot: string, name: string) =>
     name ? `${slot} · ${names("abilities", `${champion}.${slot}`, name)}` : slot;
 
+  const closeCalls = rows.some((r) => r.closeCall);
   const columns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion" },
     {
@@ -52,15 +53,17 @@ export default function Pentakill({ rows }: { rows: PentakillRow[] }) {
       phone: "hide",
       hint: t("Pentakill games on this champion."),
     },
-    {
+  ];
+  // Only while some champion has one: an empty column says nothing.
+  if (closeCalls)
+    columns.push({
       key: "next",
       label: t("Close call"),
       format: "text",
       sortable: false,
       phone: "hide",
       hint: t("The next best start pick when it's within the noise of the first. Either one works."),
-    },
-  ];
+    });
   const data: Row[] = rows.map((r) => ({
     champion: r.champion,
     start: ability(r.champion, r.start, r.startName),

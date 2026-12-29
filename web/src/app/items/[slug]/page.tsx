@@ -276,7 +276,8 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               <div>
                 <b>{est.slots.map((s) => pct(s)).join(" · ")}</b>
                 <span>
-                  <T ns="items">bought 1st · 2nd · 3rd</T>
+                  {/* the item's place in popular 3-item builds, not the order players buy it in (data/estimates/build.py) */}
+                  <T ns="items">1st · 2nd · 3rd in popular builds</T>
                 </span>
               </div>
             )}

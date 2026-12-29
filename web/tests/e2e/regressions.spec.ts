@@ -1185,3 +1185,42 @@ test("item page cards keep a gap between them", async ({ page }) => {
   expect(gaps.length).toBeGreaterThan(1);
   for (const g of gaps) expect(g).toBeGreaterThan(8);
 });
+
+// Ticking an older patch adds it to the live one, so seeing it alone took two taps: "Only" beside it does it in one.
+test("Only beside a patch shows that patch alone", async ({ page }) => {
+  for (const [url, menu, param] of [
+    ["/tier-list", "details.patch-pick", "patches"],
+    ["/champions/Ashe", ".cp-tf-pick details", "tf"],
+  ]) {
+    await page.goto(url);
+    const list = page.locator(menu).first();
+    await list.locator("> summary").click();
+    const row = list.locator(".patch-pick-one").nth(1);
+    const patch = (await row.locator("label").innerText()).trim();
+    await row.hover();
+    await row.getByRole("button", { name: `Only patch ${patch}` }).click();
+    await expect(list).not.toHaveAttribute("open");
+    await expect(list.locator("> summary")).toContainText(patch);
+    // One patch in the address, not the live one with it.
+    expect(new URL(page.url()).searchParams.get(param)).toMatch(/^(p:)?\d+\.\d+$/);
+    // The menu stays on screen with the extra buttons.
+    await list.locator("> summary").click();
+    const box = (await list.locator(".patch-pick-list").boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
+});
+
+test("Augment items shows how many holders build each item, on phones too", async ({ page }) => {
+  await page.goto("/tier-list?tab=augment-items");
+  const built = page.locator(".data-table:visible td.ph-wide").first();
+  await expect(built).toBeVisible();
+  await expect(built).toContainText("%");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await page.locator(".table-scroll:visible").first().evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true);
+  // The narrowest phones drop it again, and DeepScore, last there, keeps room for its tier letter.
+  await page.setViewportSize({ width: 340, height: 740 });
+  await expect(built).toBeHidden();
+  const cell = page.locator(".data-table:visible td.ph-last-narrow").first();
+  expect(await cell.evaluate((e) => parseFloat(getComputedStyle(e).paddingRight))).toBeGreaterThan(10);
+});
