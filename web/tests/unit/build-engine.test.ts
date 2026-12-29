@@ -555,6 +555,24 @@ describe("build engine", () => {
     try { expect(path("Syndra", [6655, 3020, 4646, 4645])).toContain(6657); } finally { RULES.firstBuys.on = true; }
   }, 60_000);
 
+  it("a late growing item stays when a held augment calls for it, and its replacement reaches the path (firstBuys)", async () => {
+    // review of PR 1588: the later picks dropped an item an augment pulls for, and a later slot's replacement was undone
+    // when the path was read from the slots again
+    const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const run = (c: OverlayChamp, items: number[], taken: number[]) => plan({ champ: c, kinds: k2, picks: p0, fit: null,
+      game: { champ: c.id, items, enemies: [], gold: 500, level: 14, t: 900, dead: true }, taken });
+    const at = (p: ReturnType<typeof run>) => p.path.map((it) => ownedId(itemId(it.icon)));
+    // Syndra's real data: Mind to Matter (1056) calls for Rod of Ages
+    const syndra = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Syndra")!;
+    expect(at(run(syndra, [6655, 3020, 4646], [1030, 1311]))).not.toContain(6657);
+    expect(at(run(syndra, [6655, 3020, 4646], [1030, 1056, 1311]))).toContain(6657);
+    const mage: OverlayChamp = { id: "Syndra", items: [item(3020), item(6655), item(4645), item(4646)],
+      laterSlots: [{ slot: 5, items: [item(6657), item(3089), item(4628)] }, { slot: 6, items: [item(3089)] }] };
+    const m = at(run(mage, [3020, 6655, 4645, 4646], []));
+    expect(m).not.toContain(6657);
+    expect(m).toHaveLength(6);
+  }, 60_000);
+
   it("Next names the item you hold the most parts of (heldPartMost: Ashe's B.F. Sword + Cloak keep Infinity Edge)", async () => {
     // Nico's Ashe game 2026-12-24: buying Cloak of Agility (a part of Infinity Edge and Runaan's) flipped Next to Runaan's
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;

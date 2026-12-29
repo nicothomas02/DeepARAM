@@ -40905,10 +40905,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     const champ = sealed && champ4 && lists4.some(ultGated) ? withoutGated(champ4, ultGated, rules) : champ4;
     if (champ !== champ4) appliedDead();
     const bootIds = new Set(k?.boots ?? []);
-    const lateToGrow = RULES.firstBuys.on && !!k && [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !k.boots.includes(i)).length >= GROW_BY;
-    const growLate = (id) => lateToGrow && !owned.has(id) && FIRST_BUYS.has(ownedId(id));
-    let slotRows = laterPicks(champ, owned, rules, growLate);
-    if (slotRows && RULES.itemLimits.on) applied("itemLimits");
     const pureType = (t) => t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : "";
     const buildTypes = new Set([...champ0?.items ?? [], ...champ0?.rest ?? [], ...champ0?.full ?? []].map((it) => it?.icon ? pureType(k?.items?.[String(itemId(it.icon))] ?? []) : ""));
     let tankyMemo;
@@ -40950,6 +40946,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
       return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
     };
+    const lateToGrow = RULES.firstBuys.on && !!k && [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !k.boots.includes(i)).length >= GROW_BY;
+    const growLate = (id) => lateToGrow && !owned.has(id) && FIRST_BUYS.has(ownedId(id)) && !augPulled(id);
+    let slotRows = laterPicks(champ, owned, rules, growLate);
+    if (slotRows && RULES.itemLimits.on) applied("itemLimits");
     let forced = null;
     let pivotItem = null;
     if (RULES.ownedReplan.on && k && picks) {
@@ -41732,6 +41732,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
           if (best && (late || ds(best) > ds(it))) {
             build[build.indexOf(it)] = best;
             next[next.indexOf(it)] = best;
+            const at = slotRows?.find((r) => itemId(r.it.icon) === itemId(it.icon));
+            if (at) {
+              at.alts = at.alts.filter((x) => itemId(x.icon) !== itemId(best.icon));
+              at.it = best;
+            }
             applied(late ? "firstBuys" : "skippedRescore");
           }
         }

@@ -3211,12 +3211,6 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const champ: OverlayChamp | undefined = sealed && champ4 && lists4.some(ultGated) ? withoutGated(champ4, ultGated, rules) : champ4;
   if (champ !== champ4) appliedDead();
   const bootIds = new Set(k?.boots ?? []);
-  // an unbought item that grows while you hold it is planned no more once you own GROW_BY finished Legendaries (firstBuys'
-  // rule text): not as a later pick here, and a core one gives its slot to that slot's options (at skippedRescore below)
-  const lateToGrow = RULES.firstBuys.on && !!k && [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(i)).length >= GROW_BY;
-  const growLate = (id: number) => lateToGrow && !owned.has(id) && FIRST_BUYS.has(ownedId(id));
-  let slotRows = laterPicks(champ, owned, rules, growLate);
-  if (slotRows && RULES.itemLimits.on) applied("itemLimits");
   // Off the path (ownedReplan): off-path items of the other damage type than the path, plus augments that point to that
   // type, outnumbering the path items you own, switch what's left to the style build that holds the most of what you own.
   // An item a taken augment itself calls for (its quest, a converter or lean-in item, a confirmed pair, or a build pull
@@ -3259,6 +3253,13 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       || (RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id)))) return true;
     return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
   };
+  // an unbought item that grows while you hold it is planned no more once you own GROW_BY finished Legendaries (firstBuys'
+  // rule text), unless a held augment calls for it: not as a later pick here, and a core one gives its slot to that
+  // slot's options (at skippedRescore below)
+  const lateToGrow = RULES.firstBuys.on && !!k && [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(i)).length >= GROW_BY;
+  const growLate = (id: number) => lateToGrow && !owned.has(id) && FIRST_BUYS.has(ownedId(id)) && !augPulled(id);
+  let slotRows = laterPicks(champ, owned, rules, growLate);
+  if (slotRows && RULES.itemLimits.on) applied("itemLimits");
   let forced: { style: string; because: string; magic: boolean; type?: "ap" | "ad"; ahead: number } | null = null;
   // augmentRush: an item ownedReplan would count as evidence for the other damage type once bought (of the other type than
   // the path's lists read: off them, or on them outside the core), so a rush never makes buying Next switch the build
@@ -4205,6 +4206,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
         if (best && (late || ds(best) > ds(it))) {
           build[build.indexOf(it)] = best;
           next[next.indexOf(it)] = best;
+          // a later slot's pick swaps the same way: the path reads those slots from slotRows
+          const at = slotRows?.find((r) => itemId(r.it.icon) === itemId(it.icon));
+          if (at) { at.alts = at.alts.filter((x) => itemId(x.icon) !== itemId(best.icon)); at.it = best; }
           applied(late ? "firstBuys" : "skippedRescore");
         }
       }

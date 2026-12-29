@@ -596,7 +596,8 @@ struct PlanRun {
     for (const auto& kv : dead) applied(kv.second);
   }
   bool lateToGrow = false;  // firstBuys: GROW_BY Legendaries finished
-  bool grow_late(double id) const { return lateToGrow && !owned.has(id) && FIRST_BUYS.has(owned_id(id)); }
+  // (unless a held augment calls for it)
+  bool grow_late(double id) { return lateToGrow && !owned.has(id) && FIRST_BUYS.has(owned_id(id)) && !aug_pulled(id); }
   bool ult_gated(const Val& it) const {
     return sealed && it.get("icon").truthy() && !owned.has(iid(it)) && dead_kind(tags_of(it));
   }
@@ -2761,6 +2762,14 @@ void PlanRun::next_order() {
           const double bi = ref_index(build, it), ni = ref_index(next, it);
           if (bi >= 0) build[static_cast<size_t>(bi)] = best;
           if (ni >= 0) next[static_cast<size_t>(ni)] = best;
+          // a later slot's pick swaps the same way: the path reads those slots from slotRows
+          for (Val r : each(slotRows)) if (iid(r.get("it")) == iid(it)) {
+            Arr al;
+            for (const Val& x : each(r.get("alts"))) if (iid(x) != iid(best)) al.push_back(x);
+            r.set("alts", Val(std::move(al)));
+            r.set("it", best);
+            break;
+          }
           applied(late ? "firstBuys" : "skippedRescore");
         }
       }
