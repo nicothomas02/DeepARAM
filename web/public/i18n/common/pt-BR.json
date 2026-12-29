@@ -272,5 +272,7 @@
  "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Esta página não está salva neste dispositivo. Estas páginas que você abriu recentemente funcionam sem conexão.",
  "Saved on this device": "Salvo neste dispositivo",
  "Nothing saved yet. Pages you open while online are kept here.": "Nada salvo ainda. As páginas que você abre online ficam guardadas aqui.",
- "Most picked augments": "Aprimoramentos mais escolhidos"
+ "Most picked augments": "Aprimoramentos mais escolhidos",
+ "Only": "Só",
+ "Only patch {patch}": "Só a atualização {patch}"
 }

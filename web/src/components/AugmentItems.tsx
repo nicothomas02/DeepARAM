@@ -74,7 +74,7 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
       label: t("Holders build it"),
       format: "text",
       sortKey: "builtShare",
-      phone: "hide",
+      phone: "wide",
       hint: t("Real games: the share of players with the augment who built the item, then the share of the same champions' players without it."),
     },
     {

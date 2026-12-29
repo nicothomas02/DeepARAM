@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { T, useT } from "@/components/I18n";
+import PatchOnly from "@/components/PatchOnly";
 import WinRate from "@/components/WinRate";
 import { Cell, ItemIcon, LaterItems, RatedCells, pct } from "@/components/champion/Ranked";
 import { buildOrder } from "@/lib/card-score";
@@ -209,10 +210,14 @@ export function TimeframePicker({ patches, buildPatches }: { patches: string[]; 
                   </small>
                 </label>
                 {[...list].reverse().map((p) => (
-                  <label key={p}>
-                    <input type="checkbox" checked={pick !== LIVE && patchList.includes(p)} onChange={() => togglePatch(p)} />
-                    {patchName(p)}
-                  </label>
+                  <div key={p} className="patch-pick-one">
+                    <label>
+                      <input type="checkbox" checked={pick !== LIVE && patchList.includes(p)} onChange={() => togglePatch(p)} />
+                      {patchName(p)}
+                    </label>
+                    {/* the live patch alone is the Default preset, which pools earlier patches */}
+                    {p !== live && <PatchOnly patch={p} onPick={() => (choose({ kind: "patch", list: [p] }, live), closePick())} />}
+                  </div>
                 ))}
               </div>
             ))}

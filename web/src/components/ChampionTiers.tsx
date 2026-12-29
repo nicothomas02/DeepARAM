@@ -5,6 +5,7 @@ import { loadSettings } from "@/lib/settings";
 import { BRACKET_LABEL, useBracket, type BracketKey } from "@/lib/bracket-pref";
 import { getParam, setParams } from "@/lib/url-state";
 import DataTable, { type Column } from "./DataTable";
+import PatchOnly from "./PatchOnly";
 import { champStats, livePlusStats, TIER_HELP, type PatchRow, type TierSplits } from "@/lib/tiers";
 import Skeleton from "@/components/Skeleton";
 import { FILTER_TAG_KINDS, ROW_TAG_KINDS, tagsByKind, tagStyle, type TagInfo } from "@/lib/tag-info";
@@ -476,14 +477,26 @@ export default function ChampionTiers({
                     {t(set.name)}
                   </label>
                   {[...list].reverse().map((p) => (
-                    <label key={p}>
-                      <input
-                        type="checkbox"
-                        checked={picked.has(p)}
-                        onChange={() => toggle(p)}
-                      />
-                      {patchName(p)}
-                    </label>
+                    <div key={p} className="patch-pick-one">
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={picked.has(p)}
+                          onChange={() => toggle(p)}
+                        />
+                        {patchName(p)}
+                      </label>
+                      {/* the live patch alone is the preset above, which pools the patch before */}
+                      {p !== live && (
+                        <PatchOnly
+                          patch={p}
+                          onPick={() => {
+                            preset([p]);
+                            closePick();
+                          }}
+                        />
+                      )}
+                    </div>
                   ))}
                 </div>
               ))}

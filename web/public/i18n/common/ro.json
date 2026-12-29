@@ -272,5 +272,7 @@
  "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Această pagină nu este salvată pe acest dispozitiv. Aceste pagini deschise recent funcționează și fără conexiune.",
  "Saved on this device": "Salvate pe acest dispozitiv",
  "Nothing saved yet. Pages you open while online are kept here.": "Nimic salvat încă. Paginile pe care le deschizi online sunt păstrate aici.",
- "Most picked augments": "Cele mai alese augmentări"
+ "Most picked augments": "Cele mai alese augmentări",
+ "Only": "Doar",
+ "Only patch {patch}": "Doar patch-ul {patch}"
 }
