@@ -538,6 +538,23 @@ describe("build engine", () => {
     try { expect(path(at([3153, 3008]))).toContain(3032); } finally { RULES.skippedRescore.on = true; }
   }, 60_000);
 
+  it("an item that grows while you hold it is planned no more after two finished Legendaries (firstBuys, GROW_BY)", async () => {
+    // Nico's Syndra game 2026-12-28: Rod of Ages planned as her 5th item at 17 minutes
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k2 = (await kindsJSON()) as Kinds;
+    const path = (champ: string, items: number[]) => plan({ champ: champs.find((c) => c.id === champ)!, kinds: k2, picks, fit,
+      game: { champ, items, enemies: [], gold: 500, level: 14, t: 900, dead: true }, taken: [] }).path.map((it) => ownedId(itemId(it.icon)));
+    for (const [champ, items] of [["Syndra", [6655, 3020, 4646, 4645]], ["Orianna", [6655, 3020, 4645]], ["Hwei", [6655, 3020, 4645]]] as [string, number[]][]) {
+      const p = path(champ, items);
+      expect(p.filter((i) => [3084, 3032, 6657, 6697].includes(i)), champ).toEqual([]);
+      expect(p, champ).toHaveLength(6);
+    }
+    // one you hold stays, and the rule is what took it out
+    expect(path("Syndra", [6657, 3020, 4646, 4645])).toContain(6657);
+    RULES.firstBuys.on = false;
+    try { expect(path("Syndra", [6655, 3020, 4646, 4645])).toContain(6657); } finally { RULES.firstBuys.on = true; }
+  }, 60_000);
+
   it("Next names the item you hold the most parts of (heldPartMost: Ashe's B.F. Sword + Cloak keep Infinity Edge)", async () => {
     // Nico's Ashe game 2026-12-24: buying Cloak of Agility (a part of Infinity Edge and Runaan's) flipped Next to Runaan's
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
@@ -561,7 +578,10 @@ describe("build engine", () => {
     const first = (items: number[]) => itemId(plan({ champ: champs.find((c) => c.id === "Yasuo")!, kinds: k2, picks: p0, fit: null,
       game: { champ: "Yasuo", items, level: 11, gold: 212, t: 714 }, taken: [] }).next[0].icon) % 10000;
     expect(first([3006, 1036, 1018])).toBe(3430);
-    expect(first([3006, 1036, 1036, 1018])).toBe(6333);
+    // (clearLeadBar off: since the 2026-12-28 stats Yasuo's Rite of Ruin clearly leads Death's Dance in real games, which
+    // keeps it Next over held parts; this test is about how the parts are counted)
+    RULES.clearLeadBar.on = false;
+    try { expect(first([3006, 1036, 1036, 1018])).toBe(6333); expect(first([3006, 1036, 1018])).toBe(3430); } finally { RULES.clearLeadBar.on = true; }
   }, 60_000);
 
   it("gold in hand for the next Legendary puts it before boots that are Next (goldOverBoots)", async () => {
@@ -1026,6 +1046,11 @@ describe("build engine", () => {
       laterSlots: [{ slot: 4, items: [item(3036)] }, { slot: 5, items: [item(3036), item(3302)] }, { slot: 6, items: [item(6333)] }] };
     const r = laterPicks(c, new Set(), itemRules(kinds));
     expect(r?.map((x) => itemId(x.it.icon))).toEqual([3036, 6333]);
+    // an item that's too late to grow gives way too, but not when that leaves the path an item short
+    const late = (i: number) => (id: number) => id === i;
+    const c2 = { ...c, laterSlots: [{ slot: 4, items: [item(3036), item(3072)] }, ...c.laterSlots!.slice(1)] };
+    expect(laterPicks(c2, new Set(), itemRules(kinds), late(3036))?.map((x) => itemId(x.it.icon))).not.toContain(3036);
+    expect(laterPicks(c, new Set(), itemRules(kinds), late(6333))?.map((x) => itemId(x.it.icon))).toEqual([3036, 6333]);
   });
 
   it("an augment never adds an item that doesn't fit the kit (kitFit, 2026-11-28 replay of every archived moment)", async () => {
@@ -2852,7 +2877,8 @@ describe("build engine", () => {
       let tab: ReturnType<typeof plan>;
       try { tab = plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [3081] }); } finally { RULES.augmentCloseCall.on = true; }
       if (!tab.rules.includes("destinySwitch")) bad.push(`${c.id}: no switch without augmentCloseCall`);
-      if (!(c.builds ?? []).some((b) => ids(b.items ?? []).every((i) => ids(tab.path).includes(i)))) bad.push(`${c.id}: path ${ids(tab.path)} is not a tab's core`);
+      // (boots aside: the boots rules pick them, Kog'Maw's Berserker's Greaves for the tab's Gluttonous Greaves on 2026-12-28)
+      if (!(c.builds ?? []).some((b) => ids(b.items ?? []).every((i) => k.boots.includes(i!) || ids(tab.path).includes(i)))) bad.push(`${c.id}: path ${ids(tab.path)} is not a tab's core`);
       // another legendary finished first: no switch
       const other = ids(c.items ?? []).find((i) => (k.recipes[i!]?.[1] ?? 0) >= 2000 && !k.boots.includes(i!) && ownedId(i!) !== d);
       if (other && plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [other] }, taken: [3081] }).rules.includes("destinySwitch")) bad.push(`${c.id}: switched after ${other}`);

@@ -93,6 +93,8 @@ export const HELD_OVER_BOOTS = 1600;
 export const HELD_LEAD = 400;
 /** skippedRescore: the Legendary slot from which a skipped item is scored again against that slot's options. */
 export const SKIPPED_RESCORE_SLOT = 4;
+/** firstBuys: with this many Legendaries finished, an unbought item that grows while you hold it is planned no more. */
+export const GROW_BY = 2;
 const CONSUMABLES = new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
 /** ADAPt: converts bonus AD into AP, so AD items can fit an AP build. */
 const ADAPT = 1205;
@@ -277,7 +279,7 @@ export const RULES: Record<string, Rule> = {
   kitHealers: { source: "assumption", on: true, why: "An enemy counts as a healer when they own a sustain item or their champion heals a lot by itself: median healing per minute in the owner archive (Match-v5 totalHeal, allies included) in the top fifth of champions (708+ per minute, 36 of 172: Sylas, Illaoi, Vladimir, Aatrox, Soraka...; research/antiheal/heal_profile.py -> web/src/data/heal-profile.json). With 2+ healers and no ally applying anti-heal often (an ally's Thornmail or Bramble Vest doesn't count, as counterInCore), the champion's own 'Vs healing' item becomes a real swap, and anti-heal parts go first on death (partPick). Nico decides (2026-12-06): 'Morgana build wasn't recommending anti-heal. Even though enemies technically didn't have specific healing augments, Sylas was frequently casting w with high ap to heal and illaoi was too'. The '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
   duoCover: { source: "data", on: true, why: "A teammate the owner plays with often counts as bringing anti-heal when their own games say they usually do on that champion (allies[].antiHealSoon, 50%+): Grievous Wounds doesn't stack, so a second source adds little, and the 'Vs healing' swap (kitHealers), the anti-heal core place (counterInCore) and the anti-heal part first on death (partPick) give way to it, as they do to an ally's anti-heal already bought. The app reads the chance from the owner's own archive on his PC (apps/desktop/tools/partner_habits.py, never published): champion base rate among everyone else, the teammate's champion-matched offset, then their own games on that champion. Held out (later half of 1,267 games, research/enemy-spikes): the two most frequent partners bring non-reactive anti-heal about 17 pts more often than others on the same champions; log loss 0.67 -> 0.49 and 0.57 -> 0.45; at 50%+ predicted, 67% actually built it (54 games). Nico 2026-12-10 approved duo-aware advice ('pick augments and items that work with your regular duo's champion and build')." },
   countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
-  firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
+  firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list. The same reason the other way (Nico's Syndra 2026-12-28: Rod of Ages planned 5th at 17 minutes): with GROW_BY finished Legendaries an unbought one is planned no more, unless a held augment calls for it. It leaves the later picks (laterPicks: the champion's best items whatever the slot), and one in the core gives its place to the best of that slot's options (laterSlots). Archive, all players, 1,470 games (research/hidden-issues/growing-items): named after two Legendaries, players buy it under 2% of the time (12-19% for the engine's other picks); bought 2nd or later it is -4.2 +- 1.9 win points vs the same champion's other buys at that stage and gold (588 buys, mostly Hubris: -9.4 +- 3.0; the other three -1.2 +- 2.4), while other items as rare in their slot cost nothing (+1.5 +- 1.5). Its replacements are about even (+1.7 +- 3.3)." },
   lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only \"players who take the augment buy it earlier\" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: \"void staff and ldr were recommended early or against teams with little resistances\"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
   penSecond: { source: "assumption", on: true, why: "A pen or shred item in the path takes the legendary slot the simulator clearly favours this game (Nico 2026-11-28: not only 2nd, 1st or 3rd depending on the game). Per champion and slot (1st to 6th; Nico 2026-11-28 'What about 5th and 6th?'; the planned 4th to 6th are the champion's most built other items of that damage type), the enemy resist from which it beats the core's planned item of the same damage type there (research/item-timing/pen_breakpoints.py, fixed dummy at the archive's median state per decision; a slot counts only when the item loses at that slot's typical resist, MR 36/44/54/64/73/82, armor 30/53/76/98/118/133). This game's resist at a slot = that slot's typical times how tanky the enemy is now (enemyStats: its resist over the rest of the game, over usual). Earlier than its place: the earliest slot it wins, only vs a team tankier than usual (the breakpoints cut). Later: when it loses where it is and wins at a later slot. Clear slot breakpoints (1st to 6th): Void Staff 43/36/23/19/14/4, Cryptbloom 38/39/23/6/9/2, Bloodletter's 0/2/0/3/1/1, Lord Dominik's 11/9/3/3/3/0, Mortal Reminder 10/8/7/4/4/1, Serylda's 8/5/9/5/1/0, Terminus 10/8/3/4/2/0, Black Cleaver 5/5/2/1/1/0. It never leaves the build: a pen item losing at every later slot keeps its place (the data's). An item that grows while held still goes first. Archive: within a slot players buy pen earlier vs more enemy resist (z +1.7 to +5.9), the same direction; they almost never buy it 1st or 2nd, so the slot itself is estimated. Nico approved 2026-11-27 (he chose it on the card)." },
   boughtFirst: { source: "game data", on: true, why: "The path shows what you bought first, in inventory order, then the rest in Next's order, so an item bought early shows where you bought it (Nico 2026-11-27)." },
@@ -2373,11 +2375,11 @@ export function pickBuild(base0: Named[], picks: Picks | null, k: Kinds | null, 
  * One pick per 4th/5th/6th item slot: an owned item from the slot's list, else the site's "full" path pick, else the
  * slot's first item, never one that clashes with the core or an earlier pick. Null without slot data.
  */
-export function laterPicks(champ: OverlayChamp | undefined, owned: Set<number>, rules: ItemRules): { slot: number; it: Named; alts: Named[] }[] | null {
+export function laterPicks(champ: OverlayChamp | undefined, owned: Set<number>, rules: ItemRules, tooLate?: (id: number) => boolean): { slot: number; it: Named; alts: Named[] }[] | null {
   const slots = champ?.laterSlots;
   if (!slots?.length) return null;
   const used = (champ?.items ?? []).map((it) => itemId(it.icon));
-  const ok = (id: number) => !used.includes(id) && !used.some((u) => rules.clash(u, id));
+  const ok = (id: number) => !used.includes(id) && !tooLate?.(id) && !used.some((u) => rules.clash(u, id));
   const fullRest = (champ?.full ?? []).filter((it) => it?.icon && !used.includes(itemId(it.icon)));
   // Six items in all, boots included, as on the site's card (lib/card-score.ts fullPicks).
   const room = Math.max(0, 6 - (champ?.items ?? []).length);
@@ -2399,6 +2401,11 @@ export function laterPicks(champ: OverlayChamp | undefined, owned: Set<number>, 
     if (!it) continue;
     used.push(itemId(it.icon));
     out.push({ slot: s.slot, it, alts: free.filter((x) => x !== it).slice(0, 2) });
+  }
+  // nothing else left to give: a late item beats a path one item short
+  if (tooLate && out.length < room) {
+    const all = laterPicks(champ, owned, rules);
+    if (all && all.length > out.length) return all;
   }
   return out.length ? out : null;
 }
@@ -3204,7 +3211,11 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const champ: OverlayChamp | undefined = sealed && champ4 && lists4.some(ultGated) ? withoutGated(champ4, ultGated, rules) : champ4;
   if (champ !== champ4) appliedDead();
   const bootIds = new Set(k?.boots ?? []);
-  let slotRows = laterPicks(champ, owned, rules);
+  // an unbought item that grows while you hold it is planned no more once you own GROW_BY finished Legendaries (firstBuys'
+  // rule text): not as a later pick here, and a core one gives its slot to that slot's options (at skippedRescore below)
+  const lateToGrow = RULES.firstBuys.on && !!k && [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(i)).length >= GROW_BY;
+  const growLate = (id: number) => lateToGrow && !owned.has(id) && FIRST_BUYS.has(ownedId(id));
+  let slotRows = laterPicks(champ, owned, rules, growLate);
   if (slotRows && RULES.itemLimits.on) applied("itemLimits");
   // Off the path (ownedReplan): off-path items of the other damage type than the path, plus augments that point to that
   // type, outnumbering the path items you own, switch what's left to the style build that holds the most of what you own.
@@ -4159,13 +4170,21 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // skippedRescore (rule text): the path's first Legendary, skipped, that would land 4th or later is scored again against that slot's options
     if (RULES.skippedRescore.on && k && champ) {
       const ds = (it: Named) => itemScore(game.champ, ownedId(itemId(it.icon)))?.score ?? -Infinity;
-      for (const it of skipped) {
-        // the path's first Legendary only (what the archive measured), never one a held augment calls for
-        if (bootIds.has(itemId(it.icon)) || nonBoot.indexOf(it) !== 0 || augPulled(itemId(it.icon))) continue;
+      // ... and so is an item that grows while you hold it once it's late for it (growLate), wherever it sits in the path
+      const tooLate = (it: Named) => growLate(itemId(it.icon));
+      for (const it of [...skipped, ...next.filter((x) => !skipped.includes(x) && tooLate(x))]) {
+        // else the path's first Legendary only (what the archive measured); never one a held augment calls for
+        const late = tooLate(it);
+        if (bootIds.has(itemId(it.icon)) || (nonBoot.indexOf(it) !== 0 && !late) || augPulled(itemId(it.icon))) continue;
+        // ... nor one an augment put in the build (holderItems, augmentRush, converterItems)
+        if ([...rushed, ...converted, ...adopted].some((r) => r.item === it)) continue;
         // its slot counts every finished Legendary you own (a first buy or the Weapon of Destiny item still fills a slot)
         const slot = finished + next.filter((x) => !bootIds.has(itemId(x.icon))).indexOf(it) + 1;
-        if (slot < SKIPPED_RESCORE_SLOT) continue;
-        const row = (champ.laterSlots ?? []).filter((r) => r.slot <= slot).sort((x, y) => y.slot - x.slot)[0]?.items ?? [];
+        if (slot < SKIPPED_RESCORE_SLOT && !late) continue;
+        const rows = champ.laterSlots ?? [];
+        // (the rows start at the 4th slot: a growing item given up as a 3rd takes that one)
+        const row = (rows.filter((r) => r.slot <= slot).sort((x, y) => y.slot - x.slot)[0]
+          ?? (late ? [...rows].sort((x, y) => x.slot - y.slot)[0] : undefined))?.items ?? [];
         const inBuild = build.map((x) => ownedId(itemId(x.icon)));
         const self = ownedId(itemId(it.icon));
         // never a crit item the crit rules swap out past 100% crit (critBlocked), and never one of the other damage type
@@ -4182,11 +4201,11 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
             && !critBlocked(id) && !(commit && pureOf(id) && pureOf(id) !== commit)
             && ![...owned, ...inBuild].some((x) => x !== id && x !== self && rules.clash(x, id));
         };
-        const best = row.filter(fits).sort((x, y) => ds(y) - ds(x))[0];
-        if (best && ds(best) > ds(it)) {
+        const best = row.filter((o) => fits(o) && !(late && tooLate(o))).sort((x, y) => ds(y) - ds(x))[0];
+        if (best && (late || ds(best) > ds(it))) {
           build[build.indexOf(it)] = best;
           next[next.indexOf(it)] = best;
-          applied("skippedRescore");
+          applied(late ? "firstBuys" : "skippedRescore");
         }
       }
     }

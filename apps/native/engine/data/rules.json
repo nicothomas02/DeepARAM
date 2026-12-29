@@ -827,7 +827,7 @@
  "firstBuys": {
   "source": "game data",
   "on": true,
-  "why": "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list."
+  "why": "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list. The same reason the other way (Nico's Syndra 2026-12-28: Rod of Ages planned 5th at 17 minutes): with GROW_BY finished Legendaries an unbought one is planned no more, unless a held augment calls for it. It leaves the later picks (laterPicks: the champion's best items whatever the slot), and one in the core gives its place to the best of that slot's options (laterSlots). Archive, all players, 1,470 games (research/hidden-issues/growing-items): named after two Legendaries, players buy it under 2% of the time (12-19% for the engine's other picks); bought 2nd or later it is -4.2 +- 1.9 win points vs the same champion's other buys at that stage and gold (588 buys, mostly Hubris: -9.4 +- 3.0; the other three -1.2 +- 2.4), while other items as rare in their slot cost nothing (+1.5 +- 1.5). Its replacements are about even (+1.7 +- 3.3)."
  },
  "lateBuys": {
   "source": "game data",

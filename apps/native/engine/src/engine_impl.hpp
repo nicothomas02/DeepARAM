@@ -68,6 +68,8 @@ inline constexpr double HELD_OVER_BOOTS = 1600;
 inline constexpr double HELD_LEAD = 400;
 /** skippedRescore: the Legendary slot from which a skipped first item is scored again (as plan SKIPPED_RESCORE_SLOT). */
 inline constexpr double SKIPPED_RESCORE_SLOT = 4;
+/** firstBuys: with this many Legendaries finished, an unbought item that grows while held is planned no more (as plan GROW_BY). */
+inline constexpr double GROW_BY = 2;
 
 /** keyIn: the key of `obj` equal to `champ` ignoring case; undefined (nullopt) when obj or champ is missing/empty. */
 std::optional<std::string> key_in(const Val& obj, std::string_view champ);
@@ -301,7 +303,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
                const ItemRules& rules, const Val& forced = nullptr, const Val& base_style = nullptr, const Val& bought = Val(),
                const NumSet& planned = NumSet());
 /** laterPicks(): [{slot, it, alts}] or null. */
-Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules);
+Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules, const std::function<bool(double)>& too_late = {});
 Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, const std::string& champ = "", bool anti_heal = false,
             const Ids* held = nullptr);
 std::string skill_up(const Val& order, const Val& pts, double level, const Ids& taken, const std::string& champ, double e_cap = 5,

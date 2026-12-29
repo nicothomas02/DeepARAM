@@ -1570,7 +1570,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
   return out;
 }
 
-Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules) {
+Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules, const std::function<bool(double)>& too_late) {
   const Val slots = champ.get("laterSlots");
   if (!slots.get("length").truthy()) return Val(nullptr);
   const Val c_items = arr_or_empty(champ.get("items"));
@@ -1578,6 +1578,7 @@ Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules) 
   for (const auto& it : c_items.items()) used.push_back(item_id(it.get("icon")));
   auto ok = [&](double id) {
     if (includes(used, id)) return false;
+    if (too_late && too_late(id)) return false;
     for (double u : used) if (rules.clash(u, id)) return false;
     return true;
   };
@@ -1617,6 +1618,11 @@ Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules) 
     js::Arr alts;
     for (const auto& x : free) if (!js::strict_eq(x, it) && alts.size() < 2) alts.push_back(x);
     out.push_back(Val::obj({{"slot", s.get("slot")}, {"it", it}, {"alts", Val(std::move(alts))}}));
+  }
+  // nothing else left to give: a late item beats a path one item short
+  if (too_late && static_cast<double>(out.size()) < room) {
+    const Val all = later_picks(champ, owned, rules);
+    if (all.truthy() && all.items().size() > out.size()) return all;
   }
   return out.empty() ? Val(nullptr) : Val(std::move(out));
 }

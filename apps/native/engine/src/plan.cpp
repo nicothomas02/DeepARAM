@@ -595,6 +595,8 @@ struct PlanRun {
   void applied_dead() {
     for (const auto& kv : dead) applied(kv.second);
   }
+  bool lateToGrow = false;  // firstBuys: GROW_BY Legendaries finished
+  bool grow_late(double id) const { return lateToGrow && !owned.has(id) && FIRST_BUYS.has(owned_id(id)); }
   bool ult_gated(const Val& it) const {
     return sealed && it.get("icon").truthy() && !owned.has(iid(it)) && dead_kind(tags_of(it));
   }
@@ -1096,7 +1098,13 @@ void PlanRun::setup() {
   champ = sealed && champ4.truthy() && anyGated ? without_gated(champ4, [this](const Val& it) { return ult_gated(it); }, rules) : champ4;
   if (!same(champ, champ4)) applied_dead();
   bootIds = NumSet(ids(k.get("boots")));
-  slotRows = later_picks(champ, owned, rules);
+  // an unbought item that grows while you hold it is planned no more once you own GROW_BY finished Legendaries
+  if (rule("firstBuys") && k.truthy()) {
+    double fin = 0;
+    for (double i : owned.list()) if (cost(i) >= 2000 && !bootIds.has(i)) fin++;
+    lateToGrow = fin >= GROW_BY;
+  }
+  slotRows = later_picks(champ, owned, rules, [this](double id) { return grow_late(id); });
   if (slotRows.truthy() && rule("itemLimits")) applied("itemLimits");
 }
 
@@ -2685,18 +2693,36 @@ void PlanRun::next_order() {
     // against that slot's options
     if (rule("skippedRescore") && k.truthy() && champ.truthy()) {
       auto ds = [&](const Val& it) { const auto r = item_score(gchamp, owned_id(iid(it))); return r ? r->first : -INF; };
-      for (const Val& it : skipped) {
-        if (bootIds.has(iid(it)) || ref_index(nonBoot, it) != 0 || aug_pulled(iid(it))) continue;
+      // ... and so is an item that grows while you hold it once it's late for it (growLate), wherever it sits in the path
+      Arr rescore = skipped;
+      for (const Val& x : next) if (!ref_in(skipped, x) && grow_late(iid(x))) rescore.push_back(x);
+      for (const Val& it : rescore) {
+        const bool late = grow_late(iid(it));
+        if (bootIds.has(iid(it)) || (ref_index(nonBoot, it) != 0 && !late) || aug_pulled(iid(it))) continue;
+        // ... nor one an augment put in the build (holderItems, augmentRush, converterItems)
+        bool byAug = false;
+        for (const auto& r : rushed) if (same(r.item, it)) byAug = true;
+        for (const auto& r : converted) if (same(r.item, it)) byAug = true;
+        for (const auto& r : adopted) if (same(r.item, it)) byAug = true;
+        if (byAug) continue;
         Arr nb;
         for (const Val& x : next) if (!bootIds.has(iid(x))) nb.push_back(x);
         // its slot counts every finished Legendary you own (a first buy or the Weapon of Destiny item still fills a slot)
         const double slot = finished + ref_index(nb, it) + 1;
-        if (slot < SKIPPED_RESCORE_SLOT) continue;
+        if (slot < SKIPPED_RESCORE_SLOT && !late) continue;
         Val row;
         double rowSlot = -INF;
         for (const Val& r : each(js::coalesce(champ.get("laterSlots"), Val::arr()))) {
           const double sl = r.get("slot").num_or(-INF);
           if (sl <= slot && sl > rowSlot) { rowSlot = sl; row = r; }
+        }
+        // (the rows start at the 4th slot: a growing item given up as a 3rd takes that one)
+        if (rowSlot == -INF && late) {
+          double lo = INF;
+          for (const Val& r : each(js::coalesce(champ.get("laterSlots"), Val::arr()))) {
+            const double sl = r.get("slot").num_or(INF);
+            if (sl < lo) { lo = sl; row = r; }
+          }
         }
         Ids inBuild;
         for (const Val& x : build) inBuild.push_back(owned_id(iid(x)));
@@ -2722,7 +2748,7 @@ void PlanRun::next_order() {
         for (const Val& o : each(js::coalesce(row.get("items"), Val::arr()))) {
           const double id = owned_id(iid(o));
           if (owned.has(id) || std::find(inBuild.begin(), inBuild.end(), id) != inBuild.end() || bootIds.has(id) || cost(id) < 2000) continue;
-          if (crit_blocked(id)) continue;
+          if (crit_blocked(id) || (late && grow_late(iid(o)))) continue;
           if (!commit.empty() && !pure(id).empty() && pure(id) != commit) continue;
           bool cl = false;
           for (double x : owned.list()) if (x != id && x != self && rules.clash(x, id)) cl = true;
@@ -2731,11 +2757,11 @@ void PlanRun::next_order() {
           const double d = ds(o);
           if (best.is_null() || d > bestDs) { best = o; bestDs = d; }
         }
-        if (!best.is_null() && bestDs > ds(it)) {
+        if (!best.is_null() && (late || bestDs > ds(it))) {
           const double bi = ref_index(build, it), ni = ref_index(next, it);
           if (bi >= 0) build[static_cast<size_t>(bi)] = best;
           if (ni >= 0) next[static_cast<size_t>(ni)] = best;
-          applied("skippedRescore");
+          applied(late ? "firstBuys" : "skippedRescore");
         }
       }
     }
