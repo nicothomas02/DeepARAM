@@ -1014,6 +1014,7 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         if sheet.is_some() {
             s.sheet_for = Some(sheet_for);
         }
+        let look_busy = s.ticks % 5 == 0;
         drop(s);
         if let Some(sheet) = sheet {
             input_log(app, serde_json::json!({"now": now, "sheet": sheet}));
@@ -1028,6 +1029,13 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         let (n, total, longest) = augscan::copies();
         if n > 0 {
             line["copies"] = serde_json::json!([n, total as f64 / 1000.0, longest as f64 / 1000.0]);
+        }
+        // every fifth tick (about 10 s): what kept the processor busy since the last look, to trace a stutter: [the
+        // whole PC in %, [program, % of the PC, page reads from disk]...]
+        if look_busy && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b)) {
+            if let Some((total, top)) = crate::procs::busy() {
+                line["busy"] = serde_json::json!([total, top]);
+            }
         }
         input_log(app, line);
     }
