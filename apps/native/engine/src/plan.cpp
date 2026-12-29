@@ -2755,9 +2755,9 @@ void PlanRun::next_order() {
           for (double x : inBuild) if (x != id && x != self && rules.clash(x, id)) cl = true;
           if (cl) continue;
           const double d = ds(o);
-          if (best.is_null() || d > bestDs) { best = o; bestDs = d; }
+          if (best.nullish() || d > bestDs) { best = o; bestDs = d; }
         }
-        if (!best.is_null() && (late || bestDs > ds(it))) {
+        if (!best.nullish() && (late || bestDs > ds(it))) {
           const double bi = ref_index(build, it), ni = ref_index(next, it);
           if (bi >= 0) build[static_cast<size_t>(bi)] = best;
           if (ni >= 0) next[static_cast<size_t>(ni)] = best;

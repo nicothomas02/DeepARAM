@@ -577,11 +577,15 @@ describe("build engine", () => {
     const k2 = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const first = (items: number[]) => itemId(plan({ champ: champs.find((c) => c.id === "Yasuo")!, kinds: k2, picks: p0, fit: null,
       game: { champ: "Yasuo", items, level: 11, gold: 212, t: 714 }, taken: [] }).next[0].icon) % 10000;
-    expect(first([3006, 1036, 1018])).toBe(3430);
-    // (clearLeadBar off: since the 2026-12-28 stats Yasuo's Rite of Ruin clearly leads Death's Dance in real games, which
-    // keeps it Next over held parts; this test is about how the parts are counted)
+    // the part counting itself: from the 2026-12-28 data Rite of Ruin clearly leads Death's Dance on Yasuo's real games
+    // and stays Next whatever parts he holds (clearLeadBar, tested on its own)
     RULES.clearLeadBar.on = false;
-    try { expect(first([3006, 1036, 1036, 1018])).toBe(6333); expect(first([3006, 1036, 1018])).toBe(3430); } finally { RULES.clearLeadBar.on = true; }
+    try {
+      expect(first([3006, 1036, 1018])).toBe(3430);
+      expect(first([3006, 1036, 1036, 1018])).toBe(6333);
+      RULES.heldPartMost.on = false;
+      expect(first([3006, 1036, 1036, 1018])).toBe(3430);
+    } finally { RULES.clearLeadBar.on = true; RULES.heldPartMost.on = true; }
   }, 60_000);
 
   it("gold in hand for the next Legendary puts it before boots that are Next (goldOverBoots)", async () => {
@@ -2872,13 +2876,14 @@ describe("build engine", () => {
       if (typeOf(ids(p.path).map((i) => ownedId(i!))) !== pure(d)) bad.push(`${c.id}: path ${ids(p.path)} not ${pure(d)}`);
       // the path is one of the champion's own style tabs, before augmentCloseCall trades a core item for one that does
       // better with a held augment (its own test above): Miss Fortune's AP tab, Rabadon's for Banshee's Veil with
-      // Weapon of Destiny from the 2026-12-26 data
+      // Weapon of Destiny from the 2026-12-26 data. Also before holderStyle fits the build to what the augment's holders
+      // buy (tested on its own): Kog'Maw's on-hit tab from the 2026-12-28 data, Berserker's for Gluttonous Greaves
       RULES.augmentCloseCall.on = false;
+      RULES.holderStyle.on = false;
       let tab: ReturnType<typeof plan>;
-      try { tab = plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [3081] }); } finally { RULES.augmentCloseCall.on = true; }
-      if (!tab.rules.includes("destinySwitch")) bad.push(`${c.id}: no switch without augmentCloseCall`);
-      // (boots aside: the boots rules pick them, Kog'Maw's Berserker's Greaves for the tab's Gluttonous Greaves on 2026-12-28)
-      if (!(c.builds ?? []).some((b) => ids(b.items ?? []).every((i) => k.boots.includes(i!) || ids(tab.path).includes(i)))) bad.push(`${c.id}: path ${ids(tab.path)} is not a tab's core`);
+      try { tab = plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [] }, taken: [3081] }); } finally { RULES.augmentCloseCall.on = true; RULES.holderStyle.on = true; }
+      if (!tab.rules.includes("destinySwitch")) bad.push(`${c.id}: no switch without augmentCloseCall and holderStyle`);
+      if (!(c.builds ?? []).some((b) => ids(b.items ?? []).every((i) => ids(tab.path).includes(i)))) bad.push(`${c.id}: path ${ids(tab.path)} is not a tab's core`);
       // another legendary finished first: no switch
       const other = ids(c.items ?? []).find((i) => (k.recipes[i!]?.[1] ?? 0) >= 2000 && !k.boots.includes(i!) && ownedId(i!) !== d);
       if (other && plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: c.id, items: [other] }, taken: [3081] }).rules.includes("destinySwitch")) bad.push(`${c.id}: switched after ${other}`);
