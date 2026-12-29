@@ -121,3 +121,196 @@ fn end(exe: &str, path: &std::path::Path) {
 
 #[cfg(not(windows))]
 pub fn start_reader() {}
+
+/// One program at one moment: its process id, start time, processor time so far (both in 100 ns), page reads from disk
+/// so far, and name.
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(not(windows), allow(dead_code))]
+struct Load {
+    id: u32,
+    born: i64,
+    cpu: i64,
+    faults: u32,
+    name: String,
+}
+
+/// The whole PC's processor use in percent, then its busiest programs: (name, percent of the whole PC, page reads from
+/// disk).
+pub type Busy = (f64, Vec<(String, f64, u32)>);
+
+/// The programs that used the most processor between two looks, `secs` apart on `cores` cores: the whole PC's load in
+/// percent, then up to four programs as (name, percent of the whole PC, page reads from disk), busiest first, from 1%
+/// up. A program that started in between counts from its start; programs sharing a name are added up.
+#[cfg_attr(not(windows), allow(dead_code))]
+fn busiest(before: &[Load], after: &[Load], secs: f64, cores: usize) -> Busy {
+    let old: std::collections::HashMap<(u32, i64), &Load> = before.iter().map(|l| ((l.id, l.born), l)).collect();
+    let mut by_name: std::collections::HashMap<&str, (i64, u32)> = std::collections::HashMap::new();
+    // id 0 is Windows' idle time, not a program
+    for l in after.iter().filter(|l| l.id != 0) {
+        let (cpu, faults) = old.get(&(l.id, l.born)).map_or((0, 0), |o| (o.cpu, o.faults));
+        let sum = by_name.entry(&l.name).or_default();
+        sum.0 += (l.cpu - cpu).max(0);
+        sum.1 = sum.1.saturating_add(l.faults.wrapping_sub(faults));
+    }
+    let share = |cpu: i64| (cpu as f64 / 1e5 / secs / cores.max(1) as f64 * 10.0).round() / 10.0;
+    let total = share(by_name.values().map(|v| v.0).sum());
+    let mut top: Vec<_> = by_name.into_iter().map(|(n, (cpu, f))| (n.to_owned(), share(cpu), f)).collect();
+    top.retain(|t| t.1 >= 1.0);
+    top.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    top.truncate(4);
+    (total, top)
+}
+
+/// What kept the processor busy since the last call, for the owner's in-game log (Nico 2026-12-28: "Game stuttering.
+/// Could it be DeepARAM?": the log had no way to tell this app from Windows Defender or anything else). One question
+/// to Windows, the one Task Manager asks: names and counters only, no program is opened. None on the first call of a
+/// game, and when Windows gave no answer.
+#[cfg(windows)]
+pub fn busy() -> Option<Busy> {
+    use std::{sync::Mutex, time::Instant};
+    static LAST: Mutex<Option<(Instant, Vec<Load>)>> = Mutex::new(None);
+    let now = loads()?;
+    let at = Instant::now();
+    let before = LAST.lock().unwrap().replace((at, now.clone()));
+    let (was, old) = before?;
+    let secs = at.duration_since(was).as_secs_f64();
+    // a look from before the game says nothing about it
+    if !(1.0..60.0).contains(&secs) {
+        return None;
+    }
+    Some(busiest(&old, &now, secs, std::thread::available_parallelism().map_or(1, usize::from)))
+}
+
+#[cfg(not(windows))]
+pub fn busy() -> Option<Busy> {
+    None
+}
+
+/// Every running program's counters.
+#[cfg(windows)]
+fn loads() -> Option<Vec<Load>> {
+    use windows::Wdk::System::SystemInformation::{NtQuerySystemInformation, SystemProcessInformation};
+    // u64s, so the records in it are aligned
+    let mut buf = vec![0u64; 128 * 1024];
+    for _ in 0..4 {
+        let size = buf.len() * 8;
+        let mut need = 0u32;
+        let got = unsafe {
+            NtQuerySystemInformation(SystemProcessInformation, buf.as_mut_ptr().cast(), size as u32, &mut need)
+        };
+        if got.is_ok() {
+            let bytes = unsafe { std::slice::from_raw_parts(buf.as_ptr().cast::<u8>(), size) };
+            return Some(records(bytes));
+        }
+        // too small: what it asked for and some room, as programs start in between
+        if need as usize <= size {
+            return None;
+        }
+        buf = vec![0u64; need as usize / 8 + 8 * 1024];
+    }
+    None
+}
+
+/// Windows' list of programs (SYSTEM_PROCESS_INFORMATION records, each saying how far the next one is), 64-bit layout.
+/// The name's address points into the same list; one that doesn't is left empty.
+#[cfg_attr(not(windows), allow(dead_code))]
+fn records(b: &[u8]) -> Vec<Load> {
+    fn take<const N: usize>(b: &[u8], at: usize) -> Option<[u8; N]> {
+        b.get(at..at.checked_add(N)?)?.try_into().ok()
+    }
+    let one = |at: usize| -> Option<(usize, Load)> {
+        let next = u32::from_le_bytes(take(b, at)?) as usize;
+        let long = |o: usize| Some(i64::from_le_bytes(take(b, at + o)?));
+        let len = usize::from(u16::from_le_bytes(take(b, at + 56)?));
+        let name = (long(64)? as usize)
+            .checked_sub(b.as_ptr() as usize)
+            .and_then(|s| b.get(s..s.checked_add(len)?))
+            .map(|n| n.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).collect::<Vec<_>>())
+            .map_or(String::new(), |n| String::from_utf16_lossy(&n));
+        let load = Load {
+            id: long(80)? as u32,
+            born: long(32)?,
+            cpu: long(40)?.saturating_add(long(48)?),
+            faults: u32::from_le_bytes(take(b, at + 16)?),
+            name,
+        };
+        Some((next, load))
+    };
+    let (mut out, mut at) = (Vec::new(), 0);
+    while let Some((next, load)) = one(at) {
+        out.push(load);
+        if next == 0 {
+            break;
+        }
+        at += next;
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn load(id: u32, born: i64, cpu_ms: i64, faults: u32, name: &str) -> Load {
+        Load { id, born, cpu: cpu_ms * 10_000, faults, name: name.into() }
+    }
+
+    #[test]
+    fn the_busiest_programs_come_first() {
+        let before = [load(0, 0, 0, 0, ""), load(5, 1, 1000, 10, "League of Legends.exe"), load(6, 1, 0, 0, "a.exe")];
+        let after = [
+            load(0, 0, 70_000, 0, ""),
+            load(5, 1, 11_000, 14, "League of Legends.exe"),
+            // same id, another program: counted from its start
+            load(6, 2, 2_000, 3, "MsMpEng.exe"),
+            load(7, 3, 3_000, 0, "msedgewebview2.exe"),
+            load(8, 3, 1_000, 0, "msedgewebview2.exe"),
+            load(9, 3, 100, 0, "quiet.exe"),
+        ];
+        // 10 s on 8 cores: 80 s of processor time
+        let (total, top) = busiest(&before, &after, 10.0, 8);
+        assert_eq!(total, 20.1);
+        assert_eq!(
+            top,
+            vec![
+                ("League of Legends.exe".to_string(), 12.5, 4),
+                ("msedgewebview2.exe".to_string(), 5.0, 0),
+                ("MsMpEng.exe".to_string(), 2.5, 3),
+            ]
+        );
+    }
+
+    #[test]
+    fn reads_windows_list_of_programs() {
+        let mut buf = vec![0u64; 64];
+        let base = buf.as_ptr() as u64;
+        let b = unsafe { std::slice::from_raw_parts_mut(buf.as_mut_ptr().cast::<u8>(), 512) };
+        let mut put = |at: usize, v: &[u8]| b[at..at + v.len()].copy_from_slice(v);
+        put(0, &256u32.to_le_bytes());
+        put(256 + 16, &9u32.to_le_bytes());
+        put(256 + 32, &77i64.to_le_bytes());
+        put(256 + 40, &100i64.to_le_bytes());
+        put(256 + 48, &50i64.to_le_bytes());
+        put(256 + 56, &10u16.to_le_bytes());
+        put(256 + 64, &(base + 400).to_le_bytes());
+        put(256 + 80, &1234u64.to_le_bytes());
+        for (k, c) in "a.exe".encode_utf16().enumerate() {
+            put(400 + 2 * k, &c.to_le_bytes());
+        }
+        let got = records(b);
+        assert_eq!(got.len(), 2);
+        assert_eq!(got[0].name, "");
+        assert_eq!(got[1], Load { id: 1234, born: 77, cpu: 150, faults: 9, name: "a.exe".into() });
+        // cut off mid-record: what fits, no panic
+        assert_eq!(records(&b[..300]).len(), 1);
+    }
+
+    /// The real list on the machine that runs the tests: this test itself is in it, with a name and a start time.
+    #[cfg(windows)]
+    #[test]
+    fn windows_answers() {
+        let all = loads().expect("a list");
+        let me = all.iter().find(|l| l.id == std::process::id()).expect("this program");
+        assert!(me.name.to_lowercase().ends_with(".exe") && me.born > 0, "{me:?}");
+    }
+}
