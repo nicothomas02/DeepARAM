@@ -15,12 +15,24 @@ export default function HeadlinersPanel({ views }: { views: HeadlinerView[] }) {
   const [opened, setOpened] = useState<Set<string>>(new Set());
   useEffect(() => {
     const sync = () => {
-      const want = getParam("tab");
-      setView(views.some((v) => v.id === want) ? want! : views[0]?.id);
+      const want = getParam("tab")?.toLowerCase();
+      const hit = views.find((v) => v.id === want);
+      // Another tab is open: keep the view as it was. "headliners" is the first view, as a fresh load opens it.
+      if (hit) setView(hit.id);
+      else if (!want || want === "headliners") setView(views[0]?.id);
     };
     sync();
     window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
+    // Coming back to this tab from another one (setParams' event) or by a link to one of its views (SubTabs' UrlTab):
+    // HEARTSTEEL stayed open under a ?tab=headliners address, so a copied link opened another list (walkthrough
+    // 2026-12-29).
+    window.addEventListener("deeparam-url", sync);
+    window.addEventListener("deeparam-tab-url", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("deeparam-url", sync);
+      window.removeEventListener("deeparam-tab-url", sync);
+    };
   }, [views]);
   useEffect(() => {
     if (view) setOpened((o) => (o.has(view) ? o : new Set(o).add(view)));

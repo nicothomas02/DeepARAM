@@ -105,7 +105,7 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
   const championColumns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion" },
     { key: "items", label: t("Best items with it"), format: "items", iconKey: "icons", hrefKey: "hrefs", sortable: false },
-    { key: "share", label: t("Share of its games"), format: "pct", hint: t("This champion's share of the augment's games, among the champions checked.") },
+    { key: "share", label: t("Share of its games"), format: "pct", phone: "hide", hint: t("This champion's share of the augment's games, among the champions checked.") },
   ];
   const championRows: Row[] = useMemo(
     () =>

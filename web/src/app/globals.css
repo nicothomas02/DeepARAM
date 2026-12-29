@@ -1735,6 +1735,10 @@ html[data-device="mobile"] .data-table th {
     padding-inline: 0.3rem;
   }
 
+  .data-table.fit > .table-scroll .ph-last {
+    padding-right: 0.8rem;
+  }
+
   .data-table.fit > .table-scroll th {
     font-size: 0.875rem;
     line-height: 1.2;
@@ -5740,6 +5744,8 @@ html[data-motion="reduce"] .app-stats-wall a { transition: none; }
 
 /* Item page: simulated damage */
 .item-sim { margin-top: 1.5rem; }
+/* Item pages: How it does and Built most by sat flush under the card before them. */
+.card + .item-card { margin-top: 1.5rem; }
 .item-sim .stat-row { margin-top: 0.25rem; margin-bottom: 0.75rem; }
 .item-sim .rank-v { white-space: nowrap; }
 /* The two numbers size to their text, so "+13.8% damage" never runs into "1,024 DPS" at 373px (2026-12-05). */
@@ -6210,6 +6216,7 @@ html[data-patch-new] .chip[data-dir="up"]::after {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  margin-top: 0.6rem;
 }
 .item-tag:disabled {
   opacity: 0.35;
@@ -8427,6 +8434,18 @@ html[data-touch-tip] [data-tip]::after {
     max-width: calc(100% - 1.75rem);
     vertical-align: middle;
   }
+}
+
+/* The switch sat flush against the filters or search box under it. */
+.seg.champ-view {
+  margin-bottom: 0.75rem;
+}
+
+/* A long ability name wraps, so the table fits its width (Pentakill's Games and Close call ran off a 1280px screen). */
+.data-table .ability-cell .nm {
+  display: inline-block;
+  max-width: 11rem;
+  white-space: normal;
 }
 
 /* Headliners/Champions view switch on narrow phones: one line per pill ("Weapon of Destiny" wrapped at 373px);

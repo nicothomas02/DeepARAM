@@ -236,7 +236,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         </section>
       )}
       {est && (
-        <section className="card" data-accent="gold">
+        <section className="card item-card" data-accent="gold">
           <div className="card-head">
             <h2>
               <T ns="items">How it does</T>
@@ -298,7 +298,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         </section>
       )}
       {i.builders.length > 0 && (
-        <section className="card" data-accent="tier">
+        <section className="card item-card" data-accent="tier">
           <div className="card-head">
             <h2>
               <T ns="items">Built most by</T>

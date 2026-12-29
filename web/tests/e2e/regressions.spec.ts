@@ -1143,3 +1143,45 @@ test("Simulator team page: type to pick a build's items and augments", async ({ 
   await aug.fill("zzq");
   await expect(opts(aug)).toHaveText(["No augment matches"]);
 });
+
+// 2026-12-29 (site check): leaving Headliners on HEARTSTEEL and coming back kept HEARTSTEEL open under a
+// ?tab=headliners address, so a copied link opened another list; its tables also ran past their own edges.
+test("Headliners and Augment items: the open view matches the address and tables fit", async ({ page }) => {
+  const overflow = (panel: string) =>
+    page.locator(`${panel} .table-scroll:visible`).first().evaluate((e) => {
+      const edge = e.getBoundingClientRect().right;
+      const badges = [...e.querySelectorAll(".ds-tier")].slice(0, 5).map((b) => b.getBoundingClientRect().right - edge);
+      return Math.max(e.scrollWidth - e.clientWidth, ...badges.map(Math.ceil));
+    });
+  const pressed = page.locator("#panel-headliners .champ-view [aria-pressed=true]");
+  await page.goto("/tier-list?tab=PENTAKILL");
+  await expect(pressed).toHaveText("Pentakill");
+  await expect(page.locator("#panel-headliners .ds-tier:visible").first()).toBeVisible();
+  expect(await overflow("#panel-headliners")).toBeLessThanOrEqual(0);
+  // the switch keeps some room above what follows it
+  const gap = await page.locator("#panel-headliners .champ-view").evaluate((e) => parseFloat(getComputedStyle(e).marginBottom));
+  expect(gap).toBeGreaterThan(4);
+  await page.locator("#tab-augment-items").click();
+  await expect(page.locator("#panel-augment-items .ds-tier:visible").first()).toBeVisible();
+  expect(await overflow("#panel-augment-items")).toBeLessThanOrEqual(0);
+  await page.locator("#panel-augment-items").getByRole("button", { name: "By champion" }).click();
+  await expect(page.locator("#panel-augment-items .item-set:visible").first()).toBeVisible();
+  expect(await overflow("#panel-augment-items")).toBeLessThanOrEqual(0);
+  await page.locator("#tab-headliners").click();
+  await expect(page).toHaveURL(/tab=headliners/);
+  await expect(pressed).toHaveText("Weapon of Destiny");
+  await page.goBack();
+  await page.goBack();
+  await expect(pressed).toHaveText("Pentakill");
+});
+
+// 2026-12-29 (site check): Recipe, How it does and Built most by touched each other on item pages.
+test("item page cards keep a gap between them", async ({ page }) => {
+  await page.goto("/items/trinity-force");
+  const gaps = await page.locator("section.card").evaluateAll((els) => {
+    const r = els.map((e) => e.getBoundingClientRect());
+    return r.slice(1).map((b, i) => b.top - r[i].bottom);
+  });
+  expect(gaps.length).toBeGreaterThan(1);
+  for (const g of gaps) expect(g).toBeGreaterThan(8);
+});
