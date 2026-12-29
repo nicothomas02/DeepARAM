@@ -583,8 +583,10 @@ export default function DataTable({
   };
 
   const tableRef = useStickyHead(Math.min(sorted.length, shown) > STICKY_ROWS);
+  // On phones a DeepScore in the last column needs room for its tier letter, which the table's edge cut off.
+  const lastOnPhone = columns.filter((c) => c.phone !== "hide").at(-1);
   const cls = (c: Column, base: string) =>
-    [base, c.key === pin && "pin", c.phone && `ph-${c.phone}`, c.format === "augment" && "aug-col"].filter(Boolean).join(" ");
+    [base, c.key === pin && "pin", c === lastOnPhone && c.format === "deepscore" && "ph-last", c.phone && `ph-${c.phone}`, c.format === "augment" && "aug-col"].filter(Boolean).join(" ");
 
   // Phones: a table that trims columns (Column.phone) fits the screen, and a tap anywhere on a row opens the
   // row's page when the row has just one. Column headers sort, both ways, on every screen.
