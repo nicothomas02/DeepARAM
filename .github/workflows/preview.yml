@@ -50,6 +50,11 @@ jobs:
       - name: Build
         if: steps.token.outputs.ok == 'yes'
         run: npx opennextjs-cloudflare build
+      # The ready-made pages are read from the assets. Only opennextjs-cloudflare's own commands copy them there: without
+      # this step every preview answered 404 on item, augment and patch pages and showed an empty Tier List.
+      - name: Add the ready-made pages
+        if: steps.token.outputs.ok == 'yes'
+        run: npx opennextjs-cloudflare populateCache remote
       - name: Upload a preview version
         id: upload
         if: steps.token.outputs.ok == 'yes'
