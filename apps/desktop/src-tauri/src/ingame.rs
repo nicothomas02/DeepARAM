@@ -1031,10 +1031,10 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
             line["copies"] = serde_json::json!([n, total as f64 / 1000.0, longest as f64 / 1000.0]);
         }
         // every fifth tick (about 10 s): what kept the processor busy since the last look, to trace a stutter: [the
-        // whole PC in %, [program, % of the PC, page reads from disk]...]
+        // whole PC in %, [[program, % of the PC, page reads from disk]...], this app with what it started in %]
         if look_busy && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b)) {
-            if let Some((total, top)) = crate::procs::busy() {
-                line["busy"] = serde_json::json!([total, top]);
+            if let Some((total, top, own)) = crate::procs::busy() {
+                line["busy"] = serde_json::json!([total, top, own]);
             }
         }
         input_log(app, line);

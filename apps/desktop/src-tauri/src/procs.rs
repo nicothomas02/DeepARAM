@@ -122,12 +122,13 @@ fn end(exe: &str, path: &std::path::Path) {
 #[cfg(not(windows))]
 pub fn start_reader() {}
 
-/// One program at one moment: its process id, start time, processor time so far (both in 100 ns), page reads from disk
+/// One program at one moment: its process id, the id of the one that started it, start time, processor time so far (both in 100 ns), page reads from disk
 /// so far, and name.
 #[derive(Clone, Debug, PartialEq)]
 #[cfg_attr(not(windows), allow(dead_code))]
 struct Load {
     id: u32,
+    parent: u32,
     born: i64,
     cpu: i64,
     faults: u32,
@@ -135,21 +136,48 @@ struct Load {
 }
 
 /// The whole PC's processor use in percent, then its busiest programs: (name, percent of the whole PC, page reads from
-/// disk).
-pub type Busy = (f64, Vec<(String, f64, u32)>);
+/// disk), then this app's own share in percent, with everything it started (its windows run in Microsoft's WebView2
+/// programs, which any other app can use too).
+pub type Busy = (f64, Vec<(String, f64, u32)>, f64);
+
+/// The processes of `me` and everything it started, and those started in turn. A process id can be used again, so a
+/// parent only counts when it's older than the child.
+#[cfg_attr(not(windows), allow(dead_code))]
+fn family(all: &[Load], me: u32) -> std::collections::HashSet<u32> {
+    let born: std::collections::HashMap<u32, i64> = all.iter().map(|l| (l.id, l.born)).collect();
+    let mut own = std::collections::HashSet::from([me]);
+    loop {
+        let n = own.len();
+        own.extend(
+            all.iter()
+                .filter(|l| own.contains(&l.parent) && born.get(&l.parent).is_some_and(|b| *b <= l.born))
+                .map(|l| l.id)
+                .collect::<Vec<_>>(),
+        );
+        if own.len() == n {
+            return own;
+        }
+    }
+}
 
 /// The programs that used the most processor between two looks, `secs` apart on `cores` cores: the whole PC's load in
 /// percent, then up to four programs as (name, percent of the whole PC, page reads from disk), busiest first, from 1%
-/// up. A program that started in between counts from its start; programs sharing a name are added up.
+/// up. A program that started in between counts from its start; programs sharing a name are added up. Last, the share
+/// of the app itself, process `me`, however small.
 #[cfg_attr(not(windows), allow(dead_code))]
-fn busiest(before: &[Load], after: &[Load], secs: f64, cores: usize) -> Busy {
+fn busiest(before: &[Load], after: &[Load], secs: f64, cores: usize, me: u32) -> Busy {
     let old: std::collections::HashMap<(u32, i64), &Load> = before.iter().map(|l| ((l.id, l.born), l)).collect();
     let mut by_name: std::collections::HashMap<&str, (i64, u32)> = std::collections::HashMap::new();
+    let (own, mut ours) = (family(after, me), 0);
     // id 0 is Windows' idle time, not a program
     for l in after.iter().filter(|l| l.id != 0) {
         let (cpu, faults) = old.get(&(l.id, l.born)).map_or((0, 0), |o| (o.cpu, o.faults));
+        let used = (l.cpu - cpu).max(0);
+        if own.contains(&l.id) {
+            ours += used;
+        }
         let sum = by_name.entry(&l.name).or_default();
-        sum.0 += (l.cpu - cpu).max(0);
+        sum.0 += used;
         sum.1 = sum.1.saturating_add(l.faults.wrapping_sub(faults));
     }
     let share = |cpu: i64| (cpu as f64 / 1e5 / secs / cores.max(1) as f64 * 10.0).round() / 10.0;
@@ -158,7 +186,7 @@ fn busiest(before: &[Load], after: &[Load], secs: f64, cores: usize) -> Busy {
     top.retain(|t| t.1 >= 1.0);
     top.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
     top.truncate(4);
-    (total, top)
+    (total, top, share(ours))
 }
 
 /// What kept the processor busy since the last call, for the owner's in-game log (Nico 2026-12-28: "Game stuttering.
@@ -178,7 +206,8 @@ pub fn busy() -> Option<Busy> {
     if !(1.0..60.0).contains(&secs) {
         return None;
     }
-    Some(busiest(&old, &now, secs, std::thread::available_parallelism().map_or(1, usize::from)))
+    let cores = std::thread::available_parallelism().map_or(1, usize::from);
+    Some(busiest(&old, &now, secs, cores, std::process::id()))
 }
 
 #[cfg(not(windows))]
@@ -229,6 +258,7 @@ fn records(b: &[u8]) -> Vec<Load> {
             .map_or(String::new(), |n| String::from_utf16_lossy(&n));
         let load = Load {
             id: long(80)? as u32,
+            parent: long(88)? as u32,
             born: long(32)?,
             cpu: long(40)?.saturating_add(long(48)?),
             faults: u32::from_le_bytes(take(b, at + 16)?),
@@ -252,7 +282,26 @@ mod tests {
     use super::*;
 
     fn load(id: u32, born: i64, cpu_ms: i64, faults: u32, name: &str) -> Load {
-        Load { id, born, cpu: cpu_ms * 10_000, faults, name: name.into() }
+        Load { id, parent: 0, born, cpu: cpu_ms * 10_000, faults, name: name.into() }
+    }
+
+    #[test]
+    fn the_app_counts_what_it_started() {
+        let by = |parent: u32, l: Load| Load { parent, ..l };
+        let all = [
+            by(20, load(10, 5, 400, 0, "deeparam.exe")),
+            by(11, load(12, 7, 200, 0, "msedgewebview2.exe")),
+            by(10, load(11, 6, 200, 0, "msedgewebview2.exe")),
+            // another app's, one older than its "parent" (the id was used again), and the one that started this app
+            by(30, load(31, 6, 9_000, 0, "msedgewebview2.exe")),
+            by(10, load(40, 1, 9_000, 0, "old.exe")),
+            by(1, load(20, 1, 9_000, 0, "explorer.exe")),
+        ];
+        assert_eq!(family(&all, 10), [10, 11, 12].into());
+        assert_eq!(busiest(&[], &all, 10.0, 8, 10).2, 1.0);
+        // a parent that's its own, and an app not in the list
+        assert_eq!(family(&[by(5, load(5, 1, 0, 0, "x"))], 5).len(), 1);
+        assert_eq!(busiest(&[], &all, 10.0, 8, 99).2, 0.0);
     }
 
     #[test]
@@ -268,7 +317,8 @@ mod tests {
             load(9, 3, 100, 0, "quiet.exe"),
         ];
         // 10 s on 8 cores: 80 s of processor time
-        let (total, top) = busiest(&before, &after, 10.0, 8);
+        let (total, top, own) = busiest(&before, &after, 10.0, 8, 9);
+        assert_eq!(own, 0.1);
         assert_eq!(total, 20.1);
         assert_eq!(
             top,
@@ -294,13 +344,14 @@ mod tests {
         put(256 + 56, &10u16.to_le_bytes());
         put(256 + 64, &(base + 400).to_le_bytes());
         put(256 + 80, &1234u64.to_le_bytes());
+        put(256 + 88, &1000u64.to_le_bytes());
         for (k, c) in "a.exe".encode_utf16().enumerate() {
             put(400 + 2 * k, &c.to_le_bytes());
         }
         let got = records(b);
         assert_eq!(got.len(), 2);
         assert_eq!(got[0].name, "");
-        assert_eq!(got[1], Load { id: 1234, born: 77, cpu: 150, faults: 9, name: "a.exe".into() });
+        assert_eq!(got[1], Load { id: 1234, parent: 1000, born: 77, cpu: 150, faults: 9, name: "a.exe".into() });
         // cut off mid-record: what fits, no panic
         assert_eq!(records(&b[..300]).len(), 1);
     }
