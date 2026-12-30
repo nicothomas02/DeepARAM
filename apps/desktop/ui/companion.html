@@ -1895,10 +1895,11 @@
     const ACT = { skill: "Level", buy: "Buy", sell: "Sell", cap: "AS cap", anvil: "Buy", elixir: "Buy" };
     // which action goes on top when several are due: selling frees a slot for the buy, a buy before a skill point
     const TOP_ORDER = ["sell", "buy", "anvil", "elixir", "skill", "cap"];
-    /** @param {CompTip} t */
-    const tipHtml = (t) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.label ?? t.text)}</span>`
+    // `cue`: a line under the build, away from the ringed item (what to buy after "Sell X"), so it shows the item too
+    /** @param {CompTip} t @param {boolean} [cue] */
+    const tipHtml = (t, cue) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.label ?? t.text)}</span>`
       // icon only, no item name (Nico 2026-12-04: "Icon only"; names were tried after the Xayah game and reverted)
-      : t.kind === "buy" && t.item === nextId0 ? "Buy now"
+      : t.kind === "buy" && t.item === nextId0 && !(cue && t.item != null && itemImg(t.item)) ? "Buy now"
       : t.kind === "cap" ? `${ico("warn")} AS cap`
       : `${ACT[t.kind]} ${t.item != null && itemImg(t.item) ? itemImg(t.item) + (t.item2 != null ? itemImg(t.item2) : "") : esc(tipItem(t))}`;
     // The item's name, from the engine's sentence ("Buy B. F. Sword now...", "Full build: sell X for Y.").
@@ -1971,16 +1972,19 @@
     // the plan's order. The plan keeps each item in its usual slot, so its next buy (boots held back, a counter due
     // now, a full-build swap) could sit past one you haven't bought: 91 of 161 recorded games.
     const second = p.next[1]?.icon ? itemId(p.next[1].icon) : -1;
+    // A finished pair stands for the build's boots, except the pair a full build is told to swap to: that one is still
+    // to buy (Nico's Janna game 2026-12-29: "Sell Ionian Boots", and Mercury's Treads looked already bought, no ring)
+    const made = (/** @type {number} */ id) => owned.has(id) || (hasBoots && bootIds.has(id) && id !== nextId);
     const rankOf = (/** @type {CompNamed} */ it) => {
       const id = itemId(it.icon ?? "");
-      return owned.has(id) || (hasBoots && bootIds.has(id)) ? 0 : id === nextId ? 1 : id === second ? 2 : 3;
+      return made(id) ? 0 : id === nextId ? 1 : id === second ? 2 : 3;
     };
     const shown = pathShown.map((x, i) => ({ x, i, r: rankOf(x.it) })).sort((a, b) => a.r - b.r || a.i - b.i).map(({ x }) => x);
     logShown("items", { path: shown.map(({ it, sw }) => (sw ? -1 : 1) * itemId(it.icon ?? "")), next: nextId, taken: getTaken(game) });
     /** @param {CompNamed} it */
     const state = (it) => {
       const id = itemId(/** @type {string} */ (it.icon));
-      return owned.has(id) || (hasBoots && bootIds.has(id)) ? " own" : id === nextId ? " nx" : "";
+      return made(id) ? " own" : id === nextId ? " nx" : "";
     };
     // Share of the item's cost already in your inventory as its parts (the parts' parts count too).
     /** @param {number} id */
@@ -2348,7 +2352,7 @@
     // the notes: two notes used to push half of "sell this, buy that" into "+N", so a player sold an item for nothing
     const trade = (/** @type {CompTip} */ t) => t.kind === "sell" || t.kind === "buy";
     /** @param {CompTip[]} list */
-    const actCues = (list) => list.filter((t) => t !== top && !(deadShop && ACT[t.kind] === "Buy" && t.item != null)).map((t) => `<div class="cue ${tone(t)}"${actIds(t)} title="${esc(t.text)}">${tipHtml(t)}</div>`);
+    const actCues = (list) => list.filter((t) => t !== top && !(deadShop && ACT[t.kind] === "Buy" && t.item != null)).map((t) => `<div class="cue ${tone(t)}"${actIds(t)} title="${esc(t.text)}">${tipHtml(t, true)}</div>`);
     // what the screen told you to do, for the after-game checks (the tips were never logged)
     logShown("tips", { box: !!deadShop, start: !!start, do: acts.map((t) => [t.kind, t.item ?? t.label ?? null, t.item2 ?? null]) });
     box.innerHTML = `<div class="box${shop ? " now" : ""}">

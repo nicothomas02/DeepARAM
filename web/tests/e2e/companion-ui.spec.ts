@@ -962,6 +962,38 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(await confusedBy(["own", "", "nx", ""])).toHaveLength(1);
   });
 
+  // Nico's Janna game 2026-12-29: a full build told to swap boots said "Sell [Ionian Boots]" with the new pair greyed out
+  // as if bought (any finished pair stood for every pair), nothing ringed, and a bare "Buy now" above another item's line.
+  test("a full build told to swap boots rings the new pair and shows what to buy", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    // six finished items with Ionian Boots, against a magic team with crowd control
+    const builds: [string, number[]][] = [
+      ["Janna", [4011, 6617, 3087, 3504, 2530, 3158]], ["Sona", [6617, 3504, 2065, 6620, 4011, 3158]], ["Nami", [6617, 3504, 2065, 6620, 4011, 3158]],
+      ["Lux", [6655, 4645, 3089, 3135, 3157, 3158]], ["Seraphine", [6617, 3504, 2065, 6620, 4011, 3158]], ["Soraka", [6617, 3504, 2065, 6620, 4011, 3158]],
+    ];
+    const enemies = ["Morgana", "Lissandra", "Amumu", "Leona", "Veigar"].map((champ) => ({ champ, level: 18, items: [3089, 3135, 4645] }));
+    const allies = ["Ashe", "Jinx", "Garen", "Darius"].map((champ) => ({ champ, level: 18, items: [] }));
+    const bad: string[] = [];
+    let swaps = 0;
+    for (const [n, [champ, items]] of builds.entries()) {
+      await page.evaluate((x) => (window as unknown as W).showGame(x), { champ, t: 1040 + n, level: 18, skills: [5, 5, 5], kda: [3, 6, 20], headliner: null, enemies, allies, items, dead: true, gold: 1300 });
+      if (!n) await page.locator("#items .slot").first().waitFor({ timeout: 90_000 }); // the site's data is in
+      await settle(page);
+      const next = await page.locator("#items .rk").first().evaluateAll((l) => Number((l[0] as HTMLElement)?.dataset.item ?? -1) % 10000);
+      if (!BOOTS.has(next) || !/\bSell\b/.test(await page.locator("#items").innerText())) continue;
+      swaps++;
+      const ringed = await page.locator("#items .path .slot.nx img").evaluateAll((l) => l.map((i) => (i as HTMLImageElement).src));
+      if (ringed.length !== 1 || !ringed[0].includes(String(next))) bad.push(`${champ}: ${next} is next, ringed: ${JSON.stringify(ringed)}`);
+      const buys = await page.locator("#items .cue").evaluateAll((l) => l.filter((c) => /^\s*Buy\b/.test(c.textContent ?? "")).map((c) => ({ text: c.textContent, icon: !!c.querySelector("img") })));
+      for (const b of buys) if (!b.icon) bad.push(`${champ}: "${b.text}" doesn't show the item`);
+      for (const c of (await read(page)).confused) bad.push(`${champ}: ${c}`);
+    }
+    expect(swaps, "full builds told to swap boots").toBeGreaterThan(0);
+    expect(bad).toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   // Site sweep 2026-12-06: names split into one element per word ("Infinity" of "Infinity Edge"), two names on their
   // own lines ("Double Tap" over "Tap Dancer") and a name that repeats on purpose ("Take'em Down Down Down") were
   // flagged, and so was the call "Take Take'em Down Down Down now" (ui-flags, 2026-12-19). Real junk and a real doubled
