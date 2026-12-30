@@ -156,7 +156,29 @@
     }
     // Words drawn on top of other words: each line box of one text against each of another's (a wrapped inline
     // text's bounding box covers whole lines it doesn't paint, so whole boxes would overlap falsely).
-    const rects = leaves.slice(0, 400).map((el) => /** @type {[Element, DOMRect[]]} */ ([el, [...el.getClientRects()].filter((r) => r.width > 2 && r.height > 2)]));
+    // Only the part that shows counts: a long line cut with "…" keeps its full width in its box, and read as drawn over
+    // the label beside it (Vayne's "First for The Boom an…" and "Planned", 2026-12-30).
+    /** @typedef {{ left: number, right: number, top: number, bottom: number, width: number, height: number }} Box */
+    /** @param {Element} el @returns {Box[]} */
+    const shown = (el) => {
+      let left = -Infinity, right = Infinity, top = -Infinity, bottom = Infinity, lifted = false;
+      for (let e = /** @type {Element | null} */ (el); e && e !== doc.body; e = e.parentElement) {
+        const st = getComputedStyle(e);
+        // a box placed on its own (absolute) isn't cut by the plain boxes between it and the one it's placed in
+        if (lifted && st.position === "static") continue;
+        lifted = st.position === "absolute";
+        if (st.display === "inline" || st.display === "contents") continue; // overflow doesn't cut these
+        const r = e.getBoundingClientRect();
+        if (st.overflowX !== "visible") { left = Math.max(left, r.left); right = Math.min(right, r.right); }
+        if (st.overflowY !== "visible") { top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
+        if (st.position === "fixed") break;
+      }
+      return [...el.getClientRects()].map((r) => {
+        const b = { left: Math.max(r.left, left), right: Math.min(r.right, right), top: Math.max(r.top, top), bottom: Math.min(r.bottom, bottom) };
+        return { ...b, width: b.right - b.left, height: b.bottom - b.top };
+      }).filter((r) => r.width > 2 && r.height > 2);
+    };
+    const rects = leaves.slice(0, 400).map((el) => /** @type {[Element, Box[]]} */ ([el, shown(el)]));
     for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
       const [ea, ra] = rects[i], [eb, rb] = rects[j];
       if (ea.contains(eb) || eb.contains(ea)) continue;
