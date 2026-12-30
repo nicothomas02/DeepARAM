@@ -985,4 +985,18 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(found.filter((f) => f.startsWith("text-cut") && f.includes("My Stats")), "screen-reader-only heading flagged as cut").toEqual([]);
     expect(found.some((f) => f.startsWith("text-cut") && f.includes("Reroll marked")), "a really cut label still flagged").toBe(true);
   });
+
+  // Vayne 2026-12-30: "First for The Boom and the Bass" is cut with "…" before the Planned tag, and was reported as drawn
+  // over it: the check measured the part that doesn't show. Words that really share a place still count.
+  test("a line cut with … isn't drawn over the label beside it, words in one place are", async ({ page }) => {
+    const overlaps = async (html: string) => {
+      await page.setContent(`<main style="position:relative;width:300px;font:14px sans-serif">${html}</main>`);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      return (await check(page)).filter((f) => f.rule === "overlap").map((f) => f.text);
+    };
+    const row = (style: string) => `<div style="display:flex;gap:8px;white-space:nowrap"><span style="flex:1;min-width:0;${style}"><span>First for The Boom and the Bass, a long reason</span></span><em>Planned</em></div>`;
+    expect(await overlaps(row("overflow:hidden;text-overflow:ellipsis")), "the hidden part doesn't count").toEqual([]);
+    expect(await overlaps(row("")), "the same line spilling out does").toHaveLength(1);
+    expect(await overlaps(`<div style="height:4px;overflow:hidden"><b style="position:absolute;top:40px;left:0">Take this one</b></div><i style="position:absolute;top:40px;left:0">Reroll this one</i>`), "a box placed outside its parent isn't cut by it").toHaveLength(1);
+  });
 });
