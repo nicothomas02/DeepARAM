@@ -1899,7 +1899,7 @@
     /** @param {CompTip} t @param {boolean} [cue] */
     const tipHtml = (t, cue) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.label ?? t.text)}</span>`
       // icon only, no item name (Nico 2026-12-04: "Icon only"; names were tried after the Xayah game and reverted)
-      : t.kind === "buy" && t.item === nextId0 && !(cue && itemImg(t.item)) ? "Buy now"
+      : t.kind === "buy" && t.item === nextId0 && !(cue && t.item != null && itemImg(t.item)) ? "Buy now"
       : t.kind === "cap" ? `${ico("warn")} AS cap`
       : `${ACT[t.kind]} ${t.item != null && itemImg(t.item) ? itemImg(t.item) + (t.item2 != null ? itemImg(t.item2) : "") : esc(tipItem(t))}`;
     // The item's name, from the engine's sentence ("Buy B. F. Sword now...", "Full build: sell X for Y.").
