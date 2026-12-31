@@ -510,6 +510,19 @@ pub fn in_game(app: &AppHandle) -> bool {
     app.state::<Shared>().lock().unwrap().in_game
 }
 
+/// The League client stopped answering during a game, or answers again: a line in the owner's input log, so a game
+/// where something that needs the client is missing says why.
+pub fn note_client(app: &AppHandle, up: bool) {
+    let now = {
+        let state = app.state::<Shared>();
+        let s = state.lock().unwrap();
+        s.in_game.then(|| clock(&s))
+    };
+    if let Some(now) = now {
+        input_log(app, serde_json::json!({"now": now, "client": up}));
+    }
+}
+
 /// The watcher runs while the companion window is on (it's where everything shows).
 pub fn enabled(app: &AppHandle) -> bool {
     companion::enabled(app)
