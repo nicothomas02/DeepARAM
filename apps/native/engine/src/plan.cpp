@@ -863,6 +863,9 @@ struct PlanRun {
   Val situational_without(const ItemSet& skip);
   void held_off_path();
   double held_gold(double id);
+  bool holds_part();
+  double held_pick(double most, const std::function<bool(double)>& ok, const std::function<bool(double)>& first);
+  double paidItem = 0;  // the item whose parts switched the build (paidEvidence)
   void held_part_sticky();
   void gold_over_boots();
   std::string why_of(const Val& it, size_t i);
@@ -1161,6 +1164,18 @@ void PlanRun::owned_replan() {
   if (rule("ownedTypeEvidence"))
     for (double i : fin) if (listed.has(i) && !coreIds.has(i) && pure(i) == want && !quest_pulled(i)) listedTyped.push_back(i);
   for (double i : listedTyped) offTyped.push_back(i);
+  // paidEvidence (rule text): an item of the other type you hold most of the parts for counts like a finished one
+  double paid = 0;
+  if (rule("paidEvidence") && pathTyped && !converting && holds_part()) {
+    double most = 0;
+    for (double i : pathIds) if (!owned.has(i) && pure(i) != want) most = std::max(most, held_gold(i));
+    const double i = held_pick(most, [](double) { return true; }, [&](double x) { return listed.has(x); });
+    // (nor a crit item past 100% live crit: the crit passes would swap it out, critCap)
+    const double raw = js::coalesce(game.get("stats"), Val::arr()).get(0).num_or(0);
+    const bool capped = (raw > 2 ? raw / 100 : raw) >= 0.995 && tag(i, "crit") && !CRIT_CONVERTERS().has(gkey);
+    if (i && pure(i) == want && !coreIds.has(i) && !quest_pulled(i) && !capped) paid = i;
+  }
+  if (paid) offTyped.push_back(paid);
   Ids switches;
   if (rule("augmentTypeSwitch"))
     for (double a : taken) {
@@ -1254,6 +1269,7 @@ void PlanRun::owned_replan() {
     for (double x : cb->second) idset.add(base(x));
     double hit = 0;
     for (double i : fin) if (idset.has(i) || (pure(i) == want && aug_pulled(i))) hit++;
+    if (paid && (idset.has(paid) || (pure(paid) == want && aug_pulled(paid)))) hit++;
     const double pref = (ownStyles.has(st) ? 2 : 0) + (magic && st == "ap" ? 1 : 0);
     double offHit = 0;
     for (double i : offPlain) if (idset.has(i)) offHit++;
@@ -1276,6 +1292,7 @@ void PlanRun::owned_replan() {
     const bool committed = bought >= 2 && same_type == bought;
     forced.set("ahead", Val(committed ? std::numeric_limits<double>::infinity() : static_cast<double>(offTyped.size() + switches.size()) - inPath0));
     if (!switches.empty()) applied("augmentTypeSwitch");
+    if (paid) { paidItem = paid; applied("paidEvidence"); }
     if (ownOnly) applied("ownStyleBuild");
   }
 }
@@ -3946,13 +3963,14 @@ double PlanRun::held_gold(double id) {
   return all0 >= HELD_OVER_BOOTS ? all0 : gold_of(false);
 }
 
-// heldOffPath (rule text): the item you hold most of the parts for takes a place in the path
-void PlanRun::held_off_path() {
-  if (!(rule("heldOffPath") && k.truthy() && !path.empty())) return;
-  bool any = false;
-  for (double i : gitems) { const double o = owned_id(i); if (!bootIds.has(o) && o != TEAR_OF_THE_GODDESS && cost(o) > 0 && cost(o) < 2000) any = true; }
-  if (!any) return;
-  NumSet rare, onPath;
+bool PlanRun::holds_part() {
+  for (double i : gitems) { const double o = owned_id(i); if (!bootIds.has(o) && o != TEAR_OF_THE_GODDESS && cost(o) > 0 && cost(o) < 2000) return true; }
+  return false;
+}
+
+// the unbought Legendary on the champion's own list with the most held gold (TS heldPick)
+double PlanRun::held_pick(double most, const std::function<bool(double)>& ok, const std::function<bool(double)>& first) {
+  NumSet rare;
   for (const Val& i : each(champ0.get("rareItems"))) rare.add(owned_id(i.num()));
   NumMap<double> buys;
   for (const Val& row : each(champ0.get("bought"))) {
@@ -3961,29 +3979,46 @@ void PlanRun::held_off_path() {
     buys.set(b, (had ? *had : 0) + row.get(1).num());
   }
   auto bought = [&](double i) { const double* n = buys.find(i); return n ? *n : 0.0; };
+  double pick = 0, gold = 0;
+  if (!champ0.get("itemScores").is_obj()) return 0;
+  for (const auto& key0 : champ0.get("itemScores").keys()) {
+    const double i = owned_id(std::stod(key0));
+    if (owned.has(i) || rare.has(i) || bootIds.has(i) || cost(i) < 2000 || !ok(i)) continue;
+    const double g = held_gold(i);
+    if (g < HELD_OVER_BOOTS || g <= most + HELD_LEAD || g < gold) continue;
+    if (g == gold && (first(i) != first(pick) ? first(pick) : bought(i) <= bought(pick))) continue;
+    if (clash_any(owned.list(), i) || (sealed && dead_kind(js::coalesce(k.get("items").get(i), Val::arr())))) continue;
+    pick = i;
+    gold = g;
+  }
+  return pick;
+}
+
+// heldOffPath (rule text): the item you hold most of the parts for takes a place in the path
+void PlanRun::held_off_path() {
+  if (!(rule("heldOffPath") && k.truthy() && !path.empty())) return;
+  if (!holds_part()) return;
+  NumSet onPath;
   double most = 0;
   for (const Val& it : path) {
     onPath.add(owned_id(iid(it)));
     if (!is_owned(it) && !bootIds.has(iid(it))) most = std::max(most, held_gold(iid(it)));
   }
-  double pick = 0, gold = 0;
-  if (champ0.get("itemScores").is_obj())
-    for (const auto& key0 : champ0.get("itemScores").keys()) {
-      const double i = owned_id(std::stod(key0));
-      if (onPath.has(i) || owned.has(i) || rare.has(i) || bootIds.has(i) || cost(i) < 2000) continue;
-      const double g = held_gold(i);
-      if (g < HELD_OVER_BOOTS || g <= most + HELD_LEAD || g < gold || (g == gold && bought(i) <= bought(pick))) continue;
-      if (clash_any(owned.list(), i) || (sealed && dead_kind(js::coalesce(k.get("items").get(i), Val::arr()))) || crit_blocked(i)) continue;
-      pick = i;
-      gold = g;
-    }
+  // (paidEvidence: the item whose parts switched the build stays in it, unless one of the new build's own uses as many of them)
+  const double pick = paidItem && !onPath.has(paidItem) && !crit_blocked(paidItem) && held_gold(paidItem) > most ? paidItem
+    : held_pick(most, [&](double i) { return !onPath.has(i) && !crit_blocked(i); }, [](double) { return false; });
   if (!pick) return;
-  auto fixed = [&](const Val& p) { return swapClaimed.has(p) || aug_pulled(iid(p)) || is_pen(p); };
+  const double gold = held_gold(pick);
+  // (the item that switched the build outranks what the new build merely plans, unless a held augment calls for it all)
+  auto claims = [&](const Val& p) { return swapClaimed.has(p) || aug_pulled(iid(p)) || is_pen(p); };
+  bool soft = pick == paidItem;
+  for (const Val& p : path) if (!is_owned(p) && !bootIds.has(iid(p)) && !claims(p)) soft = false;
+  auto fixed = [&](const Val& p) { return !soft && claims(p); };
   std::optional<size_t> j, freeLast, plainLast;
   for (size_t x = 0; x < path.size(); ++x) {
     if (is_owned(path[x]) || bootIds.has(iid(path[x]))) continue;
     if (!j && rules.clash(iid(path[x]), pick)) j = x;
-    if (fixed(path[x])) continue;
+    if (soft ? aug_pulled(iid(path[x])) : fixed(path[x])) continue;
     freeLast = x;
     if (!reason(path[x]).truthy() && !swapAt.has(path[x])) plainLast = x;
   }
