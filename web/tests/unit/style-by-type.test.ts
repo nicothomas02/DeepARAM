@@ -4,6 +4,7 @@ import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import { itemId, plan, RULES, type Kinds, type OverlayChamp, type Picks } from "@/lib/engine/build-engine";
+import { feed, tick } from "./feed";
 
 // Nico's Kai'Sa game 2026-12-30: with Wooglet's Witchcap the app planned AP, he bought Blackfire Torch and it went back to
 // Gluttonous Greaves and Terminus, because her AP build's list doesn't hold Blackfire. One more item of the type an
@@ -13,8 +14,8 @@ const AP_ITEMS = [6655, 2503, 3003, 6653, 4645];
 
 describe("a build switch goes by damage type (styleByType)", () => {
   it("one more AP item never undoes the AP plan Wooglet's Witchcap set", async () => {
-    const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-    const kinds = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks, fit = (await fitGET().json()) as never;
+    const champs = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await feed(kindsGET)) as Kinds, picks = (await feed(picksGET)) as Picks, fit = (await feed(fitGET)) as never;
     const type = (i: number) => { const t = kinds.items[String(i % 10000)] ?? []; return t.includes("ap") && !t.includes("ad") ? 1 : t.includes("ad") && !t.includes("ap") ? -1 : 0; };
     // how AP the Legendaries still to buy are
     const lean = (champ: OverlayChamp, items: number[], taken: number[]) => {
@@ -24,6 +25,7 @@ describe("a build switch goes by damage type (styleByType)", () => {
     let switched = 0;
     const undone: string[] = [], before: string[] = [];
     for (const c of champs) {
+      await tick();
       if (lean(c, [1001], []) >= 0 || lean(c, [1001, CAP], [WOOGLETS]) <= 0) continue;
       switched++;
       for (const i of AP_ITEMS) {
