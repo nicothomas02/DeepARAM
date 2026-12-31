@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <functional>
 #include <limits>
+#include <map>
 #include <memory>
 #include <optional>
 #include <stdexcept>
@@ -859,6 +860,7 @@ struct PlanRun {
   void swaps_in_path();
   std::string counter_now(double id);
   void full_build_swap();
+  Val situational_without(const ItemSet& skip);
   void held_off_path();
   double held_gold(double id);
   void held_part_sticky();
@@ -3316,18 +3318,23 @@ void PlanRun::tear_and_bought() {
   for (const Val& it : coreItems) if (!bootIds.has(iid(it))) first++;
 }
 
+// The situational items this game lights, leaving out those in `skip`
+Val PlanRun::situational_without(const ItemSet& skip) {
+  const AugName an = [this](double id) { return aug_name(id); };
+  // the champion's own builds, niche ones too (enchanter Annie): their items count as its own for augmentItemsOwn
+  NumSet styleItems;
+  if (picks.get("builds").truthy())
+    for (const Val& x : each(js::coalesce(picks.get("builds").get(key_in_or(picks.get("builds"), gchamp)), Val::arr())))
+      for (int j : {2, 3, 4})
+        for (const Val& i : each(x.get(j))) styleItems.add(owned_id(i.num()));
+  return k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, skip, an, &styleItems, game.get("allies"), game.get("headliner")) : Val::arr();
+}
+
 // Situational: lit items in the path explain themselves; the rest become swaps (augment-driven or proven) or pointers.
 void PlanRun::situ() {
   for (const Val& it : path) inPath.add(iid(it));
   {
-    const AugName an = [this](double id) { return aug_name(id); };
-    // the champion's own builds, niche ones too (enchanter Annie): their items count as its own for augmentItemsOwn
-    NumSet styleItems;
-    if (picks.get("builds").truthy())
-      for (const Val& x : each(js::coalesce(picks.get("builds").get(key_in_or(picks.get("builds"), gchamp)), Val::arr())))
-        for (int j : {2, 3, 4})
-          for (const Val& i : each(x.get(j))) styleItems.add(owned_id(i.num()));
-    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems, game.get("allies"), game.get("headliner")) : Val::arr();
+    const Val s = situational_without(owned);
     all.clear();
     for (const Val& x : each(s)) if (!ult_gated(x)) all.push_back(x);
   }
@@ -4115,9 +4122,28 @@ void PlanRun::full_build_swap() {
   Arr pens, cuts;
   for (const Val& p : legs) if (pen_stat(owned_id(iid(p)))) pens.push_back(p);
   for (const Val& p : legs) if (ANTI_HEAL.has(owned_id(iid(p)))) cuts.push_back(p);
+  // answersOwned (rule text): the situation list leaves out what you own, so ask it as if you didn't have the item yet
+  std::map<double, bool> answers;
+  const std::string hlKey = rule("headlinerItems") ? headliner_key(game.get("headliner")) : "";
+  const std::string hlWhen = hlKey == "lailusion" ? "Vs shields" : hlKey == "cafecuties" ? "Vs healing" : "";
+  auto answering = [&](const Val& p) {
+    if (!rule("answersOwned")) return false;
+    const double id = iid(p);
+    if (const auto f = answers.find(id); f != answers.end()) return f->second;
+    Ids without;
+    for (double i : have.list()) if (owned_id(i) != owned_id(id)) without.push_back(i);
+    bool a = false;
+    const Val sits = situational_without(ItemSet::owned(without));
+    for (const Val& x : each(sits))
+      if (owned_id(iid(x)) == owned_id(id) && !x.get("aug").truthy() &&
+          (x.get("why").truthy() || (!hlWhen.empty() && x.get("when").is_str() && x.get("when").str() == hlWhen))) { a = true; break; }
+    answers[id] = a;
+    if (a) applied("answersOwned");
+    return a;
+  };
   auto kept = [&](const Val& p) {
     const double i = owned_id(iid(p));
-    return STACKING.has(i) || FIRST_BUYS.has(i) || aug_pulled(i) || questLive.has(i) || swapClaimed.has(p) || reason(p).truthy() || (pens.size() == 1 && same(pens[0], p)) ||
+    return STACKING.has(i) || FIRST_BUYS.has(i) || aug_pulled(i) || questLive.has(i) || swapClaimed.has(p) || reason(p).truthy() || answering(p) || (pens.size() == 1 && same(pens[0], p)) ||
            (cuts.size() == 1 && same(cuts[0], p) && !counter_now(i).empty());
   };
   // the best answer to the same threat that fits the build (TS bestAnswer): highest real lead among the legendaries with
@@ -4204,15 +4230,14 @@ void PlanRun::full_build_swap() {
           if (kept(legs[x])) continue;
           const auto r = item_score(gchamp, owned_id(iid(legs[x])));
           const double worth = r ? r->first : INF;
-          if (tgt.nullish() || worth < low) { tgt = legs[x]; low = worth; }
-          if (atLast) break;
+          if (tgt.nullish() || (!atLast && worth < low)) { tgt = legs[x]; low = worth; }
         }
       }
     }
     if (!tgt.truthy()) continue;
     const double t0 = iid(tgt);
     // boots only for boots (selling boots late for a legendary: -2.6 +- 2.4 pts, archive 2026-11-27)
-    if (bootIds.has(t0) != bootIds.has(id) || (!same(tgt, clashO) && kept(tgt))) continue;
+    if (bootIds.has(t0) != bootIds.has(id) || ((!same(tgt, clashO) || answering(tgt)) && kept(tgt))) continue;
     // never trade an item that already answers the threat
     if (!stat.empty() && has_str(tags(owned_id(t0)), stat)) continue;
     {
