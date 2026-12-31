@@ -38850,6 +38850,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     holderKeptSlot: { source: "data", on: true, why: "When every still-to-buy item in the path is one an augment's holders keep (holderItems' stays list), because an item you bought that holders don't keep took the place the holders' item would have taken, the holders' item is no longer dropped (with no such buy the path keeps the items holders keep, as holderItems does): the still-to-buy item the champion's own players finish least gives way to it if the holders build it more often (holder share) than the champion's players finish that item (its games over the champion's). Nico's Lulu with Enchanting Butterflies (2026-12-25) bought Sword of Blossoming Dawn at 8 minutes; the path lost Dawncore (54% of holders, 36.5% without) and kept Staff of Flowing Water (25% of Lulu's players); he bought Dawncore 4th anyway." },
     ownedTypeEvidence: { source: "data", on: true, why: `An item of the other damage type you own counts as evidence for ownedReplan even when the champion's lists hold it outside the core (its later picks: Rabadon's Deathcap on Kai'Sa's on-hit path), and no longer counts for the path; an owned path item that fits both types (Guinsoo's Rageblade, Nashor's Tooth) counts half. Before, owning Nashor's Tooth and Rabadon's Deathcap kept AP Kai'Sa on Kraken Slayer and Berserker's Greaves (Nico 2026-12-24: the app is "not adjusting build when going ap"). Archive replay (43,806 states after legendaries 1-4, research/augment-interactions/kaisa-ethereal-2026-12-24): changes 0.4% of states (Kai'Sa 32, Senna 24, Kog'Maw 22, Kayle 17); players bought the new type 79 times to 33 there and won 58% vs 46% (correlational, about 1 standard error); type agreement 83.75% to 83.90%. Counting a both-types item as 0 instead changes 204 states with buyers 91 to 50: weaker.` },
     pulledEvidence: { source: "data", on: true, why: `An item of the other damage type you bought off the path counts as evidence for ownedReplan even when a taken augment called for it (augPulled: Big Shot's Yun Tal on AP Shaco, an augment's build shift toward Kraken Slayer on AP Kai'Sa); the path never listed it, so it was your pivot, not the path's advice. Nico 2026-12-21: the app "usually keeps pushing original build rather than adjusting"; no augment- or champion-specific rule ("see what data supports"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise).` },
+    paidEvidence: { source: "data", on: true, why: "An item of the other damage type you hold 1,600+ gold of parts for (HELD_OVER_BOOTS, and 400+ more than for anything of the build's own) counts for ownedReplan like a finished one. heldOffPath already makes it Next, but only finished items switched the build, so the rest of the plan stayed on the old type until the purchase: Nasus with Lost Chapter and Fated Ashes was told Blackfire Torch, then Trinity Force and Plated Steelcaps. The item keeps its place in the new plan unless one of that plan's own uses as many of the parts. Archive 2026-12-31: 419 of 117,435 moments change (371 players, 87% of whom finished an item of the new type, 1% one of the old). Where Next changes they bought the new one 36 times, the old one 5; the item after it was only in the new plan 142 times, only in the old one 7; boots 69 to 5. This shows it follows what players build, not that it wins more." },
     styleByType: { source: "data", on: true, why: "ownedReplan switches when the finished items and augments of the other damage type outnumber the items of the path's own type, whichever build lists them. Before, the new style also had to hold one of your off-path items (styleOneHit), so an item outside its list cancelled a switch that stood without it (Nico's Kai'Sa game 2026-12-30: Wooglet's Witchcap planned AP, Blackfire Torch, which her AP list doesn't hold, sent her back to Gluttonous Greaves and Terminus; Archangel's Staff and Liandry's Torment did the same). A style that does hold one still needs only more than the listed path items. Archive, 124,197 shop moments: 313 plans change (123 players), and the next one-type Legendary those players finished was the new type 99 times, the old one 3 (without Nico's own games 97 to 3)." },
     votesFitOwned: { source: "data", on: true, why: `An augment's style vote (measuredReplan, augmentReplan, nicheBuilds) is dropped once the finished items you own of the other damage type outnumber those of the style's type: Ethereal Weapon's on-hit build kept AP Kai'Sa on Kraken Slayer and Guinsoo's after Dusk and Dawn and Rabadon's. Nico 2026-12-21: the app "usually keeps pushing original build rather than adjusting"; no augment- or champion-specific rule ("see what data supports"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise).` },
     staleSkippedLast: { source: "data", on: true, why: "Among the path items you've passed over (ownedReplan), one now 2+ Legendary slots later than where players usually buy it (BUY_SLOT_OWN, else BUY_SLOT) goes behind the ones still close to their usual slot (passed boots stay last, as ownedReplan puts them): a 4th-5th item that's usually a first or second buy is what players skip for good. Nico 2026-12-24: predict real buys from match history and fix what doesn't match (research/build-prediction-2026-12-24, 1,418 games, 65,852 buys by the other nine players): at 14% of Legendary buys (half of 4th-5th items) the app named an item usually bought 2+ slots earlier and players took it 9.5% of the time; a situation model's pick beat it by +6.1 +- 2.8 win pts. Replayed over all buys this ordering (with stale items behind passed boots too) changed 2,367 moments, buyers of the new pick vs the old one 450 : 194; win effect at those moments +4.4 +- 6.8 (noise). Buying an early item late isn't bad in itself (-0.2 +- 0.9), so it moves back, it isn't removed." },
@@ -40943,6 +40944,46 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
       return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
     };
+    const isPart = (i) => !bootIds.has(i) && i !== TEAR_OF_THE_GODDESS && (k?.recipes[i]?.[1] ?? 0) > 0 && (k?.recipes[i]?.[1] ?? 0) < 2e3;
+    const heldAll = game.items.map(ownedId).filter((i) => isPart(i) || i === TEAR_OF_THE_GODDESS), heldParts = heldAll.filter(isPart);
+    const goldOf = (id, parts) => {
+      const pool = [...parts];
+      const take = (c) => {
+        const j = pool.indexOf(c);
+        if (j < 0) return false;
+        pool.splice(j, 1);
+        return true;
+      };
+      const grow = (i) => {
+        const kids = (k?.recipes[i]?.[2] ?? []).map(ownedId);
+        const got = kids.map(take);
+        return kids.reduce((sum, c, j) => sum + (got[j] ? k?.recipes[c]?.[1] ?? 0 : 0), 0) + kids.reduce((sum, c, j) => sum + (got[j] ? 0 : grow(c)), 0);
+      };
+      return grow(ownedId(id));
+    };
+    const heldGoldOf = (id) => {
+      const all2 = goldOf(id, heldAll);
+      return all2 >= HELD_OVER_BOOTS ? all2 : goldOf(id, heldParts);
+    };
+    const heldPick = (most, ok, first2 = () => false) => {
+      const rare = new Set((champ0?.rareItems ?? []).map(ownedId));
+      const buys = /* @__PURE__ */ new Map();
+      for (const [b, n] of champ0?.bought ?? []) buys.set(ownedId(b), (buys.get(ownedId(b)) ?? 0) + n);
+      let pick = 0, gold = 0;
+      for (const i of new Set(Object.keys(champ0?.itemScores ?? {}).map((x) => ownedId(Number(x))))) {
+        if (owned.has(i) || rare.has(i) || bootIds.has(i) || (k?.recipes[i]?.[1] ?? 0) < 2e3 || !ok(i)) continue;
+        const g = heldGoldOf(i);
+        if (g < HELD_OVER_BOOTS || g <= most + HELD_LEAD || g < gold) continue;
+        if (g === gold && (first2(i) !== first2(pick) ? first2(pick) : (buys.get(i) ?? 0) <= (buys.get(pick) ?? 0))) continue;
+        if ([...owned].some((o) => rules.clash(o, i)) || sealed && deadKind(k?.items[String(i)] ?? [])) continue;
+        pick = i;
+        gold = g;
+      }
+      return pick;
+    };
+    const critRaw = (game.stats ?? [])[0] ?? 0;
+    const critNow = critRaw > 2 ? critRaw / 100 : critRaw;
+    let paidItem = 0;
     let forced = null;
     let pivotItem = null;
     if (RULES.ownedReplan.on && k && picks) {
@@ -40964,7 +41005,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
       };
       const coreIds = new Set((champ?.items ?? []).map((it) => ownedId(itemId(it.icon))));
       const listedTyped = RULES.ownedTypeEvidence.on ? fin.filter((i) => listed.has(i) && !coreIds.has(i) && pure(i) === want && !questPulled(i)) : [];
-      const offTyped = [...off.filter((i) => pure(i) === want && (RULES.pulledEvidence.on && !converting2 ? !questPulled(i) : !augPulled(i))), ...listedTyped];
+      let paid = 0;
+      if (RULES.paidEvidence.on && pathTyped && !converting2 && heldParts.length) {
+        const i = heldPick(Math.max(0, ...pathIds.filter((x) => !owned.has(x) && pure(x) !== want).map(heldGoldOf)), () => true, (x) => listed.has(x));
+        if (i && pure(i) === want && !coreIds.has(i) && !questPulled(i) && !(critNow >= 0.995 && tag(i, "crit") && !CRIT_CONVERTERS.has(champKey(game.champ)))) paid = i;
+      }
+      const offTyped = [...off.filter((i) => pure(i) === want && (RULES.pulledEvidence.on && !converting2 ? !questPulled(i) : !augPulled(i))), ...listedTyped, ...paid ? [paid] : []];
       const switches = RULES.augmentTypeSwitch.on ? taken.filter((a) => TYPE_SWITCH[String(a)]?.to === want && (typeSwitchAlone(a) || offTyped.length > 0)) : [];
       const inPath2 = RULES.ownedTypeEvidence.on ? fin.filter((i) => listed.has(i) && !listedTyped.includes(i)).reduce((n, i) => n + (pure(i) ? 1 : OWNED_NEUTRAL), 0) : fin.filter((i) => listed.has(i)).length;
       const ownShare = champ0?.typeShare?.[want];
@@ -40996,7 +41042,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
           const cb = !RULES.ownStyleBuild.on ? classBuild(picks, k, st, magic, rules) : mine ? [mine[3], mine[4]] : ownBuild(champ0?.bought, picks, k, rules, { type: want });
           if (!cb) continue;
           const ids = new Set([...cb[0], ...cb[1]].map(base2));
-          const hit = fin.filter((i) => ids.has(i) || pure(i) === want && augPulled(i)).length;
+          const hit = [...fin, ...paid ? [paid] : []].filter((i) => ids.has(i) || pure(i) === want && augPulled(i)).length;
           const pref = (ownStyles2.has(st) ? 2 : 0) + (magic && st === "ap" ? 1 : 0);
           if ((byType || offPlain.filter((i) => ids.has(i)).length >= Math.min(1, offPlain.length) && hit + switches.length > inPath2) && (!best || hit > best.hit || hit === best.hit && pref > best.pref)) best = { st, hit, pref };
         }
@@ -41005,6 +41051,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
           const bought = fin.map(pure).filter(Boolean), committed = bought.length >= 2 && bought.every((t) => t === want);
           forced = { style: best.st, magic, because: why2.join(" + "), ...ownOnly && !ownStyles2.has(best.st) ? { type: want } : {}, ahead: committed ? Infinity : offTyped.length + switches.length - inPath2 };
           if (switches.length) applied("augmentTypeSwitch");
+          if (paid) {
+            paidItem = paid;
+            applied("paidEvidence");
+          }
           if (ownOnly) applied("ownStyleBuild");
         }
       }
@@ -41033,8 +41083,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         }
       slotRows = slotRows.filter((r) => owned.has(itemId(r.it.icon)) || ![...owned].some((o) => rules.clash(o, itemId(r.it.icon))));
     }
-    const critRaw = (game.stats ?? [])[0] ?? 0;
-    const critNow = critRaw > 2 ? critRaw / 100 : critRaw;
     const ahead = RULES.critCapAhead.on && (taken.some((a) => CRIT_AUGMENTS.has(a)) || (game.anvilCrit ?? 0) > 0);
     const fourthOk = RULES.critFourthData.on && critNow >= 0.995 ? critFourthBacked(game.champ) : void 0;
     const overcapTable = RULES.critOvercapWorth.on ? CRIT_OVERCAP[champKey(game.champ)] : void 0;
@@ -42324,46 +42372,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         lit.splice(0, lit.length, ...path.map((it) => ({ item: it, why: swapAt.get(it) ?? (isPen(it) ? penWhy : reason(it)?.why ?? "") })).filter((x) => x.why));
       }
     }
-    const isPart = (i) => !bootIds.has(i) && i !== TEAR_OF_THE_GODDESS && (k?.recipes[i]?.[1] ?? 0) > 0 && (k?.recipes[i]?.[1] ?? 0) < 2e3;
-    const heldAll = game.items.map(ownedId).filter((i) => isPart(i) || i === TEAR_OF_THE_GODDESS), heldParts = heldAll.filter(isPart);
-    const goldOf = (id, parts) => {
-      const pool = [...parts];
-      const take = (c) => {
-        const j = pool.indexOf(c);
-        if (j < 0) return false;
-        pool.splice(j, 1);
-        return true;
-      };
-      const grow = (i) => {
-        const kids = (k?.recipes[i]?.[2] ?? []).map(ownedId);
-        const got = kids.map(take);
-        return kids.reduce((sum, c, j) => sum + (got[j] ? k?.recipes[c]?.[1] ?? 0 : 0), 0) + kids.reduce((sum, c, j) => sum + (got[j] ? 0 : grow(c)), 0);
-      };
-      return grow(ownedId(id));
-    };
-    const heldGoldOf = (id) => {
-      const all2 = goldOf(id, heldAll);
-      return all2 >= HELD_OVER_BOOTS ? all2 : goldOf(id, heldParts);
-    };
     if (RULES.heldOffPath.on && k && heldParts.length && path.length) {
-      const rare = new Set((champ0?.rareItems ?? []).map(ownedId));
-      const buys = /* @__PURE__ */ new Map();
-      for (const [b, n] of champ0?.bought ?? []) buys.set(ownedId(b), (buys.get(ownedId(b)) ?? 0) + n);
       const onPath = new Set(path.map((it) => ownedId(itemId(it.icon))));
       const most = Math.max(0, ...path.filter((it) => !isOwned(it) && !bootIds.has(itemId(it.icon))).map((it) => heldGoldOf(itemId(it.icon))));
-      let pick = 0, gold = 0;
-      for (const i of new Set(Object.keys(champ0?.itemScores ?? {}).map((x) => ownedId(Number(x))))) {
-        if (onPath.has(i) || owned.has(i) || rare.has(i) || bootIds.has(i) || (k.recipes[i]?.[1] ?? 0) < 2e3) continue;
-        const g = heldGoldOf(i);
-        if (g < HELD_OVER_BOOTS || g <= most + HELD_LEAD || g < gold || g === gold && (buys.get(i) ?? 0) <= (buys.get(pick) ?? 0)) continue;
-        if ([...owned].some((o) => rules.clash(o, i)) || sealed && deadKind(k.items[String(i)] ?? []) || critBlocked(i)) continue;
-        pick = i;
-        gold = g;
-      }
+      const pick = paidItem && !onPath.has(paidItem) && !critBlocked(paidItem) && heldGoldOf(paidItem) > most ? paidItem : heldPick(most, (i) => !onPath.has(i) && !critBlocked(i));
+      const gold = heldGoldOf(pick);
       if (pick) {
         const open2 = [...path.keys()].filter((j2) => !isOwned(path[j2]) && !bootIds.has(itemId(path[j2].icon)));
-        const fixed = (p) => claimed.has(p) || augPulled(itemId(p.icon)) || isPen(p);
-        const free = open2.filter((j2) => !fixed(path[j2]));
+        const claims = (p) => claimed.has(p) || augPulled(itemId(p.icon)) || isPen(p);
+        const soft = pick === paidItem && open2.every((j2) => claims(path[j2]));
+        const fixed = (p) => !soft && claims(p);
+        const free = open2.filter((j2) => soft ? !augPulled(itemId(path[j2].icon)) : !fixed(path[j2]));
         const j = open2.find((x) => rules.clash(itemId(path[x].icon), pick)) ?? (path.length < 6 ? path.length : free.filter((x) => !reason(path[x]) && !swapAt.has(path[x])).at(-1) ?? free.at(-1));
         if (j !== void 0 && !(j < path.length && fixed(path[j]))) {
           const prefix = (path.find((it2) => it2.icon)?.icon ?? "").replace(/\d+\.png$/, "");

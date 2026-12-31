@@ -369,6 +369,11 @@
   "on": true,
   "why": "An item of the other damage type you bought off the path counts as evidence for ownedReplan even when a taken augment called for it (augPulled: Big Shot's Yun Tal on AP Shaco, an augment's build shift toward Kraken Slayer on AP Kai'Sa); the path never listed it, so it was your pivot, not the path's advice. Nico 2026-12-21: the app \"usually keeps pushing original build rather than adjusting\"; no augment- or champion-specific rule (\"see what data supports\"). Archive replay (43,817 states after legendaries 1-4, research/build-pivots-2026-12-21): where the old path's next legendary was a damage type the player owned none of, 88% bought their own type instead and those who followed the path won 16 +- 8 pts less (correlational); the three pivot rules together change 1.0% of states, players buy the new type 4 to 1 there, win -11 +- 12 (noise)."
  },
+ "paidEvidence": {
+  "source": "data",
+  "on": true,
+  "why": "An item of the other damage type you hold 1,600+ gold of parts for (HELD_OVER_BOOTS, and 400+ more than for anything of the build's own) counts for ownedReplan like a finished one. heldOffPath already makes it Next, but only finished items switched the build, so the rest of the plan stayed on the old type until the purchase: Nasus with Lost Chapter and Fated Ashes was told Blackfire Torch, then Trinity Force and Plated Steelcaps. The item keeps its place in the new plan unless one of that plan's own uses as many of the parts. Archive 2026-12-31: 419 of 117,435 moments change (371 players, 87% of whom finished an item of the new type, 1% one of the old). Where Next changes they bought the new one 36 times, the old one 5; the item after it was only in the new plan 142 times, only in the old one 7; boots 69 to 5. This shows it follows what players build, not that it wins more."
+ },
  "styleByType": {
   "source": "data",
   "on": true,
