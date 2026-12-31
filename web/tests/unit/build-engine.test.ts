@@ -564,10 +564,12 @@ describe("build engine", () => {
     // and stays Next whatever parts he holds (clearLeadBar, tested on its own)
     RULES.clearLeadBar.on = false;
     try {
-      expect(first([3006, 1036, 1018])).toBe(3430);
+      // which item leads otherwise follows the day's stats (Rite of Ruin, from 2026-12-30 also Yun Tal Wildarrows): only
+      // Death's Dance is the rule's own doing
+      expect(first([3006, 1036, 1018])).not.toBe(6333);
       expect(first([3006, 1036, 1036, 1018])).toBe(6333);
       RULES.heldPartMost.on = false;
-      expect(first([3006, 1036, 1036, 1018])).toBe(3430);
+      expect(first([3006, 1036, 1036, 1018])).not.toBe(6333);
     } finally { RULES.clearLeadBar.on = true; RULES.heldPartMost.on = true; }
   }, 60_000);
 

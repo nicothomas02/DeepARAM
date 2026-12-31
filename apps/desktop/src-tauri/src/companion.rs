@@ -43,7 +43,7 @@ const IDLE: Duration = Duration::from_secs(15);
 const LIVE_EVERY: Duration = Duration::from_secs(5);
 const LIVE: &str = "https://127.0.0.1:2999/liveclientdata/allgamedata";
 const PLAYERS: &str = "https://127.0.0.1:2999/liveclientdata/playerlist";
-/// How often the client is looked at during a game: the scoreboard check in live_game keeps changes within a second.
+/// How often the game is looked at while it runs: the scoreboard check in live_game keeps changes within a second.
 const POLL_IN_GAME: Duration = Duration::from_secs(1);
 /// How many polls of the end-of-game screen (POLL apart, about 30 s) ask for its stats before giving up.
 const EOG_TRIES: u8 = 10;
@@ -52,6 +52,23 @@ const LOCKFILES: &[&str] = &[r"C:\Riot Games\League of Legends\lockfile", r"D:\R
 #[cfg(not(windows))]
 const LOCKFILES: &[&str] = &[];
 
+/// What the League client last said about a Mayhem game: nothing while it's closed, doesn't answer or is elsewhere.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+enum ClientSays {
+    #[default]
+    Nothing,
+    On,
+    Ended,
+}
+
+fn client_says(phase: &str, mayhem: bool) -> ClientSays {
+    match phase {
+        "InProgress" if mayhem => ClientSays::On,
+        "WaitForStats" | "PreEndOfGame" | "EndOfGame" => ClientSays::Ended,
+        _ => ClientSays::Nothing,
+    }
+}
+
 #[derive(Default)]
 pub struct State {
     /// The last script sent to the window, sent again when its page (re)loads.
@@ -59,6 +76,10 @@ pub struct State {
     /// Closed by the player during this phase: stays closed until the next champion select.
     dismissed: bool,
     phase: String,
+    client_says: ClientSays,
+    /// The client's id of the last Mayhem game it reported: a new one starts the view afresh, the same one again (a
+    /// client restarted mid-game) doesn't.
+    game_id: Option<i64>,
     last_live: Option<Instant>,
     /// The player's Riot ID and their scoreboard row (items, level, death, score) when the game's data was last read:
     /// a cheap look at the scoreboard between full reads shows a change within a second (Nico 2026-11-28).
@@ -995,11 +1016,89 @@ pub fn showing(app: &AppHandle) -> bool {
     app.get_webview_window(LABEL).is_some_and(|w| w.is_visible().unwrap_or(false) && !w.is_minimized().unwrap_or(false))
 }
 
+/// What the in-game view does on one pass.
+#[derive(Debug, PartialEq)]
+enum Pass {
+    Update,
+    Over,
+    Nothing,
+}
+
+/// A game is on while either the game itself or the League client says so. The game's word counts alone: the client
+/// can close, crash or stop answering while the game runs on. Only its end-of-game screen overrules the game, which
+/// answers for a moment longer. `up`: the window still shows the in-game view.
+fn pass(in_game: bool, client: ClientSays, dismissed: bool, up: bool) -> Pass {
+    match (client == ClientSays::On || (in_game && client != ClientSays::Ended), dismissed) {
+        (true, false) => Pass::Update,
+        (true, true) => Pass::Nothing,
+        (false, _) if up => Pass::Over,
+        (false, _) => Pass::Nothing,
+    }
+}
+
+/// The game ended but no review is coming yet (it needs the overlay, and games of 5 minutes or more): don't leave the
+/// in-game panel up as if the game were still on. The page takes the result only on this view, so one read just before
+/// is told again.
+fn show_over(app: &AppHandle) {
+    if app.get_webview_window(LABEL).is_none() {
+        return;
+    }
+    send(app, "window.showOver()".into());
+    let result = app.state::<Shared>().lock().unwrap().result.clone();
+    if let Some(r) = result {
+        show_result(app, &r);
+    }
+}
+
+fn show_result(app: &AppHandle, r: &str) {
+    let js = format!("window.setResult && window.setResult({})", json!(r));
+    crate::phone::push(&js);
+    if let Some(win) = app.get_webview_window(LABEL) {
+        let _ = win.eval(js);
+    }
+}
+
+/// Keeps the in-game view up to date, on a thread of its own that never waits on the League client. It used to run
+/// inside the client's loop, so when the client closed at 5:03 of Nico's Sona game (2026-12-30) the build advice
+/// stopped for the other 19 minutes, restarting the app included, while the game's own data went on answering.
+fn watch_game(app: AppHandle) {
+    thread::spawn(move || {
+        let agent = local_agent();
+        loop {
+            let in_game = ingame::in_game(&app);
+            let what = {
+                let state = app.state::<Shared>();
+                let s = state.lock().unwrap();
+                let up = s.script.as_deref().is_some_and(|x| x.starts_with("window.showGame"));
+                pass(in_game, s.client_says, s.dismissed, up)
+            };
+            match what {
+                Pass::Update if enabled(&app) => live_game(&app, &agent),
+                Pass::Over => show_over(&app),
+                _ => {}
+            }
+            thread::sleep(if what == Pass::Update { POLL_IN_GAME } else { POLL });
+        }
+    });
+}
+
+/// The League client answers again, or stopped answering: noted once each way, in the owner's log during a game.
+fn client_up(app: &AppHandle, was: &mut bool, up: bool) {
+    if *was != up {
+        *was = up;
+        ingame::note_client(app, up);
+    }
+    if !up {
+        app.state::<Shared>().lock().unwrap().client_says = ClientSays::Nothing;
+    }
+}
+
 /// Watches the League client's game phase and opens or fills the window.
 pub fn watch(app: AppHandle) {
+    watch_game(app.clone());
     thread::spawn(move || {
-        let game_agent = local_agent();
         let mut client: Option<Client> = None;
+        let mut answered = false;
         loop {
             if !enabled(&app) {
                 thread::sleep(IDLE);
@@ -1009,59 +1108,61 @@ pub fn watch(app: AppHandle) {
                 client = find_client().map(|(port, pw)| Client::new(port, &pw));
             }
             let Some(c) = client.as_ref() else {
+                client_up(&app, &mut answered, false);
                 thread::sleep(IDLE);
                 continue;
             };
             let Some(phase) = c.get("/lol-gameflow/v1/gameflow-phase").and_then(|v| v.as_str().map(str::to_owned))
             else {
                 client = None; // the client closed or restarted with a new port
+                client_up(&app, &mut answered, false);
                 thread::sleep(IDLE);
                 continue;
             };
-            let mode = c
-                .get("/lol-gameflow/v1/session")
-                .and_then(|s| s.get("gameData")?.get("queue")?.get("gameMode")?.as_str().map(str::to_owned));
+            let session = c.get("/lol-gameflow/v1/session").and_then(|mut s| s.get_mut("gameData").map(Value::take));
+            let mode = session.as_ref().and_then(|g| g.get("queue")?.get("gameMode")?.as_str().map(str::to_owned));
             let mayhem = mode.as_deref() == Some(MAYHEM_MODE);
+            client_up(&app, &mut answered, true);
+            let says = client_says(&phase, mayhem);
+            let id = session.as_ref().and_then(|g| g.get("gameId")?.as_i64()).filter(|i| *i > 0);
+            let new_game = {
+                let state = app.state::<Shared>();
+                let mut s = state.lock().unwrap();
+                let new_game = id.filter(|_| says == ClientSays::On && s.game_id != id);
+                if new_game.is_some() {
+                    s.game_id = new_game;
+                    s.live_seen = false;
+                    s.loading_sent.clear();
+                    s.last_live = None;
+                    s.placed = false;
+                    s.result = None;
+                }
+                new_game
+            };
+            if let Some(id) = new_game {
+                // Owner recording: the game's id from its start, so it's filed even when no end-of-game
+                // screen comes (games 5687966815 and 5687975343 on 2026-11-28 never got one).
+                crate::phone::game_started(&app, id);
+            }
             {
                 let state = app.state::<Shared>();
                 let mut s = state.lock().unwrap();
+                s.client_says = says;
                 // the end-of-game stats are asked for again (a few times) while the end-of-game screen is up
                 let eog_retry = phase == "EndOfGame" && s.phase == phase && s.eog_tries > 0;
                 if s.phase != phase || eog_retry {
-                    // The game ended but no review is coming yet (it needs the overlay, and games of 5 minutes or
-                    // more): don't leave the in-game panel up as if the game were still on.
-                    let ended = s.phase == "InProgress"
-                        && s.script.as_deref().is_some_and(|x| x.starts_with("window.showGame"));
                     s.phase = phase.clone();
-                    if ended {
+                    // Before the end-of-game stats below, which the page only takes once the in-game view is gone.
+                    let up = s.script.as_deref().is_some_and(|x| x.starts_with("window.showGame"));
+                    if says == ClientSays::Ended && up {
                         drop(s);
-                        if app.get_webview_window(LABEL).is_some() {
-                            send(&app, "window.showOver()".into());
-                        }
+                        show_over(&app);
                         s = state.lock().unwrap();
                     }
                     if phase == "ChampSelect" {
                         crate::phone::file_last_game(&app);
                         s.dismissed = false;
                         s.playable = None;
-                    }
-                    if phase == "InProgress" && mayhem {
-                        // Owner recording: the game's id from its start, so it's filed even when no end-of-game
-                        // screen comes (games 5687966815 and 5687975343 on 2026-11-28 never got one).
-                        drop(s);
-                        let id =
-                            c.get("/lol-gameflow/v1/session").and_then(|x| x.get("gameData")?.get("gameId")?.as_i64());
-                        if let Some(id) = id.filter(|i| *i > 0) {
-                            crate::phone::game_started(&app, id);
-                        }
-                        s = state.lock().unwrap();
-                    }
-                    if phase == "InProgress" {
-                        s.live_seen = false;
-                        s.loading_sent.clear();
-                        s.last_live = None;
-                        s.placed = false;
-                        s.result = None;
                     }
                     if phase != "EndOfGame" {
                         s.eog_tries = 0;
@@ -1098,34 +1199,53 @@ pub fn watch(app: AppHandle) {
                         if let Some(r) = result {
                             s.result = Some(r.to_owned());
                             drop(s);
-                            let js = format!("window.setResult && window.setResult({})", json!(r));
-                            crate::phone::push(&js);
-                            if let Some(win) = app.get_webview_window(LABEL) {
-                                let _ = win.eval(js);
-                            }
+                            show_result(&app, r);
                             s = state.lock().unwrap();
                         }
                     }
                 }
             }
-            let dismissed = app.state::<Shared>().lock().unwrap().dismissed;
+            let (dismissed, live_seen) = {
+                let state = app.state::<Shared>();
+                let s = state.lock().unwrap();
+                (s.dismissed, s.live_seen)
+            };
+            let loading = says == ClientSays::On && !live_seen && !ingame::in_game(&app);
             match phase.as_str() {
                 "ChampSelect" if mayhem && !dismissed => champ_select(&app, c),
-                "InProgress" if mayhem && !dismissed => {
-                    live_game(&app, &game_agent);
-                    if !app.state::<Shared>().lock().unwrap().live_seen {
-                        loading_game(&app, c);
-                    }
-                }
+                "InProgress" if loading && !dismissed => loading_game(&app, c),
                 _ => {}
             }
-            thread::sleep(if phase == "InProgress" && mayhem { POLL_IN_GAME } else { POLL });
+            thread::sleep(if loading { POLL_IN_GAME } else { POLL });
         }
     });
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_game_view_goes_on_without_the_league_client() {
+        use super::{client_says, pass, ClientSays::*, Pass};
+        // the client closed mid-game (Sona 2026-12-30): the game itself still answers
+        assert_eq!(pass(true, Nothing, false, true), Pass::Update);
+        // the same after a restart of the app: nothing on screen yet
+        assert_eq!(pass(true, Nothing, false, false), Pass::Update);
+        // the client knows of the game before the game answers (loading screen)
+        assert_eq!(pass(false, On, false, false), Pass::Update);
+        // the player closed the window: it stays closed
+        assert_eq!(pass(true, On, true, true), Pass::Nothing);
+        // the client's end-of-game screen is up while the game still answers for a moment
+        assert_eq!(pass(true, Ended, false, true), Pass::Over);
+        assert_eq!(pass(true, Ended, false, false), Pass::Nothing);
+        // both are done: the in-game view goes away, once
+        assert_eq!(pass(false, Nothing, false, true), Pass::Over);
+        assert_eq!(pass(false, Nothing, false, false), Pass::Nothing);
+        assert_eq!(client_says("InProgress", true), On);
+        assert_eq!(client_says("InProgress", false), Nothing);
+        assert_eq!(client_says("EndOfGame", true), Ended);
+        assert_eq!(client_says("Reconnect", true), Nothing);
+    }
+
     #[test]
     fn loading_screen_teams_from_the_client_session() {
         let p = |id: i64, puuid: &str| json!({ "championId": id, "puuid": puuid });
