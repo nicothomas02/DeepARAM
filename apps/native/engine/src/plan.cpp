@@ -1159,9 +1159,6 @@ void PlanRun::owned_replan() {
   if (rule("ownedTypeEvidence"))
     for (double i : fin) if (listed.has(i) && !coreIds.has(i) && pure(i) == want && !quest_pulled(i)) listedTyped.push_back(i);
   for (double i : listedTyped) offTyped.push_back(i);
-  // the items a style's build must hold: an augment's own item needn't be in it (it fits any style of its type, `hit`)
-  Ids offPlain;
-  for (double i : offTyped) if (!aug_pulled(i)) offPlain.push_back(i);
   Ids switches;
   if (rule("augmentTypeSwitch"))
     for (double a : taken) {
@@ -1183,6 +1180,13 @@ void PlanRun::owned_replan() {
       return rule("pulledEvidence") && !converting ? !quest_pulled(i) : !aug_pulled(i);
     };
   if (!(pathTyped && static_cast<double>(offTyped.size() + switches.size()) > inPath0)) return;
+  // a style that holds one of your off-path items fits (an augment's own item needn't be in it: it fits any style of its
+  // type, `hit`). styleByType: any style of the type does once the type alone decides, counted the same way on both sides
+  Ids offPlain;
+  for (double i : offTyped) if (!aug_pulled(i)) offPlain.push_back(i);
+  double ownOff = 0;
+  for (double i : off) if (!pure(i).empty() && pure(i) != want && !quest_pulled(i)) ownOff++;
+  const bool byType = rule("styleByType") && static_cast<double>(offTyped.size() + switches.size()) > inPath0 + ownOff;
   const bool magic = want == "ap";
   const Val builds = picks.get("builds");
   const auto ck = key_in(builds, gchamp);
@@ -1251,7 +1255,7 @@ void PlanRun::owned_replan() {
     const double pref = (ownStyles.has(st) ? 2 : 0) + (magic && st == "ap" ? 1 : 0);
     double offHit = 0;
     for (double i : offPlain) if (idset.has(i)) offHit++;
-    if (offHit >= std::min(rule("styleOneHit") ? 1.0 : 2.0, static_cast<double>(offPlain.size())) && hit + static_cast<double>(switches.size()) > inPath0 &&
+    if ((byType || (offHit >= std::min(1.0, static_cast<double>(offPlain.size())) && hit + static_cast<double>(switches.size()) > inPath0)) &&
         (!best || hit > best->hit || (hit == best->hit && pref > best->pref)))
       best = Best{st, hit, pref};
   }
