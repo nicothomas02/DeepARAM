@@ -813,5 +813,5 @@ export function AccountTitle() {
     window.addEventListener(SIGNED_IN_EVENT, read);
     return () => window.removeEventListener(SIGNED_IN_EVENT, read);
   }, []);
-  return <>{signedIn === false ? t("Sign in") : t("My Stats")}</>;
+  return <>{signedIn === false ? t("Sign in or create an account") : t("My Stats")}</>;
 }
