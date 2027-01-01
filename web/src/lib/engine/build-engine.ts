@@ -71,7 +71,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.178";
+export const ENGINE_VERSION = "1.4.179";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -4039,7 +4039,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   let bootsWas: { it: Named; was: Named } | null = null;
   if (RULES.augmentCloseCall.on && k && taken.length && !picked.style) {
     const idOf = (it: Named) => ownedId(itemId(it.icon));
-    const pureC = (i: number) => pureType(k.items[String(i)] ?? []);
+    // AD, AP, both or neither: a hybrid (Nashor's Tooth) and a tank item (Heartsteel) are both "not pure", but not alike
+    const damage = (i: number) => { const t = k.items[String(i)] ?? []; return `${t.includes("ad")}${t.includes("ap")}`; };
     const crit = (i: number) => (k.items[String(i)] ?? []).includes("crit");
     const slotOf = (i: number) => BUY_SLOT_OWN[champKey(game.champ)]?.[String(i)] ?? BUY_SLOT[String(i)];
     const rare = new Set((champ0?.rareItems ?? []).map(ownedId));
@@ -4060,7 +4061,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       const held = partsOf(p).filter((x) => owned.has(x) && (k.recipes[String(x)]?.[1] ?? 0) >= 1000);
       const was = slotOf(p);
       return list.filter((id) => {
-        if (ids.includes(id) || owned.has(id) || bootIds.has(id) || questSet.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2000 || pureC(id) !== pureC(p)) return false;
+        if (ids.includes(id) || owned.has(id) || bootIds.has(id) || questSet.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2000 || damage(id) !== damage(p)) return false;
         const at = slotOf(id);
         return at !== undefined && was !== undefined && Math.abs(at - was) <= 1 && held.every((x) => partsOf(id).includes(x));
       });
