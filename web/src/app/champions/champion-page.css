@@ -846,6 +846,10 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
     font-size: 0.875rem;
     line-height: 1.15;
   }
+  /* "Rank" is as wide as its column at full size and ran into the next name ("RankStarter items"). */
+  .cp-th > span:first-child {
+    font-size: 0.75rem;
+  }
   /* Long column names wrap onto two lines instead of running into each other. */
   .cp-th .cp-sort {
     white-space: normal;
@@ -3474,13 +3478,16 @@ button.cp-avoid-tag {
 .cp-aug-chip small[data-s="ad"],
 .cp-aug-chip small[data-s="physical"] {
   color: #e07a3a;
+  color: color-mix(in oklch, #e07a3a var(--ink-tag), var(--fg));
 }
 .cp-aug-chip small[data-s="ap"],
 .cp-aug-chip small[data-s="magic"] {
   color: #3d97ec;
+  color: color-mix(in oklch, #3d97ec var(--ink-tag), var(--fg));
 }
 .cp-aug-chip small[data-s="hp"] {
   color: #2fa36f;
+  color: color-mix(in oklch, #2fa36f var(--ink-tag), var(--fg));
 }
 .cp-aug-chip small[data-s="true"] {
   color: var(--muted);

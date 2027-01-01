@@ -53,6 +53,21 @@ function dominantHue(img: HTMLImageElement): [number, number] | null {
   return [Math.round(hue), Math.round(Math.min(0.9, Math.max(0.55, bin.s / bin.w)) * 100)];
 }
 
+/** The light theme's lightness for a hue: 34%, or darker until the text reads at 4.5:1 on the page (yellows and greens
+ *  are brighter than blues at the same lightness: Zeri's read at 2.8:1). */
+export function lightAccent(h: number, s: number): number {
+  const PAGE = 0.743; // luminance of --bg on Mist, #dce1e7
+  for (let l = 34; l > 16; l--) {
+    const a = (s / 100) * Math.min(l / 100, 1 - l / 100);
+    const ch = (n: number) => {
+      const k = (n + h / 30) % 12, v = l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    if ((PAGE + 0.05) / (0.2126 * ch(0) + 0.7152 * ch(8) + 0.0722 * ch(4) + 0.05) >= 4.5) return l;
+  }
+  return 16;
+}
+
 export default function SplashAccent({ src }: { src?: string }) {
   useEffect(() => {
     if (!src) return;
@@ -66,6 +81,7 @@ export default function SplashAccent({ src }: { src?: string }) {
       if (!hs) return;
       root.style.setProperty("--champ-h", String(hs[0]));
       root.style.setProperty("--champ-s", `${hs[1]}%`);
+      root.style.setProperty("--champ-l", `${lightAccent(hs[0], hs[1])}%`);
       root.dataset.champAccent = "";
     };
     img.src = src;
@@ -74,6 +90,7 @@ export default function SplashAccent({ src }: { src?: string }) {
       delete root.dataset.champAccent;
       root.style.removeProperty("--champ-h");
       root.style.removeProperty("--champ-s");
+      root.style.removeProperty("--champ-l");
     };
   }, [src]);
   return null;
