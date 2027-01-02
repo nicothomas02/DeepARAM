@@ -3882,6 +3882,15 @@ html:not([data-view="simple"]) .cp-more-simple {
   font-size: 0.875rem;
 }
 
+/* three facts in one line ran together ("most picked 74% Items: 97%"), and "So far" touched them */
+.recap-facts > span + span::before {
+  content: " · ";
+}
+.recap-held .recap-patch {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
 .recap-top {
   display: flex;
   align-items: center;

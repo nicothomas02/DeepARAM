@@ -126,7 +126,7 @@ export default function PatchesPage() {
           </p>
           <div className="recap-index">
             {card.map((r) => (
-              <div key={r.from} className="card recap-row">
+              <div key={r.from} className="card recap-row recap-held">
                 <b className="recap-patch">
                   {patchName(r.from)} → {patchName(r.to)}
                   {r.to_partial && (
@@ -135,7 +135,7 @@ export default function PatchesPage() {
                     </span>
                   )}
                 </b>
-                <span className="recap-meta">
+                <span className="recap-meta recap-facts">
                   {[
                     ["Augments", r.augments],
                     ["Items", r.items],
@@ -148,7 +148,7 @@ export default function PatchesPage() {
                           <T ns="patches" v={{ hit: share(s.deepscore.hit), lead: pts(s.deepscore.lead), phit: share(s.popular.hit), plead: pts(s.popular.lead) }}>
                             {"Items: {hit} still ahead ({lead} pts), most bought {phit} ({plead})"}
                           </T>
-                        )}{" "}
+                        )}
                       </span>
                     ) : null,
                   )}
