@@ -1,1 +1,1 @@
-window.COOK_CHEF = {"id": "lux-prismatic-barrier-to-entry", "title": "Prismatic Barrier to Entry", "champion": "Lux", "champion_name": "Lux", "chef": "2026-12-25", "count": 37};
+window.COOK_CHEF = {"id": "sion-glory-in-death-benefits", "title": "Glory in Death Benefits", "champion": "Sion", "champion_name": "Sion", "chef": "2027-01-01", "count": 38};

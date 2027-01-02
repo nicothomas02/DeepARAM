@@ -1,10 +1,10 @@
 window.COOK_DATA = {
  "meta": {
-  "cn_augment_date": "20261224",
-  "cn_champion_date": "20261224",
+  "cn_augment_date": "20270101",
+  "cn_champion_date": "20270101",
   "champion_count": 173,
-  "augment_count": 234,
-  "generated": "2026-12-26",
+  "augment_count": 235,
+  "generated": "2027-01-02",
   "item_icons": {
    "1001": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1001_class_t1_bootsofspeed.png",
    "1004": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1004_class_t1_faeriecharm.png",
@@ -1036,8 +1036,8 @@ window.COOK_DATA = {
       "DrMundo",
       "Swain",
       "Vladimir",
-      "Trundle",
       "Soraka",
+      "Trundle",
       "Yuumi"
      ],
      "champion_is_best": false
@@ -1053,9 +1053,9 @@ window.COOK_DATA = {
      "pick_rate": 0.3538,
      "win_rank": 133,
      "best_champions": [
-      "Karthus",
-      "Vladimir",
       "TwistedFate",
+      "Vladimir",
+      "Karthus",
       "Kaisa",
       "Teemo",
       "TahmKench"
@@ -1074,11 +1074,11 @@ window.COOK_DATA = {
      "win_rank": 150,
      "best_champions": [
       "Vladimir",
-      "Gwen",
-      "Ryze",
       "Singed",
-      "XinZhao",
-      "Kaisa"
+      "Ryze",
+      "Kaisa",
+      "AurelionSol",
+      "Lillia"
      ],
      "champion_is_best": false
     }
@@ -1119,8 +1119,8 @@ window.COOK_DATA = {
     3111
    ],
    "champion_icon": "icons/champions/23.png",
-   "champion_win_rate": 0.5088,
-   "champion_pick_rate": 0.072,
+   "champion_win_rate": 0.5083,
+   "champion_pick_rate": 0.0749,
    "champion_win_rank": 49,
    "core_win_rate": 0.5005,
    "tier": "Pure troll",
@@ -1191,8 +1191,8 @@ window.COOK_DATA = {
       "Jhin",
       "MissFortune",
       "MasterYi",
-      "Ashe",
-      "Draven"
+      "Hecarim",
+      "Ashe"
      ],
      "champion_is_best": false
     },
@@ -1211,8 +1211,8 @@ window.COOK_DATA = {
       "Yuumi",
       "Karma",
       "Janna",
-      "Seraphine",
-      "Milio"
+      "Milio",
+      "Seraphine"
      ],
      "champion_is_best": true
     },
@@ -1230,9 +1230,9 @@ window.COOK_DATA = {
       "Jinx",
       "Jhin",
       "MasterYi",
-      "Vayne",
       "Caitlyn",
-      "Yasuo"
+      "Vayne",
+      "Tryndamere"
      ],
      "champion_is_best": false
     }
@@ -1274,9 +1274,9 @@ window.COOK_DATA = {
     3009
    ],
    "champion_icon": "icons/champions/40.png",
-   "champion_win_rate": 0.5257,
-   "champion_pick_rate": 0.0248,
-   "champion_win_rank": 23,
+   "champion_win_rate": 0.5255,
+   "champion_pick_rate": 0.0257,
+   "champion_win_rank": 25,
    "core_win_rate": 0.5087,
    "tier": "Pure troll",
    "core_usual": 1,
@@ -1323,11 +1323,11 @@ window.COOK_DATA = {
      "win_rank": 22,
      "best_champions": [
       "Shaco",
-      "Vayne",
       "Fizz",
+      "Vayne",
       "Yasuo",
-      "Pyke",
-      "Ekko"
+      "Ekko",
+      "Pyke"
      ],
      "champion_is_best": false
     },
@@ -1344,10 +1344,10 @@ window.COOK_DATA = {
      "best_champions": [
       "DrMundo",
       "TahmKench",
-      "Chogath",
       "Singed",
-      "Soraka",
-      "Maokai"
+      "Blitzcrank",
+      "Chogath",
+      "Soraka"
      ],
      "champion_is_best": false
     },
@@ -1365,9 +1365,9 @@ window.COOK_DATA = {
       "Sona",
       "Senna",
       "Soraka",
-      "Nami",
+      "Janna",
       "Karma",
-      "Janna"
+      "Lulu"
      ],
      "champion_is_best": false
     },
@@ -1386,7 +1386,7 @@ window.COOK_DATA = {
       "Twitch",
       "Vayne",
       "MasterYi",
-      "Draven",
+      "Xayah",
       "Ashe"
      ],
      "champion_is_best": false
@@ -1429,8 +1429,8 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/427.png",
-   "champion_win_rate": 0.5179,
-   "champion_pick_rate": 0.0122,
+   "champion_win_rate": 0.5189,
+   "champion_pick_rate": 0.0127,
    "champion_win_rank": 33,
    "core_win_rate": 0.4986,
    "tier": "Pure troll",
@@ -1500,9 +1500,9 @@ window.COOK_DATA = {
       "Ezreal",
       "Smolder",
       "XinZhao",
-      "Ekko",
+      "Gangplank",
       "Fizz",
-      "Corki"
+      "Ekko"
      ],
      "champion_is_best": false
     },
@@ -1519,8 +1519,8 @@ window.COOK_DATA = {
      "best_champions": [
       "Yasuo",
       "MasterYi",
-      "Yone",
       "Hecarim",
+      "Yone",
       "Fiora",
       "XinZhao"
      ],
@@ -1537,12 +1537,12 @@ window.COOK_DATA = {
      "pick_rate": 0.1014,
      "win_rank": 191,
      "best_champions": [
-      "Katarina",
       "Ashe",
       "Teemo",
+      "Katarina",
       "Kayle",
-      "Vayne",
-      "Twitch"
+      "Jinx",
+      "Belveth"
      ],
      "champion_is_best": false
     }
@@ -1583,8 +1583,8 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/44.png",
-   "champion_win_rate": 0.5142,
-   "champion_pick_rate": 0.0144,
+   "champion_win_rate": 0.5143,
+   "champion_pick_rate": 0.0143,
    "champion_win_rank": 41,
    "core_win_rate": 0.5062,
    "tier": "Pure troll",
@@ -1634,8 +1634,8 @@ window.COOK_DATA = {
       "Alistar",
       "Galio",
       "Rell",
-      "Nautilus",
       "Thresh",
+      "Nautilus",
       "Maokai"
      ],
      "champion_is_best": false
@@ -1656,7 +1656,7 @@ window.COOK_DATA = {
       "Thresh",
       "Maokai",
       "Alistar",
-      "Leona"
+      "Galio"
      ],
      "champion_is_best": false
     },
@@ -1675,8 +1675,8 @@ window.COOK_DATA = {
       "Nautilus",
       "Galio",
       "Alistar",
-      "Chogath",
-      "Leona"
+      "Blitzcrank",
+      "Chogath"
      ],
      "champion_is_best": false
     },
@@ -1691,9 +1691,9 @@ window.COOK_DATA = {
      "pick_rate": 0.0864,
      "win_rank": 115,
      "best_champions": [
-      "Leona",
-      "Thresh",
       "Nautilus",
+      "Thresh",
+      "Leona",
       "Galio",
       "Alistar",
       "Maokai"
@@ -1737,8 +1737,8 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/201.png",
-   "champion_win_rate": 0.482,
-   "champion_pick_rate": 0.0163,
+   "champion_win_rate": 0.4814,
+   "champion_pick_rate": 0.0164,
    "champion_win_rank": 109,
    "core_win_rate": 0.4929,
    "tier": "Pure troll",
@@ -1809,8 +1809,8 @@ window.COOK_DATA = {
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fiora",
-      "Fizz"
+      "Fizz",
+      "Fiora"
      ],
      "champion_is_best": false
     },
@@ -1828,8 +1828,8 @@ window.COOK_DATA = {
       "Alistar",
       "Galio",
       "Rell",
-      "Nautilus",
       "Thresh",
+      "Nautilus",
       "Maokai"
      ],
      "champion_is_best": false
@@ -1850,7 +1850,7 @@ window.COOK_DATA = {
       "Syndra",
       "Alistar",
       "Thresh",
-      "Maokai"
+      "Qiyana"
      ],
      "champion_is_best": false
     }
@@ -1892,8 +1892,8 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/133.png",
-   "champion_win_rate": 0.4649,
-   "champion_pick_rate": 0.0261,
+   "champion_win_rate": 0.4646,
+   "champion_pick_rate": 0.0259,
    "champion_win_rank": 150,
    "core_win_rate": 0.4821,
    "tier": "Pure troll",
@@ -1943,9 +1943,9 @@ window.COOK_DATA = {
       "Sett",
       "LeeSin",
       "Darius",
-      "Shaco",
       "Lucian",
-      "Graves"
+      "Blitzcrank",
+      "Shaco"
      ],
      "champion_is_best": false
     },
@@ -1964,8 +1964,8 @@ window.COOK_DATA = {
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fiora",
-      "Fizz"
+      "Fizz",
+      "Fiora"
      ],
      "champion_is_best": false
     },
@@ -1984,8 +1984,8 @@ window.COOK_DATA = {
       "MasterYi",
       "Fiora",
       "Zed",
-      "Yasuo",
-      "JarvanIV"
+      "JarvanIV",
+      "Yasuo"
      ],
      "champion_is_best": false
     },
@@ -2003,9 +2003,9 @@ window.COOK_DATA = {
       "Ezreal",
       "Smolder",
       "XinZhao",
-      "Ekko",
+      "Gangplank",
       "Fizz",
-      "Corki"
+      "Ekko"
      ],
      "champion_is_best": false
     }
@@ -2046,9 +2046,9 @@ window.COOK_DATA = {
     3146
    ],
    "champion_icon": "icons/champions/142.png",
-   "champion_win_rate": 0.4794,
-   "champion_pick_rate": 0.0225,
-   "champion_win_rank": 120,
+   "champion_win_rate": 0.4775,
+   "champion_pick_rate": 0.0242,
+   "champion_win_rank": 129,
    "core_win_rate": 0.4903,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -2115,11 +2115,11 @@ window.COOK_DATA = {
      "win_rank": 150,
      "best_champions": [
       "Vladimir",
-      "Gwen",
-      "Ryze",
       "Singed",
-      "XinZhao",
-      "Kaisa"
+      "Ryze",
+      "Kaisa",
+      "AurelionSol",
+      "Lillia"
      ],
      "champion_is_best": false
     },
@@ -2201,8 +2201,8 @@ window.COOK_DATA = {
     6672
    ],
    "champion_icon": "icons/champions/2.png",
-   "champion_win_rate": 0.4732,
-   "champion_pick_rate": 0.0177,
+   "champion_win_rate": 0.4727,
+   "champion_pick_rate": 0.0174,
    "champion_win_rank": 139,
    "core_win_rate": 0.4897,
    "tier": "Pure troll",
@@ -2252,9 +2252,9 @@ window.COOK_DATA = {
       "Senna",
       "Sona",
       "Soraka",
-      "Lulu",
       "Janna",
-      "Nami"
+      "Milio",
+      "Lulu"
      ],
      "champion_is_best": false
     },
@@ -2274,7 +2274,7 @@ window.COOK_DATA = {
       "Soraka",
       "Senna",
       "Seraphine",
-      "Karma"
+      "Janna"
      ],
      "champion_is_best": false
     },
@@ -2292,9 +2292,9 @@ window.COOK_DATA = {
       "Sona",
       "Soraka",
       "Yuumi",
-      "Karma",
+      "Milio",
       "Janna",
-      "Senna"
+      "Karma"
      ],
      "champion_is_best": false
     },
@@ -2312,9 +2312,9 @@ window.COOK_DATA = {
       "Sona",
       "Soraka",
       "Yuumi",
-      "Senna",
+      "Milio",
       "Janna",
-      "Seraphine"
+      "Senna"
      ],
      "champion_is_best": false
     }
@@ -2355,8 +2355,8 @@ window.COOK_DATA = {
     3085
    ],
    "champion_icon": "icons/champions/895.png",
-   "champion_win_rate": 0.519,
-   "champion_pick_rate": 0.0089,
+   "champion_win_rate": 0.5196,
+   "champion_pick_rate": 0.0091,
    "champion_win_rank": 32,
    "core_win_rate": 0.5217,
    "tier": "Holds up",
@@ -2428,7 +2428,7 @@ window.COOK_DATA = {
       "Velkoz",
       "Ekko",
       "Nidalee",
-      "Ezreal"
+      "Blitzcrank"
      ],
      "champion_is_best": false
     },
@@ -2467,8 +2467,8 @@ window.COOK_DATA = {
       "MissFortune",
       "Teemo",
       "Morgana",
-      "Karthus",
-      "Ziggs"
+      "TwistedFate",
+      "Karthus"
      ],
      "champion_is_best": false
     }
@@ -2496,9 +2496,9 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/421.png",
-   "champion_win_rate": 0.4898,
-   "champion_pick_rate": 0.0081,
-   "champion_win_rank": 97,
+   "champion_win_rate": 0.4905,
+   "champion_pick_rate": 0.0075,
+   "champion_win_rank": 94,
    "core_win_rate": 0.4831,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -2650,9 +2650,9 @@ window.COOK_DATA = {
     4629
    ],
    "champion_icon": "icons/champions/72.png",
-   "champion_win_rate": 0.4707,
-   "champion_pick_rate": 0.021,
-   "champion_win_rank": 143,
+   "champion_win_rate": 0.47,
+   "champion_pick_rate": 0.0211,
+   "champion_win_rank": 144,
    "core_win_rate": 0.4767,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -2702,8 +2702,8 @@ window.COOK_DATA = {
       "MissFortune",
       "Ashe",
       "Jayce",
-      "Zilean",
-      "Ezreal"
+      "Ezreal",
+      "Zilean"
      ],
      "champion_is_best": false
     },
@@ -2739,11 +2739,11 @@ window.COOK_DATA = {
      "win_rank": 78,
      "best_champions": [
       "AurelionSol",
-      "Katarina",
       "Varus",
+      "Katarina",
       "Vladimir",
       "FiddleSticks",
-      "Galio"
+      "Nunu"
      ],
      "champion_is_best": false
     }
@@ -2784,9 +2784,9 @@ window.COOK_DATA = {
     4633
    ],
    "champion_icon": "icons/champions/39.png",
-   "champion_win_rate": 0.5006,
-   "champion_pick_rate": 0.036,
-   "champion_win_rank": 61,
+   "champion_win_rate": 0.501,
+   "champion_pick_rate": 0.0361,
+   "champion_win_rank": 62,
    "core_win_rate": 0.4806,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -2847,8 +2847,8 @@ window.COOK_DATA = {
      "best_champions": [
       "Yasuo",
       "MasterYi",
-      "Yone",
       "Hecarim",
+      "Yone",
       "Fiora",
       "XinZhao"
      ],
@@ -2869,7 +2869,7 @@ window.COOK_DATA = {
       "Twitch",
       "Vayne",
       "MasterYi",
-      "Draven",
+      "Xayah",
       "Ashe"
      ],
      "champion_is_best": false
@@ -2888,9 +2888,9 @@ window.COOK_DATA = {
       "Ashe",
       "Twitch",
       "Tristana",
+      "Sett",
       "Vayne",
-      "Yunara",
-      "Sett"
+      "Yunara"
      ],
      "champion_is_best": false
     }
@@ -2918,9 +2918,9 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/240.png",
-   "champion_win_rate": 0.496,
-   "champion_pick_rate": 0.0112,
-   "champion_win_rank": 81,
+   "champion_win_rate": 0.4979,
+   "champion_pick_rate": 0.01,
+   "champion_win_rank": 70,
    "core_win_rate": 0.4877,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -3010,8 +3010,8 @@ window.COOK_DATA = {
       "Yuumi",
       "Karma",
       "Janna",
-      "Seraphine",
-      "Milio"
+      "Milio",
+      "Seraphine"
      ],
      "champion_is_best": false
     },
@@ -3030,8 +3030,8 @@ window.COOK_DATA = {
       "Morgana",
       "AurelionSol",
       "TwistedFate",
-      "TahmKench",
-      "Seraphine"
+      "Seraphine",
+      "Singed"
      ],
      "champion_is_best": false
     }
@@ -3072,9 +3072,9 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/1.png",
-   "champion_win_rate": 0.4968,
-   "champion_pick_rate": 0.0219,
-   "champion_win_rank": 77,
+   "champion_win_rate": 0.4967,
+   "champion_pick_rate": 0.0218,
+   "champion_win_rank": 75,
    "core_win_rate": 0.503,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -3124,8 +3124,8 @@ window.COOK_DATA = {
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fiora",
-      "Fizz"
+      "Fizz",
+      "Fiora"
      ],
      "champion_is_best": false
     },
@@ -3143,9 +3143,9 @@ window.COOK_DATA = {
       "Trundle",
       "Aatrox",
       "Swain",
-      "Chogath",
       "Alistar",
-      "Thresh"
+      "Thresh",
+      "Chogath"
      ],
      "champion_is_best": false
     },
@@ -3163,8 +3163,8 @@ window.COOK_DATA = {
       "Alistar",
       "Galio",
       "Rell",
-      "Nautilus",
       "Thresh",
+      "Nautilus",
       "Maokai"
      ],
      "champion_is_best": false
@@ -3185,7 +3185,7 @@ window.COOK_DATA = {
       "Swain",
       "Thresh",
       "Galio",
-      "Chogath"
+      "Maokai"
      ],
      "champion_is_best": false
     }
@@ -3226,8 +3226,8 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/154.png",
-   "champion_win_rate": 0.4591,
-   "champion_pick_rate": 0.0178,
+   "champion_win_rate": 0.459,
+   "champion_pick_rate": 0.0179,
    "champion_win_rank": 157,
    "core_win_rate": 0.5045,
    "tier": "Pure troll",
@@ -3275,8 +3275,8 @@ window.COOK_DATA = {
      "win_rank": 71,
      "best_champions": [
       "AurelionSol",
-      "Karthus",
       "Brand",
+      "Karthus",
       "Morgana",
       "Ryze",
       "TwistedFate"
@@ -3338,8 +3338,8 @@ window.COOK_DATA = {
       "MissFortune",
       "Teemo",
       "Morgana",
-      "Karthus",
-      "Ziggs"
+      "TwistedFate",
+      "Karthus"
      ],
      "champion_is_best": false
     }
@@ -3367,9 +3367,9 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/221.png",
-   "champion_win_rate": 0.4685,
-   "champion_pick_rate": 0.0176,
-   "champion_win_rank": 148,
+   "champion_win_rate": 0.4657,
+   "champion_pick_rate": 0.0198,
+   "champion_win_rank": 149,
    "core_win_rate": 0.4961,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -3415,9 +3415,9 @@ window.COOK_DATA = {
      "pick_rate": 0.0864,
      "win_rank": 115,
      "best_champions": [
-      "Leona",
-      "Thresh",
       "Nautilus",
+      "Thresh",
+      "Leona",
       "Galio",
       "Alistar",
       "Maokai"
@@ -3437,10 +3437,10 @@ window.COOK_DATA = {
      "best_champions": [
       "Thresh",
       "Nautilus",
-      "Chogath",
-      "Leona",
       "Alistar",
-      "Swain"
+      "Swain",
+      "Galio",
+      "Chogath"
      ],
      "champion_is_best": false
     },
@@ -3459,8 +3459,8 @@ window.COOK_DATA = {
       "Nautilus",
       "Galio",
       "Alistar",
-      "Chogath",
-      "Leona"
+      "Blitzcrank",
+      "Chogath"
      ],
      "champion_is_best": false
     },
@@ -3478,8 +3478,8 @@ window.COOK_DATA = {
       "Alistar",
       "Galio",
       "Rell",
-      "Nautilus",
       "Thresh",
+      "Nautilus",
       "Maokai"
      ],
      "champion_is_best": false
@@ -3521,9 +3521,9 @@ window.COOK_DATA = {
     2502
    ],
    "champion_icon": "icons/champions/60.png",
-   "champion_win_rate": 0.4782,
-   "champion_pick_rate": 0.0108,
-   "champion_win_rank": 126,
+   "champion_win_rate": 0.4783,
+   "champion_pick_rate": 0.0106,
+   "champion_win_rank": 127,
    "core_win_rate": 0.4979,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -3574,7 +3574,7 @@ window.COOK_DATA = {
       "Darius",
       "Garen",
       "Lillia",
-      "Trundle"
+      "Blitzcrank"
      ],
      "champion_is_best": false
     },
@@ -3590,11 +3590,11 @@ window.COOK_DATA = {
      "win_rank": 22,
      "best_champions": [
       "Shaco",
-      "Vayne",
       "Fizz",
+      "Vayne",
       "Yasuo",
-      "Pyke",
-      "Ekko"
+      "Ekko",
+      "Pyke"
      ],
      "champion_is_best": false
     },
@@ -3613,8 +3613,8 @@ window.COOK_DATA = {
       "Jhin",
       "MissFortune",
       "MasterYi",
-      "Ashe",
-      "Draven"
+      "Hecarim",
+      "Ashe"
      ],
      "champion_is_best": false
     },
@@ -3633,8 +3633,8 @@ window.COOK_DATA = {
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fiora",
-      "Fizz"
+      "Fizz",
+      "Fiora"
      ],
      "champion_is_best": false
     }
@@ -3662,9 +3662,9 @@ window.COOK_DATA = {
     4401
    ],
    "champion_icon": "icons/champions/69.png",
-   "champion_win_rate": 0.4575,
-   "champion_pick_rate": 0.0184,
-   "champion_win_rank": 160,
+   "champion_win_rate": 0.4556,
+   "champion_pick_rate": 0.0205,
+   "champion_win_rank": 162,
    "core_win_rate": 0.499,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -3713,9 +3713,9 @@ window.COOK_DATA = {
       "Graves",
       "Caitlyn",
       "Corki",
-      "Draven",
       "Lucian",
-      "Ezreal"
+      "Ezreal",
+      "Draven"
      ],
      "champion_is_best": false
     },
@@ -3731,8 +3731,8 @@ window.COOK_DATA = {
      "win_rank": 221,
      "best_champions": [
       "Vayne",
-      "Kayle",
       "XinZhao",
+      "Kayle",
       "Ashe",
       "Belveth",
       "KogMaw"
@@ -3752,8 +3752,8 @@ window.COOK_DATA = {
      "best_champions": [
       "Kaisa",
       "Teemo",
-      "TahmKench",
       "Hecarim",
+      "TahmKench",
       "Ekko",
       "Katarina"
      ],
@@ -3774,8 +3774,8 @@ window.COOK_DATA = {
       "Kayle",
       "Katarina",
       "Volibear",
-      "Varus",
-      "Kaisa"
+      "Kaisa",
+      "Varus"
      ],
      "champion_is_best": false
     }
@@ -3803,9 +3803,9 @@ window.COOK_DATA = {
     3302
    ],
    "champion_icon": "icons/champions/268.png",
-   "champion_win_rate": 0.4802,
+   "champion_win_rate": 0.4804,
    "champion_pick_rate": 0.0237,
-   "champion_win_rank": 116,
+   "champion_win_rank": 114,
    "core_win_rate": 0.5108,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -3875,8 +3875,8 @@ window.COOK_DATA = {
       "Sona",
       "Kassadin",
       "Ezreal",
-      "AurelionSol",
-      "Sylas"
+      "Sylas",
+      "AurelionSol"
      ],
      "champion_is_best": false
     },
@@ -3893,9 +3893,9 @@ window.COOK_DATA = {
      "best_champions": [
       "Yasuo",
       "Yone",
-      "Nautilus",
-      "Rumble",
       "Karma",
+      "Nautilus",
+      "Mordekaiser",
       "Shen"
      ],
      "champion_is_best": false
@@ -3913,10 +3913,10 @@ window.COOK_DATA = {
      "best_champions": [
       "Morgana",
       "TwistedFate",
-      "TahmKench",
       "Swain",
+      "TahmKench",
       "Brand",
-      "MissFortune"
+      "Xerath"
      ],
      "champion_is_best": false
     }
@@ -3944,7 +3944,7 @@ window.COOK_DATA = {
     3111
    ],
    "champion_icon": "icons/champions/34.png",
-   "champion_win_rate": 0.4446,
+   "champion_win_rate": 0.4444,
    "champion_pick_rate": 0.0292,
    "champion_win_rank": 170,
    "core_win_rate": 0.5128,
@@ -3992,12 +3992,12 @@ window.COOK_DATA = {
      "pick_rate": 0.1014,
      "win_rank": 191,
      "best_champions": [
-      "Katarina",
       "Ashe",
       "Teemo",
+      "Katarina",
       "Kayle",
-      "Vayne",
-      "Twitch"
+      "Jinx",
+      "Belveth"
      ],
      "champion_is_best": false
     },
@@ -4014,8 +4014,8 @@ window.COOK_DATA = {
      "best_champions": [
       "Yasuo",
       "MasterYi",
-      "Yone",
       "Hecarim",
+      "Yone",
       "Fiora",
       "XinZhao"
      ],
@@ -4053,8 +4053,8 @@ window.COOK_DATA = {
      "win_rank": 14,
      "best_champions": [
       "Thresh",
-      "DrMundo",
       "Malphite",
+      "DrMundo",
       "Leona",
       "Nautilus",
       "TahmKench"
@@ -4098,9 +4098,9 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/33.png",
-   "champion_win_rate": 0.4545,
-   "champion_pick_rate": 0.0209,
-   "champion_win_rank": 164,
+   "champion_win_rate": 0.4544,
+   "champion_pick_rate": 0.0207,
+   "champion_win_rank": 165,
    "core_win_rate": 0.5175,
    "tier": "Holds up",
    "core_usual": 0,
@@ -4146,12 +4146,12 @@ window.COOK_DATA = {
      "pick_rate": 0.208,
      "win_rank": 159,
      "best_champions": [
-      "Caitlyn",
       "Jinx",
+      "Caitlyn",
       "Yasuo",
       "Yone",
-      "Tristana",
-      "Vayne"
+      "Jhin",
+      "Tristana"
      ],
      "champion_is_best": false
     },
@@ -4167,8 +4167,8 @@ window.COOK_DATA = {
      "win_rank": 186,
      "best_champions": [
       "Vayne",
-      "Caitlyn",
       "Jinx",
+      "Caitlyn",
       "Twitch",
       "Yasuo",
       "Tristana"
@@ -4188,9 +4188,9 @@ window.COOK_DATA = {
      "best_champions": [
       "Kaisa",
       "Kayle",
-      "XinZhao",
       "Ashe",
-      "MissFortune",
+      "XinZhao",
+      "Yone",
       "Teemo"
      ],
      "champion_is_best": false
@@ -4207,8 +4207,8 @@ window.COOK_DATA = {
      "win_rank": 221,
      "best_champions": [
       "Vayne",
-      "Kayle",
       "XinZhao",
+      "Kayle",
       "Ashe",
       "Belveth",
       "KogMaw"
@@ -4253,7 +4253,7 @@ window.COOK_DATA = {
    ],
    "champion_icon": "icons/champions/85.png",
    "champion_win_rate": 0.4481,
-   "champion_pick_rate": 0.0265,
+   "champion_pick_rate": 0.0261,
    "champion_win_rank": 169,
    "core_win_rate": 0.4827,
    "tier": "Pure troll",
@@ -4304,8 +4304,8 @@ window.COOK_DATA = {
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fiora",
-      "Fizz"
+      "Fizz",
+      "Fiora"
      ],
      "champion_is_best": false
     },
@@ -4323,9 +4323,9 @@ window.COOK_DATA = {
       "TwistedFate",
       "Hecarim",
       "Lux",
+      "Blitzcrank",
       "Sett",
-      "Darius",
-      "Blitzcrank"
+      "Darius"
      ],
      "champion_is_best": false
     },
@@ -4343,8 +4343,8 @@ window.COOK_DATA = {
       "Alistar",
       "Galio",
       "Rell",
-      "Nautilus",
       "Thresh",
+      "Nautilus",
       "Maokai"
      ],
      "champion_is_best": false
@@ -4362,9 +4362,9 @@ window.COOK_DATA = {
      "best_champions": [
       "TahmKench",
       "Singed",
+      "Sion",
       "Thresh",
       "Galio",
-      "Sion",
       "DrMundo"
      ],
      "champion_is_best": false
@@ -4406,9 +4406,9 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/497.png",
-   "champion_win_rate": 0.4774,
-   "champion_pick_rate": 0.0097,
-   "champion_win_rank": 129,
+   "champion_win_rate": 0.4765,
+   "champion_pick_rate": 0.0098,
+   "champion_win_rank": 132,
    "core_win_rate": 0.4961,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -4456,8 +4456,8 @@ window.COOK_DATA = {
      "best_champions": [
       "Kaisa",
       "Teemo",
-      "TahmKench",
       "Hecarim",
+      "TahmKench",
       "Ekko",
       "Katarina"
      ],
@@ -4476,8 +4476,8 @@ window.COOK_DATA = {
      "best_champions": [
       "Yasuo",
       "MasterYi",
-      "Yone",
       "Hecarim",
+      "Yone",
       "Fiora",
       "XinZhao"
      ],
@@ -4517,9 +4517,9 @@ window.COOK_DATA = {
       "Brand",
       "Morgana",
       "Teemo",
+      "Malzahar",
       "MissFortune",
-      "Ashe",
-      "Malzahar"
+      "Ashe"
      ],
      "champion_is_best": false
     }
@@ -4560,9 +4560,9 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/20.png",
-   "champion_win_rate": 0.4565,
-   "champion_pick_rate": 0.0258,
-   "champion_win_rank": 162,
+   "champion_win_rate": 0.4557,
+   "champion_pick_rate": 0.0271,
+   "champion_win_rank": 161,
    "core_win_rate": 0.5038,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -4632,8 +4632,8 @@ window.COOK_DATA = {
       "MissFortune",
       "Ashe",
       "Jayce",
-      "Zilean",
-      "Ezreal"
+      "Ezreal",
+      "Zilean"
      ],
      "champion_is_best": false
     },
@@ -4651,8 +4651,8 @@ window.COOK_DATA = {
       "DrMundo",
       "Swain",
       "Vladimir",
-      "Trundle",
       "Soraka",
+      "Trundle",
       "Yuumi"
      ],
      "champion_is_best": false
@@ -4714,9 +4714,9 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/19.png",
-   "champion_win_rate": 0.4826,
-   "champion_pick_rate": 0.0282,
-   "champion_win_rank": 106,
+   "champion_win_rate": 0.4821,
+   "champion_pick_rate": 0.0289,
+   "champion_win_rank": 107,
    "core_win_rate": 0.4983,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -4786,8 +4786,8 @@ window.COOK_DATA = {
       "MissFortune",
       "Teemo",
       "Morgana",
-      "Karthus",
-      "Ziggs"
+      "TwistedFate",
+      "Karthus"
      ],
      "champion_is_best": false
     },
@@ -4827,7 +4827,7 @@ window.COOK_DATA = {
       "AurelionSol",
       "Ryze",
       "Trundle",
-      "DrMundo"
+      "Khazix"
      ],
      "champion_is_best": false
     }
@@ -4868,8 +4868,8 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/429.png",
-   "champion_win_rate": 0.4907,
-   "champion_pick_rate": 0.0214,
+   "champion_win_rate": 0.4905,
+   "champion_pick_rate": 0.0212,
    "champion_win_rank": 94,
    "core_win_rate": 0.4871,
    "tier": "Pure troll",
@@ -4919,8 +4919,8 @@ window.COOK_DATA = {
       "Kaisa",
       "Vladimir",
       "Morgana",
-      "Sett",
       "Khazix",
+      "Sett",
       "Shaco"
      ],
      "champion_is_best": false
@@ -4937,11 +4937,11 @@ window.COOK_DATA = {
      "win_rank": 78,
      "best_champions": [
       "AurelionSol",
-      "Katarina",
       "Varus",
+      "Katarina",
       "Vladimir",
       "FiddleSticks",
-      "Galio"
+      "Nunu"
      ],
      "champion_is_best": false
     },
@@ -4959,9 +4959,9 @@ window.COOK_DATA = {
       "DrMundo",
       "TahmKench",
       "Swain",
-      "Chogath",
+      "Sion",
       "Nautilus",
-      "Leona"
+      "Galio"
      ],
      "champion_is_best": false
     },
@@ -4979,8 +4979,8 @@ window.COOK_DATA = {
       "DrMundo",
       "Sion",
       "TahmKench",
-      "Leona",
       "Nautilus",
+      "Galio",
       "Thresh"
      ],
      "champion_is_best": false
@@ -5022,8 +5022,8 @@ window.COOK_DATA = {
     3111
    ],
    "champion_icon": "icons/champions/11.png",
-   "champion_win_rate": 0.5345,
-   "champion_pick_rate": 0.1099,
+   "champion_win_rate": 0.5342,
+   "champion_pick_rate": 0.1097,
    "champion_win_rank": 18,
    "core_win_rate": 0.4918,
    "tier": "Pure troll",
@@ -5070,8 +5070,8 @@ window.COOK_DATA = {
      "pick_rate": 0.2357,
      "win_rank": 84,
      "best_champions": [
-      "Vayne",
       "Jinx",
+      "Vayne",
       "Caitlyn",
       "Yone",
       "Yasuo",
@@ -5114,8 +5114,8 @@ window.COOK_DATA = {
       "Jinx",
       "Caitlyn",
       "Twitch",
-      "Tristana",
-      "MasterYi"
+      "MasterYi",
+      "Tristana"
      ],
      "champion_is_best": false
     },
@@ -5130,12 +5130,12 @@ window.COOK_DATA = {
      "pick_rate": 0.1014,
      "win_rank": 191,
      "best_champions": [
-      "Katarina",
       "Ashe",
       "Teemo",
+      "Katarina",
       "Kayle",
-      "Vayne",
-      "Twitch"
+      "Jinx",
+      "Belveth"
      ],
      "champion_is_best": false
     }
@@ -5177,9 +5177,9 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/68.png",
-   "champion_win_rate": 0.4976,
-   "champion_pick_rate": 0.0644,
-   "champion_win_rank": 72,
+   "champion_win_rate": 0.4974,
+   "champion_pick_rate": 0.0643,
+   "champion_win_rank": 73,
    "core_win_rate": 0.497,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -5331,8 +5331,8 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/203.png",
-   "champion_win_rate": 0.4701,
-   "champion_pick_rate": 0.0283,
+   "champion_win_rate": 0.4699,
+   "champion_pick_rate": 0.0278,
    "champion_win_rank": 145,
    "core_win_rate": 0.4814,
    "tier": "Pure troll",
@@ -5382,9 +5382,9 @@ window.COOK_DATA = {
       "Trundle",
       "Aatrox",
       "Swain",
-      "Chogath",
       "Alistar",
-      "Thresh"
+      "Thresh",
+      "Chogath"
      ],
      "champion_is_best": true
     },
@@ -5402,8 +5402,8 @@ window.COOK_DATA = {
       "DrMundo",
       "Swain",
       "Vladimir",
-      "Trundle",
       "Soraka",
+      "Trundle",
       "Yuumi"
      ],
      "champion_is_best": true
@@ -5442,9 +5442,9 @@ window.COOK_DATA = {
       "Teemo",
       "Kaisa",
       "Ashe",
-      "MissFortune",
       "TwistedFate",
-      "Brand"
+      "Brand",
+      "MissFortune"
      ],
      "champion_is_best": false
     }
@@ -5485,9 +5485,9 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/48.png",
-   "champion_win_rate": 0.5071,
-   "champion_pick_rate": 0.1088,
-   "champion_win_rank": 52,
+   "champion_win_rate": 0.5075,
+   "champion_pick_rate": 0.1049,
+   "champion_win_rank": 51,
    "core_win_rate": 0.5105,
    "tier": "Pure troll",
    "core_usual": 3,
@@ -5557,8 +5557,8 @@ window.COOK_DATA = {
       "MissFortune",
       "Ashe",
       "Jayce",
-      "Zilean",
-      "Ezreal"
+      "Ezreal",
+      "Zilean"
      ],
      "champion_is_best": false
     },
@@ -5595,8 +5595,8 @@ window.COOK_DATA = {
      "best_champions": [
       "Yasuo",
       "MasterYi",
-      "Yone",
       "Hecarim",
+      "Yone",
       "Fiora",
       "XinZhao"
      ],
@@ -5639,8 +5639,8 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/117.png",
-   "champion_win_rate": 0.4918,
-   "champion_pick_rate": 0.0157,
+   "champion_win_rate": 0.4917,
+   "champion_pick_rate": 0.0159,
    "champion_win_rank": 90,
    "core_win_rate": 0.4892,
    "tier": "Pure troll",
@@ -5709,9 +5709,9 @@ window.COOK_DATA = {
      "best_champions": [
       "TwistedFate",
       "Ezreal",
-      "Ziggs",
       "Hecarim",
       "Ryze",
+      "Ziggs",
       "Veigar"
      ],
      "champion_is_best": false
@@ -5729,9 +5729,9 @@ window.COOK_DATA = {
      "best_champions": [
       "Yasuo",
       "Yone",
-      "Nautilus",
-      "Rumble",
       "Karma",
+      "Nautilus",
+      "Mordekaiser",
       "Shen"
      ],
      "champion_is_best": true
@@ -5749,8 +5749,8 @@ window.COOK_DATA = {
      "best_champions": [
       "AurelionSol",
       "Jayce",
-      "Jhin",
       "TwistedFate",
+      "Jhin",
       "MissFortune",
       "Ryze"
      ],
@@ -5793,8 +5793,8 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/157.png",
-   "champion_win_rate": 0.5891,
-   "champion_pick_rate": 0.1164,
+   "champion_win_rate": 0.5896,
+   "champion_pick_rate": 0.1169,
    "champion_win_rank": 1,
    "core_win_rate": 0.5144,
    "tier": "Pure troll",
@@ -5846,7 +5846,7 @@ window.COOK_DATA = {
       "Ryze",
       "Teemo",
       "Veigar",
-      "Shaco"
+      "Cassiopeia"
      ],
      "champion_is_best": false
     },
@@ -5866,7 +5866,7 @@ window.COOK_DATA = {
       "Syndra",
       "Alistar",
       "Thresh",
-      "Maokai"
+      "Qiyana"
      ],
      "champion_is_best": false
     },
@@ -5899,12 +5899,12 @@ window.COOK_DATA = {
      "icon": "icons/augments/rise.png",
      "win_rate": 0.436,
      "pick_rate": 0.099,
-     "win_rank": 233,
+     "win_rank": 234,
      "best_champions": [
-      "Draven",
       "Ezreal",
-      "Chogath",
+      "Draven",
       "Caitlyn",
+      "Chogath",
       "Graves",
       "Sett"
      ],
@@ -5947,9 +5947,9 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/18.png",
-   "champion_win_rate": 0.474,
-   "champion_pick_rate": 0.0669,
-   "champion_win_rank": 136,
+   "champion_win_rate": 0.4741,
+   "champion_pick_rate": 0.0662,
+   "champion_win_rank": 137,
    "core_win_rate": 0.4649,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -5999,8 +5999,8 @@ window.COOK_DATA = {
       "Ambessa",
       "Pyke",
       "LeeSin",
-      "Fiora",
-      "Fizz"
+      "Fizz",
+      "Fiora"
      ],
      "champion_is_best": false
     },
@@ -6013,7 +6013,7 @@ window.COOK_DATA = {
      "icon": "icons/augments/glass-cannon.png",
      "win_rate": 0.4404,
      "pick_rate": 0.0409,
-     "win_rank": 232,
+     "win_rank": 233,
      "best_champions": [
       "Karthus",
       "Kaisa",
@@ -6037,9 +6037,9 @@ window.COOK_DATA = {
      "best_champions": [
       "Jhin",
       "Lucian",
-      "Draven",
-      "MissFortune",
       "Caitlyn",
+      "MissFortune",
+      "Draven",
       "Vayne"
      ],
      "champion_is_best": false
@@ -6057,8 +6057,8 @@ window.COOK_DATA = {
      "best_champions": [
       "AurelionSol",
       "Jayce",
-      "Jhin",
       "TwistedFate",
+      "Jhin",
       "MissFortune",
       "Ryze"
      ],
@@ -6101,8 +6101,8 @@ window.COOK_DATA = {
     3031
    ],
    "champion_icon": "icons/champions/350.png",
-   "champion_win_rate": 0.534,
-   "champion_pick_rate": 0.0339,
+   "champion_win_rate": 0.5339,
+   "champion_pick_rate": 0.035,
    "champion_win_rank": 19,
    "core_win_rate": 0.4985,
    "tier": "Pure troll",
@@ -6170,9 +6170,9 @@ window.COOK_DATA = {
      "win_rank": 95,
      "best_champions": [
       "MissFortune",
-      "Karthus",
-      "Morgana",
       "TwistedFate",
+      "Morgana",
+      "Karthus",
       "Seraphine",
       "Ashe"
      ],
@@ -6193,8 +6193,8 @@ window.COOK_DATA = {
       "MissFortune",
       "Teemo",
       "Morgana",
-      "Karthus",
-      "Ziggs"
+      "TwistedFate",
+      "Karthus"
      ],
      "champion_is_best": false
     },
@@ -6212,9 +6212,9 @@ window.COOK_DATA = {
       "Brand",
       "Morgana",
       "Teemo",
+      "Malzahar",
       "MissFortune",
-      "Ashe",
-      "Malzahar"
+      "Ashe"
      ],
      "champion_is_best": false
     }
@@ -6255,8 +6255,8 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/16.png",
-   "champion_win_rate": 0.509,
-   "champion_pick_rate": 0.0396,
+   "champion_win_rate": 0.5091,
+   "champion_pick_rate": 0.0417,
    "champion_win_rank": 48,
    "core_win_rate": 0.4933,
    "tier": "Pure troll",
@@ -6303,8 +6303,8 @@ window.COOK_DATA = {
      "pick_rate": 0.1517,
      "win_rank": 170,
      "best_champions": [
-      "MasterYi",
       "Fizz",
+      "MasterYi",
       "Kayn",
       "Sylas",
       "Fiora",
@@ -6326,8 +6326,8 @@ window.COOK_DATA = {
       "Kaisa",
       "Vladimir",
       "Morgana",
-      "Sett",
       "Khazix",
+      "Sett",
       "Shaco"
      ],
      "champion_is_best": false
@@ -6368,7 +6368,7 @@ window.COOK_DATA = {
       "Thresh",
       "Maokai",
       "Alistar",
-      "Leona"
+      "Galio"
      ],
      "champion_is_best": false
     }
@@ -6410,8 +6410,8 @@ window.COOK_DATA = {
    ],
    "champion_icon": "icons/champions/223.png",
    "champion_win_rate": 0.5521,
-   "champion_pick_rate": 0.1331,
-   "champion_win_rank": 6,
+   "champion_pick_rate": 0.1337,
+   "champion_win_rank": 5,
    "core_win_rate": 0.4848,
    "tier": "Pure troll",
    "core_usual": 0,
@@ -6460,9 +6460,9 @@ window.COOK_DATA = {
       "Sona",
       "Soraka",
       "Yuumi",
-      "Senna",
+      "Milio",
       "Janna",
-      "Seraphine"
+      "Senna"
      ],
      "champion_is_best": false
     },
@@ -6481,8 +6481,8 @@ window.COOK_DATA = {
       "Soraka",
       "Yuumi",
       "Senna",
-      "Karma",
-      "Shen"
+      "Janna",
+      "Milio"
      ],
      "champion_is_best": false
     },
@@ -6501,8 +6501,8 @@ window.COOK_DATA = {
       "Soraka",
       "Yuumi",
       "Janna",
-      "Senna",
-      "Nami"
+      "Milio",
+      "Senna"
      ],
      "champion_is_best": false
     },
@@ -6563,9 +6563,9 @@ window.COOK_DATA = {
     3190
    ],
    "champion_icon": "icons/champions/99.png",
-   "champion_win_rate": 0.4903,
-   "champion_pick_rate": 0.0618,
-   "champion_win_rank": 96,
+   "champion_win_rate": 0.4902,
+   "champion_pick_rate": 0.0614,
+   "champion_win_rank": 97,
    "core_win_rate": 0.5179,
    "tier": "Holds up",
    "core_usual": 0,
@@ -6589,6 +6589,160 @@ window.COOK_DATA = {
      "Skilled Sniper",
      "Glass Cannon",
      "Back To Basics"
+    ],
+    "items_not_modeled": [],
+    "whole_build": true
+   }
+  },
+  {
+   "id": "sion-glory-in-death-benefits",
+   "champion": "Sion",
+   "title": "Glory in Death Benefits",
+   "tagline": "Six items and four augments for the part of the fight where he's already dead",
+   "augments": [
+    {
+     "name": "Dual Wield",
+     "id": 1225,
+     "rarity": "Prismatic",
+     "text": "When you Attack, fire a bolt that deals 40% damage and applies your On-Hit effects at 40% effectiveness. Gain 10% total Attack Speed.",
+     "core": true,
+     "icon": "icons/augments/dual-wield.png",
+     "win_rate": 0.5181,
+     "pick_rate": 0.2472,
+     "win_rank": 39,
+     "best_champions": [
+      "Vayne",
+      "Jinx",
+      "Caitlyn",
+      "Twitch",
+      "MasterYi",
+      "Tristana"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Third Times the Harm",
+     "id": 3016,
+     "rarity": "Prismatic",
+     "text": "Every third consecutive Attack against an enemy champion deals true damage and permanently increases the damage dealt by this effect.",
+     "core": true,
+     "icon": "icons/augments/third-times-the-harm.png",
+     "win_rate": 0.4867,
+     "pick_rate": 0.0676,
+     "win_rank": 153,
+     "best_champions": [
+      "Vayne",
+      "Katarina",
+      "Belveth",
+      "MasterYi",
+      "Yasuo",
+      "XinZhao"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Firebrand",
+     "id": 1036,
+     "rarity": "Gold",
+     "text": "Your Attacks also Burn enemies, dealing 0.4% max Health magic damage per second over 5 seconds. This Burn stacks infinitely.",
+     "core": true,
+     "icon": "icons/augments/firebrand.png",
+     "win_rate": 0.4762,
+     "pick_rate": 0.1014,
+     "win_rank": 191,
+     "best_champions": [
+      "Ashe",
+      "Teemo",
+      "Katarina",
+      "Kayle",
+      "Jinx",
+      "Belveth"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Goredrink",
+     "id": 1138,
+     "rarity": "Silver",
+     "text": "Gain 15% Omnivamp.",
+     "core": true,
+     "icon": "icons/augments/goredrink.png",
+     "win_rate": 0.503,
+     "pick_rate": 0.3095,
+     "win_rank": 83,
+     "best_champions": [
+      "Graves",
+      "Lucian",
+      "Ryze",
+      "Sylas",
+      "Smolder",
+      "Kayn"
+     ],
+     "champion_is_best": false
+    }
+   ],
+   "core": 4,
+   "items": [
+    "Blade of The Ruined King",
+    "Kraken Slayer",
+    "Bloodthirster",
+    "Black Cleaver",
+    "Stridebreaker",
+    "Boots of Swiftness"
+   ],
+   "why": "Sion buys nothing to stay alive: the whole build is for Glory in Death, where every hit heals him, so the harder he swings, the longer he keeps fighting as a corpse.",
+   "how": [
+    [
+     "Glory in Death",
+     "After dying, Sion gets back up at full Health with 1.75 Attack Speed, 100% Life Steal and 10% of the target's max Health added to every hit. His Health drains faster and faster, and only Life Steal and Omnivamp can refill it."
+    ],
+    [
+     "Augments",
+     "Dual Wield follows each hit with a bolt for 40% of its damage, Third Times the Harm adds 6% of the target's max Health as true damage every third hit, about every 1.7 seconds, and Firebrand stacks a burn that never caps. Goredrink's Omnivamp turns the burn and the true damage into Health too."
+    ],
+    [
+     "Items",
+     "His Attack Speed is locked while he's dead, so the items buy damage per hit. Blade of The Ruined King, Kraken Slayer and Bloodthirster hit harder, Black Cleaver cuts Armor so each hit heals more, and Stridebreaker's slow still works from beyond the grave."
+    ]
+   ],
+   "play": "Ride Unstoppable Onslaught into their back line and die there on purpose. When he gets up, press any ability for a burst of Move Speed, use Stridebreaker, and stay on one target so the burn and the third hits keep stacking.",
+   "chef": "2027-01-01",
+   "champion_name": "Sion",
+   "item_ids": [
+    3153,
+    6672,
+    3072,
+    3071,
+    6631,
+    3009
+   ],
+   "champion_icon": "icons/champions/14.png",
+   "champion_win_rate": 0.4966,
+   "champion_pick_rate": 0.0507,
+   "champion_win_rank": 77,
+   "core_win_rate": 0.496,
+   "tier": "Pure troll",
+   "core_usual": 0,
+   "core_pick_rate": 0.1814,
+   "sim": {
+    "dps": 737,
+    "survival": 0.009,
+    "best_dps": 1319,
+    "best_survival": 0.006,
+    "pct_of_best": 0.559,
+    "best_items": [
+     "Mercury's Treads",
+     "Black Cleaver",
+     "Eclipse",
+     "Heartsteel",
+     "Hullbreaker",
+     "Titanic Hydra"
+    ],
+    "best_augments": [
+     "Gift of the Drowned",
+     "Scopiest Weapons",
+     "Dual Wield",
+     "Giant Slayer"
     ],
     "items_not_modeled": [],
     "whole_build": true
