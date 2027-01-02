@@ -22,7 +22,7 @@ jobs:
   refresh:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60   # a full run takes 17-20 min (the power curve alone ~12), a weekly swap re-check more
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,7 +31,9 @@ jobs:
         id: fresh
         run: |
           cn=$(git log -1 --format=%ct -- data/cn)
-          ours=$(git log -1 --format=%ct -- data/fill data/estimates)
+          # This job's own last commit, not any commit in its folders: the stats job writes there too (spells_games.json,
+          # boots_timing.json), which made every run after new stats look up to date.
+          ours=$(git log -1 --format=%ct --grep='^Update estimated spells and game counts')
           if [ "${{ github.event_name }}" = "workflow_run" ] && [ "${cn:-0}" -le "${ours:-0}" ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"; echo "No new Mayhem stats since the last estimates"
           else
