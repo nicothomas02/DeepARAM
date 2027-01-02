@@ -47,11 +47,6 @@ export function augmentRounds(id: number | string): RoundRow[] {
   return file()?.augments[String(id)] ?? [];
 }
 
-/** Every augment with rows on the live patch. */
-export function timedAugments(): string[] {
-  return Object.keys(file()?.augments ?? {});
-}
-
 /** Lift change per round and its standard error, over the augment's own rounds; null under two of them. */
 export function roundSlope(rows: RoundRow[]): { slope: number; se: number } | null {
   const top = Math.max(0, ...rows.map(([, games]) => games));
