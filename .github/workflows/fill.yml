@@ -141,6 +141,11 @@ jobs:
             echo "No new data"
           else
             git commit -m "Update estimated spells and game counts ($(date -u +%Y-%m-%d))"
+            # merge.py (above) also refreshes data/cn when its inputs moved since the last stats run. Those files are the stats
+            # job's, which rebuilds the champion pages from them, so they stay out of this commit. Left behind, they made
+            # the pull refuse and threw the whole run away (2027-01-02).
+            git status --short --untracked-files=no | awk '{print $2}' | cut -d/ -f1-3 | sort | uniq -c
+            git checkout -- .
             git pull --rebase
             git push
           fi
