@@ -57,6 +57,12 @@ LabI18n.ready(function () {
   /** @type {RyzePageBuild} */
   let build = load() || { level: 18, items: [3040], augments: [], opts: {}, extra: {} };
 
+  /** The hover text with the game's own number codes ("@HealthAmp*100@") filled in; a number the data doesn't carry reads "…".
+   *  @param {{ text: string, values?: Record<string, number> }} x */
+  const words = (x) => T(x.text).replace(/%i:\w+%\s*/g, "").replace(/@([^@*]+)(?:\*(\d+))?@/g, (_m, key, times) => {
+    const v = x.values?.[key];
+    return typeof v === "number" ? String(Math.round(v * Number(times ?? 1) * 100) / 100) : "…";
+  });
   /** @param {RyzeItem} it */
   function canAddItem(it) {
     if (build.items.length >= MAX_ITEMS) return false;
@@ -102,7 +108,7 @@ LabI18n.ready(function () {
     $("aug-slots").classList.add("augs");
 
     $("item-picker").replaceChildren(...data.items.map((it) => el("button", {
-      class: build.items.includes(it.id) ? "pick on" : "pick", title: T(it.text), disabled: !canAddItem(it),
+      class: build.items.includes(it.id) ? "pick on" : "pick", title: words(it), disabled: !canAddItem(it),
       on: () => { if (canAddItem(it)) { build.items.push(it.id); update(); } },
     }, el("img", { src: it.icon, alt: "", loading: "lazy" }), el("span", {}, it.name, el("span", { class: "tier" }, statLine(it))))));
 
@@ -110,7 +116,7 @@ LabI18n.ready(function () {
     $("aug-picker").replaceChildren(...data.augments.map((a) => {
       const on = build.augments.includes(a.key);
       return el("button", {
-        class: on ? "pick on" : "pick", title: T(a.text), "aria-pressed": on ? "true" : "false",
+        class: on ? "pick on" : "pick", title: words(a), "aria-pressed": on ? "true" : "false",
         disabled: !on && build.augments.length >= MAX_AUGS,
         on: () => (on ? removeAug(a.key) : addAug(a.key)),
       }, el("img", { src: a.icon, alt: "", loading: "lazy" }), el("span", {}, a.name, el("span", { class: "tier" }, T(a.tier))));
