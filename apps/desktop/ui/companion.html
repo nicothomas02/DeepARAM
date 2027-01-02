@@ -76,7 +76,7 @@
   .rank .rk { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; opacity: .85; } .rank .ii { width: 28px; height: 28px; }
   .rank .rk .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rank .rk .nm:has(.wl), .rank .rk .nm:has(.parts) { display: flex; flex-direction: column; } .rank .rk .nmt { overflow: hidden; text-overflow: ellipsis; }
-  .rank .rk .parts { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--green, #5fc47a); white-space: nowrap; overflow: hidden; } .rank .rk .parts .ip { width: 20px; height: 20px; border-radius: 3px; } .rank .rk .parts.later { color: var(--muted); }
+  .rank .rk .parts { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--green, #5fc47a); white-space: nowrap; overflow: hidden; } .rank .rk .parts .ip { width: 20px; height: 20px; border-radius: 3px; flex: none; } .rank .rk .parts span { overflow: hidden; text-overflow: ellipsis; } .rank .rk .parts .sm { flex: none; } .rank .rk .parts.later { color: var(--muted); }
   .rank .rk .wl { font-weight: 400; } .rank .rk .wl span { overflow: hidden; text-overflow: ellipsis; }
   .rank .tg { font-style: normal; font-size: 12px; font-weight: 700; color: var(--good); padding: 1px 8px; border-radius: 999px; background: rgb(76 201 139 / .12); }
   .rank .ds { min-width: 2.2em; text-align: right; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; } .rank .ds:not([class*="t-"]) { color: var(--muted); } .rank .ds.held { opacity: .55; font-weight: 600; }
@@ -226,6 +226,9 @@
   .hero.slim > img { width: 40px; height: 40px; border-radius: 10px; } .hero.slim .title { font-size: 20px; } .hero.slim .foes { align-self: center; }
   @media (max-width: 999px) { .cols { display: flex; flex-direction: column; } .cols.offer-up > #augSec { order: -1; } }
   .slot { position: relative; align-content: start; } .slot.nx { transform: scale(1.1); transform-origin: center bottom; margin: 0 4px; }
+  /* room above the row for the enlarged next tile and its arrow: they covered "Full build", its changes button and the
+     Buy now box (weekly screen review 2027-01-02, 4 of 6 games) */
+  .path:has(.slot.nx) { padding-top: 18px; }
   .slot svg.arr { position: absolute; top: -14px; left: 50%; margin-left: -6px; color: var(--gold); width: 12px; height: 12px; }
   .slot .pbar { display: block; margin: 0; width: 100%; height: 3px; border-radius: 2px; background: var(--raised); overflow: hidden; } .slot .pbar b { display: block; height: 100%; background: var(--gold); }
   details.best > summary { cursor: pointer; list-style: none; } details.best > summary h2 { display: inline; } details.best > summary::-webkit-details-marker { display: none; } details.best > summary::before { content: "▸ "; } details.best[open] > summary::before { content: "▾ "; }
@@ -2241,8 +2244,10 @@
       if (!b || b.whole) return "";
       const ps = [b, ...(b.also ? [b.also] : [])];
       const pic = (/** @type {number} */ i) => exactIcon(i) ? `<img class="ip" src="${exactIcon(i)}" alt="" data-drop>` : "";
+      // the same part twice is one name with ×2: two long names side by side were cut off mid-word
+      const twice = ps.length === 2 && ps[0].id === ps[1].id;
       const why = now ? `Your ${Math.round(gold)} gold buys ${ps.map((x) => x.name).join(" and ")} now` : `Parts first, when you have the gold: ${ps.map((x) => `${x.name} (${x.cost} gold)`).join(", then ")}`;
-      return `<span class="parts${now ? "" : " later"}" title="${esc(why)}">${now ? ico("up") : ""}${ps.map((x) => `${pic(x.id)}<span>${esc(x.name)}</span>`).join("")}${now ? "" : `<span class="sm">${ps[0].cost ?? ""}g</span>`}</span>`;
+      return `<span class="parts${now ? "" : " later"}" title="${esc(why)}">${now ? ico("up") : ""}${(twice ? ps.slice(0, 1) : ps).map((x) => `${pic(x.id)}<span>${esc(x.name)}${twice ? " ×2" : ""}</span>`).join("")}${now ? "" : `<span class="sm">${ps[0].cost ?? ""}g</span>`}</span>`;
     };
     // what a full-build swap sells: its icon, and whether your gold plus 70% of its price buys the swap now
     const sellFor = (/** @type {CompNamed} */ sold) => {

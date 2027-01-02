@@ -1,5 +1,5 @@
 window.RYZE_DATA = {
- "patch": "16.23.8413489",
+ "patch": "16.24.8469498",
  "channel": "latest",
  "champion": {
   "name": "Ryze",
@@ -19,7 +19,7 @@ window.RYZE_DATA = {
      135.0,
      155.0
     ],
-    "apRatio": 0.55,
+    "apRatio": 0.6,
     "bonusManaRatio": 0.02,
     "cooldown": [
      5.0,
@@ -71,7 +71,7 @@ window.RYZE_DATA = {
      150.0,
      180.0
     ],
-    "apRatio": 0.5,
+    "apRatio": 0.6,
     "bonusManaRatio": 0.02,
     "cooldown": [
      3.5,
@@ -583,7 +583,7 @@ window.RYZE_DATA = {
    "haste": 0.0,
    "values": {
     "BurnDuration": 3.0,
-    "BurnPercentHealthDamage": 0.017999999225139618,
+    "BurnPercentHealthDamage": 0.019999999552965164,
     "DamageIncreasePerSecond": 0.019999999552965164,
     "DamageIncreaseMax": 0.05999999865889549,
     "TickFrequency": 0.5,
@@ -898,7 +898,7 @@ window.RYZE_DATA = {
     "APAmp": 0.15000000596046448
    },
    "calcs": {},
-   "text": ""
+   "text": "Convert Bonus Attack Damage to Ability Power, and gain @f2@ Ability Power. Current Conversion: @f1@ Converts at a rate of @ConversionRate@ Ability Power per point of Attack Damage."
   },
   {
    "key": "ARAM_PhenomenalEvil",
@@ -975,7 +975,7 @@ window.RYZE_DATA = {
    "tier": "Prismatic",
    "icon": "/assets/cd/latest/game/assets/ux/mayhem/augments/icons/iamthejuggernaut_small.png",
    "values": {
-    "Stacks_Max": 7.0,
+    "Stacks_Max": 8.0,
     "Stack_Duration": 6.0,
     "StacksPerHit": 1.0,
     "MaxLevel": 2.0

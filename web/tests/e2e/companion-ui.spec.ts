@@ -1031,4 +1031,33 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(await overlaps(row("")), "the same line spilling out does").toHaveLength(1);
     expect(await overlaps(`<div style="height:4px;overflow:hidden"><b style="position:absolute;top:40px;left:0">Take this one</b></div><i style="position:absolute;top:40px;left:0">Reroll this one</i>`), "a box placed outside its parent isn't cut by it").toHaveLength(1);
   });
+
+  // Weekly screen review 2027-01-02: the enlarged next tile and its arrow covered "Full build" and the changes button, and
+  // the parts line under the first row was cut off mid-word ("Amplifying Tome A").
+  test("the next tile covers no words, and the parts line is never cut off mid-word", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    let parts = 0;
+    for (const width of [420, 1360]) {
+      await page.setViewportSize({ width, height: 680 });
+      for (const [champ, items] of [["Syndra", [3802]], ["Yunara", [3087, 3006, 1037]], ["Aurora", []]] as [string, number[]][]) {
+        for (const dead of [false, true]) {
+          await page.evaluate((x) => (window as unknown as W).showGame(x), { t: 500, champ, level: 9, items, dead, gold: 900, skills: [4, 3, 1], kda: [2, 3, 5], headliner: null, enemies: [], allies: [] });
+          await settle(page);
+          await expect(page.locator("#items .slot.nx")).toHaveCount(1);
+          parts += await page.locator(".rank .parts").count();
+          expect((await check(page)).filter((f) => f.rule === "next-covers-text" || (f.rule === "text-cut" && /parts/.test(f.where ?? ""))).map((f) => f.text), `${champ}, ${width} wide, ${dead ? "dead" : "alive"}`).toEqual([]);
+        }
+      }
+    }
+    expect(parts, "parts lines seen").toBeGreaterThan(0);
+    expect(errors).toEqual([]);
+    // and the checks do catch both
+    await page.setViewportSize({ width: 420, height: 680 });
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { t: 530, champ: "Aurora", level: 9, items: [], dead: false, gold: 900, skills: [4, 3, 1], kda: [2, 3, 5], headliner: null, enemies: [], allies: [] });
+    await settle(page);
+    await page.addStyleTag({ content: "#items .deadshop { display: none; } .path:has(.slot.nx) { padding-top: 0 !important; margin-top: -8px; } .rank .rk .parts { width: 40px; } .rank .rk .parts span { flex: none; }" });
+    const rules = new Set((await check(page)).map((f) => f.rule));
+    expect([...rules]).toEqual(expect.arrayContaining(["next-covers-text", "text-cut"]));
+  });
 });
