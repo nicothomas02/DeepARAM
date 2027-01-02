@@ -181,9 +181,14 @@ async function reviewGame(browser, id, names, recipes) {
       const s = await page.evaluate(([g, r]) => (r ? window.DeepUiChecks.shop(JSON.parse(g), r) : null), [g[1], recipes]);
       if (s) { res.findings.push(...s.findings); res.read.said.push(...s.said); }
     }
-    // What the app meant then: its shown line closest after this call (it logs once it has drawn).
+    // What the app meant then: the last line it logged before the next call redrew the screen. It logs a line only when
+    // something changed, so an older line still holds. Lines of a later call are another screen: in a quick reroll the
+    // next offer comes half a second later, and its card was reported missing from this one (Volibear 2027-01-02).
     const kind = what === "offer" ? "augs" : "items";
-    const meant = [...shown].filter((s) => s.shown?.kind === kind && s.t >= t - 1500 && s.t <= t + 4000).at(-1)?.shown ?? null;
+    const until = lines.slice(i + 1).find((l) => l.t > t && /showGame|showOffer|autoTaken|hudTaken/.test(l.js.slice(0, 60)))?.t ?? Infinity;
+    const last = shown.filter((s) => s.shown?.kind === kind && s.t <= until).at(-1)?.shown ?? null;
+    const offered = what === "offer" ? JSON.parse(/showOffer\((\[[\d,\s]*\])/.exec(lines[i].js)?.[1] ?? "[]") : null;
+    const meant = last && offered && [...last.offer].sort().join() !== [...offered].sort().join() ? null : last;
     const mismatch = meant ? await page.evaluate(([r, m, nm]) => window.DeepUiChecks.compare(r, m, (id) => nm[id] ?? `#${id}`), [res.read, meant, names]) : [];
     // What today's page means at this moment (its own shown line in the replay): a screen that says something else is
     // a real bug, today. The recorded line (the app at the time) can differ because the engine or data changed since.
