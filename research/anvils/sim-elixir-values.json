@@ -569,23 +569,23 @@
 "2138": {
 "dmg_pct": 3.39,
 "ehp_pct": 14.86,
-"value": 0.673
+"value": 0.584
 },
 "2139": {
 "dmg_pct": 3.55,
 "ehp_pct": 0.08,
-"value": 0.411
+"value": 0.353
 },
 "2140": {
 "dmg_pct": 15.7,
 "ehp_pct": 7.31,
-"value": 2.747
+"value": 2.508
 }
 },
 "anvil_ev": {
-"value": 0.989,
-"dmg_pct": 5.634,
-"ehp_pct": 2.436
+"value": 0.891,
+"dmg_pct": 5.613,
+"ehp_pct": 2.346
 },
 "best_shard": "shard_g_ah"
 },
@@ -595,23 +595,23 @@
 "2138": {
 "dmg_pct": 5.95,
 "ehp_pct": 12.19,
-"value": 1.093
+"value": 0.955
 },
 "2139": {
 "dmg_pct": 2.31,
 "ehp_pct": -0.27,
-"value": 0.26
+"value": 0.252
 },
 "2140": {
 "dmg_pct": 12.54,
 "ehp_pct": 4.65,
-"value": 2.255
+"value": 2.057
 }
 },
 "anvil_ev": {
-"value": 1.046,
-"dmg_pct": 6.093,
-"ehp_pct": 1.849
+"value": 0.937,
+"dmg_pct": 6.089,
+"ehp_pct": 1.801
 },
 "best_shard": "shard_g_ah"
 },
@@ -621,23 +621,23 @@
 "2138": {
 "dmg_pct": 2.17,
 "ehp_pct": 7.87,
-"value": 0.379
+"value": 0.335
 },
 "2139": {
 "dmg_pct": 0.49,
 "ehp_pct": -1.02,
-"value": -0.098
+"value": -0.079
 },
 "2140": {
 "dmg_pct": 11.51,
 "ehp_pct": 1.83,
-"value": 1.954
+"value": 1.772
 }
 },
 "anvil_ev": {
-"value": 0.751,
+"value": 0.681,
 "dmg_pct": 4.768,
-"ehp_pct": 1.539
+"ehp_pct": 1.535
 },
 "best_shard": "shard_g_ad"
 },
@@ -645,27 +645,27 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 8.17,
-"ehp_pct": 11.31,
-"value": 1.494
+"dmg_pct": 6.76,
+"ehp_pct": 10.76,
+"value": 1.194
 },
 "2139": {
-"dmg_pct": 0.15,
-"ehp_pct": -1.12,
-"value": 0.004
+"dmg_pct": 2.79,
+"ehp_pct": 2.58,
+"value": 0.392
 },
 "2140": {
-"dmg_pct": 8.91,
-"ehp_pct": 3.06,
-"value": 1.82
+"dmg_pct": 9.34,
+"ehp_pct": 3.84,
+"value": 1.487
 }
 },
 "anvil_ev": {
-"value": 1.18,
-"dmg_pct": 6.658,
-"ehp_pct": 3.183
+"value": 0.678,
+"dmg_pct": 4.162,
+"ehp_pct": 2.759
 },
-"best_shard": "shard_g_ah"
+"best_shard": "shard_p_ms"
 }
 },
 "Amumu": {
@@ -1523,25 +1523,25 @@
 "2138": {
 "dmg_pct": 4.91,
 "ehp_pct": 18.33,
-"value": -0.379
+"value": -0.404
 },
 "2139": {
 "dmg_pct": 24.13,
 "ehp_pct": 0.58,
-"value": 1.193
+"value": 1.564
 },
 "2140": {
 "dmg_pct": 5.48,
 "ehp_pct": 1.8,
-"value": 0.083
+"value": -0.024
 }
 },
 "anvil_ev": {
-"value": 0.333,
-"dmg_pct": 5.426,
-"ehp_pct": 0.385
+"value": 0.428,
+"dmg_pct": 5.439,
+"ehp_pct": 0.404
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_p_hsp"
 },
 "12": {
 "best_elixir": 2139,
@@ -1549,23 +1549,23 @@
 "2138": {
 "dmg_pct": 3.91,
 "ehp_pct": 14.36,
-"value": -0.277
+"value": -0.305
 },
 "2139": {
 "dmg_pct": 15.52,
 "ehp_pct": 0.31,
-"value": 0.997
+"value": 1.193
 },
 "2140": {
 "dmg_pct": 5.25,
 "ehp_pct": 2.87,
-"value": 0.073
+"value": -0.083
 }
 },
 "anvil_ev": {
-"value": 0.3,
-"dmg_pct": 4.393,
-"ehp_pct": 0.362
+"value": 0.387,
+"dmg_pct": 4.401,
+"ehp_pct": 0.386
 },
 "best_shard": "shard_p_hsp"
 },
@@ -1575,23 +1575,23 @@
 "2138": {
 "dmg_pct": 3.12,
 "ehp_pct": 12.07,
-"value": -0.26
+"value": -0.263
 },
 "2139": {
 "dmg_pct": 13.24,
 "ehp_pct": 0.88,
-"value": 0.711
+"value": 0.897
 },
 "2140": {
 "dmg_pct": 6.37,
 "ehp_pct": 4.82,
-"value": 0.048
+"value": -0.166
 }
 },
 "anvil_ev": {
-"value": 0.233,
-"dmg_pct": 3.641,
-"ehp_pct": 0.493
+"value": 0.326,
+"dmg_pct": 3.755,
+"ehp_pct": 0.548
 },
 "best_shard": "shard_p_hsp"
 },
@@ -1599,25 +1599,25 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 2.12,
-"ehp_pct": 9.96,
-"value": -0.145
+"dmg_pct": 3.17,
+"ehp_pct": 10.18,
+"value": -0.153
 },
 "2139": {
-"dmg_pct": 8.83,
-"ehp_pct": 0.54,
-"value": 0.496
+"dmg_pct": 10.06,
+"ehp_pct": 0.27,
+"value": 0.658
 },
 "2140": {
-"dmg_pct": 5.84,
-"ehp_pct": 6.98,
-"value": 0.025
+"dmg_pct": 6.24,
+"ehp_pct": 7.28,
+"value": -0.18
 }
 },
 "anvil_ev": {
-"value": 0.184,
-"dmg_pct": 3.603,
-"ehp_pct": 0.718
+"value": 0.308,
+"dmg_pct": 2.716,
+"ehp_pct": 0.544
 },
 "best_shard": "shard_p_hsp"
 }
@@ -1627,25 +1627,25 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 6.58,
-"ehp_pct": 16.0,
-"value": 1.033
+"dmg_pct": 7.16,
+"ehp_pct": 15.99,
+"value": 0.784
 },
 "2139": {
-"dmg_pct": 9.17,
-"ehp_pct": 0.11,
-"value": 1.58
+"dmg_pct": 9.79,
+"ehp_pct": 0.56,
+"value": 1.188
 },
 "2140": {
-"dmg_pct": 20.4,
-"ehp_pct": 4.81,
-"value": 3.67
+"dmg_pct": 18.87,
+"ehp_pct": 5.43,
+"value": 2.576
 }
 },
 "anvil_ev": {
-"value": 1.131,
-"dmg_pct": 6.292,
-"ehp_pct": 2.867
+"value": 0.81,
+"dmg_pct": 6.229,
+"ehp_pct": 1.988
 },
 "best_shard": "shard_g_ad"
 },
@@ -1653,51 +1653,51 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 5.55,
-"ehp_pct": 13.81,
-"value": 1.193
+"dmg_pct": 4.29,
+"ehp_pct": 11.54,
+"value": 0.459
 },
 "2139": {
-"dmg_pct": 2.98,
-"ehp_pct": 0.96,
-"value": 0.599
+"dmg_pct": 4.38,
+"ehp_pct": -0.29,
+"value": 0.518
 },
 "2140": {
-"dmg_pct": 13.61,
-"ehp_pct": 7.81,
-"value": 3.49
+"dmg_pct": 7.85,
+"ehp_pct": 6.02,
+"value": 1.214
 }
 },
 "anvil_ev": {
-"value": 1.166,
-"dmg_pct": 4.346,
-"ehp_pct": 4.115
+"value": 0.51,
+"dmg_pct": 3.853,
+"ehp_pct": 2.43
 },
-"best_shard": "shard_g_ad"
+"best_shard": "shard_p_ms"
 },
 "15": {
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 7.06,
-"ehp_pct": 10.93,
-"value": 1.437
+"dmg_pct": 1.97,
+"ehp_pct": 8.2,
+"value": 0.235
 },
 "2139": {
-"dmg_pct": 8.62,
-"ehp_pct": 2.31,
-"value": 1.64
+"dmg_pct": 4.84,
+"ehp_pct": -0.05,
+"value": 0.566
 },
 "2140": {
-"dmg_pct": 10.35,
-"ehp_pct": 6.29,
-"value": 2.963
+"dmg_pct": 8.38,
+"ehp_pct": 5.02,
+"value": 1.235
 }
 },
 "anvil_ev": {
-"value": 1.291,
-"dmg_pct": 5.338,
-"ehp_pct": 2.825
+"value": 0.607,
+"dmg_pct": 4.844,
+"ehp_pct": 2.558
 },
 "best_shard": "shard_g_ad"
 },
@@ -1705,27 +1705,27 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 1.63,
-"ehp_pct": 8.53,
-"value": 0.405
+"dmg_pct": 2.74,
+"ehp_pct": 7.99,
+"value": 0.368
 },
 "2139": {
-"dmg_pct": -2.73,
-"ehp_pct": -2.68,
-"value": -0.634
+"dmg_pct": 2.89,
+"ehp_pct": 0.58,
+"value": 0.367
 },
 "2140": {
-"dmg_pct": 7.55,
-"ehp_pct": 4.51,
-"value": 2.291
+"dmg_pct": 3.02,
+"ehp_pct": 3.43,
+"value": 0.529
 }
 },
 "anvil_ev": {
-"value": 0.663,
-"dmg_pct": 2.784,
-"ehp_pct": 2.292
+"value": 0.502,
+"dmg_pct": 3.903,
+"ehp_pct": 3.08
 },
-"best_shard": "shard_g_ad"
+"best_shard": "shard_p_ms"
 }
 },
 "Blitzcrank": {
@@ -2053,23 +2053,23 @@
 "2138": {
 "dmg_pct": 6.33,
 "ehp_pct": 16.1,
-"value": 0.927
+"value": 1.101
 },
 "2139": {
 "dmg_pct": 7.76,
 "ehp_pct": -1.44,
-"value": 0.845
+"value": 0.967
 },
 "2140": {
 "dmg_pct": 14.69,
 "ehp_pct": 4.55,
-"value": 1.456
+"value": 1.805
 }
 },
 "anvil_ev": {
-"value": 0.77,
-"dmg_pct": 6.767,
-"ehp_pct": 3.371
+"value": 0.914,
+"dmg_pct": 6.719,
+"ehp_pct": 3.406
 },
 "best_shard": "shard_g_ah"
 },
@@ -2079,23 +2079,23 @@
 "2138": {
 "dmg_pct": 5.38,
 "ehp_pct": 14.31,
-"value": 0.753
+"value": 0.994
 },
 "2139": {
 "dmg_pct": 5.8,
 "ehp_pct": 0.43,
-"value": 0.683
+"value": 0.89
 },
 "2140": {
 "dmg_pct": 8.48,
 "ehp_pct": 4.74,
-"value": 1.193
+"value": 1.608
 }
 },
 "anvil_ev": {
-"value": 0.681,
-"dmg_pct": 5.234,
-"ehp_pct": 3.417
+"value": 0.918,
+"dmg_pct": 5.298,
+"ehp_pct": 3.296
 },
 "best_shard": "shard_g_ah"
 },
@@ -2105,23 +2105,23 @@
 "2138": {
 "dmg_pct": 9.98,
 "ehp_pct": 11.27,
-"value": 1.398
+"value": 1.702
 },
 "2139": {
 "dmg_pct": 5.63,
 "ehp_pct": -0.26,
-"value": 0.763
+"value": 0.915
 },
 "2140": {
 "dmg_pct": 6.23,
 "ehp_pct": -0.09,
-"value": 1.207
+"value": 1.54
 }
 },
 "anvil_ev": {
-"value": 1.073,
-"dmg_pct": 8.409,
-"ehp_pct": 3.278
+"value": 1.298,
+"dmg_pct": 8.355,
+"ehp_pct": 3.119
 },
 "best_shard": "shard_g_ah"
 },
@@ -2131,23 +2131,23 @@
 "2138": {
 "dmg_pct": 3.6,
 "ehp_pct": 8.54,
-"value": 0.759
+"value": 1.07
 },
 "2139": {
 "dmg_pct": 5.52,
 "ehp_pct": 3.88,
-"value": 0.737
+"value": 0.937
 },
 "2140": {
 "dmg_pct": 7.17,
 "ehp_pct": 6.16,
-"value": 1.065
+"value": 1.404
 }
 },
 "anvil_ev": {
-"value": 0.9,
-"dmg_pct": 7.007,
-"ehp_pct": 5.374
+"value": 1.158,
+"dmg_pct": 6.937,
+"ehp_pct": 5.235
 },
 "best_shard": "shard_g_ah"
 }
@@ -3853,27 +3853,27 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 3.0,
-"ehp_pct": 16.12,
-"value": 0.811
+"dmg_pct": 4.51,
+"ehp_pct": 17.18,
+"value": 1.505
 },
 "2139": {
-"dmg_pct": 5.71,
-"ehp_pct": 1.12,
-"value": 2.049
+"dmg_pct": 5.0,
+"ehp_pct": 1.08,
+"value": 1.95
 },
 "2140": {
-"dmg_pct": 6.5,
-"ehp_pct": 5.75,
-"value": 1.144
+"dmg_pct": 8.21,
+"ehp_pct": 7.86,
+"value": 1.014
 }
 },
 "anvil_ev": {
-"value": 0.876,
-"dmg_pct": 2.472,
-"ehp_pct": 1.995
+"value": 0.83,
+"dmg_pct": 2.747,
+"ehp_pct": 3.345
 },
-"best_shard": "shard_g_ah"
+"best_shard": "shard_p_ms"
 },
 "12": {
 "best_elixir": 2139,
@@ -4489,25 +4489,25 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 3.74,
-"ehp_pct": 13.25,
-"value": 0.28
+"dmg_pct": 4.92,
+"ehp_pct": 16.75,
+"value": 0.501
 },
 "2139": {
-"dmg_pct": 10.98,
-"ehp_pct": 0.92,
-"value": 1.277
+"dmg_pct": 8.78,
+"ehp_pct": 0.72,
+"value": 1.096
 },
 "2140": {
-"dmg_pct": 11.74,
-"ehp_pct": 5.37,
-"value": 1.566
+"dmg_pct": 11.01,
+"ehp_pct": 6.44,
+"value": 1.586
 }
 },
 "anvil_ev": {
-"value": 0.615,
-"dmg_pct": 4.538,
-"ehp_pct": 0.963
+"value": 0.716,
+"dmg_pct": 4.946,
+"ehp_pct": 1.738
 },
 "best_shard": "shard_p_ms"
 },
@@ -4515,25 +4515,25 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 4.19,
-"ehp_pct": 10.4,
-"value": 0.32
+"dmg_pct": 4.54,
+"ehp_pct": 12.35,
+"value": 0.503
 },
 "2139": {
-"dmg_pct": 9.11,
-"ehp_pct": 1.59,
-"value": 0.921
+"dmg_pct": 8.52,
+"ehp_pct": 1.25,
+"value": 0.975
 },
 "2140": {
-"dmg_pct": 10.06,
-"ehp_pct": 5.82,
-"value": 1.223
+"dmg_pct": 13.39,
+"ehp_pct": 8.34,
+"value": 1.683
 }
 },
 "anvil_ev": {
-"value": 0.53,
-"dmg_pct": 4.568,
-"ehp_pct": 1.211
+"value": 0.673,
+"dmg_pct": 5.446,
+"ehp_pct": 1.688
 },
 "best_shard": "shard_g_ad"
 },
@@ -4541,53 +4541,53 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 2.84,
-"ehp_pct": 7.94,
-"value": 0.258
+"dmg_pct": 4.0,
+"ehp_pct": 9.99,
+"value": 0.465
 },
 "2139": {
-"dmg_pct": 6.8,
+"dmg_pct": 5.39,
 "ehp_pct": 0.84,
-"value": 0.677
+"value": 0.674
 },
 "2140": {
-"dmg_pct": 9.4,
-"ehp_pct": 4.99,
-"value": 1.037
+"dmg_pct": 9.18,
+"ehp_pct": 6.4,
+"value": 1.212
 }
 },
 "anvil_ev": {
-"value": 0.522,
-"dmg_pct": 4.655,
-"ehp_pct": 0.878
+"value": 0.595,
+"dmg_pct": 4.678,
+"ehp_pct": 1.475
 },
-"best_shard": "shard_g_as"
+"best_shard": "shard_g_lethality"
 },
 "18": {
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 5.13,
-"ehp_pct": 8.2,
-"value": 0.64
+"dmg_pct": 4.05,
+"ehp_pct": 6.86,
+"value": 0.494
 },
 "2139": {
-"dmg_pct": 4.78,
-"ehp_pct": 1.93,
-"value": 0.662
+"dmg_pct": 2.93,
+"ehp_pct": -0.01,
+"value": 0.399
 },
 "2140": {
-"dmg_pct": 7.44,
-"ehp_pct": 6.06,
-"value": 1.228
+"dmg_pct": 6.59,
+"ehp_pct": 4.08,
+"value": 0.867
 }
 },
 "anvil_ev": {
-"value": 0.619,
-"dmg_pct": 4.342,
-"ehp_pct": 2.157
+"value": 0.505,
+"dmg_pct": 4.057,
+"ehp_pct": 1.763
 },
-"best_shard": "shard_g_ad"
+"best_shard": "shard_g_lethality"
 }
 },
 "Heimerdinger": {
@@ -4915,23 +4915,23 @@
 "2138": {
 "dmg_pct": 6.31,
 "ehp_pct": 15.63,
-"value": 0.938
+"value": 0.844
 },
 "2139": {
 "dmg_pct": 11.98,
 "ehp_pct": 2.31,
-"value": 1.533
+"value": 1.466
 },
 "2140": {
 "dmg_pct": 13.52,
 "ehp_pct": 5.67,
-"value": 2.951
+"value": 2.74
 }
 },
 "anvil_ev": {
-"value": 1.095,
-"dmg_pct": 5.212,
-"ehp_pct": 1.811
+"value": 1.008,
+"dmg_pct": 5.21,
+"ehp_pct": 1.804
 },
 "best_shard": "shard_g_ad"
 },
@@ -4941,23 +4941,23 @@
 "2138": {
 "dmg_pct": 4.14,
 "ehp_pct": 10.92,
-"value": 0.695
+"value": 0.625
 },
 "2139": {
 "dmg_pct": 9.2,
 "ehp_pct": 4.26,
-"value": 1.37
+"value": 1.282
 },
 "2140": {
 "dmg_pct": 10.74,
 "ehp_pct": 9.11,
-"value": 2.655
+"value": 2.59
 }
 },
 "anvil_ev": {
-"value": 1.029,
-"dmg_pct": 4.734,
-"ehp_pct": 3.337
+"value": 0.957,
+"dmg_pct": 4.732,
+"ehp_pct": 3.272
 },
 "best_shard": "shard_g_ad"
 },
@@ -4967,23 +4967,23 @@
 "2138": {
 "dmg_pct": 3.45,
 "ehp_pct": 8.36,
-"value": 0.605
+"value": 0.541
 },
 "2139": {
 "dmg_pct": 8.58,
 "ehp_pct": 2.21,
-"value": 1.329
+"value": 1.237
 },
 "2140": {
 "dmg_pct": 6.72,
 "ehp_pct": 1.83,
-"value": 1.892
+"value": 1.705
 }
 },
 "anvil_ev": {
-"value": 0.785,
-"dmg_pct": 3.52,
-"ehp_pct": 1.317
+"value": 0.717,
+"dmg_pct": 3.501,
+"ehp_pct": 1.025
 },
 "best_shard": "shard_g_ad"
 },
@@ -4991,27 +4991,27 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 2.01,
-"ehp_pct": 5.51,
-"value": 0.342
+"dmg_pct": 4.81,
+"ehp_pct": 8.82,
+"value": 0.741
 },
 "2139": {
-"dmg_pct": 6.2,
-"ehp_pct": 2.57,
-"value": 0.964
+"dmg_pct": 6.3,
+"ehp_pct": 3.7,
+"value": 0.961
 },
 "2140": {
-"dmg_pct": 4.65,
-"ehp_pct": 2.84,
-"value": 1.29
+"dmg_pct": 5.06,
+"ehp_pct": 3.45,
+"value": 1.342
 }
 },
 "anvil_ev": {
-"value": 0.703,
-"dmg_pct": 3.434,
-"ehp_pct": 1.87
+"value": 0.685,
+"dmg_pct": 3.577,
+"ehp_pct": 2.714
 },
-"best_shard": "shard_g_ad"
+"best_shard": "shard_g_might"
 }
 },
 "Ivern": {
@@ -5657,23 +5657,23 @@
 "2138": {
 "dmg_pct": 8.2,
 "ehp_pct": 19.54,
-"value": 4.179
+"value": 4.83
 },
 "2139": {
 "dmg_pct": 13.36,
 "ehp_pct": 0.29,
-"value": 1.027
+"value": 1.137
 },
 "2140": {
 "dmg_pct": 14.07,
 "ehp_pct": 3.57,
-"value": 1.385
+"value": 1.614
 }
 },
 "anvil_ev": {
-"value": 2.012,
-"dmg_pct": 4.194,
-"ehp_pct": 6.289
+"value": 2.308,
+"dmg_pct": 4.173,
+"ehp_pct": 6.211
 },
 "best_shard": "shard_g_hp"
 },
@@ -5683,23 +5683,23 @@
 "2138": {
 "dmg_pct": 7.22,
 "ehp_pct": 15.36,
-"value": 3.278
+"value": 3.792
 },
 "2139": {
 "dmg_pct": 10.85,
 "ehp_pct": 0.46,
-"value": 1.061
+"value": 1.166
 },
 "2140": {
 "dmg_pct": 19.25,
 "ehp_pct": 6.05,
-"value": 2.373
+"value": 2.733
 }
 },
 "anvil_ev": {
-"value": 1.878,
-"dmg_pct": 4.499,
-"ehp_pct": 5.851
+"value": 2.137,
+"dmg_pct": 4.556,
+"ehp_pct": 5.805
 },
 "best_shard": "shard_g_hp"
 },
@@ -5709,49 +5709,49 @@
 "2138": {
 "dmg_pct": 6.17,
 "ehp_pct": 12.31,
-"value": 2.807
+"value": 3.23
 },
 "2139": {
 "dmg_pct": 6.6,
 "ehp_pct": 0.63,
-"value": 0.401
+"value": 0.453
 },
 "2140": {
 "dmg_pct": 23.55,
 "ehp_pct": 13.27,
-"value": 3.35
+"value": 3.926
 }
 },
 "anvil_ev": {
-"value": 1.672,
-"dmg_pct": 4.463,
-"ehp_pct": 5.626
+"value": 1.897,
+"dmg_pct": 4.549,
+"ehp_pct": 5.73
 },
-"best_shard": "shard_g_mr"
+"best_shard": "shard_g_hp"
 },
 "18": {
-"best_elixir": 2140,
+"best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 3.92,
-"ehp_pct": 9.51,
-"value": 2.185
+"dmg_pct": 2.91,
+"ehp_pct": 8.34,
+"value": 2.261
 },
 "2139": {
-"dmg_pct": 3.34,
-"ehp_pct": 0.68,
-"value": 0.367
+"dmg_pct": -1.79,
+"ehp_pct": -1.59,
+"value": 0.092
 },
 "2140": {
-"dmg_pct": 14.3,
-"ehp_pct": 11.38,
-"value": 2.972
+"dmg_pct": 3.47,
+"ehp_pct": 4.17,
+"value": 2.238
 }
 },
 "anvil_ev": {
-"value": 1.618,
-"dmg_pct": 4.184,
-"ehp_pct": 5.885
+"value": 1.61,
+"dmg_pct": 3.435,
+"ehp_pct": 5.554
 },
 "best_shard": "shard_g_armor"
 }
@@ -5763,23 +5763,23 @@
 "2138": {
 "dmg_pct": 4.98,
 "ehp_pct": 9.31,
-"value": 0.397
+"value": 0.459
 },
 "2139": {
 "dmg_pct": 5.94,
 "ehp_pct": -0.03,
-"value": 0.483
+"value": 0.511
 },
 "2140": {
 "dmg_pct": 6.14,
 "ehp_pct": 3.32,
-"value": 0.886
+"value": 0.906
 }
 },
 "anvil_ev": {
-"value": 0.371,
-"dmg_pct": 4.316,
-"ehp_pct": 1.424
+"value": 0.397,
+"dmg_pct": 4.37,
+"ehp_pct": 1.492
 },
 "best_shard": "shard_p_ms"
 },
@@ -5789,23 +5789,23 @@
 "2138": {
 "dmg_pct": 4.77,
 "ehp_pct": 6.52,
-"value": 0.382
+"value": 0.422
 },
 "2139": {
 "dmg_pct": 5.24,
 "ehp_pct": 0.13,
-"value": 0.38
+"value": 0.399
 },
 "2140": {
 "dmg_pct": 5.01,
 "ehp_pct": 2.08,
-"value": 0.811
+"value": 0.82
 }
 },
 "anvil_ev": {
-"value": 0.334,
-"dmg_pct": 3.969,
-"ehp_pct": 1.327
+"value": 0.356,
+"dmg_pct": 4.036,
+"ehp_pct": 1.304
 },
 "best_shard": "shard_p_ms"
 },
@@ -5815,23 +5815,23 @@
 "2138": {
 "dmg_pct": 7.12,
 "ehp_pct": 4.85,
-"value": 0.57
+"value": 0.614
 },
 "2139": {
 "dmg_pct": 4.82,
 "ehp_pct": -1.4,
-"value": 0.259
+"value": 0.23
 },
 "2140": {
 "dmg_pct": 3.48,
 "ehp_pct": 0.41,
-"value": 0.38
+"value": 0.414
 }
 },
 "anvil_ev": {
-"value": 0.313,
-"dmg_pct": 3.34,
-"ehp_pct": 0.455
+"value": 0.327,
+"dmg_pct": 3.23,
+"ehp_pct": 0.621
 },
 "best_shard": "shard_p_ms"
 },
@@ -5839,25 +5839,25 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 7.08,
-"ehp_pct": 7.54,
-"value": 0.479
+"dmg_pct": 4.09,
+"ehp_pct": 4.35,
+"value": 0.412
 },
 "2139": {
-"dmg_pct": 2.38,
-"ehp_pct": 0.6,
-"value": 0.127
+"dmg_pct": 2.86,
+"ehp_pct": -0.75,
+"value": 0.103
 },
 "2140": {
-"dmg_pct": 6.38,
-"ehp_pct": 4.46,
-"value": 0.582
+"dmg_pct": 6.99,
+"ehp_pct": 3.96,
+"value": 0.712
 }
 },
 "anvil_ev": {
-"value": 0.522,
-"dmg_pct": 7.539,
-"ehp_pct": 3.3
+"value": 0.318,
+"dmg_pct": 4.301,
+"ehp_pct": 1.46
 },
 "best_shard": "shard_p_ms"
 }
@@ -6079,27 +6079,27 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 4.9,
-"ehp_pct": 14.06,
-"value": 0.412
+"dmg_pct": 4.54,
+"ehp_pct": 12.62,
+"value": 0.509
 },
 "2139": {
-"dmg_pct": 19.92,
-"ehp_pct": 1.12,
-"value": 0.755
+"dmg_pct": 14.16,
+"ehp_pct": 1.23,
+"value": 0.789
 },
 "2140": {
-"dmg_pct": 5.76,
-"ehp_pct": 0.46,
-"value": 0.377
+"dmg_pct": 4.48,
+"ehp_pct": 0.4,
+"value": 0.087
 }
 },
 "anvil_ev": {
-"value": 0.285,
-"dmg_pct": 5.003,
-"ehp_pct": 2.204
+"value": 0.408,
+"dmg_pct": 4.873,
+"ehp_pct": 2.289
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_p_hsp"
 },
 "12": {
 "best_elixir": 2139,
@@ -6107,25 +6107,25 @@
 "2138": {
 "dmg_pct": 2.73,
 "ehp_pct": 10.29,
-"value": 0.241
+"value": 0.3
 },
 "2139": {
 "dmg_pct": 17.22,
 "ehp_pct": 1.85,
-"value": 0.693
+"value": 0.995
 },
 "2140": {
 "dmg_pct": 5.14,
 "ehp_pct": 0.55,
-"value": 0.337
+"value": 0.121
 }
 },
 "anvil_ev": {
-"value": 0.254,
-"dmg_pct": 5.279,
-"ehp_pct": 1.344
+"value": 0.341,
+"dmg_pct": 5.373,
+"ehp_pct": 1.433
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_p_hsp"
 },
 "15": {
 "best_elixir": 2139,
@@ -6133,25 +6133,25 @@
 "2138": {
 "dmg_pct": 3.3,
 "ehp_pct": 8.47,
-"value": 0.269
+"value": 0.342
 },
 "2139": {
 "dmg_pct": 19.24,
 "ehp_pct": 3.72,
-"value": 0.867
+"value": 1.282
 },
 "2140": {
 "dmg_pct": 3.08,
 "ehp_pct": 0.32,
-"value": 0.241
+"value": 0.012
 }
 },
 "anvil_ev": {
-"value": 0.303,
-"dmg_pct": 5.323,
-"ehp_pct": 1.816
+"value": 0.428,
+"dmg_pct": 5.346,
+"ehp_pct": 2.146
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_g_ap"
 },
 "18": {
 "best_elixir": 2139,
@@ -6159,23 +6159,23 @@
 "2138": {
 "dmg_pct": 4.38,
 "ehp_pct": 6.95,
-"value": 0.521
+"value": 0.471
 },
 "2139": {
 "dmg_pct": 13.32,
 "ehp_pct": 2.96,
-"value": 0.628
+"value": 0.952
 },
 "2140": {
 "dmg_pct": 2.35,
 "ehp_pct": 0.66,
-"value": 0.275
+"value": 0.049
 }
 },
 "anvil_ev": {
-"value": 0.447,
-"dmg_pct": 4.855,
-"ehp_pct": 3.825
+"value": 0.481,
+"dmg_pct": 5.073,
+"ehp_pct": 3.352
 },
 "best_shard": "shard_p_ms"
 }
@@ -6187,23 +6187,23 @@
 "2138": {
 "dmg_pct": 4.16,
 "ehp_pct": 19.12,
-"value": 0.255
+"value": 0.243
 },
 "2139": {
 "dmg_pct": 6.23,
 "ehp_pct": 0.0,
-"value": 0.199
+"value": 0.156
 },
 "2140": {
 "dmg_pct": 0.45,
 "ehp_pct": 0.19,
-"value": 0.095
+"value": -0.007
 }
 },
 "anvil_ev": {
-"value": 0.16,
-"dmg_pct": 2.132,
-"ehp_pct": 3.16
+"value": 0.127,
+"dmg_pct": 2.269,
+"ehp_pct": 2.778
 },
 "best_shard": "shard_p_ms"
 },
@@ -6213,23 +6213,23 @@
 "2138": {
 "dmg_pct": 3.47,
 "ehp_pct": 15.16,
-"value": 0.212
+"value": 0.197
 },
 "2139": {
 "dmg_pct": 7.83,
 "ehp_pct": 0.0,
-"value": 0.24
+"value": 0.272
 },
 "2140": {
 "dmg_pct": 0.66,
 "ehp_pct": 0.18,
-"value": 0.088
+"value": -0.01
 }
 },
 "anvil_ev": {
-"value": 0.172,
-"dmg_pct": 2.92,
-"ehp_pct": 2.29
+"value": 0.162,
+"dmg_pct": 2.969,
+"ehp_pct": 2.06
 },
 "best_shard": "shard_p_ms"
 },
@@ -6237,25 +6237,25 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 3.52,
-"ehp_pct": 12.38,
-"value": 0.205
+"dmg_pct": 3.82,
+"ehp_pct": 12.4,
+"value": 0.195
 },
 "2139": {
-"dmg_pct": 7.33,
-"ehp_pct": 0.02,
-"value": 0.258
+"dmg_pct": 8.05,
+"ehp_pct": 0.08,
+"value": 0.265
 },
 "2140": {
-"dmg_pct": 0.27,
-"ehp_pct": 0.19,
-"value": 0.079
+"dmg_pct": 0.64,
+"ehp_pct": 0.23,
+"value": -0.005
 }
 },
 "anvil_ev": {
-"value": 0.181,
-"dmg_pct": 2.904,
-"ehp_pct": 1.935
+"value": 0.164,
+"dmg_pct": 3.203,
+"ehp_pct": 2.168
 },
 "best_shard": "shard_p_ms"
 },
@@ -6265,23 +6265,23 @@
 "2138": {
 "dmg_pct": 2.82,
 "ehp_pct": 9.05,
-"value": 0.158
+"value": 0.143
 },
 "2139": {
 "dmg_pct": 5.07,
 "ehp_pct": 0.04,
-"value": 0.167
+"value": 0.184
 },
 "2140": {
 "dmg_pct": 0.28,
 "ehp_pct": 0.14,
-"value": 0.079
+"value": -0.009
 }
 },
 "anvil_ev": {
-"value": 0.145,
-"dmg_pct": 2.065,
-"ehp_pct": 1.91
+"value": 0.122,
+"dmg_pct": 2.091,
+"ehp_pct": 1.797
 },
 "best_shard": "shard_p_ms"
 }
@@ -6635,51 +6635,51 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 5.3,
-"ehp_pct": 13.17,
-"value": 0.588
+"dmg_pct": 3.2,
+"ehp_pct": 12.23,
+"value": 0.4
 },
 "2139": {
-"dmg_pct": 1.37,
-"ehp_pct": 0.03,
-"value": 0.157
+"dmg_pct": 0.81,
+"ehp_pct": -0.26,
+"value": 0.114
 },
 "2140": {
-"dmg_pct": 13.34,
-"ehp_pct": 9.46,
-"value": 1.955
+"dmg_pct": 8.82,
+"ehp_pct": 7.22,
+"value": 1.633
 }
 },
 "anvil_ev": {
-"value": 0.644,
-"dmg_pct": 5.116,
-"ehp_pct": 1.428
+"value": 0.499,
+"dmg_pct": 3.067,
+"ehp_pct": 1.717
 },
-"best_shard": "shard_p_apen"
+"best_shard": "shard_g_ad"
 },
 "15": {
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 2.47,
-"ehp_pct": 10.0,
-"value": 0.311
+"dmg_pct": 3.16,
+"ehp_pct": 9.8,
+"value": 0.402
 },
 "2139": {
-"dmg_pct": 4.26,
-"ehp_pct": 0.79,
-"value": 0.514
+"dmg_pct": 2.24,
+"ehp_pct": 0.01,
+"value": 0.305
 },
 "2140": {
-"dmg_pct": 11.93,
-"ehp_pct": 8.26,
-"value": 1.979
+"dmg_pct": 8.68,
+"ehp_pct": 5.1,
+"value": 1.451
 }
 },
 "anvil_ev": {
-"value": 0.742,
-"dmg_pct": 5.462,
-"ehp_pct": 1.711
+"value": 0.726,
+"dmg_pct": 5.237,
+"ehp_pct": 1.527
 },
 "best_shard": "shard_p_apen"
 },
@@ -6717,23 +6717,23 @@
 "2138": {
 "dmg_pct": 3.15,
 "ehp_pct": 20.31,
-"value": 0.345
+"value": 0.381
 },
 "2139": {
 "dmg_pct": 12.52,
 "ehp_pct": -0.03,
-"value": 0.657
+"value": 0.786
 },
 "2140": {
 "dmg_pct": 3.06,
 "ehp_pct": 0.9,
-"value": 0.404
+"value": 0.16
 }
 },
 "anvil_ev": {
-"value": 0.247,
-"dmg_pct": 3.152,
-"ehp_pct": 2.667
+"value": 0.262,
+"dmg_pct": 3.243,
+"ehp_pct": 2.352
 },
 "best_shard": "shard_p_ms"
 },
@@ -6743,23 +6743,23 @@
 "2138": {
 "dmg_pct": 3.63,
 "ehp_pct": 16.08,
-"value": 0.326
+"value": 0.361
 },
 "2139": {
 "dmg_pct": 12.1,
 "ehp_pct": -0.28,
-"value": 0.672
+"value": 0.816
 },
 "2140": {
 "dmg_pct": 2.9,
 "ehp_pct": 0.97,
-"value": 0.399
+"value": 0.16
 }
 },
 "anvil_ev": {
-"value": 0.312,
-"dmg_pct": 4.323,
-"ehp_pct": 1.52
+"value": 0.337,
+"dmg_pct": 4.328,
+"ehp_pct": 1.529
 },
 "best_shard": "shard_p_ms"
 },
@@ -6769,23 +6769,23 @@
 "2138": {
 "dmg_pct": 2.76,
 "ehp_pct": 13.34,
-"value": 0.238
+"value": 0.247
 },
 "2139": {
 "dmg_pct": 10.34,
 "ehp_pct": 0.31,
-"value": 0.539
+"value": 0.636
 },
 "2140": {
 "dmg_pct": 1.64,
 "ehp_pct": 0.74,
-"value": 0.31
+"value": 0.055
 }
 },
 "anvil_ev": {
-"value": 0.253,
-"dmg_pct": 3.656,
-"ehp_pct": 1.138
+"value": 0.261,
+"dmg_pct": 3.641,
+"ehp_pct": 1.125
 },
 "best_shard": "shard_p_ms"
 },
@@ -6793,25 +6793,25 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 2.16,
-"ehp_pct": 10.99,
-"value": 0.235
+"dmg_pct": 2.37,
+"ehp_pct": 11.09,
+"value": 0.196
 },
 "2139": {
-"dmg_pct": 7.04,
-"ehp_pct": -0.29,
-"value": 0.419
+"dmg_pct": 4.01,
+"ehp_pct": 0.02,
+"value": 0.251
 },
 "2140": {
-"dmg_pct": 1.27,
-"ehp_pct": 0.77,
-"value": 0.309
+"dmg_pct": 1.07,
+"ehp_pct": 0.82,
+"value": 0.057
 }
 },
 "anvil_ev": {
-"value": 0.272,
-"dmg_pct": 3.103,
-"ehp_pct": 1.557
+"value": 0.172,
+"dmg_pct": 2.128,
+"ehp_pct": 2.104
 },
 "best_shard": "shard_p_ms"
 }
@@ -6929,23 +6929,23 @@
 "2138": {
 "dmg_pct": 6.52,
 "ehp_pct": 11.86,
-"value": 1.633
+"value": 1.982
 },
 "2139": {
 "dmg_pct": 17.2,
 "ehp_pct": 0.18,
-"value": 0.811
+"value": 1.097
 },
 "2140": {
 "dmg_pct": 16.33,
 "ehp_pct": 3.09,
-"value": 0.99
+"value": 1.299
 }
 },
 "anvil_ev": {
-"value": 0.972,
-"dmg_pct": 4.123,
-"ehp_pct": 4.736
+"value": 0.988,
+"dmg_pct": 4.394,
+"ehp_pct": 4.646
 },
 "best_shard": "shard_g_hp"
 },
@@ -6955,25 +6955,25 @@
 "2138": {
 "dmg_pct": 5.62,
 "ehp_pct": 11.96,
-"value": 1.922
+"value": 2.1
 },
 "2139": {
 "dmg_pct": 6.45,
 "ehp_pct": -0.09,
-"value": 0.577
+"value": 0.695
 },
 "2140": {
 "dmg_pct": 13.67,
 "ehp_pct": 5.92,
-"value": 0.98
+"value": 1.248
 }
 },
 "anvil_ev": {
-"value": 1.025,
-"dmg_pct": 3.504,
-"ehp_pct": 4.643
+"value": 1.006,
+"dmg_pct": 3.752,
+"ehp_pct": 4.646
 },
-"best_shard": "shard_g_resist"
+"best_shard": "shard_g_hp"
 },
 "15": {
 "best_elixir": 2138,
@@ -6981,49 +6981,49 @@
 "2138": {
 "dmg_pct": 6.27,
 "ehp_pct": 10.56,
-"value": 1.604
+"value": 1.759
 },
 "2139": {
 "dmg_pct": 5.18,
 "ehp_pct": 0.6,
-"value": 0.211
+"value": 0.296
 },
 "2140": {
 "dmg_pct": 7.28,
 "ehp_pct": 5.87,
-"value": 1.4
+"value": 1.51
 }
 },
 "anvil_ev": {
-"value": 1.016,
-"dmg_pct": 3.266,
-"ehp_pct": 4.391
+"value": 1.003,
+"dmg_pct": 3.657,
+"ehp_pct": 4.401
 },
-"best_shard": "shard_g_armor"
+"best_shard": "shard_g_hp"
 },
 "18": {
 "best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 4.08,
-"ehp_pct": 8.67,
-"value": 1.802
+"dmg_pct": 5.36,
+"ehp_pct": 9.15,
+"value": 1.751
 },
 "2139": {
-"dmg_pct": 1.24,
-"ehp_pct": -0.33,
-"value": 0.402
+"dmg_pct": 2.35,
+"ehp_pct": -0.13,
+"value": 0.172
 },
 "2140": {
-"dmg_pct": 11.72,
-"ehp_pct": 5.84,
-"value": 1.124
+"dmg_pct": 6.01,
+"ehp_pct": 2.93,
+"value": 0.842
 }
 },
 "anvil_ev": {
-"value": 1.128,
-"dmg_pct": 4.869,
-"ehp_pct": 4.725
+"value": 1.135,
+"dmg_pct": 3.969,
+"ehp_pct": 4.635
 },
 "best_shard": "shard_g_resist"
 }
@@ -7989,25 +7989,25 @@
 "2138": {
 "dmg_pct": 4.25,
 "ehp_pct": 18.35,
-"value": -0.536
+"value": -0.519
 },
 "2139": {
 "dmg_pct": 17.78,
 "ehp_pct": -0.1,
-"value": 0.187
+"value": 0.501
 },
 "2140": {
 "dmg_pct": 5.15,
 "ehp_pct": 0.52,
-"value": 0.039
+"value": 0.032
 }
 },
 "anvil_ev": {
-"value": 0.123,
-"dmg_pct": 4.041,
-"ehp_pct": 0.137
+"value": 0.195,
+"dmg_pct": 4.863,
+"ehp_pct": 0.127
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_p_hsp"
 },
 "12": {
 "best_elixir": 2139,
@@ -8015,25 +8015,25 @@
 "2138": {
 "dmg_pct": 3.48,
 "ehp_pct": 13.73,
-"value": -0.371
+"value": -0.35
 },
 "2139": {
 "dmg_pct": 15.96,
 "ehp_pct": 0.05,
-"value": 0.264
+"value": 0.532
 },
 "2140": {
 "dmg_pct": 4.72,
 "ehp_pct": 0.48,
-"value": 0.031
+"value": 0.019
 }
 },
 "anvil_ev": {
-"value": 0.133,
-"dmg_pct": 4.02,
-"ehp_pct": 0.138
+"value": 0.194,
+"dmg_pct": 4.663,
+"ehp_pct": 0.129
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_p_hsp"
 },
 "15": {
 "best_elixir": 2139,
@@ -8041,51 +8041,51 @@
 "2138": {
 "dmg_pct": 2.83,
 "ehp_pct": 11.5,
-"value": -0.385
+"value": -0.357
 },
 "2139": {
 "dmg_pct": 14.17,
 "ehp_pct": 0.03,
-"value": 0.254
+"value": 0.494
 },
 "2140": {
 "dmg_pct": 4.42,
 "ehp_pct": 0.56,
-"value": 0.052
+"value": 0.025
 }
 },
 "anvil_ev": {
-"value": 0.114,
-"dmg_pct": 4.092,
-"ehp_pct": 0.115
+"value": 0.142,
+"dmg_pct": 4.364,
+"ehp_pct": 0.084
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_p_hsp"
 },
 "18": {
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 2.14,
-"ehp_pct": 9.36,
-"value": -0.269
+"dmg_pct": 4.67,
+"ehp_pct": 9.25,
+"value": 0.381
 },
 "2139": {
-"dmg_pct": 12.32,
-"ehp_pct": 0.17,
-"value": 0.262
+"dmg_pct": 9.94,
+"ehp_pct": 0.09,
+"value": 0.507
 },
 "2140": {
-"dmg_pct": 3.38,
-"ehp_pct": 0.53,
-"value": 0.101
+"dmg_pct": 3.39,
+"ehp_pct": 0.78,
+"value": 0.063
 }
 },
 "anvil_ev": {
-"value": 0.155,
-"dmg_pct": 3.321,
-"ehp_pct": 0.134
+"value": 0.315,
+"dmg_pct": 4.273,
+"ehp_pct": 1.349
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_p_hsp"
 }
 },
 "Lux": {
@@ -10109,23 +10109,23 @@
 "2138": {
 "dmg_pct": 7.17,
 "ehp_pct": 19.26,
-"value": -0.15
+"value": 0.222
 },
 "2139": {
 "dmg_pct": 35.98,
 "ehp_pct": 2.36,
-"value": 1.066
+"value": 1.512
 },
 "2140": {
 "dmg_pct": 2.39,
 "ehp_pct": 0.46,
-"value": 0.042
+"value": 0.184
 }
 },
 "anvil_ev": {
-"value": 0.154,
-"dmg_pct": 4.31,
-"ehp_pct": 0.678
+"value": 0.311,
+"dmg_pct": 4.385,
+"ehp_pct": 3.118
 },
 "best_shard": "shard_p_ms"
 },
@@ -10135,23 +10135,23 @@
 "2138": {
 "dmg_pct": 6.67,
 "ehp_pct": 13.94,
-"value": -0.005
+"value": 0.257
 },
 "2139": {
 "dmg_pct": 24.13,
 "ehp_pct": 1.43,
-"value": 0.726
+"value": 0.994
 },
 "2140": {
 "dmg_pct": 2.44,
 "ehp_pct": 0.65,
-"value": 0.063
+"value": 0.199
 }
 },
 "anvil_ev": {
-"value": 0.179,
-"dmg_pct": 4.305,
-"ehp_pct": 0.698
+"value": 0.315,
+"dmg_pct": 4.17,
+"ehp_pct": 1.699
 },
 "best_shard": "shard_p_ms"
 },
@@ -10161,49 +10161,49 @@
 "2138": {
 "dmg_pct": 4.78,
 "ehp_pct": 9.67,
-"value": 0.057
+"value": 0.226
 },
 "2139": {
 "dmg_pct": 17.38,
 "ehp_pct": -0.29,
-"value": 0.682
+"value": 0.63
 },
 "2140": {
 "dmg_pct": 2.08,
 "ehp_pct": 0.28,
-"value": 0.078
+"value": 0.046
 }
 },
 "anvil_ev": {
-"value": 0.187,
-"dmg_pct": 2.932,
-"ehp_pct": 0.907
+"value": 0.158,
+"dmg_pct": 3.06,
+"ehp_pct": 1.739
 },
 "best_shard": "shard_p_ms"
 },
 "18": {
-"best_elixir": 2139,
+"best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 3.99,
-"ehp_pct": 7.94,
-"value": 0.11
+"dmg_pct": 5.04,
+"ehp_pct": 8.82,
+"value": 0.343
 },
 "2139": {
-"dmg_pct": 9.75,
-"ehp_pct": -1.31,
-"value": 0.393
+"dmg_pct": 8.84,
+"ehp_pct": -1.57,
+"value": 0.26
 },
 "2140": {
-"dmg_pct": 0.19,
-"ehp_pct": -0.16,
-"value": 0.005
+"dmg_pct": 1.08,
+"ehp_pct": 0.03,
+"value": 0.064
 }
 },
 "anvil_ev": {
-"value": 0.175,
-"dmg_pct": 1.939,
-"ehp_pct": -0.224
+"value": 0.125,
+"dmg_pct": 1.999,
+"ehp_pct": 0.67
 },
 "best_shard": "shard_p_ms"
 }
@@ -10213,25 +10213,25 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 7.3,
-"ehp_pct": 15.54,
-"value": 0.601
+"dmg_pct": 3.41,
+"ehp_pct": 12.14,
+"value": 0.362
 },
 "2139": {
-"dmg_pct": 3.05,
-"ehp_pct": -0.08,
-"value": 0.248
+"dmg_pct": 4.48,
+"ehp_pct": 0.15,
+"value": 0.479
 },
 "2140": {
-"dmg_pct": 12.06,
-"ehp_pct": 6.19,
-"value": 1.316
+"dmg_pct": 9.27,
+"ehp_pct": 4.46,
+"value": 1.45
 }
 },
 "anvil_ev": {
-"value": 0.672,
-"dmg_pct": 6.106,
-"ehp_pct": 2.508
+"value": 0.489,
+"dmg_pct": 3.478,
+"ehp_pct": 1.39
 },
 "best_shard": "shard_p_ms"
 },
@@ -10239,25 +10239,25 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 6.02,
-"ehp_pct": 12.14,
-"value": 0.716
+"dmg_pct": 3.85,
+"ehp_pct": 9.98,
+"value": 0.591
 },
 "2139": {
-"dmg_pct": 2.12,
-"ehp_pct": -0.14,
-"value": 0.184
+"dmg_pct": 3.79,
+"ehp_pct": 0.38,
+"value": 0.357
 },
 "2140": {
-"dmg_pct": 8.71,
-"ehp_pct": 3.7,
-"value": 1.44
+"dmg_pct": 7.96,
+"ehp_pct": 2.95,
+"value": 1.138
 }
 },
 "anvil_ev": {
-"value": 0.657,
-"dmg_pct": 4.793,
-"ehp_pct": 1.669
+"value": 0.578,
+"dmg_pct": 4.52,
+"ehp_pct": 1.049
 },
 "best_shard": "shard_p_ms"
 },
@@ -10265,25 +10265,25 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 1.17,
-"ehp_pct": 8.64,
-"value": 0.253
+"dmg_pct": 4.19,
+"ehp_pct": 8.75,
+"value": 0.684
 },
 "2139": {
-"dmg_pct": 0.61,
-"ehp_pct": -0.93,
-"value": 0.161
+"dmg_pct": 2.23,
+"ehp_pct": -0.07,
+"value": 0.32
 },
 "2140": {
-"dmg_pct": 2.92,
-"ehp_pct": 0.58,
-"value": 0.844
+"dmg_pct": 7.65,
+"ehp_pct": 3.65,
+"value": 1.518
 }
 },
 "anvil_ev": {
-"value": 0.542,
-"dmg_pct": 2.996,
-"ehp_pct": 0.964
+"value": 0.739,
+"dmg_pct": 4.829,
+"ehp_pct": 2.204
 },
 "best_shard": "shard_p_ms"
 },
@@ -10291,25 +10291,25 @@
 "best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 8.96,
-"ehp_pct": 9.41,
-"value": 1.001
+"dmg_pct": 7.61,
+"ehp_pct": 7.99,
+"value": 1.021
 },
 "2139": {
-"dmg_pct": 2.91,
-"ehp_pct": -0.15,
-"value": 0.317
+"dmg_pct": 5.12,
+"ehp_pct": 1.05,
+"value": 0.571
 },
 "2140": {
-"dmg_pct": 6.5,
-"ehp_pct": 2.32,
-"value": 0.962
+"dmg_pct": 4.52,
+"ehp_pct": 3.14,
+"value": 1.021
 }
 },
 "anvil_ev": {
-"value": 0.746,
-"dmg_pct": 6.117,
-"ehp_pct": 3.588
+"value": 0.753,
+"dmg_pct": 5.211,
+"ehp_pct": 1.877
 },
 "best_shard": "shard_p_ms"
 }
@@ -10745,21 +10745,21 @@
 "2138": {
 "dmg_pct": 5.45,
 "ehp_pct": 17.45,
-"value": -0.541
+"value": -0.527
 },
 "2139": {
 "dmg_pct": 5.37,
 "ehp_pct": 0.0,
-"value": 0.081
+"value": 0.08
 },
 "2140": {
 "dmg_pct": 9.0,
 "ehp_pct": 6.94,
-"value": -0.25
+"value": -0.245
 }
 },
 "anvil_ev": {
-"value": 0.093,
+"value": 0.094,
 "dmg_pct": 3.592,
 "ehp_pct": 0.136
 },
@@ -10771,23 +10771,23 @@
 "2138": {
 "dmg_pct": 4.44,
 "ehp_pct": 13.85,
-"value": -0.342
+"value": -0.331
 },
 "2139": {
 "dmg_pct": 4.67,
 "ehp_pct": -0.02,
-"value": 0.112
+"value": 0.111
 },
 "2140": {
 "dmg_pct": 9.11,
 "ehp_pct": 7.59,
-"value": -0.223
+"value": -0.216
 }
 },
 "anvil_ev": {
-"value": 0.115,
-"dmg_pct": 4.223,
-"ehp_pct": 0.098
+"value": 0.116,
+"dmg_pct": 4.245,
+"ehp_pct": 0.101
 },
 "best_shard": "shard_p_ms"
 },
@@ -10797,23 +10797,23 @@
 "2138": {
 "dmg_pct": 4.95,
 "ehp_pct": 11.34,
-"value": -0.268
+"value": -0.257
 },
 "2139": {
 "dmg_pct": 3.5,
 "ehp_pct": 0.06,
-"value": 0.115
+"value": 0.114
 },
 "2140": {
 "dmg_pct": 8.17,
 "ehp_pct": 8.25,
-"value": -0.2
+"value": -0.194
 }
 },
 "anvil_ev": {
-"value": 0.154,
-"dmg_pct": 3.307,
-"ehp_pct": 0.136
+"value": 0.153,
+"dmg_pct": 3.287,
+"ehp_pct": 0.137
 },
 "best_shard": "shard_p_ms"
 },
@@ -10821,25 +10821,25 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 3.09,
-"ehp_pct": 9.47,
-"value": -0.211
+"dmg_pct": 3.75,
+"ehp_pct": 9.48,
+"value": -0.189
 },
 "2139": {
-"dmg_pct": 2.17,
-"ehp_pct": 0.03,
-"value": 0.106
+"dmg_pct": 2.92,
+"ehp_pct": -0.02,
+"value": 0.044
 },
 "2140": {
-"dmg_pct": 10.33,
-"ehp_pct": 12.41,
-"value": -0.41
+"dmg_pct": 12.34,
+"ehp_pct": 12.67,
+"value": -0.464
 }
 },
 "anvil_ev": {
-"value": 0.143,
-"dmg_pct": 2.737,
-"ehp_pct": 0.058
+"value": 0.096,
+"dmg_pct": 4.062,
+"ehp_pct": 0.091
 },
 "best_shard": "shard_p_ms"
 }
@@ -11169,23 +11169,23 @@
 "2138": {
 "dmg_pct": 3.98,
 "ehp_pct": 10.22,
-"value": 0.252
+"value": 0.12
 },
 "2139": {
 "dmg_pct": 15.01,
 "ehp_pct": 0.03,
-"value": 0.588
+"value": 0.768
 },
 "2140": {
 "dmg_pct": 3.53,
 "ehp_pct": 0.89,
-"value": 0.133
+"value": 0.225
 }
 },
 "anvil_ev": {
-"value": 0.216,
-"dmg_pct": 3.062,
-"ehp_pct": 0.94
+"value": 0.212,
+"dmg_pct": 3.245,
+"ehp_pct": 0.179
 },
 "best_shard": "shard_p_ms"
 },
@@ -11195,23 +11195,23 @@
 "2138": {
 "dmg_pct": 1.62,
 "ehp_pct": 8.53,
-"value": 0.159
+"value": 0.027
 },
 "2139": {
 "dmg_pct": 11.66,
 "ehp_pct": -0.01,
-"value": 0.477
+"value": 0.611
 },
 "2140": {
 "dmg_pct": 2.74,
 "ehp_pct": 1.42,
-"value": 0.106
+"value": 0.207
 }
 },
 "anvil_ev": {
-"value": 0.218,
-"dmg_pct": 2.777,
-"ehp_pct": 0.931
+"value": 0.21,
+"dmg_pct": 2.964,
+"ehp_pct": 0.261
 },
 "best_shard": "shard_p_ms"
 },
@@ -11219,51 +11219,51 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 5.03,
-"ehp_pct": 5.62,
+"dmg_pct": 6.09,
+"ehp_pct": 6.52,
 "value": 0.262
 },
 "2139": {
-"dmg_pct": 12.8,
-"ehp_pct": -0.09,
-"value": 0.518
+"dmg_pct": 10.75,
+"ehp_pct": -0.11,
+"value": 0.554
 },
 "2140": {
-"dmg_pct": 5.57,
-"ehp_pct": 1.24,
-"value": 0.215
+"dmg_pct": 6.69,
+"ehp_pct": 1.37,
+"value": 0.409
 }
 },
 "anvil_ev": {
-"value": 0.255,
-"dmg_pct": 4.117,
-"ehp_pct": 0.922
+"value": 0.26,
+"dmg_pct": 4.721,
+"ehp_pct": 0.605
 },
 "best_shard": "shard_p_ms"
 },
 "18": {
-"best_elixir": 2139,
+"best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 4.49,
-"ehp_pct": 4.56,
-"value": 0.22
+"dmg_pct": 6.05,
+"ehp_pct": 5.24,
+"value": 0.261
 },
 "2139": {
-"dmg_pct": 9.2,
-"ehp_pct": 0.18,
-"value": 0.348
+"dmg_pct": 7.03,
+"ehp_pct": -0.02,
+"value": 0.367
 },
 "2140": {
-"dmg_pct": 3.73,
-"ehp_pct": 2.08,
-"value": 0.126
+"dmg_pct": 5.01,
+"ehp_pct": 3.12,
+"value": 0.377
 }
 },
 "anvil_ev": {
-"value": 0.267,
-"dmg_pct": 5.038,
-"ehp_pct": 1.458
+"value": 0.256,
+"dmg_pct": 5.256,
+"ehp_pct": 1.729
 },
 "best_shard": "shard_p_ms"
 }
@@ -11275,47 +11275,47 @@
 "2138": {
 "dmg_pct": 6.62,
 "ehp_pct": 10.45,
-"value": 0.738
+"value": 0.725
 },
 "2139": {
 "dmg_pct": 7.8,
 "ehp_pct": 0.02,
-"value": 1.025
+"value": 1.011
 },
 "2140": {
 "dmg_pct": 14.95,
 "ehp_pct": 0.91,
-"value": 2.433
+"value": 2.406
 }
 },
 "anvil_ev": {
-"value": 0.788,
+"value": 0.779,
 "dmg_pct": 5.557,
 "ehp_pct": 0.891
 },
 "best_shard": "shard_g_ad"
 },
 "12": {
-"best_elixir": 2139,
+"best_elixir": 2138,
 "elixirs": {
 "2138": {
 "dmg_pct": 11.63,
 "ehp_pct": 8.79,
-"value": 1.568
+"value": 1.55
 },
 "2139": {
 "dmg_pct": 12.22,
 "ehp_pct": -0.09,
-"value": 1.572
+"value": 1.549
 },
 "2140": {
 "dmg_pct": 7.15,
 "ehp_pct": 0.87,
-"value": 1.097
+"value": 1.088
 }
 },
 "anvil_ev": {
-"value": 0.796,
+"value": 0.788,
 "dmg_pct": 5.637,
 "ehp_pct": 1.773
 },
@@ -11327,21 +11327,21 @@
 "2138": {
 "dmg_pct": 9.63,
 "ehp_pct": 6.42,
-"value": 1.272
+"value": 1.257
 },
 "2139": {
 "dmg_pct": 10.35,
 "ehp_pct": 0.33,
-"value": 1.341
+"value": 1.322
 },
 "2140": {
 "dmg_pct": 8.74,
 "ehp_pct": 1.57,
-"value": 1.244
+"value": 1.232
 }
 },
 "anvil_ev": {
-"value": 0.74,
+"value": 0.731,
 "dmg_pct": 5.306,
 "ehp_pct": 2.002
 },
@@ -11351,25 +11351,25 @@
 "best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 8.33,
-"ehp_pct": 4.93,
-"value": 1.091
+"dmg_pct": 7.16,
+"ehp_pct": 4.3,
+"value": 0.886
 },
 "2139": {
-"dmg_pct": 4.49,
-"ehp_pct": 0.34,
-"value": 0.59
+"dmg_pct": 3.64,
+"ehp_pct": 0.33,
+"value": 0.434
 },
 "2140": {
-"dmg_pct": 5.4,
-"ehp_pct": 3.15,
-"value": 0.812
+"dmg_pct": 2.75,
+"ehp_pct": 1.72,
+"value": 0.497
 }
 },
 "anvil_ev": {
-"value": 0.646,
-"dmg_pct": 4.855,
-"ehp_pct": 2.787
+"value": 0.541,
+"dmg_pct": 4.033,
+"ehp_pct": 2.629
 },
 "best_shard": "shard_p_ms"
 }
@@ -12758,77 +12758,77 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 4.44,
-"ehp_pct": 10.31,
-"value": 1.604
+"dmg_pct": 5.51,
+"ehp_pct": 17.88,
+"value": 2.742
 },
 "2139": {
-"dmg_pct": 13.33,
-"ehp_pct": 0.3,
-"value": 2.279
+"dmg_pct": 9.01,
+"ehp_pct": 0.9,
+"value": 1.937
 },
 "2140": {
-"dmg_pct": 14.64,
-"ehp_pct": 1.44,
-"value": 2.686
+"dmg_pct": 10.27,
+"ehp_pct": 4.24,
+"value": 3.267
 }
 },
 "anvil_ev": {
-"value": 1.764,
-"dmg_pct": 7.474,
-"ehp_pct": 1.755
+"value": 1.905,
+"dmg_pct": 5.673,
+"ehp_pct": 3.288
 },
 "best_shard": "shard_g_ah"
 },
 "12": {
-"best_elixir": 2140,
+"best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 4.27,
-"ehp_pct": 8.41,
-"value": 1.615
+"dmg_pct": 9.08,
+"ehp_pct": 11.94,
+"value": 3.245
 },
 "2139": {
-"dmg_pct": 9.01,
-"ehp_pct": -0.06,
-"value": 1.444
+"dmg_pct": 6.43,
+"ehp_pct": 1.32,
+"value": 1.408
 },
 "2140": {
-"dmg_pct": 9.82,
-"ehp_pct": 1.67,
-"value": 2.012
+"dmg_pct": 9.08,
+"ehp_pct": 3.79,
+"value": 2.783
 }
 },
 "anvil_ev": {
-"value": 1.564,
-"dmg_pct": 6.166,
-"ehp_pct": 2.188
+"value": 2.355,
+"dmg_pct": 7.933,
+"ehp_pct": 3.999
 },
 "best_shard": "shard_g_ah"
 },
 "15": {
-"best_elixir": 2140,
+"best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 6.94,
-"ehp_pct": 7.45,
-"value": 2.023
+"dmg_pct": 9.29,
+"ehp_pct": 10.13,
+"value": 3.187
 },
 "2139": {
-"dmg_pct": 6.79,
-"ehp_pct": 0.21,
-"value": 1.09
+"dmg_pct": 5.51,
+"ehp_pct": 0.26,
+"value": 1.164
 },
 "2140": {
-"dmg_pct": 10.12,
-"ehp_pct": 2.39,
-"value": 2.136
+"dmg_pct": 6.33,
+"ehp_pct": 3.78,
+"value": 2.117
 }
 },
 "anvil_ev": {
-"value": 1.958,
-"dmg_pct": 8.148,
-"ehp_pct": 3.399
+"value": 2.304,
+"dmg_pct": 7.96,
+"ehp_pct": 4.425
 },
 "best_shard": "shard_g_ah"
 },
@@ -12836,27 +12836,27 @@
 "best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 8.2,
-"ehp_pct": 7.43,
-"value": 2.146
+"dmg_pct": 6.81,
+"ehp_pct": 7.1,
+"value": 2.293
 },
 "2139": {
-"dmg_pct": 4.08,
-"ehp_pct": 1.78,
-"value": 0.751
+"dmg_pct": 2.02,
+"ehp_pct": -0.97,
+"value": 0.273
 },
 "2140": {
-"dmg_pct": 7.07,
-"ehp_pct": 5.73,
-"value": 1.897
+"dmg_pct": 6.77,
+"ehp_pct": 3.41,
+"value": 1.998
 }
 },
 "anvil_ev": {
-"value": 1.947,
-"dmg_pct": 8.179,
-"ehp_pct": 5.905
+"value": 1.428,
+"dmg_pct": 5.274,
+"ehp_pct": 3.331
 },
-"best_shard": "shard_g_ah"
+"best_shard": "shard_g_swift"
 }
 },
 "Singed": {
@@ -13078,51 +13078,51 @@
 "2138": {
 "dmg_pct": 8.52,
 "ehp_pct": 19.44,
-"value": 3.201
+"value": 4.099
 },
 "2139": {
 "dmg_pct": 12.88,
 "ehp_pct": 0.34,
-"value": 0.922
+"value": 1.016
 },
 "2140": {
 "dmg_pct": 27.47,
 "ehp_pct": 5.87,
-"value": 2.704
+"value": 2.746
 }
 },
 "anvil_ev": {
-"value": 2.253,
-"dmg_pct": 6.722,
-"ehp_pct": 6.089
+"value": 2.178,
+"dmg_pct": 6.856,
+"ehp_pct": 6.346
 },
-"best_shard": "shard_g_armor"
+"best_shard": "shard_g_hp"
 },
 "12": {
-"best_elixir": 2140,
+"best_elixir": 2138,
 "elixirs": {
 "2138": {
 "dmg_pct": 6.72,
 "ehp_pct": 14.89,
-"value": 2.678
+"value": 3.361
 },
 "2139": {
 "dmg_pct": 4.62,
 "ehp_pct": 0.24,
-"value": 0.538
+"value": 0.564
 },
 "2140": {
 "dmg_pct": 19.75,
 "ehp_pct": 9.99,
-"value": 3.151
+"value": 3.278
 }
 },
 "anvil_ev": {
-"value": 2.086,
-"dmg_pct": 4.926,
-"ehp_pct": 5.873
+"value": 1.998,
+"dmg_pct": 5.003,
+"ehp_pct": 6.016
 },
-"best_shard": "shard_g_resist"
+"best_shard": "shard_g_hp"
 },
 "15": {
 "best_elixir": 2140,
@@ -13130,25 +13130,25 @@
 "2138": {
 "dmg_pct": 5.14,
 "ehp_pct": 11.22,
-"value": 2.209
+"value": 2.71
 },
 "2139": {
 "dmg_pct": 2.62,
 "ehp_pct": 0.08,
-"value": 0.224
+"value": 0.244
 },
 "2140": {
 "dmg_pct": 11.31,
 "ehp_pct": 11.28,
-"value": 3.477
+"value": 3.61
 }
 },
 "anvil_ev": {
-"value": 1.883,
-"dmg_pct": 4.094,
-"ehp_pct": 5.614
+"value": 1.841,
+"dmg_pct": 4.114,
+"ehp_pct": 5.604
 },
-"best_shard": "shard_g_resist"
+"best_shard": "shard_g_armor"
 },
 "18": {
 "best_elixir": 2138,
@@ -13156,25 +13156,25 @@
 "2138": {
 "dmg_pct": 10.86,
 "ehp_pct": 12.15,
-"value": 1.888
+"value": 2.447
 },
 "2139": {
 "dmg_pct": 4.41,
 "ehp_pct": 0.66,
-"value": 0.041
+"value": 0.137
 },
 "2140": {
 "dmg_pct": 8.53,
 "ehp_pct": 4.73,
-"value": 1.53
+"value": 1.9
 }
 },
 "anvil_ev": {
-"value": 1.389,
-"dmg_pct": 6.204,
-"ehp_pct": 6.207
+"value": 1.651,
+"dmg_pct": 6.0,
+"ehp_pct": 6.16
 },
-"best_shard": "shard_g_resist"
+"best_shard": "shard_g_armor"
 }
 },
 "Skarner": {
@@ -13182,25 +13182,25 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 3.77,
-"ehp_pct": 9.31,
-"value": 0.44
+"dmg_pct": 4.78,
+"ehp_pct": 14.26,
+"value": 0.505
 },
 "2139": {
-"dmg_pct": 3.39,
-"ehp_pct": -0.26,
-"value": 0.283
+"dmg_pct": 3.82,
+"ehp_pct": 0.13,
+"value": 0.198
 },
 "2140": {
-"dmg_pct": 3.95,
-"ehp_pct": 2.65,
-"value": 0.784
+"dmg_pct": 5.14,
+"ehp_pct": 3.43,
+"value": 0.752
 }
 },
 "anvil_ev": {
-"value": 0.449,
-"dmg_pct": 4.587,
-"ehp_pct": 1.333
+"value": 0.312,
+"dmg_pct": 3.776,
+"ehp_pct": 2.604
 },
 "best_shard": "shard_p_ms"
 },
@@ -13208,51 +13208,51 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 5.27,
-"ehp_pct": 7.78,
-"value": 0.514
+"dmg_pct": 4.63,
+"ehp_pct": 9.22,
+"value": 0.425
 },
 "2139": {
-"dmg_pct": 2.46,
-"ehp_pct": 0.22,
-"value": 0.179
+"dmg_pct": 5.32,
+"ehp_pct": 0.74,
+"value": 0.289
 },
 "2140": {
-"dmg_pct": 5.86,
-"ehp_pct": 3.17,
-"value": 0.855
+"dmg_pct": 4.56,
+"ehp_pct": 3.39,
+"value": 0.73
 }
 },
 "anvil_ev": {
-"value": 0.252,
-"dmg_pct": 2.343,
-"ehp_pct": 1.403
+"value": 0.382,
+"dmg_pct": 4.857,
+"ehp_pct": 2.3
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_g_ah"
 },
 "15": {
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 7.42,
-"ehp_pct": 7.35,
-"value": 0.716
+"dmg_pct": 2.53,
+"ehp_pct": 6.53,
+"value": 0.231
 },
 "2139": {
-"dmg_pct": 5.28,
-"ehp_pct": 0.76,
-"value": 0.379
+"dmg_pct": 4.69,
+"ehp_pct": 0.46,
+"value": 0.226
 },
 "2140": {
-"dmg_pct": 5.29,
+"dmg_pct": 3.68,
 "ehp_pct": 3.43,
-"value": 0.733
+"value": 0.653
 }
 },
 "anvil_ev": {
-"value": 0.319,
-"dmg_pct": 2.685,
-"ehp_pct": 1.632
+"value": 0.381,
+"dmg_pct": 4.283,
+"ehp_pct": 1.777
 },
 "best_shard": "shard_p_ms"
 },
@@ -13260,25 +13260,25 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 4.27,
-"ehp_pct": 3.94,
-"value": 0.4
+"dmg_pct": 3.99,
+"ehp_pct": 5.18,
+"value": 0.272
 },
 "2139": {
-"dmg_pct": 3.24,
-"ehp_pct": -0.47,
-"value": 0.192
+"dmg_pct": -0.2,
+"ehp_pct": -0.15,
+"value": -0.017
 },
 "2140": {
-"dmg_pct": 3.7,
-"ehp_pct": 2.66,
-"value": 0.529
+"dmg_pct": 5.16,
+"ehp_pct": 4.62,
+"value": 0.585
 }
 },
 "anvil_ev": {
-"value": 0.341,
-"dmg_pct": 4.582,
-"ehp_pct": 2.886
+"value": 0.252,
+"dmg_pct": 4.599,
+"ehp_pct": 3.294
 },
 "best_shard": "shard_p_ms"
 }
@@ -14056,25 +14056,25 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 2.91,
-"ehp_pct": 13.67,
-"value": 0.213
+"dmg_pct": 3.98,
+"ehp_pct": 12.31,
+"value": 0.298
 },
 "2139": {
-"dmg_pct": 15.87,
-"ehp_pct": 3.55,
-"value": 0.852
+"dmg_pct": 15.05,
+"ehp_pct": 3.96,
+"value": 0.823
 },
 "2140": {
-"dmg_pct": 0.98,
-"ehp_pct": 0.57,
-"value": 0.037
+"dmg_pct": 1.55,
+"ehp_pct": 0.52,
+"value": 0.092
 }
 },
 "anvil_ev": {
-"value": 0.204,
-"dmg_pct": 3.323,
-"ehp_pct": 1.967
+"value": 0.336,
+"dmg_pct": 5.151,
+"ehp_pct": 1.991
 },
 "best_shard": "shard_p_ms"
 },
@@ -14082,25 +14082,25 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 3.73,
-"ehp_pct": 11.21,
-"value": 0.27
+"dmg_pct": 2.42,
+"ehp_pct": 9.5,
+"value": 0.184
 },
 "2139": {
-"dmg_pct": 14.87,
-"ehp_pct": 2.45,
-"value": 0.794
+"dmg_pct": 14.39,
+"ehp_pct": 2.88,
+"value": 0.801
 },
 "2140": {
-"dmg_pct": 1.05,
-"ehp_pct": 0.53,
-"value": 0.071
+"dmg_pct": 0.86,
+"ehp_pct": 0.67,
+"value": 0.059
 }
 },
 "anvil_ev": {
-"value": 0.305,
-"dmg_pct": 4.717,
-"ehp_pct": 1.665
+"value": 0.294,
+"dmg_pct": 4.507,
+"ehp_pct": 1.576
 },
 "best_shard": "shard_p_ms"
 },
@@ -15092,23 +15092,23 @@
 "2138": {
 "dmg_pct": 7.61,
 "ehp_pct": 15.14,
-"value": 0.987
+"value": 1.242
 },
 "2139": {
 "dmg_pct": 11.11,
 "ehp_pct": 1.33,
-"value": 1.442
+"value": 1.738
 },
 "2140": {
 "dmg_pct": 10.76,
 "ehp_pct": 4.42,
-"value": 1.627
+"value": 2.038
 }
 },
 "anvil_ev": {
-"value": 0.92,
-"dmg_pct": 6.451,
-"ehp_pct": 2.412
+"value": 1.145,
+"dmg_pct": 6.494,
+"ehp_pct": 2.795
 },
 "best_shard": "shard_g_ah"
 },
@@ -15118,23 +15118,23 @@
 "2138": {
 "dmg_pct": 4.78,
 "ehp_pct": 12.61,
-"value": 0.694
+"value": 0.904
 },
 "2139": {
 "dmg_pct": 8.12,
 "ehp_pct": 1.17,
-"value": 1.066
+"value": 1.25
 },
 "2140": {
 "dmg_pct": 7.17,
 "ehp_pct": 3.78,
-"value": 1.169
+"value": 1.502
 }
 },
 "anvil_ev": {
-"value": 0.918,
-"dmg_pct": 6.255,
-"ehp_pct": 2.843
+"value": 1.151,
+"dmg_pct": 6.208,
+"ehp_pct": 2.881
 },
 "best_shard": "shard_g_ah"
 },
@@ -15144,49 +15144,49 @@
 "2138": {
 "dmg_pct": 2.54,
 "ehp_pct": 9.99,
-"value": 0.36
+"value": 0.486
 },
 "2139": {
 "dmg_pct": 6.06,
 "ehp_pct": 0.64,
-"value": 0.816
+"value": 0.904
 },
 "2140": {
 "dmg_pct": 5.06,
 "ehp_pct": 3.92,
-"value": 0.909
+"value": 1.192
 }
 },
 "anvil_ev": {
-"value": 0.891,
-"dmg_pct": 6.129,
-"ehp_pct": 2.371
+"value": 1.098,
+"dmg_pct": 6.109,
+"ehp_pct": 2.664
 },
 "best_shard": "shard_g_ah"
 },
 "18": {
-"best_elixir": 2139,
+"best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 1.66,
-"ehp_pct": 8.35,
-"value": 0.282
+"dmg_pct": 3.43,
+"ehp_pct": 9.16,
+"value": 0.645
 },
 "2139": {
-"dmg_pct": 7.01,
-"ehp_pct": 0.71,
-"value": 0.896
+"dmg_pct": 4.45,
+"ehp_pct": 0.65,
+"value": 0.704
 },
 "2140": {
-"dmg_pct": 3.82,
-"ehp_pct": 3.09,
-"value": 0.638
+"dmg_pct": 4.64,
+"ehp_pct": 3.7,
+"value": 1.028
 }
 },
 "anvil_ev": {
-"value": 0.98,
-"dmg_pct": 7.284,
-"ehp_pct": 1.799
+"value": 1.074,
+"dmg_pct": 5.874,
+"ehp_pct": 2.361
 },
 "best_shard": "shard_g_ah"
 }
@@ -15516,21 +15516,21 @@
 "2138": {
 "dmg_pct": 4.0,
 "ehp_pct": 14.55,
-"value": 0.226
+"value": 0.311
 },
 "2139": {
 "dmg_pct": 16.08,
 "ehp_pct": 1.09,
-"value": 0.694
+"value": 0.812
 },
 "2140": {
 "dmg_pct": 1.73,
 "ehp_pct": 0.51,
-"value": 0.057
+"value": 0.072
 }
 },
 "anvil_ev": {
-"value": 0.206,
+"value": 0.243,
 "dmg_pct": 3.97,
 "ehp_pct": 2.124
 },
@@ -15542,23 +15542,23 @@
 "2138": {
 "dmg_pct": 3.25,
 "ehp_pct": 10.52,
-"value": 0.187
+"value": 0.251
 },
 "2139": {
 "dmg_pct": 13.83,
 "ehp_pct": 2.97,
-"value": 0.672
+"value": 0.779
 },
 "2140": {
 "dmg_pct": 0.19,
 "ehp_pct": 0.32,
-"value": -0.001
+"value": 0.002
 }
 },
 "anvil_ev": {
-"value": 0.204,
-"dmg_pct": 3.056,
-"ehp_pct": 1.569
+"value": 0.231,
+"dmg_pct": 3.064,
+"ehp_pct": 1.582
 },
 "best_shard": "shard_p_ms"
 },
@@ -15568,23 +15568,23 @@
 "2138": {
 "dmg_pct": 2.34,
 "ehp_pct": 9.18,
-"value": 0.115
+"value": 0.168
 },
 "2139": {
 "dmg_pct": 11.13,
 "ehp_pct": 3.02,
-"value": 0.518
+"value": 0.606
 },
 "2140": {
 "dmg_pct": 0.61,
 "ehp_pct": 0.39,
-"value": 0.029
+"value": 0.034
 }
 },
 "anvil_ev": {
-"value": 0.184,
-"dmg_pct": 2.914,
-"ehp_pct": 1.771
+"value": 0.211,
+"dmg_pct": 2.971,
+"ehp_pct": 1.888
 },
 "best_shard": "shard_p_ms"
 },
@@ -15592,25 +15592,25 @@
 "best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 2.59,
-"ehp_pct": 7.46,
-"value": 0.159
+"dmg_pct": 3.78,
+"ehp_pct": 8.36,
+"value": 0.295
 },
 "2139": {
 "dmg_pct": 9.16,
-"ehp_pct": 3.37,
-"value": 0.508
+"ehp_pct": 3.82,
+"value": 0.56
 },
 "2140": {
-"dmg_pct": -0.34,
-"ehp_pct": -0.79,
-"value": -0.002
+"dmg_pct": 0.8,
+"ehp_pct": 0.43,
+"value": 0.055
 }
 },
 "anvil_ev": {
-"value": 0.221,
-"dmg_pct": 3.72,
-"ehp_pct": 3.377
+"value": 0.272,
+"dmg_pct": 4.232,
+"ehp_pct": 3.67
 },
 "best_shard": "shard_p_ms"
 }
@@ -15728,23 +15728,23 @@
 "2138": {
 "dmg_pct": 3.48,
 "ehp_pct": 17.56,
-"value": 0.55
+"value": 0.475
 },
 "2139": {
 "dmg_pct": 16.23,
 "ehp_pct": 2.79,
-"value": 1.221
+"value": 1.387
 },
 "2140": {
 "dmg_pct": 3.4,
 "ehp_pct": 0.59,
-"value": 0.365
+"value": 0.096
 }
 },
 "anvil_ev": {
-"value": 0.395,
-"dmg_pct": 3.761,
-"ehp_pct": 2.923
+"value": 0.389,
+"dmg_pct": 3.746,
+"ehp_pct": 2.687
 },
 "best_shard": "shard_p_ms"
 },
@@ -15754,25 +15754,25 @@
 "2138": {
 "dmg_pct": 3.92,
 "ehp_pct": 13.73,
-"value": 0.562
+"value": 0.45
 },
 "2139": {
 "dmg_pct": 13.87,
 "ehp_pct": 2.25,
-"value": 1.011
+"value": 1.045
 },
 "2140": {
 "dmg_pct": 1.58,
 "ehp_pct": 0.58,
-"value": 0.293
+"value": 0.005
 }
 },
 "anvil_ev": {
-"value": 0.395,
-"dmg_pct": 3.897,
-"ehp_pct": 2.338
+"value": 0.345,
+"dmg_pct": 3.919,
+"ehp_pct": 2.218
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_p_hsp"
 },
 "15": {
 "best_elixir": 2139,
@@ -15780,23 +15780,23 @@
 "2138": {
 "dmg_pct": 1.72,
 "ehp_pct": 10.34,
-"value": 0.327
+"value": 0.29
 },
 "2139": {
 "dmg_pct": 14.36,
 "ehp_pct": 3.08,
-"value": 1.123
+"value": 1.23
 },
 "2140": {
 "dmg_pct": 1.75,
 "ehp_pct": 0.2,
-"value": 0.274
+"value": 0.031
 }
 },
 "anvil_ev": {
-"value": 0.372,
-"dmg_pct": 3.675,
-"ehp_pct": 1.814
+"value": 0.362,
+"dmg_pct": 3.418,
+"ehp_pct": 1.787
 },
 "best_shard": "shard_p_ms"
 },
@@ -15806,25 +15806,25 @@
 "2138": {
 "dmg_pct": 1.11,
 "ehp_pct": 8.02,
-"value": 0.237
+"value": 0.153
 },
 "2139": {
 "dmg_pct": 11.15,
 "ehp_pct": 2.98,
-"value": 0.837
+"value": 0.993
 },
 "2140": {
 "dmg_pct": 0.93,
 "ehp_pct": 0.02,
-"value": 0.169
+"value": 0.028
 }
 },
 "anvil_ev": {
-"value": 0.309,
-"dmg_pct": 3.295,
-"ehp_pct": 1.955
+"value": 0.319,
+"dmg_pct": 2.946,
+"ehp_pct": 1.699
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_p_hsp"
 }
 },
 "Vi": {
@@ -16152,25 +16152,25 @@
 "2138": {
 "dmg_pct": 10.38,
 "ehp_pct": 16.54,
-"value": 0.738
+"value": 0.865
 },
 "2139": {
 "dmg_pct": 21.52,
 "ehp_pct": 6.18,
-"value": 1.34
+"value": 1.602
 },
 "2140": {
 "dmg_pct": -1.31,
 "ehp_pct": -0.09,
-"value": -0.094
+"value": -0.116
 }
 },
 "anvil_ev": {
-"value": 0.429,
-"dmg_pct": 5.648,
-"ehp_pct": 3.215
+"value": 0.474,
+"dmg_pct": 5.663,
+"ehp_pct": 3.259
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_g_ap"
 },
 "12": {
 "best_elixir": 2139,
@@ -16178,25 +16178,25 @@
 "2138": {
 "dmg_pct": 11.09,
 "ehp_pct": 12.48,
-"value": 0.787
+"value": 0.925
 },
 "2139": {
 "dmg_pct": 19.75,
 "ehp_pct": 7.29,
-"value": 1.333
+"value": 1.587
 },
 "2140": {
 "dmg_pct": 14.91,
 "ehp_pct": 7.7,
-"value": 1.086
+"value": 1.291
 }
 },
 "anvil_ev": {
-"value": 0.652,
-"dmg_pct": 8.283,
-"ehp_pct": 4.388
+"value": 0.74,
+"dmg_pct": 8.317,
+"ehp_pct": 4.519
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_g_might"
 },
 "15": {
 "best_elixir": 2140,
@@ -16204,51 +16204,51 @@
 "2138": {
 "dmg_pct": 10.21,
 "ehp_pct": 9.64,
-"value": 0.693
+"value": 0.806
 },
 "2139": {
 "dmg_pct": 13.5,
 "ehp_pct": 4.5,
-"value": 0.919
+"value": 1.097
 },
 "2140": {
 "dmg_pct": 14.14,
 "ehp_pct": 6.76,
-"value": 1.045
+"value": 1.253
 }
 },
 "anvil_ev": {
-"value": 0.564,
-"dmg_pct": 7.445,
-"ehp_pct": 4.0
+"value": 0.639,
+"dmg_pct": 7.434,
+"ehp_pct": 4.106
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_g_ap"
 },
 "18": {
-"best_elixir": 2138,
+"best_elixir": 2139,
 "elixirs": {
 "2138": {
-"dmg_pct": 14.85,
-"ehp_pct": 9.9,
-"value": 1.112
+"dmg_pct": 11.25,
+"ehp_pct": 7.5,
+"value": 0.942
 },
 "2139": {
-"dmg_pct": 12.9,
-"ehp_pct": 5.87,
-"value": 0.955
+"dmg_pct": 16.63,
+"ehp_pct": 6.82,
+"value": 1.334
 },
 "2140": {
-"dmg_pct": 11.45,
-"ehp_pct": 5.63,
-"value": 0.855
+"dmg_pct": 10.13,
+"ehp_pct": 3.81,
+"value": 0.792
 }
 },
 "anvil_ev": {
-"value": 0.67,
-"dmg_pct": 8.754,
-"ehp_pct": 4.561
+"value": 0.571,
+"dmg_pct": 6.713,
+"ehp_pct": 2.683
 },
-"best_shard": "shard_p_ms"
+"best_shard": "shard_g_might"
 }
 },
 "Volibear": {
@@ -16786,51 +16786,51 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 6.92,
-"ehp_pct": 16.42,
-"value": 0.694
+"dmg_pct": 9.85,
+"ehp_pct": 15.8,
+"value": 1.726
 },
 "2139": {
-"dmg_pct": 5.68,
-"ehp_pct": -0.16,
-"value": 0.669
+"dmg_pct": 9.77,
+"ehp_pct": 0.44,
+"value": 1.502
 },
 "2140": {
-"dmg_pct": 17.72,
-"ehp_pct": 7.6,
-"value": 2.465
+"dmg_pct": 21.35,
+"ehp_pct": 5.46,
+"value": 3.665
 }
 },
 "anvil_ev": {
-"value": 0.949,
-"dmg_pct": 7.046,
-"ehp_pct": 1.238
+"value": 2.021,
+"dmg_pct": 9.995,
+"ehp_pct": 3.181
 },
-"best_shard": "shard_g_ad"
+"best_shard": "shard_g_as"
 },
 "12": {
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 2.29,
-"ehp_pct": 10.37,
-"value": 0.472
+"dmg_pct": 5.53,
+"ehp_pct": 11.06,
+"value": 0.998
 },
 "2139": {
-"dmg_pct": 6.69,
-"ehp_pct": 0.68,
-"value": 0.91
+"dmg_pct": 8.23,
+"ehp_pct": 1.08,
+"value": 1.263
 },
 "2140": {
-"dmg_pct": 28.2,
-"ehp_pct": 7.82,
-"value": 4.25
+"dmg_pct": 21.96,
+"ehp_pct": 6.75,
+"value": 3.703
 }
 },
 "anvil_ev": {
-"value": 1.11,
-"dmg_pct": 7.493,
-"ehp_pct": 1.41
+"value": 1.251,
+"dmg_pct": 7.559,
+"ehp_pct": 1.695
 },
 "best_shard": "shard_g_ad"
 },
@@ -16838,53 +16838,53 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 6.47,
-"ehp_pct": 9.26,
-"value": 1.21
+"dmg_pct": 8.8,
+"ehp_pct": 11.31,
+"value": 1.749
 },
 "2139": {
-"dmg_pct": 3.91,
-"ehp_pct": 1.12,
-"value": 0.65
+"dmg_pct": -4.16,
+"ehp_pct": -1.4,
+"value": -0.988
 },
 "2140": {
-"dmg_pct": 11.36,
-"ehp_pct": 5.88,
-"value": 2.271
+"dmg_pct": 9.5,
+"ehp_pct": 5.18,
+"value": 2.067
 }
 },
 "anvil_ev": {
-"value": 0.624,
-"dmg_pct": 3.653,
-"ehp_pct": 2.306
+"value": 1.215,
+"dmg_pct": 7.069,
+"ehp_pct": 4.191
 },
-"best_shard": "shard_p_hsp"
+"best_shard": "shard_g_might"
 },
 "18": {
-"best_elixir": 2140,
+"best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 9.78,
-"ehp_pct": 10.92,
-"value": 1.814
+"dmg_pct": 5.81,
+"ehp_pct": 8.94,
+"value": 1.088
 },
 "2139": {
-"dmg_pct": 5.54,
-"ehp_pct": 1.84,
-"value": 0.878
+"dmg_pct": -0.22,
+"ehp_pct": -1.54,
+"value": -0.094
 },
 "2140": {
-"dmg_pct": 12.34,
-"ehp_pct": 8.61,
-"value": 2.461
+"dmg_pct": 1.56,
+"ehp_pct": 3.54,
+"value": 0.585
 }
 },
 "anvil_ev": {
-"value": 1.227,
-"dmg_pct": 7.143,
-"ehp_pct": 5.722
+"value": 0.423,
+"dmg_pct": 2.661,
+"ehp_pct": 4.09
 },
-"best_shard": "shard_p_hsp"
+"best_shard": "shard_g_mr"
 }
 },
 "Yone": {
@@ -16995,28 +16995,28 @@
 },
 "Yorick": {
 "9": {
-"best_elixir": 2138,
+"best_elixir": 2139,
 "elixirs": {
 "2138": {
 "dmg_pct": 5.23,
 "ehp_pct": 9.69,
-"value": 1.186
+"value": 1.029
 },
 "2139": {
 "dmg_pct": 5.88,
 "ehp_pct": -0.19,
-"value": 1.166
+"value": 1.06
 },
 "2140": {
 "dmg_pct": 4.44,
 "ehp_pct": 1.5,
-"value": 1.13
+"value": 1.025
 }
 },
 "anvil_ev": {
-"value": 0.772,
-"dmg_pct": 3.076,
-"ehp_pct": 2.241
+"value": 0.675,
+"dmg_pct": 3.061,
+"ehp_pct": 2.165
 },
 "best_shard": "shard_p_ms"
 },
@@ -17024,77 +17024,77 @@
 "best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 8.07,
-"ehp_pct": 6.81,
-"value": 1.778
+"dmg_pct": 5.13,
+"ehp_pct": 7.75,
+"value": 0.988
 },
 "2139": {
-"dmg_pct": 8.64,
-"ehp_pct": 0.29,
-"value": 1.675
+"dmg_pct": 1.08,
+"ehp_pct": -0.21,
+"value": 0.237
 },
 "2140": {
-"dmg_pct": 12.52,
-"ehp_pct": 2.19,
-"value": 2.647
+"dmg_pct": 8.22,
+"ehp_pct": 2.03,
+"value": 1.552
 }
 },
 "anvil_ev": {
-"value": 1.444,
-"dmg_pct": 6.663,
-"ehp_pct": 2.611
+"value": 0.95,
+"dmg_pct": 4.996,
+"ehp_pct": 2.743
 },
-"best_shard": "shard_g_swift"
+"best_shard": "shard_p_ms"
 },
 "15": {
-"best_elixir": 2138,
+"best_elixir": 2140,
 "elixirs": {
 "2138": {
-"dmg_pct": 8.49,
-"ehp_pct": 5.76,
-"value": 1.809
+"dmg_pct": 4.7,
+"ehp_pct": 6.26,
+"value": 0.899
 },
 "2139": {
-"dmg_pct": 3.9,
-"ehp_pct": 0.25,
-"value": 0.778
+"dmg_pct": 0.08,
+"ehp_pct": -0.54,
+"value": 0.009
 },
 "2140": {
-"dmg_pct": 6.0,
-"ehp_pct": 3.2,
-"value": 1.44
+"dmg_pct": 5.98,
+"ehp_pct": 2.85,
+"value": 1.203
 }
 },
 "anvil_ev": {
-"value": 1.261,
-"dmg_pct": 5.752,
-"ehp_pct": 3.041
+"value": 0.748,
+"dmg_pct": 4.065,
+"ehp_pct": 2.937
 },
-"best_shard": "shard_g_swift"
+"best_shard": "shard_p_ms"
 },
 "18": {
 "best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 11.89,
-"ehp_pct": 6.15,
-"value": 2.29
+"dmg_pct": 9.37,
+"ehp_pct": 6.41,
+"value": 1.682
 },
 "2139": {
-"dmg_pct": 2.11,
-"ehp_pct": -0.53,
-"value": 0.327
+"dmg_pct": 5.04,
+"ehp_pct": 0.77,
+"value": 1.013
 },
 "2140": {
-"dmg_pct": 6.95,
-"ehp_pct": 3.99,
-"value": 1.299
+"dmg_pct": 5.72,
+"ehp_pct": 4.16,
+"value": 1.038
 }
 },
 "anvil_ev": {
-"value": 1.474,
-"dmg_pct": 7.577,
-"ehp_pct": 3.321
+"value": 1.368,
+"dmg_pct": 7.666,
+"ehp_pct": 3.741
 },
 "best_shard": "shard_p_hp"
 }
@@ -17424,23 +17424,23 @@
 "2138": {
 "dmg_pct": 6.85,
 "ehp_pct": 11.01,
-"value": 0.847
+"value": 0.568
 },
 "2139": {
 "dmg_pct": 11.51,
 "ehp_pct": 0.11,
-"value": 1.073
+"value": 0.911
 },
 "2140": {
 "dmg_pct": 1.31,
 "ehp_pct": 0.7,
-"value": 0.159
+"value": 0.129
 }
 },
 "anvil_ev": {
-"value": 0.734,
-"dmg_pct": 5.981,
-"ehp_pct": 2.582
+"value": 0.613,
+"dmg_pct": 5.991,
+"ehp_pct": 2.498
 },
 "best_shard": "shard_g_ah"
 },
@@ -17450,23 +17450,23 @@
 "2138": {
 "dmg_pct": 7.13,
 "ehp_pct": 9.32,
-"value": 0.847
+"value": 0.593
 },
 "2139": {
 "dmg_pct": 10.63,
 "ehp_pct": 0.37,
-"value": 1.056
+"value": 0.908
 },
 "2140": {
 "dmg_pct": 3.45,
 "ehp_pct": 1.38,
-"value": 0.374
+"value": 0.303
 }
 },
 "anvil_ev": {
-"value": 0.813,
-"dmg_pct": 6.746,
-"ehp_pct": 3.37
+"value": 0.673,
+"dmg_pct": 6.662,
+"ehp_pct": 3.103
 },
 "best_shard": "shard_g_ah"
 },
@@ -17476,23 +17476,23 @@
 "2138": {
 "dmg_pct": 9.59,
 "ehp_pct": 7.29,
-"value": 1.107
+"value": 0.86
 },
 "2139": {
 "dmg_pct": 7.81,
 "ehp_pct": -1.6,
-"value": 0.804
+"value": 0.735
 },
 "2140": {
 "dmg_pct": 1.48,
 "ehp_pct": -0.9,
-"value": 0.148
+"value": 0.15
 }
 },
 "anvil_ev": {
-"value": 0.813,
-"dmg_pct": 7.082,
-"ehp_pct": 2.816
+"value": 0.68,
+"dmg_pct": 6.878,
+"ehp_pct": 2.375
 },
 "best_shard": "shard_g_ah"
 },
@@ -17500,25 +17500,25 @@
 "best_elixir": 2138,
 "elixirs": {
 "2138": {
-"dmg_pct": 10.03,
-"ehp_pct": 6.82,
-"value": 1.128
+"dmg_pct": 6.1,
+"ehp_pct": 6.03,
+"value": 0.478
 },
 "2139": {
-"dmg_pct": 8.14,
-"ehp_pct": 0.9,
-"value": 0.815
+"dmg_pct": 4.78,
+"ehp_pct": 0.55,
+"value": 0.351
 },
 "2140": {
-"dmg_pct": 3.13,
-"ehp_pct": 0.48,
-"value": 0.339
+"dmg_pct": 3.03,
+"ehp_pct": 1.63,
+"value": 0.234
 }
 },
 "anvil_ev": {
-"value": 0.8,
-"dmg_pct": 6.92,
-"ehp_pct": 2.545
+"value": 0.46,
+"dmg_pct": 5.197,
+"ehp_pct": 2.552
 },
 "best_shard": "shard_g_ah"
 }
