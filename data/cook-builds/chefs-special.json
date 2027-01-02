@@ -1,627 +1,627 @@
 {
-  "id": "lux-prismatic-barrier-to-entry",
-  "title": "Prismatic Barrier to Entry",
-  "champion": "Lux",
-  "champion_name": "Lux",
-  "chef": "2026-12-25",
-  "why": "Lux puts the laser away and becomes a walking toy that runs on teammates: Prismatic Barrier blesses her allies, their hits charge a giant shockwave, and her own armor decides how much Health it deletes.",
-  "play": "Max W, and take Overloaded only when it lands on Prismatic Barrier. Stand in the middle of your team and throw the wand, cast Light Binding, throw it again, cast Lucent Singularity, throw it again. Save it for real fights: nonstop casting empties your mana in about 20 seconds.",
+  "id": "sion-glory-in-death-benefits",
+  "title": "Glory in Death Benefits",
+  "champion": "Sion",
+  "champion_name": "Sion",
+  "chef": "2027-01-01",
+  "why": "Sion buys nothing to stay alive: the whole build is for Glory in Death, where every hit heals him, so the harder he swings, the longer he keeps fighting as a corpse.",
+  "play": "Ride Unstoppable Onslaught into their back line and die there on purpose. When he gets up, press any ability for a burst of Move Speed, use Stridebreaker, and stay on one target so the burn and the third hits keep stacking.",
   "items": [
-    "Jak'Sho, The Protean",
-    "Frozen Heart",
-    "Randuin's Omen",
-    "Force of Nature",
-    "Kaenic Rookern",
-    "Locket of the Iron Solari"
+    "Blade of The Ruined King",
+    "Kraken Slayer",
+    "Bloodthirster",
+    "Black Cleaver",
+    "Stridebreaker",
+    "Boots of Swiftness"
   ],
   "core": 4,
-  "tagline": "Lux in full plate armor, powered entirely by her teammates",
+  "tagline": "Six items and four augments for the part of the fight where he's already dead",
   "how": [
     [
-      "Prismatic Barrier",
-      "The wand shields every ally it passes on the way out and again on the way back, so one good throw blesses everybody for 8 seconds."
+      "Glory in Death",
+      "After dying, Sion gets back up at full Health with 1.75 Attack Speed, 100% Life Steal and 10% of the target's max Health added to every hit. His Health drains faster and faster, and only Life Steal and Omnivamp can refill it."
     ],
     [
       "Augments",
-      "Empowered By The Faithful fires a shockwave once blessed allies have hit enemy champions 50 times, and it executes anyone left below a quarter of her Heal and Shield Power. Protein Shake pays 35% of that power per 100 bonus Armor or Magic Resist. Overloaded on Prismatic Barrier resets it whenever she casts another ability, so Windspeaker's Blessing keeps its bonus Armor and Magic Resist on her almost nonstop."
+      "Dual Wield follows each hit with a bolt for 40% of its damage, Third Times the Harm adds 6% of the target's max Health as true damage every third hit, about every 1.7 seconds, and Firebrand stacks a burn that never caps. Goredrink's Omnivamp turns the burn and the true damage into Health too."
     ],
     [
       "Items",
-      "Six tank items, no Ability Power and no boots. Once Jak'Sho, The Protean and Force of Nature are fully going with Windspeaker's Blessing up, the shockwave executes below about 75% Health. Frozen Heart brings the mana for all those throws, and Locket of the Iron Solari shields the team too."
+      "His Attack Speed is locked while he's dead, so the items buy damage per hit. Blade of The Ruined King, Kraken Slayer and Bloodthirster hit harder, Black Cleaver cuts Armor so each hit heals more, and Stridebreaker's slow still works from beyond the grave."
     ]
   ],
-  "champion_icon": "/embed/fun/cook-builds/icons/champions/99.png",
+  "champion_icon": "/embed/fun/cook-builds/icons/champions/14.png",
   "augments": [
     {
-      "name": "Empowered By The Faithful",
+      "name": "Dual Wield",
       "rarity": "Prismatic",
       "core": true,
-      "text": "Healing or Shielding allies blesses them, causing their damage to fill you with devotion. When you have enough devotion, unleash a shockwave dealing magic damage and executes low health enemies.",
-      "icon": "/embed/fun/cook-builds/icons/augments/empowered-by-the-faithful.png",
-      "id": 2004
+      "text": "When you Attack, fire a bolt that deals 40% damage and applies your On-Hit effects at 40% effectiveness. Gain 10% total Attack Speed.",
+      "icon": "/embed/fun/cook-builds/icons/augments/dual-wield.png",
+      "id": 1225
     },
     {
-      "name": "Protein Shake",
+      "name": "Third Times the Harm",
       "rarity": "Prismatic",
       "core": true,
-      "text": "Gain 25% Heal and Shield Power, plus 35% for every 100 bonus Armor or Magic Resist.",
-      "icon": "/embed/fun/cook-builds/icons/augments/protein-shake.png",
-      "id": 1324
+      "text": "Every third consecutive Attack against an enemy champion deals true damage and permanently increases the damage dealt by this effect.",
+      "icon": "/embed/fun/cook-builds/icons/augments/third-times-the-harm.png",
+      "id": 3016
     },
     {
-      "name": "Windspeaker's Blessing",
-      "rarity": "Prismatic",
+      "name": "Firebrand",
+      "rarity": "Gold",
       "core": true,
-      "text": "Your Healing and Shielding also increases the target's Armor and Magic Resist by 30 to 60 for 3 seconds.",
-      "icon": "/embed/fun/cook-builds/icons/augments/windspeaker-s-blessing.png",
-      "id": 1095
+      "text": "Your Attacks also Burn enemies, dealing 0.4% max Health magic damage per second over 5 seconds. This Burn stacks infinitely.",
+      "icon": "/embed/fun/cook-builds/icons/augments/firebrand.png",
+      "id": 1036
     },
     {
-      "name": "Overloaded",
-      "rarity": "Prismatic",
+      "name": "Goredrink",
+      "rarity": "Silver",
       "core": true,
-      "text": "Using another Ability resets the cooldown of the chosen ability.",
-      "icon": "/embed/fun/cook-builds/icons/augments/overloaded.png",
-      "id": 2123
+      "text": "Gain 15% Omnivamp.",
+      "icon": "/embed/fun/cook-builds/icons/augments/goredrink.png",
+      "id": 1138
     }
   ],
   "href": "/kitchen#chefs-special",
   "archive_href": "/kitchen#chef-archive",
-  "share_href": "/kitchen/2026-12-25",
-  "share_image": "/embed/fun/cook-builds/share/lux-prismatic-barrier-to-entry.png",
+  "share_href": "/kitchen/2027-01-01",
+  "share_image": "/embed/fun/cook-builds/share/sion-glory-in-death-benefits.png",
   "item_ids": [
-    6665,
-    3110,
-    3143,
-    4401,
-    2504,
-    3190
+    3153,
+    6672,
+    3072,
+    3071,
+    6631,
+    3009
   ],
   "i18n": {
     "ar": {
-      "title": "الحاجز الموشوري أمام دخول السوق",
-      "why": "تضع لكس الليزر جانبًا وتصبح لعبة متنقلة تعمل بزملاء الفريق: الحاجز الموشوري يبارك حلفاءها، وضرباتهم تشحن موجة صدمة عملاقة، ودرعها هي يحدد كم من الصحة ستمحو.",
-      "play": "ارفع W إلى الحد الأقصى، ولا تأخذ «الحمل الزائد» إلا إذا جاء على «الحاجز الموشوري». قف وسط فريقك وارمِ العصا، استخدم «غلاف الضوء»، ارمها مجددًا، استخدم «نقطة التفرد المشرقة»، ارمها مجددًا. احتفظ بذلك للمعارك الحقيقية: الاستخدام المتواصل يفرغ المانا خلال 20 ثانية تقريبًا.",
-      "tagline": "لكس بدرع كامل، وطاقتها كلها من زملائها",
+      "title": "مزايا المجد في الموت",
+      "why": "لا يشتري سايون شيئًا ليبقى حيًا: البنية كلها من أجل المجد في الموت، حيث تشفيه كل ضربة، فكلما ضرب أقوى طال قتاله وهو جثة.",
+      "play": "اركب الانقضاض الذي لا يصد إلى خطهم الخلفي ومت هناك عمدًا. عندما ينهض، اضغط أي قدرة للحصول على دفعة سرعة حركة، واستخدم معيق الخطوات، وابقَ على هدف واحد ليستمر تراكم الحرق والضربات الثالثة.",
+      "tagline": "ستة عناصر وأربعة تعزيزات لجزء القتال الذي يكون فيه ميتًا أصلًا",
       "how": [
         [
-          "الحاجز الموشوري",
-          "تمنح العصا درعًا واقيًا لكل حليف تمر به في الذهاب ومرة أخرى في العودة، فرمية واحدة جيدة تبارك الجميع لمدة 8 ثوانٍ."
+          "المجد في الموت",
+          "بعد موته ينهض سايون بكامل صحته مع 1.75 سرعة هجوم و100% سرقة حياة، وتضيف كل ضربة 10% من أقصى صحة الهدف. تنزف صحته أسرع فأسرع، ولا يعيد ملأها إلا سرقة الحياة والامتصاص الشامل."
         ],
         [
           "التعزيزات",
-          "«بركة الأوفياء» تطلق موجة صدمة بعد أن يصيب الحلفاء المباركون أبطال العدو 50 مرة، وتُعدم كل من تبقى تحت ربع قوة العلاج والدروع لديها. يمنح «مشروب البروتين» 35% من هذه القوة لكل 100 من الدرع الإضافي أو مقاومة السحر الإضافية. يعيد «الحمل الزائد» على «الحاجز الموشوري» ضبط فترة انتظارها كلما استخدمت قدرة أخرى، فيبقي «بركة مناجي الرياح» الدرع الإضافي ومقاومة السحر الإضافية عليها بلا توقف تقريبًا."
+          "ثنائي القبضة يتبع كل ضربة بسهم يلحق 40% من ضررها، والثالثة ثابتة ومؤذية يضيف 6% من أقصى صحة الهدف كضرر حقيقي كل ثالث ضربة، أي كل 1.7 ثانية تقريبًا، والجمرة يراكم حرقًا بلا حد أقصى. والامتصاص الشامل من شرب الدماء يحوّل الحرق والضرر الحقيقي إلى صحة أيضًا."
         ],
         [
           "العتاد",
-          "ستة عناصر دبابة، بلا قوة قدرات وبلا حذاء. حين يعمل «جاكشو، المتلون» و«قوة الطبيعة» بكامل طاقتهما ويكون «بركة مناجي الرياح» مفعّلًا، تُعدم موجة الصدمة من هم تحت 75% تقريبًا من الصحة. «القلب المتجمد» يوفر المانا لكل هذه الرميات، و«قلادة سولاري الحديدي» تحمي الفريق أيضًا."
+          "سرعة هجومه ثابتة وهو ميت، لذلك تشتري العناصر ضررًا لكل ضربة. نصل الملك المحطَم وقاتل الكراكن والمتعطش للدماء تجعل الضربات أقوى، والساطور الأسود يقلل الدرع فتشفيه كل ضربة أكثر، وإبطاء معيق الخطوات يعمل حتى من وراء القبر."
         ]
       ],
       "augments": [
-        "علاج الحلفاء أو منحهم دروعًا يباركهم، فيملؤك ضررهم بالتفاني. عندما يكفي تفانيك، تطلق موجة صدمة تُلحق ضررًا سحريًا وتُجهز على الأعداء منخفضي الصحة.",
-        "اكسب 25% من قوة العلاج والدروع، إضافة إلى 35% لكل 100 من الدرع الإضافي أو مقاومة السحر الإضافية.",
-        "علاجك ودروعك الواقية تزيد أيضًا درع الهدف ومقاومته للسحر بمقدار 30 إلى 60 لمدة 3 ثوانٍ.",
-        "استخدام قدرة أخرى يعيد ضبط فترة تبريد القدرة المختارة."
+        "عند الهجوم، تطلق سهمًا يُلحق 40% من الضرر ويطبق تأثيرات الضربة لديك بفعالية 40%. اكتسب 10% من سرعة الهجوم الإجمالية.",
+        "كل ثالث هجوم متتالٍ ضد بطل عدو يلحق ضررًا حقيقيًا ويزيد ضرر هذا التأثير بشكل دائم.",
+        "تحرق هجماتك الأعداء أيضًا، فتلحق ضررًا سحريًا يعادل 0.4% من أقصى صحتهم كل ثانية لمدة 5 ثوانٍ. يتراكم هذا الحرق بلا حدود.",
+        "تحصل على 15% امتصاص شامل."
       ]
     },
     "cs": {
-      "title": "Světlolomná bariéra vstupu na trh",
-      "why": "Lux odloží laser a stane se chodící hračkou na spoluhráče: Světlolomná bariéra žehná spojencům, jejich zásahy nabíjejí obří rázovou vlnu a její vlastní zbroj rozhoduje, kolik zdraví ta vlna smaže.",
-      "play": "Maxuj W a ber Naprosté přesycení jen tehdy, když padne na Světlolomná bariéra. Stůj uprostřed týmu a hoď hůlku, sešli Světelné pouto, hoď ji znovu, sešli Svítivá singularita, hoď ji znovu. Šetři si to na opravdové bitky: sesílání bez přestávky ti vyprázdní manu asi za 20 sekund.",
-      "tagline": "Lux v plné plátové zbroji, poháněná výhradně spoluhráči",
+      "title": "Slavná smrt s příspěvkem na pohřeb",
+      "why": "Sion nekupuje nic, aby přežil: celý build je pro pasivku Slavná smrt, při které ho léčí každý zásah, takže čím víc mlátí, tím déle bojuje jako mrtvola.",
+      "play": "Vjeď jim do zadní řady (Nezastavitelný masakr) a schválně tam umři. Až vstane, zmáčkni libovolnou schopnost pro nával rychlosti pohybu, použij Krokolam a drž se jednoho cíle, ať se hoření i třetí zásahy dál vrství.",
+      "tagline": "Šest předmětů a čtyři augmenty na tu část boje, kdy už je mrtvý",
       "how": [
         [
-          "Světlolomná bariéra",
-          "Hůlka dá štít každému spojenci, kterým proletí, a cestou zpátky ještě jednou, takže jeden dobrý hod požehná všem na 8 sekund."
+          "Slavná smrt",
+          "Po smrti Sion vstane s plným zdravím, rychlostí útoku 1,75, 100 % vysávání života a každý zásah přidá 10 % maximálního zdraví cíle. Zdraví mu ubývá čím dál rychleji a doplní ho jen vysávání života a všestranné vysávání."
         ],
         [
           "Augmenty",
-          "Posílení věrnými vyšle rázovou vlnu, jakmile požehnaní spojenci zasáhnou nepřátelské šampiony 50krát, a popraví každého, kdo má méně zdraví než čtvrtinu její síly léčení a štítů. Proteinový koktejl dává 35 % této síly za každých 100 bonusové zbroje nebo magické odolnosti. Naprosté přesycení na schopnosti Světlolomná bariéra vynuluje její přebíjení, kdykoli sešle jinou schopnost, takže Požehnání zaříkávače větru jí drží bonusovou zbroj a magickou odolnost skoro bez přestávky."
+          "Dvojice zbraní pošle za každým zásahem střelu za 40 % jeho poškození, Do třetice všeho zlého přidá každým třetím zásahem, zhruba každých 1,7 sekundy, 6 % maximálního zdraví cíle jako pravé poškození a Ohnivý cejch vrství hoření bez limitu. Všestranné vysávání z augmentu Krvavá lázeň mění na zdraví i hoření a pravé poškození."
         ],
         [
           "Předměty",
-          "Šest tankovských předmětů, žádná síla schopností a žádné boty. Jakmile Proměnlivý Jak'Sho a Síla přírody jedou naplno a Požehnání zaříkávače větru je aktivní, vlna popravuje pod zhruba 75 % zdraví. Ledové srdce dodá manu na všechny ty hody a Medailónek železných Solari dá štít i týmu."
+          "Po smrti má pevnou rychlost útoku, takže předměty kupují poškození na zásah. Čepel Padlého krále, Zabiják krakenů a Krvežíznivec dávají větší rány, Černá sekera snižuje brnění, takže každý zásah víc léčí, a zpomalení z předmětu Krokolam funguje i ze záhrobí."
         ]
       ],
       "augments": [
-        "Léčení nebo štíty na spojence jim požehnají a jejich poškození tě plní oddaností. Když máš dost oddanosti, vypustíš rázovou vlnu, která způsobí magické poškození a popraví nepřátele s nízkým zdravím.",
-        "Získáš 25 % síly léčení a štítů a dalších 35 % za každých 100 bonusové zbroje nebo magické odolnosti.",
-        "Tvoje léčení a štíty také na 3 sekundy zvýší zbroj a magickou odolnost cíle o 30 až 60.",
-        "Použití jiné schopnosti resetuje přebíjecí dobu zvolené schopnosti."
+        "Když zaútočíš, vystřelíš šíp, který způsobí 40 % poškození a aplikuje tvé efekty při zásahu se 40% účinností. Získáš 10 % celkové rychlosti útoku.",
+        "Každý třetí útok po sobě proti nepřátelskému šampionovi způsobí pravé poškození a trvale zvýší poškození tohoto efektu.",
+        "Tvé útoky navíc zapalují nepřátele a způsobují jim magické poškození ve výši 0,4 % maximálního zdraví za sekundu po dobu 5 sekund. Toto hoření se kumuluje donekonečna.",
+        "Získáš 15 % všestranného vysávání."
       ]
     },
     "de": {
-      "title": "Prismatische Markteintrittsbarriere",
-      "why": "Lux räumt den Laser weg und wird zum laufenden Spielzeug, das mit Teamkameraden betrieben wird: Prismatische Barriere segnet ihre Verbündeten, deren Treffer laden eine riesige Schockwelle auf, und ihre eigene Rüstung bestimmt, wie viel Leben die löscht.",
-      "play": "Maximiere W und nimm „Überladen“ nur, wenn es auf Prismatische Barriere landet. Stell dich mitten in dein Team und wirf den Stab, setz Lichtfessel ein, wirf ihn wieder, setz Schillernde Singularität ein, wirf ihn wieder. Heb dir das für echte Kämpfe auf: Dauerzaubern leert dein Mana in etwa 20 Sekunden.",
-      "tagline": "Lux in voller Plattenrüstung, komplett betrieben von ihren Teamkameraden",
+      "title": "Ruhm im Todesfall-Leistungen",
+      "why": "Sion kauft nichts, um am Leben zu bleiben: Der ganze Build ist für „Ruhm im Tode“, wo ihn jeder Treffer heilt. Je härter er zuschlägt, desto länger kämpft er als Leiche weiter.",
+      "play": "Reite mit „Unaufhaltbarer Ansturm“ in ihre hintere Reihe und stirb dort mit Absicht. Wenn er aufsteht, drück eine beliebige Fähigkeit für einen Schub Lauftempo, benutze Schikane und bleib an einem Ziel, damit Brand und dritte Treffer weiter stapeln.",
+      "tagline": "Sechs Gegenstände und vier Augments für den Teil des Kampfes, in dem er schon tot ist",
       "how": [
         [
-          "Prismatische Barriere",
-          "Der Stab schildet jeden Verbündeten, den er auf dem Hinweg berührt, und auf dem Rückweg gleich noch mal, also segnet ein guter Wurf alle für 8 Sekunden."
+          "Ruhm im Tode",
+          "Nach seinem Tod steht Sion mit vollem Leben, 1,75 Angriffstempo und 100 % Lebensraub wieder auf, und jeder Treffer verursacht zusätzlich 10 % des maximalen Lebens des Ziels. Sein Leben schwindet immer schneller und nur Lebensraub und Omnivampirismus füllen es auf."
         ],
         [
           "Augments",
-          "„Verstärkt durch die Gläubigen“ feuert eine Schockwelle ab, sobald gesegnete Verbündete gegnerische Champions 50-mal getroffen haben, und richtet jeden hin, der unter einem Viertel ihrer Heil- und Schildstärke liegt. „Protein-Shake“ zahlt 35 % davon pro 100 zusätzlicher Rüstung oder Magieresistenz. „Überladen“ auf Prismatische Barriere setzt die Abklingzeit zurück, sobald sie eine andere Fähigkeit einsetzt, also hält „Segen des Windflüsterers“ ihre zusätzliche Rüstung und Magieresistenz fast pausenlos aktiv."
+          "„Dauerfeuer“ schickt jedem Treffer ein Geschoss mit 40 % seines Schadens hinterher, „Aller bösen Dinge sind drei“ verursacht bei jedem dritten Treffer, also etwa alle 1,7 Sekunden, 6 % des maximalen Lebens des Ziels als absoluten Schaden, und „Feuerbrand“ stapelt einen Brand ohne Obergrenze. Der Omnivampirismus von „Blutgierig“ macht auch aus Brand und absolutem Schaden Leben."
         ],
         [
           "Gegenstände",
-          "Sechs Tank-Gegenstände, keine Fähigkeitsstärke und keine Stiefel. Sobald Jak'Sho, der Proteaner und Naturgewalt voll laufen und „Segen des Windflüsterers“ aktiv ist, richtet die Schockwelle unter etwa 75 % Leben hin. Gefrorenes Herz bringt das Mana für all die Würfe, und Amulett der eisernen Solari schildet auch noch das Team."
+          "Sein Angriffstempo ist im Tod festgelegt, also kaufen die Gegenstände Schaden pro Treffer. Klinge des gestürzten Königs, Krakenbezwinger und Blutdürster schlagen härter zu, Schwarzes Beil senkt die Rüstung, damit jeder Treffer mehr heilt, und die Verlangsamung von Schikane wirkt auch noch aus dem Jenseits."
         ]
       ],
       "augments": [
-        "Verbündete zu heilen oder abzuschirmen segnet sie, wodurch ihr Schaden dich mit Hingabe füllt. Hast du genug Hingabe, entfesselst du eine Schockwelle, die magischen Schaden verursacht und Gegner mit wenig Leben exekutiert.",
-        "Erhalte 25 % Heil- und Schildstärke plus 35 % pro 100 zusätzlicher Rüstung oder Magieresistenz.",
-        "Deine Heilungen und Schilde erhöhen außerdem 3 Sekunden lang Rüstung und Magieresistenz des Ziels um 30 bis 60.",
-        "Der Einsatz einer anderen Fähigkeit setzt die Abklingzeit der gewählten Fähigkeit zurück."
+        "Wenn du angreifst, feuerst du einen Bolzen ab, der 40 % Schaden verursacht und deine Treffereffekte mit 40 % Wirksamkeit anwendet. Du erhältst 10 % Gesamtangriffstempo.",
+        "Jeder dritte aufeinanderfolgende Angriff gegen einen gegnerischen Champion verursacht absoluten Schaden und erhöht den Schaden dieses Effekts dauerhaft.",
+        "Deine Angriffe verbrennen Gegner zusätzlich und verursachen 5 Sek. lang pro Sekunde magischen Schaden in Höhe von 0,4 % ihres maximalen Lebens. Dieser Brand ist unendlich stapelbar.",
+        "Du erhältst 15 % Omnivampirismus."
       ]
     },
     "el": {
-      "title": "Πρισματικό Φράγμα Εισόδου στην Αγορά",
-      "why": "Η Λουξ αφήνει το λέιζερ και γίνεται ένα παιχνίδι που περπατάει και δουλεύει με συμπαίκτες: η ικανότητα «Πρισματικό Φράγμα» ευλογεί τους συμμάχους, τα χτυπήματά τους φορτίζουν ένα τεράστιο ωστικό κύμα και η δική της Πανοπλία αποφασίζει πόση Ζωή θα σβήσει.",
-      "play": "Μεγιστοποίησε το W και πάρε το «Υπέρταση» μόνο αν πέσει στο «Πρισματικό Φράγμα». Στάσου στη μέση της ομάδας και πέτα το ραβδί, ρίξε «Δεσμά Φωτός», ξαναπέτα το, ρίξε «Λαμπρό Σημείο», ξαναπέτα το. Κράτα το για τις αληθινές μάχες: αν ρίχνεις ασταμάτητα, το μάνα σου τελειώνει σε περίπου 20 δευτερόλεπτα.",
-      "tagline": "Η Λουξ με πλήρη πανοπλία, τροφοδοτείται αποκλειστικά από τους συμπαίκτες της",
+      "title": "Δόξα μετά Θάνατον και Εφάπαξ",
+      "why": "Ο Σάιον δεν αγοράζει τίποτα για να μείνει ζωντανός: όλο το build είναι για το «Δόξα μετά Θάνατον», όπου κάθε χτύπημα τον θεραπεύει, οπότε όσο πιο δυνατά χτυπά, τόσο περισσότερο πολεμά ως πτώμα.",
+      "play": "Κάνε «Ασταμάτητη Έφοδος» ως την πίσω γραμμή τους και πέθανε εκεί επίτηδες. Όταν σηκωθεί, πάτα οποιαδήποτε ικανότητα για μια έκρηξη Ταχύτητας Κίνησης, χρησιμοποίησε Δρασκελοθραύστης και μείνε σε έναν στόχο για να στοιβάζονται το κάψιμο και τα τρίτα χτυπήματα.",
+      "tagline": "Έξι αντικείμενα και τέσσερις ενισχύσεις για το κομμάτι της μάχης όπου είναι ήδη νεκρός",
       "how": [
         [
-          "Πρισματικό Φράγμα",
-          "Το ραβδί δίνει ασπίδα σε κάθε σύμμαχο που διαπερνά στον πηγαιμό και άλλη μία στον γυρισμό, άρα μία καλή βολή ευλογεί τους πάντες για 8 δευτερόλεπτα."
+          "Δόξα μετά Θάνατον",
+          "Αφού πεθάνει, ο Σάιον σηκώνεται με γεμάτη Ζωή, 1,75 Ταχύτητα Επίθεσης, 100% Κλοπή Ζωής και κάθε χτύπημα προσθέτει το 10% της μέγιστης Ζωής του στόχου. Η Ζωή του αδειάζει όλο και πιο γρήγορα και μόνο η Κλοπή Ζωής και η Ολοκληρωτική Ρουφήξη τη γεμίζουν."
         ],
         [
           "Ενισχύσεις",
-          "Το «Αντλώντας Δύναμη από τους Πιστούς» εξαπολύει ωστικό κύμα μόλις οι ευλογημένοι σύμμαχοι χτυπήσουν αντίπαλους Ήρωες 50 φορές και εκτελεί όποιον έχει μείνει κάτω από το ένα τέταρτο της Δύναμης Θεραπείας και Ασπίδας της. Το «Πρωτεϊνούχο Ρόφημα» δίνει 35% αυτής της δύναμης για κάθε 100 μπόνους Πανοπλία ή Αντίσταση Μαγείας. Το «Υπέρταση» στην ικανότητα «Πρισματικό Φράγμα» μηδενίζει την επαναφόρτισή της κάθε φορά που χρησιμοποιεί άλλη ικανότητα, οπότε το «Ευλογία του Γητευτή των Ανέμων» τής κρατά την μπόνους Πανοπλία και Αντίσταση Μαγείας σχεδόν ασταμάτητα."
+          "Το «Δύο Όπλα» στέλνει μετά από κάθε χτύπημα ένα βέλος με το 40% της ζημιάς του, το «Τρίτη και Φαρμακερή» προσθέτει το 6% της μέγιστης Ζωής του στόχου ως πραγματική ζημιά σε κάθε τρίτο χτύπημα, περίπου κάθε 1,7 δευτερόλεπτα, και το «Πυροσφράγισμα» στοιβάζει κάψιμο χωρίς όριο. Η Ολοκληρωτική Ρουφήξη από το «Αιμοπότης» κάνει Ζωή και το κάψιμο και την πραγματική ζημιά."
         ],
         [
           "Αντικείμενα",
-          "Έξι αντικείμενα για τανκ, μηδέν Δύναμη Ικανοτήτων και καθόλου μπότες. Όταν τα «Τζακ'Σο, Ο Πολυμορφικός» και «Δύναμη της Φύσης» δουλεύουν στο φουλ και το «Ευλογία του Γητευτή των Ανέμων» είναι ενεργό, το κύμα εκτελεί κάτω από περίπου 75% Ζωή. Το «Παγωμένη Καρδιά» φέρνει το μάνα για τόσες βολές, και το «Έμβλημα των Σιδηρών Σολάρι» δίνει ασπίδα και στην ομάδα."
+          "Η Ταχύτητα Επίθεσής του είναι κλειδωμένη όσο είναι νεκρός, οπότε τα αντικείμενα αγοράζουν ζημιά ανά χτύπημα. Λεπίδα του Έκπτωτου Βασιλιά, Σφαγέας Κράκεν και Αιμοδιψής χτυπούν πιο δυνατά, Μαύρος Θεριστής μειώνει τη Θωράκιση ώστε κάθε χτύπημα να θεραπεύει περισσότερο, και η επιβράδυνση από Δρασκελοθραύστης δουλεύει και από τον τάφο."
         ]
       ],
       "augments": [
-        "Η θεραπεία ή η ασπίδα σε συμμάχους τους ευλογεί, και η ζημιά τους σε γεμίζει αφοσίωση. Όταν έχεις αρκετή αφοσίωση, απελευθερώνεις ένα ωστικό κύμα που προκαλεί μαγική ζημιά και εκτελεί εχθρούς με χαμηλή Ζωή.",
-        "Παίρνεις 25% Δύναμη Θεραπείας και Ασπίδας, συν 35% για κάθε 100 μπόνους Πανοπλία ή Αντίσταση Μαγείας.",
-        "Οι θεραπείες και οι ασπίδες σου αυξάνουν επίσης την Πανοπλία και την Αντίσταση Μαγείας του στόχου κατά 30 έως 60 για 3 δευτερόλεπτα.",
-        "Η χρήση άλλης Ικανότητας επαναφέρει τον χρόνο επαναφόρτισης της επιλεγμένης ικανότητας."
+        "Όταν επιτίθεσαι, εκτοξεύεις ένα βλήμα που προκαλεί 40% ζημιά και εφαρμόζει τα εφέ πρόσκρουσής σου με 40% αποτελεσματικότητα. Αποκτάς 10% συνολική Ταχύτητα Επίθεσης.",
+        "Κάθε τρίτη συνεχόμενη Επίθεση εναντίον ενός εχθρικού Ήρωα προκαλεί πραγματική ζημιά και αυξάνει μόνιμα τη ζημιά αυτού του εφέ.",
+        "Οι Επιθέσεις σας καίνε επίσης τους εχθρούς, προκαλώντας μαγική ζημιά ίση με το 0,4% της μέγιστης Ζωής τους ανά δευτερόλεπτο για 5 δευτερόλεπτα. Αυτό το Κάψιμο αθροίζεται απεριόριστα.",
+        "Κερδίζεις 15% Ολοκληρωτική Ρουφήξη."
       ]
     },
     "es-MX": {
-      "title": "Barrera Prismática de Entrada",
-      "why": "Lux guarda el láser y se vuelve un juguete andante que funciona con compañeros: Barrera Prismática bendice a sus aliados, sus golpes cargan una onda expansiva gigante y su propia armadura decide cuánta vida borra.",
-      "play": "Sube la W al máximo y toma Sobrecargado solo si cae en Barrera Prismática. Quédate en medio de tu equipo y lanza la varita, usa Hechizo Luminoso, lánzala otra vez, usa Singularidad Brillante, lánzala otra vez. Guárdalo para las peleas de verdad: lanzar sin parar te vacía el maná en unos 20 segundos.",
-      "tagline": "Lux con armadura completa, alimentada solo por sus compañeros",
+      "title": "Gloria en la Muerte con Prestaciones",
+      "why": "Sion no compra nada para seguir vivo: toda la build es para Gloria en la Muerte, donde cada golpe lo cura, así que mientras más fuerte pega, más tiempo sigue peleando como cadáver.",
+      "play": "Usa Embestida Imparable hasta su línea trasera y muere ahí a propósito. Cuando se levante, presiona cualquier habilidad para un impulso de velocidad de movimiento, usa Rompeavances y quédate con un solo objetivo para que la quemadura y los terceros golpes se sigan acumulando.",
+      "tagline": "Seis objetos y cuatro aumentos para la parte de la pelea en la que ya está muerto",
       "how": [
         [
-          "Barrera Prismática",
-          "La varita le da un escudo a cada aliado que atraviesa de ida y otra vez de regreso, así que un buen lanzamiento bendice a todos durante 8 segundos."
+          "Gloria en la Muerte",
+          "Al morir, Sion se levanta con la vida llena, 1.75 de velocidad de ataque, 100% de robo de vida y cada golpe suma el 10% de la vida máxima del objetivo. Su vida se drena cada vez más rápido, y solo el robo de vida y el omnivampirismo la rellenan."
         ],
         [
           "Aumentos",
-          "Poder de los Seguidores lanza una onda expansiva cuando los aliados bendecidos golpearon 50 veces a campeones enemigos, y ejecuta a quien quede por debajo de un cuarto de su poder de curación y escudo. Batido de Proteínas da 35% de ese poder por cada 100 de armadura o resistencia mágica adicional. Sobrecargado en Barrera Prismática reinicia su enfriamiento cada vez que lanza otra habilidad, así que Bendición del Portavientos le mantiene la armadura y la resistencia mágica adicionales casi sin pausa."
+          "Doble Empuñadura lanza tras cada golpe un proyectil con el 40% de su daño, La Tercera es la Vencida agrega el 6% de la vida máxima del objetivo como daño verdadero cada tercer golpe, más o menos cada 1.7 segundos, y Espada de Fuego acumula una quemadura sin límite. El omnivampirismo de Beber Sangre también convierte en vida la quemadura y el daño verdadero."
         ],
         [
           "Objetos",
-          "Seis objetos de tanque, cero poder de habilidad y nada de botas. Con Jak'Sho, el Proteico y Fuerza de la Naturaleza al máximo y Bendición del Portavientos activa, la onda expansiva ejecuta por debajo de un 75% de vida, más o menos. Corazón de Hielo pone el maná para tantos lanzamientos, y Relicario de los Solari de Hierro también le da escudo al equipo."
+          "Su velocidad de ataque queda fija mientras está muerto, así que los objetos compran daño por golpe. Espada del Rey Arruinado, Matakrakens y La Sanguinaria pegan más fuerte, Cuchilla Oscura reduce la armadura para que cada golpe cure más, y la ralentización de Rompeavances funciona hasta desde la tumba."
         ]
       ],
       "augments": [
-        "Curar o dar escudo a tus aliados los bendice, y su daño te llena de devoción. Cuando tienes suficiente devoción, liberas una onda expansiva que inflige daño mágico y ejecuta a los enemigos con poca vida.",
-        "Obtén 25% de poder de curación y escudo, más 35% por cada 100 de armadura o resistencia mágica adicional.",
-        "Tus curaciones y escudos también aumentan la armadura y la resistencia mágica del objetivo entre 30 y 60 por 3 segundos.",
-        "Usar otra habilidad reinicia el enfriamiento de la habilidad elegida."
+        "Cuando atacas, disparas un proyectil que inflige 40% del daño y aplica tus efectos al impactar con 40% de efectividad. Obtienes 10% de velocidad de ataque total.",
+        "Cada tercer ataque consecutivo contra un campeón enemigo inflige daño verdadero y aumenta de forma permanente el daño de este efecto.",
+        "Tus ataques también queman a los enemigos e infligen daño mágico equivalente al 0.4% de su vida máxima por segundo durante 5 s. Esta quemadura se acumula sin límite.",
+        "Obtienes 15% de omnivampirismo."
       ]
     },
     "es": {
-      "title": "Barrera prismática de entrada",
-      "why": "Lux guarda el láser y se convierte en un juguete andante que funciona con compañeros: Barrera prismática bendice a sus aliados, sus golpes cargan una onda expansiva gigante y su propia armadura decide cuánta vida borra.",
-      "play": "Sube la W al máximo y coge Sobrecarga solo si cae en Barrera prismática. Quédate en medio de tu equipo y lanza la varita, usa Enlace de luz, lánzala otra vez, usa Singularidad brillante, lánzala otra vez. Guárdalo para las peleas de verdad: lanzar sin parar te vacía el maná en unos 20 segundos.",
-      "tagline": "Lux con armadura completa, alimentada solo por sus compañeros",
+      "title": "Gloria en la muerte con prestaciones",
+      "why": "Sion no compra nada para seguir vivo: toda la build es para Gloria en la muerte, donde cada golpe lo cura, así que cuanto más fuerte pega, más tiempo sigue peleando como cadáver.",
+      "play": "Usa Embestida imparable hasta su línea trasera y muere allí a propósito. Cuando se levante, pulsa cualquier habilidad para un impulso de velocidad de movimiento, usa Cortasendas y quédate con un solo objetivo para que la quemadura y los terceros golpes se sigan acumulando.",
+      "tagline": "Seis objetos y cuatro aumentos para la parte de la pelea en la que ya está muerto",
       "how": [
         [
-          "Barrera prismática",
-          "La varita da un escudo a cada aliado que atraviesa a la ida y otra vez a la vuelta, así que un buen lanzamiento bendice a todos durante 8 segundos."
+          "Gloria en la muerte",
+          "Al morir, Sion se levanta con la vida llena, 1,75 de velocidad de ataque, 100 % de robo de vida y cada golpe suma el 10 % de la vida máxima del objetivo. Su vida se drena cada vez más rápido, y solo el robo de vida y el omnivampirismo la rellenan."
         ],
         [
           "Aumentos",
-          "El poder de la fe lanza una onda expansiva cuando los aliados bendecidos han golpeado 50 veces a campeones enemigos, y ejecuta a quien quede por debajo de un cuarto de su poder de curación y escudo. Batido de proteína da un 35 % de ese poder por cada 100 de armadura o resistencia mágica adicional. Sobrecarga en Barrera prismática reinicia su enfriamiento cada vez que lanza otra habilidad, así que Bendición de hablavientos le mantiene la armadura y la resistencia mágica adicionales casi sin pausa."
+          "A dos manos lanza tras cada golpe un proyectil con el 40 % de su daño, A la tercera va la embestida añade el 6 % de la vida máxima del objetivo como daño verdadero cada tercer golpe, más o menos cada 1,7 segundos, y Quemazón acumula una quemadura sin límite. El omnivampirismo de Chupasangre también convierte en vida la quemadura y el daño verdadero."
         ],
         [
           "Objetos",
-          "Seis objetos de tanque, cero poder de habilidad y nada de botas. Con Jak'Sho el Proteico y Fuerza de la naturaleza a tope y Bendición de hablavientos activa, la onda expansiva ejecuta por debajo de un 75 % de vida, más o menos. Corazón de hielo pone el maná para tanto lanzamiento, y Medallón de los Solari de Hierro también da escudo al equipo."
+          "Su velocidad de ataque queda fija mientras está muerto, así que los objetos compran daño por golpe. Hoja del rey arruinado, Verdugo de krakens y Sanguinaria pegan más fuerte, Cuchilla negra reduce la armadura para que cada golpe cure más, y la ralentización de Cortasendas funciona hasta desde la tumba."
         ]
       ],
       "augments": [
-        "Curar o proteger con escudo a tus aliados los bendice, y su daño te llena de devoción. Cuando tienes suficiente devoción, liberas una onda expansiva que inflige daño mágico y ejecuta a los enemigos con poca vida.",
-        "Obtén un 25 % de poder de curación y escudo, más un 35 % por cada 100 de armadura o resistencia mágica adicional.",
-        "Tus curaciones y escudos también aumentan la armadura y la resistencia mágica del objetivo entre 30 y 60 durante 3 segundos.",
-        "Usar otra habilidad reinicia el enfriamiento de la habilidad elegida."
+        "Cuando atacas, disparas un virote que inflige un 40 % del daño y aplica tus efectos al impactar con un 40 % de efectividad. Obtienes un 10 % de velocidad de ataque total.",
+        "Cada tercer ataque consecutivo contra un campeón enemigo inflige daño verdadero y aumenta de forma permanente el daño de este efecto.",
+        "Tus ataques también queman a los enemigos e infligen daño mágico equivalente al 0,4 % de su vida máxima por segundo durante 5 s. Esta quemadura se acumula sin límite.",
+        "Obtienes un 15 % de omnivampirismo."
       ]
     },
     "fr": {
-      "title": "Barrière prismatique à l'entrée",
-      "why": "Lux range le laser et devient un jouet ambulant qui marche aux coéquipiers : Barrière prismatique bénit ses alliés, leurs coups chargent une onde de choc géante, et sa propre armure décide combien de PV elle efface.",
-      "play": "Montez le W au max et ne prenez Réinitialisation que s'il tombe sur Barrière prismatique. Restez au milieu de l'équipe et lancez la baguette, utilisez Entrave de lumière, relancez-la, utilisez Anomalie radieuse, relancez-la. Gardez ça pour les vrais combats : enchaîner sans arrêt vide votre mana en 20 secondes environ.",
-      "tagline": "Lux en armure complète, alimentée uniquement par ses coéquipiers",
+      "title": "Gloire posthume avec capital décès",
+      "why": "Sion n'achète rien pour rester en vie : tout le build est pour Gloire posthume, où chaque coup le soigne, donc plus il frappe fort, plus longtemps il se bat en tant que cadavre.",
+      "play": "Foncez dans leur ligne arrière avec Assaut inarrêtable et mourez-y exprès. Quand il se relève, appuyez sur n'importe quelle compétence pour un coup de vitesse de déplacement, utilisez Estropieur et restez sur une seule cible pour que la brûlure et les troisièmes coups continuent de se cumuler.",
+      "tagline": "Six objets et quatre augments pour la partie du combat où il est déjà mort",
       "how": [
         [
-          "Barrière prismatique",
-          "La baguette protège chaque allié qu'elle traverse à l'aller, puis encore au retour, donc un bon lancer bénit tout le monde pendant 8 secondes."
+          "Gloire posthume",
+          "Après sa mort, Sion se relève avec tous ses PV, 1,75 de vitesse d'attaque, 100 % de vol de vie, et chaque coup ajoute 10 % des PV max de la cible. Ses PV fondent de plus en plus vite, et seuls le vol de vie et l'omnivampirisme les remontent."
         ],
         [
           "Augments",
-          "Dévotion déclenche une onde de choc quand les alliés bénis ont touché des champions ennemis 50 fois, et exécute ceux qui restent sous un quart de sa puissance des soins et boucliers. Boisson énergisante en donne 35% par tranche de 100 d'armure ou de résistance magique bonus. Réinitialisation sur Barrière prismatique réinitialise son délai dès qu'elle lance une autre compétence, donc Bénédiction de l'aéromancien lui laisse son armure et sa résistance magique bonus presque sans interruption."
+          "Ambidextrie fait suivre chaque coup d'un projectile à 40 % de ses dégâts, Et de trois ajoute 6 % des PV max de la cible en dégâts bruts tous les trois coups, environ toutes les 1,7 seconde, et Brasier cumule une brûlure sans limite. L'omnivampirisme de Éviscération transforme aussi la brûlure et les dégâts bruts en PV."
         ],
         [
           "Objets",
-          "Six objets de tank, zéro puissance et pas de bottes. Une fois Jak'Sho, le Protéiforme et Force de la nature à plein régime avec Bénédiction de l'aéromancien actif, l'onde de choc exécute sous environ 75% des PV. Cœur gelé apporte le mana pour tous ces lancers, et Médaillon de l'Iron Solari protège aussi l'équipe."
+          "Sa vitesse d'attaque est bloquée tant qu'il est mort, alors les objets achètent des dégâts par coup. Lame du roi déchu, Tueur de krakens et Soif-de-sang frappent plus fort, Couperet noir réduit l'armure pour que chaque coup soigne davantage, et le ralentissement de Estropieur marche encore depuis la tombe."
         ]
       ],
       "augments": [
-        "Soigner ou protéger des alliés les bénit : leurs dégâts vous remplissent de dévotion. Quand vous avez assez de dévotion, vous libérez une onde de choc qui inflige des dégâts magiques et exécute les ennemis à faibles PV.",
-        "Gagne 25% de puissance des soins et boucliers, plus 35% par tranche de 100 d'armure ou de résistance magique bonus.",
-        "Vos soins et boucliers augmentent aussi l'armure et la résistance magique de la cible de 30 à 60 pendant 3 secondes.",
-        "Utiliser une autre compétence réinitialise le délai de récupération de la compétence choisie."
+        "Quand vous attaquez, vous tirez un projectile qui inflige 40 % des dégâts et applique vos effets à l'impact à 40 % d'efficacité. Vous gagnez 10 % de vitesse d'attaque totale.",
+        "Toutes les trois attaques consécutives contre un champion ennemi, vous infligez des dégâts bruts et augmentez définitivement les dégâts de cet effet.",
+        "Vos attaques brûlent également les ennemis, infligeant des dégâts magiques à hauteur de 0,4 % de leurs PV max par seconde pendant 5 sec. Cette brûlure se cumule à l'infini.",
+        "Vous gagnez 15 % d'omnivampirisme."
       ]
     },
     "hu": {
-      "title": "Spektrumpajzs mint piacra lépési korlát",
-      "why": "Lux elteszi a lézert, és csapattárssal működő két lábon járó játékká válik: a(z) „Spektrumpajzs” megáldja a szövetségeseit, az ő találataik feltöltenek egy óriási lökéshullámot, és Lux saját páncélja dönti el, mennyi életerőt töröl.",
-      "play": "Maxold a W-t, és a(z) „Túltöltött” csak akkor kell, ha erre esik: „Spektrumpajzs”. Állj a csapat közepére, és dobd el a pálcát, jöhet a(z) „Fénycsapda”, dobd újra, jöhet a(z) „Térgörbítés”, dobd újra. Tartogasd az igazi csatákra: megállás nélkül varázsolva nagyjából 20 másodperc alatt elfogy a manád.",
-      "tagline": "Lux teljes páncélban, kizárólag csapattársakkal működik",
+      "title": "Dicső halál, halotti segéllyel",
+      "why": "Sion semmit sem vesz az életben maradáshoz: az egész build a Dicső halál passzívra épül, ahol minden találat gyógyítja, így minél nagyobbat üt, annál tovább harcol hullaként.",
+      "play": "Rohanj be a hátsó soraikba (Megállíthatatlan roham), és halj meg ott szándékosan. Amikor feláll, nyomj meg bármilyen képességet egy kis mozgási sebességért, használd ezt: Megtorpantó, és maradj egy célponton, hogy az égés és a harmadik találatok tovább halmozódjanak.",
+      "tagline": "Hat tárgy és négy bővítés a harc azon részére, amikor már halott",
       "how": [
         [
-          "Spektrumpajzs",
-          "A pálca minden szövetségesnek pajzsot ad, akin áthalad, visszafelé pedig még egyszer, így egy jó dobás 8 másodpercre mindenkit megáld."
+          "Dicső halál",
+          "Halála után Sion teljes életerővel áll fel, 1,75-ös támadási sebességgel és 100% életerő-lopással, és minden találata a célpont maximális életerejének 10%-át is sebzi. Az életereje egyre gyorsabban fogy, és csak az életerő-lopás meg a mindenre kiterjedő életszívás tölti vissza."
         ],
         [
           "Bővítések",
-          "A(z) „Felemelő hit” lökéshullámot indít, amint a megáldott szövetségesek 50-szer eltalálták az ellenséges hősöket, és kivégzi azt, akinek az életereje a gyógyítás- és pajzserő negyede alatt van. A(z) „Fehérjeital” ebből 35%-ot ad minden 100 bónusz páncél vagy varázsellenállás után. A(z) „Túltöltött” a(z) „Spektrumpajzs” képességen mindig nullázza a töltési idejét, amikor másik képességet használ, így a(z) „A szélharcos áldása” szinte folyamatosan fenntartja a bónusz páncélját és varázsellenállását."
+          "Dupla csapás: minden találatot egy lövedék követ a sebzés 40%-ával. A baj hármasával jár: minden harmadik találat, nagyjából 1,7 másodpercenként, a célpont maximális életerejének 6%-át okozza tiszta sebzésként. Lázító: felső határ nélkül halmozódó égés. Vérivás: a mindenre kiterjedő életszívás az égést és a tiszta sebzést is életerővé alakítja."
         ],
         [
           "Tárgyak",
-          "Hat tanktárgy, nulla képességerő és semmi csizma. Ha a(z) „Jak'Sho, a váltakozó” és a(z) „A természet ereje” teljes gőzzel megy, és a(z) „A szélharcos áldása” is aktív, a lökéshullám nagyjából 75% életerő alatt végez ki. A sok dobáshoz a manát a(z) „Fagyos szív” adja, a(z) „Az iron solarik medálja” pedig a csapatnak is pajzsot ad."
+          "Holtában a támadási sebessége rögzített, ezért a tárgyak találatonkénti sebzést vesznek. A letaszított király kardja, Krakenölő és Vérszomjas: nagyobb ütések. Fekete hasítóbárd: kevesebb páncél, így minden találat többet gyógyít. Megtorpantó: a lassítása a síron túlról is működik."
         ]
       ],
       "augments": [
-        "A szövetségesek gyógyítása vagy pajzzsal védése megáldja őket, így sebzésük odaadással tölt fel. Ha elég odaadást gyűjtöttél, lökéshullámot szabadítasz fel, ami mágikus sebzést okoz, és kivégzi az alacsony életerejű ellenfeleket.",
-        "25% gyógyítás- és pajzserőt kapsz, plusz 35%-ot minden 100 bónusz páncél vagy varázsellenállás után.",
-        "A gyógyításaid és pajzsaid 3 másodpercre 30-60 ponttal a célpont páncélját és varázsellenállását is növelik.",
-        "Egy másik képesség használata visszaállítja a választott képesség töltési idejét."
+        "Támadáskor egy lövedéket lősz, amely 40% sebzést okoz, és a találatkor hatásaidat 40%-os hatékonysággal alkalmazza. 10% összes Támadási Sebességet kapsz.",
+        "Minden harmadik egymást követő támadásod egy ellenséges hős ellen tiszta sebzést okoz, és véglegesen növeli ennek a hatásnak a sebzését.",
+        "A támadásaid az ellenfeleket is meggyújtják, 5 mp-en át másodpercenként a maximális életerejük 0,4%-ának megfelelő mágikus sebzést okozva. Ez az égés végtelenül halmozódik.",
+        "15% mindenre kiterjedő életszívást kapsz."
       ]
     },
     "id": {
-      "title": "Prismatic Barrier to Entry",
-      "why": "Lux menyimpan lasernya dan jadi mainan berjalan bertenaga rekan tim: Prismatic Barrier memberkati sekutunya, hit mereka mengisi shockwave raksasa, dan Armor miliknya sendiri menentukan seberapa banyak Health yang dihapus.",
-      "play": "Maksimalkan W, dan ambil Overloaded hanya kalau jatuhnya di Prismatic Barrier. Berdiri di tengah tim dan lempar tongkatnya, pakai Light Binding, lempar lagi, pakai Lucent Singularity, lempar lagi. Simpan untuk pertarungan sungguhan: spam tanpa henti menghabiskan mana dalam sekitar 20 detik.",
-      "tagline": "Lux pakai zirah lengkap, tenaganya murni dari rekan tim",
+      "title": "Glory in Death, Plus Santunan",
+      "why": "Sion tidak beli apa pun buat bertahan hidup: seluruh build ini buat Glory in Death, di mana setiap hit menyembuhkannya, jadi makin keras dia memukul, makin lama dia bertarung sebagai mayat.",
+      "play": "Tabrak backline mereka pakai Unstoppable Onslaught dan sengaja mati di sana. Saat dia bangkit, tekan skill apa saja buat dapat Move Speed, pakai Stridebreaker, dan tetap di satu target supaya burn dan hit ketiganya terus menumpuk.",
+      "tagline": "Enam item dan empat Augment buat bagian fight saat dia sudah mati",
       "how": [
         [
-          "Prismatic Barrier",
-          "Tongkatnya memberi shield ke setiap sekutu yang dilewati saat pergi dan sekali lagi saat kembali, jadi satu lemparan bagus memberkati semuanya selama 8 detik."
+          "Glory in Death",
+          "Setelah mati, Sion bangkit dengan Health penuh, 1,75 Attack Speed, 100% Life Steal, dan setiap hit menambah 10% max Health target. Health-nya terkuras makin lama makin cepat, dan cuma Life Steal dan Omnivamp yang bisa mengisinya."
         ],
         [
           "Augment",
-          "Empowered By The Faithful menembakkan shockwave setelah sekutu yang diberkati mengenai champion musuh 50 kali, dan mengeksekusi siapa pun yang Health-nya di bawah seperempat Heal and Shield Power miliknya. Protein Shake memberi 35% dari power itu per 100 bonus Armor atau Magic Resist. Overloaded di Prismatic Barrier mereset cooldown-nya setiap kali dia memakai skill lain, jadi Windspeaker's Blessing menjaga bonus Armor dan Magic Resist-nya nyaris tanpa henti."
+          "Dual Wield menyusulkan bolt dengan 40% damage di setiap hit, Third Times the Harm menambah 6% max Health target sebagai true damage tiap hit ketiga, sekitar tiap 1,7 detik, dan Firebrand menumpuk burn tanpa batas. Omnivamp dari Goredrink juga mengubah burn dan true damage jadi Health."
         ],
         [
           "Item",
-          "Enam item tank, nol Ability Power, dan tanpa sepatu. Begitu Jak'Sho, The Protean dan Force of Nature aktif penuh dan Windspeaker's Blessing sedang aktif, shockwave mengeksekusi di bawah sekitar 75% Health. Frozen Heart membawa mana untuk semua lemparan itu, dan Locket of the Iron Solari juga memberi shield ke tim."
+          "Attack Speed-nya terkunci selama dia mati, jadi item-nya membeli damage per hit. Blade of The Ruined King, Kraken Slayer, dan Bloodthirster bikin pukulan lebih sakit, Black Cleaver memotong Armor supaya tiap hit menyembuhkan lebih banyak, dan slow dari Stridebreaker tetap jalan dari alam kubur."
         ]
       ],
       "augments": [
-        "Heal atau shield ke ally akan memberkati mereka, dan damage mereka mengisi devosimu. Saat devosi cukup, lepaskan gelombang kejut yang memberi magic damage dan mengeksekusi musuh dengan Health rendah.",
-        "Dapatkan 25% Heal and Shield Power, plus 35% per 100 bonus Armor atau Magic Resist.",
-        "Heal dan shield kamu juga menambah Armor dan Magic Resist target sebanyak 30 sampai 60 selama 3 detik.",
-        "Memakai Ability lain mereset cooldown ability yang dipilih."
+        "Saat menyerang, tembakkan bolt yang memberi 40% damage dan menerapkan efek On-Hit dengan efektivitas 40%. Dapat 10% total Attack Speed.",
+        "Setiap Attack ketiga berturut-turut ke champion musuh memberikan true damage dan menambah damage efek ini secara permanen.",
+        "Serangan juga membakar musuh, memberikan magic damage sebesar 0,4% max Health per detik selama 5 detik. Burn ini bertumpuk tanpa batas.",
+        "Dapatkan 15% Omnivamp."
       ]
     },
     "it": {
-      "title": "Barriera prismatica all'ingresso",
-      "why": "Lux mette via il laser e diventa un giocattolo ambulante che va a compagni di squadra: Barriera prismatica benedice gli alleati, i loro colpi caricano un'onda d'urto gigante e la sua armatura decide quanta salute cancella.",
-      "play": "Massimizza la W e prendi Sovraccaricato solo se capita su Barriera prismatica. Stai in mezzo alla squadra e lancia la bacchetta, usa Prigione luminosa, rilanciala, usa Singolarità lucente, rilanciala. Tienilo per gli scontri veri: lanciare senza sosta ti svuota il mana in circa 20 secondi.",
-      "tagline": "Lux in armatura completa, alimentata solo dai suoi compagni",
+      "title": "Gloria nella morte con buonuscita",
+      "why": "Sion non compra nulla per restare vivo: tutta la build è per Gloria nella morte, dove ogni colpo lo cura, quindi più picchia forte, più a lungo combatte da cadavere.",
+      "play": "Usa Carica inarrestabile fino alla loro retrovia e muori lì apposta. Quando si rialza, premi una qualsiasi abilità per uno scatto di velocità di movimento, usa Spezzapassi e resta su un solo bersaglio, così l'ustione e i terzi colpi continuano ad accumularsi.",
+      "tagline": "Sei oggetti e quattro potenziamenti per la parte dello scontro in cui è già morto",
       "how": [
         [
-          "Barriera prismatica",
-          "La bacchetta dà uno scudo a ogni alleato che attraversa all'andata e di nuovo al ritorno, quindi un buon lancio benedice tutti per 8 secondi."
+          "Gloria nella morte",
+          "Dopo la morte Sion si rialza con la salute piena, 1,75 di velocità d'attacco, 100% di furto di vita e ogni colpo aggiunge il 10% della salute massima del bersaglio. La sua salute cala sempre più in fretta, e solo furto di vita e vampirismo totale la riempiono."
         ],
         [
           "Potenziamenti",
-          "Con la forza dei fedeli scatena un'onda d'urto quando gli alleati benedetti hanno colpito i campioni nemici 50 volte e giustizia chi resta sotto un quarto del suo potere di cure e scudi. Frullato proteico ne dà il 35% ogni 100 di armatura o resistenza magica bonus. Sovraccaricato su Barriera prismatica ne azzera la ricarica ogni volta che lancia un'altra abilità, così Benedizione del cantore del vento le mantiene armatura e resistenza magica bonus quasi senza pause."
+          "A due mani fa seguire a ogni colpo un dardo con il 40% dei suoi danni, Tre-mendo aggiunge il 6% della salute massima del bersaglio come danni puri ogni terzo colpo, circa ogni 1,7 secondi, e Tizzone accumula un'ustione senza limite. Il vampirismo totale di Succhiasangue trasforma in salute anche l'ustione e i danni puri."
         ],
         [
           "Oggetti",
-          "Sei oggetti da tank, zero potere magico e niente stivali. Con Jak'Sho, il Mutevole e Forza della natura a pieno regime e Benedizione del cantore del vento attiva, l'onda d'urto giustizia sotto circa il 75% di salute. Fulcro dei geli porta il mana per tutti quei lanci, e Medaglione dei Solari di ferro protegge anche la squadra."
+          "Da morto la sua velocità d'attacco è bloccata, quindi gli oggetti comprano danni per colpo. Lama del re in rovina, Uccisore di Kraken e Bramasangue colpiscono più forte, Mannaia oscura riduce l'armatura così ogni colpo cura di più, e il rallentamento di Spezzapassi funziona anche dall'oltretomba."
         ]
       ],
       "augments": [
-        "Curare o proteggere con uno scudo gli alleati li benedice, e i loro danni ti riempiono di devozione. Quando hai abbastanza devozione, scateni un'onda d'urto che infligge danni magici e giustizia i nemici con poca salute.",
-        "Ottieni il 25% di potere di cure e scudi, più il 35% ogni 100 di armatura o resistenza magica bonus.",
-        "Le tue cure e i tuoi scudi aumentano anche l'armatura e la resistenza magica del bersaglio da 30 a 60 per 3 secondi.",
-        "Usare un'altra abilità azzera la ricarica dell'abilità scelta."
+        "Quando attacchi, lanci un dardo che infligge il 40% dei danni e applica i tuoi effetti on-hit con il 40% di efficacia. Ottieni il 10% di Velocità d'attacco totale.",
+        "Ogni terzo attacco consecutivo contro un campione nemico infligge danni puri e aumenta permanentemente i danni di questo effetto.",
+        "I tuoi attacchi bruciano anche i nemici, infliggendo danni magici pari allo 0,4% della loro salute massima al secondo per 5 secondi. Questa ustione è cumulabile all'infinito.",
+        "Ottieni il 15% di vampirismo totale."
       ]
     },
     "ja": {
-      "title": "プリズムバリアという名の参入障壁",
-      "why": "ラックスはレーザーをしまい、味方で動く歩くおもちゃになる。プリズムバリアで味方を祝福し、その攻撃が巨大な衝撃波をチャージし、どれだけ体力を消し飛ばすかは彼女自身の防御力が決める。",
-      "play": "Wを最優先で上げ、「オーバーロード」は「プリズムバリア」に付いたときだけ取る。味方の真ん中に立って杖を投げ、「ライトバインド」を使い、また投げ、「シンギュラリティー」を使い、また投げる。本番の集団戦まで温存しよう。休まず使い続けると約20秒でマナが尽きる。",
-      "tagline": "フルアーマーのラックス、動力源は味方だけ",
+      "title": "名誉ある死亡保険金",
+      "why": "サイオンは生き残るための物を何も買わない。ビルドのすべてが「名誉ある死」のためで、攻撃が当たるたびに回復するから、強く殴るほど死体のまま長く戦える。",
+      "play": "「猪突猛進」で敵の後衛に突っ込み、わざとそこで死のう。起き上がったら好きなスキルを押して移動速度を上げ、「ストライドブレイカー」を使い、1人に張り付いて燃焼と3発目を重ね続けよう。",
+      "tagline": "もう死んでいる時間のためだけの、アイテム6つとオーグメント4つ",
       "how": [
         [
-          "プリズムバリア",
-          "杖は行きに通り抜けた味方全員にシールドを与え、帰りにもう一度与えるので、うまく投げれば一投で全員を8秒間祝福できる。"
+          "名誉ある死",
+          "死亡後、サイオンは体力全快で起き上がり、攻撃速度1.75、ライフスティール100%、さらに攻撃ごとに対象の最大体力の10%が上乗せされる。体力の減りはどんどん速くなり、回復できるのはライフスティールとオムニヴァンプだけ。"
         ],
         [
           "オーグメント",
-          "「信ずる者の加護」は祝福された味方が敵チャンピオンに50回ダメージを与えると衝撃波を放ち、残り体力の割合が自分の回復・シールド効果の4分の1を下回る敵を処刑する。「プロテインシェイク」は増加物理防御または増加魔法防御100ごとにその効果を35%与える。「プリズムバリア」に付けた「オーバーロード」は別のスキルを使うたびにクールダウンを解消するので、「風詠みの祝福」の増加物理防御と増加魔法防御がほぼ途切れない。"
+          "「二刀流」は攻撃のたびに40%ダメージの矢を追撃で放ち、「二度あることは三度ある」は3回に1回、約1.7秒ごとに対象の最大体力の6%の確定ダメージを加え、「火付け役」は上限なしの燃焼を重ねる。「ゴアドリンク」のオムニヴァンプで、燃焼と確定ダメージも体力に変わる。"
         ],
         [
           "アイテム",
-          "タンクアイテム6つ、魔力ゼロ、ブーツもなし。「変幻自在のジャック＝ショー」と「自然の力」がフル稼働し、「風詠みの祝福」が発動していれば、衝撃波は体力約75%以下を処刑する。何度も投げるためのマナは「フローズン ハート」が担当し、「ソラリのロケット」は味方全体にもシールドを配る。"
+          "死んでいる間は攻撃速度が固定なので、アイテムは1発の重さに全振り。「ルインドキング ブレード」「クラーケン スレイヤー」「ブラッドサースター」で一撃を重くし、「ブラック クリーバー」で物理防御を削って回復量を増やし、「ストライドブレイカー」のスロウは墓の下からでも効く。"
         ]
       ],
       "augments": [
-        "味方を回復またはシールドで守ると祝福を与え、その味方が与えたダメージで自身に信仰が溜まる。信仰が十分に溜まると衝撃波を放って魔法ダメージを与え、体力の低い敵をキルする。",
-        "回復・シールド効果を25%得て、さらに増加物理防御または増加魔法防御100ごとに35%得る。",
-        "自分の回復とシールドは、対象の物理防御と魔法防御も3秒間30～60増加させる。",
-        "他のスキルを使うと、選んだスキルのクールダウンがリセットされる。"
+        "攻撃時、ダメージ40%のボルトを発射し、オンヒット効果を40%の効果で適用する。総アタックスピード+10%。",
+        "敵チャンピオンに対する3回目の連続通常攻撃ごとに確定ダメージを与え、この効果のダメージが永続的に増加する。",
+        "通常攻撃が敵を燃焼させ、5秒かけて毎秒最大体力の0.4%の魔法ダメージを与える。この燃焼は無限にスタックする。",
+        "オムニヴァンプ15%を得る。"
       ]
     },
     "ko": {
-      "title": "프리즘 보호막이라는 진입 장벽",
-      "why": "럭스가 레이저를 치워 두고 팀원으로 작동하는 걸어 다니는 장난감이 됩니다. 프리즘 보호막으로 아군을 축복하면 아군의 공격이 거대한 충격파를 충전하고, 체력을 얼마나 지울지는 럭스 자신의 방어력이 정합니다.",
-      "play": "W를 먼저 마스터하고, 과충전 증강은 프리즘 보호막에 붙을 때만 고르세요. 팀 한가운데 서서 지팡이를 던지고, 빛의 속박 사용, 다시 던지고, 광휘의 특이점 사용, 다시 던지세요. 진짜 한타를 위해 아껴 두세요. 쉬지 않고 쓰면 약 20초 만에 마나가 바닥납니다.",
-      "tagline": "풀 아머를 입은 럭스, 동력은 오직 팀원",
+      "title": "영광스러운 사망 보험금",
+      "why": "사이온은 살아남기 위한 것을 아무것도 사지 않습니다. 빌드 전체가 영광스러운 죽음용이고, 이때는 때릴 때마다 회복하니 세게 때릴수록 시체로 더 오래 싸웁니다.",
+      "play": "멈출 수 없는 맹공: 적 후방으로 돌진해 일부러 거기서 죽으세요. 일어나면 아무 스킬이나 눌러 이동 속도를 얻고, 발걸음 분쇄기 효과를 쓰고, 한 대상만 계속 때려 화상과 세 번째 타격을 쌓으세요.",
+      "tagline": "이미 죽어 있는 시간만을 위한 아이템 여섯 개와 증강 네 개",
       "how": [
         [
-          "프리즘 보호막",
-          "지팡이는 날아가면서 지나친 모든 아군에게 보호막을 주고, 돌아오면서 한 번 더 줍니다. 잘 던지면 한 번에 모두를 8초 동안 축복합니다."
+          "영광스러운 죽음",
+          "사이온은 죽은 뒤 체력이 가득 찬 채 일어나 공격 속도 1.75, 생명력 흡수 100%를 얻고, 때릴 때마다 대상 최대 체력의 10%를 추가로 입힙니다. 체력은 점점 더 빨리 줄어들고, 생명력 흡수와 모든 피해 흡혈로만 채울 수 있습니다."
         ],
         [
           "증강",
-          "신념을 통한 강화: 축복받은 아군이 적 챔피언을 50번 맞히면 충격파를 쏘고, 남은 체력 비율이 럭스의 체력 회복 및 보호막 효과의 4분의 1보다 낮은 적을 처형합니다. 프로틴 음료: 추가 방어력이나 추가 마법 저항력 100당 그 효과를 35% 줍니다. 과충전: 프리즘 보호막에 붙으면 다른 스킬을 쓸 때마다 재사용 대기시간이 초기화됩니다. 그래서 바람전달자의 축복의 추가 방어력과 추가 마법 저항력이 거의 끊기지 않습니다."
+          "양손잡이: 때릴 때마다 피해량 40%짜리 화살이 뒤따릅니다. 해악의 숫자 3: 세 번째 타격마다, 약 1.7초에 한 번씩 대상 최대 체력의 6%를 고정 피해로 더합니다. 화염 낙인: 한도 없는 화상을 쌓습니다. 선혈포식: 모든 피해 흡혈이 화상과 고정 피해까지 체력으로 바꿔 줍니다."
         ],
         [
           "아이템",
-          "탱커 아이템 여섯 개, 주문력 0, 신발도 없습니다. 해신 작쇼, 대자연의 힘 효과가 최대로 돌아가고 바람전달자의 축복까지 켜져 있으면 충격파가 체력 약 75% 아래를 처형합니다. 얼어붙은 심장: 계속 던질 마나를 담당합니다. 강철의 솔라리 펜던트: 팀에게 보호막도 줍니다."
+          "죽어 있는 동안 공격 속도가 고정되므로 아이템은 한 방 피해에 투자합니다. 몰락한 왕의 검, 크라켄 학살자, 피바라기: 더 세게 때립니다. 칠흑의 양날 도끼: 방어력을 깎아 타격마다 더 많이 회복합니다. 발걸음 분쇄기: 둔화가 무덤 너머에서도 작동합니다."
         ]
       ],
       "augments": [
-        "아군을 회복시키거나 보호막을 씌우면 축복을 내려, 그 아군이 입힌 피해로 신앙심이 쌓입니다. 신앙심이 충분히 쌓이면 충격파를 방출해 마법 피해를 입히고 체력이 낮은 적을 처형합니다.",
-        "체력 회복 및 보호막 효과를 25% 얻고, 추가 방어력이나 추가 마법 저항력 100당 35%를 더 얻습니다.",
-        "체력 회복과 보호막이 3초 동안 대상의 방어력과 마법 저항력도 30~60 높여 줍니다.",
-        "다른 스킬을 쓰면 선택한 스킬의 재사용 대기시간이 초기화된다."
+        "공격 시 피해량 40%의 볼트를 발사하고 적중 시 효과를 40% 효율로 적용합니다. 총 공격 속도 10%를 얻습니다.",
+        "적 챔피언에게 연속으로 세 번째 기본 공격을 할 때마다 고정 피해를 입히고 이 효과의 피해량이 영구적으로 증가합니다.",
+        "기본 공격 시 적을 불태워 5초 동안 매초 최대 체력의 0.4%에 해당하는 마법 피해를 입힙니다. 이 화상은 무한히 중첩됩니다.",
+        "모든 피해 흡혈 15%를 얻습니다."
       ]
     },
     "pl": {
-      "title": "Pryzmatyczna Bariera Wejścia na Rynek",
-      "why": "Lux odkłada laser i zmienia się w chodzącą zabawkę na sojuszników: Pryzmatyczna Bariera błogosławi drużynę, trafienia sojuszników ładują gigantyczną falę uderzeniową, a pancerz Lux decyduje, ile zdrowia ta fala skasuje.",
-      "play": "Maksuj W i bierz Przeciążenie tylko wtedy, gdy trafi na Pryzmatyczna Bariera. Stań w środku drużyny i rzuć różdżką, użyj Związanie Światłem, rzuć znowu, użyj Świetlista Osobliwość, rzuć znowu. Zostaw to na prawdziwe walki: rzucanie bez przerwy opróżnia manę w około 20 sekund.",
-      "tagline": "Lux w pełnej zbroi płytowej, zasilana wyłącznie przez drużynę",
+      "title": "Chwalebna Śmierć z odprawą pośmiertną",
+      "why": "Sion nie kupuje nic, żeby przeżyć: cały build jest pod umiejętność bierną Chwalebna Śmierć, w której każde trafienie go leczy, więc im mocniej bije, tym dłużej walczy jako trup.",
+      "play": "Wjedź im w tylną linię (Niepowstrzymana Rzeź) i zgiń tam celowo. Gdy wstanie, wciśnij dowolną umiejętność, by dostać zastrzyk prędkości ruchu, użyj przedmiotu Łamacz Falangi i trzymaj się jednego celu, żeby podpalenie i trzecie trafienia dalej się kumulowały.",
+      "tagline": "Sześć przedmiotów i cztery wzmocnienia na tę część walki, w której już nie żyje",
       "how": [
         [
-          "Pryzmatyczna Bariera",
-          "Różdżka daje tarczę każdemu sojusznikowi, przez którego przeleci, a potem jeszcze raz w drodze powrotnej, więc jeden dobry rzut błogosławi wszystkich na 8 sekund."
+          "Chwalebna Śmierć",
+          "Po śmierci Sion wstaje z pełnym zdrowiem, prędkością ataku 1,75 i 100% kradzieży życia, a każde trafienie dodaje 10% maksymalnego zdrowia celu. Zdrowie ucieka mu coraz szybciej i uzupełniają je tylko kradzież życia i omniwampiryzm."
         ],
         [
           "Wzmocnienia",
-          "Wzmocnienie Wiarą Wiernych wystrzeliwuje falę uderzeniową, gdy pobłogosławieni sojusznicy trafią wrogich bohaterów 50 razy, i dobija każdego, kto ma mniej zdrowia niż jedna czwarta jej siły leczenia i tarcz. Shake Proteinowy daje 35% tej siły za każde 100 dodatkowego pancerza lub odporności na magię. Przeciążenie na umiejętności Pryzmatyczna Bariera resetuje jej czas odnowienia, gdy tylko użyje innej umiejętności, więc Błogosławieństwo Piewcy Wiatrów niemal bez przerwy utrzymuje jej dodatkowy pancerz i odporność na magię."
+          "Obie Ręce Zajęte: za każdym trafieniem leci pocisk z 40% jego obrażeń. Do Trzech Razy Sztuka: co trzecie trafienie, mniej więcej co 1,7 sekundy, zadaje 6% maksymalnego zdrowia celu jako obrażenia nieuchronne. Znamię Ognia: podpalenie kumuluje się bez limitu. Chłeptanie Posoki: omniwampiryzm zamienia w zdrowie także podpalenie i obrażenia nieuchronne."
         ],
         [
           "Przedmioty",
-          "Sześć przedmiotów dla tanka, zero mocy umiejętności i żadnych butów. Gdy Jak'Sho Zmienny i Siła Natury działają na pełnych obrotach, a Błogosławieństwo Piewcy Wiatrów jest aktywne, fala dobija poniżej około 75% zdrowia. Mroźne Serce daje manę na te wszystkie rzuty, a Naszyjnik Żelaznych Solari osłania też drużynę."
+          "Po śmierci ma stałą prędkość ataku, więc przedmioty kupują obrażenia na trafienie. Ostrze Zniszczonego Króla, Pogromca Krakenów i Krwiopijec biją mocniej, Czarny Tasak tnie pancerz, żeby każde trafienie leczyło bardziej, a spowolnienie z przedmiotu Łamacz Falangi działa nawet zza grobu."
         ]
       ],
       "augments": [
-        "Leczenie lub osłanianie tarczą sojuszników błogosławi ich, a ich obrażenia napełniają cię oddaniem. Gdy masz dość oddania, uwalniasz falę uderzeniową, która zadaje obrażenia magiczne i dobija wrogów z niskim zdrowiem.",
-        "Zyskaj 25% siły leczenia i tarcz oraz 35% za każde 100 dodatkowego pancerza lub odporności na magię.",
-        "Twoje leczenie i tarcze zwiększają też pancerz i odporność na magię celu o 30 do 60 na 3 sekundy.",
-        "Użycie innej umiejętności resetuje czas odnowienia wybranej umiejętności."
+        "Gdy atakujesz, wystrzeliwujesz pocisk zadający 40% obrażeń i nakładający efekty przy trafieniu ze skutecznością 40%. Zdobywasz 10% łącznej Szybkości Ataku.",
+        "Każdy trzeci atak z rzędu przeciwko wrogiemu bohaterowi zadaje obrażenia nieuchronne i trwale zwiększa obrażenia tego efektu.",
+        "Twoje ataki dodatkowo podpalają wrogów, zadając co sekundę przez 5 sek. obrażenia magiczne równe 0,4% ich maksymalnego zdrowia. To podpalenie kumuluje się w nieskończoność.",
+        "Zyskujesz 15% omniwampiryzmu."
       ]
     },
     "pt-BR": {
-      "title": "Barreira Prismática de Entrada",
-      "why": "Lux guarda o laser e vira um brinquedo ambulante movido a companheiros de equipe: Barreira Prismática abençoa os aliados, os golpes deles carregam uma onda de choque gigante, e a armadura dela decide quanta Vida ela apaga.",
-      "play": "Maximize o W e só pegue Sobrecarga se cair em Barreira Prismática. Fique no meio da equipe e jogue a varinha, use Ligação da Luz, jogue de novo, use Singularidade Lucente, jogue de novo. Guarde para as lutas de verdade: usar tudo sem parar esvazia sua mana em uns 20 segundos.",
-      "tagline": "Lux de armadura completa, movida só pelos companheiros de equipe",
+      "title": "In Gloria Mori com Auxílio-Funeral",
+      "why": "Sion não compra nada para continuar vivo: a build inteira é para In Gloria Mori, em que cada golpe o cura, então quanto mais forte ele bate, mais tempo continua lutando como cadáver.",
+      "play": "Vá de Investida Incontrolável até a linha de trás deles e morra lá de propósito. Quando ele levantar, aperte qualquer habilidade para um pico de Velocidade de Movimento, use Quebrapassos e fique em um alvo só para a queimadura e os terceiros golpes continuarem acumulando.",
+      "tagline": "Seis itens e quatro aumentos para a parte da luta em que ele já morreu",
       "how": [
         [
-          "Barreira Prismática",
-          "A varinha dá escudo a cada aliado que atravessa na ida e de novo na volta, então um bom arremesso abençoa todo mundo por 8 segundos."
+          "In Gloria Mori",
+          "Depois de morrer, Sion levanta com a Vida cheia, 1,75 de Velocidade de Ataque, 100% de Roubo de Vida, e cada golpe soma 10% da Vida máxima do alvo. A Vida dele drena cada vez mais rápido, e só Roubo de Vida e Onivampirismo a enchem de volta."
         ],
         [
           "Aumentos",
-          "Poder da Devoção dispara uma onda de choque quando os aliados abençoados acertam campeões inimigos 50 vezes, e executa quem ficar abaixo de um quarto do Poder de Cura e Escudo dela. Shake Proteico dá 35% desse poder a cada 100 de Armadura ou Resistência Mágica adicional. Sobrecarga em Barreira Prismática zera a recarga sempre que ela usa outra habilidade, então Bênção da Voz do Vento mantém a Armadura e a Resistência Mágica adicionais dela quase sem parar."
+          "Ataque Duplo manda atrás de cada golpe um projétil com 40% do dano, No Três Vira Freguês soma 6% da Vida máxima do alvo como dano verdadeiro a cada terceiro golpe, mais ou menos a cada 1,7 segundo, e Incendiário acumula uma queimadura sem limite. O Onivampirismo de Hemodrenagem também transforma a queimadura e o dano verdadeiro em Vida."
         ],
         [
           "Itens",
-          "Seis itens de tanque, zero Poder de Habilidade e nada de botas. Com Jak'Sho, o Inconstante e Força da Natureza no máximo e Bênção da Voz do Vento ativa, a onda de choque executa abaixo de uns 75% de Vida. Coração Congelado traz a mana para tantos arremessos, e Medalhão dos Solari de Ferro também dá escudo para a equipe."
+          "A Velocidade de Ataque fica travada enquanto ele está morto, então os itens compram dano por golpe. Espada do Rei Destruído, Mata-Cráquens e Sedenta por Sangue batem mais forte, Cutelo Negro corta Armadura para cada golpe curar mais, e a lentidão de Quebrapassos funciona até do além."
         ]
       ],
       "augments": [
-        "Curar ou dar escudo a aliados os abençoa, e o dano deles enche você de devoção. Quando você tem devoção suficiente, libera uma onda de choque que causa dano mágico e executa inimigos com pouca Vida.",
-        "Ganhe 25% de Poder de Cura e Escudo, mais 35% a cada 100 de Armadura ou Resistência Mágica adicional.",
-        "Suas curas e escudos também aumentam a Armadura e a Resistência Mágica do alvo em 30 a 60 por 3 segundos.",
-        "Usar outra habilidade reinicia a recarga da habilidade escolhida."
+        "Ao atacar, dispara um projétil que causa 40% de dano e aplica seus efeitos de ataque com 40% de eficácia. Ganha 10% de Velocidade de Ataque total.",
+        "Cada terceiro Ataque consecutivo contra um Campeão inimigo causa dano verdadeiro e aumenta permanentemente o dano deste efeito.",
+        "Seus Ataques também queimam inimigos, causando dano mágico igual a 0,4% da Vida máxima por segundo ao longo de 5 segundos. Essa Queimadura acumula infinitamente.",
+        "Ganhe 15% de Onivampirismo."
       ]
     },
     "ro": {
-      "title": "Barieră prismatică la intrarea pe piață",
-      "why": "Lux pune laserul deoparte și devine o jucărie ambulantă care merge pe coechipieri: Barieră prismatică îi binecuvântează aliații, loviturile lor încarcă o undă de șoc uriașă, iar propria armură decide câtă viață șterge.",
-      "play": "Maximizează W și ia Supraîncărcat doar dacă pică pe Barieră prismatică. Stai în mijlocul echipei și aruncă bagheta, folosește Capcană de lumină, arunc-o din nou, folosește Singularitate translucidă, arunc-o din nou. Păstrează asta pentru luptele adevărate: dacă arunci fără oprire, rămâi fără mană în vreo 20 de secunde.",
-      "tagline": "Lux în armură completă, alimentată exclusiv de coechipieri",
+      "title": "Glorie prin moarte, cu ajutor de deces",
+      "why": "Sion nu cumpără nimic ca să rămână în viață: tot build-ul e pentru Glorie prin moarte, unde fiecare lovitură îl vindecă, așa că, cu cât lovește mai tare, cu atât luptă mai mult timp ca un cadavru.",
+      "play": "Folosește Măcel nestăvilit până în linia lor din spate și mori acolo intenționat. Când se ridică, apasă orice abilitate pentru un impuls de viteză de mișcare, folosește Spărgătorul de ritm și rămâi pe o singură țintă, ca arsura și a treia lovitură să se tot cumuleze.",
+      "tagline": "Șase obiecte și patru augmentări pentru partea din luptă în care e deja mort",
       "how": [
         [
-          "Barieră prismatică",
-          "Bagheta îi dă scut fiecărui aliat prin care trece la dus și încă o dată la întors, așa că o aruncare bună îi binecuvântează pe toți timp de 8 secunde."
+          "Glorie prin moarte",
+          "După ce moare, Sion se ridică având viața plină, 1,75 viteză de atac, 100% vampirism, iar fiecare lovitură adaugă 10% din viața maximă a țintei. Viața i se scurge din ce în ce mai repede și doar vampirismul și omnivampul o refac."
         ],
         [
           "Augmentări",
-          "Puterea credincioșilor declanșează o undă de șoc după ce aliații binecuvântați lovesc campionii inamici de 50 de ori și îi execută pe cei rămași sub un sfert din puterea ei de vindecare și scuturi. Shake proteic dă 35% din această putere la fiecare 100 armură sau rezistență magică bonus. Supraîncărcat pe Barieră prismatică îi resetează timpul de reactivare de fiecare dată când folosește altă abilitate, așa că Binecuvântarea vântului îi păstrează armura și rezistența magică bonus aproape fără pauză."
+          "Lupt cu două arme trimite după fiecare lovitură un proiectil cu 40% din daunele ei, A treia oară-i cu ghinion adaugă 6% din viața maximă a țintei ca daune absolute la fiecare a treia lovitură, cam la 1,7 secunde, iar Foc și pară cumulează o arsură fără limită. Omnivampul de la Băutor de sânge transformă în viață și arsura, și daunele absolute."
         ],
         [
           "Obiecte",
-          "Șase obiecte de tanc, zero putere a abilităților și fără ghete. Când Jak'Sho cel schimbător și Forța naturii merg la maximum și Binecuvântarea vântului e activă, unda de șoc execută sub aproximativ 75% viață. Inimă înghețată aduce mana pentru atâtea aruncări, iar Blazonul solarilor de fier dă scut și echipei."
+          "Viteza lui de atac e blocată cât timp e mort, așa că obiectele cumpără daune pe lovitură. Sabia regelui înfrânt, Ucigașul de krakeni și Sabia sângeroasă lovesc mai tare, Satârul negru taie din armură ca fiecare lovitură să vindece mai mult, iar încetinirea de la Spărgătorul de ritm merge și de dincolo de mormânt."
         ]
       ],
       "augments": [
-        "Vindecarea sau protejarea aliaților cu scuturi îi binecuvântează, iar daunele lor te umplu de devotament. Când ai destul devotament, eliberezi o undă de șoc care provoacă daune magice și execută inamicii cu viață puțină.",
-        "Primești 25% putere de vindecare și scuturi, plus 35% la fiecare 100 armură sau rezistență magică bonus.",
-        "Vindecările și scuturile tale cresc și armura și rezistența magică ale țintei cu 30 până la 60 timp de 3 secunde.",
-        "Folosirea altei abilități resetează timpul de reîncărcare al abilității alese."
+        "Când atacezi, tragi o rază care provoacă 40% din daune și aplică efectele tale la lovitură cu 40% eficiență. Primești 10% Viteză de atac totală.",
+        "Fiecare al treilea atac consecutiv împotriva unui campion inamic provoacă daune absolute și crește permanent daunele acestui efect.",
+        "Atacurile tale ard și ele inamicii, provocând daune magice egale cu 0,4% din viața maximă pe secundă timp de 5 secunde. Această arsură se cumulează la infinit.",
+        "Primești 15% omnivamp."
       ]
     },
     "ru": {
-      "title": "Призматический барьер входа на рынок",
-      "why": "Люкс убирает лазер и становится ходячей игрушкой на союзниках: Призматический барьер благословляет команду, попадания союзников заряжают гигантскую ударную волну, а броня самой Люкс решает, сколько здоровья она сотрет.",
-      "play": "Качайте W и берите «Подзарядка», только если оно выпало на «Призматический барьер». Стойте в центре команды и бросайте жезл, применяйте «Сковывание света», бросайте снова, применяйте «Светящаяся сингулярность», бросайте снова. Берегите это для настоящих боев: если колдовать без остановки, мана кончится примерно за 20 секунд.",
-      "tagline": "Люкс в полных латах, работает исключительно на союзниках",
+      "title": "Посмертный триумф с выплатой",
+      "why": "Сион не покупает ничего, чтобы выжить: вся сборка ради умения «Посмертный триумф», при котором его лечит каждый удар, так что чем сильнее он бьет, тем дольше дерется трупом.",
+      "play": "Примените «Неудержимое наступление», влетите в их задний ряд и умрите там нарочно. Когда он встанет, нажмите любое умение ради рывка скорости передвижения, используйте «Костолом» и держитесь одной цели, чтобы горение и третьи удары продолжали копиться.",
+      "tagline": "Шесть предметов и четыре аугмента для той части боя, где он уже мертв",
       "how": [
         [
-          "Призматический барьер",
-          "Жезл дает щит каждому союзнику, через которого пролетает, и еще раз на обратном пути, так что один хороший бросок благословляет всех на 8 секунд."
+          "Посмертный триумф",
+          "После смерти Сион встает с полным здоровьем, скоростью атаки 1,75 и 100% вампиризма, а каждый удар добавляет 10% от максимального запаса здоровья цели. Здоровье утекает все быстрее, и восполняют его только вампиризм и всеобщий вампиризм."
         ],
         [
           "Аугменты",
-          "«Сила верных» выпускает ударную волну, когда благословленные союзники попадут по вражеским чемпионам 50 раз, и казнит всех, у кого здоровья меньше четверти ее силы лечения и щитов. «Протеиновый коктейль» дает 35% этой силы за каждые 100 бонусной брони или магического сопротивления. «Подзарядка» на умении «Призматический барьер» сбрасывает его перезарядку, когда она применяет другое умение, поэтому «Благословение ветра» почти непрерывно держит на ней бонусную броню и магическое сопротивление."
+          "«Парное оружие» пускает вслед каждому удару снаряд с 40% его урона, «В третий раз больнее» каждым третьим ударом, примерно раз в 1,7 секунды, добавляет 6% от максимального запаса здоровья цели чистым уроном, а «Тавро» копит горение без предела. Всеобщий вампиризм от «Потрошение» превращает в здоровье и горение, и чистый урон."
         ],
         [
           "Предметы",
-          "Шесть танковых предметов, ноль силы умений и никаких ботинок. Когда «Жак'Шо Многоликий» и «Сила природы» работают на полную, а «Благословение ветра» активно, волна казнит ниже примерно 75% здоровья. «Ледяное сердце» дает ману на все эти броски, а «Медальон Железных Солари» еще и прикрывает щитом команду."
+          "Пока он мертв, скорость атаки не меняется, поэтому предметы дают урон за удар. «Клинок Падшего короля», «Убийца кракенов» и «Кровопийца» бьют сильнее, «Черная секира» режет броню, чтобы каждый удар лечил больше, а замедление от предмета «Костолом» работает даже из могилы."
         ]
       ],
       "augments": [
-        "Лечение или щиты на союзников благословляют их, и их урон наполняет вас преданностью. Когда преданности достаточно, вы высвобождаете ударную волну, которая наносит магический урон и добивает врагов с низким здоровьем.",
-        "Вы получаете 25% силы лечения и щитов и еще 35% за каждые 100 бонусной брони или магического сопротивления.",
-        "Ваше лечение и щиты также повышают броню и магическое сопротивление цели на 30-60 на 3 сек.",
-        "Применение другого умения сбрасывает перезарядку выбранного умения."
+        "При атаке вы выпускаете снаряд, который наносит 40% урона и применяет ваши эффекты при атаке с 40% эффективности. Вы получаете 10% общей скорости атаки.",
+        "Каждая третья автоатака подряд по вражескому чемпиону наносит чистый урон и навсегда увеличивает урон этого эффекта.",
+        "Ваши автоатаки также поджигают врагов, нанося магический урон в размере 0,4% от их максимального запаса здоровья в секунду в течение 5 сек. Это горение суммируется бесконечно.",
+        "Вы получаете 15% всеобщего вампиризма."
       ]
     },
     "th": {
-      "title": "Prismatic Barrier กำแพงกั้นคนเข้าตลาด",
-      "why": "Lux เก็บเลเซอร์แล้วกลายเป็นของเล่นเดินได้ที่ใช้เพื่อนร่วมทีมเป็นถ่าน: Prismatic Barrier อวยพรเพื่อน การโจมตีของพวกเขาชาร์จคลื่นกระแทกยักษ์ และเกราะของเธอเองเป็นตัวกำหนดว่าจะลบเลือดได้แค่ไหน",
-      "play": "อัป W ให้เต็มก่อน และหยิบ Overloaded เฉพาะตอนที่มันลงที่ Prismatic Barrier ยืนกลางทีมแล้วขว้างคทา ใช้ Light Binding ขว้างอีกครั้ง ใช้ Lucent Singularity แล้วขว้างอีกครั้ง เก็บไว้ใช้ในไฟต์จริง เพราะถ้าร่ายไม่หยุด มานาจะหมดในราว 20 วินาที",
-      "tagline": "Lux ใส่เกราะเต็มยศ ใช้พลังงานจากเพื่อนร่วมทีมล้วนๆ",
+      "title": "Glory in Death พร้อมเงินฌาปนกิจ",
+      "why": "Sion ไม่ซื้ออะไรเพื่อเอาตัวรอดเลย บิลด์ทั้งหมดมีไว้เพื่อ Glory in Death ที่ทุกการโจมตีช่วยฮีลเขา ยิ่งตีแรงก็ยิ่งสู้ต่อในร่างศพได้นานขึ้น",
+      "play": "ใช้ Unstoppable Onslaught พุ่งเข้าแนวหลังศัตรูแล้วตั้งใจตายตรงนั้น พอลุกขึ้นมา กดสกิลไหนก็ได้เพื่อเร่งความเร็วเคลื่อนที่ ใช้ Stridebreaker แล้วเกาะเป้าหมายเดียวไว้ให้การเผาไหม้กับการโจมตีครั้งที่สามสะสมต่อไป",
+      "tagline": "ไอเทมหกชิ้นกับ Augment สี่อัน เพื่อช่วงไฟต์ที่เขาตายไปแล้ว",
       "how": [
         [
-          "Prismatic Barrier",
-          "คทาให้โล่กับเพื่อนทุกคนที่มันพุ่งผ่านทั้งขาไปและขากลับ ขว้างดีๆ ครั้งเดียวก็อวยพรได้ทุกคนนาน 8 วินาที"
+          "Glory in Death",
+          "หลังตาย Sion ลุกขึ้นมาพร้อมพลังชีวิตเต็ม ความเร็วโจมตี 1.75 ดูดเลือด 100% และทุกการโจมตีบวกความเสียหาย 10% ของพลังชีวิตสูงสุดของเป้าหมาย พลังชีวิตจะลดเร็วขึ้นเรื่อยๆ และมีแค่ดูดเลือดกับ Omnivamp ที่เติมกลับได้"
         ],
         [
           "Augment",
-          "Empowered By The Faithful ปล่อยคลื่นกระแทกเมื่อเพื่อนที่ได้รับพรโจมตีโดนแชมเปี้ยนศัตรูครบ 50 ครั้ง และประหารทุกคนที่เลือดต่ำกว่าหนึ่งในสี่ของพลังฮีลและโล่ของเธอ Protein Shake ให้พลังนั้น 35% ต่อเกราะหรือต้านทานเวทโบนัสทุก 100 ส่วน Overloaded บน Prismatic Barrier จะรีเซ็ตคูลดาวน์ทุกครั้งที่เธอใช้สกิลอื่น Windspeaker's Blessing เลยคงเกราะและต้านทานเวทโบนัสให้เธอแทบไม่ขาดช่วง"
+          "Dual Wield ยิงลูกศรตามทุกการโจมตีด้วยความเสียหาย 40% ส่วน Third Times the Harm เพิ่มความเสียหายจริง 6% ของพลังชีวิตสูงสุดของเป้าหมายทุกการโจมตีครั้งที่สาม หรือราวทุก 1.7 วินาที และ Firebrand สะสมการเผาไหม้แบบไม่จำกัด Omnivamp จาก Goredrink เปลี่ยนทั้งการเผาไหม้และความเสียหายจริงเป็นพลังชีวิตด้วย"
         ],
         [
           "ไอเทม",
-          "ไอเทมแทงค์หกชิ้น ไม่มี Ability Power และไม่มีรองเท้า พอ Jak'Sho, The Protean กับ Force of Nature ทำงานเต็มที่และ Windspeaker's Blessing ทำงานอยู่ คลื่นกระแทกจะประหารที่เลือดต่ำกว่าราว 75% ส่วน Frozen Heart ให้มานาสำหรับการขว้างทั้งหมดนั้น และ Locket of the Iron Solari ยังให้โล่ทั้งทีมด้วย"
+          "ตอนตาย ความเร็วโจมตีของเขาถูกล็อกไว้ ไอเทมเลยเน้นความเสียหายต่อครั้ง Blade of The Ruined King, Kraken Slayer และ Bloodthirster ทำให้ตีแรงขึ้น Black Cleaver ลดเกราะให้ทุกการโจมตีฮีลมากขึ้น และสโลว์จาก Stridebreaker ยังใช้ได้แม้ตายแล้ว"
         ]
       ],
       "augments": [
-        "การฮีลหรือให้โล่แก่เพื่อนร่วมทีมจะอวยพรพวกเขา และดาเมจของพวกเขาจะเติมศรัทธาให้คุณ เมื่อมีศรัทธาพอ จะปล่อยคลื่นกระแทกที่สร้างดาเมจเวทและประหารศัตรูที่เลือดน้อย",
-        "ได้รับพลังฮีลและโล่ 25% และอีก 35% ต่อเกราะหรือต้านทานเวทโบนัสทุก 100",
-        "การฮีลและโล่ของคุณยังเพิ่มเกราะและต้านทานเวทของเป้าหมาย 30 ถึง 60 เป็นเวลา 3 วินาที",
-        "การใช้สกิลอื่นจะรีเซ็ตคูลดาวน์ของสกิลที่เลือก"
+        "เมื่อโจมตี ยิงลูกศรที่สร้างความเสียหาย 40% และใช้เอฟเฟกต์ On-Hit ของคุณที่ประสิทธิภาพ 40% ได้รับความเร็วโจมตีรวม 10%",
+        "การโจมตีต่อเนื่องครั้งที่สามทุกครั้งใส่แชมเปี้ยนศัตรูสร้างความเสียหายจริง และเพิ่มความเสียหายของเอฟเฟกต์นี้อย่างถาวร",
+        "การโจมตีของคุณเผาศัตรูด้วย สร้างความเสียหายเวท 0.4% ของพลังชีวิตสูงสุดต่อวินาทีเป็นเวลา 5 วินาที Burn นี้สะสมได้ไม่จำกัด",
+        "ได้รับ Omnivamp 15%"
       ]
     },
     "tr": {
-      "title": "Prizmatik Pazara Giriş Bariyeri",
-      "why": "Lux lazeri kenara bırakıp takım arkadaşıyla çalışan yürüyen bir oyuncağa dönüşüyor: Prizmatik Bariyer dostlarını kutsuyor, onların vuruşları dev bir şok dalgasını dolduruyor ve ne kadar canı sileceğine Lux'ün kendi zırhı karar veriyor.",
-      "play": "W'yu fulle ve Aşırı Yüklü güçlendirmesini yalnızca Prizmatik Bariyer yeteneğine denk gelirse al. Takımının ortasında dur ve asayı at, Işık Bağı kullan, yine at, Işık Patlaması kullan, yine at. Bunu gerçek savaşlara sakla: durmadan yetenek kullanmak mananı yaklaşık 20 saniyede bitirir.",
-      "tagline": "Tam zırhlı Lux, enerjisini sadece takım arkadaşlarından alıyor",
+      "title": "Ölümün Görkemi ve Ölüm Aylığı",
+      "why": "Sion hayatta kalmak için hiçbir şey almıyor: bütün dizilim Ölümün Görkemi için, orada her vuruş onu iyileştiriyor, yani ne kadar sert vurursa ceset olarak o kadar uzun dövüşüyor.",
+      "play": "Durdurulamaz Hücum ile arka hatlarına dal ve orada bilerek öl. Ayağa kalkınca Hareket Hızı için herhangi bir yeteneğe bas, Hızkesen kullan ve tek hedefte kal ki yanma ve üçüncü vuruşlar birikmeye devam etsin.",
+      "tagline": "Dövüşün zaten ölü olduğu kısmı için altı eşya ve dört güçlendirme",
       "how": [
         [
-          "Prizmatik Bariyer",
-          "Asa giderken içinden geçtiği her dosta, dönerken de bir kez daha kalkan verir, yani iyi bir atış herkesi 8 saniyeliğine kutsar."
+          "Ölümün Görkemi",
+          "Sion öldükten sonra tam Canla, 1,75 Saldırı Hızı ve %100 Can Çalma ile ayağa kalkar ve her vuruşa hedefin azami Canının %10'u eklenir. Canı gitgide daha hızlı erir ve onu yalnızca Can Çalma ile Her Şeye Can Çalma doldurur."
         ],
         [
           "Güçlendirmeler",
-          "Kudret, kutsanmış dostlar rakip şampiyonlara 50 kez vurunca bir şok dalgası gönderir ve canı Lux'ün İyileştirme ve Kalkan Gücünün dörtte birinin altında kalan herkesi infaz eder. Protein İçeceği her 100 bonus Zırh veya Büyü Direnci için bu gücün %35'ini verir. Prizmatik Bariyer üzerindeki Aşırı Yüklü, Lux başka bir yetenek kullandığında bekleme süresini sıfırlar, böylece Rüzgâra Fısıldayan'ın Lütfu bonus Zırhını ve Büyü Direncini neredeyse hiç düşürmez."
+          "Çifte Silah her vuruşun ardından hasarının %40'ı kadar vuran bir ok yollar, Üçüncü Vuruşun Acısı her üçüncü vuruşta, yani yaklaşık 1,7 saniyede bir, hedefin azami Canının %6'sı kadar gerçek hasar ekler, Yakıcı Damga ise sınırsız biriken bir yanma yığar. Kana Kana ile gelen Her Şeye Can Çalma, yanmayı ve gerçek hasarı da Cana çevirir."
         ],
         [
           "Eşyalar",
-          "Altı tank eşyası, sıfır Yetenek Gücü ve çizme yok. Şahbaz Jak'Sho ve Doğanın Kudreti tam güce ulaşıp Rüzgâra Fısıldayan'ın Lütfu de etkinken şok dalgası yaklaşık %75 canın altını infaz eder. Onca atışın manası Donmuş Yürek ile gelir, Demir Solari'nin Broşu takıma da kalkan verir."
+          "Ölüyken Saldırı Hızı sabittir, bu yüzden eşyalar vuruş başına hasar alır. Mahvolmuş Kralın Kılıcı, Kraken Katili ve Kanasusamış daha sert vurdurur, Kara Balta Zırhı keser ve her vuruş daha çok iyileştirir, Hızkesen yavaşlatması ise mezardan bile çalışır."
         ]
       ],
       "augments": [
-        "Müttefikleri iyileştirmek veya kalkanla korumak onları kutsar ve onların hasarı seni bağlılıkla doldurur. Yeterli bağlılığa ulaştığında büyü hasarı veren ve düşük canlı düşmanları infaz eden bir şok dalgası salarsın.",
-        "%25 İyileştirme ve Kalkan Gücü kazan, ayrıca her 100 bonus Zırh veya Büyü Direnci için %35 daha.",
-        "İyileştirmelerin ve kalkanların hedefin Zırhını ve Büyü Direncini de 3 saniyeliğine 30 ila 60 artırır.",
-        "Başka bir Yetenek kullanmak seçilen yeteneğin bekleme süresini sıfırlar."
+        "Saldırdığında, %40 hasar veren ve vuruş efektlerini %40 etkililikle uygulayan bir ok atarsın. Toplamda %10 Saldırı Hızı kazanırsın.",
+        "Rakip bir şampiyona yaptığın her üçüncü ardışık saldırı gerçek hasar verir ve bu etkinin hasarını kalıcı olarak artırır.",
+        "Saldırıların rakipleri de yakar ve 5 saniye boyunca saniyede azami Can'larının %0,4'ü kadar büyü hasarı verir. Bu yanma sonsuz kez birikebilir.",
+        "%15 Her Şeye Can Çalma kazanırsın."
       ]
     },
     "vi": {
-      "title": "Lăng Kính Phòng Hộ, Rào Cản Gia Nhập",
-      "why": "Lux cất tia laser đi và biến thành món đồ chơi biết đi chạy bằng đồng đội: Lăng Kính Phòng Hộ ban phước cho đồng minh, đòn đánh của họ sạc một làn sóng xung kích khổng lồ, còn giáp của chính cô quyết định nó xóa bao nhiêu máu.",
-      "play": "Nâng tối đa W, và chỉ lấy Quá Tải Sát Thương khi nó rơi vào Lăng Kính Phòng Hộ. Đứng giữa đội rồi ném gậy, dùng Khóa Ánh Sáng, ném tiếp, dùng Quả Cầu Ánh Sáng, ném tiếp. Để dành cho giao tranh thật: xả chiêu liên tục sẽ cạn năng lượng sau khoảng 20 giây.",
-      "tagline": "Lux mặc giáp kín người, chạy hoàn toàn bằng đồng đội",
+      "title": "Vinh Quang Tử Sĩ Kèm Tiền Tử Tuất",
+      "why": "Sion không mua gì để sống sót: cả bộ đồ dành cho Vinh Quang Tử Sĩ, khi mỗi đòn đánh đều hồi máu, nên đánh càng đau thì hắn càng chiến đấu lâu trong thân xác người chết.",
+      "play": "Dùng Bất Khả Kháng Cự lao vào tuyến sau của địch rồi cố tình chết ở đó. Khi hắn đứng dậy, bấm kỹ năng bất kỳ để tăng Tốc độ di chuyển, dùng Chùy Phản Kích và bám một mục tiêu để thiêu đốt và đòn thứ ba tiếp tục cộng dồn.",
+      "tagline": "Sáu trang bị và bốn lõi cho đoạn giao tranh mà hắn đã chết rồi",
       "how": [
         [
-          "Lăng Kính Phòng Hộ",
-          "Cây gậy tạo khiên cho mọi đồng minh nó bay qua lúc đi và thêm lần nữa lúc về, nên một cú ném chuẩn ban phước cho tất cả trong 8 giây."
+          "Vinh Quang Tử Sĩ",
+          "Sau khi chết, Sion đứng dậy với đầy máu, 1,75 Tốc độ đánh, 100% Hút máu và mỗi đòn đánh cộng thêm 10% Máu tối đa của mục tiêu. Máu tụt ngày càng nhanh, và chỉ Hút máu cùng hút máu toàn năng mới hồi lại được."
         ],
         [
           "Lõi nâng cấp",
-          "Đức Tin Tiếp Sức phóng sóng xung kích khi đồng minh được ban phước đánh trúng tướng địch 50 lần, và kết liễu ai còn dưới một phần tư Sức Mạnh Hồi Máu và Lá Chắn của cô. Tăng Cường Thể Lực cho 35% sức mạnh đó với mỗi 100 Giáp hoặc Kháng Phép cộng thêm. Quá Tải Sát Thương trên Lăng Kính Phòng Hộ làm mới hồi chiêu mỗi khi cô dùng chiêu khác, nên Phong Ngôn Chúc Phúc giữ Giáp và Kháng Phép cộng thêm của cô gần như liên tục."
+          "Vũ Khí Hạng Nhẹ bắn theo mỗi đòn đánh một mũi tên bằng 40% sát thương, Quá Tam Ba Họa cộng 6% Máu tối đa của mục tiêu thành sát thương chuẩn ở mỗi đòn thứ ba, khoảng 1,7 giây một lần, còn Hỏa Tinh cộng dồn thiêu đốt không giới hạn. Hút máu toàn năng từ Chùy Hấp Huyết biến cả thiêu đốt lẫn sát thương chuẩn thành máu."
         ],
         [
           "Trang bị",
-          "Sáu món đỡ đòn, không Sức Mạnh Phép Thuật và không giày. Khi Jak'Sho, Vỏ Bọc Thích Nghi và Giáp Thiên Nhiên chạy hết công suất và Phong Ngôn Chúc Phúc đang bật, sóng xung kích kết liễu ở dưới khoảng 75% máu. Tim Băng lo năng lượng cho từng ấy cú ném, còn Dây Chuyền Iron Solari tạo khiên cho cả đội."
+          "Tốc độ đánh bị khóa khi đã chết, nên trang bị tập trung vào sát thương mỗi đòn. Gươm Suy Vong, Móc Diệt Thủy Quái và Huyết Kiếm giúp đánh đau hơn, Rìu Đen giảm Giáp để mỗi đòn hồi nhiều hơn, và làm chậm của Chùy Phản Kích vẫn dùng được từ dưới mồ."
         ]
       ],
       "augments": [
-        "Hồi máu hoặc tạo lá chắn cho đồng minh sẽ ban phước cho họ, và sát thương họ gây ra tích lòng sùng kính cho bạn. Khi đủ lòng sùng kính, bạn giải phóng một làn sóng xung kích gây sát thương phép và kết liễu kẻ địch thấp máu.",
-        "Nhận 25% Sức Mạnh Hồi Máu và Lá Chắn, cộng 35% với mỗi 100 Giáp hoặc Kháng Phép cộng thêm.",
-        "Hồi máu và khiên của bạn còn tăng 30 đến 60 Giáp và Kháng Phép cho mục tiêu trong 3 giây.",
-        "Dùng kỹ năng khác sẽ đặt lại hồi chiêu của kỹ năng đã chọn."
+        "Khi Tấn Công, bắn một mũi tên gây 40% sát thương và áp dụng hiệu ứng khi đánh của bạn với 40% hiệu quả. Nhận 10% tổng Tốc Độ Đánh.",
+        "Mỗi đòn đánh liên tiếp thứ ba lên tướng địch gây sát thương chuẩn và tăng vĩnh viễn sát thương của hiệu ứng này.",
+        "Đòn đánh của bạn còn thiêu đốt kẻ địch, gây sát thương phép bằng 0,4% Máu tối đa mỗi giây trong 5 giây. Thiêu đốt này cộng dồn vô hạn.",
+        "Nhận 15% hút máu toàn năng."
       ]
     },
     "zh-CN": {
-      "title": "曲光屏障，市场准入壁垒",
-      "why": "拉克丝收起激光，变成一个靠队友驱动的行走玩具：曲光屏障祝福队友，队友的攻击为一道巨型冲击波充能，而她自己的护甲决定这道冲击波能抹掉多少生命值。",
-      "play": "主升W，只有超负荷落在曲光屏障上时才拿。站在队伍正中间，扔法杖，放光之束缚，再扔，放透光奇点，再扔。留到真正的团战再用：不停施法大约20秒就会耗光法力。",
-      "tagline": "全身重甲的拉克丝，全靠队友供电",
+      "title": "死亡荣耀抚恤金",
+      "why": "亡灵战神不买任何保命装备：整套出装都是为了死亡荣耀，此时每次攻击都会治疗他，所以打得越狠，尸体就站得越久。",
+      "play": "用蛮横冲撞冲进敌方后排，然后故意死在那里。他站起来后，按任意技能获得一段移动速度，使用挺进破坏者，并一直盯着一个目标打，让灼烧和第三击不断叠加。",
+      "tagline": "六件装备加四个强化，只为他已经死了的那段团战",
       "how": [
         [
-          "曲光屏障",
-          "法杖飞出去时为穿过的每个友军提供护盾，飞回来时再给一次，所以扔得好一下就能祝福所有人8秒。"
+          "死亡荣耀",
+          "亡灵战神死后会满血站起，拥有1.75攻击速度和100%生命偷取，每次攻击还附带目标10%最大生命值的伤害。他的生命值流失得越来越快，只有生命偷取和全能吸血能补回来。"
         ],
         [
           "海克斯强化",
-          "被祝福的友军命中敌方英雄50次后，信念者的强化会放出一道冲击波，并处决生命值百分比低于她治疗和护盾强度四分之一的敌人。蛋白粉奶昔每100额外护甲或额外魔法抗性提供35%的治疗和护盾强度。超负荷附在曲光屏障上时，每次施放其他技能都会重置它的冷却时间，所以风语者的祝福的额外双抗几乎不会断。"
+          "双刀流会在每次攻击后追加一发造成40%伤害的弩箭，伤不过三让每第三次攻击（约每1.7秒）附带目标6%最大生命值的真实伤害，火上浇油则叠加没有上限的灼烧。渴血的全能吸血把灼烧和真实伤害也变成生命值。"
         ],
         [
           "装备",
-          "六件坦克装备，没有法术强度，也没有鞋子。等千变者贾修和自然之力全部生效且风语者的祝福在身时，冲击波会处决生命值低于约75%的敌人。冰霜之心提供不停扔法杖所需的法力，钢铁烈阳之匣还能给全队护盾。"
+          "死后攻击速度是锁定的，所以装备只买单次攻击的伤害。破败王者之刃、海妖杀手和饮血剑让每一下更疼，黑色切割者削减护甲让每次攻击回得更多，挺进破坏者的减速在坟墓里照样能用。"
         ]
       ],
       "augments": [
-        "治疗友军或为其提供护盾会祝福他们，他们造成的伤害会为你积攒信仰。信仰足够时，释放一道冲击波，造成魔法伤害并处决低生命值敌人。",
-        "获得25%治疗和护盾强度，每100额外护甲或额外魔法抗性再获得35%。",
-        "你的治疗和护盾还会使目标的护甲和魔法抗性提升30到60，持续3秒。",
-        "使用其他技能会重置所选技能的冷却时间。"
+        "攻击时，发射一枚造成40%伤害的弹矢，并以40%的效果触发你的攻击特效。获得10%总攻击速度。",
+        "对敌方英雄的每第三次连续攻击会造成真实伤害，并永久提升该效果的伤害。",
+        "你的攻击还会灼烧敌人，在5秒内每秒造成相当于其0.4%最大生命值的魔法伤害。该灼烧可无限叠加。",
+        "获得15%全能吸血。"
       ]
     },
     "zh-TW": {
-      "title": "稜光障壁，市場進入障壁",
-      "why": "拉克絲收起雷射，變成一個靠隊友驅動的行走玩具：稜光障壁祝福隊友，隊友的攻擊替一道巨型衝擊波充能，而她自己的護甲決定這道衝擊波能抹掉多少生命。",
-      "play": "主點W，只有輸出超負荷落在稜光障壁上時才拿。站在隊伍正中間，丟法杖，放光明束縛，再丟，放光明異點，再丟。留到真正的團戰再用：不停施法大約20秒就會耗光魔力。",
-      "tagline": "全身重甲的拉克絲，全靠隊友供電",
+      "title": "光榮戰死撫卹金",
+      "why": "賽恩不買任何保命裝備：整套出裝都是為了光榮戰死，此時每次攻擊都會治療他，所以打得越狠，屍體就站得越久。",
+      "play": "用猛烈狂擊衝進敵方後排，然後故意死在那裡。他站起來後，按任意技能獲得一段移動速度，使用步履破壞者，並一直盯著同一個目標打，讓燃燒和第三擊不斷疊加。",
+      "tagline": "六件裝備加四個強化，只為了他已經死掉的那段團戰",
       "how": [
         [
-          "稜光障壁",
-          "法杖飛出去時替穿過的每個友軍上護盾，飛回來時再上一次，所以丟得好一下就能祝福所有人8秒。"
+          "光榮戰死",
+          "賽恩死後會滿血站起，擁有1.75攻擊速度和100%生命偷取，每次攻擊還附帶目標10%最大生命的傷害。他的生命流失得越來越快，只有生命偷取和全能吸血能補回來。"
         ],
         [
           "強化",
-          "被祝福的友軍命中敵方英雄50次後，因信得力會放出一道衝擊波，並處決生命百分比低於她治療與護盾強度四分之一的敵人。蛋白飲每100額外護甲或額外魔法防禦提供35%的治療與護盾強度。輸出超負荷附在稜光障壁上時，每次施放其他技能都會重置它的冷卻時間，所以風語者的祝福的額外雙防幾乎不會斷。"
+          "雙刀流會在每次攻擊後追加一發造成40%傷害的弩箭，三度傷害讓每第三次攻擊（約每1.7秒）附帶目標6%最大生命的真實傷害，煽風點火則疊加沒有上限的燃燒。飲血的全能吸血把燃燒和真實傷害也變成生命。"
         ],
         [
           "裝備",
-          "六件坦克裝備，沒有魔法攻擊，也沒有鞋子。等千變萬化之賈克修和自然之力全部生效且風語者的祝福在身時，衝擊波會處決生命低於約75%的敵人。冰霜之心提供不停丟法杖所需的魔力，日輪的加冕還能替全隊上護盾。"
+          "死後攻擊速度是鎖定的，所以裝備只買單次攻擊的傷害。殞落王者之劍、海妖殺手和嗜血者讓每一下更痛，黑色切割者削減物理防禦讓每次攻擊回得更多，步履破壞者的緩速在墳墓裡照樣能用。"
         ]
       ],
       "augments": [
-        "治療友軍或為其提供護盾會祝福他們，他們造成的傷害會為你累積信仰。信仰足夠時，釋放一道衝擊波，造成魔法傷害並處決低生命敵人。",
-        "獲得25%治療與護盾強度，每100額外護甲或額外魔法防禦再獲得35%。",
-        "你的治療和護盾還會使目標的護甲和魔法防禦提升30到60，持續3秒。",
-        "使用其他技能會重置所選技能的冷卻時間。"
+        "攻擊時，發射一枚造成40%傷害的彈矢，並以40%的效果觸發你的攻擊特效。獲得10%總攻擊速度。",
+        "對敵方英雄的每第三次連續攻擊會造成真實傷害，並永久提升此效果的傷害。",
+        "你的攻擊還會燃燒敵人，在5秒內每秒造成相當於其0.4%最大生命的魔法傷害。此燃燒可無限疊加。",
+        "獲得15%全能吸血。"
       ]
     }
   }

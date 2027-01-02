@@ -1337,6 +1337,44 @@
       ],
       "play": "Max W, and take Overloaded only when it lands on Prismatic Barrier. Stand in the middle of your team and throw the wand, cast Light Binding, throw it again, cast Lucent Singularity, throw it again. Save it for real fights: nonstop casting empties your mana in about 20 seconds.",
       "chef": "2026-12-25"
+    },
+    {
+      "id": "sion-glory-in-death-benefits",
+      "champion": "Sion",
+      "title": "Glory in Death Benefits",
+      "tagline": "Six items and four augments for the part of the fight where he's already dead",
+      "augments": [
+        "Dual Wield",
+        "Third Times the Harm",
+        "Firebrand",
+        "Goredrink"
+      ],
+      "core": 4,
+      "items": [
+        "Blade of The Ruined King",
+        "Kraken Slayer",
+        "Bloodthirster",
+        "Black Cleaver",
+        "Stridebreaker",
+        "Boots of Swiftness"
+      ],
+      "why": "Sion buys nothing to stay alive: the whole build is for Glory in Death, where every hit heals him, so the harder he swings, the longer he keeps fighting as a corpse.",
+      "how": [
+        [
+          "Glory in Death",
+          "After dying, Sion gets back up at full Health with 1.75 Attack Speed, 100% Life Steal and 10% of the target's max Health added to every hit. His Health drains faster and faster, and only Life Steal and Omnivamp can refill it."
+        ],
+        [
+          "Augments",
+          "Dual Wield follows each hit with a bolt for 40% of its damage, Third Times the Harm adds 6% of the target's max Health as true damage every third hit, about every 1.7 seconds, and Firebrand stacks a burn that never caps. Goredrink's Omnivamp turns the burn and the true damage into Health too."
+        ],
+        [
+          "Items",
+          "His Attack Speed is locked while he's dead, so the items buy damage per hit. Blade of The Ruined King, Kraken Slayer and Bloodthirster hit harder, Black Cleaver cuts Armor so each hit heals more, and Stridebreaker's slow still works from beyond the grave."
+        ]
+      ],
+      "play": "Ride Unstoppable Onslaught into their back line and die there on purpose. When he gets up, press any ability for a burst of Move Speed, use Stridebreaker, and stay on one target so the burn and the third hits keep stacking.",
+      "chef": "2027-01-01"
     }
   ]
 }
