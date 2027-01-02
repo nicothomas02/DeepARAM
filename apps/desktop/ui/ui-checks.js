@@ -92,7 +92,7 @@
     }
 
     // 4. Text cut off: a label whose words don't fit its box and aren't shown as "…".
-    for (const el of doc.body.querySelectorAll(".badge, .cue, .tag, .chip, button, .name, h1, h2, .slot span, .slot .nm")) {
+    for (const el of doc.body.querySelectorAll(".badge, .cue, .tag, .chip, button, .name, h1, h2, .slot span, .slot .nm, .parts")) {
       if (!visible(el)) continue;
       const h = /** @type {HTMLElement} */ (el), st = getComputedStyle(h);
       if (st.textOverflow === "ellipsis" || st.overflowX === "visible" && st.overflow === "visible") continue;
@@ -144,7 +144,8 @@
       const clipText = /text/.test(st.backgroundClip || st.getPropertyValue("-webkit-background-clip")) || rgb(st.getPropertyValue("-webkit-text-fill-color") || "")?.[3] === 0;
       if (fg && !clipText) {
         const bg = bgOf(el), a = lum(fg) * Number(st.opacity || 1), b = bg ? lum(bg) : a, ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-        if (bg && ratio < (size >= 18 ? 3 : 4.5)) add("low-contrast", "flag", `Hard to read (contrast ${ratio.toFixed(1)}:1): "${own.slice(0, 50)}"`, el);
+        // a button you can't press now is dim on purpose (the "‹" on the first page: 277 of these in a week's games)
+        if (bg && !el.closest(":disabled, [aria-disabled=true]") && ratio < (size >= 18 ? 3 : 4.5)) add("low-contrast", "flag", `Hard to read (contrast ${ratio.toFixed(1)}:1): "${own.slice(0, 50)}"`, el);
       }
       // In a game a glance is all there is (Nico 2026-11-24: seconds per alt-tab): long lines don't get read.
       // A card's name counts as one word ("Reroll marked → take The Boom and the Bass" is 5 to read).
@@ -187,6 +188,21 @@
         return w > 4 && h > 4 && w * h > 0.3 * Math.min(a.width * a.height, b.width * b.height);
       }));
       if (hit) add("overlap", "warn", `"${text(ea).slice(0, 30)}" and "${text(eb).slice(0, 30)}" are drawn on top of each other`, ea);
+    }
+    // The enlarged next tile and its arrow reach above their row: they may not cover the words around it ("Full build",
+    // its changes button, Buy now; weekly screen review 2027-01-02). Its own labels sit on the tile on purpose.
+    /** Where an element's own words are painted (a title's box is as wide as its card). @param {Element} el */
+    const words = (el) => [...el.childNodes].filter((n) => n.nodeType === 3 && (n.nodeValue ?? "").trim()).flatMap((n) => {
+      const r = doc.createRange();
+      r.selectNodeContents(n);
+      return [...r.getClientRects()];
+    });
+    for (const art of doc.querySelectorAll(".slot.nx > img, .slot.nx > svg")) {
+      if (!visible(art)) continue;
+      const a = art.getBoundingClientRect(), slot = art.closest(".slot");
+      const under = leaves.find((el) => !slot?.contains(el) && words(el).some((b) =>
+        Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3));
+      if (under) { add("next-covers-text", "warn", `The next item's picture covers "${text(under).slice(0, 40)}"`, under); break; }
     }
 
     // 9. Inside the app (Nico 2026-12-04): nothing that only makes sense on the website, like "Get the app". The app's

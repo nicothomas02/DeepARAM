@@ -1,5 +1,5 @@
 window.ZILEAN_DATA = {
- "patch": "16.23.8413489",
+ "patch": "16.24.8469498",
  "channel": "latest",
  "champion": {
   "name": "Zilean",

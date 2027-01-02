@@ -1,5 +1,5 @@
 window.GRAVES_DATA = {
- "patch": "16.23.8413489",
+ "patch": "16.24.8469498",
  "channel": "latest",
  "champion": {
   "name": "Graves",
@@ -142,7 +142,7 @@ window.GRAVES_DATA = {
     "BuffDuration": 15.0
    },
    "calcs": {},
-   "text": "Casting your ultimate ability resets the of all your basic abilities and grants you 300 basic ability haste for 15 seconds (20 second cooldown). Additionally, gain 30 ultimate haste."
+   "text": "Casting your ultimate ability resets the cooldowns of all your basic abilities and grants you 300 basic ability haste for 15 seconds (20 second cooldown). Additionally, gain 30 ultimate haste."
   },
   {
    "key": "ARAM_BreadAndCheese",

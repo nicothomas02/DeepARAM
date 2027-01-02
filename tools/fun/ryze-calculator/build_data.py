@@ -36,7 +36,14 @@ def main():
         sp = ryze[f"Characters/Ryze/Spells/{path}"]["mSpell"]
         dv = {d["name"]: d.get("values", [0] * 7)[1:6] for d in sp.get("DataValues", [])}
         calc = next(c for n, c in sp["mSpellCalculations"].items() if n.endswith("DamageCalc"))
-        ap_ratio = next(p["mCoefficient"] for p in calc["mFormulaParts"] if p["__type"] == "StatByCoefficientCalculationPart")
+        # the AP ratio sits in the formula itself or, since 26.24 on Q and E, in the spell's own APRatio value by rank
+        # (the same at every rank; the page shows one number, so a ratio that grows with rank stops the build)
+        ratios = {round(r, 4) for p in calc["mFormulaParts"] for r in
+                  ([p["mCoefficient"]] if p["__type"] == "StatByCoefficientCalculationPart"
+                   else dv[p["mDataValue"]] if p["__type"] == "StatByNamedDataValueCalculationPart" else [])}
+        if len(ratios) != 1:
+            raise SystemExit(f"Ryze {key}: expected one AP ratio, found {sorted(ratios)}")
+        ap_ratio = ratios.pop()
         mana_ratio = next(p["mCoefficient"] for p in calc["mFormulaParts"] if p["__type"] == "AbilityResourceByCoefficientCalculationPart")
         spells[key] = {"base": dv["BaseDamage"], "apRatio": round(ap_ratio, 4), "bonusManaRatio": round(mana_ratio, 4),
                        "cooldown": sp["cooldownTime"][1:6], "mana": (sp.get("mana") or [0] * 6)[1:6],
