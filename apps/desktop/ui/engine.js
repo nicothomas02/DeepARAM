@@ -38761,7 +38761,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
   var BUY_SLOT_STYLE = item_buy_slot_default.styles ?? {};
-  var ENGINE_VERSION = "1.4.178";
+  var ENGINE_VERSION = "1.4.179";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -41596,7 +41596,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
     let bootsWas = null;
     if (RULES.augmentCloseCall.on && k && taken.length && !picked.style) {
       const idOf = (it) => ownedId(itemId(it.icon));
-      const pureC = (i) => pureType(k.items[String(i)] ?? []);
+      const damage = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return `${t.includes("ad")}${t.includes("ap")}`;
+      };
       const crit = (i) => (k.items[String(i)] ?? []).includes("crit");
       const slotOf = (i) => BUY_SLOT_OWN[champKey(game.champ)]?.[String(i)] ?? BUY_SLOT[String(i)];
       const rare = new Set((champ0?.rareItems ?? []).map(ownedId));
@@ -41614,7 +41617,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.23",
         const held = partsOf2(p).filter((x) => owned.has(x) && (k.recipes[String(x)]?.[1] ?? 0) >= 1e3);
         const was = slotOf(p);
         return list.filter((id) => {
-          if (ids.includes(id) || owned.has(id) || bootIds.has(id) || questSet.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2e3 || pureC(id) !== pureC(p)) return false;
+          if (ids.includes(id) || owned.has(id) || bootIds.has(id) || questSet.has(id) || (k.recipes[String(id)]?.[1] ?? 0) < 2e3 || damage(id) !== damage(p)) return false;
           const at = slotOf(id);
           return at !== void 0 && was !== void 0 && Math.abs(at - was) <= 1 && held.every((x) => partsOf2(id).includes(x));
         });

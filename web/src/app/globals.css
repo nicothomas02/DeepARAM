@@ -37,6 +37,11 @@
   --prismatic: linear-gradient(100deg, #9fe7ff, #c9b8ff 40%, #ffb8e0 70%, #ffe2a3);
   /* The same hues as text: deepened on Mist so "Deep" in the wordmark stays readable. */
   --prismatic-ink: linear-gradient(100deg, #1a7fae, #6a4fd0 40%, #c03f8c 70%, #a8700c);
+  /* How much of a hue coloured text keeps, the rest is the text colour: less on Mist, where the bright hues (tags,
+     DeepScore, card accents) read at 2.3:1 to 3.4:1 (site check 2027-01-01). */
+  --ink-tag: 30%;
+  --ink-ds: 30%;
+  --ink-a: 45%;
   --r: 14px;
   --r-sm: 8px;
   /* Depth: layered shadows under cards and tiles, with a thin top highlight. */
@@ -55,6 +60,9 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --prismatic-ink: var(--prismatic);
+    --ink-tag: 70%;
+    --ink-ds: 60%;
+    --ink-a: 72%;
     --bg: #090b0f;
     --bg-rgb: 9 11 15;
     --surface: #11151c;
@@ -96,6 +104,9 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --prismatic-ink: var(--prismatic);
+  --ink-tag: 70%;
+  --ink-ds: 60%;
+  --ink-a: 72%;
   --bg: #090b0f;
   --bg-rgb: 9 11 15;
   --surface: #11151c;
@@ -3138,7 +3149,7 @@ html[data-motion="reduce"] *::after {
 }
 @supports (color: color-mix(in srgb, red 50%, blue)) {
   [data-accent] {
-    --a-ink: color-mix(in srgb, var(--a) 72%, var(--fg));
+    --a-ink: color-mix(in srgb, var(--a) var(--ink-a), var(--fg));
     --a-soft: color-mix(in srgb, var(--a) 16%, transparent);
   }
 }
@@ -4965,9 +4976,9 @@ html[data-scrolled] .site-header {
 }
 
 /* Champion pages tinted by their splash (components/SplashAccent.tsx): the hue and saturation come from
-   the art; the lightness is picked per theme so links and buttons stay readable. */
+   the art; the lightness is picked per theme so links and buttons stay readable (on Mist per hue too: --champ-l). */
 html[data-champ-accent] main {
-  --accent: hsl(var(--champ-h) var(--champ-s) 34%);
+  --accent: hsl(var(--champ-h) var(--champ-s) var(--champ-l, 34%));
   --accent-soft: hsl(var(--champ-h) 45% 90%);
   --accent-ink: #ffffff;
   --accent-ink-rgb: 255 255 255;
@@ -5869,7 +5880,7 @@ html[data-colors="colorblind"] :is(.deepscore, .ds-inline)[data-tier="A"] { --ds
 html[data-colors="colorblind"] :is(.deepscore, .ds-inline)[data-tier="B"] { --ds-c: #f2c14e; }
 html[data-colors="colorblind"] :is(.deepscore, .ds-inline)[data-tier="C"] { --ds-c: #d9731a; }
 /* Inline DeepScore (DeepScoreInline): the number in its tier colour, the letter as a small tag after it. */
-.ds-inline { color: var(--fg); color: color-mix(in oklch, var(--ds-c) 60%, var(--fg)); font-variant-numeric: tabular-nums; }
+.ds-inline { color: var(--fg); color: color-mix(in oklch, var(--ds-c) var(--ink-ds), var(--fg)); font-variant-numeric: tabular-nums; }
 .ds-inline .ds-tier {
   display: inline-block;
   margin-inline-start: 0.2rem;
@@ -5901,7 +5912,7 @@ html[data-colors="colorblind"] :is(.deepscore, .ds-inline)[data-tier="C"] { --ds
   box-shadow: 0 0 12px -5px var(--ds-c);
   /* Pulled toward the text colour so it reads on light and dark backgrounds alike. */
   color: var(--fg);
-  color: color-mix(in oklch, var(--ds-c) 60%, var(--fg));
+  color: color-mix(in oklch, var(--ds-c) var(--ink-ds), var(--fg));
   font: 700 0.875rem/1 var(--font-sans), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   cursor: default;
@@ -6148,7 +6159,7 @@ html[data-patch-new] .chip[data-dir="up"]::after {
 .items-group-label {
   width: 4.5rem;
   color: var(--tag);
-  color: color-mix(in oklch, var(--tag) 70%, var(--fg));
+  color: color-mix(in oklch, var(--tag) var(--ink-tag), var(--fg));
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -6165,7 +6176,7 @@ html[data-patch-new] .chip[data-dir="up"]::after {
   background: rgb(var(--tag-rgb) / 9%);
   background: color-mix(in srgb, var(--tag) 9%, transparent);
   color: var(--tag);
-  color: color-mix(in oklch, var(--tag) 70%, var(--fg));
+  color: color-mix(in oklch, var(--tag) var(--ink-tag), var(--fg));
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -6292,7 +6303,7 @@ html[data-device="mobile"] .items-group-label {
   border-radius: 999px;
   background: transparent;
   color: var(--tag);
-  color: color-mix(in oklch, var(--tag) 70%, var(--fg));
+  color: color-mix(in oklch, var(--tag) var(--ink-tag), var(--fg));
   font: 600 0.875rem/1.2 var(--font-sans), system-ui, sans-serif;
   white-space: nowrap;
   text-decoration: none;

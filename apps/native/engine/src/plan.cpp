@@ -2564,6 +2564,8 @@ void PlanRun::augment_close_calls() {
     return true;
   };
   // what may take planned item `p`'s place, before the call (TS rivals)
+  // AD, AP, both or neither (TS damage): a hybrid and a tank item are both "not pure", but not alike
+  auto damage = [&](double i) { return (tag(i, "ad") ? 1 : 0) + (tag(i, "ap") ? 2 : 0); };
   auto rivals = [&](double p, const Ids& idl) {
     Ids out;
     if (finished(p)) {
@@ -2577,7 +2579,7 @@ void PlanRun::augment_close_calls() {
     for (double x : partsOf(p)) if (owned.has(x) && cost(x) >= 1000) held.push_back(x);
     const Val was = slotOf(p);
     for (double id : list.order) {
-      if (includes(idl, id) || owned.has(id) || bootIds.has(id) || questSet.has(id) || !(cost(id) >= 2000) || pure(id) != pure(p)) continue;
+      if (includes(idl, id) || owned.has(id) || bootIds.has(id) || questSet.has(id) || !(cost(id) >= 2000) || damage(id) != damage(p)) continue;
       const Val at = slotOf(id);
       if (!at.is_undef() && !was.is_undef() && std::fabs(at.num() - was.num()) <= 1 && std::all_of(held.begin(), held.end(), [&](double x) { return includes(partsOf(id), x); })) out.push_back(id);
     }
