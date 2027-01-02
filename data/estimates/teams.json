@@ -4,21 +4,21 @@
  "snapshot": {
   "source": "101.qq.com (Tencent, official)",
   "server": "Tencent",
-  "champion_stat_date": "20261228",
-  "augment_stat_date": "20261228",
-  "fetched_at": "2026-12-28T22:44:11+00:00",
+  "champion_stat_date": "20270101",
+  "augment_stat_date": "20270101",
+  "fetched_at": "2027-01-01T20:05:15+00:00",
   "detail_date": "20261222",
   "aramhex": {
    "patch": "16.24",
    "fields": [],
    "source": "AramHex (github.com/czgreat/aramhex-data), CC BY-NC 4.0",
-   "note": "snapshot 6 days behind; champion rates from 101"
+   "note": "snapshot 10 days behind; champion rates from 101"
   }
  },
  "carry_over": 0.954,
  "carry_over_pairs": 6466,
- "pair_additivity_pts": 0.308,
- "pairs": 7256,
+ "pair_additivity_pts": 0.305,
+ "pairs": 7257,
  "max_per_champion": 3,
  "teams_label": "Strongest by data: ranked by champion win rates and pair synergy only",
  "teams": [
@@ -37,9 +37,9 @@
     "Hwei",
     "Zilean"
    ],
-   "projected_win_rate": 0.8102,
-   "from_champions": 0.7295,
-   "synergy_pts": 8.07,
+   "projected_win_rate": 0.8095,
+   "from_champions": 0.7297,
+   "synergy_pts": 7.98,
    "pairs_known": 9,
    "best_pairs": [
     [
@@ -74,9 +74,9 @@
     "Morgana",
     "Yuumi"
    ],
-   "projected_win_rate": 0.8048,
-   "from_champions": 0.7558,
-   "synergy_pts": 4.9,
+   "projected_win_rate": 0.8052,
+   "from_champions": 0.7556,
+   "synergy_pts": 4.96,
    "pairs_known": 10,
    "best_pairs": [
     [
@@ -112,7 +112,7 @@
     "Hwei"
    ],
    "projected_win_rate": 0.8046,
-   "from_champions": 0.7498,
+   "from_champions": 0.7497,
    "synergy_pts": 5.48,
    "pairs_known": 10,
    "best_pairs": [
@@ -148,17 +148,17 @@
     "Zilean",
     "Seraphine"
    ],
-   "projected_win_rate": 0.7841,
-   "from_champions": 0.6595,
-   "synergy_pts": 12.46,
+   "projected_win_rate": 0.7826,
+   "from_champions": 0.6593,
+   "synergy_pts": 12.33,
    "pairs_known": 7,
    "best_pairs": [
     [
-     "Zilean",
+     "Seraphine",
      "Belveth"
     ],
     [
-     "Seraphine",
+     "Zilean",
      "Belveth"
     ]
    ],
@@ -173,37 +173,37 @@
   {
    "champions": [
     4,
-    114,
-    25,
     777,
-    350
+    350,
+    245,
+    427
    ],
    "names": [
     "TwistedFate",
-    "Fiora",
-    "Morgana",
     "Yone",
-    "Yuumi"
+    "Yuumi",
+    "Ekko",
+    "Ivern"
    ],
-   "projected_win_rate": 0.7679,
-   "from_champions": 0.7177,
-   "synergy_pts": 5.03,
-   "pairs_known": 10,
+   "projected_win_rate": 0.7678,
+   "from_champions": 0.6794,
+   "synergy_pts": 8.85,
+   "pairs_known": 9,
    "best_pairs": [
     [
-     "Morgana",
-     "Fiora"
+     "Ekko",
+     "Ivern"
     ],
     [
-     "Yuumi",
-     "Yone"
+     "Ekko",
+     "Yuumi"
     ]
    ],
    "subclasses": [
     "Burst",
     "Skirmisher",
-    "Catcher",
-    "Skirmisher",
+    "Enchanter",
+    "Assassin",
     "Enchanter"
    ]
   },
@@ -222,9 +222,9 @@
     "Seraphine",
     "Ziggs"
    ],
-   "projected_win_rate": 0.7526,
+   "projected_win_rate": 0.7523,
    "from_champions": 0.6431,
-   "synergy_pts": 10.95,
+   "synergy_pts": 10.92,
    "pairs_known": 7,
    "best_pairs": [
     [
@@ -246,22 +246,59 @@
   },
   {
    "champions": [
+    114,
     10,
+    5,
+    25,
+    526
+   ],
+   "names": [
+    "Fiora",
+    "Kayle",
+    "XinZhao",
+    "Morgana",
+    "Rell"
+   ],
+   "projected_win_rate": 0.75,
+   "from_champions": 0.7183,
+   "synergy_pts": 3.16,
+   "pairs_known": 10,
+   "best_pairs": [
+    [
+     "XinZhao",
+     "Morgana"
+    ],
+    [
+     "Morgana",
+     "Fiora"
+    ]
+   ],
+   "subclasses": [
+    "Skirmisher",
+    "Specialist",
+    "Diver",
+    "Catcher",
+    "Vanguard"
+   ]
+  },
+  {
+   "champions": [
     223,
+    10,
     25,
     777,
     40
    ],
    "names": [
-    "Kayle",
     "TahmKench",
+    "Kayle",
     "Morgana",
     "Yone",
     "Janna"
    ],
-   "projected_win_rate": 0.7521,
-   "from_champions": 0.695,
-   "synergy_pts": 5.71,
+   "projected_win_rate": 0.7479,
+   "from_champions": 0.6949,
+   "synergy_pts": 5.3,
    "pairs_known": 10,
    "best_pairs": [
     [
@@ -274,8 +311,8 @@
     ]
    ],
    "subclasses": [
-    "Specialist",
     "Warden",
+    "Specialist",
     "Catcher",
     "Skirmisher",
     "Enchanter"
@@ -296,9 +333,9 @@
     "Lillia",
     "MasterYi"
    ],
-   "projected_win_rate": 0.7376,
-   "from_champions": 0.687,
-   "synergy_pts": 5.06,
+   "projected_win_rate": 0.7366,
+   "from_champions": 0.6861,
+   "synergy_pts": 5.05,
    "pairs_known": 10,
    "best_pairs": [
     [
@@ -320,43 +357,6 @@
   },
   {
    "champions": [
-    10,
-    5,
-    526,
-    876,
-    40
-   ],
-   "names": [
-    "Kayle",
-    "XinZhao",
-    "Rell",
-    "Lillia",
-    "Janna"
-   ],
-   "projected_win_rate": 0.7365,
-   "from_champions": 0.6882,
-   "synergy_pts": 4.84,
-   "pairs_known": 9,
-   "best_pairs": [
-    [
-     "Rell",
-     "Lillia"
-    ],
-    [
-     "Kayle",
-     "Janna"
-    ]
-   ],
-   "subclasses": [
-    "Specialist",
-    "Diver",
-    "Vanguard",
-    "Specialist",
-    "Enchanter"
-   ]
-  },
-  {
-   "champions": [
     5,
     526,
     112,
@@ -370,18 +370,18 @@
     "Nilah",
     "Seraphine"
    ],
-   "projected_win_rate": 0.7346,
-   "from_champions": 0.6358,
-   "synergy_pts": 9.87,
+   "projected_win_rate": 0.7335,
+   "from_champions": 0.6349,
+   "synergy_pts": 9.86,
    "pairs_known": 9,
    "best_pairs": [
     [
-     "Seraphine",
-     "Nilah"
-    ],
-    [
      "XinZhao",
      "Seraphine"
+    ],
+    [
+     "Seraphine",
+     "Nilah"
     ]
    ],
    "subclasses": [
@@ -407,17 +407,17 @@
     "Syndra",
     "Rengar"
    ],
-   "projected_win_rate": 0.7287,
-   "from_champions": 0.5717,
-   "synergy_pts": 15.69,
+   "projected_win_rate": 0.7294,
+   "from_champions": 0.5727,
+   "synergy_pts": 15.67,
    "pairs_known": 8,
    "best_pairs": [
     [
-     "Rengar",
+     "Viktor",
      "Ivern"
     ],
     [
-     "Viktor",
+     "Rengar",
      "Ivern"
     ]
    ],
@@ -431,318 +431,281 @@
   },
   {
    "champions": [
-    887,
-    526,
     777,
+    234,
+    40,
     112,
     427
    ],
    "names": [
-    "Gwen",
-    "Rell",
     "Yone",
+    "Viego",
+    "Janna",
     "Viktor",
     "Ivern"
    ],
-   "projected_win_rate": 0.7276,
-   "from_champions": 0.6516,
-   "synergy_pts": 7.6,
-   "pairs_known": 9,
+   "projected_win_rate": 0.7284,
+   "from_champions": 0.6267,
+   "synergy_pts": 10.17,
+   "pairs_known": 8,
    "best_pairs": [
     [
      "Viktor",
      "Ivern"
     ],
     [
-     "Ivern",
-     "Yone"
+     "Viktor",
+     "Viego"
     ]
    ],
    "subclasses": [
     "Skirmisher",
-    "Vanguard",
     "Skirmisher",
+    "Enchanter",
     "Battlemage",
     "Enchanter"
    ]
   },
   {
    "champions": [
-    37,
-    245,
-    42,
-    895,
-    427
-   ],
-   "names": [
-    "Sona",
-    "Ekko",
-    "Corki",
-    "Nilah",
-    "Ivern"
-   ],
-   "projected_win_rate": 0.7247,
-   "from_champions": 0.6312,
-   "synergy_pts": 9.34,
-   "pairs_known": 7,
-   "best_pairs": [
-    [
-     "Corki",
-     "Ivern"
-    ],
-    [
-     "Sona",
-     "Nilah"
-    ]
-   ],
-   "subclasses": [
-    "Enchanter",
-    "Assassin",
-    "Marksman",
-    "Skirmisher",
-    "Enchanter"
-   ]
-  },
-  {
-   "champions": [
+    526,
     17,
-    37,
-    78,
     876,
-    895
+    11,
+    245
    ],
    "names": [
+    "Rell",
     "Teemo",
-    "Sona",
-    "Poppy",
     "Lillia",
-    "Nilah"
+    "MasterYi",
+    "Ekko"
    ],
-   "projected_win_rate": 0.7192,
-   "from_champions": 0.6613,
-   "synergy_pts": 5.79,
-   "pairs_known": 9,
+   "projected_win_rate": 0.7196,
+   "from_champions": 0.6715,
+   "synergy_pts": 4.82,
+   "pairs_known": 10,
    "best_pairs": [
     [
-     "Sona",
-     "Nilah"
+     "MasterYi",
+     "Teemo"
     ],
     [
-     "Poppy",
+     "Rell",
      "Lillia"
     ]
    ],
    "subclasses": [
+    "Vanguard",
     "Specialist",
-    "Enchanter",
-    "Warden",
     "Specialist",
-    "Skirmisher"
-   ]
-  },
-  {
-   "champions": [
-    13,
-    37,
-    78,
-    40,
-    236
-   ],
-   "names": [
-    "Ryze",
-    "Sona",
-    "Poppy",
-    "Janna",
-    "Lucian"
-   ],
-   "projected_win_rate": 0.7183,
-   "from_champions": 0.662,
-   "synergy_pts": 5.62,
-   "pairs_known": 9,
-   "best_pairs": [
-    [
-     "Janna",
-     "Lucian"
-    ],
-    [
-     "Sona",
-     "Lucian"
-    ]
-   ],
-   "subclasses": [
-    "Battlemage",
-    "Enchanter",
-    "Warden",
-    "Enchanter",
-    "Marksman"
-   ]
-  },
-  {
-   "champions": [
-    887,
-    799,
-    44,
-    888,
-    161
-   ],
-   "names": [
-    "Gwen",
-    "Ambessa",
-    "Taric",
-    "Renata",
-    "Velkoz"
-   ],
-   "projected_win_rate": 0.7059,
-   "from_champions": 0.6023,
-   "synergy_pts": 10.36,
-   "pairs_known": 7,
-   "best_pairs": [
-    [
-     "Ambessa",
-     "Renata"
-    ],
-    [
-     "Taric",
-     "Gwen"
-    ]
-   ],
-   "subclasses": [
     "Skirmisher",
-    "Diver",
-    "Warden",
-    "Enchanter",
-    "Artillery"
-   ]
-  },
-  {
-   "champions": [
-    799,
-    234,
-    3,
-    888,
-    161
-   ],
-   "names": [
-    "Ambessa",
-    "Viego",
-    "Galio",
-    "Renata",
-    "Velkoz"
-   ],
-   "projected_win_rate": 0.7024,
-   "from_champions": 0.5968,
-   "synergy_pts": 10.56,
-   "pairs_known": 8,
-   "best_pairs": [
-    [
-     "Ambessa",
-     "Renata"
-    ],
-    [
-     "Viego",
-     "Renata"
-    ]
-   ],
-   "subclasses": [
-    "Diver",
-    "Skirmisher",
-    "Warden",
-    "Enchanter",
-    "Artillery"
-   ]
-  },
-  {
-   "champions": [
-    887,
-    11,
-    44,
-    888,
-    115
-   ],
-   "names": [
-    "Gwen",
-    "MasterYi",
-    "Taric",
-    "Renata",
-    "Ziggs"
-   ],
-   "projected_win_rate": 0.7013,
-   "from_champions": 0.5949,
-   "synergy_pts": 10.64,
-   "pairs_known": 7,
-   "best_pairs": [
-    [
-     "MasterYi",
-     "Ziggs"
-    ],
-    [
-     "Taric",
-     "Gwen"
-    ]
-   ],
-   "subclasses": [
-    "Skirmisher",
-    "Skirmisher",
-    "Warden",
-    "Enchanter",
-    "Artillery"
+    "Assassin"
    ]
   },
   {
    "champions": [
     17,
-    799,
+    78,
+    876,
     234,
-    3,
-    21
+    40
    ],
    "names": [
     "Teemo",
-    "Ambessa",
+    "Poppy",
+    "Lillia",
     "Viego",
-    "Galio",
-    "MissFortune"
+    "Janna"
    ],
-   "projected_win_rate": 0.6971,
-   "from_champions": 0.6279,
-   "synergy_pts": 6.92,
+   "projected_win_rate": 0.7194,
+   "from_champions": 0.6564,
+   "synergy_pts": 6.29,
    "pairs_known": 9,
    "best_pairs": [
     [
-     "MissFortune",
-     "Viego"
+     "Poppy",
+     "Lillia"
     ],
     [
-     "MissFortune",
-     "Ambessa"
+     "Janna",
+     "Viego"
     ]
    ],
    "subclasses": [
     "Specialist",
-    "Diver",
-    "Skirmisher",
     "Warden",
-    "Marksman"
+    "Specialist",
+    "Skirmisher",
+    "Enchanter"
    ]
   },
   {
    "champions": [
+    37,
+    78,
+    412,
+    901,
+    163
+   ],
+   "names": [
+    "Sona",
+    "Poppy",
+    "Thresh",
+    "Smolder",
+    "Taliyah"
+   ],
+   "projected_win_rate": 0.7132,
+   "from_champions": 0.5927,
+   "synergy_pts": 12.05,
+   "pairs_known": 8,
+   "best_pairs": [
+    [
+     "Poppy",
+     "Smolder"
+    ],
+    [
+     "Thresh",
+     "Smolder"
+    ]
+   ],
+   "subclasses": [
+    "Enchanter",
+    "Warden",
+    "Catcher",
+    "Marksman",
+    "Battlemage"
+   ]
+  },
+  {
+   "champions": [
+    887,
+    799,
+    44,
+    888,
+    161
+   ],
+   "names": [
+    "Gwen",
+    "Ambessa",
+    "Taric",
+    "Renata",
+    "Velkoz"
+   ],
+   "projected_win_rate": 0.7057,
+   "from_champions": 0.6033,
+   "synergy_pts": 10.25,
+   "pairs_known": 7,
+   "best_pairs": [
+    [
+     "Ambessa",
+     "Renata"
+    ],
+    [
+     "Taric",
+     "Gwen"
+    ]
+   ],
+   "subclasses": [
+    "Skirmisher",
+    "Diver",
+    "Warden",
+    "Enchanter",
+    "Artillery"
+   ]
+  },
+  {
+   "champions": [
+    37,
+    42,
+    895,
+    412,
+    163
+   ],
+   "names": [
+    "Sona",
+    "Corki",
+    "Nilah",
+    "Thresh",
+    "Taliyah"
+   ],
+   "projected_win_rate": 0.7045,
+   "from_champions": 0.5974,
+   "synergy_pts": 10.7,
+   "pairs_known": 8,
+   "best_pairs": [
+    [
+     "Sona",
+     "Nilah"
+    ],
+    [
+     "Sona",
+     "Taliyah"
+    ]
+   ],
+   "subclasses": [
+    "Enchanter",
+    "Marksman",
+    "Skirmisher",
+    "Catcher",
+    "Battlemage"
+   ]
+  },
+  {
+   "champions": [
+    37,
+    799,
+    236,
+    412,
+    163
+   ],
+   "names": [
+    "Sona",
+    "Ambessa",
+    "Lucian",
+    "Thresh",
+    "Taliyah"
+   ],
+   "projected_win_rate": 0.7011,
+   "from_champions": 0.6134,
+   "synergy_pts": 8.78,
+   "pairs_known": 10,
+   "best_pairs": [
+    [
+     "Sona",
+     "Taliyah"
+    ],
+    [
+     "Taliyah",
+     "Thresh"
+    ]
+   ],
+   "subclasses": [
+    "Enchanter",
+    "Diver",
+    "Marksman",
+    "Catcher",
+    "Battlemage"
+   ]
+  },
+  {
+   "champions": [
+    887,
     11,
-    36,
-    161,
-    63,
+    44,
+    888,
     115
    ],
    "names": [
+    "Gwen",
     "MasterYi",
-    "DrMundo",
-    "Velkoz",
-    "Brand",
+    "Taric",
+    "Renata",
     "Ziggs"
    ],
-   "projected_win_rate": 0.6918,
-   "from_champions": 0.5526,
-   "synergy_pts": 13.93,
+   "projected_win_rate": 0.7,
+   "from_champions": 0.5955,
+   "synergy_pts": 10.45,
    "pairs_known": 7,
    "best_pairs": [
     [
@@ -750,15 +713,52 @@
      "Ziggs"
     ],
     [
-     "MasterYi",
-     "Brand"
+     "Taric",
+     "Gwen"
     ]
    ],
    "subclasses": [
     "Skirmisher",
-    "Juggernaut",
-    "Artillery",
-    "Burst",
+    "Skirmisher",
+    "Warden",
+    "Enchanter",
+    "Artillery"
+   ]
+  },
+  {
+   "champions": [
+    887,
+    799,
+    3,
+    888,
+    115
+   ],
+   "names": [
+    "Gwen",
+    "Ambessa",
+    "Galio",
+    "Renata",
+    "Ziggs"
+   ],
+   "projected_win_rate": 0.698,
+   "from_champions": 0.6052,
+   "synergy_pts": 9.28,
+   "pairs_known": 9,
+   "best_pairs": [
+    [
+     "Ambessa",
+     "Renata"
+    ],
+    [
+     "Ziggs",
+     "Ambessa"
+    ]
+   ],
+   "subclasses": [
+    "Skirmisher",
+    "Diver",
+    "Warden",
+    "Enchanter",
     "Artillery"
    ]
   }
@@ -780,9 +780,9 @@
     "Hwei",
     "Zilean"
    ],
-   "projected_win_rate": 0.8102,
-   "from_champions": 0.7295,
-   "synergy_pts": 8.07,
+   "projected_win_rate": 0.8095,
+   "from_champions": 0.7297,
+   "synergy_pts": 7.98,
    "pairs_known": 9,
    "best_pairs": [
     [
@@ -805,43 +805,6 @@
   {
    "champions": [
     157,
-    200,
-    526,
-    910,
-    147
-   ],
-   "names": [
-    "Yasuo",
-    "Belveth",
-    "Rell",
-    "Hwei",
-    "Seraphine"
-   ],
-   "projected_win_rate": 0.8045,
-   "from_champions": 0.7097,
-   "synergy_pts": 9.48,
-   "pairs_known": 9,
-   "best_pairs": [
-    [
-     "Seraphine",
-     "Belveth"
-    ],
-    [
-     "Belveth",
-     "Hwei"
-    ]
-   ],
-   "subclasses": [
-    "Skirmisher",
-    "Skirmisher",
-    "Vanguard",
-    "Artillery",
-    "Enchanter"
-   ]
-  },
-  {
-   "champions": [
-    157,
     114,
     223,
     910,
@@ -854,9 +817,9 @@
     "Hwei",
     "Seraphine"
    ],
-   "projected_win_rate": 0.804,
+   "projected_win_rate": 0.8045,
    "from_champions": 0.7245,
-   "synergy_pts": 7.96,
+   "synergy_pts": 7.99,
    "pairs_known": 9,
    "best_pairs": [
     [
@@ -878,6 +841,43 @@
   },
   {
    "champions": [
+    157,
+    200,
+    526,
+    910,
+    147
+   ],
+   "names": [
+    "Yasuo",
+    "Belveth",
+    "Rell",
+    "Hwei",
+    "Seraphine"
+   ],
+   "projected_win_rate": 0.8037,
+   "from_champions": 0.7095,
+   "synergy_pts": 9.42,
+   "pairs_known": 9,
+   "best_pairs": [
+    [
+     "Seraphine",
+     "Belveth"
+    ],
+    [
+     "Belveth",
+     "Hwei"
+    ]
+   ],
+   "subclasses": [
+    "Skirmisher",
+    "Skirmisher",
+    "Vanguard",
+    "Artillery",
+    "Enchanter"
+   ]
+  },
+  {
+   "champions": [
     4,
     200,
     25,
@@ -891,9 +891,9 @@
     "Poppy",
     "Yuumi"
    ],
-   "projected_win_rate": 0.7698,
-   "from_champions": 0.714,
-   "synergy_pts": 5.58,
+   "projected_win_rate": 0.769,
+   "from_champions": 0.7133,
+   "synergy_pts": 5.57,
    "pairs_known": 10,
    "best_pairs": [
     [
@@ -917,73 +917,73 @@
    "champions": [
     4,
     114,
-    10,
     223,
+    10,
     25
    ],
    "names": [
     "TwistedFate",
     "Fiora",
-    "Kayle",
     "TahmKench",
+    "Kayle",
     "Morgana"
    ],
-   "projected_win_rate": 0.7653,
-   "from_champions": 0.7442,
-   "synergy_pts": 2.11,
+   "projected_win_rate": 0.7644,
+   "from_champions": 0.7439,
+   "synergy_pts": 2.05,
    "pairs_known": 10,
    "best_pairs": [
     [
      "Morgana",
-     "Fiora"
+     "TahmKench"
     ],
     [
      "Morgana",
-     "TahmKench"
+     "Fiora"
     ]
    ],
    "subclasses": [
     "Burst",
     "Skirmisher",
-    "Specialist",
     "Warden",
+    "Specialist",
     "Catcher"
    ]
   },
   {
    "champions": [
     4,
-    114,
     78,
-    876,
-    350
+    350,
+    42,
+    427
    ],
    "names": [
     "TwistedFate",
-    "Fiora",
     "Poppy",
-    "Lillia",
-    "Yuumi"
+    "Yuumi",
+    "Corki",
+    "Ivern"
    ],
-   "projected_win_rate": 0.7641,
-   "from_champions": 0.7145,
-   "synergy_pts": 4.96,
-   "pairs_known": 10,
+   "projected_win_rate": 0.7617,
+   "from_champions": 0.6717,
+   "synergy_pts": 9.0,
+   "pairs_known": 8,
    "best_pairs": [
     [
-     "Poppy",
-     "Lillia"
+     "Corki",
+     "Ivern"
     ],
     [
-     "TwistedFate",
-     "Fiora"
+     "Corki",
+     "Yuumi"
     ]
    ],
    "subclasses": [
     "Burst",
-    "Skirmisher",
     "Warden",
-    "Specialist",
+    "Enchanter",
+    "Marksman",
     "Enchanter"
    ]
   },
@@ -1002,9 +1002,9 @@
     "Yone",
     "Yuumi"
    ],
-   "projected_win_rate": 0.7512,
-   "from_champions": 0.6818,
-   "synergy_pts": 6.94,
+   "projected_win_rate": 0.7508,
+   "from_champions": 0.6813,
+   "synergy_pts": 6.95,
    "pairs_known": 9,
    "best_pairs": [
     [
@@ -1039,9 +1039,9 @@
     "Nilah",
     "Seraphine"
    ],
-   "projected_win_rate": 0.7488,
-   "from_champions": 0.6391,
-   "synergy_pts": 10.97,
+   "projected_win_rate": 0.7495,
+   "from_champions": 0.6382,
+   "synergy_pts": 11.13,
    "pairs_known": 9,
    "best_pairs": [
     [
@@ -1049,8 +1049,8 @@
      "Zilean"
     ],
     [
-     "Seraphine",
-     "Nilah"
+     "XinZhao",
+     "Seraphine"
     ]
    ],
    "subclasses": [
@@ -1076,9 +1076,9 @@
     "Janna",
     "Zilean"
    ],
-   "projected_win_rate": 0.7424,
-   "from_champions": 0.6776,
-   "synergy_pts": 6.48,
+   "projected_win_rate": 0.7408,
+   "from_champions": 0.6766,
+   "synergy_pts": 6.42,
    "pairs_known": 9,
    "best_pairs": [
     [
@@ -1100,6 +1100,43 @@
   },
   {
    "champions": [
+    114,
+    777,
+    112,
+    427,
+    44
+   ],
+   "names": [
+    "Fiora",
+    "Yone",
+    "Viktor",
+    "Ivern",
+    "Taric"
+   ],
+   "projected_win_rate": 0.7317,
+   "from_champions": 0.6456,
+   "synergy_pts": 8.6,
+   "pairs_known": 9,
+   "best_pairs": [
+    [
+     "Viktor",
+     "Ivern"
+    ],
+    [
+     "Ivern",
+     "Yone"
+    ]
+   ],
+   "subclasses": [
+    "Skirmisher",
+    "Skirmisher",
+    "Battlemage",
+    "Enchanter",
+    "Warden"
+   ]
+  },
+  {
+   "champions": [
     777,
     876,
     245,
@@ -1113,18 +1150,18 @@
     "Ivern",
     "Taric"
    ],
-   "projected_win_rate": 0.7274,
-   "from_champions": 0.6337,
-   "synergy_pts": 9.37,
+   "projected_win_rate": 0.7269,
+   "from_champions": 0.635,
+   "synergy_pts": 9.2,
    "pairs_known": 9,
    "best_pairs": [
     [
-     "Taric",
-     "Lillia"
-    ],
-    [
      "Ekko",
      "Ivern"
+    ],
+    [
+     "Taric",
+     "Lillia"
     ]
    ],
    "subclasses": [
@@ -1150,9 +1187,9 @@
     "Lillia",
     "Taric"
    ],
-   "projected_win_rate": 0.7272,
-   "from_champions": 0.6772,
-   "synergy_pts": 5.0,
+   "projected_win_rate": 0.7231,
+   "from_champions": 0.6768,
+   "synergy_pts": 4.63,
    "pairs_known": 9,
    "best_pairs": [
     [
@@ -1161,7 +1198,7 @@
     ],
     [
      "XinZhao",
-     "Taric"
+     "Kayle"
     ]
    ],
    "subclasses": [
@@ -1174,76 +1211,39 @@
   },
   {
    "champions": [
-    887,
-    777,
-    112,
-    427,
-    44
-   ],
-   "names": [
-    "Gwen",
-    "Yone",
-    "Viktor",
-    "Ivern",
-    "Taric"
-   ],
-   "projected_win_rate": 0.7239,
-   "from_champions": 0.6288,
-   "synergy_pts": 9.51,
-   "pairs_known": 9,
-   "best_pairs": [
-    [
-     "Viktor",
-     "Ivern"
-    ],
-    [
-     "Ivern",
-     "Yone"
-    ]
-   ],
-   "subclasses": [
-    "Skirmisher",
-    "Skirmisher",
-    "Battlemage",
-    "Enchanter",
-    "Warden"
-   ]
-  },
-  {
-   "champions": [
     13,
     17,
-    234,
-    40,
-    3
+    876,
+    11,
+    12
    ],
    "names": [
     "Ryze",
     "Teemo",
-    "Viego",
-    "Janna",
-    "Galio"
+    "Lillia",
+    "MasterYi",
+    "Alistar"
    ],
-   "projected_win_rate": 0.7025,
-   "from_champions": 0.6512,
-   "synergy_pts": 5.14,
-   "pairs_known": 9,
+   "projected_win_rate": 0.7078,
+   "from_champions": 0.6601,
+   "synergy_pts": 4.77,
+   "pairs_known": 10,
    "best_pairs": [
     [
-     "Janna",
-     "Viego"
+     "MasterYi",
+     "Teemo"
     ],
     [
-     "Teemo",
-     "Viego"
+     "Alistar",
+     "Lillia"
     ]
    ],
    "subclasses": [
     "Battlemage",
     "Specialist",
+    "Specialist",
     "Skirmisher",
-    "Enchanter",
-    "Warden"
+    "Vanguard"
    ]
   },
   {
@@ -1252,26 +1252,26 @@
     234,
     3,
     888,
-    161
+    115
    ],
    "names": [
     "Ambessa",
     "Viego",
     "Galio",
     "Renata",
-    "Velkoz"
+    "Ziggs"
    ],
-   "projected_win_rate": 0.7024,
-   "from_champions": 0.5968,
-   "synergy_pts": 10.56,
+   "projected_win_rate": 0.7036,
+   "from_champions": 0.5909,
+   "synergy_pts": 11.27,
    "pairs_known": 8,
    "best_pairs": [
     [
-     "Ambessa",
-     "Renata"
+     "Ziggs",
+     "Viego"
     ],
     [
-     "Viego",
+     "Ambessa",
      "Renata"
     ]
    ],
@@ -1285,76 +1285,76 @@
   },
   {
    "champions": [
+    17,
     799,
     234,
-    112,
-    427,
-    98
+    40,
+    3
    ],
    "names": [
+    "Teemo",
     "Ambessa",
     "Viego",
-    "Viktor",
-    "Ivern",
-    "Shen"
+    "Janna",
+    "Galio"
    ],
-   "projected_win_rate": 0.7022,
-   "from_champions": 0.613,
-   "synergy_pts": 8.92,
+   "projected_win_rate": 0.7016,
+   "from_champions": 0.6452,
+   "synergy_pts": 5.64,
    "pairs_known": 8,
    "best_pairs": [
     [
-     "Viktor",
-     "Ivern"
+     "Janna",
+     "Viego"
     ],
     [
-     "Viktor",
+     "Teemo",
      "Viego"
     ]
    ],
    "subclasses": [
+    "Specialist",
     "Diver",
     "Skirmisher",
-    "Battlemage",
     "Enchanter",
     "Warden"
    ]
   },
   {
    "champions": [
-    17,
-    11,
+    13,
+    234,
     40,
     3,
-    119
+    888
    ],
    "names": [
-    "Teemo",
-    "MasterYi",
+    "Ryze",
+    "Viego",
     "Janna",
     "Galio",
-    "Draven"
+    "Renata"
    ],
-   "projected_win_rate": 0.6999,
-   "from_champions": 0.6326,
-   "synergy_pts": 6.73,
-   "pairs_known": 9,
+   "projected_win_rate": 0.6998,
+   "from_champions": 0.6231,
+   "synergy_pts": 7.67,
+   "pairs_known": 8,
    "best_pairs": [
     [
-     "Janna",
-     "Draven"
+     "Viego",
+     "Renata"
     ],
     [
-     "MasterYi",
-     "Teemo"
+     "Janna",
+     "Viego"
     ]
    ],
    "subclasses": [
-    "Specialist",
+    "Battlemage",
     "Skirmisher",
     "Enchanter",
     "Warden",
-    "Marksman"
+    "Enchanter"
    ]
   },
   {
@@ -1373,8 +1373,8 @@
     "Smolder"
    ],
    "projected_win_rate": 0.6972,
-   "from_champions": 0.6322,
-   "synergy_pts": 6.5,
+   "from_champions": 0.632,
+   "synergy_pts": 6.52,
    "pairs_known": 10,
    "best_pairs": [
     [
@@ -1409,9 +1409,9 @@
     "Brand",
     "Ziggs"
    ],
-   "projected_win_rate": 0.6918,
-   "from_champions": 0.5526,
-   "synergy_pts": 13.93,
+   "projected_win_rate": 0.6927,
+   "from_champions": 0.5525,
+   "synergy_pts": 14.02,
    "pairs_known": 7,
    "best_pairs": [
     [
@@ -1433,76 +1433,76 @@
   },
   {
    "champions": [
-    895,
+    887,
     12,
-    67,
-    136,
+    901,
+    89,
     111
    ],
    "names": [
-    "Nilah",
+    "Gwen",
     "Alistar",
-    "Vayne",
-    "AurelionSol",
+    "Smolder",
+    "Leona",
     "Nautilus"
    ],
-   "projected_win_rate": 0.6905,
-   "from_champions": 0.5619,
-   "synergy_pts": 12.86,
-   "pairs_known": 8,
+   "projected_win_rate": 0.6904,
+   "from_champions": 0.5595,
+   "synergy_pts": 13.09,
+   "pairs_known": 7,
    "best_pairs": [
     [
      "Nautilus",
-     "AurelionSol"
+     "Smolder"
     ],
     [
      "Alistar",
-     "Vayne"
+     "Smolder"
     ]
    ],
    "subclasses": [
     "Skirmisher",
     "Vanguard",
     "Marksman",
-    "Battlemage",
+    "Vanguard",
     "Vanguard"
    ]
   },
   {
    "champions": [
-    13,
     37,
-    245,
-    895,
-    875
+    799,
+    236,
+    163,
+    79
    ],
    "names": [
-    "Ryze",
     "Sona",
-    "Ekko",
-    "Nilah",
-    "Sett"
+    "Ambessa",
+    "Lucian",
+    "Taliyah",
+    "Gragas"
    ],
-   "projected_win_rate": 0.6897,
-   "from_champions": 0.6432,
-   "synergy_pts": 4.65,
-   "pairs_known": 10,
+   "projected_win_rate": 0.6842,
+   "from_champions": 0.5879,
+   "synergy_pts": 9.63,
+   "pairs_known": 9,
    "best_pairs": [
     [
      "Sona",
-     "Nilah"
+     "Taliyah"
     ],
     [
-     "Ekko",
-     "Nilah"
+     "Taliyah",
+     "Ambessa"
     ]
    ],
    "subclasses": [
-    "Battlemage",
     "Enchanter",
-    "Assassin",
-    "Skirmisher",
-    "Juggernaut"
+    "Diver",
+    "Marksman",
+    "Battlemage",
+    "Vanguard"
    ]
   }
  ]

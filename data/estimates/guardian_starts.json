@@ -5,125 +5,120 @@
   "16.24"
  ],
  "champions": {
-  "5": {
-   "lead": -0.9,
-   "margin": 1.4,
-   "games": 5119
-  },
   "10": {
    "lead": -0.7,
    "margin": 1.2,
-   "games": 6808
+   "games": 7458
   },
   "15": {
-   "lead": -0.1,
+   "lead": 0.0,
    "margin": 0.8,
-   "games": 16472
+   "games": 17962
   },
   "18": {
-   "lead": 0.2,
-   "margin": 0.7,
-   "games": 25192
+   "lead": 0.1,
+   "margin": 0.6,
+   "games": 27505
   },
   "21": {
-   "lead": -0.4,
-   "margin": 1.7,
-   "games": 3596
+   "lead": -0.3,
+   "margin": 1.6,
+   "games": 3941
   },
   "22": {
    "lead": 2.0,
-   "margin": 0.8,
-   "games": 16535
+   "margin": 0.7,
+   "games": 18101
   },
   "48": {
-   "lead": -0.6,
-   "margin": 1.4,
-   "games": 5050
+   "lead": -0.3,
+   "margin": 1.3,
+   "games": 5523
   },
   "51": {
-   "lead": 0.1,
+   "lead": -0.0,
    "margin": 0.5,
-   "games": 34501
+   "games": 37707
   },
   "67": {
-   "lead": -0.3,
+   "lead": -0.2,
    "margin": 0.5,
-   "games": 40961
+   "games": 44773
   },
   "81": {
    "lead": -0.2,
    "margin": 1.3,
-   "games": 5593
+   "games": 6101
   },
   "86": {
-   "lead": -0.8,
-   "margin": 3.0,
-   "games": 1039
+   "lead": -0.9,
+   "margin": 2.9,
+   "games": 1145
   },
   "96": {
-   "lead": 0.3,
-   "margin": 1.4,
-   "games": 6293
-  },
-  "104": {
-   "lead": -0.6,
-   "margin": 0.6,
-   "games": 24072
+   "lead": 0.5,
+   "margin": 1.3,
+   "games": 6900
   },
   "110": {
-   "lead": 0.5,
+   "lead": 0.4,
    "margin": 1.1,
-   "games": 7714
+   "games": 8369
+  },
+  "119": {
+   "lead": -0.5,
+   "margin": 0.5,
+   "games": 36161
   },
   "133": {
-   "lead": 0.1,
-   "margin": 1.5,
-   "games": 4614
+   "lead": -0.1,
+   "margin": 1.4,
+   "games": 5161
+  },
+  "164": {
+   "lead": -0.7,
+   "margin": 2.1,
+   "games": 2095
   },
   "166": {
-   "lead": -0.1,
-   "margin": 1.2,
-   "games": 7360
+   "lead": -0.0,
+   "margin": 1.1,
+   "games": 8046
   },
   "203": {
    "lead": -0.6,
    "margin": 0.9,
-   "games": 13044
+   "games": 14144
   },
   "221": {
-   "lead": 0.7,
-   "margin": 1.0,
-   "games": 11931
+   "lead": 0.9,
+   "margin": 0.9,
+   "games": 13320
   },
   "222": {
-   "lead": 3.6,
+   "lead": 3.5,
    "margin": 0.6,
-   "games": 28027
+   "games": 30566
   },
   "360": {
-   "lead": 0.4,
+   "lead": 0.3,
    "margin": 0.7,
-   "games": 20235
+   "games": 22152
   },
   "429": {
-   "lead": 3.0,
+   "lead": 3.1,
    "margin": 0.9,
-   "games": 13097
+   "games": 14310
   },
   "523": {
-   "lead": -0.3,
-   "margin": 0.7,
-   "games": 24982
-  },
-  "804": {
-   "lead": -0.4,
-   "margin": 0.5,
-   "games": 56733
+   "lead": -0.2,
+   "margin": 0.6,
+   "games": 27299
   },
   "895": {
-   "lead": 1.2,
+   "lead": 0.7,
    "margin": 1.5,
-   "games": 4304
+   "games": 4756
   }
  }
 }

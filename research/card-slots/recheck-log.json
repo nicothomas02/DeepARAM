@@ -1,8 +1,8 @@
 {
- "date": "2026-12-24",
+ "date": "2027-01-02",
  "patch": "16.23+16.24",
- "kept": 202,
- "dropped": 0,
+ "kept": 240,
+ "dropped": 5,
  "swaps": [
   {
    "champion": "Akshan",
@@ -65,6 +65,47 @@
    ]
   },
   {
+   "champion": "Akshan",
+   "id": 166,
+   "card_item": "Blade of The Ruined King",
+   "card_id": 3153,
+   "swap": "Axiom Arc",
+   "swap_id": 6696,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 18.19,
+   "gap": 2.1,
+   "se": 0.11,
+   "z": 19.4,
+   "free_gap": 2.0,
+   "slots": [
+    3,
+    3
+   ],
+   "aug_groups": "leads in 39 of 40 of its augment groups on 16.24 (+3.3); leads in 39 of 40 of its augment groups on 16.23 (+4.1)"
+  },
+  {
+   "champion": "Akshan",
+   "id": 166,
+   "card_item": "Kraken Slayer",
+   "card_id": 6672,
+   "swap": "Hexoptics C44",
+   "swap_id": 2523,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 2.6,
+   "gap": 1.8,
+   "se": 0.26,
+   "z": 7.0,
+   "free_gap": 2.1,
+   "slots": [
+    2,
+    3
+   ]
+  },
+  {
    "champion": "Ambessa",
    "id": 799,
    "card_item": "Black Cleaver",
@@ -101,6 +142,26 @@
    "free_gap": 5.0,
    "slots": [
     2,
+    3
+   ]
+  },
+  {
+   "champion": "Ambessa",
+   "id": 799,
+   "card_item": "Spear of Shojin",
+   "card_id": 3161,
+   "swap": "Voltaic Cyclosword",
+   "swap_id": 6699,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 12.87,
+   "gap": 3.6,
+   "se": 0.11,
+   "z": 33.3,
+   "free_gap": 2.9,
+   "slots": [
+    3,
     3
    ]
   },
@@ -159,6 +220,26 @@
    "se": 0.09,
    "z": 19.8,
    "free_gap": 1.5,
+   "slots": [
+    3,
+    1
+   ]
+  },
+  {
+   "champion": "Blitzcrank",
+   "id": 53,
+   "card_item": "Rabadon's Deathcap",
+   "card_id": 3089,
+   "swap": "Rod of Ages",
+   "swap_id": 6657,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.97,
+   "gap": 2.2,
+   "se": 0.2,
+   "z": 11.2,
+   "free_gap": 2.1,
    "slots": [
     3,
     1
@@ -241,7 +322,7 @@
    "free_gap": 2.5,
    "slots": [
     2,
-    3
+    2
    ]
   },
   {
@@ -263,7 +344,7 @@
     4,
     3
    ],
-   "aug_groups": "leads in 8 of 8 of its augment groups on 16.24 (+1.9); leads in 6 of 7 of its augment groups on 16.23 (+1.2)"
+   "aug_groups": "leads in 35 of 40 of its augment groups on 16.24 (+2.9); leads in 33 of 40 of its augment groups on 16.23 (+2.0)"
   },
   {
    "champion": "Caitlyn",
@@ -334,7 +415,7 @@
    "swap_id": 6696,
    "on_card": true,
    "verdict": "keep",
-   "why": "augment-led buyers (40%+), but the card item it would bring back answers an enemy (vs tanks)",
+   "why": "passes",
    "pick": 1.05,
    "gap": 4.3,
    "se": 0.25,
@@ -343,7 +424,8 @@
    "slots": [
     4,
     3
-   ]
+   ],
+   "aug_groups": "leads in 36 of 40 of its augment groups on 16.24 (+2.5); leads in 38 of 39 of its augment groups on 16.23 (+2.9)"
   },
   {
    "champion": "Corki",
@@ -386,6 +468,26 @@
    ]
   },
   {
+   "champion": "Corki",
+   "id": 42,
+   "card_item": "The Collector",
+   "card_id": 6676,
+   "swap": "Hexoptics C44",
+   "swap_id": 2523,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 2.25,
+   "gap": 1.5,
+   "se": 0.18,
+   "z": 8.2,
+   "free_gap": 1.7,
+   "slots": [
+    2,
+    3
+   ]
+  },
+  {
    "champion": "Diana",
    "id": 131,
    "card_item": "Stormsurge",
@@ -413,15 +515,15 @@
    "swap": "Jak'Sho, The Protean",
    "swap_id": 6665,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "bought later than the card item's slot (slot 4 vs 2)",
    "pick": 8.54,
    "gap": 4.7,
    "se": 0.15,
    "z": 30.9,
    "free_gap": 4.5,
    "slots": [
-    3,
+    2,
     4
    ]
   },
@@ -443,6 +545,26 @@
    "slots": [
     2,
     2
+   ]
+  },
+  {
+   "champion": "Diana",
+   "id": 131,
+   "card_item": "Void Staff",
+   "card_id": 3135,
+   "swap": "Rod of Ages",
+   "swap_id": 6657,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 2.57,
+   "gap": 1.9,
+   "se": 0.26,
+   "z": 7.2,
+   "free_gap": 1.8,
+   "slots": [
+    5,
+    1
    ]
   },
   {
@@ -506,13 +628,33 @@
    ]
   },
   {
+   "champion": "Hecarim",
+   "id": 120,
+   "card_item": "Death's Dance",
+   "card_id": 6333,
+   "swap": "Serylda's Grudge",
+   "swap_id": 6694,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.4,
+   "gap": 3.3,
+   "se": 0.2,
+   "z": 16.3,
+   "free_gap": 3.3,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
    "champion": "Illaoi",
    "id": 420,
    "card_item": "Jak'Sho, The Protean",
    "card_id": 6665,
    "swap": "Sterak's Gage",
    "swap_id": 3053,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 9.1,
@@ -564,7 +706,7 @@
     3,
     3
    ],
-   "aug_groups": "leads in 8 of 8 of its augment groups on 16.24 (+3.0); leads in 9 of 9 of its augment groups on 16.23 (+2.9)"
+   "aug_groups": "leads in 40 of 40 of its augment groups on 16.24 (+2.4); leads in 39 of 40 of its augment groups on 16.23 (+2.3)"
   },
   {
    "champion": "Irelia",
@@ -585,7 +727,7 @@
     4,
     2
    ],
-   "aug_groups": "leads in 11 of 11 of its augment groups on 16.24 (+4.2); leads in 9 of 9 of its augment groups on 16.23 (+5.0)"
+   "aug_groups": "leads in 40 of 40 of its augment groups on 16.24 (+3.9); leads in 40 of 40 of its augment groups on 16.23 (+4.7)"
   },
   {
    "champion": "Irelia",
@@ -594,7 +736,7 @@
    "card_id": 3053,
    "swap": "Terminus",
    "swap_id": 3302,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 6.23,
@@ -614,7 +756,7 @@
    "card_id": 6696,
    "swap": "Endless Hunger",
    "swap_id": 2517,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 15.39,
@@ -634,7 +776,7 @@
    "card_id": 6676,
    "swap": "Infinity Edge",
    "swap_id": 3031,
-   "on_card": false,
+   "on_card": true,
    "verdict": "keep",
    "why": "passes",
    "pick": 24.46,
@@ -706,7 +848,7 @@
     4,
     3
    ],
-   "aug_groups": "leads in 15 of 15 of its augment groups on 16.24 (+1.6); leads in 14 of 14 of its augment groups on 16.23 (+1.6)"
+   "aug_groups": "leads in 39 of 40 of its augment groups on 16.24 (+1.5); leads in 39 of 40 of its augment groups on 16.23 (+1.6)"
   },
   {
    "champion": "KSante",
@@ -735,7 +877,7 @@
    "card_id": 2504,
    "swap": "Spirit Visage",
    "swap_id": 3065,
-   "on_card": false,
+   "on_card": true,
    "verdict": "keep",
    "why": "passes",
    "pick": 16.86,
@@ -871,6 +1013,26 @@
   {
    "champion": "Lucian",
    "id": 236,
+   "card_item": "Infinity Edge",
+   "card_id": 3031,
+   "swap": "Voltaic Cyclosword",
+   "swap_id": 6699,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.34,
+   "gap": 5.7,
+   "se": 0.17,
+   "z": 33.3,
+   "free_gap": 6.0,
+   "slots": [
+    2,
+    3
+   ]
+  },
+  {
+   "champion": "Lucian",
+   "id": 236,
    "card_item": "Lord Dominik's Regards",
    "card_id": 3036,
    "swap": "Serylda's Grudge",
@@ -991,11 +1153,31 @@
   {
    "champion": "MasterYi",
    "id": 11,
+   "card_item": "Infinity Edge",
+   "card_id": 3031,
+   "swap": "Death's Dance",
+   "swap_id": 6333,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 30.3,
+   "gap": 1.8,
+   "se": 0.05,
+   "z": 36.0,
+   "free_gap": 1.5,
+   "slots": [
+    3,
+    3
+   ]
+  },
+  {
+   "champion": "MasterYi",
+   "id": 11,
    "card_item": "Blade of The Ruined King",
    "card_id": 3153,
    "swap": "Essence Reaver",
    "swap_id": 3508,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 10.11,
@@ -1015,7 +1197,7 @@
    "card_id": 3075,
    "swap": "Spear of Shojin",
    "swap_id": 3161,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 3.33,
@@ -1026,6 +1208,26 @@
    "slots": [
     4,
     3
+   ]
+  },
+  {
+   "champion": "Nasus",
+   "id": 75,
+   "card_item": "Frozen Heart",
+   "card_id": 3110,
+   "swap": "Sterak's Gage",
+   "swap_id": 3053,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.44,
+   "gap": 1.7,
+   "se": 0.27,
+   "z": 6.2,
+   "free_gap": 2.7,
+   "slots": [
+    4,
+    4
    ]
   },
   {
@@ -1124,7 +1326,7 @@
    "z": 34.8,
    "free_gap": 5.2,
    "slots": [
-    3,
+    2,
     3
    ]
   },
@@ -1255,7 +1457,7 @@
    "card_id": 3814,
    "swap": "Profane Hydra",
    "swap_id": 6698,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 10.02,
@@ -1315,7 +1517,7 @@
    "card_id": 3065,
    "swap": "Serylda's Grudge",
    "swap_id": 6694,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.02,
@@ -1335,7 +1537,7 @@
    "card_id": 6692,
    "swap": "Axiom Arc",
    "swap_id": 6696,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 8.69,
@@ -1409,6 +1611,46 @@
    ]
   },
   {
+   "champion": "Seraphine",
+   "id": 147,
+   "card_item": "Rabadon's Deathcap",
+   "card_id": 3089,
+   "swap": "Rod of Ages",
+   "swap_id": 6657,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.55,
+   "gap": 2.6,
+   "se": 0.2,
+   "z": 12.7,
+   "free_gap": 2.8,
+   "slots": [
+    3,
+    1
+   ]
+  },
+  {
+   "champion": "Seraphine",
+   "id": 147,
+   "card_item": "Luden's Echo",
+   "card_id": 6655,
+   "swap": "Blackfire Torch",
+   "swap_id": 2503,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 42.14,
+   "gap": 1.9,
+   "se": 0.06,
+   "z": 29.7,
+   "free_gap": 1.8,
+   "slots": [
+    1,
+    1
+   ]
+  },
+  {
    "champion": "Shyvana",
    "id": 102,
    "card_item": "Liandry's Torment",
@@ -1427,7 +1669,7 @@
     2,
     3
    ],
-   "aug_groups": "leads in 5 of 5 of its augment groups on 16.24 (+6.6); leads in 4 of 4 of its augment groups on 16.23 (+7.0)"
+   "aug_groups": "leads in 38 of 40 of its augment groups on 16.24 (+5.0); leads in 38 of 40 of its augment groups on 16.23 (+5.3)"
   },
   {
    "champion": "Singed",
@@ -1456,7 +1698,7 @@
    "card_id": 3083,
    "swap": "Cosmic Drive",
    "swap_id": 4629,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.05,
@@ -1532,6 +1774,26 @@
   {
    "champion": "Teemo",
    "id": 17,
+   "card_item": "Blackfire Torch",
+   "card_id": 2503,
+   "swap": "Statikk Shiv",
+   "swap_id": 3087,
+   "on_card": false,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 27.87,
+   "gap": 2.5,
+   "se": 0.04,
+   "z": 58.9,
+   "free_gap": 1.4,
+   "slots": [
+    2,
+    1
+   ]
+  },
+  {
+   "champion": "Teemo",
+   "id": 17,
    "card_item": "Malignance",
    "card_id": 3118,
    "swap": "Dusk and Dawn",
@@ -1572,6 +1834,26 @@
   {
    "champion": "Tristana",
    "id": 18,
+   "card_item": "The Collector",
+   "card_id": 6676,
+   "swap": "Phantom Dancer",
+   "swap_id": 3046,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 5.51,
+   "gap": 1.4,
+   "se": 0.14,
+   "z": 10.3,
+   "free_gap": 1.6,
+   "slots": [
+    2,
+    3
+   ]
+  },
+  {
+   "champion": "Tristana",
+   "id": 18,
    "card_item": "Lord Dominik's Regards",
    "card_id": 3036,
    "swap": "Bloodthirster",
@@ -1585,7 +1867,7 @@
    "z": 13.9,
    "free_gap": 1.6,
    "slots": [
-    4,
+    3,
     4
    ]
   },
@@ -1617,8 +1899,8 @@
    "swap": "Profane Hydra",
    "swap_id": 6698,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "same role or limit group as Ravenous Hydra on the card",
    "pick": 2.45,
    "gap": 3.7,
    "se": 0.16,
@@ -1628,7 +1910,7 @@
     3,
     3
    ],
-   "aug_groups": "leads in 9 of 9 of its augment groups on 16.24 (+5.2); leads in 8 of 8 of its augment groups on 16.23 (+6.7)"
+   "aug_groups": "leads in 40 of 40 of its augment groups on 16.24 (+4.8); leads in 40 of 40 of its augment groups on 16.23 (+6.4)"
   },
   {
    "champion": "Tryndamere",
@@ -1657,9 +1939,9 @@
    "card_id": 3036,
    "swap": "Axiom Arc",
    "swap_id": 6696,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
-   "why": "augment-led buyers (40%+), but the card item it would bring back answers an enemy (vs tanks)",
+   "why": "passes",
    "pick": 1.54,
    "gap": 8.0,
    "se": 0.21,
@@ -1668,7 +1950,8 @@
    "slots": [
     4,
     3
-   ]
+   ],
+   "aug_groups": "leads in 40 of 40 of its augment groups on 16.24 (+7.0); leads in 40 of 40 of its augment groups on 16.23 (+6.4)"
   },
   {
    "champion": "Twitch",
@@ -1711,6 +1994,26 @@
    ]
   },
   {
+   "champion": "Twitch",
+   "id": 29,
+   "card_item": "Infinity Edge",
+   "card_id": 3031,
+   "swap": "Experimental Hexplate",
+   "swap_id": 3073,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.33,
+   "gap": 2.6,
+   "se": 0.22,
+   "z": 11.7,
+   "free_gap": 2.6,
+   "slots": [
+    3,
+    3
+   ]
+  },
+  {
    "champion": "Varus",
    "id": 110,
    "card_item": "The Collector",
@@ -1726,7 +2029,7 @@
    "z": 44.7,
    "free_gap": 2.4,
    "slots": [
-    1,
+    2,
     1
    ]
   },
@@ -1757,7 +2060,7 @@
    "card_id": 6672,
    "swap": "Voltaic Cyclosword",
    "swap_id": 6699,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.47,
@@ -1773,11 +2076,31 @@
   {
    "champion": "Vayne",
    "id": 67,
+   "card_item": "Guinsoo's Rageblade",
+   "card_id": 3124,
+   "swap": "Hexoptics C44",
+   "swap_id": 2523,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.38,
+   "gap": 3.7,
+   "se": 0.19,
+   "z": 19.2,
+   "free_gap": 4.0,
+   "slots": [
+    2,
+    3
+   ]
+  },
+  {
+   "champion": "Vayne",
+   "id": 67,
    "card_item": "Jak'Sho, The Protean",
    "card_id": 6665,
    "swap": "Bloodthirster",
    "swap_id": 3072,
-   "on_card": false,
+   "on_card": true,
    "verdict": "keep",
    "why": "passes",
    "pick": 7.31,
@@ -1798,8 +2121,8 @@
    "swap": "Stormrazor",
    "swap_id": 3095,
    "on_card": true,
-   "verdict": "keep",
-   "why": "an augment drives it (14%+ of buyers), but the card item it would bring back answers an enemy (vs tanks)",
+   "verdict": "drop",
+   "why": "bought later than the card item's slot (slot 5 vs 1)",
    "pick": 3.13,
    "gap": 1.5,
    "se": 0.13,
@@ -1807,7 +2130,7 @@
    "free_gap": 2.1,
    "slots": [
     1,
-    null
+    5
    ]
   },
   {
@@ -1847,7 +2170,7 @@
    "free_gap": 1.4,
    "slots": [
     3,
-    2
+    3
    ]
   },
   {
@@ -1891,6 +2214,26 @@
    ]
   },
   {
+   "champion": "Warwick",
+   "id": 19,
+   "card_item": "Sundered Sky",
+   "card_id": 6610,
+   "swap": "Kraken Slayer",
+   "swap_id": 6672,
+   "on_card": false,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 2.15,
+   "gap": 2.0,
+   "se": 0.31,
+   "z": 6.4,
+   "free_gap": 1.8,
+   "slots": [
+    2,
+    2
+   ]
+  },
+  {
    "champion": "XinZhao",
    "id": 5,
    "card_item": "Spirit Visage",
@@ -1907,7 +2250,7 @@
    "free_gap": 2.6,
    "slots": [
     3,
-    2
+    3
    ]
   },
   {
@@ -1929,7 +2272,7 @@
     4,
     3
    ],
-   "aug_groups": "leads in 7 of 7 of its augment groups on 16.24 (+5.9); leads in 7 of 7 of its augment groups on 16.23 (+5.6)"
+   "aug_groups": "leads in 40 of 40 of its augment groups on 16.24 (+5.2); leads in 40 of 40 of its augment groups on 16.23 (+4.8)"
   },
   {
    "champion": "Yorick",
@@ -2052,13 +2395,33 @@
    ]
   },
   {
+   "champion": "Zilean",
+   "id": 26,
+   "card_item": "Rabadon's Deathcap",
+   "card_id": 3089,
+   "swap": "Malignance",
+   "swap_id": 3118,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 18.63,
+   "gap": 1.4,
+   "se": 0.09,
+   "z": 16.3,
+   "free_gap": 1.3,
+   "slots": [
+    4,
+    1
+   ]
+  },
+  {
    "champion": "Kayle",
    "id": 10,
    "card_item": "Guinsoo's Rageblade",
    "card_id": 3124,
    "swap": "Riftmaker",
    "swap_id": 4633,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 6.57,
@@ -2099,15 +2462,15 @@
    "swap": "Hexoptics C44",
    "swap_id": 2523,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "bought later than the card item's slot (slot 3 vs 1)",
    "pick": 1.17,
    "gap": 4.5,
    "se": 0.39,
    "z": 11.4,
    "free_gap": 4.5,
    "slots": [
-    2,
+    1,
     3
    ]
   },
@@ -2298,7 +2661,7 @@
    "card_id": 3084,
    "swap": "Blackfire Torch",
    "swap_id": 2503,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.29,
@@ -2334,6 +2697,48 @@
   {
    "champion": "Ahri",
    "id": 103,
+   "card_item": "Shadowflame",
+   "card_id": 4645,
+   "swap": "Archangel's Staff",
+   "swap_id": 3003,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 7.07,
+   "gap": 3.1,
+   "se": 0.11,
+   "z": 27.2,
+   "free_gap": 3.0,
+   "slots": [
+    3,
+    3
+   ],
+   "aug_groups": "leads in 40 of 40 of its augment groups on 16.24 (+2.0); leads in 40 of 40 of its augment groups on 16.23 (+1.9)"
+  },
+  {
+   "champion": "Ahri",
+   "id": 103,
+   "card_item": "Void Staff",
+   "card_id": 3135,
+   "swap": "Lich Bane",
+   "swap_id": 3100,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 2.18,
+   "gap": 2.4,
+   "se": 0.2,
+   "z": 12.2,
+   "free_gap": 3.9,
+   "slots": [
+    4,
+    2
+   ],
+   "aug_groups": "leads in 40 of 40 of its augment groups on 16.24 (+2.4); leads in 40 of 40 of its augment groups on 16.23 (+2.2)"
+  },
+  {
+   "champion": "Ahri",
+   "id": 103,
    "card_item": "Luden's Echo",
    "card_id": 6655,
    "swap": "Blackfire Torch",
@@ -2358,7 +2763,7 @@
    "card_id": 3072,
    "swap": "Youmuu's Ghostblade",
    "swap_id": 3142,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.02,
@@ -2407,7 +2812,7 @@
    "z": 36.8,
    "free_gap": 2.1,
    "slots": [
-    3,
+    4,
     4
    ]
   },
@@ -2458,7 +2863,7 @@
    "card_id": 6621,
    "swap": "Knight's Vow",
    "swap_id": 3109,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 4.37,
@@ -2488,6 +2893,26 @@
    "free_gap": 5.1,
    "slots": [
     2,
+    3
+   ]
+  },
+  {
+   "champion": "Draven",
+   "id": 119,
+   "card_item": "Lord Dominik's Regards",
+   "card_id": 3036,
+   "swap": "Hexoptics C44",
+   "swap_id": 2523,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 4.97,
+   "gap": 1.6,
+   "se": 0.11,
+   "z": 14.0,
+   "free_gap": 1.7,
+   "slots": [
+    3,
     3
    ]
   },
@@ -2594,6 +3019,26 @@
   {
    "champion": "Braum",
    "id": 201,
+   "card_item": "Unending Despair",
+   "card_id": 2502,
+   "swap": "Abyssal Mask",
+   "swap_id": 8020,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.05,
+   "gap": 2.0,
+   "se": 0.48,
+   "z": 4.2,
+   "free_gap": 2.2,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
+   "champion": "Braum",
+   "id": 201,
    "card_item": "Kaenic Rookern",
    "card_id": 2504,
    "swap": "Spirit Visage",
@@ -2628,7 +3073,7 @@
    "free_gap": 4.0,
    "slots": [
     3,
-    2
+    3
    ]
   },
   {
@@ -2652,13 +3097,53 @@
    ]
   },
   {
+   "champion": "Ashe",
+   "id": 22,
+   "card_item": "Imperial Mandate",
+   "card_id": 4005,
+   "swap": "Shadowflame",
+   "swap_id": 4645,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 8.42,
+   "gap": 1.9,
+   "se": 0.06,
+   "z": 30.0,
+   "free_gap": 1.9,
+   "slots": [
+    2,
+    3
+   ]
+  },
+  {
+   "champion": "Ashe",
+   "id": 22,
+   "card_item": "Malignance",
+   "card_id": 3118,
+   "swap": "Luden's Echo",
+   "swap_id": 6655,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.76,
+   "gap": 1.8,
+   "se": 0.13,
+   "z": 13.7,
+   "free_gap": 2.2,
+   "slots": [
+    1,
+    1
+   ]
+  },
+  {
    "champion": "Qiyana",
    "id": 246,
    "card_item": "Serylda's Grudge",
    "card_id": 6694,
    "swap": "Youmuu's Ghostblade",
    "swap_id": 3142,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.41,
@@ -2686,6 +3171,26 @@
    "se": 0.2,
    "z": 38.0,
    "free_gap": 7.9,
+   "slots": [
+    3,
+    3
+   ]
+  },
+  {
+   "champion": "Aatrox",
+   "id": 266,
+   "card_item": "Spear of Shojin",
+   "card_id": 3161,
+   "swap": "Voltaic Cyclosword",
+   "swap_id": 6699,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 7.22,
+   "gap": 2.9,
+   "se": 0.14,
+   "z": 20.9,
+   "free_gap": 2.6,
    "slots": [
     3,
     3
@@ -2758,7 +3263,7 @@
    "card_id": 6676,
    "swap": "Phantom Dancer",
    "swap_id": 3046,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.77,
@@ -2774,11 +3279,51 @@
   {
    "champion": "Shaco",
    "id": 35,
+   "card_item": "Infinity Edge",
+   "card_id": 3031,
+   "swap": "Edge of Night",
+   "swap_id": 3814,
+   "on_card": false,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 2.78,
+   "gap": 3.1,
+   "se": 0.15,
+   "z": 21.3,
+   "free_gap": 2.1,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
+   "champion": "Shaco",
+   "id": 35,
+   "card_item": "Voltaic Cyclosword",
+   "card_id": 6699,
+   "swap": "Bloodthirster",
+   "swap_id": 3072,
+   "on_card": false,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.14,
+   "gap": 2.5,
+   "se": 0.21,
+   "z": 11.7,
+   "free_gap": 2.0,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
+   "champion": "Shaco",
+   "id": 35,
    "card_item": "Lord Dominik's Regards",
    "card_id": 3036,
    "swap": "Youmuu's Ghostblade",
    "swap_id": 3142,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 5.78,
@@ -2798,7 +3343,7 @@
    "card_id": 6673,
    "swap": "Phantom Dancer",
    "swap_id": 3046,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.55,
@@ -2849,6 +3394,26 @@
    "slots": [
     3,
     4
+   ]
+  },
+  {
+   "champion": "Karma",
+   "id": 43,
+   "card_item": "Stormsurge",
+   "card_id": 4646,
+   "swap": "Rod of Ages",
+   "swap_id": 6657,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.35,
+   "gap": 2.6,
+   "se": 0.28,
+   "z": 9.2,
+   "free_gap": 2.3,
+   "slots": [
+    3,
+    1
    ]
   },
   {
@@ -2972,13 +3537,33 @@
    ]
   },
   {
+   "champion": "Katarina",
+   "id": 55,
+   "card_item": "Terminus",
+   "card_id": 3302,
+   "swap": "Experimental Hexplate",
+   "swap_id": 3073,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 12.59,
+   "gap": 1.2,
+   "se": 0.08,
+   "z": 15.8,
+   "free_gap": 1.2,
+   "slots": [
+    4,
+    3
+   ]
+  },
+  {
    "champion": "Skarner",
    "id": 72,
    "card_item": "Jak'Sho, The Protean",
    "card_id": 6665,
    "swap": "Abyssal Mask",
    "swap_id": 8020,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.94,
@@ -3078,7 +3663,7 @@
    "card_id": 6692,
    "swap": "Overlord's Bloodmail",
    "swap_id": 2501,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 11.21,
@@ -3090,7 +3675,7 @@
     2,
     3
    ],
-   "aug_groups": "leads in 10 of 10 of its augment groups on 16.24 (+2.9); leads in 8 of 8 of its augment groups on 16.23 (+3.0)"
+   "aug_groups": "leads in 40 of 40 of its augment groups on 16.24 (+4.2); leads in 40 of 40 of its augment groups on 16.23 (+4.6)"
   },
   {
    "champion": "Pantheon",
@@ -3148,8 +3733,28 @@
    "z": 14.2,
    "free_gap": 2.2,
    "slots": [
-    4,
+    3,
     4
+   ]
+  },
+  {
+   "champion": "Yunara",
+   "id": 804,
+   "card_item": "Runaan's Hurricane",
+   "card_id": 3085,
+   "swap": "Hexoptics C44",
+   "swap_id": 2523,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 3.35,
+   "gap": 1.8,
+   "se": 0.19,
+   "z": 9.3,
+   "free_gap": 1.9,
+   "slots": [
+    2,
+    3
    ]
   },
   {
@@ -3159,7 +3764,7 @@
    "card_id": 3031,
    "swap": "Nashor's Tooth",
    "swap_id": 3115,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 4.37,
@@ -3169,7 +3774,7 @@
    "free_gap": 1.9,
    "slots": [
     3,
-    2
+    3
    ]
   },
   {
@@ -3179,7 +3784,7 @@
    "card_id": 3084,
    "swap": "Dusk and Dawn",
    "swap_id": 2510,
-   "on_card": false,
+   "on_card": true,
    "verdict": "keep",
    "why": "passes",
    "pick": 12.73,
@@ -3259,7 +3864,7 @@
    "card_id": 3107,
    "swap": "Knight's Vow",
    "swap_id": 3109,
-   "on_card": false,
+   "on_card": true,
    "verdict": "keep",
    "why": "passes",
    "pick": 2.31,
@@ -3299,7 +3904,7 @@
    "card_id": 3135,
    "swap": "Bloodletter's Curse",
    "swap_id": 8010,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 3.26,
@@ -3359,7 +3964,7 @@
    "card_id": 3075,
    "swap": "Spirit Visage",
    "swap_id": 3065,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 20.83,
@@ -3393,13 +3998,53 @@
    ]
   },
   {
+   "champion": "Annie",
+   "id": 1,
+   "card_item": "Shadowflame",
+   "card_id": 4645,
+   "swap": "Blackfire Torch",
+   "swap_id": 2503,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 12.36,
+   "gap": 3.6,
+   "se": 0.15,
+   "z": 23.6,
+   "free_gap": 3.8,
+   "slots": [
+    3,
+    1
+   ]
+  },
+  {
+   "champion": "Annie",
+   "id": 1,
+   "card_item": "Rabadon's Deathcap",
+   "card_id": 3089,
+   "swap": "Rylai's Crystal Scepter",
+   "swap_id": 3116,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 22.55,
+   "gap": 1.5,
+   "se": 0.12,
+   "z": 12.3,
+   "free_gap": 1.7,
+   "slots": [
+    3,
+    3
+   ]
+  },
+  {
    "champion": "Xerath",
    "id": 101,
    "card_item": "Void Staff",
    "card_id": 3135,
    "swap": "Stormsurge",
    "swap_id": 4646,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 19.7,
@@ -3433,13 +4078,33 @@
    ]
   },
   {
+   "champion": "Rengar",
+   "id": 107,
+   "card_item": "Infinity Edge",
+   "card_id": 3031,
+   "swap": "Youmuu's Ghostblade",
+   "swap_id": 3142,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.63,
+   "gap": 3.1,
+   "se": 0.24,
+   "z": 12.7,
+   "free_gap": 2.6,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
    "champion": "Ziggs",
    "id": 115,
    "card_item": "Void Staff",
    "card_id": 3135,
    "swap": "Stormsurge",
    "swap_id": 4646,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 8.59,
@@ -3479,7 +4144,7 @@
    "card_id": 4645,
    "swap": "Bloodletter's Curse",
    "swap_id": 8010,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 19.0,
@@ -3579,7 +4244,7 @@
    "card_id": 3135,
    "swap": "Rod of Ages",
    "swap_id": 6657,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.25,
@@ -3599,7 +4264,7 @@
    "card_id": 4646,
    "swap": "Rod of Ages",
    "swap_id": 6657,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.89,
@@ -3760,8 +4425,8 @@
    "swap": "Cryptbloom",
    "swap_id": 3137,
    "on_card": true,
-   "verdict": "keep",
-   "why": "passes",
+   "verdict": "drop",
+   "why": "same role or limit group as Void Staff on the card",
    "pick": 1.87,
    "gap": 2.2,
    "se": 0.49,
@@ -3799,7 +4464,7 @@
    "card_id": 6665,
    "swap": "Protoplasm Harness",
    "swap_id": 2525,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.16,
@@ -3979,7 +4644,7 @@
    "card_id": 3152,
    "swap": "Blackfire Torch",
    "swap_id": 2503,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.21,
@@ -4039,7 +4704,7 @@
    "card_id": 4628,
    "swap": "Rod of Ages",
    "swap_id": 6657,
-   "on_card": true,
+   "on_card": false,
    "verdict": "keep",
    "why": "passes",
    "pick": 1.33,
@@ -4050,6 +4715,206 @@
    "slots": [
     3,
     1
+   ]
+  },
+  {
+   "champion": "Alistar",
+   "id": 12,
+   "card_item": "Warmog's Armor",
+   "card_id": 3083,
+   "swap": "Abyssal Mask",
+   "swap_id": 8020,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.42,
+   "gap": 2.1,
+   "se": 0.24,
+   "z": 8.6,
+   "free_gap": 2.6,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
+   "champion": "Jayce",
+   "id": 126,
+   "card_item": "Manamune",
+   "card_id": 3004,
+   "swap": "Death's Dance",
+   "swap_id": 6333,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 4.67,
+   "gap": 1.7,
+   "se": 0.1,
+   "z": 16.3,
+   "free_gap": 1.3,
+   "slots": [
+    2,
+    3
+   ]
+  },
+  {
+   "champion": "Morgana",
+   "id": 25,
+   "card_item": "Shadowflame",
+   "card_id": 4645,
+   "swap": "Lich Bane",
+   "swap_id": 3100,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.21,
+   "gap": 2.2,
+   "se": 0.18,
+   "z": 11.9,
+   "free_gap": 2.6,
+   "slots": [
+    3,
+    2
+   ]
+  },
+  {
+   "champion": "Nautilus",
+   "id": 111,
+   "card_item": "Warmog's Armor",
+   "card_id": 3083,
+   "swap": "Abyssal Mask",
+   "swap_id": 8020,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.09,
+   "gap": 1.9,
+   "se": 0.29,
+   "z": 6.5,
+   "free_gap": 2.4,
+   "slots": [
+    4,
+    4
+   ]
+  },
+  {
+   "champion": "Rakan",
+   "id": 497,
+   "card_item": "Warmog's Armor",
+   "card_id": 3083,
+   "swap": "Abyssal Mask",
+   "swap_id": 8020,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.71,
+   "gap": 3.4,
+   "se": 0.47,
+   "z": 7.2,
+   "free_gap": 3.6,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
+   "champion": "Rell",
+   "id": 526,
+   "card_item": "Warmog's Armor",
+   "card_id": 3083,
+   "swap": "Abyssal Mask",
+   "swap_id": 8020,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.94,
+   "gap": 1.9,
+   "se": 0.28,
+   "z": 6.7,
+   "free_gap": 2.2,
+   "slots": [
+    3,
+    4
+   ]
+  },
+  {
+   "champion": "Senna",
+   "id": 235,
+   "card_item": "Sword of Blossoming Dawn",
+   "card_id": 4011,
+   "swap": "Ardent Censer",
+   "swap_id": 3504,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 5.64,
+   "gap": 1.5,
+   "se": 0.13,
+   "z": 12.0,
+   "free_gap": 1.9,
+   "slots": [
+    2,
+    3
+   ]
+  },
+  {
+   "champion": "Thresh",
+   "id": 412,
+   "card_item": "Jak'Sho, The Protean",
+   "card_id": 6665,
+   "swap": "Abyssal Mask",
+   "swap_id": 8020,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 1.13,
+   "gap": 2.4,
+   "se": 0.27,
+   "z": 9.0,
+   "free_gap": 3.2,
+   "slots": [
+    4,
+    4
+   ]
+  },
+  {
+   "champion": "Vi",
+   "id": 254,
+   "card_item": "The Collector",
+   "card_id": 6676,
+   "swap": "Voltaic Cyclosword",
+   "swap_id": 6699,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 6.44,
+   "gap": 3.0,
+   "se": 0.18,
+   "z": 16.6,
+   "free_gap": 2.6,
+   "slots": [
+    2,
+    3
+   ]
+  },
+  {
+   "champion": "Yasuo",
+   "id": 157,
+   "card_item": "Blade of The Ruined King",
+   "card_id": 3153,
+   "swap": "Phantom Dancer",
+   "swap_id": 3046,
+   "on_card": true,
+   "verdict": "keep",
+   "why": "passes",
+   "pick": 16.88,
+   "gap": 1.5,
+   "se": 0.06,
+   "z": 25.7,
+   "free_gap": 1.6,
+   "slots": [
+    2,
+    3
    ]
   }
  ]
